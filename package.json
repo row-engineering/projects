@@ -1,0 +1,25 @@
+{
+  "devDependencies": {
+    "@babel/core": "^7.7.2",
+    "@babel/plugin-transform-classes": "^7.7.0",
+    "@babel/preset-env": "^7.7.1",
+    "@babel/register": "^7.7.0",
+    "babelify": "^10.0.0",
+    "browserify": "^16.5.0",
+    "eslintify": "^3.1.0",
+    "event-stream": "^4.0.1",
+    "glob": "^7.1.6",
+    "gulp": "^4.0.2",
+    "gulp-autoprefixer": "^7.0.1",
+    "gulp-clean-css": "^4.2.0",
+    "gulp-cli": "^2.2.0",
+    "gulp-rename": "^1.4.0",
+    "gulp-sass": "^4.0.2",
+    "gulp-stylelint": "^10.0.0",
+    "gulp-uglify": "^3.0.2",
+    "node-sass": "^4.13.0",
+    "stylelint": "^11.1.1",
+    "vinyl-buffer": "^1.0.1",
+    "vinyl-source-stream": "^2.0.0"
+  }
+}
