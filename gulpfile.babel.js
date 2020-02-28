@@ -9,7 +9,8 @@
  *    - (all available stylelint rules can be seen here: https://github.com/stylelint/stylelint/tree/master/lib/rules)
  * 2. transpile, lint and minify JS
  *    - code/____/main.js --> code/____/script.js --> code/____/script.min.js
- * 3. watch any main.scss & main.js files within the ./code/ directory for changes
+ * 3. watch any *.scss & *.js files within the ./code/ and ./utils/ subdirectories for changes
+ *    - (except for the compiled files, script(.min).js & style(.min).css)
 ************************************/
 
 const gulp = require('gulp'),
@@ -79,8 +80,8 @@ const compileJS = (done) => {
   Watch for Changes
 */
 const watch = () => {
-  gulp.watch('code/*/main.js', compileJS)
-  gulp.watch('code/*/main.scss', compileCSS)
+  gulp.watch(['code/*/*.js', 'utils/*.js', '!code/*/script.js', '!code/*/script.min.js'], compileJS)
+  gulp.watch(['code/*/*.scss', 'utils/*.scss', '!code/*/style.css', '!code/*/style.min.css'], compileCSS)
 }
 
 /***************************** Exported Tasks *****************************/
