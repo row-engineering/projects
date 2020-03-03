@@ -1,0 +1,55 @@
+@import '../../../themes/orbis/static-assets/scss/global/_helpers.scss';
+@import 'variables';
+@import 'landing';
+@import 'influencer';
+
+.mti {
+  padding: 0 5px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.meta-header {
+  display: flex;
+  flex-wrap: nowrap;
+  margin-bottom: 10px;
+
+  &__text {
+    @extend %meta;
+    display: block;
+    color: $magenta;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    margin-right: 10px;
+  }
+
+  &__rule {
+    display: block;
+    width: 100%;
+    height: .6em;
+    border-bottom: 1px solid black;
+  }
+
+  @media (min-width: 768px) {
+    &__rule { height: .4em; }
+  }
+}
+
+.share-btns {
+  padding: 0;
+  &__btn:first-child { margin-left: -8px; }
+}
+
+/***************** DEFAULT ARTICLE OVERRIDES *****************/
+
+body { background-color: #F7FFFD; }
+
+.progress-bar { display: none; }
+
+.masthead {
+  border-bottom: 1px solid $magenta;
+  &-branding {
+    &__logo svg { fill: $magenta; }
+    &__tagline { display: none; }
+  }
+}
