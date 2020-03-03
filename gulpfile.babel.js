@@ -14,6 +14,7 @@
 ************************************/
 
 const gulp = require('gulp'),
+  gulpif = require('gulp-if'),                    // allow use of conditionals within pipeline
   browserify = require('browserify'),             // bundle packages for client-side use
   stream = require('vinyl-source-stream'),        // convert to vinyl-backed stream
   buffer = require('vinyl-buffer'),               // convert to buffered vinyl file object
@@ -34,47 +35,61 @@ function streamError(error) {
   console.log(error.toString())
   this.emit('end')
 }
+function failOnError(error) {
+  console.log(error.toString())
+  process.exit(1)
+}
 
 /*
   Styles
 */
-const compileCSS = () => {
+const taskCSS = (dev) => {
+  const errorCB = dev ? streamError : failOnError
   return gulp.src('code/*/main.scss')
     .pipe(scss())
-    .on('error', streamError)
-    .pipe(stylelint({ reporters: [{formatter: 'string', console: true }] }))
+    .on('error', errorCB)
+    .pipe(gulpif(dev,   // dev only: pass through stylelint
+      stylelint({ reporters: [{formatter: 'string', console: true }] })
+    ))
     .pipe(autoprefixer())
     .pipe(rename({ basename: 'style' }))
-    .pipe(gulp.dest('code'))
-    .pipe(cleanCSS())
-    .pipe(rename({ suffix: '.min' }))
+    .pipe(gulpif(!dev, cleanCSS()))                 // prod only: minify
+    .pipe(gulpif(!dev, rename({ suffix: '.min' }))) // prod only: add .min suffix
     .pipe(gulp.dest('code'))
 }
+const compileCSS = () => { return taskCSS(true) }
+const minifyCSS = () => { return taskCSS(false) }
 
 /*
   Scripts
 */
-const compileJS = (done) => {
+const taskJS = (dev, done) => {
   glob('code/*/main.js', (err, entries) => {
     if (err) done(err)
 
+    const errorCB = dev ? streamError : failOnError
     const streams = entries.map((entry) => {
-      return browserify({ entries: [entry] })
-        .transform('eslintify')
-        .transform('babelify')
-        .bundle()
-        .on('error', streamError)
+      let bundled
+      // dev: lint & transpile; prod: transpile only
+      if (dev) {
+        bundled = browserify({ entries: [entry] }).transform('eslintify').transform('babelify').bundle()
+      } else {
+        bundled = browserify({ entries: [entry] }).transform('babelify').bundle()
+      }
+      return bundled
+        .on('error', errorCB)
         .pipe(stream(entry))
         .pipe(rename({ basename: 'script' }))
-        .pipe(gulp.dest('.'))
-        .pipe(buffer())
-        .pipe(uglify())
-        .pipe(rename({ suffix: '.min' }))
+        .pipe(gulpif(!dev, buffer()))                     // prod only: convert to buffered object
+        .pipe(gulpif(!dev, uglify()))                     // prod only: minify
+        .pipe(gulpif(!dev, rename({ suffix: '.min' })))   // prod only: add .min suffix
         .pipe(gulp.dest('.'))
       })
     return es.merge(streams).on('end', done)
   })
 }
+const compileJS = (done) => { return taskJS(true, done) }
+const minifyJS = (done) => { return taskJS(false, done) }
 
 /*
   Watch for Changes
@@ -86,4 +101,5 @@ const watch = () => {
 
 /***************************** Exported Tasks *****************************/
 exports.default = gulp.series(gulp.parallel(compileCSS, compileJS), watch);
+exports.build = gulp.parallel(minifyCSS, minifyJS);
 /**************************************************************************/
