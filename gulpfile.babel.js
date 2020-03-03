@@ -80,8 +80,8 @@ const compileJS = (done) => {
   Watch for Changes
 */
 const watch = () => {
-  gulp.watch(['code/*/*.js', 'utils/*.js', '!code/*/script.js', '!code/*/script.min.js'], compileJS)
-  gulp.watch(['code/*/*.scss', 'utils/*.scss', '!code/*/style.css', '!code/*/style.min.css'], compileCSS)
+  gulp.watch(['code/*/*.js', 'shared/**/*.js', '!code/*/script.js', '!code/*/script.min.js'], compileJS)
+  gulp.watch(['code/*/*.scss', 'shared/**/*.scss', '!code/*/style.css', '!code/*/style.min.css'], compileCSS)
 }
 
 /***************************** Exported Tasks *****************************/
