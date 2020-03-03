@@ -1,0 +1,318 @@
+(function(){function r(e,n,t){function o(i,f){if(!n[i]){if(!e[i]){var c="function"==typeof require&&require;if(!f&&c)return c(i,!0);if(u)return u(i,!0);var a=new Error("Cannot find module '"+i+"'");throw a.code="MODULE_NOT_FOUND",a}var p=n[i]={exports:{}};e[i][0].call(p.exports,function(r){var n=e[i][1][r];return o(n||r)},p,p.exports,r,e,n,t)}return n[i].exports}for(var u="function"==typeof require&&require,i=0;i<t.length;i++)o(t[i]);return o}return r})()({1:[function(require,module,exports){
+"use strict";
+
+var _templates = _interopRequireDefault(require("./templates"));
+
+var _social = _interopRequireDefault(require("../../shared/social"));
+
+var _ajax = _interopRequireDefault(require("../../shared/utils/ajax"));
+
+require("../../shared/utils/template");
+
+function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+(function () {
+  var Influencers = {
+    loadData: function loadData() {
+      var indexData = '/wp-content/projects/data/influencers-test/data.json';
+      (0, _ajax.default)(indexData, this.init.bind(this), this.redirect404);
+    },
+    init: function init(data) {
+      this.container = document.getElementById('blue-sky');
+      this.data = {
+        influencers: this.tidyInfluencerData(JSON.parse(data)),
+        socialBtns: {
+          social: _social.default
+        }
+      };
+      this.loadPage();
+      window.addEventListener('hashchange', this.loadPage.bind(this));
+    },
+    tidyInfluencerData: function tidyInfluencerData(data) {
+      data = data.filter(function (inf) {
+        return inf.publish.toLowerCase()[0] === 'y' && inf.handle !== '' && inf.link !== '' && inf.platform !== '' && inf.name !== '' && inf.followers !== '' && inf['intro-bio'] !== '' && inf['profile-image'] !== '' && inf['profile-image-thumbnail'] !== '' && inf['profile-image-preload'] !== '' && (inf.city !== '' || inf.country !== '');
+      });
+      data.map(function (inf) {
+        return inf.websafeHandle = inf.handle.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+      });
+      return data;
+    },
+    loadPage: function loadPage() {
+      if (!window.location.hash) {
+        this.showLanding(false);
+      } else {
+        var influencer = this.getHashParam();
+        influencer ? this.loadInfluencer(influencer) : this.showLanding(true);
+      }
+    },
+    getHashParam: function getHashParam() {
+      var hash = window.location.hash.substring(1);
+      var matches = hash.match(/influencer\/([\w-_]+)/);
+      return matches ? matches[1] : false;
+    },
+    loadInfluencer: function loadInfluencer(influencer) {
+      var _this = this;
+
+      if (this.data.influencer) {// TO DO: create data cache
+      } else {
+        var influencerData = "/wp-content/projects/data/influencers-test/".concat(influencer, ".json");
+        (0, _ajax.default)(influencerData, this.showInfluencer.bind(this, influencer), function () {
+          _this.showLanding(true);
+        });
+      }
+    },
+    showLanding: function showLanding(redirect) {
+      var data = {
+        influencers: this.data.influencers,
+        socialBtns: {
+          social: this.updateSocialLinks('Meet the Influencer')
+        }
+      };
+      this.container.innerHTML = template(_templates.default.landingPage, data);
+      LazyLoad.observe();
+      Sharing.customize();
+      if (redirect) history.pushState(null, 'Meet the Influencer', ' ');
+    },
+    showInfluencer: function showInfluencer(influencer, response) {
+      var content = JSON.parse(response);
+      var info = this.data.influencers.filter(function (i) {
+        return i.websafeHandle === influencer;
+      })[0];
+      var qTotal = content.filter(function (i) {
+        return i.type.toLowerCase() === 'question';
+      }).length;
+      var data = {
+        index: this.data.influencers,
+        socialBtns: {
+          social: this.updateSocialLinks("".concat(influencer, " | Meet the Influencer"))
+        },
+        influencer: {
+          content: content,
+          info: info,
+          qTotal: qTotal
+        }
+      };
+      this.container.innerHTML = template(_templates.default.influencerPage, data);
+      document.querySelector(".influencer-nav__list-item[data-id=\"".concat(influencer, "\"]")).classList.add('active');
+      document.documentElement.scrollTop = 0;
+      LazyLoad.observe();
+      Sharing.customize();
+    },
+    updateSocialLinks: function updateSocialLinks(headline) {
+      var link = location.href + '?utm-source=sharing';
+      var linkEncoded = encodeURIComponent(link);
+      var headEncoded = encodeURIComponent(headline);
+      var social = [];
+      this.data.socialBtns.social.forEach(function (platform) {
+        var href = platform.link;
+        href = href.replace(/_LINK_/g, link);
+        href = href.replace(/_ENCODEDLINK_/g, linkEncoded);
+        href = href.replace(/_HEAD_/g, headEncoded);
+        social.push({
+          medium: platform.medium,
+          link: href
+        });
+      });
+      return social;
+    },
+    redirect404: function redirect404() {
+      window.location.hash = '';
+      window.location.pathname = '/404';
+    }
+  };
+  Influencers.loadData();
+})();
+
+},{"../../shared/social":3,"../../shared/utils/ajax":4,"../../shared/utils/template":5,"./templates":2}],2:[function(require,module,exports){
+"use strict";
+
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+window.Templates = {};
+/********************************* LANDING PAGE *********************************/
+
+Templates.landingPage = "\n  <article class=\"landing mti\">\n    <header class=\"landing-header\">\n      <h1 class=\"landing-header__headline\">Meet the Influencer</h1>\n      <div class=\"landing-header__byline\">By <span>Andrew Deck</span></div>\n      <div class=\"landing-header__dek\">Lorem blah blah like heart-eyes crying face foodie keto do you even lift, bro?</div>\n    </header>\n    <section class=\"landing-index\">\n      <%= for (var i = 0, l = this.influencers.length; i < l; i++) { %>\n        <% template(Templates.influencerIndex, this.influencers[i]) %>\n      <%= } %>\n    </section>\n    <footer class=\"landing-footer\">\n      <% template(Templates.socialShare, this.socialBtns) %>\n      <div class=\"landing-footer__newsletter\">\n        <% template(Templates.metaHeader, {text: 'Get the Newsletter'}) %>\n        <form class=\"landing-footer__newsletter-form\">\n          <div class=\"landing-footer__newsletter-form__field\">\n            <label for=\"name\">Name</label>\n            <input id=\"name\" name=\"name\" type=\"text\" required onblur=\"if(this.value==''){this.style.background='transparent';}\" onfocus=\"this.style.background='white'\">\n          </div>\n          <div class=\"landing-footer__newsletter-form__field\">\n            <label for=\"email\">Email</label>\n            <input id=\"email\" name=\"email\" type=\"text\" required onblur=\"if(this.value==''){this.style.background='transparent';}\" onfocus=\"this.style.background='white'\">\n          </div>\n          <input class=\"landing-footer__newsletter-form__submit mti-button\" type=\"submit\" value=\"Sign Up\">\n        </form>\n      </div>\n    </footer>\n  </article>\n";
+Templates.influencerIndex = "\n  <a class=\"landing-index__item\" href=\"#/influencer/<% this.websafeHandle %>\" data-id=\"<% this.websafeHandle %>\">\n    <figure class=\"landing-index__item__img-container image unloaded preload\">\n      <div class=\"landing-index__item__img image__container\">\n        <div class=\"image__wrapper\">\n          <img\n            src=\"<% this['profile-image-preload'] %>\"\n            data-src=\"<% this['profile-image'] %>\"\n            alt=\"<% this.handle %>\"\n          />\n        </div>\n      </div>\n    </figure>\n    <div class=\"landing-index__item__text\">\n      <%= var location = this.country ? this.country : this.city; %>\n      <h5 class=\"landing-index__item__country\"><span><% location %></span></h5>\n      <h3 class=\"landing-index__item__handle\"><span><% this.handle %></span></h3>\n    </div>\n  </a>\n";
+/********************************* INFLUENCER PAGE *********************************/
+
+Templates.influencerPage = "\n  <article class=\"influencer mti\">\n    <a class=\"influencer__landing-link\" href=\"#\" alt=\"Return to the Meet the Influencer index\">Meet the Influencer</a>\n    <div class=\"influencer-nav__wrapper\">\n      <nav class=\"influencer-nav\">\n        <ul class=\"influencer-nav__section influencer-nav__list\">\n          <%= for (var i = 0, l = this.index.length; i < l; i++) { %>\n            <% template(Templates.influencersList, this.index[i]) %>\n          <%= } %>\n        </ul>\n        <div class=\"influencer-nav__section influencer-nav__social\">\n          <%= for (var i = 0, l = this.socialBtns.social.length; i < l; i++) { %>\n            <% template(Templates.socialBtn, this.socialBtns.social[i]) %>\n          <%= } %>\n        </div>\n      </nav>\n    </div>\n    <section class=\"influencer-main\">\n      <%= var content = this.influencer.content; %>\n      <div class=\"influencer-main__column column--image\">\n        <%= for (var i = 0, l = content.length; i < l; i++) { %>\n          <%= if (content[i].type.toLowerCase() === 'image') { %>\n            <div class=\"influencer-content__img-flexwrapper\">\n              <% template(Templates.influencerImage, content[i]) %>\n            </div>\n          <%= } %>\n        <%= } %>\n      </div>\n      <div class=\"influencer-main__column column--primary\">\n        <header class=\"influencer-header\">\n          <%= var info = this.influencer.info; %>\n          <h1 class=\"influencer-header__person\">\n            <span class=\"influencer-header__person-handle\"><% info.handle %></span>\n            <span class=\"influencer-header__person-info\"><span class=\"name\"><% info.name %></span><span class=\"age\"><% info.age %></span></span>\n          </h1>\n          <div class=\"influencer-header__meta\">\n            <% info.followers %> <span class=\"influencer-header__meta-followers\">Followers on</span> <% info.platform %>\n            <span class=\"influencer-header__meta-location\">\n              <span class=\"city\"><% info.city %></span><span class=\"country\"><% info.country %></span>\n            </span>\n          </div>\n          <h2 class=\"influencer-header__bio\"><% info['intro-bio'] %></h2>\n        </header>\n        <section class=\"influencer-content\">\n          <%= var qCount = 1; %>\n          <%= for (var i = 0, l = content.length; i < l; i++) { %>\n            <%= if (content[i].type.toLowerCase() === 'question') { %>\n              <div class=\"influencer-content__qa\">\n                <div class=\"influencer-content__count\"><% qCount %>/<% this.influencer.qTotal %></div>\n                <h3 class=\"influencer-content__question\"><% content[i].question %></h3>\n                <div class=\"influencer-content__answer\"><% content[i].answer %></div>\n              </div>\n              <%= qCount++; %>\n            <%= } else if (content[i].type.toLowerCase() === 'image') { %>\n              <% template(Templates.influencerImage, content[i]) %>\n            <%= } %>\n          <%= } %>\n        </section>\n        <footer class=\"influencer-footer\">\n          <% template(Templates.socialShare, this.socialBtns) %>\n        </footer>\n      </div>\n    </section>\n  </article>\n";
+Templates.influencersList = "\n  <a class=\"influencer-nav__list-item\" href=\"#/influencer/<% this.websafeHandle %>\" data-id=\"<% this.websafeHandle %>\">\n    <div class=\"influencer-nav__list-item__img-wrapper\">\n      <div class=\"influencer-nav__list-item__img\" style=\"background-image: url(<% this['profile-image-thumbnail'] %>)\"></div>\n    </div>\n    <span class=\"influencer-nav__list-item__handle\"><% this.handle %></span>\n  </a>\n";
+Templates.influencerImage = "\n  <figure class=\"influencer-content__img-container image unloaded preload\">\n    <div class=\"influencer-content__img image__container\">\n      <div class=\"image__wrapper\">\n        <img\n          src=\"<% this['preload-image-url'] %>\"\n          data-src=\"<% this['image-url'] %>\"\n          alt=\"<% this.caption %>\"\n        />\n      </div>\n    </div>\n    <figcaption class=\"influencer-content__img__text\">\n      <div class=\"influencer-content__img__credit\"><% this.credit %></div>\n      <div class=\"influencer-content__img__caption\">\n        <span class=\"influencer-content__img__caption-likes\"><% this.likes %></span>\n        <% this.caption %>\n      </div>\n    </figcaption>\n  </figure>\n";
+/********************************* SHARED *********************************/
+
+Templates.metaHeader = "\n  <h6 class=\"meta-header\">\n    <span class=\"meta-header__text\"><% this.text %></span>\n    <span class=\"meta-header__rule\"></span>\n  </h6>\n";
+Templates.socialBtn = "\n  <a href=\"<% this.link %>\" title=\"Share on <% this.medium %>\" data-platform=\"<% this.medium %>\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"share-btns__btn share-icon share-icon--<% this.medium %>\">\n    <svg><use xlink:href=\"#<% this.medium %>\"></use></svg>\n  </a>\n";
+Templates.socialShare = "\n  <div class=\"footer-share\">\n    <% template(Templates.metaHeader, {text: 'Share This'}) %>\n    <ul class=\"footer-share__btns share-btns\">\n      <%= for (var i = 0, l = this.social.length; i < l; i++) { %>\n        <% template(Templates.socialBtn, this.social[i]) %>\n      <%= } %>\n    </ul>\n  </div>\n";
+var _default = Templates;
+exports.default = _default;
+
+},{}],3:[function(require,module,exports){
+"use strict";
+
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+var social = [{
+  medium: 'twitter',
+  link: 'https://twitter.com/intent/tweet?text=_HEAD_&url=_ENCODEDLINK_&via=restofworld'
+}, {
+  medium: 'facebook',
+  link: 'https://www.facebook.com/sharer/sharer.php?u=_LINK_&t=_HEAD_'
+}, {
+  medium: 'linkedin',
+  link: 'https://www.linkedin.com/shareArticle?mini=true&url=_LINK_&title=_HEAD_&summary=&source='
+}, {
+  medium: 'email',
+  link: 'mailto:?body=_HEAD_%0D%0A%0D%0A_ENCODEDLINK_&subject=Rest of World: _HEAD_'
+}, {
+  medium: 'message',
+  link: 'sms:?&body=_ENCODEDLINK_'
+}, {
+  medium: 'whatsapp',
+  link: 'https://wa.me/?text=_HEAD_%20_ENCODEDLINK_'
+}, {
+  medium: 'weibo',
+  link: 'https://service.weibo.com/share/share.php?url=_ENCODEDLINK_&appkey=&title=_HEAD_%20_ENCODEDLINK_&pic=&ralateUid='
+}, {
+  medium: 'line',
+  link: 'https://lineit.line.me/share/ui?url=_ENCODEDLINK_&text=_HEAD_%20_ENCODEDLINK'
+}, {
+  medium: 'telegram',
+  link: 'https://telegram.me/share/url?url=_ENCODEDLINK_&text=_HEAD_&to='
+}, {
+  medium: 'reddit',
+  link: 'http://www.reddit.com/submit?url=_ENCODEDLINK_&title=_HEAD_'
+}];
+var _default = social;
+exports.default = _default;
+
+},{}],4:[function(require,module,exports){
+"use strict";
+
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+
+function ajax(url, success, failure) {
+  var method = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : 'GET';
+  var async = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : true;
+
+  if (!success) {
+    success = function success() {
+      return;
+    };
+  }
+
+  if (!failure) {
+    failure = function failure() {
+      console.log('request to ' + url + ' failed');
+    };
+  }
+
+  var xhr = new XMLHttpRequest();
+
+  xhr.onreadystatechange = function () {
+    if (xhr.readyState === XMLHttpRequest.DONE) {
+      if (xhr.status === 200) {
+        success(xhr.response);
+      } else {
+        failure();
+      }
+    }
+  };
+
+  xhr.open(method, url, async);
+  xhr.send();
+}
+
+var _default = ajax;
+exports.default = _default;
+
+},{}],5:[function(require,module,exports){
+"use strict";
+
+/*************************************** USAGE ***************************************
+ * 
+ * Use this template engine to write HTML templates with JS in them!
+ *  - if outputting a string: 
+ *      <% this.city %>
+ *      <% template(Templates.socialBtn, this.social[i]) %>
+ *  - if containing logic, variable assignment, or any other JS that isn't meant to be printed:
+ *      <%= for (var i = 0, l = this.social.length; i < l; i++) { %>
+ *      <%= } %>
+ *      <%= var counter = 1; %>
+ * 
+ * Important Notes!
+ *  - data passed to this function needs to be referenced using `this`
+ *      e.g. if data = {city: 'Doha', country: 'Qatar'} then reference with <% this.city %>
+ *  - remember JS written in these templates does not get transpiled, so whatever you put in there needs to be compatible with all our browsers
+ *  - there is no syntax-checking, etc. forgetting a semicolon or a closing curly brace will break things. on the bright side, it'll break very
+ *    visibly, so you probably won't accidentally deploy the broken thing to production!
+ * 
+ * EXAMPLE USAGE
+ * 
+ * // templates.js //
+ * 
+ * window.Templates = {}    <--- necessary if you want nested templates
+ * 
+ * Templates.socialBtn = `
+ *  <a href="<% this.link %>" alt="Share via <% this.platform %>" class="share-btns__btn" target="_blank"></a>
+ * `
+ * Templates.socialBtns = `
+ *  <ul class="share-btns">
+ *    <%= for (var i = 0, l = this.social.length; i < l; i++) { %>
+ *      <% template(Templates.socialBtn, this.social[i]) %>           <--- this is why you need window.Templates...and also window.template
+ *    <%= } %>
+ *  </ul>
+ * `
+ * 
+ * // main.js //
+ * 
+ * const socialBtns = {social: [{link: '...', platform: 'Twitter'}, {link: '...', platform: 'Weibo'}, ...]}
+ * document.querySelector('.social-btns').innerHTML = template(Templates.socialBtns, socialBtns)
+ * 
+ * ---------------
+ * 
+ * Adapted from:
+ * https://krasimirtsonev.com/blog/article/Javascript-template-engine-in-just-20-line
+ * 
+ * ---------------
+ * 
+ * @param {string} html   template string
+ * @param {object} data   data object
+ * 
+ * @returns {string}      string of html with all the logic parsed & the variables swapped out
+ * 
+*/
+window.template = function (html, data) {
+  var regex = /<%=?([^%>]+)?%>/g;
+  var code = 'var r=[];\n';
+  var cursor = 0;
+  var match;
+
+  var add = function add(line, js, exec) {
+    if (js) {
+      code += exec ? line : 'r.push(' + line + ');\n';
+    } else {
+      code += line !== '' ? 'r.push("' + line.replace(/"/g, '\\"') + '");\n' : '';
+    }
+
+    return add;
+  };
+
+  while (match = regex.exec(html)) {
+    var exec = match[0].indexOf('<%=') === 0;
+    add(html.slice(cursor, match.index))(match[1], true, exec);
+    cursor = match.index + match[0].length;
+  }
+
+  add(html.substr(cursor, html.length - cursor));
+  code += 'return r.join("");';
+  return new Function(code.replace(/[\r\t\n]/g, '')).apply(data);
+};
+
+},{}]},{},[1]);

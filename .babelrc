@@ -1,0 +1,20 @@
+{
+  "sourceType": "module",
+  "plugins": [
+    "@babel/plugin-transform-classes"
+  ],
+  "presets": [
+    [
+      "@babel/preset-env",
+      {
+        "useBuiltIns": "entry",
+        "corejs": "3.6",
+        "targets": {
+          "browsers": [
+            "> .5% or last 3 versions, not IE <= 10, not dead"
+          ]
+        }
+      }
+    ]
+  ]
+}
