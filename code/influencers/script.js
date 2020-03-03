@@ -14,17 +14,24 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
 (function () {
   var Influencers = {
     loadData: function loadData() {
-      var indexData = '/wp-content/projects/data/influencers-test/data.json';
+      var indexData = '/wp-content/projects/data/influencer/index.json';
       (0, _ajax.default)(indexData, this.init.bind(this), this.redirect404);
     },
     init: function init(data) {
       this.container = document.getElementById('blue-sky');
       this.data = {
-        influencers: this.tidyInfluencerData(JSON.parse(data)),
+        influencers: {},
         socialBtns: {
           social: _social.default
         }
       };
+
+      try {
+        this.data.influencers = this.tidyInfluencerData(JSON.parse(data));
+      } catch (e) {
+        this.redirect404();
+      }
+
       this.loadPage();
       window.addEventListener('hashchange', this.loadPage.bind(this));
     },
@@ -55,7 +62,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
 
       if (this.data.influencer) {// TO DO: create data cache
       } else {
-        var influencerData = "/wp-content/projects/data/influencers-test/".concat(influencer, ".json");
+        var influencerData = "/wp-content/projects/data/influencer/".concat(influencer, ".json");
         (0, _ajax.default)(influencerData, this.showInfluencer.bind(this, influencer), function () {
           _this.showLanding(true);
         });
