@@ -42,14 +42,34 @@
 
 /***************** DEFAULT ARTICLE OVERRIDES *****************/
 
+:root { --bright: #{$magenta}; }
+
 body { background-color: #F7FFFD; }
+
+main { margin-top: 60px; }
 
 .progress-bar { display: none; }
 
-.masthead {
+header.masthead {
+  height: 60px;
   border-bottom: 1px solid $magenta;
-  &-branding {
-    &__logo svg { fill: $magenta; }
-    &__tagline { display: none; }
+
+  .masthead {
+    &-content { padding: 20px; }
+    
+    &-branding {
+      &__logo svg { fill: $magenta; }
+      &__tagline { display: none; }
+    }
+    
+    &-navigation {
+      position: relative;
+      &__toggle {
+        @include diacritic-index-logo;
+        position: absolute;
+        top: -20px;
+        .icon-diacritic--square { height: 20px; }
+      }
+    }
   }
 }
