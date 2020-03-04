@@ -59,7 +59,10 @@ Templates.influencerIndex = `
 
 Templates.influencerPage = `
   <article class="influencer mti">
-    <a class="influencer__landing-link" href="#" alt="Return to the Meet the Influencer index">Meet the Influencer</a>
+    <a class="influencer__landing-link" href="#" alt="Return to the Meet the Influencer index">
+      <span class="influencer__landing-link--mobile">&#8592;</span>
+      <span class="influencer__landing-link--desktop">Meet the Influencer</span>
+    </a>
     <div class="influencer-nav__wrapper">
       <nav class="influencer-nav">
         <ul class="influencer-nav__section influencer-nav__list">

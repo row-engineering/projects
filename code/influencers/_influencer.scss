@@ -1,15 +1,22 @@
 .influencer {
   &__landing-link {
     position: absolute;
-    top: 32px;
-    line-height: 42px;
-    font-weight: 500;
+    top: 20px;
+    line-height: 20px;
     border-bottom: 0;
     z-index: 10;
+    &--desktop { display: none; }
+    &--mobile {
+      color: $magenta;
+      font-size: 28px;
+      position: relative;
+      top: 2px;
+      left: 15px;
+    }
   }
 
   &-nav {
-    display: flex;
+    display: inline-flex;
     flex-wrap: nowrap;
     overflow-x: scroll;
     padding: 15px 0;
@@ -221,6 +228,14 @@
   @media (min-width: 768px) {
     &.mti { padding: 0 20px; }
 
+    &__landing-link {
+      &--mobile { display: none; }
+      &--desktop {
+        display: block;
+        font-weight: 500;
+      }
+    }
+
     &-nav {
       padding: 20px 0;
       margin: 0 -20px;
@@ -308,7 +323,7 @@
         &.column--image {
           display: flex;
           flex-direction: column;
-          justify-content: space-between;
+          // justify-content: space-between;
           padding-bottom: 200px;
           width: 360px;
         }
@@ -339,6 +354,17 @@
   }
 
   @media (min-width: 1200px) {
+    &.mti {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    &-nav__wrapper {
+      display: inline-block;
+      margin: 0 auto;
+    }
+
     &-main {
       justify-content: space-around;
 

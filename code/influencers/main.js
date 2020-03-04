@@ -17,6 +17,7 @@ import '../../shared/utils/template'
         influencers: {},
         socialBtns: { social }
       }
+      this.html = {}
 
       try {
         this.data.influencers = this.tidyInfluencerData(JSON.parse(data))
@@ -65,7 +66,7 @@ import '../../shared/utils/template'
     },
 
     loadInfluencer(influencer) {
-      if (this.data.influencer) {
+      if (this.html[influencer]) {
         // TO DO: create data cache
       } else {
         const influencerData = `/wp-content/projects/data/influencer/${influencer}.json`
@@ -74,12 +75,18 @@ import '../../shared/utils/template'
     },
 
     showLanding(redirect) {
-      const data = {
-        influencers: this.data.influencers,
-        socialBtns: { social: this.updateSocialLinks('Meet the Influencer') }
+      if (this.html.landingPage) {
+        this.container.innerHTML = this.data.landingPage
+      } else {
+        const data = {
+          influencers: this.data.influencers,
+          socialBtns: { social: this.updateSocialLinks('Meet the Influencer') }
+        }
+        const landingPageHTML = template(Templates.landingPage, data)
+        
+        this.container.innerHTML = landingPageHTML
+        this.html.landingPage = landingPageHTML
       }
-
-      this.container.innerHTML = template(Templates.landingPage, data)
       
       LazyLoad.observe()
       Sharing.customize()
@@ -103,6 +110,13 @@ import '../../shared/utils/template'
 
       this.container.innerHTML = template(Templates.influencerPage, data)
       document.querySelector(`.influencer-nav__list-item[data-id="${influencer}"]`).classList.add('active')
+      
+      // const influencerIndex = document.querySelector('.influencer-nav__list')
+      // const influencerIndexItem = document.querySelector(`.influencer-nav__list-item[data-id="${influencer}"]`)
+      // influencerIndexItem.classList.add('active')
+      // influencerIndex.removeChild(influencerIndexItem)
+      // influencerIndex.insertAdjacentElement('afterbegin', influencerIndexItem)      
+
       document.documentElement.scrollTop = 0
       
       LazyLoad.observe()

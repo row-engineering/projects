@@ -25,6 +25,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
           social: _social.default
         }
       };
+      this.html = {};
 
       try {
         this.data.influencers = this.tidyInfluencerData(JSON.parse(data));
@@ -60,7 +61,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
     loadInfluencer: function loadInfluencer(influencer) {
       var _this = this;
 
-      if (this.data.influencer) {// TO DO: create data cache
+      if (this.html[influencer]) {// TO DO: create data cache
       } else {
         var influencerData = "/wp-content/projects/data/influencer/".concat(influencer, ".json");
         (0, _ajax.default)(influencerData, this.showInfluencer.bind(this, influencer), function () {
@@ -69,13 +70,20 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       }
     },
     showLanding: function showLanding(redirect) {
-      var data = {
-        influencers: this.data.influencers,
-        socialBtns: {
-          social: this.updateSocialLinks('Meet the Influencer')
-        }
-      };
-      this.container.innerHTML = template(_templates.default.landingPage, data);
+      if (this.html.landingPage) {
+        this.container.innerHTML = this.data.landingPage;
+      } else {
+        var data = {
+          influencers: this.data.influencers,
+          socialBtns: {
+            social: this.updateSocialLinks('Meet the Influencer')
+          }
+        };
+        var landingPageHTML = template(_templates.default.landingPage, data);
+        this.container.innerHTML = landingPageHTML;
+        this.html.landingPage = landingPageHTML;
+      }
+
       LazyLoad.observe();
       Sharing.customize();
       if (redirect) history.pushState(null, 'Meet the Influencer', ' ');
@@ -100,7 +108,12 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
         }
       };
       this.container.innerHTML = template(_templates.default.influencerPage, data);
-      document.querySelector(".influencer-nav__list-item[data-id=\"".concat(influencer, "\"]")).classList.add('active');
+      document.querySelector(".influencer-nav__list-item[data-id=\"".concat(influencer, "\"]")).classList.add('active'); // const influencerIndex = document.querySelector('.influencer-nav__list')
+      // const influencerIndexItem = document.querySelector(`.influencer-nav__list-item[data-id="${influencer}"]`)
+      // influencerIndexItem.classList.add('active')
+      // influencerIndex.removeChild(influencerIndexItem)
+      // influencerIndex.insertAdjacentElement('afterbegin', influencerIndexItem)      
+
       document.documentElement.scrollTop = 0;
       LazyLoad.observe();
       Sharing.customize();
@@ -144,7 +157,7 @@ Templates.landingPage = "\n  <article class=\"landing mti\">\n    <header class=
 Templates.influencerIndex = "\n  <a class=\"landing-index__item\" href=\"#/influencer/<% this.websafeHandle %>\" data-id=\"<% this.websafeHandle %>\">\n    <figure class=\"landing-index__item__img-container image unloaded preload\">\n      <div class=\"landing-index__item__img image__container\">\n        <div class=\"image__wrapper\">\n          <img\n            src=\"<% this['profile-image-preload'] %>\"\n            data-src=\"<% this['profile-image'] %>\"\n            alt=\"<% this.handle %>\"\n          />\n        </div>\n      </div>\n    </figure>\n    <div class=\"landing-index__item__text\">\n      <%= var location = this.country ? this.country : this.city; %>\n      <h5 class=\"landing-index__item__country\"><span><% location %></span></h5>\n      <h3 class=\"landing-index__item__handle\"><span><% this.handle %></span></h3>\n    </div>\n  </a>\n";
 /********************************* INFLUENCER PAGE *********************************/
 
-Templates.influencerPage = "\n  <article class=\"influencer mti\">\n    <a class=\"influencer__landing-link\" href=\"#\" alt=\"Return to the Meet the Influencer index\">Meet the Influencer</a>\n    <div class=\"influencer-nav__wrapper\">\n      <nav class=\"influencer-nav\">\n        <ul class=\"influencer-nav__section influencer-nav__list\">\n          <%= for (var i = 0, l = this.index.length; i < l; i++) { %>\n            <% template(Templates.influencersList, this.index[i]) %>\n          <%= } %>\n        </ul>\n        <div class=\"influencer-nav__section influencer-nav__social\">\n          <%= for (var i = 0, l = this.socialBtns.social.length; i < l; i++) { %>\n            <% template(Templates.socialBtn, this.socialBtns.social[i]) %>\n          <%= } %>\n        </div>\n      </nav>\n    </div>\n    <section class=\"influencer-main\">\n      <%= var content = this.influencer.content; %>\n      <div class=\"influencer-main__column column--image\">\n        <%= for (var i = 0, l = content.length; i < l; i++) { %>\n          <%= if (content[i].type.toLowerCase() === 'image') { %>\n            <div class=\"influencer-content__img-flexwrapper\">\n              <% template(Templates.influencerImage, content[i]) %>\n            </div>\n          <%= } %>\n        <%= } %>\n      </div>\n      <div class=\"influencer-main__column column--primary\">\n        <header class=\"influencer-header\">\n          <%= var info = this.influencer.info; %>\n          <h1 class=\"influencer-header__person\">\n            <span class=\"influencer-header__person-handle\"><% info.handle %></span>\n            <span class=\"influencer-header__person-info\"><span class=\"name\"><% info.name %></span><span class=\"age\"><% info.age %></span></span>\n          </h1>\n          <div class=\"influencer-header__meta\">\n            <% info.followers %> <span class=\"influencer-header__meta-followers\">Followers on</span> <% info.platform %>\n            <span class=\"influencer-header__meta-location\">\n              <span class=\"city\"><% info.city %></span><span class=\"country\"><% info.country %></span>\n            </span>\n          </div>\n          <h2 class=\"influencer-header__bio\"><% info['intro-bio'] %></h2>\n        </header>\n        <section class=\"influencer-content\">\n          <%= var qCount = 1; %>\n          <%= for (var i = 0, l = content.length; i < l; i++) { %>\n            <%= if (content[i].type.toLowerCase() === 'question') { %>\n              <div class=\"influencer-content__qa\">\n                <div class=\"influencer-content__count\"><% qCount %>/<% this.influencer.qTotal %></div>\n                <h3 class=\"influencer-content__question\"><% content[i].question %></h3>\n                <div class=\"influencer-content__answer\"><% content[i].answer %></div>\n              </div>\n              <%= qCount++; %>\n            <%= } else if (content[i].type.toLowerCase() === 'image') { %>\n              <% template(Templates.influencerImage, content[i]) %>\n            <%= } %>\n          <%= } %>\n        </section>\n        <footer class=\"influencer-footer\">\n          <% template(Templates.socialShare, this.socialBtns) %>\n        </footer>\n      </div>\n    </section>\n  </article>\n";
+Templates.influencerPage = "\n  <article class=\"influencer mti\">\n    <a class=\"influencer__landing-link\" href=\"#\" alt=\"Return to the Meet the Influencer index\">\n      <span class=\"influencer__landing-link--mobile\">&#8592;</span>\n      <span class=\"influencer__landing-link--desktop\">Meet the Influencer</span>\n    </a>\n    <div class=\"influencer-nav__wrapper\">\n      <nav class=\"influencer-nav\">\n        <ul class=\"influencer-nav__section influencer-nav__list\">\n          <%= for (var i = 0, l = this.index.length; i < l; i++) { %>\n            <% template(Templates.influencersList, this.index[i]) %>\n          <%= } %>\n        </ul>\n        <div class=\"influencer-nav__section influencer-nav__social\">\n          <%= for (var i = 0, l = this.socialBtns.social.length; i < l; i++) { %>\n            <% template(Templates.socialBtn, this.socialBtns.social[i]) %>\n          <%= } %>\n        </div>\n      </nav>\n    </div>\n    <section class=\"influencer-main\">\n      <%= var content = this.influencer.content; %>\n      <div class=\"influencer-main__column column--image\">\n        <%= for (var i = 0, l = content.length; i < l; i++) { %>\n          <%= if (content[i].type.toLowerCase() === 'image') { %>\n            <div class=\"influencer-content__img-flexwrapper\">\n              <% template(Templates.influencerImage, content[i]) %>\n            </div>\n          <%= } %>\n        <%= } %>\n      </div>\n      <div class=\"influencer-main__column column--primary\">\n        <header class=\"influencer-header\">\n          <%= var info = this.influencer.info; %>\n          <h1 class=\"influencer-header__person\">\n            <span class=\"influencer-header__person-handle\"><% info.handle %></span>\n            <span class=\"influencer-header__person-info\"><span class=\"name\"><% info.name %></span><span class=\"age\"><% info.age %></span></span>\n          </h1>\n          <div class=\"influencer-header__meta\">\n            <% info.followers %> <span class=\"influencer-header__meta-followers\">Followers on</span> <% info.platform %>\n            <span class=\"influencer-header__meta-location\">\n              <span class=\"city\"><% info.city %></span><span class=\"country\"><% info.country %></span>\n            </span>\n          </div>\n          <h2 class=\"influencer-header__bio\"><% info['intro-bio'] %></h2>\n        </header>\n        <section class=\"influencer-content\">\n          <%= var qCount = 1; %>\n          <%= for (var i = 0, l = content.length; i < l; i++) { %>\n            <%= if (content[i].type.toLowerCase() === 'question') { %>\n              <div class=\"influencer-content__qa\">\n                <div class=\"influencer-content__count\"><% qCount %>/<% this.influencer.qTotal %></div>\n                <h3 class=\"influencer-content__question\"><% content[i].question %></h3>\n                <div class=\"influencer-content__answer\"><% content[i].answer %></div>\n              </div>\n              <%= qCount++; %>\n            <%= } else if (content[i].type.toLowerCase() === 'image') { %>\n              <% template(Templates.influencerImage, content[i]) %>\n            <%= } %>\n          <%= } %>\n        </section>\n        <footer class=\"influencer-footer\">\n          <% template(Templates.socialShare, this.socialBtns) %>\n        </footer>\n      </div>\n    </section>\n  </article>\n";
 Templates.influencersList = "\n  <a class=\"influencer-nav__list-item\" href=\"#/influencer/<% this.websafeHandle %>\" data-id=\"<% this.websafeHandle %>\">\n    <div class=\"influencer-nav__list-item__img-wrapper\">\n      <div class=\"influencer-nav__list-item__img\" style=\"background-image: url(<% this['profile-image-thumbnail'] %>)\"></div>\n    </div>\n    <span class=\"influencer-nav__list-item__handle\"><% this.handle %></span>\n  </a>\n";
 Templates.influencerImage = "\n  <figure class=\"influencer-content__img-container image unloaded preload\">\n    <div class=\"influencer-content__img image__container\">\n      <div class=\"image__wrapper\">\n        <img\n          src=\"<% this['preload-image-url'] %>\"\n          data-src=\"<% this['image-url'] %>\"\n          alt=\"<% this.caption %>\"\n        />\n      </div>\n    </div>\n    <figcaption class=\"influencer-content__img__text\">\n      <div class=\"influencer-content__img__credit\"><% this.credit %></div>\n      <div class=\"influencer-content__img__caption\">\n        <span class=\"influencer-content__img__caption-likes\"><% this.likes %></span>\n        <% this.caption %>\n      </div>\n    </figcaption>\n  </figure>\n";
 /********************************* SHARED *********************************/
