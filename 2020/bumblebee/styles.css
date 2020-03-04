@@ -1,0 +1,89 @@
+/* Bumblebee */
+.post-content h3 {
+    background-color: #B21BA8;
+    color: white;
+    font-size: 22px;
+    line-height: 2.0em;
+    margin: 0 auto 0 auto;
+    padding-left: 14px;
+    font-family: monospace;
+    text-transform: uppercase;
+}
+
+.post-content h3 > span {
+	float: right;
+    margin-right: 18px;
+}
+
+.post-content h4 {
+	position: relative;
+}
+
+.post-content h4 img {
+	width: 55px;
+	position: absolute;
+	top: 45%;
+	left: 10%;
+}
+
+
+.post-content h4 > span {
+	font-family: Input Mono;
+	font-style: normal;
+	font-weight: bold;
+	font-size: 20px;
+	line-height: 32px;
+	text-align: center;
+	letter-spacing: 1.5px;
+	color: #B21BA8;
+	position: absolute;
+	top: 48%;
+	right: 20px;
+}
+
+@media (min-width: 640px) {
+	.post-content > h3 {
+		margin-right: 20px;
+		max-width: calc(100% - (50% - 280px));
+	}
+}
+
+@media (max-width: 1140px) and (min-width: 992px) {
+	.post-content > h3 {
+		max-width: calc(100% - 290px);
+	}
+}
+
+figure.image .figcaption {
+  font-family: "Graphik", sans-serif;
+  font-size: 2.2rem;
+  line-height: 1.45;
+}
+
+/* effects */
+
+.shake {
+	animation: shake 0.82s cubic-bezier(.36,.07,.19,.97) both;
+	transform: translate3d(0, 0, 0);
+	backface-visibility: hidden;
+	perspective: 1000px;
+}
+
+@keyframes shake {
+	10%, 90% {
+	  transform: translate3d(-1px, 0, 0);
+	}
+	
+	20%, 80% {
+	  transform: translate3d(2px, 0, 0);
+	}
+  
+	30%, 50%, 70% {
+	  transform: translate3d(-4px, 0, 0);
+	}
+  
+	40%, 60% {
+	  transform: translate3d(4px, 0, 0);
+	}
+}
+
