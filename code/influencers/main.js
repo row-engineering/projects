@@ -141,8 +141,10 @@ import '../../shared/utils/template'
     },
 
     redirect404() {
-      window.location.hash = ''
-      window.location.pathname = '/404'
+      // window.location.hash = ''
+      // window.location.pathname = '/404'
+      document.getElementById('blue-sky').style.display = 'none'
+      document.querySelector('.post-container').style.display = 'block'
     }
   }
 

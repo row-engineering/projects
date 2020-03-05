@@ -136,8 +136,10 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       return social;
     },
     redirect404: function redirect404() {
-      window.location.hash = '';
-      window.location.pathname = '/404';
+      // window.location.hash = ''
+      // window.location.pathname = '/404'
+      document.getElementById('blue-sky').style.display = 'none';
+      document.querySelector('.post-container').style.display = 'block';
     }
   };
   Influencers.loadData();
