@@ -32,15 +32,17 @@ var Bumblebee = {
 				}
 
 				var imgStyle = '';
+				var imgClassName = '';
 				var bee = illustration.bee || false;
 				if (bee) {
 					imgStyle = 'top: ' + bee.top + '; left: ' + bee.left + ';';
+					imgClassName = (bee.class) ? bee.class + ' shake-constant' : '';
 				}
 				el.innerHTML = [
 					'<svg class="' + className + '" width="' + svg.width + '" height="' + svg.height + '" viewBox="0 0 ' + svg.width + ' ' + svg.height + '" fill="none" xmlns="http://www.w3.org/2000/svg">',
 					pathsMarkup,
 					'</svg>',
-					'<img style="' + imgStyle + '" src="/wp-content/projects/2020/bumblebee/bee.gif"/>',
+					'<img class="' + imgClassName + '" style="' + imgStyle + '" src="/wp-content/projects/2020/bumblebee/bee.gif"/>',
 					'<span class="timeline">' + title + '</span>'
 				].join('');
 			}
@@ -99,7 +101,7 @@ var Bumblebee = {
 					'M193.064 2C245.006 18.8167 300.132 63.433 105.097 107.365C43.3812 118.229 19.1061 85.4216 91.3659 64.3913C173.441 40.5043 162.577 87.241 91.3659 151.383'
 				],
 			},
-			'bee': { 'top': '43%', 'left' : '8%' }
+			'bee': { 'top': '43%', 'left' : '8%', 'class': 'shake-vertical' }
 		},
 		{
 			'title': 'X days later #4',
@@ -111,7 +113,7 @@ var Bumblebee = {
 					'M59.7593 2C24.6925 35.441 -30.8827 109.559 27.3515 138.505C45.7991 147.002 83.1998 152.485 112.609 107.257C124.907 88.3436 140.529 49.9413 104.632 47.6388C83.1927 46.2637 59.7593 62.4405 48.292 107.257C44.1372 130.419 54.7736 176.743 112.609 176.743C136.541 176.743 194.875 169.342 228.778 90.3994C262.682 11.4567 191.778 49.6946 177.923 90.3994C169.946 113.836 168.948 161.448 228.778 164.408C258.194 165.864 255.502 178.634 220.801 202.646M159.5 235.6L16 274.8L267.5 290L59.7593 316.5L177.923 354'
 				],
 			},
-			'bee': { 'top': '58%', 'left' : '34%' }
+			'bee': { 'top': '51%', 'left' : '29%' }
 		},
 		{
 			'title': 'X days later #5',
@@ -124,7 +126,7 @@ var Bumblebee = {
 					'M70 243L1 256.5L234 290H16.5L262 314.5L80.5 319L132 355'
 				],
 			},
-			'bee': { 'top': '58%', 'left' : '34%' }
+			'bee': { 'top': '52%', 'left' : '15%' }
 		},
 		{
 			'title': 'X days later #6',
@@ -137,7 +139,7 @@ var Bumblebee = {
 					'M54 222.5L1.5 256L255 189L54 296L255 273L138 350'
 				],
 			},
-			'bee': { 'top': '58%', 'left' : '34%' }
+			'bee': { 'top': '46%', 'left' : '11%', 'class': 'shake-hard' }
 		},
 		{
 			'title': 'X days later #7',
@@ -150,11 +152,11 @@ var Bumblebee = {
 					'M81.8566 2L9 51.314L263 13.7414L55.4086 95.9314L249.527 127.398L9 153.699L107.806 180'
 				],
 			},
-			'bee': { 'top': '58%', 'left' : '34%' }
+			'bee': { 'top': '47%', 'left' : '23%', 'class': 'shake' }
 		},
 		{
 			'title': 'X days later #8',
-			'class': 'shake-chunk',
+			'class': 'shake-crazy',
 			'svg': {
 				'width': 289,
 				'height': 353,
@@ -163,7 +165,7 @@ var Bumblebee = {
 					'M207 233.5H286L266 195L183.5 290.5L276 277L36.5 246.5L258.5 331L24 290.5L163.5 277L70 351.5'
 				],
 			},
-			'bee': { 'top': '58%', 'left' : '34%' }
+			'bee': { 'top': '53%', 'left' : '23%', 'class': 'shake-slow' }
 		}
 	]
 };
