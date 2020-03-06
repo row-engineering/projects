@@ -52,13 +52,13 @@ main { margin-top: 60px; }
 
 header.masthead {
   height: 60px;
-  border-bottom: 1px solid $magenta;
+  background: $magenta;
 
   .masthead {
     &-content { padding: 20px; }
     
     &-branding {
-      &__logo svg { fill: $magenta; }
+      &__logo svg { fill: white; }
       &__tagline { display: none; }
     }
     
@@ -68,7 +68,16 @@ header.masthead {
         @include diacritic-index-logo;
         position: absolute;
         top: -20px;
-        .icon-diacritic--square { height: 20px; }
+
+        .icon-diacritic {
+          fill: white;
+          &--square { height: 20px; }
+        }
+
+        &:hover .icon-diacritic {
+          fill: white;
+          opacity: .6;
+        }
       }
     }
   }

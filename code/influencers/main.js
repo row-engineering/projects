@@ -76,7 +76,7 @@ import '../../shared/utils/template'
 
     showLanding(redirect) {
       if (this.html.landingPage) {
-        this.container.innerHTML = this.data.landingPage
+        this.container.innerHTML = this.html.landingPage
       } else {
         const data = {
           influencers: this.data.influencers,

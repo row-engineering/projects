@@ -71,7 +71,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
     },
     showLanding: function showLanding(redirect) {
       if (this.html.landingPage) {
-        this.container.innerHTML = this.data.landingPage;
+        this.container.innerHTML = this.html.landingPage;
       } else {
         var data = {
           influencers: this.data.influencers,

@@ -7,7 +7,7 @@
     z-index: 10;
     &--desktop { display: none; }
     &--mobile {
-      color: $magenta;
+      color: white;
       font-size: 28px;
       position: relative;
       top: 2px;
@@ -21,6 +21,7 @@
     overflow-x: scroll;
     padding: 15px 0;
     margin: 0 -5px;
+    width: 100vw;
 
     &__wrapper { border-bottom: 1px solid $magenta; }
 
@@ -233,6 +234,11 @@
       &--desktop {
         display: block;
         font-weight: 500;
+        color: white;
+        &::before {
+          content: '\2190';
+          margin-right: 2px;
+        }
       }
     }
 
@@ -258,8 +264,9 @@
           max-width: 75px;
           &:not(.active) {
             .influencer-nav__list-item__img {
-              height: 71px;
-              width: 71px;
+              height: 69px;
+              width: 69px;
+              &-wrapper { border-width: 2px; }
             }
           }
         }
@@ -360,9 +367,12 @@
       justify-content: center;
     }
 
-    &-nav__wrapper {
-      display: inline-block;
-      margin: 0 auto;
+    &-nav {
+      width: auto;
+      &__wrapper {
+        display: inline-block;
+        margin: 0 auto;
+      }
     }
 
     &-main {
