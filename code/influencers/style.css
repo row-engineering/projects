@@ -127,7 +127,7 @@
     font-size: 2rem; } }
 
 .influencer__landing-link {
-  position: absolute;
+  position: fixed;
   top: 20px;
   line-height: 20px;
   border-bottom: 0;
@@ -452,8 +452,13 @@ main {
   display: none; }
 
 header.masthead {
+  position: fixed;
+  top: 0;
+  margin-top: 0;
   height: 60px;
-  background: #F21C82; }
+  width: 100vw;
+  background: #F21C82;
+  box-shadow: 0 0 3px 2px rgba(242, 28, 130, 0.3); }
   header.masthead .masthead-content {
     padding: 20px; }
   header.masthead .masthead-branding__logo svg {
