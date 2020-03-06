@@ -1,0 +1,112 @@
+.hearts.animate {
+  position: absolute;
+  width: 100vw;
+  min-height: 100vh;
+  bottom: 0;
+  overflow: hidden;
+  text-align: center;
+  z-index: 1000;
+  pointer-events: none;
+
+  .hearts__swell {
+    display: block;
+    position: relative;
+    top: -100px;
+
+    &::before,
+    &::after {
+      position: absolute;
+      content: '';
+      left: 18px;
+      top: 0;
+      width: 18px;
+      height: 30px;
+      background: #CC2022;
+      border-radius: 30px 30px 0 0;
+      transform: rotate(-45deg);
+      transform-origin: 0 100%;
+    }
+
+    &::after {
+      left: 0;
+      transform: rotate(45deg);
+      transform-origin: 100% 100%;
+    }
+    
+    &:nth-child(1) {
+      left: 5%;
+      transform: scale(0.9);
+      opacity: 0.6;
+      animation: moveclouds 3s linear 1s, sideWays .6s ease-in-out infinite alternate;
+    }
+
+    &:nth-child(2) {
+      left: 17%;
+      opacity: 0.8;
+      animation: moveclouds 2.3s linear 1s, swayWays 1.6s ease-in-out infinite alternate;
+    }
+
+    &:nth-child(3) {
+      left: 25%;
+      transform: scale(0.6);
+      opacity: 0.9;
+      animation: moveclouds 3.6s linear 1s, sideWays 1s ease-in-out infinite alternate;
+    }
+
+    &:nth-child(4) {
+      left: 33%;
+      opacity: 1;
+      animation: moveclouds 3s linear 1s, swayWays 2.7s ease-in-out infinite alternate;
+    }
+
+    &:nth-child(5) {
+      left: 42%;
+      transform: scale(0.85);
+      opacity: 0.7;
+      animation: moveclouds 2.5s linear 1s, sideWays .8s ease-in-out infinite alternate;
+    }
+
+    &:nth-child(6) {
+      left: 55%;
+      transform: scale(0.8);
+      opacity: 0.8;
+      animation: moveclouds 3s linear 1s, sideWays .6s ease-in-out infinite alternate;
+    }
+
+    &:nth-child(7) {
+      left: 61%;
+      opacity: 0.7;
+      animation: moveclouds 2.8s .5s linear, swayWays .7s ease-in-out infinite alternate;
+    }
+
+    &:nth-child(8) {
+      left: 72%;
+      transform: scale(0.75);
+      opacity: 0.9;
+      animation: moveclouds 2.7s .5s linear, sideWays 0s ease-in-out infinite alternate;
+    }
+    
+    &:nth-child(9) {
+      left: 88%;
+      transform: scale(0.8);
+      opacity: 0.3;
+      animation: moveclouds 2s linear 1s, sideWays .3s ease-in-out infinite alternate;
+    }
+  }
+}
+
+@keyframes moveclouds {     
+  0% { top: 100vh; }
+  100% { top: -500px; }
+}
+
+@keyframes sideWays {
+  0% { margin-left: 0px; }
+  100% { margin-left: 50px; }
+}
+
+@keyframes swayWays {
+  0% { transform: rotate(12deg); }
+  33%{ transform: rotate(-2deg); }
+  100% { transform: rotate(0deg); }
+}

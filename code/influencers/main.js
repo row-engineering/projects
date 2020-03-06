@@ -85,7 +85,7 @@ import '../../shared/utils/template'
         const landingPageHTML = template(Templates.landingPage, data)
         
         this.container.innerHTML = landingPageHTML
-        this.html.landingPage = landingPageHTML
+        this.html.landingPage = landingPageHTML.replace('hearts animate', 'hearts') // this means the hearts will only animate on the first visit to the landing page
       }
       
       LazyLoad.observe()

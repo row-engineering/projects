@@ -31,6 +31,17 @@ Templates.landingPage = `
         </form>
       </div>
     </footer>
+    <div class="hearts animate">
+      <span class="hearts__swell"></span>
+      <span class="hearts__swell"></span>
+      <span class="hearts__swell"></span>
+      <span class="hearts__swell"></span>
+      <span class="hearts__swell"></span>
+      <span class="hearts__swell"></span>
+      <span class="hearts__swell"></span>
+      <span class="hearts__swell"></span>
+      <span class="hearts__swell"></span>
+    </div>
   </article>
 `
 
