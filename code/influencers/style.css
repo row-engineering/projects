@@ -409,6 +409,7 @@
   .column--image .influencer-content__img img {
     height: 420px; } }
 
+/* adapted from https://codepen.io/lisafolkerson/pen/BjRoJO */
 .hearts.animate {
   position: absolute;
   width: 100vw;
