@@ -127,7 +127,7 @@
     font-size: 2rem; } }
 
 .influencer__landing-link {
-  position: absolute;
+  position: fixed;
   top: 20px;
   line-height: 20px;
   border-bottom: 0;
@@ -409,6 +409,126 @@
   .column--image .influencer-content__img img {
     height: 420px; } }
 
+.hearts.animate {
+  position: absolute;
+  width: 100vw;
+  min-height: 100vh;
+  bottom: 0;
+  overflow: hidden;
+  text-align: center;
+  z-index: 1000;
+  pointer-events: none; }
+  .hearts.animate .hearts__swell {
+    display: block;
+    position: relative;
+    top: -100px; }
+    .hearts.animate .hearts__swell::before, .hearts.animate .hearts__swell::after {
+      position: absolute;
+      content: '';
+      left: 18px;
+      top: 0;
+      width: 18px;
+      height: 30px;
+      background: #CC2022;
+      border-radius: 30px 30px 0 0;
+      transform: rotate(-45deg);
+      transform-origin: 0 100%; }
+    .hearts.animate .hearts__swell::after {
+      left: 0;
+      transform: rotate(45deg);
+      transform-origin: 100% 100%; }
+    .hearts.animate .hearts__swell:nth-child(1) {
+      left: 5%;
+      transform: scale(0.9);
+      opacity: 0.6;
+      -webkit-animation: moveclouds 3s linear 1s, sideWays .6s ease-in-out infinite alternate;
+              animation: moveclouds 3s linear 1s, sideWays .6s ease-in-out infinite alternate; }
+    .hearts.animate .hearts__swell:nth-child(2) {
+      left: 17%;
+      opacity: 0.8;
+      -webkit-animation: moveclouds 2.3s linear 1s, swayWays 1.6s ease-in-out infinite alternate;
+              animation: moveclouds 2.3s linear 1s, swayWays 1.6s ease-in-out infinite alternate; }
+    .hearts.animate .hearts__swell:nth-child(3) {
+      left: 25%;
+      transform: scale(0.6);
+      opacity: 0.9;
+      -webkit-animation: moveclouds 3.6s linear 1s, sideWays 1s ease-in-out infinite alternate;
+              animation: moveclouds 3.6s linear 1s, sideWays 1s ease-in-out infinite alternate; }
+    .hearts.animate .hearts__swell:nth-child(4) {
+      left: 33%;
+      opacity: 1;
+      -webkit-animation: moveclouds 3s linear 1s, swayWays 2.7s ease-in-out infinite alternate;
+              animation: moveclouds 3s linear 1s, swayWays 2.7s ease-in-out infinite alternate; }
+    .hearts.animate .hearts__swell:nth-child(5) {
+      left: 42%;
+      transform: scale(0.85);
+      opacity: 0.7;
+      -webkit-animation: moveclouds 2.5s linear 1s, sideWays .8s ease-in-out infinite alternate;
+              animation: moveclouds 2.5s linear 1s, sideWays .8s ease-in-out infinite alternate; }
+    .hearts.animate .hearts__swell:nth-child(6) {
+      left: 55%;
+      transform: scale(0.8);
+      opacity: 0.8;
+      -webkit-animation: moveclouds 3s linear 1s, sideWays .6s ease-in-out infinite alternate;
+              animation: moveclouds 3s linear 1s, sideWays .6s ease-in-out infinite alternate; }
+    .hearts.animate .hearts__swell:nth-child(7) {
+      left: 61%;
+      opacity: 0.7;
+      -webkit-animation: moveclouds 2.8s .5s linear, swayWays .7s ease-in-out infinite alternate;
+              animation: moveclouds 2.8s .5s linear, swayWays .7s ease-in-out infinite alternate; }
+    .hearts.animate .hearts__swell:nth-child(8) {
+      left: 72%;
+      transform: scale(0.75);
+      opacity: 0.9;
+      -webkit-animation: moveclouds 2.7s .5s linear, sideWays 0s ease-in-out infinite alternate;
+              animation: moveclouds 2.7s .5s linear, sideWays 0s ease-in-out infinite alternate; }
+    .hearts.animate .hearts__swell:nth-child(9) {
+      left: 88%;
+      transform: scale(0.8);
+      opacity: 0.3;
+      -webkit-animation: moveclouds 2s linear 1s, sideWays .3s ease-in-out infinite alternate;
+              animation: moveclouds 2s linear 1s, sideWays .3s ease-in-out infinite alternate; }
+
+@-webkit-keyframes moveclouds {
+  0% {
+    top: 100vh; }
+  100% {
+    top: -500px; } }
+
+@keyframes moveclouds {
+  0% {
+    top: 100vh; }
+  100% {
+    top: -500px; } }
+
+@-webkit-keyframes sideWays {
+  0% {
+    margin-left: 0px; }
+  100% {
+    margin-left: 50px; } }
+
+@keyframes sideWays {
+  0% {
+    margin-left: 0px; }
+  100% {
+    margin-left: 50px; } }
+
+@-webkit-keyframes swayWays {
+  0% {
+    transform: rotate(12deg); }
+  33% {
+    transform: rotate(-2deg); }
+  100% {
+    transform: rotate(0deg); } }
+
+@keyframes swayWays {
+  0% {
+    transform: rotate(12deg); }
+  33% {
+    transform: rotate(-2deg); }
+  100% {
+    transform: rotate(0deg); } }
+
 .mti {
   padding: 0 5px;
   max-width: 1400px;
@@ -452,8 +572,13 @@ main {
   display: none; }
 
 header.masthead {
+  position: fixed;
+  top: 0;
+  margin-top: 0;
   height: 60px;
-  background: #F21C82; }
+  width: 100vw;
+  background: #F21C82;
+  box-shadow: 0 0 3px 2px rgba(242, 28, 130, 0.3); }
   header.masthead .masthead-content {
     padding: 20px; }
   header.masthead .masthead-branding__logo svg {
