@@ -88,6 +88,8 @@ import '../../shared/utils/template'
         this.html.landingPage = landingPageHTML.replace('hearts animate', 'hearts') // this means the hearts will only animate on the first visit to the landing page
       }
       
+      document.documentElement.scrollTop = 0
+      
       LazyLoad.observe()
       Sharing.customize()
 
