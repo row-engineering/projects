@@ -1,4 +1,4 @@
-.landing-index__item__country, .landing-footer__newsletter-form__field label, .landing-footer__newsletter-form__submit.mti-button, .influencer-nav__social .share-icon:first-child::after, .influencer-header__meta, .influencer-content__img__text, .influencer-content__count, .meta-header__text {
+.landing-index__item__country, .landing-footer__newsletter-form__field label, .landing-footer__newsletter-form__submit.mti-button, .influencer-nav__social .share-icon:first-child::after, .influencer-header__meta, .influencer-content__img__text, .influencer-content__count {
   font-family: 'Input Mono', 'Lucida Console', monospace;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -535,23 +535,9 @@
   margin: 0 auto; }
 
 .meta-header {
-  display: flex;
-  flex-wrap: nowrap;
   margin-bottom: 10px; }
   .meta-header__text {
-    display: block;
-    color: #F21C82;
-    font-size: 1.2rem;
-    flex-shrink: 0;
-    margin-right: 10px; }
-  .meta-header__rule {
-    display: block;
-    width: 100%;
-    height: .6em;
-    border-bottom: 1px solid black; }
-  @media (min-width: 768px) {
-    .meta-header__rule {
-      height: .4em; } }
+    color: #F21C82; }
 
 .share-btns {
   padding: 0; }
