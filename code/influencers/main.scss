@@ -11,29 +11,8 @@
 }
 
 .meta-header {
-  display: flex;
-  flex-wrap: nowrap;
   margin-bottom: 10px;
-
-  &__text {
-    @extend %meta;
-    display: block;
-    color: $magenta;
-    font-size: 1.2rem;
-    flex-shrink: 0;
-    margin-right: 10px;
-  }
-
-  &__rule {
-    display: block;
-    width: 100%;
-    height: .6em;
-    border-bottom: 1px solid black;
-  }
-
-  @media (min-width: 768px) {
-    &__rule { height: .4em; }
-  }
+  &__text { color: $magenta; }
 }
 
 .share-btns {
