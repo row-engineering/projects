@@ -24,7 +24,7 @@
 
 /***************** DEFAULT ARTICLE OVERRIDES *****************/
 
-:root { --bright: #{$magenta}; }
+html { --bright: #{$magenta}; }
 
 body { background-color: #F7FFFD; }
 
@@ -51,7 +51,7 @@ header.masthead {
     
     &-navigation {
       position: relative;
-      &__toggle {
+      &__open {
         @include diacritic-index-logo;
         position: absolute;
         top: -20px;

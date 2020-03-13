@@ -547,7 +547,7 @@
     margin-left: -8px; }
 
 /***************** DEFAULT ARTICLE OVERRIDES *****************/
-:root {
+html {
   --bright: #F21C82; }
 
 body {
@@ -575,28 +575,28 @@ header.masthead {
     display: none; }
   header.masthead .masthead-navigation {
     position: relative; }
-    header.masthead .masthead-navigation__toggle {
+    header.masthead .masthead-navigation__open {
       position: absolute;
       top: -20px; }
-      header.masthead .masthead-navigation__toggle .icon-burger {
+      header.masthead .masthead-navigation__open .icon-burger {
         display: none; }
-      header.masthead .masthead-navigation__toggle .icon-diacritic {
+      header.masthead .masthead-navigation__open .icon-diacritic {
         position: relative;
         display: block;
         width: 50px;
         fill: none;
         stroke: var(--bright); }
-        header.masthead .masthead-navigation__toggle .icon-diacritic--square {
+        header.masthead .masthead-navigation__open .icon-diacritic--square {
           height: 30px; }
-        header.masthead .masthead-navigation__toggle .icon-diacritic--wide {
+        header.masthead .masthead-navigation__open .icon-diacritic--wide {
           height: 20px;
           right: 5px; }
-      header.masthead .masthead-navigation__toggle:hover .icon-diacritic {
+      header.masthead .masthead-navigation__open:hover .icon-diacritic {
         fill: var(--bright); }
-      header.masthead .masthead-navigation__toggle .icon-diacritic {
+      header.masthead .masthead-navigation__open .icon-diacritic {
         fill: white; }
-        header.masthead .masthead-navigation__toggle .icon-diacritic--square {
+        header.masthead .masthead-navigation__open .icon-diacritic--square {
           height: 20px; }
-      header.masthead .masthead-navigation__toggle:hover .icon-diacritic {
+      header.masthead .masthead-navigation__open:hover .icon-diacritic {
         fill: white;
         opacity: .6; }
