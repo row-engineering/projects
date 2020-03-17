@@ -89,6 +89,7 @@ Templates.influencerPage = `
       </nav>
     </div>
     <section class="influencer-main">
+      <%= var info = this.influencer.info; %>
       <%= var content = this.influencer.content; %>
       <div class="influencer-main__column column--image">
         <%= for (var i = 0, l = content.length; i < l; i++) { %>
@@ -101,7 +102,6 @@ Templates.influencerPage = `
       </div>
       <div class="influencer-main__column column--primary">
         <header class="influencer-header">
-          <%= var info = this.influencer.info; %>
           <h1 class="influencer-header__person">
             <span class="influencer-header__person-handle"><% info.handle %></span>
             <span class="influencer-header__person-info"><span class="name"><% info.name %></span><span class="age"><% info.age %></span></span>
@@ -130,6 +130,21 @@ Templates.influencerPage = `
           <%= } %>
         </section>
         <footer class="influencer-footer">
+          <div class="influencer-footer__meta">
+            <div class="influencer-footer__meta-profile">
+              Find more of <% info['name'] %> on <% info['platform'] %>,
+              <a href="<% info['link'] %>" target="_blank" alt="Find more of <% info['name'] %> on <% info['platform'] %>"><% info['handle'] %></a>
+            </div>
+            <div class="influencer-footer__meta-reporting">
+              <span class="influencer-footer__meta-reporting__date"><% info['updated'] %></span>
+              <%= var contribs = info['additional-contributors']; %>
+              <%= if (contribs) { %>
+                <span class="influencer-footer__meta-reporting__contribs">
+                  <% contribs %> contributed reporting
+                </span>
+              <%= } %>
+            </div>
+          </div>
           <% template(Templates.socialShare, this.socialBtns) %>
         </footer>
       </div>
