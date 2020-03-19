@@ -1,5 +1,5 @@
 .landing-index__item__country, .landing-footer__newsletter-form__field label, .landing-footer__newsletter-form__submit.mti-button, .influencer-nav__social .share-icon:first-child::after, .influencer-header__meta, .influencer-content__img__text, .influencer-content__count, .influencer-footer__meta-reporting {
-  font-family: 'San Francisco Mono', 'Roboto Mono', 'Lucida Console', Courier, monospace;
+  font-family: 'SFMono-Regular', 'Roboto Mono', 'Lucida Console', Monaco, Courier, monospace;
   text-transform: uppercase;
   letter-spacing: 1px; }
 

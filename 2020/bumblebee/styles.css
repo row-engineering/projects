@@ -28,7 +28,7 @@
 
 
 .post-content h4 > span {
-	font-family: 'San Francisco Mono', 'Roboto Mono', 'Lucida Console', Courier, monospace;
+	font-family: 'SFMono-Regular', 'Roboto Mono', 'Lucida Console', Monaco, Courier, monospace;
 	font-style: normal;
 	font-size: 20px;
 	line-height: 32px;
