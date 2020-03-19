@@ -618,3 +618,10 @@ header.masthead {
       header.masthead .masthead-navigation__open:hover .icon-diacritic {
         fill: white;
         opacity: .6; }
+  @media (max-width: 400px) {
+    header.masthead .masthead-content {
+      padding: 20px 10px; }
+    header.masthead .masthead-navigation__open .icon-diacritic--wide {
+      height: 15px;
+      right: 0;
+      bottom: 2px; } }
