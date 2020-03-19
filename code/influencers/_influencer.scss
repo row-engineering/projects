@@ -124,11 +124,10 @@
 
     &__person {
       font-size: 1.4rem;
-      font-weight: normal;
 
       &-info {
         font-size: 1.8rem;
-        font-weight: 600;
+        font-weight: bold;
 
         .name::before {
           content: ', ';
@@ -153,7 +152,7 @@
     }
 
     &__bio {
-      font-weight: 500;
+      font-weight: bold;
       font-size: 1.4rem;
       line-height: 1.07;
       margin: 2em 0 1.75em;
@@ -169,7 +168,6 @@
 
       &__text {
         @extend %meta;
-        font-weight: normal;
         margin: 5px 0 10px;
       }
       
@@ -258,7 +256,7 @@
       &--mobile { display: none; }
       &--desktop {
         display: block;
-        font-weight: 500;
+        font-weight: bold;
         color: white;
         &::before {
           content: '\2190';

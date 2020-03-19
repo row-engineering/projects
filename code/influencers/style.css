@@ -7,7 +7,7 @@
   padding: 30px 20px;
   text-align: center; }
   .landing-header__headline, .landing-header__byline {
-    font-weight: 500;
+    font-weight: bold;
     line-height: 1; }
   .landing-header__headline {
     font-size: 2.8rem; }
@@ -55,11 +55,10 @@
         text-align: center; }
     .landing-index__item__country {
       font-size: 1rem;
-      font-weight: normal;
       margin-bottom: .5em; }
     .landing-index__item__handle {
       font-size: 1.2rem;
-      font-weight: 500; }
+      font-weight: bold; }
 
 .landing-footer {
   padding: 40px 20px 20px; }
@@ -69,8 +68,7 @@
     text-transform: capitalize;
     position: absolute;
     font-size: 1.2rem;
-    line-height: 3rem;
-    font-weight: lighter; }
+    line-height: 3rem; }
   .landing-footer__newsletter-form__field input {
     display: block;
     width: 100%;
@@ -222,11 +220,10 @@
   line-height: 1.5; }
 
 .influencer-header__person {
-  font-size: 1.4rem;
-  font-weight: normal; }
+  font-size: 1.4rem; }
   .influencer-header__person-info {
     font-size: 1.8rem;
-    font-weight: 600; }
+    font-weight: bold; }
     .influencer-header__person-info .name::before {
       content: ', ';
       margin-left: -3px;
@@ -244,7 +241,7 @@
       content: ', '; }
 
 .influencer-header__bio {
-  font-weight: 500;
+  font-weight: bold;
   font-size: 1.4rem;
   line-height: 1.07;
   margin: 2em 0 1.75em; }
@@ -255,7 +252,6 @@
   .influencer-content__img-container {
     margin-bottom: 30px; }
   .influencer-content__img__text {
-    font-weight: normal;
     margin: 5px 0 10px; }
   .influencer-content__img__credit {
     font-size: 1rem;
@@ -318,7 +314,7 @@
     display: none; }
   .influencer__landing-link--desktop {
     display: block;
-    font-weight: 500;
+    font-weight: bold;
     color: white; }
     .influencer__landing-link--desktop::before {
       content: '\2190';
@@ -558,8 +554,6 @@
 
 .meta-header {
   margin-bottom: 10px; }
-  .meta-header__text {
-    font-weight: normal; }
   @media (min-width: 768px) {
     .meta-header__text {
       font-size: 1.6rem; } }

@@ -12,7 +12,6 @@
 
 .meta-header {
   margin-bottom: 10px;
-  &__text { font-weight: normal; }
   @media (min-width: 768px) {
     &__text { font-size: 1.6rem; }
   }
