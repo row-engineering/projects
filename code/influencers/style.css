@@ -279,6 +279,7 @@
 .influencer-content__question {
   font-size: 2.8rem;
   line-height: .95;
+  font-weight: bold;
   margin-bottom: 12px; }
 
 .influencer-content__answer,
