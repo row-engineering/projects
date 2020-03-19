@@ -28,9 +28,9 @@
 
 
 .post-content h4 > span {
-	font-family: Input Mono;
+	font-family: 'San Francisco Mono', 'Roboto Mono', 'Lucida Console', Courier, monospace;
 	font-style: normal;
-	font-weight: bold;
+	font-weight: normal;
 	font-size: 20px;
 	line-height: 32px;
 	text-align: center;
