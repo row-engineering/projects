@@ -18,16 +18,16 @@ Templates.landingPage = `
       <% template(Templates.socialShare, this.socialBtns) %>
       <div class="landing-footer__newsletter">
         <% template(Templates.metaHeader, {text: 'Get the Newsletter'}) %>
-        <form class="landing-footer__newsletter-form">
-          <div class="landing-footer__newsletter-form__field">
+        <form class="landing-footer__newsletter-form form">
+          <div class="landing-footer__newsletter-form__field form__field">
             <label for="name">Name</label>
             <input id="name" name="name" type="text" required onblur="if(this.value==''){this.style.background='transparent';}" onfocus="this.style.background='white'">
           </div>
-          <div class="landing-footer__newsletter-form__field">
+          <div class="landing-footer__newsletter-form__field form__field">
             <label for="email">Email</label>
             <input id="email" name="email" type="text" required onblur="if(this.value==''){this.style.background='transparent';}" onfocus="this.style.background='white'">
           </div>
-          <input class="landing-footer__newsletter-form__submit mti-button" type="submit" value="Sign Up">
+          <input class="landing-footer__newsletter-form__submit form__submit mti-button" type="submit" value="Sign Up">
         </form>
       </div>
     </footer>

@@ -84,41 +84,7 @@
 
   &-footer {
     padding: 40px 20px 20px;
-
     .footer-share { margin-bottom: 50px; }
-
-    &__newsletter-form {
-      &__field {
-        label {
-          @extend %meta;
-          text-transform: capitalize;
-          position: absolute;
-          font-size: 1.2rem;
-          line-height: 3rem;
-        }
-
-        input {
-          display: block;
-          width: 100%;
-          height: 3rem;
-          border: 0;
-          border-bottom: 1px solid $gray;
-          position: relative;
-          background: transparent;
-          z-index: 1;
-        }
-      }
-
-      &__submit.mti-button {
-        @extend %meta;
-        display: block;
-        background-color: $magenta;
-        font-size: 1.2rem;
-        width: 100%;
-        height: 2.5em;
-        margin-top: 20px;
-      }
-    }
   }
 
   @media (min-width: 768px) {

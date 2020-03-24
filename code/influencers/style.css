@@ -1,4 +1,4 @@
-.landing-index__item__country, .landing-footer__newsletter-form__field label, .landing-footer__newsletter-form__submit.mti-button, .influencer-nav__social .share-icon:first-child::after, .influencer-header__meta, .influencer-content__img__text, .influencer-content__count, .influencer-footer__meta-reporting {
+.landing-index__item__country, .influencer-nav__social .share-icon:first-child::after, .influencer-header__meta, .influencer-content__img__text, .influencer-content__count, .influencer-footer__meta-reporting {
   font-family: 'SFMono-Regular', 'Roboto Mono', 'Lucida Console', Monaco, Courier, monospace;
   text-transform: uppercase;
   letter-spacing: 1px; }
@@ -64,27 +64,6 @@
   padding: 40px 20px 20px; }
   .landing-footer .footer-share {
     margin-bottom: 50px; }
-  .landing-footer__newsletter-form__field label {
-    text-transform: capitalize;
-    position: absolute;
-    font-size: 1.2rem;
-    line-height: 3rem; }
-  .landing-footer__newsletter-form__field input {
-    display: block;
-    width: 100%;
-    height: 3rem;
-    border: 0;
-    border-bottom: 1px solid #CACACA;
-    position: relative;
-    background: transparent;
-    z-index: 1; }
-  .landing-footer__newsletter-form__submit.mti-button {
-    display: block;
-    background-color: #F21C82;
-    font-size: 1.2rem;
-    width: 100%;
-    height: 2.5em;
-    margin-top: 20px; }
 
 @media (min-width: 768px) {
   .landing-header {
