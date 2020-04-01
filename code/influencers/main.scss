@@ -24,9 +24,10 @@
 
 /***************** DEFAULT ARTICLE OVERRIDES *****************/
 
-html { --bright: #{$magenta}; }
-
-body { background-color: #F7FFFD; }
+html {
+  --bright: #{$magenta};
+  --body: #{$mintgreen};
+}
 
 main { margin-top: 60px; }
 

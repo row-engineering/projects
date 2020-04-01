@@ -97,7 +97,9 @@
       flex-direction: column; }
       .landing-footer__newsletter-form__submit.mti-button {
         width: 150px;
-        align-self: flex-end; } }
+        align-self: flex-end; }
+      .landing-footer__newsletter-form__feedback {
+        text-align: right; } }
 
 @media (min-width: 992px) {
   .landing-index__item__handle span {
@@ -545,10 +547,8 @@
 
 /***************** DEFAULT ARTICLE OVERRIDES *****************/
 html {
-  --bright: #F21C82; }
-
-body {
-  background-color: #F7FFFD; }
+  --bright: #F21C82;
+  --body: #F7FFFD; }
 
 main {
   margin-top: 60px; }
@@ -580,14 +580,15 @@ header.masthead {
       header.masthead .masthead-navigation__open .icon-diacritic {
         position: relative;
         display: block;
-        width: 50px;
         fill: none;
         stroke: var(--bright); }
         header.masthead .masthead-navigation__open .icon-diacritic--square {
-          height: 30px; }
+          height: 28px;
+          width: 35px;
+          margin: 0 0 0 auto; }
         header.masthead .masthead-navigation__open .icon-diacritic--wide {
           height: 20px;
-          right: 5px; }
+          width: 50px; }
       header.masthead .masthead-navigation__open:hover .icon-diacritic {
         fill: var(--bright); }
       header.masthead .masthead-navigation__open .icon-diacritic {

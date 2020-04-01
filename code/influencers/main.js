@@ -92,6 +92,9 @@ import '../../shared/utils/template'
       
       LazyLoad.observe()
       Sharing.customize()
+      
+      const newsletterForm = document.querySelector('.landing-footer__newsletter-form')
+      new NewsletterSignup(newsletterForm)
 
       if (redirect) history.pushState(null, 'Meet the Influencer', ' ')
     },
