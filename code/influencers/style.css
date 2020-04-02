@@ -107,7 +107,7 @@
 
 .influencer__landing-link {
   position: fixed;
-  top: 20px;
+  top: 15px;
   line-height: 20px;
   border-bottom: 0;
   z-index: 10; }
@@ -117,7 +117,6 @@
     color: white;
     font-size: 28px;
     position: relative;
-    top: 2px;
     left: 15px; }
 
 .influencer-nav {
@@ -564,8 +563,6 @@ header.masthead {
   width: 100vw;
   background: #F21C82;
   box-shadow: 0 0 3px 2px rgba(242, 28, 130, 0.3); }
-  header.masthead .masthead-content {
-    padding: 20px; }
   header.masthead .masthead-branding__logo svg {
     fill: white; }
   header.masthead .masthead-branding__tagline {
@@ -574,7 +571,8 @@ header.masthead {
     position: relative; }
     header.masthead .masthead-navigation__open {
       position: absolute;
-      top: -20px; }
+      top: -21px;
+      right: 0; }
       header.masthead .masthead-navigation__open .icon-burger {
         display: none; }
       header.masthead .masthead-navigation__open .icon-diacritic {
@@ -594,7 +592,10 @@ header.masthead {
       header.masthead .masthead-navigation__open .icon-diacritic {
         fill: white; }
         header.masthead .masthead-navigation__open .icon-diacritic--square {
-          height: 20px; }
+          height: 20px;
+          width: 25px; }
+        header.masthead .masthead-navigation__open .icon-diacritic--wide {
+          height: 16px; }
       header.masthead .masthead-navigation__open:hover .icon-diacritic {
         fill: white;
         opacity: .6; }
