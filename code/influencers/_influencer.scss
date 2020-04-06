@@ -153,8 +153,8 @@
     &__bio {
       font-weight: bold;
       font-size: 1.4rem;
-      line-height: 1.07;
-      margin: 2em 0 1.75em;
+      line-height: 1.22;
+      margin: 30px 0;
     }
   }
 
@@ -165,33 +165,33 @@
 
       &-container { margin-bottom: 30px;}
 
-      &__text {
-        @extend %meta;
-        margin: 5px 0 10px;
-      }
+      &__text { margin: 5px 0 10px; }
       
       &__credit {
+        @extend %meta;
         font-size: 1rem;
         text-align: right;
         color: #555;
       }
   
       &__caption {
+        font-family: 'Moderat', sans-serif;
         font-size: 1.2rem;
         line-height: 1.4;
         text-transform: none;
         margin-top: 10px;
   
         &-likes {
+          @extend %meta;
           color: $magenta;
-          text-transform: uppercase;
   
           &:not(:empty) {
-            &::before {
-              content: '\2764';
+            &::before,
+            &::after {
               margin-right: 8px;
             }
-            &::after { content: ' LIKES -'; }
+            &::before { content: '\2764'; }
+            &::after { content: ' LIKES'; }
           }
         }
       }
@@ -326,7 +326,8 @@
 
       &__bio {
         font-size: 1.6rem;
-        margin: 2rem 0;
+        line-height: 1.3;
+        margin: 20px 0 40px;
       }
     }
 
