@@ -1,4 +1,4 @@
-.landing-index__item__country, .influencer-nav__social .share-icon:first-child::after, .influencer-header__meta, .influencer-content__img__text, .influencer-content__count, .influencer-footer__meta-reporting {
+.landing-index__item__country, .influencer-nav__social .share-icon:first-child::after, .influencer-header__meta, .influencer-content__img__credit, .influencer-content__img__caption-likes, .influencer-content__count, .influencer-footer__meta-reporting {
   font-family: 'SFMono-Regular', 'Roboto Mono', 'Lucida Console', Monaco, Courier, monospace;
   text-transform: uppercase;
   letter-spacing: 1px; }
@@ -20,7 +20,6 @@
     font-family: 'GT Sectra', serif;
     font-size: 1.4rem;
     line-height: 1.2; }
-
 .landing-index {
   display: flex;
   flex-wrap: wrap; }
@@ -59,12 +58,10 @@
     .landing-index__item__handle {
       font-size: 1.2rem;
       font-weight: bold; }
-
 .landing-footer {
   padding: 40px 20px 20px; }
   .landing-footer .footer-share {
     margin-bottom: 50px; }
-
 @media (min-width: 768px) {
   .landing-header {
     padding: 30px; }
@@ -100,7 +97,6 @@
         align-self: flex-end; }
       .landing-footer__newsletter-form__feedback {
         text-align: right; } }
-
 @media (min-width: 992px) {
   .landing-index__item__handle span {
     font-size: 2rem; } }
@@ -118,7 +114,6 @@
     font-size: 28px;
     position: relative;
     left: 15px; }
-
 .influencer-nav {
   display: inline-flex;
   flex-wrap: nowrap;
@@ -130,11 +125,9 @@
     border-bottom: 1px solid #F21C82; }
   .influencer-nav__section {
     display: flex; }
-  .influencer-nav__list-item,
-  .influencer-nav__social .share-icon {
+  .influencer-nav__list-item, .influencer-nav__social .share-icon {
     margin-right: 15px; }
-  .influencer-nav__list-item__img,
-  .influencer-nav__social .share-icon {
+  .influencer-nav__list-item__img, .influencer-nav__social .share-icon {
     height: 60px;
     width: 60px;
     border-radius: 50%; }
@@ -189,16 +182,13 @@
         fill: white;
         height: 30px;
         width: 30px; }
-
 .influencer-main {
   margin: 24px 15px; }
   .influencer-main__column.column--image {
     display: none; }
-
 .influencer-header__person, .influencer-header__meta {
   color: #F21C82;
   line-height: 1.5; }
-
 .influencer-header__person {
   font-size: 1.4rem; }
   .influencer-header__person-info {
@@ -210,7 +200,6 @@
       font-size: 1.4rem; }
     .influencer-header__person-info .age:not(:empty)::before {
       content: ', '; }
-
 .influencer-header__meta {
   font-size: 1rem; }
   .influencer-header__meta-followers {
@@ -219,13 +208,11 @@
     display: block; }
     .influencer-header__meta-location .city + .country:not(:empty)::before {
       content: ', '; }
-
 .influencer-header__bio {
   font-weight: bold;
   font-size: 1.4rem;
-  line-height: 1.07;
-  margin: 2em 0 1.75em; }
-
+  line-height: 1.22;
+  margin: 30px 0; }
 .influencer-content__img {
   margin: 0 -15px;
   border: 1px solid #F21C82; }
@@ -238,41 +225,36 @@
     text-align: right;
     color: #555; }
   .influencer-content__img__caption {
+    font-family: 'Moderat', sans-serif;
     font-size: 1.2rem;
     line-height: 1.4;
     text-transform: none;
     margin-top: 10px; }
     .influencer-content__img__caption-likes {
-      color: #F21C82;
-      text-transform: uppercase; }
-      .influencer-content__img__caption-likes:not(:empty)::before {
-        content: '\2764';
+      color: #F21C82; }
+      .influencer-content__img__caption-likes:not(:empty)::before, .influencer-content__img__caption-likes:not(:empty)::after {
         margin-right: 8px; }
+      .influencer-content__img__caption-likes:not(:empty)::before {
+        content: '\2764'; }
       .influencer-content__img__caption-likes:not(:empty)::after {
-        content: ' LIKES -'; }
-
+        content: ' LIKES'; }
 .influencer-content__count {
   font-size: 1.2rem;
   letter-spacing: 1.5px;
   margin-bottom: .5em; }
-
 .influencer-content__question {
   font-size: 2.8rem;
   line-height: .95;
   font-weight: bold;
   margin-bottom: 12px; }
-
-.influencer-content__answer,
-.influencer-content__answer p {
+.influencer-content__answer, .influencer-content__answer p {
   font-family: 'GT Sectra', 'Palatino', 'Times New Roman', serif;
   font-size: 1.8rem;
   line-height: 1.25; }
-
 .influencer-content__answer {
   margin-bottom: 3rem; }
   .influencer-content__answer p {
     margin-bottom: 2rem; }
-
 .influencer-footer {
   margin-top: 40px; }
   .influencer-footer__meta-profile {
@@ -287,7 +269,6 @@
     margin: 15px 0 30px; }
     .influencer-footer__meta-reporting__contribs::before {
       content: '\2022'; }
-
 @media (min-width: 768px) {
   .influencer.mti {
     padding: 0 20px; }
@@ -303,11 +284,9 @@
   .influencer-nav {
     padding: 20px 0;
     margin: 0 -20px; }
-    .influencer-nav__list-item,
-    .influencer-nav__social .share-icon {
+    .influencer-nav__list-item, .influencer-nav__social .share-icon {
       margin-right: 25px; }
-    .influencer-nav__list-item__img,
-    .influencer-nav__social .share-icon {
+    .influencer-nav__list-item__img, .influencer-nav__social .share-icon {
       height: 75px;
       width: 75px; }
     .influencer-nav__list {
@@ -338,7 +317,8 @@
       font-size: 2rem; }
   .influencer-header__bio {
     font-size: 1.6rem;
-    margin: 2rem 0; }
+    line-height: 1.3;
+    margin: 20px 0 40px; }
   .influencer-content__img {
     margin: 0; }
   .influencer-content__question {
@@ -350,7 +330,6 @@
     font-size: 1.6rem; }
   .influencer-footer__meta-reporting {
     margin: 20px 0 40px; } }
-
 @media (min-width: 992px) {
   .influencer-main {
     display: flex;
@@ -382,7 +361,6 @@
     .column--image .influencer-content__img img {
       height: 360px;
       width: auto; } }
-
 @media (min-width: 1200px) {
   .influencer.mti {
     display: flex;
@@ -440,86 +418,55 @@
       left: 5%;
       transform: scale(0.9);
       opacity: 0.6;
-      -webkit-animation: moveclouds 3s linear 1s, sideWays .6s ease-in-out infinite alternate;
-              animation: moveclouds 3s linear 1s, sideWays .6s ease-in-out infinite alternate; }
+      animation: moveclouds 3s linear 1s, sideWays .6s ease-in-out infinite alternate; }
     .hearts.animate .hearts__swell:nth-child(2) {
       left: 17%;
       opacity: 0.8;
-      -webkit-animation: moveclouds 2.3s linear 1s, swayWays 1.6s ease-in-out infinite alternate;
-              animation: moveclouds 2.3s linear 1s, swayWays 1.6s ease-in-out infinite alternate; }
+      animation: moveclouds 2.3s linear 1s, swayWays 1.6s ease-in-out infinite alternate; }
     .hearts.animate .hearts__swell:nth-child(3) {
       left: 25%;
       transform: scale(0.6);
       opacity: 0.9;
-      -webkit-animation: moveclouds 3.6s linear 1s, sideWays 1s ease-in-out infinite alternate;
-              animation: moveclouds 3.6s linear 1s, sideWays 1s ease-in-out infinite alternate; }
+      animation: moveclouds 3.6s linear 1s, sideWays 1s ease-in-out infinite alternate; }
     .hearts.animate .hearts__swell:nth-child(4) {
       left: 33%;
       opacity: 1;
-      -webkit-animation: moveclouds 3s linear 1s, swayWays 2.7s ease-in-out infinite alternate;
-              animation: moveclouds 3s linear 1s, swayWays 2.7s ease-in-out infinite alternate; }
+      animation: moveclouds 3s linear 1s, swayWays 2.7s ease-in-out infinite alternate; }
     .hearts.animate .hearts__swell:nth-child(5) {
       left: 42%;
       transform: scale(0.85);
       opacity: 0.7;
-      -webkit-animation: moveclouds 2.5s linear 1s, sideWays .8s ease-in-out infinite alternate;
-              animation: moveclouds 2.5s linear 1s, sideWays .8s ease-in-out infinite alternate; }
+      animation: moveclouds 2.5s linear 1s, sideWays .8s ease-in-out infinite alternate; }
     .hearts.animate .hearts__swell:nth-child(6) {
       left: 55%;
       transform: scale(0.8);
       opacity: 0.8;
-      -webkit-animation: moveclouds 3s linear 1s, sideWays .6s ease-in-out infinite alternate;
-              animation: moveclouds 3s linear 1s, sideWays .6s ease-in-out infinite alternate; }
+      animation: moveclouds 3s linear 1s, sideWays .6s ease-in-out infinite alternate; }
     .hearts.animate .hearts__swell:nth-child(7) {
       left: 61%;
       opacity: 0.7;
-      -webkit-animation: moveclouds 2.8s .5s linear, swayWays .7s ease-in-out infinite alternate;
-              animation: moveclouds 2.8s .5s linear, swayWays .7s ease-in-out infinite alternate; }
+      animation: moveclouds 2.8s .5s linear, swayWays .7s ease-in-out infinite alternate; }
     .hearts.animate .hearts__swell:nth-child(8) {
       left: 72%;
       transform: scale(0.75);
       opacity: 0.9;
-      -webkit-animation: moveclouds 2.7s .5s linear, sideWays 0s ease-in-out infinite alternate;
-              animation: moveclouds 2.7s .5s linear, sideWays 0s ease-in-out infinite alternate; }
+      animation: moveclouds 2.7s .5s linear, sideWays 0s ease-in-out infinite alternate; }
     .hearts.animate .hearts__swell:nth-child(9) {
       left: 88%;
       transform: scale(0.8);
       opacity: 0.3;
-      -webkit-animation: moveclouds 2s linear 1s, sideWays .3s ease-in-out infinite alternate;
-              animation: moveclouds 2s linear 1s, sideWays .3s ease-in-out infinite alternate; }
-
-@-webkit-keyframes moveclouds {
-  0% {
-    top: 100vh; }
-  100% {
-    top: -500px; } }
+      animation: moveclouds 2s linear 1s, sideWays .3s ease-in-out infinite alternate; }
 
 @keyframes moveclouds {
   0% {
     top: 100vh; }
   100% {
     top: -500px; } }
-
-@-webkit-keyframes sideWays {
-  0% {
-    margin-left: 0px; }
-  100% {
-    margin-left: 50px; } }
-
 @keyframes sideWays {
   0% {
     margin-left: 0px; }
   100% {
     margin-left: 50px; } }
-
-@-webkit-keyframes swayWays {
-  0% {
-    transform: rotate(12deg); }
-  33% {
-    transform: rotate(-2deg); }
-  100% {
-    transform: rotate(0deg); } }
-
 @keyframes swayWays {
   0% {
     transform: rotate(12deg); }
@@ -527,7 +474,6 @@
     transform: rotate(-2deg); }
   100% {
     transform: rotate(0deg); } }
-
 .mti {
   padding: 0 5px;
   max-width: 1400px;
