@@ -168,11 +168,10 @@ Templates.influencerImage = `
   <figure class="influencer-content__img-container image unloaded preload">
     <div class="influencer-content__img image__container">
       <div class="image__wrapper">
-        <%= var websafeCaption = this.caption.replace(/<[^>]*>?/gm, ''); %>
         <img
           src="<% this['preload-image-url'] %>"
           data-src="<% this['image-url'] %>"
-          alt="<% websafeCaption %>"
+          alt="<% this.caption %>"
         />
       </div>
     </div>
