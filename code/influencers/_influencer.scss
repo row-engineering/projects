@@ -1,16 +1,15 @@
 .influencer {
   &__landing-link {
     position: fixed;
-    top: 15px;
-    line-height: 20px;
+    top: 14px;
+    left: 20px;
+    line-height: 40px;
     border-bottom: 0;
     z-index: 10;
     &--desktop { display: none; }
     &--mobile {
       color: white;
       font-size: 28px;
-      position: relative;
-      left: 15px;
     }
   }
 
@@ -193,6 +192,11 @@
             &::before { content: '\2764'; }
             &::after { content: ' LIKES'; }
           }
+        }
+
+        a {
+          color: $magenta;
+          border-bottom: none;
         }
       }
     }
