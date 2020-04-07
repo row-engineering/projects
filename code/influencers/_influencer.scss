@@ -193,6 +193,11 @@
             &::after { content: ' LIKES'; }
           }
         }
+
+        a {
+          color: $magenta;
+          border-bottom: none;
+        }
       }
     }
 

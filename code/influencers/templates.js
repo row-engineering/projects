@@ -167,11 +167,12 @@ Templates.influencersList = `
 Templates.influencerImage = `
   <figure class="influencer-content__img-container image unloaded preload">
     <div class="influencer-content__img image__container">
+      <%= var altCaption = this.caption.substring(0,200); %>
       <div class="image__wrapper">
         <img
           src="<% this['preload-image-url'] %>"
           data-src="<% this['image-url'] %>"
-          alt="<% this.caption %>"
+          alt="<% altCaption %>"
         />
       </div>
     </div>

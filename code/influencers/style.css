@@ -264,6 +264,9 @@
         content: '\2764'; }
       .influencer-content__img__caption-likes:not(:empty)::after {
         content: ' LIKES'; }
+    .influencer-content__img__caption a {
+      color: #F21C82;
+      border-bottom: none; }
 
 .influencer-content__count {
   font-size: 1.2rem;
