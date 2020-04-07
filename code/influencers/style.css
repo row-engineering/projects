@@ -24,7 +24,9 @@
   display: flex;
   flex-wrap: wrap; }
   .landing-index__item {
-    flex: 0 0 calc(50% - 3px);
+    flex-grow: 0;
+    flex-shrink: 0;
+    flex-basis: calc(50% - 3px);
     position: relative;
     margin: 0 5px 5px 0;
     border-bottom: 0; }
@@ -74,7 +76,7 @@
       max-width: 300px;
       margin: 0 auto; }
   .landing-index__item {
-    flex: 0 0 calc(25% - 4px); }
+    flex-basis: calc(25% - 4px); }
     .landing-index__item:nth-child(even) {
       margin-right: 5px; }
     .landing-index__item:nth-child(4n + 4) {
