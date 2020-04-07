@@ -251,13 +251,15 @@
     text-align: right;
     color: #555; }
   .influencer-content__img__caption {
+    color: #555;
     font-family: 'Moderat', sans-serif;
-    font-size: 1.2rem;
-    line-height: 1.4;
+    font-size: 1.3rem;
+    line-height: 1.5;
     text-transform: none;
     margin-top: 10px; }
     .influencer-content__img__caption-likes {
-      color: #F21C82; }
+      color: #F21C82;
+      font-size: 1.2rem; }
       .influencer-content__img__caption-likes:not(:empty)::before, .influencer-content__img__caption-likes:not(:empty)::after {
         margin-right: 8px; }
       .influencer-content__img__caption-likes:not(:empty)::before {

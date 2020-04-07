@@ -174,15 +174,17 @@
       }
   
       &__caption {
+        color: #555;
         font-family: 'Moderat', sans-serif;
-        font-size: 1.2rem;
-        line-height: 1.4;
+        font-size: 1.3rem;
+        line-height: 1.5;
         text-transform: none;
         margin-top: 10px;
   
         &-likes {
           @extend %meta;
           color: $magenta;
+          font-size: 1.2rem;
   
           &:not(:empty) {
             &::before,
