@@ -58,25 +58,13 @@ header.masthead {
 
         .icon-diacritic {
           fill: white;
+          &--square { width: 27px; }
           &--wide { height: 16px; }
         }
 
         &:hover .icon-diacritic {
           fill: white;
           opacity: .6;
-        }
-      }
-    }
-  }
-
-  @media (max-width: 400px) {
-    .masthead {
-      &-content { padding: 20px 10px; }
-      &-navigation__open {
-        .icon-diacritic--wide {
-          height: 15px;
-          right: 0;
-          bottom: 2px;
         }
       }
     }
