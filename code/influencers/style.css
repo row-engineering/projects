@@ -583,38 +583,40 @@ header.masthead {
   width: 100vw;
   background: #F21C82;
   box-shadow: 0 0 3px 2px rgba(242, 28, 130, 0.3); }
+  header.masthead .masthead-content {
+    padding: 10px 0; }
   header.masthead .masthead-branding__logo svg {
     fill: white; }
   header.masthead .masthead-branding__tagline {
     display: none; }
-  header.masthead .masthead-navigation {
-    position: relative; }
-    header.masthead .masthead-navigation__open {
-      position: absolute;
-      top: -21px;
-      right: 0; }
-      header.masthead .masthead-navigation__open .icon-burger {
-        display: none; }
-      header.masthead .masthead-navigation__open .icon-diacritic {
-        position: relative;
-        display: block;
-        fill: none;
-        stroke: var(--bright); }
-        header.masthead .masthead-navigation__open .icon-diacritic--square {
-          height: 25px;
-          width: 32px;
-          margin: 0 0 0 auto; }
-        header.masthead .masthead-navigation__open .icon-diacritic--wide {
-          height: 20px;
-          width: 50px; }
-      header.masthead .masthead-navigation__open:hover .icon-diacritic {
-        fill: var(--bright); }
-      header.masthead .masthead-navigation__open .icon-diacritic {
-        fill: white; }
-        header.masthead .masthead-navigation__open .icon-diacritic--square {
-          width: 27px; }
-        header.masthead .masthead-navigation__open .icon-diacritic--wide {
-          height: 16px; }
-      header.masthead .masthead-navigation__open:hover .icon-diacritic {
-        fill: white;
-        opacity: .6; }
+  header.masthead .masthead-navigation__open {
+    top: 0; }
+    header.masthead .masthead-navigation__open .icon-burger {
+      display: none; }
+    header.masthead .masthead-navigation__open .icon-diacritic {
+      position: relative;
+      display: block;
+      fill: none;
+      stroke: var(--bright); }
+      header.masthead .masthead-navigation__open .icon-diacritic--square {
+        height: 25px;
+        width: 32px;
+        right: 6px;
+        margin: 0 0 0 auto; }
+      header.masthead .masthead-navigation__open .icon-diacritic--wide {
+        height: 20px;
+        width: 40px;
+        right: -4px; }
+    header.masthead .masthead-navigation__open:hover .icon-diacritic {
+      fill: var(--bright); }
+    header.masthead .masthead-navigation__open .icon-diacritic {
+      fill: white; }
+      header.masthead .masthead-navigation__open .icon-diacritic--wide {
+        height: 16px;
+        right: -2px; }
+      header.masthead .masthead-navigation__open .icon-diacritic--square {
+        width: 27px;
+        right: 12px; }
+    header.masthead .masthead-navigation__open:hover .icon-diacritic {
+      fill: white;
+      opacity: .6; }
