@@ -255,7 +255,7 @@
     }
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: $tablet) {
     &.mti { padding: 0 20px; }
 
     &__landing-link {
@@ -354,7 +354,7 @@
     }
   }
 
-  @media (min-width: 992px) {
+  @media (min-width: $desktop) {
     &-main {
       display: flex;
       justify-content: space-between;
@@ -397,7 +397,7 @@
     }
   }
 
-  @media (min-width: 1200px) {
+  @media (min-width: $xlarge) {
     &.mti {
       display: flex;
       flex-direction: column;

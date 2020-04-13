@@ -1,3 +1,22 @@
+/* stylelint-disable declaration-block-no-duplicate-properties */
+/*--------------------------------------------------------------
+# Colors
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Palettes
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Fonts
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Breakpoints
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Sizes
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Etc.
+--------------------------------------------------------------*/
 /*--------------------------------------------------------------
 # Images
 --------------------------------------------------------------*/
@@ -7,6 +26,17 @@
 /*--------------------------------------------------------------
 # Article Layout
 --------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Masthead
+--------------------------------------------------------------*/
+/*
+* Masthead State 1:
+* tagline, centered logo, hamburger icon
+*/
+/*
+* Masthead State 2:
+* left-aligned logo, no tagline, diacritic icon
+*/
 /*--------------------------------------------------------------
 # Etc
 --------------------------------------------------------------*/
@@ -575,46 +605,66 @@ main {
 .progress-bar {
   display: none; }
 
-header.masthead {
+.masthead {
+  background: var(--body);
   position: fixed;
+  height: auto;
   top: 0;
   margin-top: 0;
-  height: 70px;
-  width: 100vw;
+  transition: top 1s cubic-bezier(0.19, 1, 0.22, 1) 250ms;
   background: #F21C82;
+  height: 65px;
   box-shadow: 0 0 3px 2px rgba(242, 28, 130, 0.3); }
-  header.masthead .masthead-branding__logo svg {
-    fill: white; }
-  header.masthead .masthead-branding__tagline {
+  .masthead-content {
+    height: 65px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--bright); }
+  .masthead-placeholder, .masthead-branding__tagline {
     display: none; }
-  header.masthead .masthead-navigation {
-    position: relative; }
-    header.masthead .masthead-navigation__open {
-      position: absolute;
-      top: -21px;
-      right: 0; }
-      header.masthead .masthead-navigation__open .icon-burger {
-        display: none; }
-      header.masthead .masthead-navigation__open .icon-diacritic {
-        position: relative;
-        display: block;
-        fill: none;
-        stroke: var(--bright); }
-        header.masthead .masthead-navigation__open .icon-diacritic--square {
-          height: 25px;
-          width: 32px;
-          margin: 0 0 0 auto; }
-        header.masthead .masthead-navigation__open .icon-diacritic--wide {
-          height: 20px;
-          width: 50px; }
-      header.masthead .masthead-navigation__open:hover .icon-diacritic {
-        fill: var(--bright); }
-      header.masthead .masthead-navigation__open .icon-diacritic {
-        fill: white; }
-        header.masthead .masthead-navigation__open .icon-diacritic--square {
-          width: 27px; }
-        header.masthead .masthead-navigation__open .icon-diacritic--wide {
-          height: 16px; }
-      header.masthead .masthead-navigation__open:hover .icon-diacritic {
-        fill: white;
-        opacity: .6; }
+  .masthead-navigation__open {
+    top: 0;
+    right: -5px; }
+    .masthead-navigation__open .icon-burger {
+      display: none; }
+    .masthead-navigation__open .icon-diacritic {
+      position: relative;
+      display: block;
+      fill: none;
+      stroke: var(--bright); }
+      .masthead-navigation__open .icon-diacritic--square {
+        height: 25px;
+        width: 32px;
+        right: 6px;
+        margin: 0 0 0 auto; }
+      .masthead-navigation__open .icon-diacritic--wide {
+        height: 20px;
+        width: 40px;
+        right: -4px; }
+    .masthead-navigation__open:hover .icon-diacritic {
+      fill: var(--bright); }
+  @media (min-width: 768px) {
+    .masthead-placeholder {
+      display: block; } }
+  .masthead .masthead-content {
+    padding: 10px 0; }
+  .masthead .masthead-placeholder {
+    display: block; }
+  .masthead .masthead-branding__logo svg {
+    fill: white; }
+  .masthead .masthead-branding__tagline {
+    display: none; }
+  .masthead .masthead-navigation__open {
+    top: 0; }
+    .masthead .masthead-navigation__open .icon-diacritic {
+      fill: white; }
+      .masthead .masthead-navigation__open .icon-diacritic--wide {
+        height: 16px;
+        right: -2px; }
+      .masthead .masthead-navigation__open .icon-diacritic--square {
+        width: 27px;
+        right: 12px; }
+    .masthead .masthead-navigation__open:hover .icon-diacritic {
+      fill: white;
+      opacity: .6; }
+
+/* stylelint-enable */

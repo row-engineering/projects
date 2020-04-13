@@ -89,7 +89,7 @@
     .footer-share { margin-bottom: 50px; }
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: $tablet) {
     &-header {
       padding: 30px;
       &__headline { font-size: 3.2rem; }
@@ -134,7 +134,7 @@
     }
   }
 
-  @media (min-width: 992px) {
+  @media (min-width: $desktop) {
     &-index__item {
       &__handle span { font-size: 2rem; }
     }
