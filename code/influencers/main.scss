@@ -32,14 +32,13 @@ html {
   --body: #{$mintgreen};
 }
 
-main { margin-top: 70px; }
+.page--article main { margin-top: 65px; }
 
 .progress-bar { display: none; }
 
 .masthead {
   @include masthead-state-2;
   background: $magenta;
-  height: 65px;
   box-shadow: 0 0 3px 2px rgba(242, 28, 130, 0.3);
 
   .masthead {

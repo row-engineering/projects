@@ -599,21 +599,20 @@ html {
   --bright: #F21C82;
   --body: #F7FFFD; }
 
-main {
-  margin-top: 70px; }
+.page--article main {
+  margin-top: 65px; }
 
 .progress-bar {
   display: none; }
 
 .masthead {
-  background: var(--body);
   position: fixed;
-  height: auto;
+  height: 65px;
   top: 0;
   margin-top: 0;
+  background: var(--body);
   transition: top 1s cubic-bezier(0.19, 1, 0.22, 1) 250ms;
   background: #F21C82;
-  height: 65px;
   box-shadow: 0 0 3px 2px rgba(242, 28, 130, 0.3); }
   .masthead-content {
     height: 65px;
@@ -644,6 +643,7 @@ main {
       fill: var(--bright); }
   @media (min-width: 768px) {
     .masthead-placeholder {
+      width: 50px;
       display: block; } }
   .masthead .masthead-content {
     padding: 10px 0; }
