@@ -6,8 +6,8 @@ Templates.landingPage = `
   <article class="landing mti">
     <header class="landing-header">
       <h1 class="landing-header__headline">Meet the Influencer</h1>
-      <div class="landing-header__byline">By <span>Andrew Deck</span></div>
-      <div class="landing-header__dek">Lorem blah blah like heart-eyes crying face foodie keto do you even lift, bro?</div>
+      <div class="landing-header__byline">By <a href="/author/andrew/" title="Posts by Andrew Deck" class="author url fn" rel="author">Andrew Deck</a></div>
+      <div class="landing-header__dek">We asked eight social media personalities from around the world to speak on being part of the global industry of influence.</div>
     </header>
     <section class="landing-index">
       <%= for (var i = 0, l = this.influencers.length; i < l; i++) { %>

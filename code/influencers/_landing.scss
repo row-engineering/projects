@@ -14,7 +14,10 @@
     &__byline {
       font-size: 1rem;
       margin: 1em 0;
-      span { text-transform: uppercase; }
+      a {
+        text-transform: uppercase;
+        border-bottom: 0;
+      }
     }
 
     &__dek {
@@ -96,7 +99,7 @@
       &__byline { font-size: 1.2rem; }
       &__dek {
         font-size: 1.8rem;
-        max-width: 300px;
+        max-width: 500px;
         margin: 0 auto;
       }
     }

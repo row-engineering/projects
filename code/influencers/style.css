@@ -56,8 +56,9 @@
   .landing-header__byline {
     font-size: 1rem;
     margin: 1em 0; }
-    .landing-header__byline span {
-      text-transform: uppercase; }
+    .landing-header__byline a {
+      text-transform: uppercase;
+      border-bottom: 0; }
   .landing-header__dek {
     font-family: 'GT Sectra', serif;
     font-size: 1.4rem;
@@ -118,7 +119,7 @@
       font-size: 1.2rem; }
     .landing-header__dek {
       font-size: 1.8rem;
-      max-width: 300px;
+      max-width: 500px;
       margin: 0 auto; }
   .landing-index__item {
     flex-basis: calc(25% - 4px); }
