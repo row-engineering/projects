@@ -429,10 +429,17 @@
         width: 288px; }
     .column--image .influencer-content__img__text {
       display: table-row; }
-    .column--image .influencer-content__img .image__wrapper,
-    .column--image .influencer-content__img img {
+    .column--image .influencer-content__img .image__wrapper {
+      position: relative;
       height: 360px;
-      width: auto; } }
+      width: 360px; }
+      .column--image .influencer-content__img .image__wrapper img {
+        height: 360px;
+        width: auto;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%); } }
 
 @media (min-width: 1200px) {
   .influencer.mti {
@@ -608,7 +615,7 @@ html {
 
 .masthead {
   position: fixed;
-  height: 65px;
+  height: var(--header-height-2);
   top: 0;
   margin-top: 0;
   background: var(--body);
@@ -619,7 +626,7 @@ html {
     height: 65px;
     padding: 20px 0;
     border-bottom: 1px solid var(--bright); }
-  .masthead-placeholder, .masthead-branding__tagline {
+  .masthead-menu, .masthead-branding__tagline {
     display: none; }
   .masthead-navigation__open {
     top: 0;
@@ -643,9 +650,8 @@ html {
     .masthead-navigation__open:hover .icon-diacritic {
       fill: var(--bright); }
   @media (min-width: 768px) {
-    .masthead-placeholder {
-      width: 50px;
-      display: block; } }
+    .masthead-branding {
+      margin: 0 auto; } }
   .masthead .masthead-content {
     padding: 10px 0; }
   .masthead .masthead-placeholder {
