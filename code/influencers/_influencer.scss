@@ -431,13 +431,18 @@
     }
 
     .column--image &-content__img {
+      max-width: 420px;
+      
       &-container {
         &.unloaded .image__wrapper { width: 336px; }
       }
 
-      .image__wrapper,
-      img {
+      .image__wrapper {
         height: 420px;
+        width: 420px;
+        img {
+          height: 420px;
+        }
       }
     }
   }

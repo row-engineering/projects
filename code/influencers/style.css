@@ -459,11 +459,15 @@
         width: 420px; }
       .influencer-main__column.column--primary {
         margin-left: 0; }
-  .column--image .influencer-content__img-container.unloaded .image__wrapper {
-    width: 336px; }
-  .column--image .influencer-content__img .image__wrapper,
-  .column--image .influencer-content__img img {
-    height: 420px; } }
+  .column--image .influencer-content__img {
+    max-width: 420px; }
+    .column--image .influencer-content__img-container.unloaded .image__wrapper {
+      width: 336px; }
+    .column--image .influencer-content__img .image__wrapper {
+      height: 420px;
+      width: 420px; }
+      .column--image .influencer-content__img .image__wrapper img {
+        height: 420px; } }
 
 /* adapted from https://codepen.io/lisafolkerson/pen/BjRoJO */
 .hearts.animate {
