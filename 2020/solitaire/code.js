@@ -2,9 +2,19 @@ var Solitaire = {
 
 	init: function() {
 		console.log('Solitaire');
-		this.particles = [];
+		this.cards = [];
 		this.buildStage();
 		this.addEvents(this.canvas );
+
+		this.isMobile = (Math.max(document.documentElement.clientWidth, window.innerWidth || 0) < 768) ? true : false
+		this.is2G = false;
+		var connection = navigator.connection || false;
+		if (connection) {
+			if (connection.effectiveType.indexOf('2g') > -1 ) {
+				this.is2G = true;
+			}
+		}
+
 		requestAnimationFrame( this.animate );
 		this.run();
 	},
@@ -31,9 +41,9 @@ var Solitaire = {
 	},
 
 	animate: function () {
-		var i = 0, l = Solitaire.particles.length;
+		var i = 0, l = Solitaire.cards.length;
 		while ( i < l ) {
-			Solitaire.particles[ i ].update() ? i ++ : l --;
+			Solitaire.cards[ i ].update() ? i ++ : l --;
 		}
 		requestAnimationFrame( Solitaire.animate );
 	},
@@ -124,20 +134,28 @@ var Solitaire = {
 			'24-01-58-45-771',
 			'24-01-59-01-470',
 			'24-02-03-18-877',
-		];
-		if (Math.max(document.documentElement.clientWidth, window.innerWidth || 0) < 768) {
-			imgs.length = 12;
+		].sort(function() {
+			return .5 - Math.random();
+		});
+
+		imgs.length = 14;
+		if (this.isMobile) {
+			imgs.length = 8;
 		}
+		if (this.is2G) {
+			imgs.length = 6;
+		}
+
 		image.src = '/wp-content/projects/2020/solitaire/cards/' + imgs[ Math.floor(Math.random() * imgs.length) ] + '.png';
 		return image;
 	},
 
 	throwCard: function ( x, y ) {
-		var particle = new this.particle( x, y, Math.floor( Math.random() * 6 - 3 ) * 2, - Math.random() * 16 );
-		this.particles.push( particle );
+		var card = new this.card( x, y, Math.floor( Math.random() * 6 - 3 ) * 2, - Math.random() * 16 );
+		this.cards.push( card );
 	},
 
-	particle: function ( x, y, sx, sy ) {
+	card: function ( x, y, sx, sy ) {
 
 		if ( sx === 0 ) sx = 2;
 		var cx = 0;
@@ -154,18 +172,18 @@ var Solitaire = {
 		this.update = function () {
 			x += sx;
 			y += sy;
-	
+
 			if ( x < ( - cwidthhalf ) || x > ( canvas.width + cwidth ) ) {
-				var index = self.particles.indexOf( this );
-				Solitaire.particles.splice( index, 1 );
+				var index = self.cards.indexOf( this );
+				Solitaire.cards.splice( index, 1 );
 				return false;
 			}
-	
+
 			if ( y > canvas.height - cheight/3) {
 				y = canvas.height - cheight/3;
 				sy = - sy * 0.85;
 			}
-	
+
 			sy += 0.98;
 			var context = self.canvas.getContext( '2d' );
 			context.drawImage( image, cx, cy, cwidth, cheight, Math.floor( x), Math.floor( y  ), cwidth/3, cheight/3 );
