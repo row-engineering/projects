@@ -1,0 +1,109 @@
+import ajax from '../../shared/utils/ajax'
+
+(function() {
+  const SOTD = {
+    loadData(container) {
+      this.container = document.getElementById(container)
+
+      const statData = '/wp-content/projects/data/daily-stat/index.json'
+      ajax(statData, this.parse.bind(this))
+    },
+
+    parse(data) {
+      this.stats = false
+
+      try {
+        this.stats = this.tidyStats(JSON.parse(data))
+      } catch(e) {
+        console.log('failed to parse Stat of the Day data')
+      }
+
+      if (this.stats) {
+        this.init()
+      }
+    },
+
+    init() {
+      this.output()
+      this.addListeners()
+
+      this.idx = 0
+      this.total = this.stats.length
+      this.statCaro = document.querySelector('.sotd-stats')
+      this.statDeets = document.querySelector('.sotd-details')
+      this.statNav = document.querySelector('.sotd-nav__list')
+    },
+
+    tidyStats(stats) {
+      return stats.filter(stat => {
+        return stat.stat !== '' && stat.desc !== '' && stat.expl !== ''
+      })
+    },
+
+    output() {
+      let statsList = ''
+      let deetsList = ''
+      let statNav   = ''
+
+      this.stats.forEach((stat, idx) => {
+        const source = stat.source ? `(<a href="${stat.source}" target="_blank">source</a>)` : ''
+        const statFont = stat.stat.length < 5 ? 'lg' : (stat.stat.length < 10 ? 'md' : 'sm')
+        statsList += `<li class="sotd-stats__item sotd-stats__item--${statFont}">${stat.stat}</li>`
+        deetsList += `
+          <li class="sotd-details__item ${idx === 0 ? 'sotd-details__item--active' : ''}" data-idx="${idx}">
+            <div class="sotd-details__item__desc">${stat.desc}</div>
+            <div class="sotd-details__item__expl">${stat.expl} ${source}</div>
+          </li>
+        `
+        statNav += `<li class="sotd-nav__list__item ${idx === 0 ? 'sotd-nav__list__item--active' : ''}" data-idx="${idx}"></li>`
+      })
+
+      let nav = ''
+      if (this.stats.length > 1) {
+        nav = `
+          <div class="sotd-nav">
+            <button class="sotd-nav__btn sotd-nav__btn--prev"><</button>
+            <ul class="sotd-nav__list">${statNav}</ul>
+            <button class="sotd-nav__btn sotd-nav__btn--next">></button>
+          </div>
+        `
+      }
+
+      this.container.innerHTML += `
+        <section class="sotd">
+          <header class="sotd-header">Stat of the Day</header>
+          <div class="sotd-content">
+            <div class="sotd-stats__wrapper">
+              <ul class="sotd-stats">${statsList}</ul>
+            </div>
+            <ul class="sotd-details">${deetsList}</ul>
+          </div>
+          ${nav}
+        </section>
+      `
+    },
+
+    addListeners() {
+      this.container.querySelector('.sotd-nav__btn--prev').addEventListener('click', () => this.navigate('prev') )
+      this.container.querySelector('.sotd-nav__btn--next').addEventListener('click', () => this.navigate('next') )
+    },
+
+    navigate(dir) {
+      if (dir === 'prev') {
+        this.idx = (this.idx === 0 ? this.total : this.idx) - 1
+      } else {
+        this.idx = this.idx < this.total - 1 ? this.idx + 1 : 0
+      }
+
+      this.statCaro.style.transform = `translateX(${this.idx * -100}%)`
+
+      this.statDeets.querySelector('.sotd-details__item--active').classList.remove('sotd-details__item--active')
+      this.statDeets.querySelector(`.sotd-details__item[data-idx="${this.idx}"]`).classList.add('sotd-details__item--active')
+
+      this.statNav.querySelector('.sotd-nav__list__item--active').classList.remove('sotd-nav__list__item--active')
+      this.statNav.querySelector(`.sotd-nav__list__item[data-idx="${this.idx}"]`).classList.add('sotd-nav__list__item--active')
+    }
+  }
+
+  SOTD.loadData('freeform-sotd')
+}())
