@@ -19,17 +19,18 @@
 .sotd {
   padding: 20px 0;
   margin: 0 20px;
-  border-bottom: 1px solid var(--bright); }
+  border-bottom: 1px solid #CACACA; }
   .sotd-header {
     font-family: "Moderat", sans-serif;
     font-size: 2.4rem;
     line-height: 1;
     font-weight: bold;
-    margin-bottom: 20px; }
+    margin-bottom: 5px; }
   .sotd-stats {
     display: flex;
     flex-wrap: nowrap;
-    margin-bottom: 20px;
+    align-items: center;
+    margin-bottom: 10px;
     transform: translateX(0%);
     transition: transform 300ms cubic-bezier(0.19, 1, 0.22, 1); }
     .sotd-stats__wrapper {
@@ -110,24 +111,33 @@
   @media (min-width: 768px) {
     .sotd {
       margin: 0 30px;
-      border-top: 1px solid var(--bright); }
+      border-top: 1px solid var(--bright);
+      border-bottom: 1px solid var(--bright); }
+      .sotd-header {
+        margin-bottom: 15px; }
       .sotd-content {
         display: flex; }
-      .sotd-stats__wrapper {
-        width: calc(33.33% - 8px);
-        flex-basis: calc(33.33% - 8px);
-        margin-right: 15px;
-        flex-shrink: 0; }
-      .sotd-stats__item {
-        width: calc(33.33% - 8px); }
-        .sotd-stats__item--md {
-          font-size: 5rem; }
+      .sotd-stats {
+        align-items: flex-start; }
+        .sotd-stats__wrapper {
+          width: calc(33.33% - 8px);
+          flex-basis: calc(33.33% - 8px);
+          margin-right: 15px;
+          flex-shrink: 0; }
+        .sotd-stats__item {
+          width: calc(33.33% - 8px); }
+          .sotd-stats__item--md {
+            font-size: 5rem; }
       .sotd-details {
         width: calc(66.66% - 8px);
-        flex-basis: calc(66.66% - 8px); } }
+        flex-basis: calc(66.66% - 8px); }
+      .sotd-nav {
+        width: calc(33.33% - 30px);
+        justify-content: flex-start; } }
   @media (min-width: 992px) {
     .sotd-header {
-      font-size: 2.8rem; }
+      font-size: 2.8rem;
+      margin-bottom: 20px; }
     .sotd-stats__wrapper {
       width: calc(33.33% - 30px);
       flex-basis: calc(33.33% - 30px);
@@ -153,10 +163,7 @@
           font-size: 2.2rem; }
         .sotd-details__item__expl {
           width: calc(50% - 20px);
-          flex-basis: calc(50% - 20px); }
-    .sotd-nav {
-      width: calc(33.33% - 30px);
-      justify-content: flex-start; } }
+          flex-basis: calc(50% - 20px); } }
   @media (min-width: 1180px) {
     .sotd {
       max-width: var(--max-width);
