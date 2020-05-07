@@ -40,6 +40,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       });
     },
     output: function output() {
+      // TO DO: accessibility
       var statsList = '';
       var deetsList = '';
       var statNav = '';
@@ -48,7 +49,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
         var statFont = stat.stat.length < 5 ? 'lg' : stat.stat.length < 10 ? 'md' : 'sm';
         statsList += "<li class=\"sotd-stats__item sotd-stats__item--".concat(statFont, "\">").concat(stat.stat, "</li>");
         deetsList += "\n          <li class=\"sotd-details__item ".concat(idx === 0 ? 'sotd-details__item--active' : '', "\" data-idx=\"").concat(idx, "\">\n            <div class=\"sotd-details__item__desc\">").concat(stat.desc, "</div>\n            <div class=\"sotd-details__item__expl\">").concat(stat.expl, " ").concat(source, "</div>\n          </li>\n        ");
-        statNav += "<li class=\"sotd-nav__list__item ".concat(idx === 0 ? 'sotd-nav__list__item--active' : '', "\" data-idx=\"").concat(idx, "\"></li>");
+        statNav += "<button class=\"sotd-nav__list__item ".concat(idx === 0 ? 'sotd-nav__list__item--active' : '', "\" data-idx=\"").concat(idx, "\" arial-label=\"navigate to stat ").concat(idx, "\"></button>");
       });
       var nav = '';
 
@@ -56,7 +57,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
         nav = "\n          <div class=\"sotd-nav\">\n            <button class=\"sotd-nav__btn sotd-nav__btn--prev\"><</button>\n            <ul class=\"sotd-nav__list\">".concat(statNav, "</ul>\n            <button class=\"sotd-nav__btn sotd-nav__btn--next\">></button>\n          </div>\n        ");
       }
 
-      this.container.innerHTML += "\n        <section class=\"sotd\">\n          <header class=\"sotd-header\">Stat of the Day</header>\n          <div class=\"sotd-content\">\n            <div class=\"sotd-stats__wrapper\">\n              <ul class=\"sotd-stats\">".concat(statsList, "</ul>\n            </div>\n            <ul class=\"sotd-details\">").concat(deetsList, "</ul>\n          </div>\n          ").concat(nav, "\n        </section>\n      ");
+      this.container.innerHTML += "\n        <section class=\"sotd\">\n          <header class=\"sotd-header\">Stat of the day</header>\n          <div class=\"sotd-content\">\n            <div class=\"sotd-stats__wrapper\">\n              <ul class=\"sotd-stats\">".concat(statsList, "</ul>\n            </div>\n            <ul class=\"sotd-details\">").concat(deetsList, "</ul>\n          </div>\n          ").concat(nav, "\n        </section>\n      ");
     },
     addListeners: function addListeners() {
       var _this = this;
@@ -67,6 +68,11 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       this.container.querySelector('.sotd-nav__btn--next').addEventListener('click', function () {
         return _this.navigate('next');
       });
+      this.container.querySelectorAll('.sotd-nav__list__item').forEach(function (btn) {
+        return btn.addEventListener('click', function (e) {
+          return _this.clickThrough(e);
+        });
+      });
     },
     navigate: function navigate(dir) {
       if (dir === 'prev') {
@@ -75,6 +81,13 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
         this.idx = this.idx < this.total - 1 ? this.idx + 1 : 0;
       }
 
+      this.update();
+    },
+    clickThrough: function clickThrough(e) {
+      this.idx = e.currentTarget.dataset.idx;
+      this.update();
+    },
+    update: function update() {
       this.statCaro.style.transform = "translateX(".concat(this.idx * -100, "%)");
       this.statDeets.querySelector('.sotd-details__item--active').classList.remove('sotd-details__item--active');
       this.statDeets.querySelector(".sotd-details__item[data-idx=\"".concat(this.idx, "\"]")).classList.add('sotd-details__item--active');

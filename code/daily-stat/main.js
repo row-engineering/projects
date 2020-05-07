@@ -41,6 +41,7 @@ import ajax from '../../shared/utils/ajax'
     },
 
     output() {
+      // TO DO: accessibility
       let statsList = ''
       let deetsList = ''
       let statNav   = ''
@@ -55,7 +56,7 @@ import ajax from '../../shared/utils/ajax'
             <div class="sotd-details__item__expl">${stat.expl} ${source}</div>
           </li>
         `
-        statNav += `<li class="sotd-nav__list__item ${idx === 0 ? 'sotd-nav__list__item--active' : ''}" data-idx="${idx}"></li>`
+        statNav += `<button class="sotd-nav__list__item ${idx === 0 ? 'sotd-nav__list__item--active' : ''}" data-idx="${idx}" arial-label="navigate to stat ${idx}"></button>`
       })
 
       let nav = ''
@@ -71,7 +72,7 @@ import ajax from '../../shared/utils/ajax'
 
       this.container.innerHTML += `
         <section class="sotd">
-          <header class="sotd-header">Stat of the Day</header>
+          <header class="sotd-header">Stat of the day</header>
           <div class="sotd-content">
             <div class="sotd-stats__wrapper">
               <ul class="sotd-stats">${statsList}</ul>
@@ -86,6 +87,8 @@ import ajax from '../../shared/utils/ajax'
     addListeners() {
       this.container.querySelector('.sotd-nav__btn--prev').addEventListener('click', () => this.navigate('prev') )
       this.container.querySelector('.sotd-nav__btn--next').addEventListener('click', () => this.navigate('next') )
+
+      this.container.querySelectorAll('.sotd-nav__list__item').forEach(btn => btn.addEventListener('click', (e) => this.clickThrough(e)))
     },
 
     navigate(dir) {
@@ -95,6 +98,15 @@ import ajax from '../../shared/utils/ajax'
         this.idx = this.idx < this.total - 1 ? this.idx + 1 : 0
       }
 
+      this.update()
+    },
+
+    clickThrough(e) {
+      this.idx = e.currentTarget.dataset.idx
+      this.update()
+    },
+
+    update() {
       this.statCaro.style.transform = `translateX(${this.idx * -100}%)`
 
       this.statDeets.querySelector('.sotd-details__item--active').classList.remove('sotd-details__item--active')
