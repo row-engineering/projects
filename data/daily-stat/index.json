@@ -1,0 +1,32 @@
+[
+	{
+		"stat": "65%",
+		"desc": "Rest of World is the fastest growing segment for Spotify, growing at 65% year-to-year.",
+		"expl": "Spotify has been trying to dominate the music streaming market, going head-to-head with Apple, and its primary strategy is pushing hard to get young people in challenging markets to buy into their service.",
+		"source": "https://s22.q4cdn.com/540910603/files/doc_financials/2020/q1/Shareholder-Letter-Q1-2020-Final.pdf"
+	},
+	{
+		"stat": "300,000",
+		"desc": "Singapore has approximately 300,000 migrant workers living in crowded dormitories.",
+		"expl": "Singapore’s Covid numbers had been notably low, but it neglected to control the spread of the virus among its large migrant labor community, many of whom live in unhygienic mass dorms and cannot afford to move or stop working. Now, Singapore has one of the highest spikes in Covid cases in Asia.",
+		"source": "https://www.theguardian.com/world/2020/apr/23/singapore-million-migrant-workers-suffer-as-covid-19-surges-back"
+	},
+	{
+		"stat": "$425",
+		"desc": "The hourly rate for a divorce lawyer in Guangzhou.",
+		"expl": "Wu Jiezhen, a divorce lawyer for F&P Law Firm, has doubled his hourly consulting rate. Despite the price hike, his firm continues to be inundated with new client inquiries. Across China, cities have been documenting an increase in divorce applications following China’s restrictive lockdowns.",
+		"source": "https://www.inkstonenews.com/society/coronavirus-how-social-isolation-creates-grounds-divorce/article/3081028"
+	},
+	{
+		"stat": "2X",
+		"desc": "Cybercrime rates have doubled since lockdowns began in the Manila National Capital region.",
+		"expl": "Many of these are phishing scams, purporting to be coronavirus recommendations from organizations such as the CDC and the WHO. The email then directs users to a phishing page meant to steal email credentials.",
+		"source": "https://news.abs-cbn.com/news/04/17/20/coronavirus-phishing-donation-scam-cybercrime-philippines-luzon-lockdown-nbi"
+	},
+	{
+		"stat": "$130 million",
+		"desc": "Last year, Emirates airlines spent $130 million on wine for passengers.",
+		"expl": "Emirates' business model is skewed toward attracting high-fare passengers to connect through its desert hub. 'Premium' passengers make up a third of its revenue, making it likely to suffer more than most in the post-coronavirus decline in business travel.",
+		"source": "https://www.bloomberg.com/news/articles/2020-04-29/emirates-will-really-miss-those-big-spending-business-travelers"
+	}
+]
