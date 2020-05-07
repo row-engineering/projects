@@ -1,4 +1,4 @@
-/* stylelint-disable declaration-block-no-duplicate-properties */
+/* stylelint-disable declaration-block-no-duplicate-properties, declaration-no-important */
 /*--------------------------------------------------------------
 # Colors
 --------------------------------------------------------------*/
@@ -608,8 +608,8 @@
 
 /***************** DEFAULT ARTICLE OVERRIDES *****************/
 html {
-  --bright: #F21C82;
-  --body: #F7FFFD; }
+  --bright: #F21C82 !important;
+  --body: #F7FFFD !important; }
 
 .page--article main {
   margin-top: 65px; }
@@ -677,5 +677,8 @@ html {
     .masthead .masthead-navigation__open:hover .icon-diacritic {
       fill: white;
       opacity: .6; }
+
+.post-recirc {
+  display: none; }
 
 /* stylelint-enable */
