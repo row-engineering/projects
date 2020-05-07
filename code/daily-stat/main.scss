@@ -1,7 +1,7 @@
 @import '../../../themes/orbis/static-assets/scss/global/_variables.scss';
 
 .sotd {
-  padding: 20px 0;
+  padding: 0 0 20px;
   margin: 0 20px;
   border-bottom: 1px solid $lightgrey;
 
@@ -120,6 +120,7 @@
   }
 
   @media (min-width: $tablet) {
+    padding: 20px 0;
     margin: 0 30px;
     border-top: $default-border;
     border-bottom: $default-border;
