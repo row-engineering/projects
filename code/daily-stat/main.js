@@ -23,6 +23,12 @@ import ajax from '../../shared/utils/ajax'
       }
     },
 
+    tidyStats(stats) {
+      return stats.filter(stat => {
+        return stat.publish.toUpperCase() === 'Y' && stat.statistic !== '' && stat.description !== '' && stat.explanation !== ''
+      })
+    },
+
     init() {
       this.output()
       this.addListeners()
@@ -34,12 +40,6 @@ import ajax from '../../shared/utils/ajax'
       this.statNav = document.querySelector('.sotd-nav__list')
     },
 
-    tidyStats(stats) {
-      return stats.filter(stat => {
-        return stat.stat !== '' && stat.desc !== '' && stat.expl !== ''
-      })
-    },
-
     output() {
       // TO DO: accessibility
       let statsList = ''
@@ -47,13 +47,13 @@ import ajax from '../../shared/utils/ajax'
       let statNav   = ''
 
       this.stats.forEach((stat, idx) => {
-        const source = stat.source ? `(<a href="${stat.source}" target="_blank">source</a>)` : ''
-        const statFont = stat.stat.length < 5 ? 'lg' : (stat.stat.length < 10 ? 'md' : 'sm')
-        statsList += `<li class="sotd-stats__item sotd-stats__item--${statFont}">${stat.stat}</li>`
+        const source = stat['source-link'] ? `(<a href="${stat['source-link']}" target="_blank">source</a>)` : ''
+        const statFont = stat.statistic.length < 5 ? 'lg' : (stat.statistic.length < 10 ? 'md' : 'sm')
+        statsList += `<li class="sotd-stats__item sotd-stats__item--${statFont}">${stat.statistic}</li>`
         deetsList += `
           <li class="sotd-details__item ${idx === 0 ? 'sotd-details__item--active' : ''}" data-idx="${idx}">
-            <div class="sotd-details__item__desc">${stat.desc}</div>
-            <div class="sotd-details__item__expl">${stat.expl} ${source}</div>
+            <div class="sotd-details__item__desc">${stat.description}</div>
+            <div class="sotd-details__item__expl">${stat.explanation} ${source}</div>
           </li>
         `
         statNav += `<button class="sotd-nav__list__item ${idx === 0 ? 'sotd-nav__list__item--active' : ''}" data-idx="${idx}" arial-label="navigate to stat ${idx}"></button>`
