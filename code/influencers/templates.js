@@ -5,7 +5,7 @@ window.Templates = {}
 Templates.landingPage = `
   <article class="landing mti">
     <header class="landing-header">
-      <h1 class="landing-header__headline">Meet the Influencer</h1>
+      <h1 class="landing-header__headline">Meet the influencer</h1>
       <div class="landing-header__byline">By <a href="/author/andrew/" title="Posts by Andrew Deck" class="author url fn" rel="author">Andrew Deck</a></div>
       <div class="landing-header__dek">What connects all these individuals? A thriving social platform, lots of creativity and, er, influence. Let us introduce you to some of our favorite influencers.</div>
     </header>
