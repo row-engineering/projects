@@ -70,6 +70,11 @@ var Solitaire = {
 
 		targetEl.parentNode.insertBefore(spanEl, targetEl.nextSibling);
 		spanEl.appendChild( this.canvas );
+
+		var creditEl = document.querySelector('div.post-image-credit span.figcaption__credit') || false;
+		if (creditEl) {
+			creditEl.innerHTML = '<a href="https://donohoe.dev" target="_blank" style="display: inline;">Michael Donohoe</a> for Rest of World';
+		}
 	},
 
 	addEvents: function(el) {
