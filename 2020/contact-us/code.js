@@ -1,5 +1,3 @@
-console.log('Test 1');
-
 var ContactUs = {
 
 	init: function() {
