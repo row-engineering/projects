@@ -154,7 +154,7 @@
     }
 
     &-nav {
-      width: calc(33.33% - 30px);
+      width: calc(33.33% - 8px);
       justify-content: flex-start;
     }
   }
@@ -167,13 +167,13 @@
 
     &-stats {
       &__wrapper {
-        width: calc(33.33% - 30px);
-        flex-basis: calc(33.33% - 30px);
+        width: calc(33.33% - 26.66px);
+        flex-basis: calc(33.33% - 26.66px);
         margin-right: 40px;
       }
 
       &__item {
-        width: calc(33.33% - 30px);
+        width: calc(33.33% - 26.66px);
 
         &--sm { font-size: 6rem; }
         &--md { font-size: 7rem; }
@@ -201,6 +201,10 @@
           flex-basis: calc(50% - 20px);
         }
       }
+    }
+
+    &-nav {
+      width: calc(33.33% - 26.66px);
     }
   }
 
