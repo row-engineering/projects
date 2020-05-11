@@ -25,6 +25,11 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
         this.init();
       }
     },
+    tidyStats: function tidyStats(stats) {
+      return stats.filter(function (stat) {
+        return stat.publish.toUpperCase() === 'Y' && stat.statistic !== '' && stat.description !== '' && stat.explanation !== '';
+      });
+    },
     init: function init() {
       this.output();
       this.addListeners();
@@ -34,21 +39,16 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       this.statDeets = document.querySelector('.sotd-details');
       this.statNav = document.querySelector('.sotd-nav__list');
     },
-    tidyStats: function tidyStats(stats) {
-      return stats.filter(function (stat) {
-        return stat.stat !== '' && stat.desc !== '' && stat.expl !== '';
-      });
-    },
     output: function output() {
       // TO DO: accessibility
       var statsList = '';
       var deetsList = '';
       var statNav = '';
       this.stats.forEach(function (stat, idx) {
-        var source = stat.source ? "(<a href=\"".concat(stat.source, "\" target=\"_blank\">source</a>)") : '';
-        var statFont = stat.stat.length < 5 ? 'lg' : stat.stat.length < 10 ? 'md' : 'sm';
-        statsList += "<li class=\"sotd-stats__item sotd-stats__item--".concat(statFont, "\">").concat(stat.stat, "</li>");
-        deetsList += "\n          <li class=\"sotd-details__item ".concat(idx === 0 ? 'sotd-details__item--active' : '', "\" data-idx=\"").concat(idx, "\">\n            <div class=\"sotd-details__item__desc\">").concat(stat.desc, "</div>\n            <div class=\"sotd-details__item__expl\">").concat(stat.expl, " ").concat(source, "</div>\n          </li>\n        ");
+        var source = stat['source-link'] ? "(<a href=\"".concat(stat['source-link'], "\" target=\"_blank\">source</a>)") : '';
+        var statFont = stat.statistic.length < 5 ? 'lg' : stat.statistic.length < 10 ? 'md' : 'sm';
+        statsList += "<li class=\"sotd-stats__item sotd-stats__item--".concat(statFont, "\">").concat(stat.statistic, "</li>");
+        deetsList += "\n          <li class=\"sotd-details__item ".concat(idx === 0 ? 'sotd-details__item--active' : '', "\" data-idx=\"").concat(idx, "\">\n            <div class=\"sotd-details__item__desc\">").concat(stat.description, "</div>\n            <div class=\"sotd-details__item__expl\">").concat(stat.explanation, " ").concat(source, "</div>\n          </li>\n        ");
         statNav += "<button class=\"sotd-nav__list__item ".concat(idx === 0 ? 'sotd-nav__list__item--active' : '', "\" data-idx=\"").concat(idx, "\" arial-label=\"navigate to stat ").concat(idx, "\"></button>");
       });
       var nav = '';

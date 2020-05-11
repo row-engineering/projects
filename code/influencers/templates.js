@@ -5,7 +5,7 @@ window.Templates = {}
 Templates.landingPage = `
   <article class="landing mti">
     <header class="landing-header">
-      <h1 class="landing-header__headline">Meet the Influencer</h1>
+      <h1 class="landing-header__headline">Meet the influencers</h1>
       <div class="landing-header__byline">By <a href="/author/andrew/" title="Posts by Andrew Deck" class="author url fn" rel="author">Andrew Deck</a></div>
       <div class="landing-header__dek">What connects all these individuals? A thriving social platform, lots of creativity and, er, influence. Let us introduce you to some of our favorite influencers.</div>
     </header>
@@ -73,9 +73,9 @@ Templates.influencerIndex = `
 
 Templates.influencerPage = `
   <article class="influencer mti">
-    <a class="influencer__landing-link" href="#/" alt="Return to the Meet the Influencer index">
+    <a class="influencer__landing-link" href="#/" alt="Return to the 'Meet the influencers' index">
       <span class="influencer__landing-link--mobile">&#8592;</span>
-      <span class="influencer__landing-link--desktop">Meet the Influencer</span>
+      <span class="influencer__landing-link--desktop">Meet the influencers</span>
     </a>
     <div class="influencer-nav__wrapper">
       <nav class="influencer-nav">

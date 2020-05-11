@@ -6,6 +6,3 @@ code/*/style.min.css
 code/*/script.min.js
 data/**/*.js
 data/**/*.json
-
-# exceptions
-!data/daily-stat/index.json
