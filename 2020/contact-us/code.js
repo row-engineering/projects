@@ -101,7 +101,6 @@ var ContactUs = {
 		var canvas = document.createElement('canvas');
 		canvas.id = 'camnvas';
 		canvas.style = [
-			'overflow-y: hidden;",
 			"overflow-x: hidden;",
 			"width: 100%;",
 			"margin: 0;",
