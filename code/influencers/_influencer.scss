@@ -165,14 +165,14 @@
       &-container { margin-bottom: 30px;}
 
       &__text { margin: 5px 0 10px; }
-      
+
       &__credit {
         @extend %meta;
         font-size: 1rem;
         text-align: right;
         color: #555;
       }
-  
+
       &__caption {
         color: #555;
         font-family: 'Moderat', sans-serif;
@@ -180,12 +180,12 @@
         line-height: 1.5;
         text-transform: none;
         margin-top: 10px;
-  
+
         &-likes {
           @extend %meta;
           color: $magenta;
           font-size: 1.2rem;
-  
+
           &:not(:empty) {
             &::before,
             &::after {
@@ -237,7 +237,7 @@
       &-profile {
         font-size: 1.4rem;
         line-height: 1.2;
-        
+
         a {
           color: $magenta;
           border-bottom: 0;
@@ -391,16 +391,8 @@
 
       .image__wrapper {
         position: relative;
-        height: 360px;
         width: 360px;
-        img {
-          height: 360px;
-          width: auto;
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%);
-        }
+        img { width: 100%; }
       }
     }
   }
@@ -432,17 +424,13 @@
 
     .column--image &-content__img {
       max-width: 420px;
-      
+
       &-container {
         &.unloaded .image__wrapper { width: 336px; }
       }
 
       .image__wrapper {
-        height: 420px;
         width: 420px;
-        img {
-          height: 420px;
-        }
       }
     }
   }
