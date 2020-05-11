@@ -52,7 +52,7 @@ var ContactUs = {
 		var response = JSON.parse( responseText ) || {};
 		if (response.status) {
 			if (response.status == 200) {
-				document.getElementById('row-contact-us').innerHTML = '<34>Got it, thanks.</h3>';
+				document.getElementById('row-contact-us').innerHTML = '<h3>Got it, thanks.</h3>';
 				this.congrats();
 			} else {
 				console.log(response);
