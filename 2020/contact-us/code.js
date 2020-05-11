@@ -49,7 +49,6 @@ var ContactUs = {
 	},
 
 	afterSubmission ( responseText ) {
-		console.log('afterSubmission', responseText );
 		var response = JSON.parse( responseText ) || {};
 		if (response.status) {
 			if (response.status == 200) {
@@ -102,13 +101,13 @@ var ContactUs = {
 		var canvas = document.createElement('canvas');
 		canvas.id = 'camnvas';
 		canvas.style = [
-			"overflow-y: hidden;",
+			'overflow-y: hidden;",
 			"overflow-x: hidden;",
 			"width: 100%;",
 			"margin: 0;",
 			"position: fixed;",
 			"top: 0;",
-			"z-index: 50;'",
+			"z-index: -50;",
 		].join('');
 
 		var targetEl = document.querySelector('main.main');
@@ -120,15 +119,15 @@ var ContactUs = {
 
 		var W = window.innerWidth;
 		var H = window.innerHeight;
-		var context = canvas.getContext("2d");
+		var context = canvas.getContext('2d');
 		var maxConfettis = 150;
 		var particles = [];
 		var possibleColors = [
-			"DodgerBlue", "OliveDrab", "Gold",
-			"Pink", "SlateBlue", "LightBlue",
-			"Gold", "Violet", "PaleGreen",
-			"SteelBlue", "SandyBrown", "Chocolate",
-			"Crimson"
+			'DodgerBlue', 'OliveDrab', 'Gold',
+			'Pink', 'SlateBlue', 'LightBlue',
+			'Gold', 'Violet', 'PaleGreen',
+			'SteelBlue', 'SandyBrown', 'Chocolate',
+			'Crimson'
 		];
 
 		function randomFromTo(from, to) {
@@ -181,7 +180,7 @@ var ContactUs = {
 		}
 	
 		window.addEventListener(
-			"resize",
+			'resize',
 			function() {
 				W = window.innerWidth;
 				H = window.innerHeight;
