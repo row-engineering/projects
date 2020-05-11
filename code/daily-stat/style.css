@@ -155,7 +155,8 @@
         font-size: 10rem; }
     .sotd-details {
       width: calc(66.66% - 10px);
-      flex-basis: calc(66.66% - 10px); }
+      flex-basis: calc(66.66% - 10px);
+      overflow: hidden; }
       .sotd-details__item {
         display: flex; }
         .sotd-details__item__desc {

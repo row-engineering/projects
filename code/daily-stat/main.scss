@@ -184,6 +184,7 @@
     &-details {
       width: calc(66.66% - 10px);
       flex-basis: calc(66.66% - 10px);
+      overflow: hidden;
 
       &__item {
         display: flex;
