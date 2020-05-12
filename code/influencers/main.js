@@ -20,13 +20,13 @@ import '../../shared/utils/template'
       this.html = {}
 
       try {
-        this.data.influencers = this.tidyInfluencerData(JSON.parse(data))
+        this.tidyInfluencerData(JSON.parse(data))
       } catch(e) {
         this.redirect404()
       }
-      
+
       this.loadPage()
-      window.addEventListener('hashchange', this.loadPage.bind(this))
+      window.addEventListener('popstate', () => this.loadPage())
     },
 
     tidyInfluencerData(data) {
@@ -46,8 +46,8 @@ import '../../shared/utils/template'
         )
       })
       data.map(inf => inf.websafeHandle = inf.handle.replace(/[^a-zA-Z0-9]/g, '').toLowerCase())
-      
-      return data
+
+      this.data.influencers = data
     },
 
     loadPage() {
@@ -55,26 +55,20 @@ import '../../shared/utils/template'
         this.showLanding(false)
       } else {
         const influencer = this.getHashParam()
-        influencer ? this.loadInfluencer(influencer) : this.showLanding(true)
+        influencer ? this.loadInfluencer(influencer, false) : this.showLanding(true)
       }
     },
 
-    getHashParam() {
-      const hash = window.location.hash.substring(1)
-      const matches = hash.match(/influencer\/([\w-_]+)/)
-      return matches ? matches[1] : false
-    },
-
-    loadInfluencer(influencer) {
+    loadInfluencer(influencer, updateHistory) {
       if (this.html[influencer]) {
         // TO DO: create data cache
       } else {
         const influencerData = `/wp-content/projects/data/influencer/${influencer}.json`
-        ajax(influencerData, this.showInfluencer.bind(this, influencer), () => { this.showLanding(true) })
+        ajax(influencerData, this.showInfluencer.bind(this, influencer, updateHistory), () => this.showLanding(true))
       }
     },
 
-    showLanding(redirect) {
+    showLanding(updateHistory) {
       if (this.html.landingPage) {
         this.container.innerHTML = this.html.landingPage
       } else {
@@ -83,23 +77,22 @@ import '../../shared/utils/template'
           socialBtns: { social: this.updateSocialLinks('Meet the Influencer') }
         }
         const landingPageHTML = template(Templates.landingPage, data)
-        
+
         this.container.innerHTML = landingPageHTML
         this.html.landingPage = landingPageHTML.replace('hearts animate', 'hearts') // this means the hearts will only animate on the first visit to the landing page
       }
-      
-      document.documentElement.scrollTop = 0
-      
-      LazyLoad.observe()
-      Sharing.customize()
-      
-      const newsletterForm = document.querySelector('.landing-footer__newsletter-form')
-      new NewsletterSignup(newsletterForm)
 
-      if (redirect) history.pushState(null, 'Meet the Influencer', ' ')
+      const linksSelector = '.landing-index__item'
+      this.initPage('landing', linksSelector)
+
+      if (updateHistory) {
+        const title = 'Meet the Influencer'
+        const hash = ' '
+        this.updateHistory(title, hash)
+      }
     },
 
-    showInfluencer(influencer, response) {
+    showInfluencer(influencer, updateHistory, response) {
       const content = JSON.parse(response)
       const info = this.data.influencers.filter(i => i.websafeHandle === influencer)[0]
       const qTotal = content.filter(i => i.type.toLowerCase() === 'question').length
@@ -114,18 +107,48 @@ import '../../shared/utils/template'
       }
 
       this.container.innerHTML = template(Templates.influencerPage, data)
+
+      const linksSelector = '.influencer-nav__list-item'
+      this.initPage('influencer', linksSelector)
+
+      if (updateHistory) {
+        const title = `Meet the Influencer - ${data.influencer.info.name}`
+        const hash = `#/influencer/${data.influencer.info.websafeHandle}`
+        this.updateHistory(title, hash)
+      }
+
+      // set active influencer in nav
       document.querySelector(`.influencer-nav__list-item[data-id="${influencer}"]`).classList.add('active')
-      
-      // const influencerIndex = document.querySelector('.influencer-nav__list')
-      // const influencerIndexItem = document.querySelector(`.influencer-nav__list-item[data-id="${influencer}"]`)
-      // influencerIndexItem.classList.add('active')
-      // influencerIndex.removeChild(influencerIndexItem)
-      // influencerIndex.insertAdjacentElement('afterbegin', influencerIndexItem)      
+    },
+
+    initPage(pageType, linksSelector) {
+      if (pageType === 'landing') {
+        // initiate newsletter signup form
+        const newsletterForm = document.querySelector('.landing-footer__newsletter-form')
+        new NewsletterSignup(newsletterForm)
+      } else if (pageType === 'influencer') {
+        // add event listener for link back to landing page
+        document.querySelector('.influencer__landing-link').addEventListener('click', () => this.showLanding(true))
+      }
 
       document.documentElement.scrollTop = 0
-      
+
+      this.addInfluencerLinkListeners(linksSelector)
+
       LazyLoad.observe()
       Sharing.customize()
+    },
+
+    updateHistory(title, hash) {
+      history.pushState(null, title, hash)
+    },
+
+    addInfluencerLinkListeners(selector) {
+      const infLinks = document.querySelectorAll(selector)
+      for (let i = 0, l = infLinks.length; i < l; i++) {
+        const inf = infLinks[i]
+        inf.addEventListener('click', (e) => this.loadInfluencer(e.currentTarget.dataset.id, true))
+      }
     },
 
     updateSocialLinks(headline) {
@@ -133,7 +156,7 @@ import '../../shared/utils/template'
       const linkEncoded = encodeURIComponent(link)
       const headEncoded = encodeURIComponent(headline)
       const social = []
-      
+
       this.data.socialBtns.social.forEach(platform => {
         let href = platform.link
         href = href.replace(/_LINK_/g, link)
@@ -145,9 +168,13 @@ import '../../shared/utils/template'
       return social
     },
 
+    getHashParam() {
+      const hash = window.location.hash.substring(1)
+      const matches = hash.match(/influencer\/([\w-_]+)/)
+      return matches ? matches[1] : false
+    },
+
     redirect404() {
-      // window.location.hash = ''
-      // window.location.pathname = '/404'
       document.getElementById('blue-sky').style.display = 'none'
       document.querySelector('.post-container').style.display = 'block'
     }

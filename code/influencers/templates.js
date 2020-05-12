@@ -6,7 +6,7 @@ Templates.landingPage = `
   <article class="landing mti">
     <header class="landing-header">
       <h1 class="landing-header__headline">Meet the influencers</h1>
-      <div class="landing-header__byline">By <a href="/author/andrew/" title="Posts by Andrew Deck" class="author url fn" rel="author">Andrew Deck</a></div>
+      <div class="landing-header__byline">By <a href="/author/andrew-deck/" title="Posts by Andrew Deck" class="author url fn" rel="author">Andrew Deck</a></div>
       <div class="landing-header__dek">What connects all these individuals? A thriving social platform, lots of creativity and, er, influence. Let us introduce you to some of our favorites.</div>
     </header>
     <section class="landing-index">
@@ -49,7 +49,7 @@ Templates.landingPage = `
 `
 
 Templates.influencerIndex = `
-  <a class="landing-index__item" href="#/influencer/<% this.websafeHandle %>" data-id="<% this.websafeHandle %>">
+  <button class="landing-index__item" data-id="<% this.websafeHandle %>" aria-label="Read our Q&A with <% this.handle %>">
     <figure class="landing-index__item__img-container image unloaded preload">
       <div class="landing-index__item__img image__container">
         <div class="image__wrapper">
@@ -66,17 +66,17 @@ Templates.influencerIndex = `
       <h5 class="landing-index__item__country"><span><% location %></span></h5>
       <h3 class="landing-index__item__handle"><span><% this.handle %></span></h3>
     </div>
-  </a>
+  </button>
 `
 
 /********************************* INFLUENCER PAGE *********************************/
 
 Templates.influencerPage = `
   <article class="influencer mti">
-    <a class="influencer__landing-link" href="#/" alt="Return to the 'Meet the influencers' index">
+    <button class="influencer__landing-link" aria-label="Return to the 'Meet the influencers' index">
       <span class="influencer__landing-link--mobile">&#8592;</span>
       <span class="influencer__landing-link--desktop">Meet the influencers</span>
-    </a>
+    </button>
     <div class="influencer-nav__wrapper">
       <nav class="influencer-nav">
         <ul class="influencer-nav__section influencer-nav__list">
@@ -156,12 +156,12 @@ Templates.influencerPage = `
 `
 
 Templates.influencersList = `
-  <a class="influencer-nav__list-item" href="#/influencer/<% this.websafeHandle %>" data-id="<% this.websafeHandle %>">
+  <button class="influencer-nav__list-item" data-id="<% this.websafeHandle %>" aria-label="Read our Q & A with <% this.websafeHandle %>">
     <div class="influencer-nav__list-item__img-wrapper">
       <div class="influencer-nav__list-item__img" style="background-image: url(<% this['profile-image-thumbnail'] %>)"></div>
     </div>
     <span class="influencer-nav__list-item__handle"><% this.handle %></span>
-  </a>
+  </button>
 `
 
 Templates.influencerImage = `
