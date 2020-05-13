@@ -12,7 +12,10 @@
   max-width: 1400px;
   margin: 0 auto;
 
-  button { font-family: $moderat; }
+  button {
+    font-family: $moderat;
+    font-size: 1.6rem;
+  }
 }
 
 .meta-header {

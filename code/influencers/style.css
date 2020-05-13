@@ -586,7 +586,8 @@
   max-width: 1400px;
   margin: 0 auto; }
   .mti button {
-    font-family: "Moderat", sans-serif; }
+    font-family: "Moderat", sans-serif;
+    font-size: 1.6rem; }
 
 .meta-header {
   margin-bottom: 10px; }
