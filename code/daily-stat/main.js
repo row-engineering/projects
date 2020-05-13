@@ -88,7 +88,11 @@ import ajax from '../../shared/utils/ajax'
       this.container.querySelector('.sotd-nav__btn--prev').addEventListener('click', () => this.navigate('prev') )
       this.container.querySelector('.sotd-nav__btn--next').addEventListener('click', () => this.navigate('next') )
 
-      this.container.querySelectorAll('.sotd-nav__list__item').forEach(btn => btn.addEventListener('click', (e) => this.clickThrough(e)))
+      const sotdNavIcons = this.container.querySelectorAll('.sotd-nav__list__item')
+      for (let i = 0, l = sotdNavIcons.length; i < l; i++) {
+        const btn = sotdNavIcons[i]
+        btn.addEventListener('click', (e) => this.clickThrough(e))
+      }
     },
 
     navigate(dir) {
