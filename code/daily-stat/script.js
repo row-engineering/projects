@@ -68,11 +68,14 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       this.container.querySelector('.sotd-nav__btn--next').addEventListener('click', function () {
         return _this.navigate('next');
       });
-      this.container.querySelectorAll('.sotd-nav__list__item').forEach(function (btn) {
-        return btn.addEventListener('click', function (e) {
+      var sotdNavIcons = this.container.querySelectorAll('.sotd-nav__list__item');
+
+      for (var i = 0, l = sotdNavIcons.length; i < l; i++) {
+        var btn = sotdNavIcons[i];
+        btn.addEventListener('click', function (e) {
           return _this.clickThrough(e);
         });
-      });
+      }
     },
     navigate: function navigate(dir) {
       if (dir === 'prev') {
