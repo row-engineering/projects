@@ -1,0 +1,83 @@
+/* Video Loading... */
+
+#row-connectivity figure {
+	display: inline-block;
+	float: none;
+    width: 48%;
+    margin-right: 0;
+	margin-left: 0;
+	padding: 0;
+}
+
+#row-connectivity > figure:nth-child(2),
+#row-connectivity figure:last-child {
+	float: right;
+	margin-left: 2% !important;
+}
+
+#row-connectivity figure:last-child .image__wrapper {
+	background-color: lightcoral;
+    border-color: #aaa;
+}
+
+#row-connectivity .image__wrapper {
+	height: auto;
+	max-width: 180px !important;
+	min-height: 200px;
+}
+
+#row-connectivity > figure:nth-child(2) .image__wrapper {
+    background-color: var(--bright);
+    padding: 50px 8px;
+    border-radius: 38px;
+}
+
+#row-connectivity figcaption {
+	text-align: center;
+	font-size: 16px;
+    font-weight: bold;
+}
+
+#row-connectivity-caption {
+	color: black;
+	position: relative;
+	text-align: left;
+}
+
+#row-connectivity-caption span {
+	max-width: 90%;
+    width: calc( 100% - 40px);
+	display: inline-block;
+}
+
+#row-connectivity-caption button {
+	background-color: var(--bright);
+    color: white;
+    line-height: 1;
+	border: 0;
+	padding: 5px 8px;
+    float: right;
+    font-size: 11px;
+	position: absolute;
+	border-radius: 5px;
+    bottom: 0px;
+    right: 3px;
+}
+	
+#row-connectivity-caption svg {
+	height: 16px;
+    width: 14px;
+}
+#row-connectivity-caption svg path {
+	fill: white;
+}
+
+@media screen and (max-width: 420px) {
+	#row-connectivity-caption {
+		margin-top: 18px;
+		text-align: left;
+	}
+	#row-connectivity-caption button {
+		bottom: 10px;
+	}
+}
