@@ -22,20 +22,22 @@
 
 #row-connectivity .image__wrapper {
 	height: auto;
-	max-width: 180px !important;
+	max-width: 250px !important;
 	min-height: 200px;
+    border-radius: 35px;
+    border-color: var(--bright)
 }
 
 #row-connectivity > figure:nth-child(2) .image__wrapper {
-    background-color: var(--bright);
+    background-color: white;
     padding: 50px 8px;
-    border-radius: 38px;
 }
 
 #row-connectivity figcaption {
 	text-align: center;
 	font-size: 16px;
     font-weight: bold;
+  font-family: Moderat,sans-serif;
 }
 
 #row-connectivity-caption {
@@ -51,7 +53,7 @@
 }
 
 #row-connectivity-caption button {
-	background-color: var(--bright);
+	background-color: white;
     color: white;
     line-height: 1;
 	border: 0;
@@ -68,9 +70,6 @@
 	height: 16px;
     width: 14px;
 }
-#row-connectivity-caption svg path {
-	fill: white;
-}
 
 @media screen and (max-width: 420px) {
 	#row-connectivity-caption {
@@ -79,5 +78,43 @@
 	}
 	#row-connectivity-caption button {
 		bottom: 10px;
+	}
+	#row-connectivity .image__wrapper {
+		border-radius: 18px;
+		border-width: 1px;
+		padding-left: 3px;
+		padding-right: 3px;
+		padding-top: 25px;
+		padding-bottom: 25px;
+	}
+	#row-connectivity .image__wrapper::before {
+		top: 13px;
+		height: 3px;
+		width: 50px;
+	}
+	#row-connectivity .image__wrapper::after {
+		width: 50px;
+		height: 10px;
+		bottom: 3px;
+		border: 1px solid #666;
+	}
+	#row-connectivity  > figure:nth-child(2) .image__wrapper {
+		border-radius: 18px;
+		border-width: 1px;
+		padding-left: 3px;
+		padding-right: 3px;
+		padding-top: 25px;
+		padding-bottom: 25px;
+	}
+	#row-connectivity  > figure:nth-child(2) .image__wrapper::before {
+		top: 13px;
+		height: 3px;
+		width: 50px;
+	}
+	#row-connectivity  > figure:nth-child(2) .image__wrapper::after {
+		width: 50px;
+		height: 10px;
+		bottom: 3px;
+		border: 1px solid #666;
 	}
 }
