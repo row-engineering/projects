@@ -8,6 +8,7 @@
 		},
 
 		addEventListeners() {
+			// adjust height of fields if content is taller than textarea
 			const textareas = document.querySelectorAll('.pitch-form__field textarea');
 			for (let i = 0, l = textareas.length; i < l; i++) {
 				textareas[i].addEventListener('keyup', function() {
@@ -17,27 +18,11 @@
 				})
 			}
 
+			// validate on submit
 			this.form.addEventListener('submit', function(e) {
 				e.preventDefault();
 				PitchForm.validateForm();
 			});
-		},
-
-		addInvalidListeners() {
-			const invalidEls = document.querySelectorAll('.pitch-form__field--invalid input, .pitch-form__field--invalid textarea')
-			for (var i = 0, l = invalidEls.length; i < l; i++) {
-				const el = invalidEls[i]
-				el.addEventListener('keyup', (e) => {
-					if (e.currentTarget.value !== '') {
-						e.currentTarget.parentElement.classList.remove('pitch-form__field--invalid')
-					}
-				})
-				el.addEventListener('blur', (e) => {
-					if (e.currentTarget.value === '') {
-						e.currentTarget.parentElement.classList.add('pitch-form__field--invalid')
-					}
-				})
-			}
 		},
 
 		validateForm() {
@@ -58,7 +43,39 @@
 				params = params.join('&') + '&submit=Submit';
 				PitchForm.send(params)
 			} else {
+				PitchForm.missingFieldsMsg(true)
 				PitchForm.addInvalidListeners()
+			}
+		},
+
+		addInvalidListeners() {
+			const invalidEls = document.querySelectorAll('.pitch-form__field--invalid input, .pitch-form__field--invalid textarea')
+			for (var i = 0, l = invalidEls.length; i < l; i++) {
+				const el = invalidEls[i]
+
+				// remove '*required' flag once user starts typing
+				el.addEventListener('keyup', (e) => {
+					if (e.currentTarget.value !== '') {
+						console.log('keyup')
+						e.currentTarget.parentElement.classList.remove('pitch-form__field--invalid')
+					}
+				})
+
+				// once they click out of the field, then check again whether it's empty
+				el.addEventListener('blur', (e) => {
+					// empty? re-add the '*required' flag
+					if (e.currentTarget.value === '') {
+						e.currentTarget.parentElement.classList.add('pitch-form__field--invalid')
+					} else {
+						// filled in? see if there are any other invalid fields remaining. 
+						// if not, clear the error message at the bottom of the form
+						if (document.querySelectorAll('.pitch-form__field--invalid').length === 0) {
+							PitchForm.missingFieldsMsg(false)
+						} else {
+							PitchForm.missingFieldsMsg(true)						
+						}
+					}
+				})
 			}
 		},
 
@@ -73,6 +90,10 @@
 				}
 			}
 			http.send(params);
+		},
+
+		missingFieldsMsg(visible) {
+			document.querySelector('.pitch-form__submit__error').innerText = visible ? 'Please check required fields' : ''
 		},
 
 		afterSubmission(response) {
