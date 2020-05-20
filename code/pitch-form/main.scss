@@ -1,0 +1,72 @@
+@import '../../../themes/orbis/static-assets/scss/global/_variables.scss';
+
+.pitch-form {
+	&__field {
+		margin-bottom: 15px;
+		width: 100%;
+		max-width: none;
+
+		label {
+			text-transform: none;
+			line-height: 1.5;
+			padding: 5px;
+			z-index: 2;
+			pointer-events: none;
+		}
+
+		input,
+		textarea {
+			background: white;
+			font-size: 1.2rem;
+			padding: 5px 10px;
+			border: none;
+		}
+
+		&--invalid::after {
+			content: '* required';
+			position: absolute;
+			font-family: $monospace;
+			font-size: 1.2rem;
+			color: var(--bright);
+			right: 10px;
+			bottom: 2px;
+			z-index: 5;
+		}
+	}
+	
+	&__submit {
+		input {
+			cursor: pointer;
+		}
+		
+		&__message {
+			display: block;
+			font-family: $monospace;
+			font-size: 1.4rem;
+			color: var(--bright);
+			margin-top: 10px;
+		}
+	}
+	
+	&__textarea--sm textarea { min-height:  2.5em; }
+	&__textarea--md textarea { min-height:  5.5em; }
+	&__textarea--lg textarea { min-height: 11.5em; }
+	
+	@media (min-width: $tablet) {
+		&__row {
+			display: flex;
+			
+			.pitch-form__field {
+				width: calc(50% - 8px);
+				
+				&:first-child {
+					margin-right: 15px;
+				}
+
+				input {
+					width: 100%;
+				}
+			}
+		}	
+	}
+}

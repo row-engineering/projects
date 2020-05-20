@@ -1,6 +1,6 @@
 /* 
-	The trouble with scale
-	https://restofworld.org/2020/facebook-myanmar-scale/
+	One country, two internets
+	https://restofworld.org/2020/lockdown-kashmir-internet/
 */
 (function() {
 	var app = {
