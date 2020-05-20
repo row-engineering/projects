@@ -2,6 +2,9 @@
 	var PitchForm = {
 		init() {
 			this.form = document.getElementById('pitch-form');
+			
+			if (!this.form) return
+			
 			this.fields = this.form.querySelectorAll('input[type="text"], textarea');
 
 			this.addEventListeners()
@@ -67,12 +70,12 @@
 					if (e.currentTarget.value === '') {
 						e.currentTarget.parentElement.classList.add('pitch-form__field--invalid')
 					} else {
-						// filled in? see if there are any other invalid fields remaining. 
+						// filled in? see if there are any other invalid fields remaining.
 						// if not, clear the error message at the bottom of the form
 						if (document.querySelectorAll('.pitch-form__field--invalid').length === 0) {
 							PitchForm.missingFieldsMsg(false)
 						} else {
-							PitchForm.missingFieldsMsg(true)						
+							PitchForm.missingFieldsMsg(true)
 						}
 					}
 				})
