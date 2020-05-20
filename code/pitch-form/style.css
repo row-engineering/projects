@@ -1,0 +1,72 @@
+/*--------------------------------------------------------------
+# Colors
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Palettes
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Fonts
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Breakpoints
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Sizes
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Etc.
+--------------------------------------------------------------*/
+.pitch-form__field {
+  margin-bottom: 15px;
+  width: 100%;
+  max-width: none; }
+  .pitch-form__field label {
+    text-transform: none;
+    line-height: 1.5;
+    padding: 5px;
+    z-index: 2;
+    pointer-events: none; }
+  .pitch-form__field input,
+  .pitch-form__field textarea {
+    background: white;
+    font-size: 1.2rem;
+    padding: 5px 10px;
+    border: none; }
+  .pitch-form__field--invalid::after {
+    content: '* required';
+    position: absolute;
+    font-family: "SFMono-Regular", "Roboto Mono", "Lucida Console", Monaco, Courier, monospace;
+    font-size: 1.2rem;
+    color: var(--bright);
+    right: 10px;
+    bottom: 2px;
+    z-index: 5; }
+
+.pitch-form__submit input {
+  cursor: pointer; }
+
+.pitch-form__submit__message {
+  display: block;
+  font-family: "SFMono-Regular", "Roboto Mono", "Lucida Console", Monaco, Courier, monospace;
+  font-size: 1.4rem;
+  color: var(--bright);
+  margin-top: 10px; }
+
+.pitch-form__textarea--sm textarea {
+  min-height: 2.5em; }
+
+.pitch-form__textarea--md textarea {
+  min-height: 5.5em; }
+
+.pitch-form__textarea--lg textarea {
+  min-height: 11.5em; }
+
+@media (min-width: 768px) {
+  .pitch-form__row {
+    display: flex; }
+    .pitch-form__row .pitch-form__field {
+      width: calc(50% - 8px); }
+      .pitch-form__row .pitch-form__field:first-child {
+        margin-right: 15px; }
+      .pitch-form__row .pitch-form__field input {
+        width: 100%; } }

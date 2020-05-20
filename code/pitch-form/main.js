@@ -1,0 +1,86 @@
+(function() {
+	var PitchForm = {
+		init() {
+			this.form = document.getElementById('pitch-form');
+			this.fields = this.form.querySelectorAll('input[type="text"], textarea');
+
+			this.addEventListeners()
+		},
+
+		addEventListeners() {
+			const textareas = document.querySelectorAll('.pitch-form__field textarea');
+			for (let i = 0, l = textareas.length; i < l; i++) {
+				textareas[i].addEventListener('keyup', function() {
+					if (this.scrollHeight > this.clientHeight) {
+						this.style.height = (this.scrollHeight) + 'px'
+					}
+				})
+			}
+
+			this.form.addEventListener('submit', function(e) {
+				e.preventDefault();
+				PitchForm.validateForm();
+			});
+		},
+
+		addInvalidListeners() {
+			const invalidEls = document.querySelectorAll('.pitch-form__field--invalid input, .pitch-form__field--invalid textarea')
+			for (var i = 0, l = invalidEls.length; i < l; i++) {
+				const el = invalidEls[i]
+				el.addEventListener('keyup', (e) => {
+					if (e.currentTarget.value !== '') {
+						e.currentTarget.parentElement.classList.remove('pitch-form__field--invalid')
+					}
+				})
+				el.addEventListener('blur', (e) => {
+					if (e.currentTarget.value === '') {
+						e.currentTarget.parentElement.classList.add('pitch-form__field--invalid')
+					}
+				})
+			}
+		},
+
+		validateForm() {
+			let params = [];
+			let valid = true
+
+			for (let i = 0, l = PitchForm.fields.length; i < l; i++) {
+				const field = PitchForm.fields[i]
+				if (field.value === '' && field.name !== 'visual') {
+					field.parentElement.classList.add('pitch-form__field--invalid')
+					valid = false
+				} else {
+					params.push( field.name + '=' + field.value );
+				}
+			}
+
+			if (valid) {
+				params = params.join('&') + '&submit=Submit';
+				PitchForm.send(params)
+			} else {
+				PitchForm.addInvalidListeners()
+			}
+		},
+
+		send(params) {
+			let http = new XMLHttpRequest();
+
+			http.open('POST', '/wp-content/projects/code/pitch-form/send.php', true);
+			http.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+			http.onreadystatechange = function() {
+				if (http.readyState === 4 && http.status === 200) {
+					PitchForm.afterSubmission( http.responseText );
+				}
+			}
+			http.send(params);
+		},
+
+		afterSubmission(response) {
+			response = JSON.parse(response)
+			const message = response.message ? response.message : 'We tried to submit your pitch but something went wrong. Please contact us at <a href="mailto:hello@restofworld.org?subject=PITCH">hello@restofworld.org</a>.'
+			document.querySelector('.pitch-form__submit__message').innerText = message
+		}
+	}
+
+	PitchForm.init()
+})()
