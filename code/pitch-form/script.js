@@ -99,6 +99,7 @@
       response = JSON.parse(response);
       var message = response.message ? response.message : 'We tried to submit your pitch but something went wrong. Please contact us at <a href="mailto:hello@restofworld.org?subject=PITCH">hello@restofworld.org</a>.';
       document.querySelector('.pitch-form__submit__message').innerText = message;
+      document.querySelector('.pitch-form__submit input').value = 'Submitted';
     }
   };
   PitchForm.init();
