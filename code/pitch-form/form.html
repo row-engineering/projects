@@ -1,5 +1,5 @@
 <form id="pitch-form" class="pitch-form" action="/wp-content/themes/orbis/services/pitch-form/send.php">
-	<h3>Tell us about yourself</h3>
+	<h4>Tell us about yourself</h4>
 	<div class="pitch-form__row">
 		<div class="pitch-form__field form__field">
 			<label for="name">Name</label>
@@ -14,10 +14,14 @@
 		<label for="location">City and country you're located in</label>
 		<input name="location" type="text" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }">
 	</div>
-	<h3>Tell us your story idea</h3>
+	<h4>Tell us your story idea</h4>
 	<div class="pitch-form__field pitch-form__textarea--lg form__field">
-		<label for="pitch">Describe your pitch within 300 words, including the thesis of your story. Tell us what you already know about the story. What is the story really about?</label>
+		<label for="pitch">Describe your pitch within 300 words, including the thesis of your story.</label>
 		<textarea name="pitch" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }"></textarea>
+	</div>
+	<div class="pitch-form__field pitch-form__textarea--lg form__field">
+		<label for="focus">Tell us what you already know about the story. What is the story really about?</label>
+		<textarea name="focus" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }"></textarea>
 	</div>
 	<div class="pitch-form__field pitch-form__textarea--lg form__field">
 		<label for="importance">Why is the story important right now (300 words or less)</label>

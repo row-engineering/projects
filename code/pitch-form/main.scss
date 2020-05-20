@@ -1,6 +1,12 @@
 @import '../../../themes/orbis/static-assets/scss/global/_variables.scss';
 
 .pitch-form {
+	h4 {
+		font-size: 1.8rem;
+		font-weight: bold;
+		margin: 30px auto 12px;
+	}
+
 	&__field {
 		margin-bottom: 20px;
 		width: 100%;
@@ -68,6 +74,10 @@
 	&__textarea--lg textarea { min-height: 150px; }
 
 	@media (min-width: $tablet) {
+		h4 {
+			font-size: 2rem;
+		}
+
 		&__row {
 			display: flex;
 

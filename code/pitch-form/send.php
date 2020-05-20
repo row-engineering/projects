@@ -34,11 +34,12 @@ class PitchForm {
 				"entry.1930428120" => $formData[ 'email' ],
 				"entry.2045354981" => $formData[ 'location' ],
 				"entry.1850209880" => $formData[ 'pitch' ],
+				"entry.1590478456" => $formData[ 'focus' ],
+				"entry.1364913435" => $formData[ 'importance' ],
+				"entry.324613757"  => $formData[ 'contacts' ],
 				"entry.1273893366" => $formData[ 'headline' ],
 				"entry.298881526"  => $formData[ 'excerpt' ],
 				"entry.1221603065" => $formData[ 'length' ],
-				"entry.1364913435" => $formData[ 'importance' ],
-				"entry.324613757"  => $formData[ 'contacts' ],
 				"entry.966785548"  => $formData[ 'visual' ]
 			) );
 			$this->status['message'] = 'Thank you for pitching us. We review pitches every Monday and our editors will be in touch within a week if we like your idea.';
@@ -57,11 +58,12 @@ class PitchForm {
 		$email 			= isset( $_REQUEST['email'] ) 			? 	htmlspecialchars( $_REQUEST['email'] ) 			: false;
 		$location 	= isset( $_REQUEST['location'] ) 		? 	htmlspecialchars( $_REQUEST['location'] )   : false;
 		$pitch 			= isset( $_REQUEST['pitch'] )   		? 	htmlspecialchars( $_REQUEST['pitch'] )   		: false;
+		$focus 			= isset( $_REQUEST['focus'] )   		? 	htmlspecialchars( $_REQUEST['focus'] )   		: false;
+		$importance = isset( $_REQUEST['importance'] ) 	? 	htmlspecialchars( $_REQUEST['importance'] )	: false;
+		$contacts 	= isset( $_REQUEST['contacts'] )   	? 	htmlspecialchars( $_REQUEST['contacts'] ) 	: false;
 		$headline 	= isset( $_REQUEST['headline'] )  	? 	htmlspecialchars( $_REQUEST['headline'] )  	: false;
 		$excerpt 		= isset( $_REQUEST['excerpt'] ) 		? 	htmlspecialchars( $_REQUEST['excerpt'] ) 		: false;
 		$length 		= isset( $_REQUEST['length'] ) 			? 	htmlspecialchars( $_REQUEST['length'] ) 		: false;
-		$importance = isset( $_REQUEST['importance'] ) 	? 	htmlspecialchars( $_REQUEST['importance'] )	: false;
-		$contacts 	= isset( $_REQUEST['contacts'] )   	? 	htmlspecialchars( $_REQUEST['contacts'] ) 	: false;
 		$visual 		= isset( $_REQUEST['visual'] )  		? 	htmlspecialchars( $_REQUEST['visual'] )  		: '';
 
 		if ( !$name || !$email || !$location || !$pitch || !$headline || !$excerpt || !$length || !$importance || !$contacts ) {
@@ -72,11 +74,12 @@ class PitchForm {
 				'email'  			=> $email,
 				'location'    => $location,
 				'pitch'    		=> $pitch,
+				'focus'    		=> $focus,
+				'importance'	=> $importance,
+				'contacts'    => $contacts,
 				'headline'   	=> $headline,
 				'excerpt' 		=> $excerpt,
 				'length'  		=> $length,
-				'importance'	=> $importance,
-				'contacts'    => $contacts,
 				'visual'   		=> $visual
 			);
 		}

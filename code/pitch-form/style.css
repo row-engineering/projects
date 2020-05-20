@@ -16,6 +16,11 @@
 /*--------------------------------------------------------------
 # Etc.
 --------------------------------------------------------------*/
+.pitch-form h4 {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin: 30px auto 12px; }
+
 .pitch-form__field {
   margin-bottom: 20px;
   width: 100%;
@@ -68,6 +73,8 @@
   min-height: 150px; }
 
 @media (min-width: 768px) {
+  .pitch-form h4 {
+    font-size: 2rem; }
   .pitch-form__row {
     display: flex; }
     .pitch-form__row .pitch-form__field {
