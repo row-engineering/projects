@@ -2,14 +2,14 @@
 
 .pitch-form {
 	&__field {
-		margin-bottom: 15px;
+		margin-bottom: 20px;
 		width: 100%;
 		max-width: none;
 
 		label {
 			text-transform: none;
-			line-height: 1.5;
-			padding: 5px;
+			line-height: 1.45;
+			padding: 15px;
 			z-index: 2;
 			pointer-events: none;
 		}
@@ -18,55 +18,86 @@
 		textarea {
 			background: white;
 			font-size: 1.2rem;
-			padding: 5px 10px;
+			padding: 15px;
 			border: none;
 		}
 
 		&--invalid::after {
-			content: '* required';
+			content: '*required';
 			position: absolute;
-			font-family: $monospace;
-			font-size: 1.2rem;
-			color: var(--bright);
 			right: 10px;
 			bottom: 2px;
 			z-index: 5;
 		}
 	}
-	
+
+	&__field--invalid::after,
+	&__submit__error {
+		font-family: $monospace;
+		font-size: 1.1rem;
+		letter-spacing: .5px;
+		color: var(--bright);
+	}
+
 	&__submit {
-		input {
+		margin-top: 20px;
+
+		&__btn {
 			cursor: pointer;
+			margin-top: 0;
 		}
-		
-		&__message {
-			display: block;
-			font-family: $monospace;
-			font-size: 1.4rem;
-			color: var(--bright);
+
+		&__error {
 			margin-top: 10px;
 		}
+
+		&__message {
+			line-height: 1.45;
+
+			&:empty {
+				display: none;
+			}
+		}
 	}
-	
-	&__textarea--sm textarea { min-height:  2.5em; }
-	&__textarea--md textarea { min-height:  5.5em; }
-	&__textarea--lg textarea { min-height: 11.5em; }
-	
+
+	&__field input,
+	&__textarea--sm textarea {
+		min-height:  50px;
+	}
+	&__textarea--md textarea { min-height:  80px; }
+	&__textarea--lg textarea { min-height: 150px; }
+
 	@media (min-width: $tablet) {
 		&__row {
 			display: flex;
-			
+
 			.pitch-form__field {
 				width: calc(50% - 8px);
-				
+
 				&:first-child {
-					margin-right: 15px;
+					margin-right: 20px;
 				}
 
 				input {
 					width: 100%;
 				}
 			}
-		}	
+		}
+
+		&__submit {
+			> div {
+				display: flex;
+			}
+
+			&__error {
+				line-height: 30px;
+				margin-top: 0;
+				margin-left: 15px;
+			}
+
+			&__message {
+				margin-top: 50px;
+			}
+		}
 	}
 }
