@@ -52,8 +52,9 @@
 
 .pitch-form__submit {
   margin-top: 20px; }
-  .pitch-form__submit__btn {
+  .pitch-form__submit__btn[type="submit"] {
     cursor: pointer;
+    font-size: 1.2rem;
     margin-top: 0; }
   .pitch-form__submit__error {
     margin-top: 10px; }

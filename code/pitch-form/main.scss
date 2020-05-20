@@ -48,8 +48,9 @@
 	&__submit {
 		margin-top: 20px;
 
-		&__btn {
+		&__btn[type="submit"] {
 			cursor: pointer;
+			font-size: 1.2rem;
 			margin-top: 0;
 		}
 
