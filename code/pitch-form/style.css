@@ -34,9 +34,9 @@
   .pitch-form__field input,
   .pitch-form__field textarea {
     background: white;
+    border: 1px solid #CACACA;
     font-size: 1.2rem;
-    padding: 15px;
-    border: none; }
+    padding: 15px; }
   .pitch-form__field--invalid::after {
     content: '*required';
     position: absolute;

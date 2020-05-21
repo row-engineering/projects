@@ -23,9 +23,9 @@
 		input,
 		textarea {
 			background: white;
+			border: 1px solid $lightgrey;
 			font-size: 1.2rem;
 			padding: 15px;
-			border: none;
 		}
 
 		&--invalid::after {
