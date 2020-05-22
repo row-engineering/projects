@@ -1,3 +1,5 @@
+@import '../../../themes/orbis/static-assets/scss/global/_variables.scss';
+
 .post {
 	&-header__image {
 		display: none;
@@ -15,14 +17,18 @@
 		a { font-weight: bold; }
 	}
 
+	&-content > p:first-child {
+		font-family: $gtsectra;
+	}
+
 	.btbt-image img {
 		border-radius: 50%;
-		border: 1px solid var(--bright);
+		border: $default-border;
 		max-width: 120px;
 		margin-bottom: 20px;
 	}
 
-	@media only screen and (min-width: 768px) {
+	@media (min-width: $tablet) {
 		&-header__text { border-bottom: 3px solid var(--bright); }
 
 		&-header__image.image {
@@ -42,11 +48,11 @@
 		&-content { margin-top: 0; }
 	}
 
-	@media (min-width: 992px) {
+	@media (min-width: $desktop) {
 		&-header__image.image { margin-right: 0; }
 	}
 
-	@media only screen and (min-width: 1200px) {
+	@media (min-width: $xlarge) {
 		&-header__image.image {
 			max-width: 450px;
 			margin-right: -150px;

@@ -1,8 +1,10 @@
+@import '../../../themes/orbis/static-assets/scss/global/_variables.scss';
+
 .post-content {
 	> h3 {
 		color: white;
 		background-color: var(--bright, #A732D0);
-		font-family: 'SFMono-Regular', 'Roboto Mono', 'Lucida Console', Monaco, Courier, monospace;
+		font-family: $monospace;
 		text-transform: uppercase;
 		letter-spacing: 1px;
 		font-size: 1.2rem;
@@ -33,7 +35,7 @@
 		}
 		
 		> span {
-			font-family: 'SFMono-Regular', 'Roboto Mono', 'Lucida Console', Monaco, Courier, monospace;
+			font-family: $monospace;
 			font-style: normal;
 			font-weight: bold;
 			font-size: 1.8rem;
@@ -49,7 +51,7 @@
 	}
 	
 	
-	@media (min-width: 640px) {
+	@media (min-width: $fullwell) {
 		> h3 {
 			font-size: 1.8rem;
 			line-height: 4rem;
@@ -65,14 +67,14 @@
 		}
 	}
 	
-	@media (min-width: 992px) {
+	@media (min-width: $desktop) {
 		> h3 {
 			margin-left: auto;
 			max-width: calc(100% - (50% - 280px));
 		}
 	}
 	
-	@media (min-width: 992px) and (max-width: 1140px) {
+	@media (min-width: $desktop) and (max-width: 1140px) {
 		> h3 {
 			max-width: calc(100% - 290px);
 		}

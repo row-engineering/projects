@@ -1,7 +1,25 @@
+/*--------------------------------------------------------------
+# Colors
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Palettes
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Fonts
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Breakpoints
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Sizes
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Etc.
+--------------------------------------------------------------*/
 .post-content > h3 {
   color: white;
   background-color: var(--bright, #A732D0);
-  font-family: 'SFMono-Regular', 'Roboto Mono', 'Lucida Console', Monaco, Courier, monospace;
+  font-family: "SFMono-Regular", "Roboto Mono", "Lucida Console", Monaco, Courier, monospace;
   text-transform: uppercase;
   letter-spacing: 1px;
   font-size: 1.2rem;
@@ -24,7 +42,7 @@
     top: 45%;
     left: 10%; }
   .post-content > h4 > span {
-    font-family: 'SFMono-Regular', 'Roboto Mono', 'Lucida Console', Monaco, Courier, monospace;
+    font-family: "SFMono-Regular", "Roboto Mono", "Lucida Console", Monaco, Courier, monospace;
     font-style: normal;
     font-weight: bold;
     font-size: 1.8rem;

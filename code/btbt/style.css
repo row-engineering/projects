@@ -1,3 +1,21 @@
+/*--------------------------------------------------------------
+# Colors
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Palettes
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Fonts
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Breakpoints
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Sizes
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Etc.
+--------------------------------------------------------------*/
 .post-header__image {
   display: none; }
   .post-header__image.image figcaption {
@@ -12,13 +30,16 @@
   .post-subheader__byline a {
     font-weight: bold; }
 
+.post-content > p:first-child {
+  font-family: "GT Sectra", serif; }
+
 .post .btbt-image img {
   border-radius: 50%;
   border: 1px solid var(--bright);
   max-width: 120px;
   margin-bottom: 20px; }
 
-@media only screen and (min-width: 768px) {
+@media (min-width: 768px) {
   .post-header__text {
     border-bottom: 3px solid var(--bright); }
   .post-header__image.image {
@@ -39,7 +60,7 @@
   .post-header__image.image {
     margin-right: 0; } }
 
-@media only screen and (min-width: 1200px) {
+@media (min-width: 1200px) {
   .post-header__image.image {
     max-width: 450px;
     margin-right: -150px; }
