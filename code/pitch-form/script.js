@@ -7,6 +7,7 @@
       this.form = document.getElementById('pitch-form');
       if (!this.form) return;
       this.fields = this.form.querySelectorAll('input[type="text"], textarea');
+      this.submitBtn = this.form.querySelector('.pitch-form__submit input');
       this.addEventListeners();
     },
     addEventListeners: function addEventListeners() {
@@ -45,6 +46,7 @@
       if (valid) {
         params = params.join('&') + '&submit=Submit';
         PitchForm.send(params);
+        PitchForm.submitBtn.disabled = true;
       } else {
         PitchForm.missingFieldsMsg(true);
         PitchForm.addInvalidListeners();
@@ -58,7 +60,6 @@
 
         el.addEventListener('keyup', function (e) {
           if (e.currentTarget.value !== '') {
-            console.log('keyup');
             e.currentTarget.parentElement.classList.remove('pitch-form__field--invalid');
           }
         }); // once they click out of the field, then check again whether it's empty
@@ -99,7 +100,10 @@
       response = JSON.parse(response);
       var message = response.message ? response.message : 'We tried to submit your pitch but something went wrong. Please contact us at <a href="mailto:hello@restofworld.org?subject=PITCH">hello@restofworld.org</a>.';
       document.querySelector('.pitch-form__submit__message').innerText = message;
-      document.querySelector('.pitch-form__submit input').value = 'Submitted';
+      PitchForm.submitBtn.value = 'Submitted';
+      setTimeout(function () {
+        return PitchForm.submitBtn.disabled = false;
+      }, 1000);
     }
   };
   PitchForm.init();
