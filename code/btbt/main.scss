@@ -17,7 +17,7 @@
 		a { font-weight: bold; }
 	}
 
-	&-content > p:first-child {
+	.page--article &-content > p:first-child {
 		font-family: $gtsectra;
 	}
 
