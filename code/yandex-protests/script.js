@@ -50,9 +50,15 @@
 
       var _loop = function _loop(i, l) {
         setTimeout(function () {
+          var top = _this2.randomNumber(_this2.rangeTop[0], _this2.rangeTop[1]);
+
+          var left = _this2.randomNumber(_this2.rangeLeft[0], _this2.rangeLeft[1]);
+
           var iconCont = document.createElement('span');
           iconCont.className = 'satnav-marker';
-          iconCont.style = ["top: ".concat(_this2.randomNumber(_this2.rangeTop[0], _this2.rangeTop[1]), "%;"), "left: ".concat(_this2.randomNumber(_this2.rangeLeft[0], _this2.rangeLeft[1]), "%;")].join('');
+          iconCont.style = "top: ".concat(top, "%; left: ").concat(left, "%;");
+          iconCont.dataset.top = top;
+          iconCont.dataset.left = left;
           iconCont.innerHTML = _this2.icon;
 
           if (_this2.comments[i]) {
@@ -78,10 +84,6 @@
       }
     },
     sidestep: function sidestep(iconCont) {
-      var top = parseInt(iconCont.style.top, 10);
-      var left = parseInt(iconCont.style.left, 10);
-      iconCont.dataset.top = top;
-      iconCont.dataset.left = left;
       iconCont.style.top = "".concat(this.randomNumber(-20, 120), "%");
       iconCont.style.left = "".concat(this.randomNumber(-20, 120), "%");
       iconCont.classList.add('shake');

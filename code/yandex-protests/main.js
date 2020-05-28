@@ -46,12 +46,16 @@
 		placeMarkers() {
 			for (let i = 0, l = this.numMarkers; i < l; i++) {
 				setTimeout(() => {
-					let iconCont = document.createElement('span')
+					const top = this.randomNumber(this.rangeTop[0], this.rangeTop[1])
+					const left = this.randomNumber(this.rangeLeft[0], this.rangeLeft[1])
+
+					const iconCont = document.createElement('span')
 					iconCont.className = 'satnav-marker'
-					iconCont.style = [
-						`top: ${this.randomNumber(this.rangeTop[0], this.rangeTop[1])}%;`,
-						`left: ${this.randomNumber(this.rangeLeft[0], this.rangeLeft[1])}%;`
-					].join('')
+					iconCont.style = `top: ${top}%; left: ${left}%;`
+
+					iconCont.dataset.top = top
+					iconCont.dataset.left = left
+
 					iconCont.innerHTML = this.icon
 
 					if (this.comments[i]) {
@@ -70,12 +74,6 @@
 		},
 
 		sidestep(iconCont) {
-			let top = parseInt(iconCont.style.top, 10);
-			let left = parseInt(iconCont.style.left, 10);
-
-			iconCont.dataset.top = top
-			iconCont.dataset.left = left
-
 			iconCont.style.top = `${this.randomNumber(-20, 120)}%`;
 			iconCont.style.left = `${this.randomNumber(-20, 120)}%`;
 
