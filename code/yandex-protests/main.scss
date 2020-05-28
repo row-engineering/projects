@@ -1,3 +1,5 @@
+$purple: #4F3575;
+
 .article--featured {
 	.post-header__text {
 		pointer-events: none;
@@ -7,36 +9,49 @@
 		position: absolute;
 		z-index: 1;
 		transition: top ease-out 200ms, left ease-out 200ms;
-		
-		// &.comment {
-		// 	z-index: 10;
-		// 	> span {
-		// 		display: block;
-		// 		// background: #999;
-		// 		background: #4f3575;
-		// 		max-width: 200px;
-		// 		padding: 5px 10px;
-		// 		border-radius: 5px;
-		// 		box-shadow: 2px 2px 3px #666;
-		// 		font-size: 1.2rem;
-		// 		line-height: 1.2;
-		// 		position: relative;
-		// 		top: -95px;
-		// 		left: 40px;
-		// 		&::before {
-		// 			content: '';
-		// 			width: 0px;
-		// 			height: 0px;
-		// 			position: absolute;
-		// 			border-left: 10px solid #4f3575;
-		// 			border-right: 10px solid transparent;
-		// 			border-top: 10px solid #4f3575;
-		// 			border-bottom: 10px solid transparent;
-		// 			left: 19px;
-		// 			bottom: -19px;
-		// 		}
-		// 	}
-		// }
+
+		* { pointer-events: none; }
+
+		&.comment {
+			z-index: 10;
+			animation: shake 250ms ease-in-out infinite both;
+
+			> span {
+				display: none;
+				// background: #999;
+				background: $purple;
+				width: 135px;
+				padding: 5px 10px;
+				border-radius: 5px;
+				box-shadow: 2px 2px 3px #666;
+				font-size: 1.2rem;
+				line-height: 1.2;
+				position: absolute;
+				bottom: 57px;
+				left: 22px;
+
+				&::before {
+					content: '';
+					width: 0px;
+					height: 0px;
+					position: absolute;
+					border-left: 8px solid $purple;
+					border-right: 8px solid transparent;
+					border-top: 8px solid $purple;
+					border-bottom: 8px solid transparent;
+					left: 9px;
+					bottom: -12px;
+				}
+			}
+
+			&.show-comment {
+				animation-duration: .5s;
+				z-index: 15;
+
+				> svg { fill: $purple; }
+				span { display: block; }
+			}
+		}
 	}
 
 	.post.text-backdrop.left .post-header__text::after {
@@ -57,13 +72,24 @@
 }
 
 @keyframes shake {
+	10%,
+	90% {
+		transform: translate3d(-2px, 1px, 0);
+	}
+
 	20%,
 	80% {
-		transform: translate3d(2px, 2px, 0);
+		transform: translate3d(-1px, 2px, 0);
+	}
+
+	30%,
+	50%,
+	70% {
+		transform: translate3d(1px, 2px, 0);
 	}
 
 	40%,
 	60% {
-		transform: translate3d(-2px, -2px, 0);
+		transform: translate3d(2px, 1px, 0);
 	}
 }
