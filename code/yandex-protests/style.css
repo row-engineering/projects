@@ -1,0 +1,39 @@
+.article--featured .post-header__text {
+  pointer-events: none; }
+
+.article--featured .satnav-marker {
+  position: absolute;
+  z-index: 1;
+  transition: top ease-out 200ms, left ease-out 200ms; }
+
+.article--featured .post.text-backdrop.left .post-header__text::after {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0, rgba(0, 0, 0, 0) 100%); }
+  @media (min-width: 992px) {
+    .article--featured .post.text-backdrop.left .post-header__text::after {
+      background: radial-gradient(ellipse at bottom left, black 0, rgba(0, 0, 0, 0) 65%);
+      height: 50vh;
+      width: 66vw; } }
+
+.shake {
+  -webkit-animation: shake 500ms ease both;
+          animation: shake 500ms ease both;
+  transform: translate3d(0, 0, 0);
+  -webkit-backface-visibility: hidden;
+          backface-visibility: hidden;
+  perspective: 1000px; }
+
+@-webkit-keyframes shake {
+  20%,
+  80% {
+    transform: translate3d(2px, 2px, 0); }
+  40%,
+  60% {
+    transform: translate3d(-2px, -2px, 0); } }
+
+@keyframes shake {
+  20%,
+  80% {
+    transform: translate3d(2px, 2px, 0); }
+  40%,
+  60% {
+    transform: translate3d(-2px, -2px, 0); } }
