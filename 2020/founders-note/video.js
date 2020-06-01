@@ -1,7 +1,7 @@
 (function() {
 	var FoundersVideo = {
 		init: function() {
-			var videoEl = document.getElementById('founder-video-frame') || false;
+			var videoEl = document.getElementById('founders-video-frame') || false;
 			if (videoEl) {
 				var palette = document.documentElement.className;
 				var map = {
