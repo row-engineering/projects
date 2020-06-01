@@ -40,162 +40,159 @@
 /*--------------------------------------------------------------
 # Etc
 --------------------------------------------------------------*/
-.landing-index__item__country, .influencer-nav__social .share-icon:first-child::after, .influencer-header__meta, .influencer-content__img__credit, .influencer-content__img__caption-likes, .influencer-content__count, .influencer-footer__meta-reporting {
-  font-family: 'SFMono-Regular', 'Roboto Mono', 'Lucida Console', Monaco, Courier, monospace;
-  text-transform: uppercase;
-  letter-spacing: 1px; }
-
-.landing-header {
+#blue-sky .landing-header {
   padding: 30px 20px;
   text-align: center; }
-  .landing-header__headline, .landing-header__byline {
+  #blue-sky .landing-header__headline, #blue-sky .landing-header__byline {
     font-weight: bold;
     line-height: 1; }
-  .landing-header__headline {
+  #blue-sky .landing-header__headline {
     font-size: 2.8rem; }
-  .landing-header__byline {
+  #blue-sky .landing-header__byline {
     font-size: 1rem;
     margin: 1em 0; }
-    .landing-header__byline a {
+    #blue-sky .landing-header__byline a {
       text-transform: uppercase;
       border-bottom: 0; }
-  .landing-header__dek {
+  #blue-sky .landing-header__dek {
     font-family: 'GT Sectra', serif;
     font-size: 1.4rem;
     line-height: 1.2; }
 
-.landing-index {
+#blue-sky .landing-index {
   display: flex;
   flex-wrap: wrap; }
-  .landing-index__item {
+  #blue-sky .landing-index__item {
     flex-grow: 0;
     flex-shrink: 0;
     flex-basis: calc(50% - 3px);
     position: relative;
     margin: 0 5px 5px 0;
     border-bottom: 0; }
-    .landing-index__item:nth-child(even) {
+    #blue-sky .landing-index__item:nth-child(even) {
       margin-right: 0; }
-    .landing-index__item__img {
+    #blue-sky .landing-index__item__img {
       position: absolute;
       height: 100%;
       width: 100%; }
-      .landing-index__item__img-container {
+      #blue-sky .landing-index__item__img-container {
         position: relative;
         height: 0;
         padding-bottom: 100%;
         overflow: hidden; }
-    .landing-index__item__text {
+    #blue-sky .landing-index__item__text {
       color: white;
       position: absolute;
       bottom: 5px;
       width: 100%; }
-    .landing-index__item__country, .landing-index__item__handle {
+    #blue-sky .landing-index__item__country, #blue-sky .landing-index__item__handle {
       display: flex;
       justify-content: center; }
-      .landing-index__item__country span, .landing-index__item__handle span {
+      #blue-sky .landing-index__item__country span, #blue-sky .landing-index__item__handle span {
         display: inline-block;
         padding: 2px 10px;
         background: #F21C82;
         text-align: center; }
-    .landing-index__item__country {
+    #blue-sky .landing-index__item__country {
       font-size: 1rem;
       margin-bottom: .5em; }
-    .landing-index__item__handle {
-      font-size: 1.2rem; }
+    #blue-sky .landing-index__item__handle {
+      font-size: 1.2rem;
+      font-weight: normal;
+      margin-bottom: 0; }
 
-.landing-footer {
+#blue-sky .landing-footer {
   padding: 40px 20px 20px; }
-  .landing-footer .footer-share {
+  #blue-sky .landing-footer .footer-share {
     margin-bottom: 50px; }
 
 @media (min-width: 768px) {
-  .landing-header {
+  #blue-sky .landing-header {
     padding: 30px; }
-    .landing-header__headline {
+    #blue-sky .landing-header__headline {
       font-size: 3.2rem; }
-    .landing-header__byline {
+    #blue-sky .landing-header__byline {
       font-size: 1.2rem; }
-    .landing-header__dek {
+    #blue-sky .landing-header__dek {
       font-size: 1.8rem;
       max-width: 500px;
       margin: 0 auto; }
-  .landing-index__item {
+  #blue-sky .landing-index__item {
     flex-basis: calc(25% - 4px); }
-    .landing-index__item:nth-child(even) {
+    #blue-sky .landing-index__item:nth-child(even) {
       margin-right: 5px; }
-    .landing-index__item:nth-child(4n + 4) {
+    #blue-sky .landing-index__item:nth-child(4n + 4) {
       margin-right: 0; }
-    .landing-index__item__text {
+    #blue-sky .landing-index__item__text {
       bottom: 12px; }
-    .landing-index__item__handle span {
+    #blue-sky .landing-index__item__handle span {
       font-size: 1.6rem; }
-  .landing-footer {
+  #blue-sky .landing-footer {
     display: flex;
     justify-content: space-around;
     padding: 45px; }
-    .landing-footer .footer-share, .landing-footer__newsletter {
+    #blue-sky .landing-footer .footer-share, #blue-sky .landing-footer__newsletter {
       width: 300px; }
-    .landing-footer__newsletter-form {
+    #blue-sky .landing-footer__newsletter-form {
       display: flex;
       flex-direction: column; }
-      .landing-footer__newsletter-form__submit.mti-button {
+      #blue-sky .landing-footer__newsletter-form__submit.mti-button {
         width: 150px;
         align-self: flex-end; }
-      .landing-footer__newsletter-form__feedback {
+      #blue-sky .landing-footer__newsletter-form__feedback {
         text-align: right; } }
 
 @media (min-width: 992px) {
-  .landing-index__item__handle span {
+  #blue-sky .landing-index__item__handle span {
     font-size: 2rem; } }
 
-.influencer__landing-link {
+#blue-sky .influencer__landing-link {
   position: fixed;
   top: 14px;
   left: 20px;
   line-height: 40px;
   border-bottom: 0;
   z-index: 10; }
-  .influencer__landing-link--desktop {
+  #blue-sky .influencer__landing-link--desktop {
     display: none; }
-  .influencer__landing-link--mobile {
+  #blue-sky .influencer__landing-link--mobile {
     color: white;
     font-size: 28px; }
 
-.influencer-nav {
+#blue-sky .influencer-nav {
   display: inline-flex;
   flex-wrap: nowrap;
   overflow-x: scroll;
   padding: 15px 0;
   margin: 0 -5px;
   width: 100vw; }
-  .influencer-nav__wrapper {
+  #blue-sky .influencer-nav__wrapper {
     border-bottom: 1px solid #F21C82; }
-  .influencer-nav__section {
+  #blue-sky .influencer-nav__section {
     display: flex; }
-  .influencer-nav__list-item,
-  .influencer-nav__social .share-icon {
+  #blue-sky .influencer-nav__list-item,
+  #blue-sky .influencer-nav__social .share-icon {
     margin-right: 15px; }
-  .influencer-nav__list-item__img,
-  .influencer-nav__social .share-icon {
+  #blue-sky .influencer-nav__list-item__img,
+  #blue-sky .influencer-nav__social .share-icon {
     height: 60px;
     width: 60px;
     border-radius: 50%; }
-  .influencer-nav__list {
+  #blue-sky .influencer-nav__list {
     padding-left: 5px; }
-    .influencer-nav__list-item {
+    #blue-sky .influencer-nav__list-item {
       max-width: 60px;
       border-bottom: 0; }
-      .influencer-nav__list-item:not(.active) .influencer-nav__list-item__img {
+      #blue-sky .influencer-nav__list-item:not(.active) .influencer-nav__list-item__img {
         height: 56px;
         width: 56px; }
-        .influencer-nav__list-item:not(.active) .influencer-nav__list-item__img-wrapper {
+        #blue-sky .influencer-nav__list-item:not(.active) .influencer-nav__list-item__img-wrapper {
           border: 1px solid #F21C82;
           border-radius: 50%;
           padding: 1px; }
-      .influencer-nav__list-item__img {
+      #blue-sky .influencer-nav__list-item__img {
         background-size: cover; }
-      .influencer-nav__list-item__handle {
+      #blue-sky .influencer-nav__list-item__handle {
         display: block;
         max-width: 100%;
         white-space: nowrap;
@@ -205,10 +202,10 @@
         line-height: 1.2;
         text-align: center;
         margin-top: .75em; }
-  .influencer-nav__social {
+  #blue-sky .influencer-nav__social {
     position: relative;
     margin-left: 15px; }
-    .influencer-nav__social::before {
+    #blue-sky .influencer-nav__social::before {
       content: '';
       display: block;
       position: absolute;
@@ -216,247 +213,258 @@
       top: -3px;
       height: 85px;
       border-left: 1px solid #CACACA; }
-    .influencer-nav__social .share-btns__btn:first-child {
+    #blue-sky .influencer-nav__social .share-btns__btn:first-child {
       margin-left: 0; }
-    .influencer-nav__social .share-icon {
+    #blue-sky .influencer-nav__social .share-icon {
       background-color: #F21C82;
       padding: 15px; }
-      .influencer-nav__social .share-icon:first-child::after {
+      #blue-sky .influencer-nav__social .share-icon:first-child::after {
         content: 'Share This';
+        font-family: "SFMono-Regular", "Roboto Mono", "Lucida Console", Monaco, Courier, monospace;
         color: #F21C82;
         font-size: 1rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
         position: absolute;
         bottom: -5px;
         left: 0; }
-      .influencer-nav__social .share-icon svg {
+      #blue-sky .influencer-nav__social .share-icon svg {
         fill: var(--body);
         height: 30px;
         width: 30px; }
 
-.influencer-main {
+#blue-sky .influencer-main {
   margin: 24px 15px; }
-  .influencer-main__column.column--image {
+  #blue-sky .influencer-main__column.column--image {
     display: none; }
 
-.influencer-header__person, .influencer-header__meta {
+#blue-sky .influencer-header__person, #blue-sky .influencer-header__meta {
   color: #F21C82;
   line-height: 1.5; }
 
-.influencer-header__person {
-  font-size: 1.4rem; }
-  .influencer-header__person-info {
+#blue-sky .influencer-header__person {
+  font-size: 1.8rem;
+  margin-bottom: 0; }
+  #blue-sky .influencer-header__person-handle {
+    font-weight: normal; }
+  #blue-sky .influencer-header__person-info {
     font-size: 1.8rem;
     font-weight: bold; }
-    .influencer-header__person-info .name::before {
+    #blue-sky .influencer-header__person-info .name::before {
       content: ', ';
-      margin-left: -3px;
+      margin-left: -4px;
       font-size: 1.4rem; }
-    .influencer-header__person-info .age:not(:empty)::before {
+    #blue-sky .influencer-header__person-info .age:not(:empty)::before {
       content: ', '; }
 
-.influencer-header__meta {
-  font-size: 1rem; }
-  .influencer-header__meta-followers {
-    text-transform: none; }
-  .influencer-header__meta-location {
-    display: block; }
-    .influencer-header__meta-location .city + .country:not(:empty)::before {
-      content: ', '; }
+#blue-sky .influencer-header__meta-followers {
+  text-transform: none; }
 
-.influencer-header__bio {
+#blue-sky .influencer-header__meta-location {
+  display: block; }
+  #blue-sky .influencer-header__meta-location .city + .country:not(:empty)::before {
+    content: ', '; }
+
+#blue-sky .influencer-header__bio {
   font-weight: bold;
   font-size: 1.4rem;
   line-height: 1.22;
   margin: 30px 0; }
 
-.influencer-content__img {
+#blue-sky .influencer-content__img {
   margin: 0 -15px;
   border: 1px solid #F21C82; }
-  .influencer-content__img-container {
+  #blue-sky .influencer-content__img-container {
     margin-bottom: 30px; }
-  .influencer-content__img__text {
+  #blue-sky .influencer-content__img__text {
     margin: 5px 0 10px; }
-  .influencer-content__img__credit {
-    font-size: 1rem;
+  #blue-sky .influencer-content__img__credit {
     text-align: right;
     color: #555; }
-  .influencer-content__img__caption {
+  #blue-sky .influencer-content__img__caption {
     color: #555;
     font-family: 'Moderat', sans-serif;
     font-size: 1.3rem;
     line-height: 1.5;
     text-transform: none;
     margin-top: 10px; }
-    .influencer-content__img__caption-likes {
+    #blue-sky .influencer-content__img__caption-likes {
       color: #F21C82;
       font-size: 1.2rem; }
-      .influencer-content__img__caption-likes:not(:empty)::before, .influencer-content__img__caption-likes:not(:empty)::after {
+      #blue-sky .influencer-content__img__caption-likes:not(:empty)::before, #blue-sky .influencer-content__img__caption-likes:not(:empty)::after {
         margin-right: 8px; }
-      .influencer-content__img__caption-likes:not(:empty)::before {
+      #blue-sky .influencer-content__img__caption-likes:not(:empty)::before {
         content: '\2764'; }
-      .influencer-content__img__caption-likes:not(:empty)::after {
+      #blue-sky .influencer-content__img__caption-likes:not(:empty)::after {
         content: ' LIKES'; }
-    .influencer-content__img__caption a {
+    #blue-sky .influencer-content__img__caption a {
       color: #F21C82;
       border-bottom: none; }
 
-.influencer-content__count {
+#blue-sky .influencer-content__count {
   font-size: 1.2rem;
   letter-spacing: 1.5px;
   margin-bottom: .5em; }
 
-.influencer-content__question {
+#blue-sky .influencer-content__question {
   font-size: 2.8rem;
   line-height: .95;
   font-weight: bold;
   margin-bottom: 12px; }
 
-.influencer-content__answer,
-.influencer-content__answer p {
+#blue-sky .influencer-content__answer,
+#blue-sky .influencer-content__answer p {
   font-family: 'GT Sectra', 'Palatino', 'Times New Roman', serif;
   font-size: 1.8rem;
   line-height: 1.25; }
 
-.influencer-content__answer {
+#blue-sky .influencer-content__answer {
   margin-bottom: 3rem; }
-  .influencer-content__answer p {
+  #blue-sky .influencer-content__answer p {
     margin-bottom: 2rem; }
 
-.influencer-footer {
+#blue-sky .influencer-footer {
   margin-top: 40px; }
-  .influencer-footer__meta-profile {
+  #blue-sky .influencer-footer__meta-profile {
     font-size: 1.4rem;
     line-height: 1.2; }
-    .influencer-footer__meta-profile a {
+    #blue-sky .influencer-footer__meta-profile a {
       color: #F21C82;
       border-bottom: 0; }
-  .influencer-footer__meta-reporting {
+  #blue-sky .influencer-footer__meta-reporting {
     font-size: 1.2rem;
     line-height: 1.3;
     margin: 15px 0 30px; }
-    .influencer-footer__meta-reporting__contribs::before {
+    #blue-sky .influencer-footer__meta-reporting__contribs::before {
       content: '\2022'; }
 
 @media (min-width: 768px) {
-  .influencer.mti {
+  #blue-sky .influencer.mti {
     padding: 0 20px; }
-  .influencer__landing-link--mobile {
+  #blue-sky .influencer__landing-link--mobile {
     display: none; }
-  .influencer__landing-link--desktop {
+  #blue-sky .influencer__landing-link--desktop {
     display: block;
     font-weight: bold;
     color: white; }
-    .influencer__landing-link--desktop::before {
+    #blue-sky .influencer__landing-link--desktop::before {
       content: '\2190';
       margin-right: 2px; }
-  .influencer-nav {
+  #blue-sky .influencer-nav {
     padding: 20px 0;
     margin: 0 -20px; }
-    .influencer-nav__list-item,
-    .influencer-nav__social .share-icon {
+    #blue-sky .influencer-nav__list-item,
+    #blue-sky .influencer-nav__social .share-icon {
       margin-right: 25px; }
-    .influencer-nav__list-item__img,
-    .influencer-nav__social .share-icon {
+    #blue-sky .influencer-nav__list-item__img,
+    #blue-sky .influencer-nav__social .share-icon {
       height: 75px;
       width: 75px; }
-    .influencer-nav__list {
+    #blue-sky .influencer-nav__list {
       padding-left: 20px; }
-      .influencer-nav__list-item {
+      #blue-sky .influencer-nav__list-item {
         max-width: 75px; }
-        .influencer-nav__list-item:not(.active) .influencer-nav__list-item__img {
+        #blue-sky .influencer-nav__list-item:not(.active) .influencer-nav__list-item__img {
           height: 69px;
           width: 69px; }
-          .influencer-nav__list-item:not(.active) .influencer-nav__list-item__img-wrapper {
+          #blue-sky .influencer-nav__list-item:not(.active) .influencer-nav__list-item__img-wrapper {
             border-width: 2px; }
-    .influencer-nav__social {
+    #blue-sky .influencer-nav__social {
       margin-left: 25px; }
-      .influencer-nav__social::before {
+      #blue-sky .influencer-nav__social::before {
         left: -25px;
         height: 105px; }
-      .influencer-nav__social .share-icon {
+      #blue-sky .influencer-nav__social .share-icon {
         padding: 20px; }
-        .influencer-nav__social .share-icon svg {
+        #blue-sky .influencer-nav__social .share-icon svg {
           height: 35px;
           width: 35px; }
-  .influencer-main {
+  #blue-sky .influencer-main {
     max-width: 600px;
     margin: 40px auto; }
-  .influencer-header__person {
+  #blue-sky .influencer-header__person {
     font-size: 1.6rem; }
-    .influencer-header__person-info {
+    #blue-sky .influencer-header__person-info {
       font-size: 2rem; }
-  .influencer-header__bio {
+  #blue-sky .influencer-header__meta {
+    font-size: 1rem; }
+  #blue-sky .influencer-header__bio {
     font-size: 1.6rem;
     line-height: 1.3;
     margin: 20px 0 40px; }
-  .influencer-content__img {
+  #blue-sky .influencer-content__img {
     margin: 0; }
-  .influencer-content__question {
+    #blue-sky .influencer-content__img__credit {
+      font-size: 1rem; }
+  #blue-sky .influencer-content__question {
     font-size: 3rem;
     line-height: 1; }
-  .influencer-content__answer {
+  #blue-sky .influencer-content__answer {
     margin-bottom: 4rem; }
-  .influencer-footer__meta-profile {
+  #blue-sky .influencer-footer__meta-profile {
     font-size: 1.6rem; }
-  .influencer-footer__meta-reporting {
+  #blue-sky .influencer-footer__meta-reporting {
     margin: 20px 0 40px; } }
 
 @media (min-width: 992px) {
-  .influencer-main {
+  #blue-sky .influencer-main {
     display: flex;
     justify-content: space-between;
     margin: 40px 75px;
     max-width: none; }
-    .influencer-main__column.column--image {
+    #blue-sky .influencer-main__column.column--image {
       display: flex;
       flex-direction: column;
       padding-bottom: 200px;
       width: 360px; }
-    .influencer-main__column.column--primary {
+    #blue-sky .influencer-main__column.column--primary {
       margin-left: 50px; }
-  .column--primary .influencer-content__img-container {
+  #blue-sky .influencer .column--primary .influencer-content__img-container {
     display: none; }
-  .column--image .influencer-content__img {
+  #blue-sky .influencer .column--image .influencer-content__img {
     margin: 0 auto;
     max-width: 360px;
     overflow: hidden; }
-    .column--image .influencer-content__img-container {
+    #blue-sky .influencer .column--image .influencer-content__img-container {
       display: table;
       width: 1px;
       margin-bottom: 45px; }
-      .column--image .influencer-content__img-container.unloaded .image__wrapper {
+      #blue-sky .influencer .column--image .influencer-content__img-container.unloaded .image__wrapper {
         width: 288px; }
-    .column--image .influencer-content__img__text {
-      display: table-row; }
-    .column--image .influencer-content__img .image__wrapper {
+    #blue-sky .influencer .column--image .influencer-content__img__text {
+      display: table-row;
+      margin: 0; }
+    #blue-sky .influencer .column--image .influencer-content__img__credit {
+      margin-top: 5px; }
+    #blue-sky .influencer .column--image .influencer-content__img .image__wrapper {
       position: relative;
       width: 360px; }
-      .column--image .influencer-content__img .image__wrapper img {
+      #blue-sky .influencer .column--image .influencer-content__img .image__wrapper img {
         width: 100%; } }
 
 @media (min-width: 1200px) {
-  .influencer.mti {
+  #blue-sky .influencer.mti {
     display: flex;
     flex-direction: column;
     justify-content: center; }
-  .influencer-nav {
+  #blue-sky .influencer-nav {
     width: auto; }
-    .influencer-nav__wrapper {
+    #blue-sky .influencer-nav__wrapper {
       display: inline-block;
       margin: 0 auto; }
-  .influencer-main {
+  #blue-sky .influencer-main {
     justify-content: space-around; }
-    .influencer-main__column {
+    #blue-sky .influencer-main__column {
       width: calc(50% - 50px); }
-      .influencer-main__column.column--image {
+      #blue-sky .influencer-main__column.column--image {
         width: 420px; }
-      .influencer-main__column.column--primary {
+      #blue-sky .influencer-main__column.column--primary {
         margin-left: 0; }
-  .column--image .influencer-content__img {
+  #blue-sky .influencer .column--image .influencer-content__img {
     max-width: 420px; }
-    .column--image .influencer-content__img-container.unloaded .image__wrapper {
+    #blue-sky .influencer .column--image .influencer-content__img-container.unloaded .image__wrapper {
       width: 336px; }
-    .column--image .influencer-content__img .image__wrapper {
+    #blue-sky .influencer .column--image .influencer-content__img .image__wrapper {
       width: 420px; } }
 
 /* adapted from https://codepen.io/lisafolkerson/pen/BjRoJO */
