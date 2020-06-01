@@ -591,9 +591,6 @@
 
 .meta-header {
   margin-bottom: 10px; }
-  @media (min-width: 768px) {
-    .meta-header__text {
-      font-size: 1.6rem; } }
 
 .share-btns {
   padding: 0; }
