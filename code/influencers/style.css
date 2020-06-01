@@ -243,16 +243,16 @@
   line-height: 1.5; }
 
 #blue-sky .influencer-header__person {
-  font-size: 1.8rem;
   margin-bottom: 0; }
   #blue-sky .influencer-header__person-handle {
+    font-size: 1.7rem;
     font-weight: normal; }
   #blue-sky .influencer-header__person-info {
     font-size: 1.8rem;
     font-weight: bold; }
     #blue-sky .influencer-header__person-info .name::before {
       content: ', ';
-      margin-left: -4px;
+      margin-left: -8px;
       font-size: 1.4rem; }
     #blue-sky .influencer-header__person-info .age:not(:empty)::before {
       content: ', '; }
@@ -382,10 +382,12 @@
   #blue-sky .influencer-main {
     max-width: 600px;
     margin: 40px auto; }
-  #blue-sky .influencer-header__person {
-    font-size: 1.6rem; }
-    #blue-sky .influencer-header__person-info {
-      font-size: 2rem; }
+  #blue-sky .influencer-header__person-handle {
+    font-size: 1.9rem; }
+  #blue-sky .influencer-header__person-info {
+    font-size: 2rem; }
+    #blue-sky .influencer-header__person-info .name::before {
+      margin-left: -12px; }
   #blue-sky .influencer-header__meta {
     font-size: 1rem; }
   #blue-sky .influencer-header__bio {

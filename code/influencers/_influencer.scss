@@ -123,10 +123,12 @@
     }
 
     &__person {
-      font-size: 1.8rem;
       margin-bottom: 0;
-
-      &-handle { font-weight: normal; }
+      
+      &-handle {
+        font-size: 1.7rem;
+        font-weight: normal;
+      }
 
       &-info {
         font-size: 1.8rem;
@@ -134,7 +136,7 @@
 
         .name::before {
           content: ', ';
-          margin-left: -4px;
+          margin-left: -8px;
           font-size: 1.4rem;
         }
 
@@ -323,8 +325,11 @@
 
     &-header {
       &__person {
-        font-size: 1.6rem;
-        &-info { font-size: 2rem; }
+        &-handle { font-size: 1.9rem; }
+        &-info {
+          font-size: 2rem;
+          .name::before { margin-left: -12px; }
+        }
       }
 
       &__meta { font-size: 1rem; }
