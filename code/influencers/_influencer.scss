@@ -1,4 +1,4 @@
-.influencer {
+#blue-sky .influencer {
   &__landing-link {
     position: fixed;
     top: 14px;
@@ -90,10 +90,12 @@
         padding: 15px;
 
         &:first-child::after {
-          @extend %meta;
           content: 'Share This';
+          font-family: $monospace;
           color: $magenta;
           font-size: 1rem;
+          letter-spacing: 1px;
+          text-transform: uppercase;
           position: absolute;
           bottom: -5px;
           left: 0;
@@ -121,7 +123,10 @@
     }
 
     &__person {
-      font-size: 1.4rem;
+      font-size: 1.8rem;
+      margin-bottom: 0;
+
+      &-handle { font-weight: normal; }
 
       &-info {
         font-size: 1.8rem;
@@ -129,7 +134,7 @@
 
         .name::before {
           content: ', ';
-          margin-left: -3px;
+          margin-left: -4px;
           font-size: 1.4rem;
         }
 
@@ -138,9 +143,6 @@
     }
 
     &__meta {
-      @extend %meta;
-      font-size: 1rem;
-
       &-followers { text-transform: none; }
 
       &-location {
@@ -167,8 +169,6 @@
       &__text { margin: 5px 0 10px; }
 
       &__credit {
-        @extend %meta;
-        font-size: 1rem;
         text-align: right;
         color: #555;
       }
@@ -182,7 +182,6 @@
         margin-top: 10px;
 
         &-likes {
-          @extend %meta;
           color: $magenta;
           font-size: 1.2rem;
 
@@ -204,7 +203,6 @@
     }
 
     &__count {
-      @extend %meta;
       font-size: 1.2rem;
       letter-spacing: 1.5px;
       margin-bottom: .5em;
@@ -245,7 +243,6 @@
       }
 
       &-reporting {
-        @extend %meta;
         font-size: 1.2rem;
         line-height: 1.3;
         margin: 15px 0 30px;
@@ -330,6 +327,8 @@
         &-info { font-size: 2rem; }
       }
 
+      &__meta { font-size: 1rem; }
+
       &__bio {
         font-size: 1.6rem;
         line-height: 1.3;
@@ -338,7 +337,10 @@
     }
 
     &-content {
-      &__img { margin: 0; }
+      &__img {
+        margin: 0;
+        &__credit { font-size: 1rem; }
+      }
 
       &__question {
         font-size: 3rem;
@@ -373,9 +375,9 @@
       }
     }
 
-    .column--primary &-content__img-container { display: none; }
+    .column--primary .influencer-content__img-container { display: none; }
 
-    .column--image &-content__img {
+    .column--image .influencer-content__img {
       margin: 0 auto;
       max-width: 360px;
       overflow: hidden;
@@ -387,7 +389,12 @@
         &.unloaded .image__wrapper { width: 288px; }
       }
 
-      &__text { display: table-row; }
+      &__text {
+        display: table-row;
+        margin: 0;
+      }
+      
+      &__credit { margin-top: 5px; }
 
       .image__wrapper {
         position: relative;
@@ -422,7 +429,7 @@
       }
     }
 
-    .column--image &-content__img {
+    .column--image .influencer-content__img {
       max-width: 420px;
 
       &-container {

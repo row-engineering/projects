@@ -63,7 +63,7 @@ Templates.influencerIndex = `
     </figure>
     <div class="landing-index__item__text">
       <%= var location = this.country ? this.country : this.city; %>
-      <h5 class="landing-index__item__country"><span><% location %></span></h5>
+      <span class="landing-index__item__country mono"><span><% location %></span></span>
       <h3 class="landing-index__item__handle"><span><% this.handle %></span></h3>
     </div>
   </button>
@@ -109,7 +109,7 @@ Templates.influencerPage = `
             <span class="influencer-header__person-handle"><% info.handle %></span>
             <span class="influencer-header__person-info"><span class="name"><% info.name %></span><span class="age"><% info.age %></span></span>
           </h1>
-          <div class="influencer-header__meta">
+          <div class="influencer-header__meta meta">
             <% info.followers %> <span class="influencer-header__meta-followers">Followers on</span> <% info.platform %>
             <span class="influencer-header__meta-location">
               <span class="city"><% info.city %></span><span class="country"><% info.country %></span>
@@ -122,7 +122,7 @@ Templates.influencerPage = `
           <%= for (var i = 0, l = content.length; i < l; i++) { %>
             <%= if (content[i].type.toLowerCase() === 'question') { %>
               <div class="influencer-content__qa">
-                <div class="influencer-content__count"><% qCount %>/<% this.influencer.qTotal %></div>
+                <div class="influencer-content__count meta"><% qCount %>/<% this.influencer.qTotal %></div>
                 <h3 class="influencer-content__question"><% content[i].question %></h3>
                 <div class="influencer-content__answer"><% content[i].answer %></div>
               </div>
@@ -138,7 +138,7 @@ Templates.influencerPage = `
               Find more of <% info['name'] %> on <% info['platform'] %>,
               <a href="<% info['link'] %>" target="_blank" alt="Find more of <% info['name'] %> on <% info['platform'] %>"><% info['handle'] %></a>
             </div>
-            <div class="influencer-footer__meta-reporting">
+            <div class="influencer-footer__meta-reporting meta">
               <span class="influencer-footer__meta-reporting__date"><% info['updated'] %></span>
               <%= var contribs = info['additional-contributors']; %>
               <%= if (contribs) { %>
@@ -177,9 +177,9 @@ Templates.influencerImage = `
       </div>
     </div>
     <figcaption class="influencer-content__img__text">
-      <div class="influencer-content__img__credit"><% this.credit %></div>
+      <div class="influencer-content__img__credit meta"><% this.credit %></div>
       <div class="influencer-content__img__caption">
-        <span class="influencer-content__img__caption-likes"><% this.likes %></span>
+        <span class="influencer-content__img__caption-likes meta"><% this.likes %></span>
         <% this.caption %>
       </div>
     </figcaption>
@@ -189,10 +189,10 @@ Templates.influencerImage = `
 /********************************* SHARED *********************************/
 
 Templates.metaHeader = `
-  <h6 class="meta-header">
+  <div class="meta-header">
     <span class="meta-header__text"><% this.text %></span>
     <span class="meta-header__rule"></span>
-  </h6>
+  </div>
 `
 
 Templates.socialBtn = `

@@ -1,4 +1,4 @@
-.landing {
+#blue-sky .landing {
   &-header {
     padding: 30px 20px;
     text-align: center;
@@ -75,12 +75,15 @@
       }
 
       &__country {
-        @extend %meta;
         font-size: 1rem;
         margin-bottom: .5em;
       }
 
-      &__handle { font-size: 1.2rem; }
+      &__handle {
+        font-size: 1.2rem;
+        font-weight: normal;
+        margin-bottom: 0;
+      }
     }
   }
 
