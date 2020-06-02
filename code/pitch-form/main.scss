@@ -7,108 +7,24 @@
 		margin: 30px auto 12px;
 	}
 
-	&__field {
-		margin-bottom: 20px;
-		width: 100%;
-		max-width: none;
-
-		label {
-			text-transform: none;
-			line-height: 1.45;
-			padding: 15px;
-			z-index: 2;
-			pointer-events: none;
-		}
-
-		input,
-		textarea {
-			background: white;
-			border: 1px solid $lightgrey;
-			font-size: 1.2rem;
-			padding: 15px;
-		}
-
-		&--invalid::after {
-			content: '*required';
-			position: absolute;
-			right: 10px;
-			bottom: 2px;
-			z-index: 5;
-		}
+	&__submit__success {
+		line-height: 1.45;
+		&:empty { display: none; }
 	}
-
-	&__field--invalid::after,
-	&__submit__error {
-		font-family: $monospace;
-		font-size: 1.1rem;
-		letter-spacing: .5px;
-		color: var(--bright);
-	}
-
-	&__submit {
-		margin-top: 20px;
-
-		&__btn[type="submit"] {
-			cursor: pointer;
-			font-size: 1.2rem;
-			margin-top: 0;
-		}
-
-		&__error {
-			margin-top: 10px;
-		}
-
-		&__message {
-			line-height: 1.45;
-
-			&:empty {
-				display: none;
-			}
-		}
-	}
-
-	&__field input,
-	&__textarea--sm textarea {
-		min-height:  50px;
-	}
-	&__textarea--md textarea { min-height:  80px; }
-	&__textarea--lg textarea { min-height: 150px; }
 
 	@media (min-width: $tablet) {
-		h4 {
-			font-size: 2rem;
-		}
+		h4 { font-size: 2rem; }
 
 		&__row {
 			display: flex;
 
 			.pitch-form__field {
 				width: calc(50% - 8px);
-
-				&:first-child {
-					margin-right: 20px;
-				}
-
-				input {
-					width: 100%;
-				}
+				&:first-child { margin-right: 20px; }
+				input { width: 100%; }
 			}
 		}
 
-		&__submit {
-			> div {
-				display: flex;
-			}
-
-			&__error {
-				line-height: 30px;
-				margin-top: 0;
-				margin-left: 15px;
-			}
-
-			&__message {
-				margin-top: 50px;
-			}
-		}
+		&__submit__success { margin-top: 50px; }
 	}
 }

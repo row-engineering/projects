@@ -18,7 +18,7 @@ Templates.landingPage = `
       <% template(Templates.socialShare, this.socialBtns) %>
       <div class="landing-footer__newsletter">
         <% template(Templates.metaHeader, {text: 'Get the Newsletter'}) %>
-        <form class="landing-footer__newsletter-form newsletter-form form">
+        <form class="landing-footer__newsletter-form newsletter-form form form--short">
           <div class="landing-footer__newsletter-form__field form__field form__field--name">
             <label for="name">Name</label>
             <input id="name" name="name" type="text" onblur="if(this.value==''){this.style.background='transparent';}" onfocus="this.style.background='var(--body, white)'">
@@ -28,9 +28,11 @@ Templates.landingPage = `
             <input id="email" name="email" type="text" required onblur="if(this.value==''){this.style.background='transparent';}" onfocus="this.style.background='var(--body, white)'">
 		        <span class="form__field__error"></span>
           </div>
-          <input class="landing-footer__newsletter-form__submit form__submit mti-button" type="submit" value="Sign Up">
-          <input name="b_c76200c89df50977d8e39d720_b91e039431" tabindex="-1" value="" aria-hidden="true" type="hidden">
-	        <div class="landing-footer__newsletter-form__feedback form__feedback"></div>
+          <div class="landing-footer__newsletter-form__submit newsletter-form__submit form__submit">
+            <input class="form__submit__btn mti-btn" type="submit" value="Sign Up">
+            <input name="b_c76200c89df50977d8e39d720_b91e039431" tabindex="-1" value="" aria-hidden="true" type="hidden">
+            <div class="landing-footer__newsletter-form__feedback form__submit__success"></div>
+          </div>
         </form>
       </div>
     </footer>

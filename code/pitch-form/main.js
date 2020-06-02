@@ -36,7 +36,7 @@
 			for (let i = 0, l = PitchForm.fields.length; i < l; i++) {
 				const field = PitchForm.fields[i]
 				if (field.value === '' && field.name !== 'visual') {
-					field.parentElement.classList.add('pitch-form__field--invalid')
+					field.parentElement.classList.add('form__field--invalid')
 					valid = false
 				} else {
 					params.push( field.name + '=' + field.value );
@@ -54,14 +54,14 @@
 		},
 
 		addInvalidListeners() {
-			const invalidEls = document.querySelectorAll('.pitch-form__field--invalid input, .pitch-form__field--invalid textarea')
+			const invalidEls = document.querySelectorAll('.form__field--invalid input, .form__field--invalid textarea')
 			for (var i = 0, l = invalidEls.length; i < l; i++) {
 				const el = invalidEls[i]
 
 				// remove '*required' flag once user starts typing
 				el.addEventListener('keyup', (e) => {
 					if (e.currentTarget.value !== '') {
-						e.currentTarget.parentElement.classList.remove('pitch-form__field--invalid')
+						e.currentTarget.parentElement.classList.remove('form__field--invalid')
 					}
 				})
 
@@ -69,11 +69,11 @@
 				el.addEventListener('blur', (e) => {
 					// empty? re-add the '*required' flag
 					if (e.currentTarget.value === '') {
-						e.currentTarget.parentElement.classList.add('pitch-form__field--invalid')
+						e.currentTarget.parentElement.classList.add('form__field--invalid')
 					} else {
 						// filled in? see if there are any other invalid fields remaining.
 						// if not, clear the error message at the bottom of the form
-						if (document.querySelectorAll('.pitch-form__field--invalid').length === 0) {
+						if (document.querySelectorAll('.form__field--invalid').length === 0) {
 							PitchForm.missingFieldsMsg(false)
 						} else {
 							PitchForm.missingFieldsMsg(true)
@@ -97,7 +97,7 @@
 		},
 
 		missingFieldsMsg(visible) {
-			document.querySelector('.pitch-form__submit__error').innerText = visible ? 'Please check required fields' : ''
+			document.querySelector('.form__submit__error').innerText = visible ? 'Please check required fields' : ''
 		},
 
 		afterSubmission(response) {

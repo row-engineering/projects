@@ -21,57 +21,10 @@
   font-weight: bold;
   margin: 30px auto 12px; }
 
-.pitch-form__field {
-  margin-bottom: 20px;
-  width: 100%;
-  max-width: none; }
-  .pitch-form__field label {
-    text-transform: none;
-    line-height: 1.45;
-    padding: 15px;
-    z-index: 2;
-    pointer-events: none; }
-  .pitch-form__field input,
-  .pitch-form__field textarea {
-    background: white;
-    border: 1px solid #CACACA;
-    font-size: 1.2rem;
-    padding: 15px; }
-  .pitch-form__field--invalid::after {
-    content: '*required';
-    position: absolute;
-    right: 10px;
-    bottom: 2px;
-    z-index: 5; }
-
-.pitch-form__field--invalid::after, .pitch-form__submit__error {
-  font-family: "SFMono-Regular", "Roboto Mono", "Lucida Console", Monaco, Courier, monospace;
-  font-size: 1.1rem;
-  letter-spacing: .5px;
-  color: var(--bright); }
-
-.pitch-form__submit {
-  margin-top: 20px; }
-  .pitch-form__submit__btn[type="submit"] {
-    cursor: pointer;
-    font-size: 1.2rem;
-    margin-top: 0; }
-  .pitch-form__submit__error {
-    margin-top: 10px; }
-  .pitch-form__submit__message {
-    line-height: 1.45; }
-    .pitch-form__submit__message:empty {
-      display: none; }
-
-.pitch-form__field input,
-.pitch-form__textarea--sm textarea {
-  min-height: 50px; }
-
-.pitch-form__textarea--md textarea {
-  min-height: 80px; }
-
-.pitch-form__textarea--lg textarea {
-  min-height: 150px; }
+.pitch-form__submit__success {
+  line-height: 1.45; }
+  .pitch-form__submit__success:empty {
+    display: none; }
 
 @media (min-width: 768px) {
   .pitch-form h4 {
@@ -84,11 +37,5 @@
         margin-right: 20px; }
       .pitch-form__row .pitch-form__field input {
         width: 100%; }
-  .pitch-form__submit > div {
-    display: flex; }
-  .pitch-form__submit__error {
-    line-height: 30px;
-    margin-top: 0;
-    margin-left: 15px; }
-  .pitch-form__submit__message {
+  .pitch-form__submit__success {
     margin-top: 50px; } }
