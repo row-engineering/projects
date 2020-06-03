@@ -12,15 +12,17 @@ var ContactUs = {
 	insertForm: function() {
 		var html = [
 			'<div class="feedback-box__content" id="feedback-box-content">',
-				'<form class="feedback-box__form form" method="post">',
-					'<div class="feedback-box__form-field form__field form__field--wide">',
-						'<input name="contact-email" placeholder="Your email address" tabindex="0" style="background: transparent; height: 2em; font-size: 14px; width: 50%; min-width: 300px;">',
+				'<form class="feedback-box__form form form--long" method="post">',
+					'<div class="feedback-box__form-field form__field">',
+						'<label for="contact-email">Your email address</label>',
+						'<input name="contact-email" tabindex="0" style="background-image:none;" onfocus="this.style.zIndex=\'3\'" onblur="if (this.value===\'\') { this.style.zIndex=\'1\' }">',
 					'</div>',
-					'<div class="feedback-box__form-field">',
-						'<textarea name="contact-message" placeholder="Questions? Got a story idea? Found a bug? Share more here." tabindex="1" style="background: transparent; height: 8em; font-size: 14px;"></textarea>',
+					'<div class="feedback-box__form-field form__field form__textarea--md">',
+						'<label for="contact-message">Questions? Got a story idea? Found a bug? Share more here.</label>',
+						'<textarea name="contact-message" tabindex="1"  style="background-image:none;" onfocus="this.style.zIndex=\'3\'" onblur="if (this.value===\'\') { this.style.zIndex=\'1\' }"></textarea>',
 					'</div>',
 					'<input name="contact-source" type="hidden" value="contact-us">',
-					'<button class="form__submit" type="submit" tabindex="2" disabled="" style="margin-top: 6px;">Send</button>',
+					'<button class="form__submit__btn" type="submit" tabindex="2" disabled="" style="margin-top: 6px;">Send</button>',
 				'</form>',
 			'</div>'
 		].join('');

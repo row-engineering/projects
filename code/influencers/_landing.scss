@@ -127,12 +127,16 @@
         display: flex;
         flex-direction: column;
 
-        &__submit.mti-button {
-          width: 150px;
-          align-self: flex-end;
-        }
+        &__submit {
+          margin-top: 10px;
 
-        &__feedback { text-align: right; }
+          &__btn.mti-button {
+            width: 150px;
+            align-self: flex-end;
+          }
+
+          &__success { text-align: right; }
+        }
       }
     }
   }

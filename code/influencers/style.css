@@ -136,11 +136,13 @@
     #blue-sky .landing-footer__newsletter-form {
       display: flex;
       flex-direction: column; }
-      #blue-sky .landing-footer__newsletter-form__submit.mti-button {
-        width: 150px;
-        align-self: flex-end; }
-      #blue-sky .landing-footer__newsletter-form__feedback {
-        text-align: right; } }
+      #blue-sky .landing-footer__newsletter-form__submit {
+        margin-top: 10px; }
+        #blue-sky .landing-footer__newsletter-form__submit__btn.mti-button {
+          width: 150px;
+          align-self: flex-end; }
+        #blue-sky .landing-footer__newsletter-form__submit__success {
+          text-align: right; } }
 
 @media (min-width: 992px) {
   #blue-sky .landing-index__item__handle span {
