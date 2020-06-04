@@ -1,0 +1,83 @@
+/*--------------------------------------------------------------
+# Colors
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Palettes
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Fonts
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Breakpoints
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Sizes
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Etc.
+--------------------------------------------------------------*/
+.page-content .person .name {
+  margin: 0; }
+
+.page-content .person .title,
+.page-content .person .city,
+.page-content .person .contact {
+  display: block;
+  margin-top: 5px; }
+
+.page-content .person .title {
+  line-height: 1.1; }
+
+.page-content .person .city {
+  line-height: 1.5;
+  letter-spacing: 0; }
+
+.page-content .person .contact {
+  margin-top: -3px; }
+  .page-content .person .contact-btn svg {
+    fill: #555555; }
+
+.page-content .person-headshot {
+  position: relative;
+  padding-left: 112px;
+  margin-top: 50px;
+  margin-bottom: 23px; }
+  .page-content .person-headshot::before {
+    content: "";
+    display: block;
+    width: 92px;
+    height: 92px;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: top left;
+    border-radius: 50%;
+    position: absolute;
+    left: 0;
+    top: -8px; }
+  .page-content .person-headshot em {
+    display: block;
+    font-style: normal;
+    font-weight: normal; }
+
+.page-content .team {
+  margin-top: 45px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  border-bottom: 1px solid black; }
+  .page-content .team-header {
+    text-align: center; }
+  .page-content .team .person {
+    flex-basis: calc(50% - 5px);
+    margin-bottom: 30px; }
+
+@media (min-width: 768px) {
+  .page-content .team .person {
+    margin-bottom: 40px; } }
+
+@media (min-width: 992px) {
+  .page-content .team {
+    margin-left: -175px;
+    margin-right: -175px; }
+    .page-content .team .person {
+      flex-basis: calc(33.33% - 20px); } }
