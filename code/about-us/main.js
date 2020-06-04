@@ -2,78 +2,68 @@
 	const AboutUs = {
 		init() {
 			this.people = window.people || this.peopleDefs
-			this.insertMarkup()
+			this.insertHeads()
+			this.insertTeam()
 			this.addSocialListeners()
 		},
 
-		insertMarkup() {
-			this.insertHeads()
-
-			this.container = document.querySelector('.roster')
-			if (this.container) {
-				this.insertTeam()
-				this.insertFellows()
-			}
-		},
-
-		addSocialListeners() {
-			const contactBtns = document.querySelectorAll('.contact-btn')
-			contactBtns.forEach(btn => {
-				btn.addEventListener('click', (e) => this.contact(e))
-			})
-		},
-
 		insertHeads() {
-			const people = Object.keys(this.people.heads)
-			people.forEach(p => {
-				const container = document.querySelector(`.person-${p}`)
-				if (container) {
-					container.innerHTML = this.personMarkup(this.people.heads[p])
-					container.className += ' person person-headshot'
-				}
+			const people = document.querySelectorAll('ul.person-head')
+			people.forEach(list => {
+				const markup = this.getMarkup(list, 'person person-headshot')
+				list.parentElement.replaceChild(markup, list)
 			})
 		},
 
 		insertTeam() {
-			let peopleHTML = ''
-			const people = this.people.team
-			people.forEach(p => {
-				peopleHTML += `<div class="person">${this.personMarkup(p)}</div>`
+			const containers = document.querySelectorAll('.team')
+			containers.forEach(c => {
+				const people = c.querySelectorAll('ul')
+				const div = document.createElement('div')
+				
+				people.forEach(list => {
+					const markup = this.getMarkup(list, 'person')
+					div.insertAdjacentElement('beforeend', markup)
+				})
+				
+				div.className = 'team'
+				c.parentElement.replaceChild(div, c)
 			})
-			
-			this.container.innerHTML += `
-				<div class="team">
-					${peopleHTML}
-				</div>
-			`
 		},
 
-		insertFellows() {
-			const fellows = this.people.fellows || false
-			if (fellows) {
-				let peopleHTML = ''
-				fellows.forEach(p => {
-					peopleHTML += `<div class="person">${this.personMarkup(p)}</div>`
-				})
-				this.container.innerHTML += `
-					<h3 class="team-header">2020-21 Reporting Fellows</h3>
-					<div class="team">
-						${peopleHTML}
-					</div>
-				`
+		getMarkup(list, personClass) {
+			const info = this.extractInfo(list)
+			let div = false
+			if (info.name) {
+				div 							= document.createElement('div')
+				div.className		 	= personClass
+				div.dataset.name 	= info.name.replace(' ', '-')
+				div.innerHTML 		= this.personMarkup(info)
 			}
+			return div
+		},
+
+		extractInfo(list) {
+			const info = {}
+			const lis = list.children
+			for (let i = 0, l = lis.length; i < l; i++) {
+				const li = lis[i]
+				const kv = li.innerText.split(':')				// title: Founder & CEO
+				if (kv.length === 2) {
+					const key = kv[0].trim().toLowerCase()	// title
+					const value = kv[1].trim()							// Founder & CEO
+					info[key] = value
+				}
+			}
+			return info
 		},
 
 		personMarkup(person) {
 			const name = person.name ? `<h3 class="name">${person.name}</h3>` : ''
 			const title = person.title ? `<span class="title">${person.title}</span>` : ''
 			const city = person.city ? `<span class="city meta">${person.city}</span>` : ''
-			let email = ''
-			let twitter = ''
-			if (person.contact) {
-				if (person.contact.email) email = this.getContactLink('email', person.contact.email)
-				if (person.contact.twitter) twitter = this.getContactLink('twitter', person.contact.twitter)
-			}
+			const email = person.email ? this.getContactLink('email', person.email) : ''
+			const twitter = person.twitter ? this.getContactLink('twitter', person.twitter) : ''
 
 			return `
 				${name}
@@ -94,6 +84,13 @@
 			`
 		},
 
+		addSocialListeners() {
+			const contactBtns = document.querySelectorAll('.contact-btn')
+			contactBtns.forEach(btn => {
+				btn.addEventListener('click', (e) => this.contact(e))
+			})
+		},
+
 		contact(e) {
 			const btn = e.currentTarget
 			const platform = btn.dataset.platform
@@ -111,155 +108,6 @@
 					window.open(url, '_blank')
 				}
 			}
-		},
-
-		peopleDefs: {
-			'heads': {
-				'sophie': {
-					'name': 'Sophie Schmidt',
-					'title': 'Founder & CEO',
-					'contact': {
-						'email': 'sophie@'
-					}
-				},
-				'anup': {
-					'name': 'Anup Kaphle',
-					'title': 'Editor in Chief',
-					'contact': {
-						'email': 'anup@',
-						'twitter': ''
-					}
-				},
-				'michael': {
-					'name': 'Michael Donohoe',
-					'title': 'Head of Product',
-					'contact': {
-						'email': 'donohoe@',
-						'twitter': ''
-					}
-				}
-			},
-			'team': [
-				{
-					'name': 'Siddhartha Mahanta',
-					'title': 'Managing Editor',
-					'city': 'New York City, USA',
-					'contact': {
-						'email': 'mahanta@'
-					}
-				},
-				{
-					'name': 'Jessica Loudis',
-					'title': 'Features Editor',
-					'city': 'Berlin, Germany',
-					'contact': {
-						'email': 'jess@'
-					}
-				},
-				{
-					'name': 'Tamerra Griffin',
-					'title': 'Africa Editor',
-					'city': 'Nairobi, Kenya',
-					'contact': {
-						'email': 'tamerra@'
-					}
-				},
-				{
-					'name': 'Tekendra Parmar',
-					'title': 'Reporter & Fact-Checking Lead',
-					'city': 'New York City, USA',
-					'contact': {
-						'email': 'tekendra@'
-					}
-				},
-				{
-					'name': 'Andrew Deck',
-					'title': 'Reporter-researcher',
-					'city': 'New York City, USA',
-					'contact': {
-						'email': 'andrew@'
-					}
-				},
-				{
-					'name': 'Tori Elliott',
-					'title': 'Reporter-Researcher',
-					'city': 'New York City, USA',
-					'contact': {
-						'email': 'elliotv@'
-					}
-				},
-				{
-					'name': 'Meaghan Tobin',
-					'title': 'Reporter-Researcher',
-					'city': 'New York City, USA',
-					'contact': {
-						'email': 'meaghan@'
-					}
-				},
-				{
-					'name': 'Devi Lockwood',
-					'title': 'Reporter-Researcher',
-					'city': 'New York City, USA',
-					'contact': {
-						'email': 'devi@'
-					}
-				},
-				{
-					'name': 'Eli Berger',
-					'title': 'Chief of Staff',
-					'city': 'New York City, USA',
-					'contact': {
-						'email': 'eli@'
-					}
-				},
-				{
-					'name': 'Gabriel Boylan',
-					'title': 'Audience Development Lead',
-					'city': 'New York City, USA',
-					'contact': {
-						'email': 'gabriel.boylan@'
-					}
-				},
-				{
-					'name': 'Anna Rasshivkina',
-					'title': 'Senior Developer',
-					'city': 'New York City, USA',
-					'contact': {
-						'email': 'anna@'
-					}
-				},
-				{
-					'name': 'Jody Mak',
-					'title': 'Product & Design Lead',
-					'city': 'New York City, USA',
-					'contact': {
-						'email': 'jody@'
-					}
-				},
-			],
-			'fellows': [
-				{
-					'name': 'Lorem Ipsum',
-					'city': 'Krakow, Poland',
-					'contact': {
-						'email': 'lorem@'
-					}
-				},
-				{
-					'name': 'Dolor Sit',
-					'city': 'Dubai, UAE',
-					'contact': {
-						'email': 'dolor@'
-					}
-				},
-				{
-					'name': 'Amet Consecteteur',
-					'city': 'Caracas, Venezuela',
-					'contact': {
-						'email': 'amet@'
-					}
-				}
-			]
 		}
 	}
 

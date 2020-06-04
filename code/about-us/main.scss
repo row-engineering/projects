@@ -76,8 +76,7 @@
 
 	@media (min-width: $desktop) {
 		.team {
-			margin-left: -175px;
-			margin-right: -175px;
+			max-width: 950px;
 			.person { flex-basis: calc(33.33% - 20px); }
 		}
 	}

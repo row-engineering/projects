@@ -77,7 +77,6 @@
 
 @media (min-width: 992px) {
   .page-content .team {
-    margin-left: -175px;
-    margin-right: -175px; }
+    max-width: 950px; }
     .page-content .team .person {
       flex-basis: calc(33.33% - 20px); } }
