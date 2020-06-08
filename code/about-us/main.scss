@@ -1,0 +1,83 @@
+@import '../../../themes/orbis/static-assets/scss/global/_variables.scss';
+
+.page-content {
+	.person {
+		.name { margin: 0; }
+
+		.title,
+		.city,
+		.contact {
+			display: block;
+			margin-top: 5px;
+		}
+
+		.title { line-height: 1.1; }
+
+		.city {
+			line-height: 1.5;
+			letter-spacing: 0;
+		}
+
+		.contact {
+			margin-top: -3px;
+			&-btn svg { fill: $darkgrey; }
+		}
+	}
+
+	.person-headshot {
+		position: relative;
+		padding-left: 112px;
+		margin-top: 50px;
+		margin-bottom: 23px;
+
+		&::before {
+			content: "";
+			display: block;
+			width: 92px;
+			height: 92px;
+			background-repeat: no-repeat;
+			background-size: cover;
+			background-position: top left;
+			border-radius: 50%;
+			position: absolute;
+			left: 0;
+			top: -8px;
+			// background-image url is set via the freeform code block on a dev vs staging vs prod basis
+		}
+
+		em {
+			display: block;
+			font-style: normal;
+			font-weight: normal;
+		}
+	}
+
+
+	.team {
+		margin-top: 45px;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		border-bottom: 1px solid black;
+
+		&-header { text-align: center; }
+
+		.person {
+			flex-basis: calc(50% - 5px);
+			margin-bottom: 30px;
+		}
+	}
+
+	@media (min-width: $tablet) {
+		.team .person {
+			margin-bottom: 40px;
+		}
+	}
+
+	@media (min-width: $desktop) {
+		.team {
+			max-width: 950px;
+			.person { flex-basis: calc(33.33% - 20px); }
+		}
+	}
+}

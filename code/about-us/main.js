@@ -1,0 +1,115 @@
+(function() {
+	const AboutUs = {
+		init() {
+			this.people = window.people || this.peopleDefs
+			this.insertHeads()
+			this.insertTeam()
+			this.addSocialListeners()
+		},
+
+		insertHeads() {
+			const people = document.querySelectorAll('ul.person-head')
+			people.forEach(list => {
+				const markup = this.getMarkup(list, 'person person-headshot')
+				list.parentElement.replaceChild(markup, list)
+			})
+		},
+
+		insertTeam() {
+			const containers = document.querySelectorAll('.team')
+			containers.forEach(c => {
+				const people = c.querySelectorAll('ul')
+				const div = document.createElement('div')
+				
+				people.forEach(list => {
+					const markup = this.getMarkup(list, 'person')
+					div.insertAdjacentElement('beforeend', markup)
+				})
+				
+				div.className = 'team'
+				c.parentElement.replaceChild(div, c)
+			})
+		},
+
+		getMarkup(list, personClass) {
+			const info = this.extractInfo(list)
+			let div = false
+			if (info.name) {
+				div 							= document.createElement('div')
+				div.className		 	= personClass
+				div.dataset.name 	= info.name.replace(' ', '-')
+				div.innerHTML 		= this.personMarkup(info)
+			}
+			return div
+		},
+
+		extractInfo(list) {
+			const info = {}
+			const lis = list.children
+			for (let i = 0, l = lis.length; i < l; i++) {
+				const li = lis[i]
+				const kv = li.innerText.split(':')				// title: Founder & CEO
+				if (kv.length === 2) {
+					const key = kv[0].trim().toLowerCase()	// title
+					const value = kv[1].trim()							// Founder & CEO
+					info[key] = value
+				}
+			}
+			return info
+		},
+
+		personMarkup(person) {
+			const name = person.name ? `<h3 class="name">${person.name}</h3>` : ''
+			const title = person.title ? `<span class="title">${person.title}</span>` : ''
+			const city = person.city ? `<span class="city meta">${person.city}</span>` : ''
+			const email = person.email ? this.getContactLink('email', person.email) : ''
+			const twitter = person.twitter ? this.getContactLink('twitter', person.twitter) : ''
+
+			return `
+				${name}
+				${title}
+				${city}
+				<span class="contact">
+					${email}
+					${twitter}
+				</span>
+			`
+		},
+
+		getContactLink(platform, handle) {
+			return `
+				<span class="${platform} contact-btn social-icon" role="link" tabindex="0" data-platform="${platform}" data-handle="${handle}">
+					<svg><use xlink:href="#${platform}"></use></svg>
+				</span>
+			`
+		},
+
+		addSocialListeners() {
+			const contactBtns = document.querySelectorAll('.contact-btn')
+			contactBtns.forEach(btn => {
+				btn.addEventListener('click', (e) => this.contact(e))
+			})
+		},
+
+		contact(e) {
+			const btn = e.currentTarget
+			const platform = btn.dataset.platform
+			const handle = btn.dataset.handle
+			if (platform && handle) {
+				let url = false
+				switch (platform) {
+					case 'email':
+						url = `mailto:${handle}restofworld.org`
+						break
+					case 'twitter':
+						url = `https://www.twitter.com/${handle}`
+				}
+				if (url) {
+					window.open(url, '_blank')
+				}
+			}
+		}
+	}
+
+	AboutUs.init()
+}())
