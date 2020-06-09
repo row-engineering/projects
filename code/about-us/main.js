@@ -60,7 +60,7 @@
 
 		personMarkup(person) {
 			const name = person.name ? `<h3 class="name">${person.name}</h3>` : ''
-			const title = person.title ? `<span class="title">${person.title}</span>` : ''
+			const title = person.title ? `<p class="title">${person.title}</p>` : ''
 			const city = person.city ? `<span class="city meta">${person.city}</span>` : ''
 			const email = person.email ? this.getContactLink('email', person.email) : ''
 			const twitter = person.twitter ? this.getContactLink('twitter', person.twitter) : ''

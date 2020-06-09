@@ -67,22 +67,9 @@
 
       return info;
     },
-    insertFellows: function insertFellows() {
-      var _this3 = this;
-
-      var fellows = this.people.fellows || false;
-
-      if (fellows) {
-        var peopleHTML = '';
-        fellows.forEach(function (p) {
-          peopleHTML += "<div class=\"person\">".concat(_this3.personMarkup(p), "</div>");
-        });
-        this.container.innerHTML += "\n\t\t\t\t\t<h3 class=\"team-header\">2020-21 Reporting Fellows</h3>\n\t\t\t\t\t<div class=\"team\">\n\t\t\t\t\t\t".concat(peopleHTML, "\n\t\t\t\t\t</div>\n\t\t\t\t");
-      }
-    },
     personMarkup: function personMarkup(person) {
       var name = person.name ? "<h3 class=\"name\">".concat(person.name, "</h3>") : '';
-      var title = person.title ? "<span class=\"title\">".concat(person.title, "</span>") : '';
+      var title = person.title ? "<p class=\"title\">".concat(person.title, "</p>") : '';
       var city = person.city ? "<span class=\"city meta\">".concat(person.city, "</span>") : '';
       var email = person.email ? this.getContactLink('email', person.email) : '';
       var twitter = person.twitter ? this.getContactLink('twitter', person.twitter) : '';
@@ -92,12 +79,12 @@
       return "\n\t\t\t\t<span class=\"".concat(platform, " contact-btn social-icon\" role=\"link\" tabindex=\"0\" data-platform=\"").concat(platform, "\" data-handle=\"").concat(handle, "\">\n\t\t\t\t\t<svg><use xlink:href=\"#").concat(platform, "\"></use></svg>\n\t\t\t\t</span>\n\t\t\t");
     },
     addSocialListeners: function addSocialListeners() {
-      var _this4 = this;
+      var _this3 = this;
 
       var contactBtns = document.querySelectorAll('.contact-btn');
       contactBtns.forEach(function (btn) {
         btn.addEventListener('click', function (e) {
-          return _this4.contact(e);
+          return _this3.contact(e);
         });
       });
     },

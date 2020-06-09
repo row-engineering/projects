@@ -26,9 +26,11 @@
   margin-top: 5px; }
 
 .page-content .person .title {
-  line-height: 1.1; }
+  line-height: 1.1;
+  margin-bottom: 2px; }
 
 .page-content .person .city {
+  font-size: 1.2rem;
   line-height: 1.5;
   letter-spacing: 0; }
 
@@ -60,7 +62,7 @@
     font-weight: normal; }
 
 .page-content .team {
-  margin-top: 45px;
+  margin: 40px auto;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -68,7 +70,7 @@
   .page-content .team-header {
     text-align: center; }
   .page-content .team .person {
-    flex-basis: calc(50% - 5px);
+    flex-basis: calc(50% - 10px);
     margin-bottom: 30px; }
 
 @media (min-width: 768px) {
