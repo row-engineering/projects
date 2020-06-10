@@ -1,0 +1,90 @@
+/* Bumblebee */
+
+.image--landscape.image--screenshot-browser  {
+    max-width: calc(100vw - 540px) !important;
+    margin-right: auto !important;
+    margin-left: auto !important;
+}
+
+.image--landscape.image--screenshot-browser .image__container {
+    max-width: 600px;
+    margin: auto;
+}
+
+@media (max-width: 540px) {
+	.image--landscape.image--screenshot-browser  {
+		max-width: 90% !important;
+	}
+}
+
+.post-content h3 {
+    line-height: 2.0em;
+    margin: 0 auto 0 auto;
+}
+
+.post-content h3 > span {
+   float: right;
+  margin-right: 18px;
+}
+
+.post-content h4 {
+	position: relative;
+}
+
+.post-content h4 img {
+	width: 55px;
+	position: absolute;
+	top: 45%;
+	left: 10%;
+}
+
+.post-content h4 > span {
+	font-family: Input Mono;
+	font-style: normal;
+	font-weight: bold;
+	font-size: 20px;
+	line-height: 32px;
+	text-align: center;
+	letter-spacing: 1.5px;
+	color: #B21BA8;
+	position: absolute;
+	top: 48%;
+	right: 20px;
+}
+
+figure.image .figcaption {
+	font-family: "Graphik", sans-serif;
+	font-size: 2.2rem;
+	line-height: 1.45;
+}
+
+.post-content>h4 svg path{
+	stroke:var(--bright,#a732d0)
+}
+
+/* Effects */
+
+.shake {
+	animation: shake 0.82s cubic-bezier(.36,.07,.19,.97) both;
+	transform: translate3d(0, 0, 0);
+	backface-visibility: hidden;
+	perspective: 1000px;
+}
+
+@keyframes shake {
+	10%, 90% {
+	  transform: translate3d(-1px, 0, 0);
+	}
+	
+	20%, 80% {
+	  transform: translate3d(2px, 0, 0);
+	}
+  
+	30%, 50%, 70% {
+	  transform: translate3d(-4px, 0, 0);
+	}
+  
+	40%, 60% {
+	  transform: translate3d(4px, 0, 0);
+	}
+}
