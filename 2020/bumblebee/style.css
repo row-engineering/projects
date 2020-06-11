@@ -24,7 +24,6 @@
 
 .post-content h3 > span {
    float: right;
-  margin-right: 18px;
 }
 
 .post-content h4 {
@@ -50,12 +49,6 @@
 	position: absolute;
 	top: 48%;
 	right: 20px;
-}
-
-figure.image .figcaption {
-	font-family: "Graphik", sans-serif;
-	font-size: 2.2rem;
-	line-height: 1.45;
 }
 
 .post-content>h4 svg path{
