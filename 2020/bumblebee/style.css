@@ -39,14 +39,14 @@
 	line-height: 32px;
 	text-align: center;
 	letter-spacing: 1.5px;
-	color: #B21BA8;
+	color: #A732D0;
 	position: absolute;
 	top: 48%;
 	right: 20px;
 }
 
 .post-content > h4 svg path {
-	stroke: var(--bright, #a732d0);
+	stroke: var(--bright, #A732D0);
 }
 
 @media (max-width: 540px) {
