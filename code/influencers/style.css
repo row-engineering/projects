@@ -222,7 +222,7 @@
       padding: 15px; }
       #blue-sky .influencer-nav__social .share-icon:first-child::after {
         content: 'Share This';
-        font-family: "SFMono-Regular", "Roboto Mono", "Lucida Console", Monaco, Courier, monospace;
+        font-family: "Input Mono", "SFMono-Regular", "Roboto Mono", "Lucida Console", Monaco, Courier, monospace;
         color: #F21C82;
         font-size: 1rem;
         letter-spacing: 1px;
