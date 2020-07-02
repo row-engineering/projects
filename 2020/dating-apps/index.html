@@ -1,0 +1,158 @@
+<html>
+<head>
+	<title>V1</title>
+
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+<body>
+
+	<style>
+		body {
+			margin: 0;
+			padding: 0;
+		}
+		#target-wrapper {
+			background-color: rgb(252, 204, 204);
+			overflow: hidden;
+			width: 100%;
+			height: 100%;
+			margin: 0;
+			padding: 0;
+		}
+		#target {
+			width: 100%;
+			height: 100%;
+			margin: 0;
+			padding: 0;
+			margin-top: -10%;
+		}
+		.row {
+			width: 100%;
+			overflow: hidden;
+			height: auto;
+			display: block;
+			position: relative;
+			margin-top: -10%;
+		}
+
+		.row:first-child {
+			margin-top: 0%;
+		}
+
+		.frame-wrapper {
+			width: 16.5%; /* 180px; */
+			overflow: hidden;
+    		position: relative;
+			float: left;
+		}
+		.frame-wrapper:nth-child(2n+1) {
+			margin-top: 0%;
+		}
+		.frame-wrapper:nth-child(2n) {
+			margin-top: 10%;
+		}
+		@media only screen and (max-width: 600px) {
+			.frame-wrapper {
+				width: 33%;
+			}
+		}
+		.frame {
+			background-image: url(frame-400.png);
+			background-repeat: no-repeat;
+			width:  100%;
+    		background-size: cover;
+			padding-top: 172%;
+			position: relative;
+			z-index: 100;
+		}
+		.screen {
+			width:  100%;
+    		height: auto;
+			min-height: 100px;
+			background-color: white;
+			position: absolute;
+			top: 10%;
+			left: 7%;
+			bottom: 25%;
+			z-index: 50;
+
+			top:     4%;
+			left:   10%;
+			bottom:  4%;
+			z-index: 50;
+			width: 79%;
+			overflow:hidden;
+
+		}
+		.screen-list {
+			background-image: url(panels.jpg);
+			background-repeat: repeat-x;
+			
+			background-size: contain;
+    		height: 99%;
+			animation: slide 8s ease infinite;
+			/* width: 1178%; */
+			width: 1488%;
+		}
+
+		.screen-list.slow {
+			animation: slide 8s ease infinite;
+		}
+
+		.screen-list.speedy {
+			animation: slide 6s cubic-bezier(.84,.07,.22,.95) infinite;
+		}
+
+		.screen-list.speedier {
+			animation: slide 2s cubic-bezier(.84,.07,.22,.95) infinite;
+		}
+
+		@keyframes slide {
+			0% {
+				background-position: 0% 0%;
+			}
+			100%{
+				background-position: -100% 0%
+			}
+		}
+	</style>
+
+	<div id="target-wrapper">
+		<div id="target"></div>
+	</div>
+
+	<script>
+		var targetEl = document.getElementById('target') || false;
+		if (targetEl) {
+
+			var limit = 18;
+			var perRow = 6;
+
+			var isMobile = (Math.max(document.documentElement.clientWidth, window.innerWidth || 0) > 768) ? 0 : 1;
+			if (isMobile) {
+				perRow = 3;
+			}
+
+			var c = [ '', 'slow', 'speedy', 'speedier' ];
+			var html = '<div class="row">';
+			for (var i=0; i<limit; i++) {
+				if (i>0 && i%perRow===0) {
+					html += '</div><div class="row">';
+				}
+				var k = c[ Math.floor(Math.random() * c.length) ];
+				html += [
+					'<div class="frame-wrapper">',
+						'<div class="frame"></div>',
+						'<div class="screen">',
+							'<div class="screen-list slide ' + k + '"></div>',
+						'</div>',
+					'</div>',
+				].join('');
+
+			}
+			html += '</div>';
+			targetEl.innerHTML = html;
+		}
+	</script>
+</body>
+</html>
