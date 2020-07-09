@@ -43,6 +43,10 @@ var DatingApps = {
 					html += '</div><div class="dating-apps-row">';
 				}
 				var k = c[ Math.floor(Math.random() * c.length) ];
+				var g = Math.random() >= 0.5;
+				if (g) {
+					k += ' odd';
+				}
 				html += [
 					'<div class="dating-apps-frame-wrapper">',
 						'<div class="dating-apps-frame"></div>',

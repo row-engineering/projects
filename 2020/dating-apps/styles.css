@@ -87,13 +87,19 @@ header.masthead {
 	
 }
 .dating-apps-screen-list {
-	background-image: url( '/wp-content/projects/2020/dating-apps/panels.jpg' );
+	/* background-image: url( '/wp-content/projects/2020/dating-apps/panels.jpg' ); */
+	background-image: url( '/wp-content/projects/2020/dating-apps/profiles-f.png' );
 	background-repeat: repeat-x;
 	background-size: contain;
 	height: 98%;
 	animation: dating-apps-slide 8s ease infinite;
-	width: 1344%;
+	/* width: 1344%; */
+	width: 535%;
     margin-left: -7%;
+}
+
+.odd.dating-apps-screen-list {
+	background-image: url( '/wp-content/projects/2020/dating-apps/profiles-m.png' );
 }
 
 .dating-apps-screen-list.slow {
