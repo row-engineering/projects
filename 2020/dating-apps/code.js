@@ -38,13 +38,14 @@ var DatingApps = {
 
 			var c = [ '', 'slow', 'speedy', 'speedier' ];
 			var html = '<div class="dating-apps-row">';
+			var mix = this.getRandomList( limit );
+
 			for (var i=0; i<limit; i++) {
 				if (i>0 && i%perRow===0) {
 					html += '</div><div class="dating-apps-row">';
 				}
 				var k = c[ Math.floor(Math.random() * c.length) ];
-				var g = Math.random() >= 0.5;
-				if (g) {
+				if (mix[i] === 'm') {
 					k += ' odd';
 				}
 				html += [
@@ -62,13 +63,26 @@ var DatingApps = {
 		}
 	},
 
+	getRandomList: function( limit ) {
+		var list = [];
+		for (var i=0; i<limit; i++) {
+			var x = (i%2 === 0) ? 'm' : 'f';
+			list.push( x );
+		}
+		return list.sort(function() {
+			return .5 - Math.random();
+		});
+	},
+
 	addEvents: function(){
 		var delay = 250;
 		var timeout;
 		var self = this;
 		window.addEventListener('resize', function() {
 			clearTimeout(timeout);
-			timeout = setTimeout( self.run, delay);
+			timeout = setTimeout( function() {
+				self.run();
+			}, delay);
 		});
 	},
 	animate: function () {
