@@ -1,5 +1,9 @@
 /* dating-apps/styles.css */
 
+header.masthead {
+	z-index: 200;
+}
+
 #dating-apps-wrapper {
 	background-color: rgb(252, 204, 204);
 	overflow: hidden;
@@ -22,6 +26,7 @@
 	display: block;
 	position: relative;
 	margin-top: -10%;
+	margin-left: 2%;
 }
 
 .dating-apps-row:first-child {
@@ -29,7 +34,7 @@
 }
 
 .dating-apps-frame-wrapper {
-	width: 16.5%; /* 180px; */
+	width: 16%; /* 180px; */
 	overflow: hidden;
 	position: relative;
 	float: left;
@@ -43,9 +48,18 @@
 	margin-top: 10%;
 }
 
-@media only screen and (max-width: 600px) {
+@media only screen and (max-width: 768px) {
 	.dating-apps-frame-wrapper {
-		width: 33%;
+		width: 24%;
+	}
+}
+
+@media only screen and (max-width: 420px) {
+	.dating-apps-row {
+		margin-left: 5%;
+	}
+	.dating-apps-frame-wrapper {
+		width: 30%;
 	}
 }
 
@@ -67,7 +81,7 @@
 	top: 4%;
     left: 12%;
     bottom: 15%;
-    z-index: 50;
+    z-index: 30;
     width: 78%;
 	overflow: hidden;
 	
