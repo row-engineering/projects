@@ -26,9 +26,14 @@ var DatingApps = {
 			var limit = 18;
 			var perRow = 6;
 
-			var isMobile = (Math.max(document.documentElement.clientWidth, window.innerWidth || 0) > 768) ? 0 : 1;
+			var screenWidth = Math.max(document.documentElement.clientWidth, window.innerWidth);
+			var isMobile = ((screenWidth || 0) > 768) ? 0 : 1;
 			if (isMobile) {
 				perRow = 3;
+				if (screenWidth >= 420) {
+					perRow = 4;
+					limit = 16;
+				}
 			}
 
 			var c = [ '', 'slow', 'speedy', 'speedier' ];

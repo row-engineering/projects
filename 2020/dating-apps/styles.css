@@ -26,6 +26,7 @@ header.masthead {
 	display: block;
 	position: relative;
 	margin-top: -10%;
+	margin-left: 2%;
 }
 
 .dating-apps-row:first-child {
@@ -33,7 +34,7 @@ header.masthead {
 }
 
 .dating-apps-frame-wrapper {
-	width: 16.5%; /* 180px; */
+	width: 16%; /* 180px; */
 	overflow: hidden;
 	position: relative;
 	float: left;
@@ -47,9 +48,18 @@ header.masthead {
 	margin-top: 10%;
 }
 
-@media only screen and (max-width: 600px) {
+@media only screen and (max-width: 768px) {
 	.dating-apps-frame-wrapper {
-		width: 33%;
+		width: 24%;
+	}
+}
+
+@media only screen and (max-width: 420px) {
+	.dating-apps-row {
+		margin-left: 5%;
+	}
+	.dating-apps-frame-wrapper {
+		width: 30%;
 	}
 }
 
