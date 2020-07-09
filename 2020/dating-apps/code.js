@@ -15,6 +15,7 @@ var DatingApps = {
 		}
 
 		this.run();
+		this.addEvents();
 	},
 
 	run: function() {
@@ -52,6 +53,15 @@ var DatingApps = {
 		}
 	},
 
+	addEvents: function(){
+		var delay = 250;
+		var timeout;
+		var self = this;
+		window.addEventListener('resize', function() {
+			clearTimeout(timeout);
+			timeout = setTimeout( self.run, delay);
+		});
+	},
 	animate: function () {
 
 	},
