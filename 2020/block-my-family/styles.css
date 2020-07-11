@@ -1,0 +1,245 @@
+/* I had to block my family online */
+
+/* Hide */
+
+header h1,
+header h5,
+.post-content h2,
+.chapter_break,
+.endmark__background,
+.masthead-branding__tagline {
+	display: none !important;
+}
+
+/* Over-Ride */
+
+article.post {
+	max-width: 1128px;
+	margin: 0 auto;
+    position: relative;
+}
+
+header.masthead {
+	position: fixed;
+    background-color: none;
+    height: 72px;
+    top: -72px;
+    margin-top: 72px;
+}
+
+main {
+    margin-top: 72px;
+}
+
+.masthead-branding {
+	margin-left: 0;
+}
+
+div.post-container {
+	display: block !important;
+	width: 50%;
+    margin-left: 50%;
+}
+
+.post .post-subheader {
+	margin-left: 0;
+}
+
+.post-content {
+	margin-top: 30px;
+    margin-bottom: 140px;
+}
+
+div.post-container > header,
+div.post-container > div {
+	width: 92%;
+    max-width: 580px;
+}
+
+h3.post-header__text__dek {
+	font-family: "GT Sectra", serif;
+	color: #000;
+	font-size: 22px;
+	line-height: 1.3em;
+	font-style: italic;
+	font-weight: 400;
+}
+
+.post-subheader__byline {
+	padding-top: 20px;
+    color: #000;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.post-subheader__meta-date {
+	padding-bottom: 15px;
+    border-bottom: 3px solid #d231a0;
+    color: #000;
+    font-size: 10px;
+	letter-spacing: 1px;
+}
+
+footer.footer,
+.post-recirc {
+    z-index: 200;
+    position: relative;
+}
+
+.post-recirc {
+	background-color: var(--body);
+}
+
+/* *** */
+
+.blockquote {
+	border-left: 0;
+	margin-top: 2.8em;
+	margin-bottom: 4px;
+}
+
+.blockquote:first-child {
+	margin-top: 0em;
+}
+
+.blockquote p,
+.post-content > p {
+    margin-bottom: 0;
+}
+
+.blockquote p {
+    padding-left: 0;
+}
+
+.post-content > p {
+	padding-top: 0px;
+    padding-left: 0px;
+    font-family: "Input Mono", "SFMono-Regular", "Roboto Mono", "Lucida Console", Monaco, Courier, monospace;
+    color: #d231a0;
+    font-size: 14px;
+    letter-spacing: 1px;
+	text-transform: uppercase;
+	margin-bottom: 0;
+}
+
+
+.post-content > p:last-child {
+	padding-top: 30px;
+	color: #000;
+	font-size: 12px;
+	line-height: 1.6em;
+	letter-spacing: 0.5px;
+	margin-top: 2em;
+}
+
+/* *** */
+
+#blue-sky {
+	width: 50%;
+    /* float: left; */
+    /* position: relative; */
+    display: inline-block;
+}
+
+#custom-header {
+    position: fixed;
+    width: 50%;
+    min-height: 240px;
+    left: 0;
+}
+
+#custom-header h1 {
+	margin-top: 40px;
+    margin-right: 0px;
+    padding-bottom: 10px;
+	transform: rotate(-5deg);
+    font-family: Moderat, sans-serif;
+    color: #000;
+    font-size: 48px;
+    line-height: 1em;
+    font-weight: 700;
+	text-align: right;
+	width: 72%;
+    margin-left: 10%;
+}
+
+#custom-header img {
+    float: right;
+    width: 260px;
+    margin: 0 16%;
+}
+
+/* Mobile */
+
+@media only screen and (max-width: 420px) {
+	header.masthead {
+		height: 68px;
+		background-color: var(--body);
+	}
+
+	.post-content {
+		margin-bottom: 30px;
+	}
+
+	#blue-sky {
+		width: 100%;
+		float: initial;
+		position: relative;
+		overflow: hidden;
+		height: 102px;
+		
+	}
+
+	#custom-header {
+		width: 100%;
+		position: unset;
+		min-height: initial;
+		background-color: var(--body);
+		position: fixed;
+		top: 68px;
+		height: 92px;
+	}
+
+	#custom-header::after {
+		content: '';
+		width: 100%;
+		background-image: linear-gradient(0deg, transparent, #f3fffc 25%, #f3fffc 100%, #f3fffc);
+		top: -8px;
+		height: 22px;
+		display: inline-block;
+		position: relative;
+
+	}
+
+	#custom-header h1 {
+		font-size: 1.4em;
+		width: 56%;
+		text-align: left;
+		left: 0;
+		display: inline-block;
+		margin: 12px 0 10px 22px;
+	}
+
+	#custom-header img {
+		transform: none;
+		width: 80px;
+		display: inline-block;
+		float: right;
+		margin: 10px 20px 0 0;
+		padding: 0;
+		border-radius: 8px;
+	}
+	div.post-container {
+		width: 100%;
+		margin-left: auto;
+	}
+	div.post-container > header,
+	div.post-container > div {
+		width: unset;
+		max-width: unset;
+	}
+	.post .post-subheader {
+		margin-left: 20px;
+	}
+
+}
