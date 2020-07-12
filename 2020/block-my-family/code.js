@@ -72,7 +72,11 @@ var BlockMyFamily = {
 		var contentEl = document.getElementById('blue-sky');
 		if (contentEl) {
 
-			var title = document.querySelector('.post-content h2').innerText;
+			var title = 'I had to block my family online because&hellip;'
+			var titleEl = document.querySelector('.post-content h2') || '';
+			if (titleEl) {
+				title = titleEl.innerText;
+			}
 
 			contentEl.innerHTML = [
 				'<div id="custom-header">',
