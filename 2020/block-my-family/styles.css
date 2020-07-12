@@ -13,6 +13,10 @@ header h5,
 
 /* Over-Ride */
 
+.masthead-navigation__open {
+	top: -2px;
+}
+
 article.post {
 	max-width: 1128px;
 	margin: 0 auto;
@@ -172,10 +176,6 @@ footer.footer,
 /* Mobile */
 
 @media only screen and (max-width: 420px) {
-
-	.masthead-navigation__open {
-		top: -2px;
-	}
 
 	header.masthead {
 		height: 68px;
