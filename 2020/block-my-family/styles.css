@@ -124,8 +124,9 @@ footer.footer,
     letter-spacing: 1px;
 	text-transform: uppercase;
 	margin-bottom: 0;
+	padding-left: 1.5em;
+    text-indent: -1.4em;
 }
-
 
 .post-content > p:last-child {
 	padding-top: 30px;
