@@ -1,0 +1,50 @@
+@import '../../../themes/orbis/static-assets/scss/global/_variables.scss';
+
+.nomination-form {
+	h4 {
+		font-size: 1.8rem;
+		font-weight: bold;
+		margin: 30px auto 12px;
+	}
+
+	&__submit__success {
+		line-height: 1.45;
+		&:empty { display: none; }
+	}
+
+	@media (min-width: $tablet) {
+		h4 { font-size: 2rem; }
+
+		&__row {
+			display: flex;
+
+			.nomination-form__field {
+				width: calc(50% - 8px);
+				&:first-child { margin-right: 20px; }
+				input { width: 100%; }
+			}
+		}
+
+		&__submit__success { margin-top: 50px; }
+	}
+
+	select {
+		padding: 12px 17px 10px 12px;
+		clear: unset;
+		display: block;
+		color: #555555;
+		font-size: 1.2rem;
+		border: 1px solid #CACACA;
+		min-width: 200px;
+	}
+
+	.form__select {
+		label {
+			position: relative;
+		}
+		select[name="newsletter"] {
+			display: inline-block;
+			min-width: 68px;
+		}
+	}
+}

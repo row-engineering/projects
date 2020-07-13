@@ -1,0 +1,80 @@
+
+<form id="nomination-form" class="nomination-form form form--long" action="/wp-content/projects/code/form-nomination/submit.php">
+	<div class="nomination-form__row">
+		<div class="nomination-form__field form__field">
+			<label for="name">Name</label>
+			<input name="name" type="text" style="background-image:none;" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }">
+		</div>
+		<div class="nomination-form__field form__field">
+			<label for="email">Email</label>
+			<input name="email" type="text" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }">
+		</div>
+	</div>
+	<div class="nomination-form__field form__field form__select">
+		<label for="email">Type of Nomination</label>
+		<select name="type" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }">
+			<option value="Self">Self-nominate</option>
+			<option value="Investor">Investor</option>
+			<option value="Fan">Just a fan</option>
+			<option value="Other">Other</option>
+		</select>
+	</div>
+	<div class="nomination-form__field form__field">
+		<label for="company-name">Name of the company</label>
+		<input name="company-name" type="text" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }">
+	</div>
+	<div class="nomination-form__field form__field">
+		<label for="company-website">Company website</label>
+		<input name="company-website" type="text" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }">
+	</div>
+	<div class="nomination-form__field form__field">
+		<label for="location">Where is it based?</label>
+		<input name="location" type="text" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }">
+	</div>
+
+	<h4>Tell us your story idea</h4>
+
+	<div class="nomination-form__field form__field form__textarea--lg">
+		<label for="product">What is the company’s unique product or model? (100 words or less)</label>
+		<textarea name="product" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }"></textarea>
+	</div>
+	<div class="nomination-form__field form__field form__textarea--lg">
+		<label for="product-notes">Why do you like it? (100 words or less)</label>
+		<textarea name="product-notes" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }"></textarea>
+	</div>
+
+	<div class="nomination-form__field form__field form__textarea--lg">
+		<label for="info-leadership">Any additional information on leadership we should know</label>
+		<textarea name="info-leadership" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }"></textarea>
+	</div>
+	<div class="nomination-form__field form__field form__textarea--md">
+		<label for="info-investors">Any additional information on investors we should know?</label>
+		<textarea name="info-investors" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }"></textarea>
+	</div>
+
+	<div class="nomination-form__field form__field form__textarea--sm">
+		<label for="details">Any information on estimated revenue, number of users or funding to date? (Don’t worry, we’ll check this out too.)</label>
+		<textarea name="details" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }"></textarea>
+	</div>
+
+	<div class="nomination-form__field form__field">
+		<label for="contact">Contact at the company (we may reach out later in the judging round)</label>
+		<textarea name="contact" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }"></textarea>
+	</div>
+
+	<div class="nomination-form__field form__field form__select">
+		<label for="newsletter">Want to get our stories delivered?</label>
+		<select name="newsletter" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }">
+			<option value="Yes">Yes</option>
+			<option value="No">No</option>
+		</select>
+	</div>
+
+	<div class="nomination-form__submit form__submit">
+		<div class="form__submit-wrapper">
+			<input type="submit" value="Submit" class="nomination-form__submit__btn form__submit__btn">
+			<span class="form__submit__error"></span>
+		</div>
+		<h3 class="nomination-form__submit__success"></h3>
+	</div>
+</form>
