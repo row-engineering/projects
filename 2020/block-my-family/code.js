@@ -90,13 +90,18 @@ var BlockMyFamily = {
 	},
 
 	insertAdditionalContributors() {
+		var contributorsText = '';
+
 		var contributorsEl = document.querySelector('.post-footer__contributors') || false;
-		var node = document.createElement( 'P' );
-		node.id = 'custom-additional-contributors';
 		if (contributorsEl) {
-			node.innerHTML = contributorsEl.innerHTML;
+			contributorsText = contributorsEl.innerHTML;
 		}
-		document.querySelector('.post-content').appendChild(node);
+
+		document.querySelector('.post-content').innerHTML += [
+			'<p id="custom-additional-contributors">',
+				contributorsText,
+			'</p>'
+		].join('');
 	}
 };
 BlockMyFamily.init();
