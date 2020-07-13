@@ -2,16 +2,16 @@
 <form id="nomination-form" class="nomination-form form form--long" action="/wp-content/projects/code/form-nomination/submit.php">
 	<div class="nomination-form__row">
 		<div class="nomination-form__field form__field">
-			<label for="name">Name</label>
+			<label class="required" for="name">Name</label>
 			<input name="name" type="text" style="background-image:none;" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }">
 		</div>
 		<div class="nomination-form__field form__field">
-			<label for="email">Email</label>
+			<label class="required" for="email">Email</label>
 			<input name="email" type="text" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }">
 		</div>
 	</div>
 	<div class="nomination-form__field form__field form__select">
-		<label for="email">Type of Nomination</label>
+		<label class="required" for="email">Type of Nomination</label>
 		<select name="type" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }">
 			<option value="Self">Self-nominate</option>
 			<option value="Investor">Investor</option>
@@ -20,28 +20,30 @@
 		</select>
 	</div>
 	<div class="nomination-form__field form__field">
-		<label for="company-name">Name of the company</label>
+		<label class="required" for="company-name">Name of the company</label>
 		<input name="company-name" type="text" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }">
 	</div>
 	<div class="nomination-form__field form__field">
-		<label for="company-website">Company website</label>
+		<label class="required" for="company-website">Company website</label>
 		<input name="company-website" type="text" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }">
 	</div>
 	<div class="nomination-form__field form__field">
-		<label for="location">Where is it based?</label>
+		<label class="required" for="location">Where is it based?</label>
 		<input name="location" type="text" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }">
 	</div>
 
-	<h4>Tell us your story idea</h4>
+	<h4>Tell us about your nomination</h4>
 
 	<div class="nomination-form__field form__field form__textarea--lg">
-		<label for="product">What is the company’s unique product or model? (100 words or less)</label>
+		<label class="required" for="product">What is the company’s unique product or model? (100 words or less)</label>
 		<textarea name="product" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }"></textarea>
 	</div>
 	<div class="nomination-form__field form__field form__textarea--lg">
-		<label for="product-notes">Why do you like it? (100 words or less)</label>
+		<label class="required" for="product-notes">Why do you like it? (100 words or less)</label>
 		<textarea name="product-notes" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }"></textarea>
 	</div>
+
+	<h4>Additional Information</h4>
 
 	<div class="nomination-form__field form__field form__textarea--lg">
 		<label for="info-leadership">Any additional information on leadership we should know</label>
@@ -58,7 +60,7 @@
 	</div>
 
 	<div class="nomination-form__field form__field">
-		<label for="contact">Contact at the company (we may reach out later in the judging round)</label>
+		<label for="contact" class="required">Contact at the company (we may reach out later in the judging round)</label>
 		<textarea name="contact" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }"></textarea>
 	</div>
 

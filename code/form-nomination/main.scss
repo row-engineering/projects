@@ -47,4 +47,11 @@
 			min-width: 68px;
 		}
 	}
+
+	.required::after {
+		content: '*';
+		color: red;
+		font-size: 10px;
+		vertical-align: super;
+	}
 }

@@ -55,3 +55,9 @@
 .nomination-form .form__select select[name="newsletter"] {
   display: inline-block;
   min-width: 68px; }
+
+.nomination-form .required::after {
+  content: '*';
+  color: red;
+  font-size: 10px;
+  vertical-align: super; }

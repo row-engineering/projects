@@ -55,23 +55,6 @@ class NominationForm {
 
 		if (!empty( $formData )) {
 			$this->post( array(
-
-// entry.2038815037 Name
-// entry.1229752718 Email
-// entry.1523638807 Type
-// entry.224221703 Company Name
-// entry.110039893 Company Website
-// entry.1960790634 Location
-// entry.783917498 Product
-// entry.1176780063 Product Notes
-// entry.1019263647 Additional Info Leadership
-// entry.494841743 Additional Info Investors
-// entry.1143713985 Additional Details
-// entry.938295727 Contact
-// entry.1698034507 Receive Newsletter
-// entry.407914233 Information 1
-// entry.2114987589 Information 2
-
 				"entry.2038815037" => $formData[ 'name' ],
 				"entry.1229752718" => $formData[ 'email' ],
 				"entry.1523638807" => $formData[ 'type' ],
@@ -88,7 +71,7 @@ class NominationForm {
 				"entry.407914233"  => $formData[ 'info-1' ],
 				"entry.2114987589" => $formData[ 'info-2' ],
 			) );
-			$this->status['message'] = 'Thank you for your submission.';
+			$this->status['message'] = "Thanks for your submission! We'll be in touch if your nomination moves to the next round.";
 
 			$this->status['debug'] = $formData;
 		
