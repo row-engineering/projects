@@ -81,7 +81,13 @@ var BlockMyFamily = {
 			contentEl.innerHTML = [
 				'<div id="custom-header">',
 					'<h1>' + title + '</h1>',
-					'<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAoMBgDTD2qgAAAAASUVORK5CYII="/>',
+					'<div id="ibmf-wrapper">',
+						'<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAoMBgDTD2qgAAAAASUVORK5CYII="/>',
+						'<div id="ibmf-share-tools">',
+							'<h4>Share This</h4>',
+							this.getShareTools(),
+						'</div>',
+					'</div>',
 				'</div>',
 			].join('');
 
@@ -102,6 +108,52 @@ var BlockMyFamily = {
 				contributorsText,
 			'</p>'
 		].join('');
-	}
+	},
+
+	getShareTools: function() {
+		var html = '';
+		var shareTools = {
+			"twitter":  "https://twitter.com/intent/tweet?text=_HEAD_&url=_ENCODEDLINK_&via=_TWITTERHANDLE_",
+			"facebook": "https://www.facebook.com/sharer/sharer.php?u=_LINK_&t=_HEAD_",
+			"linkedin": "https://www.linkedin.com/shareArticle?mini=true&url=_LINK_&title=_HEAD_&summary=&source=",
+			"email":    "mailto:?body=_HEAD_\n\n_ENCODEDLINK_&subject=Rest of World: _HEAD_",
+			"message":  "sms:?&body=_ENCODEDLINK_",
+			"whatsapp": "https://wa.me/?text=_HEAD_%20_ENCODEDLINK_",
+			"weibo":    "https://service.weibo.com/share/share.php?url=_ENCODEDLINK_&appkey=&title=_HEAD_%20_ENCODEDLINK_&pic=&ralateUid=",
+			"line":     "https://lineit.line.me/share/ui?url=_ENCODEDLINK_&text=_HEAD_%20_ENCODEDLINK",
+			"telegram": "https://telegram.me/share/url?url=_ENCODEDLINK_&text=_HEAD_&to=",
+			"reddit":   "http://www.reddit.com/submit?url=_ENCODEDLINK_&title=_HEAD_",
+		};
+		var shortList = [ 'twitter', 'linkedin', 'email' ];
+		for (var i=0; i<shortList.length; i++) {
+			var id = shortList[i];
+			var url = shareTools[ id ];
+			if (url) {
+
+				var data = window.schema || {};
+				var headline = '';
+				if (data.NewsArticle) {
+					headline = data.NewsArticle.headline;
+				}
+
+				url = url.replace( /_ENCODEDLINK_/gi, location.href.split('?')[0] );
+				url = url.replace( /_TWITTERHANDLE_/gi, 'restofworld' );
+				url = url.replace( /_LINK_/gi, location.href.split('?')[0] );
+				url = url.replace( /_HEAD_/gi, encodeURI( headline ) );
+
+				var link = [
+					'<a href="_url_" title="Share" data-platform="_id_" target="_blank" rel="noopener noreferrer" class="sharing-btns__btn share-icon share-icon--_id_">',
+						'<svg><use xlink:href=\"#_id_\"></use></svg>',
+					'</a>'
+				].join('');
+
+				link = link.replace(/_id_/gi, id);
+				link = link.replace(/_url_/gi, url);
+
+				html += link;
+			}
+		}
+		return html;
+	},
 };
 BlockMyFamily.init();

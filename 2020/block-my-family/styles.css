@@ -177,6 +177,34 @@ footer.footer,
     margin: 0 16%;
 }
 
+#ibmf-wrapper {
+	width: 90%;
+    float: right;
+    max-width: 520px;
+}
+
+#ibmf-share-tools  {
+	position: absolute;
+	bottom: 0;
+	width: 120px;
+}
+
+#ibmf-share-tools h4 {
+	order: -1;
+    border-bottom: 1px solid #d231a0;
+    font-family: "Input Mono", "SFMono-Regular", "Roboto Mono", "Lucida Console", Monaco, Courier, monospace;
+    font-size: 0.81em;
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: 1px;
+	text-transform: uppercase;
+}
+
+#ibmf-share-tools a {
+    margin-bottom: 8px;
+    display: block;
+}
+
 /* Mobile */
 
 @media only screen and (max-width: 420px) {
@@ -251,4 +279,11 @@ footer.footer,
 		margin-left: 20px;
 	}
 
+	#ibmf-wrapper {
+		width: initial;
+	}
+
+	#ibmf-share-tools  {
+		display: none;
+	}
 }
