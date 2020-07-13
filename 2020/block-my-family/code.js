@@ -49,12 +49,10 @@ var BlockMyFamily = {
 		}
 
 		var lastPosition = this.lastPosition || null;
-
 		if (lastPosition !== position) {
 			this.lastPosition = position;
 			this.updateImage( this.images[ position - 1 ] );
 		}
-
 	},
 
 	updateImage: function( image ) {
@@ -97,12 +95,10 @@ var BlockMyFamily = {
 
 	insertAdditionalContributors() {
 		var contributorsText = '';
-
 		var contributorsEl = document.querySelector('.post-footer__contributors') || false;
 		if (contributorsEl) {
 			contributorsText = contributorsEl.innerHTML;
 		}
-
 		document.querySelector('.post-content').innerHTML += [
 			'<p id="custom-additional-contributors">',
 				contributorsText,
@@ -116,7 +112,7 @@ var BlockMyFamily = {
 			"twitter":  "https://twitter.com/intent/tweet?text=_HEAD_&url=_ENCODEDLINK_&via=_TWITTERHANDLE_",
 			"facebook": "https://www.facebook.com/sharer/sharer.php?u=_LINK_&t=_HEAD_",
 			"linkedin": "https://www.linkedin.com/shareArticle?mini=true&url=_LINK_&title=_HEAD_&summary=&source=",
-			"email":    "mailto:?body=_HEAD_\n\n_ENCODEDLINK_&subject=Rest of World: _HEAD_",
+			"email":    "mailto:?body=_HEAD_\n%20\n_ENCODEDLINK_&subject=Rest of World: _HEAD_",
 			"message":  "sms:?&body=_ENCODEDLINK_",
 			"whatsapp": "https://wa.me/?text=_HEAD_%20_ENCODEDLINK_",
 			"weibo":    "https://service.weibo.com/share/share.php?url=_ENCODEDLINK_&appkey=&title=_HEAD_%20_ENCODEDLINK_&pic=&ralateUid=",
