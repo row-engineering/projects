@@ -129,12 +129,14 @@ footer.footer,
 }
 
 .post-content > p:last-child {
-	padding-top: 30px;
 	color: #000;
 	font-size: 12px;
 	line-height: 1.6em;
 	letter-spacing: 0.5px;
+	text-indent: 0;
 	margin-top: 2em;
+	padding-top: 30px;
+    padding-left: 0;
 }
 
 /* *** */

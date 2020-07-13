@@ -1,11 +1,12 @@
 var BlockMyFamily = {
 
 	init: function() {
-		console.log('BlockMyFamily v1');
+		console.log('BlockMyFamily v0.2');
 		this.images = [			
 			'profile-1.png',
 			'profile-2.png',
-			'profile-3.png'
+			'profile-3.png',
+			'profile-4.png'
 		].sort(function() { return .5 - Math.random(); });
 
 		this.isMobile = (Math.max(document.documentElement.clientWidth, window.innerWidth || 0) < 768) ? true : false;
@@ -50,7 +51,6 @@ var BlockMyFamily = {
 		var lastPosition = this.lastPosition || null;
 
 		if (lastPosition !== position) {
-			console.log('watch', position, lastPosition );
 			this.lastPosition = position;
 			this.updateImage( this.images[ position - 1 ] );
 		}
