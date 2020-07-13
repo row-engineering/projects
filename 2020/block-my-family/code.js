@@ -81,10 +81,22 @@ var BlockMyFamily = {
 			contentEl.innerHTML = [
 				'<div id="custom-header">',
 					'<h1>' + title + '</h1>',
-					'<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="/>',
+					'<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAoMBgDTD2qgAAAAASUVORK5CYII="/>',
 				'</div>',
 			].join('');
+
+			this.insertAdditionalContributors();
 		}
+	},
+
+	insertAdditionalContributors() {
+		var contributorsEl = document.querySelector('.post-footer__contributors') || false;
+		var node = document.createElement( 'P' );
+		node.id = 'custom-additional-contributors';
+		if (contributorsEl) {
+			node.innerHTML = contributorsEl.innerHTML;
+		}
+		document.querySelector('.post-content').appendChild(node);
 	}
 };
 BlockMyFamily.init();
