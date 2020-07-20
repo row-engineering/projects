@@ -32,10 +32,12 @@
 /*
 * Masthead State 1:
 * tagline, centered logo, hamburger icon
+* - used on homepage and top of article page
 */
 /*
 * Masthead State 2:
 * left-aligned logo, no tagline, diacritic icon
+* - used on pages (static, search, author) and article reading state
 */
 /*--------------------------------------------------------------
 # Etc
