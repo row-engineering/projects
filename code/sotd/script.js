@@ -48,7 +48,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
     init: function init() {
       this.socialBtns = _social.default;
       this.colors = ['#0043EF', '#0DCC6C', '#5FC9AF', '#A732D0', '#D231A0', '#EF7F31', '#D74E45'];
-      this.tagged = this.stats.slice(3, 8);
+      this.tagged = this.getTaggedStats();
       this.insertHTML(); // this.loadStackScripts()
 
       Sharing.customize();
@@ -141,12 +141,31 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
     //   ajax('/wp-content/projects/vendor/draggabilly/draggabilly.pkgd.min.js', this.hello)
     //   ajax('/wp-content/projects/vendor/elastistack/elastistack.js', this.initStack)
     // },
-    addEventListeners: function addEventListeners() {
+    getTaggedStats: function getTaggedStats() {
       var _this3 = this;
+
+      var tags = this.stats[0].tags.split(',');
+      var tag = tags[0];
+      var related;
+
+      if (tag.trim().length) {
+        related = this.stats.filter(function (s) {
+          var isRelated = s.tags.split(',').indexOf(tag) > -1;
+          var isntTopCard = s.slug !== _this3.stats[0].slug;
+          return isRelated && isntTopCard;
+        });
+      } else {
+        related = false;
+      }
+
+      return related;
+    },
+    addEventListeners: function addEventListeners() {
+      var _this4 = this;
 
       var nextBtn = this.container.querySelector('.sotd-cards__next');
       nextBtn.addEventListener('click', function () {
-        return _this3.flingCard();
+        return _this4.flingCard();
       });
     },
     initStack: function initStack() {

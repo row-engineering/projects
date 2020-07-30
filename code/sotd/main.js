@@ -48,7 +48,7 @@ import '../../shared/utils/template'
     init() {
       this.socialBtns = social
       this.colors = ['#0043EF', '#0DCC6C', '#5FC9AF', '#A732D0', '#D231A0', '#EF7F31', '#D74E45']
-      this.tagged = this.stats.slice(3, 8)
+      this.tagged = this.getTaggedStats()
 
       this.insertHTML()
       // this.loadStackScripts()
@@ -154,6 +154,24 @@ import '../../shared/utils/template'
     //   ajax('/wp-content/projects/vendor/draggabilly/draggabilly.pkgd.min.js', this.hello)
     //   ajax('/wp-content/projects/vendor/elastistack/elastistack.js', this.initStack)
     // },
+
+    getTaggedStats() {
+      const tags = this.stats[0].tags.split(',')
+      const tag = tags[0]
+      
+      let related
+      if (tag.trim().length) {
+        related = this.stats.filter(s => {
+          const isRelated = s.tags.split(',').indexOf(tag) > -1
+          const isntTopCard = s.slug !== this.stats[0].slug
+          return isRelated && isntTopCard
+        })
+      } else {
+        related = false
+      }
+
+      return related
+    },
 
     addEventListeners() {
       const nextBtn = this.container.querySelector('.sotd-cards__next')
