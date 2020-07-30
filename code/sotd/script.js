@@ -46,6 +46,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       });
     },
     init: function init() {
+      this.socialBtns = _social.default;
       this.colors = ['#0043EF', '#0DCC6C', '#5FC9AF', '#A732D0', '#D231A0', '#EF7F31', '#D74E45'];
       this.tagged = this.stats.slice(3, 8);
       this.insertHTML();
@@ -60,6 +61,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       this.container.innerHTML = template(_template.default.main, data); // this.loadStackScripts()
 
       this.initStack();
+      Sharing.customize();
     },
     stackHTML: function stackHTML() {
       var _this = this;
@@ -86,9 +88,13 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       var source = card['source-link'] || false;
       var date = card.date || false;
       var meta = this.getMetaHTML(source, date);
-      var tags = card.tags.split(',');
       var fontSize = card.statistic.length < 5 ? 'lg' : card.statistic.length < 10 ? 'md' : 'sm';
       var colorStyle = color ? "style=\"--bright:".concat(color, ";\"") : '';
+      var tags = card.tags.trim().length ? card.tags.split(',') : false;
+      tags = tags ? tags.map(function (t) {
+        return "#".concat(t);
+      }).join(' ') : ''; // tag1,tag2 => #tag1 #tag2
+
       var data = {
         source: source,
         date: date,
@@ -98,7 +104,8 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
         colorStyle: colorStyle,
         statistic: card.statistic,
         description: card.description,
-        explanation: card.explanation
+        explanation: card.explanation,
+        socialBtns: this.updateSocialLinks("".concat(card.statistic, " - ").concat(card.description))
       };
       return template(_template.default.card, data);
     },
@@ -148,6 +155,23 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
     // hello() {
     //   console.log('test')
     // },
+    updateSocialLinks: function updateSocialLinks(headline) {
+      var link = location.href + '?utm-source=sharing';
+      var linkEncoded = encodeURIComponent(link);
+      var headEncoded = encodeURIComponent(headline);
+      var social = [];
+      this.socialBtns.forEach(function (platform) {
+        var href = platform.link;
+        href = href.replace(/_LINK_/g, link);
+        href = href.replace(/_ENCODEDLINK_/g, linkEncoded);
+        href = href.replace(/_HEAD_/g, headEncoded);
+        social.push({
+          medium: platform.medium,
+          link: href
+        });
+      });
+      return social;
+    },
     shuffle: function shuffle(array) {
       for (var i = array.length - 1; i > 0; i--) {
         var j = Math.floor(Math.random() * i);
@@ -175,7 +199,10 @@ window.Templates = {};
 Templates.main = "\n\t<div class=\"sotd-section sotd-section--stack\">\n\t\t<% this.stackHTML %>\n\t\t<button class=\"sotd-cards__next meta\">Next Plz</button>\n\t</div>\n\t<div class=\"sotd-section sotd-section--related\">\n\t\t<% this.taggedHTML %>\n\t</div>\n";
 /********************************* CARD *********************************/
 
-Templates.card = "\n\t<li class=\"sotd-cards__card\" <% this.colorStyle %>>\n\t\t<div class=\"sotd-cards__card-stat sotd-stat sotd-cards__card-stat--<% this.fontSize %>\"><% this.statistic %></div>\n\t\t<div class=\"sotd-cards__card-desc sotd-desc\"><% this.description %></div>\n\t\t<div class=\"sotd-cards__card-expl\"><% this.explanation %> <% this.meta %></div>\n\t\t<div class=\"sotd-cards__card-footer\">\n\t\t\t<div class=\"sotd-cards__card-footer__social\"></div>\n\t\t\t<div class=\"sotd-cards__card-footer__tags\"></div>\n\t\t</div>\n\t</li>\n";
+Templates.card = "\n\t<li class=\"sotd-cards__card\" <% this.colorStyle %>>\n\t\t<div class=\"sotd-cards__card-stat sotd-stat sotd-cards__card-stat--<% this.fontSize %>\"><% this.statistic %></div>\n\t\t<div class=\"sotd-cards__card-desc sotd-desc\"><% this.description %></div>\n\t\t<div class=\"sotd-cards__card-expl\"><% this.explanation %> <% this.meta %></div>\n\t\t<div class=\"sotd-cards__card-footer\">\n\t\t\t<div class=\"sotd-cards__card-footer__social\">\n\t\t\t\t<%= for (var i = 0, l = this.socialBtns.length; i < l; i++) { %>\n\t\t\t\t\t<% template(Templates.socialBtn, this.socialBtns[i]) %>\n\t\t\t\t<%= } %>\n\t\t\t</div>\n\t\t\t<div class=\"sotd-cards__card-footer__tags\"><% this.tags %></div>\n\t\t</div>\n\t</li>\n";
+/********************************* SOCIAL *********************************/
+
+Templates.socialBtn = "\n  <a href=\"<% this.link %>\" title=\"Share on <% this.medium %>\" data-platform=\"<% this.medium %>\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"share-btns__btn share-icon share-icon--<% this.medium %>\">\n    <svg><use xlink:href=\"#<% this.medium %>\"></use></svg>\n  </a>\n";
 var _default = Templates;
 exports.default = _default;
 

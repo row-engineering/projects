@@ -18,10 +18,21 @@ Templates.card = `
 		<div class="sotd-cards__card-desc sotd-desc"><% this.description %></div>
 		<div class="sotd-cards__card-expl"><% this.explanation %> <% this.meta %></div>
 		<div class="sotd-cards__card-footer">
-			<div class="sotd-cards__card-footer__social"></div>
-			<div class="sotd-cards__card-footer__tags"></div>
+			<div class="sotd-cards__card-footer__social">
+				<%= for (var i = 0, l = this.socialBtns.length; i < l; i++) { %>
+					<% template(Templates.socialBtn, this.socialBtns[i]) %>
+				<%= } %>
+			</div>
+			<div class="sotd-cards__card-footer__tags"><% this.tags %></div>
 		</div>
 	</li>
+`
+
+/********************************* SOCIAL *********************************/
+Templates.socialBtn = `
+  <a href="<% this.link %>" title="Share on <% this.medium %>" data-platform="<% this.medium %>" target="_blank" rel="noopener noreferrer" class="share-btns__btn share-icon share-icon--<% this.medium %>">
+    <svg><use xlink:href="#<% this.medium %>"></use></svg>
+  </a>
 `
 
 export default Templates

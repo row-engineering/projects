@@ -47,6 +47,7 @@ import '../../shared/utils/template'
     },
 
     init() {
+      this.socialBtns = social
       this.colors = ['#0043EF', '#0DCC6C', '#5FC9AF', '#A732D0', '#D231A0', '#EF7F31', '#D74E45']
       this.tagged = this.stats.slice(3, 8)
 
@@ -59,9 +60,10 @@ import '../../shared/utils/template'
       const data = { stackHTML, taggedHTML }
 
       this.container.innerHTML = template(Templates.main, data)
-      
+
       // this.loadStackScripts()
       this.initStack()
+      Sharing.customize()
     },
 
     stackHTML() {
@@ -71,7 +73,7 @@ import '../../shared/utils/template'
         const color = i === 0 ? false : colors[i % colors.length]
         stackHTML += this.getCardHTML(c, color)
       })
-      
+
       return `
 		    <ul id="elasticstack" class="elasticstack sotd-cards">
           ${stackHTML}
@@ -95,11 +97,13 @@ import '../../shared/utils/template'
       const source = card['source-link'] || false
       const date = card.date || false
       const meta = this.getMetaHTML(source, date)
-      const tags = card.tags.split(',')
       const fontSize = card.statistic.length < 5 ? 'lg' : (card.statistic.length < 10 ? 'md' : 'sm')
       const colorStyle = color ? `style="--bright:${color};"` : ''
 
-      const data = { 
+      let tags = card.tags.trim().length ? card.tags.split(',') : false
+      tags = tags ? tags.map(t => { return `#${t}` }).join(' ') : ''  // tag1,tag2 => #tag1 #tag2
+
+      const data = {
         source,
         date,
         meta,
@@ -109,6 +113,7 @@ import '../../shared/utils/template'
         statistic: card.statistic,
         description: card.description,
         explanation: card.explanation,
+        socialBtns: this.updateSocialLinks(`${card.statistic} - ${card.description}`)
       }
 
       return template(Templates.card, data)
@@ -116,7 +121,7 @@ import '../../shared/utils/template'
 
     getTaggedHTML(card, color) {
       const fontSize = card.statistic.length < 5 ? 'lg' : (card.statistic.length < 10 ? 'md' : 'sm')
-      
+
       return `
         <li class="sotd-tagged__item" style="--bright:${color};">
           <div class="sotd-tagged__item-stat sotd-stat sotd-tagged__item-stat--${fontSize}">${card.statistic}</div>
@@ -166,6 +171,23 @@ import '../../shared/utils/template'
     // hello() {
     //   console.log('test')
     // },
+    
+    updateSocialLinks(headline) {
+      const link = location.href + '?utm-source=sharing'
+      const linkEncoded = encodeURIComponent(link)
+      const headEncoded = encodeURIComponent(headline)
+      const social = []
+
+      this.socialBtns.forEach(platform => {
+        let href = platform.link
+        href = href.replace(/_LINK_/g, link)
+        href = href.replace(/_ENCODEDLINK_/g, linkEncoded)
+        href = href.replace(/_HEAD_/g, headEncoded)
+        social.push({ medium: platform.medium, link: href })
+      })
+
+      return social
+    },
 
     shuffle(array) {
       for (let i = array.length - 1; i > 0; i--) {
