@@ -1,0 +1,110 @@
+/*--------------------------------------------------------------
+# Colors
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Palettes
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Fonts
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Breakpoints
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Sizes
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Etc.
+--------------------------------------------------------------*/
+.sotd-cards {
+  position: relative;
+  width: 500px;
+  height: 375px;
+  margin: 0 auto 60px;
+  perspective: 1000px;
+  perspective-origin: 50% 150%; }
+  .sotd-cards__card {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: white;
+    padding: 25px 20px;
+    border: 2px solid var(--bright);
+    cursor: pointer;
+    /* http://matthewlein.com/ceaser/ */ }
+    .sotd-cards__card.animate {
+      transition: all 0.3s ease-out; }
+    .sotd-cards__card.move-back {
+      transition-timing-function: cubic-bezier(0.175, 0.885, 0.47, 1.515); }
+    .sotd-cards__card:nth-child(3n - 2) {
+      transform: rotate(-3deg); }
+    .sotd-cards__card:nth-child(3n - 1) {
+      transform: rotate(6deg); }
+    .sotd-cards__card:nth-child(3n) {
+      transform: rotate(3deg); }
+    .sotd-cards__card span {
+      display: block; }
+    .sotd-cards__card-stat--sm {
+      font-size: 6rem; }
+    .sotd-cards__card-stat--md {
+      font-size: 7rem; }
+    .sotd-cards__card-stat--lg {
+      font-size: 9rem; }
+    .sotd-cards__card-desc {
+      font-size: 2.2rem;
+      margin-bottom: 20px; }
+    .sotd-cards__card-expl {
+      font-size: 1.6rem; }
+  .sotd-cards__next {
+    width: 100%;
+    height: 60px;
+    background-color: var(--bright);
+    color: white;
+    font-size: 2rem; }
+  @media (min-width: 992px) {
+    .sotd-cards__card-stat--sm {
+      font-size: 7rem; }
+    .sotd-cards__card-stat--md {
+      font-size: 8rem; }
+    .sotd-cards__card-stat--lg {
+      font-size: 11rem; } }
+
+.sotd-tagged__item {
+  display: flex;
+  padding: 20px 0;
+  border-bottom: 1px solid #CACACA; }
+  .sotd-tagged__item-stat {
+    width: 275px;
+    flex-shrink: 0;
+    align-self: center; }
+    .sotd-tagged__item-stat--sm {
+      font-size: 5rem; }
+    .sotd-tagged__item-stat--md {
+      font-size: 6rem; }
+    .sotd-tagged__item-stat--lg {
+      font-size: 8rem; }
+
+.post--blue-sky {
+  padding-top: 40px; }
+
+.sotd-section {
+  max-width: 600px;
+  margin: 0 auto; }
+
+.sotd-stat {
+  font-family: "Input Mono", "SFMono-Regular", "Roboto Mono", "Lucida Console", Monaco, Courier, monospace;
+  font-weight: bold;
+  line-height: 1;
+  color: var(--bright); }
+
+.sotd-desc {
+  font-family: "Moderat", sans-serif;
+  font-weight: bold;
+  line-height: 1.1; }
+
+.sotd-expl {
+  font-family: "GT Sectra", serif;
+  line-height: 1.3;
+  padding-bottom: 3px; }

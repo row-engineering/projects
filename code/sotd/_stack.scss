@@ -1,0 +1,68 @@
+.sotd-cards {
+	position: relative;
+	width: 500px;
+	height: 375px;
+	margin: 0 auto 60px;
+	perspective: 1000px;
+	perspective-origin: 50% 150%;
+
+	&__card {
+		position: absolute;
+		width: 100%;
+		height: 100%;
+		top: 0;
+		left: 0;
+		background: white;
+		padding: 25px 20px;
+		border: 2px solid var(--bright);
+		cursor: pointer;
+
+		&.animate {
+			transition: all 0.3s ease-out;
+		}
+		
+		/* http://matthewlein.com/ceaser/ */
+		&.move-back {
+			transition-timing-function: cubic-bezier(0.175, 0.885, 0.470, 1.515);
+		}
+
+		&:nth-child(3n - 2) { transform: rotate(-3deg); }
+		&:nth-child(3n - 1) { transform: rotate(6deg); }
+		&:nth-child(3n) { transform: rotate(3deg); }
+
+		span { display: block; }
+
+		&-stat {
+			&--sm { font-size: 6rem; }
+      &--md { font-size: 7rem; }
+      &--lg { font-size: 9rem; }
+		}
+
+		&-desc {
+			font-size: 2.2rem;
+			margin-bottom: 20px;
+		}
+
+		&-expl {
+			font-size: 1.6rem;
+		}
+	}
+
+	&__next {
+		width: 100%;
+		height: 60px;
+		background-color: var(--bright);
+		color: white;
+		font-size: 2rem;
+	}
+
+  @media (min-width: $desktop) {
+		&__card {
+			&-stat {
+				&--sm { font-size: 7rem; }
+        &--md { font-size: 8rem; }
+        &--lg { font-size: 11rem; }
+			}
+		}
+	}
+}

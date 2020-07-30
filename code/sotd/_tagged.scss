@@ -1,0 +1,17 @@
+.sotd-tagged {
+	&__item {
+		display: flex;
+		padding: 20px 0;
+		border-bottom: 1px solid $lightgrey;
+
+		&-stat {
+			width: 275px;
+			flex-shrink: 0;
+			align-self: center;
+
+			&--sm { font-size: 5rem; }
+			&--md { font-size: 6rem; }
+			&--lg { font-size: 8rem; }
+		}
+	}
+}
