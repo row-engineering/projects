@@ -13,7 +13,14 @@ Templates.main = `
 
 /********************************* CARD *********************************/
 Templates.card = `
-	<li class="sotd-cards__card" <% this.colorStyle %>>
+	<%=
+	var cardClass = '';
+	if (this.isFirst) {
+		this.colorStyle = '';
+		cardClass = 'top-card';
+	}
+	%>
+	<li class="sotd-cards__card <% cardClass %>" style="<% this.colorStyle %>">
 		<div class="sotd-cards__card-stat sotd-stat sotd-cards__card-stat--<% this.fontSize %>"><% this.statistic %></div>
 		<div class="sotd-cards__card-desc sotd-desc"><% this.description %></div>
 		<div class="sotd-cards__card-expl"><% this.explanation %> <% this.meta %></div>

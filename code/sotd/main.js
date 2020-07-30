@@ -19,7 +19,6 @@ import '../../shared/utils/template'
       LazyLoad.init()
 
       this.container = document.getElementById('blue-sky')
-
       if (!this.container) return
 
       const statData = '/wp-content/projects/data/sotd/index.json'
@@ -52,26 +51,27 @@ import '../../shared/utils/template'
       this.tagged = this.stats.slice(3, 8)
 
       this.insertHTML()
+      // this.loadStackScripts()
+      Sharing.customize()
+      this.initStack()
+      this.addEventListeners()
     },
 
     insertHTML() {
       const stackHTML = this.stackHTML()
       const taggedHTML = this.taggedHTML()
-      const data = { stackHTML, taggedHTML }
+      const markup = { stackHTML, taggedHTML }
 
-      this.container.innerHTML = template(Templates.main, data)
-
-      // this.loadStackScripts()
-      this.initStack()
-      Sharing.customize()
+      this.container.innerHTML = template(Templates.main, markup)
     },
 
     stackHTML() {
       const colors = this.shuffle(this.colors)
       let stackHTML = ''
       this.stats.forEach((c, i) => {
-        const color = i === 0 ? false : colors[i % colors.length]
-        stackHTML += this.getCardHTML(c, color)
+        const color = colors[i % colors.length]
+        const isFirst = i === 0
+        stackHTML += this.getCardHTML(c, color, isFirst)
       })
 
       return `
@@ -93,12 +93,12 @@ import '../../shared/utils/template'
       `
     },
 
-    getCardHTML(card, color) {
+    getCardHTML(card, color, isFirst) {
       const source = card['source-link'] || false
       const date = card.date || false
       const meta = this.getMetaHTML(source, date)
       const fontSize = card.statistic.length < 5 ? 'lg' : (card.statistic.length < 10 ? 'md' : 'sm')
-      const colorStyle = color ? `style="--bright:${color};"` : ''
+      const colorStyle = `--bright:${color};`
 
       let tags = card.tags.trim().length ? card.tags.split(',') : false
       tags = tags ? tags.map(t => { return `#${t}` }).join(' ') : ''  // tag1,tag2 => #tag1 #tag2
@@ -110,6 +110,7 @@ import '../../shared/utils/template'
         tags,
         fontSize,
         colorStyle,
+        isFirst,
         statistic: card.statistic,
         description: card.description,
         explanation: card.explanation,
@@ -154,24 +155,45 @@ import '../../shared/utils/template'
     //   ajax('/wp-content/projects/vendor/elastistack/elastistack.js', this.initStack)
     // },
 
+    addEventListeners() {
+      const nextBtn = this.container.querySelector('.sotd-cards__next')
+      nextBtn.addEventListener('click', () => this.flingCard())
+    },
+
     initStack() {
       if (typeof ElastiStack !== 'undefined') {
-        new ElastiStack( document.getElementById( 'elasticstack' ) )
+        this.elastiStack = new ElastiStack( document.getElementById( 'elasticstack' ) )
       } else {
         const interval = setInterval(function() {
           console.log('ElastiStack defined?')
           if (typeof ElastiStack !== 'undefined') {
-            new ElastiStack( document.getElementById( 'elasticstack' ) )
+            this.elastiStack = new ElastiStack( document.getElementById( 'elasticstack' ) )
             clearInterval(interval)
           }
-        }, 200)
+        }.bind(this), 200)
       }
+    },
+
+    flingCard() {
+      const activeCard = this.container.querySelector('.sotd-cards__card.top-card')
+      const transformX = this.randomNumber(50, 100) * ( Math.random() > .5 ? -1 : 1 )
+      const transformY = this.randomNumber(50, 100) * ( Math.random() > .5 ? -1 : 1 )
+      const rotate = this.randomNumber(45, 270)
+      activeCard.classList.add('fling')
+      activeCard.style.transform = `translate3d(${transformX}vw, ${transformY}vw, 0px) rotate(${rotate}deg)`
+
+      setTimeout(function(){
+        this.elastiStack.draggie.position.x = 400
+        this.elastiStack._disableDragg()
+        this.elastiStack._updateStackOrder(this.elastiStack.draggie)
+        activeCard.classList.remove('fling')
+      }.bind(this), 300) // length of transition
     },
 
     // hello() {
     //   console.log('test')
     // },
-    
+
     updateSocialLinks(headline) {
       const link = location.href + '?utm-source=sharing'
       const linkEncoded = encodeURIComponent(link)
@@ -197,6 +219,10 @@ import '../../shared/utils/template'
         array[j] = temp
       }
       return array
+    },
+
+    randomNumber(min, max) {
+      return Math.random() * (max - min) + min
     }
   }
 

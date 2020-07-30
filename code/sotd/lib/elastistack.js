@@ -120,6 +120,10 @@ function initElastiStack() {
 		// item also fades out
 		instance.element.style.opacity = 0;
 
+		this._updateStackOrder( instance )
+	};
+
+	ElastiStack.prototype._updateStackOrder = function( instance ) {
 		// other items move back to stack
 		var item2 = this._secondItem(), item3 = this._thirdItem();
 
@@ -144,18 +148,26 @@ function initElastiStack() {
 				instance.element.style.left = instance.element.style.top = '0px';
 				instance.element.style.zIndex = -1;
 				classie.remove( instance.element, 'animate' );
+				
+				// remove RoW custom-added classes
+				var item1 = self._firstItem(), item2 = self._secondItem(), item3 = self._thirdItem();
+				classie.remove( item1, 'top-card' );
+				classie.remove( item1, 'drag-along' );
+				classie.remove( item2, 'drag-along' );
+				classie.remove( item3, 'drag-along' );
 
 				// reorder stack
 				self.current = self.current < self.itemsCount - 1 ? self.current + 1 : 0;
 				// new front items
-				var item1 = self._firstItem(),
-					item2 = self._secondItem(),
-					item3 = self._thirdItem();
+				var new1 = self._firstItem(),
+					new2 = self._secondItem(),
+					new3 = self._thirdItem();
 
 				// reset transition timing function
-				classie.remove( item1, 'move-back' );
-				if( item2 ) classie.remove( item2, 'move-back' );
-				if( item3 ) classie.remove( item3, 'move-back' );
+				classie.add( new1, 'top-card' );
+				classie.remove( new1, 'move-back' );
+				if( new2 ) classie.remove( new2, 'move-back' );
+				if( new3 ) classie.remove( new3, 'move-back' );
 
 				setTimeout( function() {
 					// the upcoming one will animate..
@@ -187,6 +199,7 @@ function initElastiStack() {
 
 		classie.add( instance.element, 'move-back' );
 		classie.add( instance.element, 'animate' );
+		classie.remove( instance.element, 'drag-along' );
 		setTransformStyle( instance.element, is3d ? 'translate3d(0,0,0)' : 'translate(0,0)' );
 		instance.element.style.left = '0px';
 		instance.element.style.top = '0px';
@@ -194,11 +207,13 @@ function initElastiStack() {
 		if( item2 ) {
 			classie.add( item2, 'move-back' );
 			classie.add( item2, 'animate' );
+			classie.remove( item2, 'drag-along' );
 			setTransformStyle( item2, is3d ? 'translate3d(0,0,-60px)' : 'translate(0,0)' );
 		}
 		if( item3 ) {
 			classie.add( item3, 'move-back' );
 			classie.add( item3, 'animate' );
+			classie.remove( item3, 'drag-along' );
 			setTransformStyle( item3, is3d ? 'translate3d(0,0,-120px)' : 'translate(0,0)' );
 		}
 	};
@@ -225,12 +240,15 @@ function initElastiStack() {
 			this._moveAway( instance );
 		}
 		else {
+			classie.add( instance.element, 'drag-along' );
 			// the second and third items also move
 			var item2 = this._secondItem(), item3 = this._thirdItem();
 			if( item2 ) {
+				classie.add( item2, 'drag-along' );
 				setTransformStyle( item2, is3d ? 'translate3d(' + ( instance.position.x * .6 ) + 'px,' + ( instance.position.y * .6 ) + 'px, -60px)' : 'translate(' + ( instance.position.x * .6 ) + 'px,' + ( instance.position.y * .6 ) + 'px)' );
 			}
 			if( item3 ) {
+				classie.add( item3, 'drag-along' );
 				setTransformStyle( item3, is3d ? 'translate3d(' + ( instance.position.x * .3 ) + 'px,' + ( instance.position.y * .3 ) + 'px, -120px)' : 'translate(' + ( instance.position.x * .3 ) + 'px,' + ( instance.position.y * .3 ) + 'px)' );
 			}
 		}

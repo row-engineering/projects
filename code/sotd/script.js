@@ -49,19 +49,20 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       this.socialBtns = _social.default;
       this.colors = ['#0043EF', '#0DCC6C', '#5FC9AF', '#A732D0', '#D231A0', '#EF7F31', '#D74E45'];
       this.tagged = this.stats.slice(3, 8);
-      this.insertHTML();
+      this.insertHTML(); // this.loadStackScripts()
+
+      Sharing.customize();
+      this.initStack();
+      this.addEventListeners();
     },
     insertHTML: function insertHTML() {
       var stackHTML = this.stackHTML();
       var taggedHTML = this.taggedHTML();
-      var data = {
+      var markup = {
         stackHTML: stackHTML,
         taggedHTML: taggedHTML
       };
-      this.container.innerHTML = template(_template.default.main, data); // this.loadStackScripts()
-
-      this.initStack();
-      Sharing.customize();
+      this.container.innerHTML = template(_template.default.main, markup);
     },
     stackHTML: function stackHTML() {
       var _this = this;
@@ -69,8 +70,9 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       var colors = this.shuffle(this.colors);
       var stackHTML = '';
       this.stats.forEach(function (c, i) {
-        var color = i === 0 ? false : colors[i % colors.length];
-        stackHTML += _this.getCardHTML(c, color);
+        var color = colors[i % colors.length];
+        var isFirst = i === 0;
+        stackHTML += _this.getCardHTML(c, color, isFirst);
       });
       return "\n\t\t    <ul id=\"elasticstack\" class=\"elasticstack sotd-cards\">\n          ".concat(stackHTML, "\n        </ul>\n      ");
     },
@@ -84,12 +86,12 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       });
       return "\n        <ul class=\"sotd-tagged\">\n          ".concat(taggedHTML, "\n        </ul>\n      ");
     },
-    getCardHTML: function getCardHTML(card, color) {
+    getCardHTML: function getCardHTML(card, color, isFirst) {
       var source = card['source-link'] || false;
       var date = card.date || false;
       var meta = this.getMetaHTML(source, date);
       var fontSize = card.statistic.length < 5 ? 'lg' : card.statistic.length < 10 ? 'md' : 'sm';
-      var colorStyle = color ? "style=\"--bright:".concat(color, ";\"") : '';
+      var colorStyle = "--bright:".concat(color, ";");
       var tags = card.tags.trim().length ? card.tags.split(',') : false;
       tags = tags ? tags.map(function (t) {
         return "#".concat(t);
@@ -102,6 +104,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
         tags: tags,
         fontSize: fontSize,
         colorStyle: colorStyle,
+        isFirst: isFirst,
         statistic: card.statistic,
         description: card.description,
         explanation: card.explanation,
@@ -138,19 +141,44 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
     //   ajax('/wp-content/projects/vendor/draggabilly/draggabilly.pkgd.min.js', this.hello)
     //   ajax('/wp-content/projects/vendor/elastistack/elastistack.js', this.initStack)
     // },
+    addEventListeners: function addEventListeners() {
+      var _this3 = this;
+
+      var nextBtn = this.container.querySelector('.sotd-cards__next');
+      nextBtn.addEventListener('click', function () {
+        return _this3.flingCard();
+      });
+    },
     initStack: function initStack() {
       if (typeof ElastiStack !== 'undefined') {
-        new ElastiStack(document.getElementById('elasticstack'));
+        this.elastiStack = new ElastiStack(document.getElementById('elasticstack'));
       } else {
         var interval = setInterval(function () {
           console.log('ElastiStack defined?');
 
           if (typeof ElastiStack !== 'undefined') {
-            new ElastiStack(document.getElementById('elasticstack'));
+            this.elastiStack = new ElastiStack(document.getElementById('elasticstack'));
             clearInterval(interval);
           }
-        }, 200);
+        }.bind(this), 200);
       }
+    },
+    flingCard: function flingCard() {
+      var activeCard = this.container.querySelector('.sotd-cards__card.top-card');
+      var transformX = this.randomNumber(50, 100) * (Math.random() > .5 ? -1 : 1);
+      var transformY = this.randomNumber(50, 100) * (Math.random() > .5 ? -1 : 1);
+      var rotate = this.randomNumber(45, 270);
+      activeCard.classList.add('fling');
+      activeCard.style.transform = "translate3d(".concat(transformX, "vw, ").concat(transformY, "vw, 0px) rotate(").concat(rotate, "deg)");
+      setTimeout(function () {
+        this.elastiStack.draggie.position.x = 400;
+
+        this.elastiStack._disableDragg();
+
+        this.elastiStack._updateStackOrder(this.elastiStack.draggie);
+
+        activeCard.classList.remove('fling');
+      }.bind(this), 300); // length of transition
     },
     // hello() {
     //   console.log('test')
@@ -181,6 +209,9 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       }
 
       return array;
+    },
+    randomNumber: function randomNumber(min, max) {
+      return Math.random() * (max - min) + min;
     }
   };
   SOTD.loadData();
@@ -199,7 +230,7 @@ window.Templates = {};
 Templates.main = "\n\t<div class=\"sotd-section sotd-section--stack\">\n\t\t<% this.stackHTML %>\n\t\t<button class=\"sotd-cards__next meta\">Next Plz</button>\n\t</div>\n\t<div class=\"sotd-section sotd-section--related\">\n\t\t<% this.taggedHTML %>\n\t</div>\n";
 /********************************* CARD *********************************/
 
-Templates.card = "\n\t<li class=\"sotd-cards__card\" <% this.colorStyle %>>\n\t\t<div class=\"sotd-cards__card-stat sotd-stat sotd-cards__card-stat--<% this.fontSize %>\"><% this.statistic %></div>\n\t\t<div class=\"sotd-cards__card-desc sotd-desc\"><% this.description %></div>\n\t\t<div class=\"sotd-cards__card-expl\"><% this.explanation %> <% this.meta %></div>\n\t\t<div class=\"sotd-cards__card-footer\">\n\t\t\t<div class=\"sotd-cards__card-footer__social\">\n\t\t\t\t<%= for (var i = 0, l = this.socialBtns.length; i < l; i++) { %>\n\t\t\t\t\t<% template(Templates.socialBtn, this.socialBtns[i]) %>\n\t\t\t\t<%= } %>\n\t\t\t</div>\n\t\t\t<div class=\"sotd-cards__card-footer__tags\"><% this.tags %></div>\n\t\t</div>\n\t</li>\n";
+Templates.card = "\n\t<%=\n\tvar cardClass = '';\n\tif (this.isFirst) {\n\t\tthis.colorStyle = '';\n\t\tcardClass = 'top-card';\n\t}\n\t%>\n\t<li class=\"sotd-cards__card <% cardClass %>\" style=\"<% this.colorStyle %>\">\n\t\t<div class=\"sotd-cards__card-stat sotd-stat sotd-cards__card-stat--<% this.fontSize %>\"><% this.statistic %></div>\n\t\t<div class=\"sotd-cards__card-desc sotd-desc\"><% this.description %></div>\n\t\t<div class=\"sotd-cards__card-expl\"><% this.explanation %> <% this.meta %></div>\n\t\t<div class=\"sotd-cards__card-footer\">\n\t\t\t<div class=\"sotd-cards__card-footer__social\">\n\t\t\t\t<%= for (var i = 0, l = this.socialBtns.length; i < l; i++) { %>\n\t\t\t\t\t<% template(Templates.socialBtn, this.socialBtns[i]) %>\n\t\t\t\t<%= } %>\n\t\t\t</div>\n\t\t\t<div class=\"sotd-cards__card-footer__tags\"><% this.tags %></div>\n\t\t</div>\n\t</li>\n";
 /********************************* SOCIAL *********************************/
 
 Templates.socialBtn = "\n  <a href=\"<% this.link %>\" title=\"Share on <% this.medium %>\" data-platform=\"<% this.medium %>\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"share-btns__btn share-icon share-icon--<% this.medium %>\">\n    <svg><use xlink:href=\"#<% this.medium %>\"></use></svg>\n  </a>\n";

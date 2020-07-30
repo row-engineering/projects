@@ -28,10 +28,15 @@
 		&.move-back {
 			transition-timing-function: cubic-bezier(0.175, 0.885, 0.470, 1.515);
 		}
-
-		&:nth-child(3n - 2) { transform: rotate(-3deg); }
-		&:nth-child(3n - 1) { transform: rotate(6deg); }
-		&:nth-child(3n) { transform: rotate(3deg); }
+		
+		&.fling {
+			transition: transform .3s ease-in, opacity .1s ease-out;
+		}
+			
+		&:nth-child(4n - 3):not(.drag-along):not(.top-card) { transform: rotate(-6deg) !important; }
+		&:nth-child(4n - 2):not(.drag-along):not(.top-card) { transform: rotate(-3deg) !important; }
+		&:nth-child(4n - 1):not(.drag-along):not(.top-card) { transform: rotate(6deg) !important;  }
+		&:nth-child(4n):not(.drag-along):not(.top-card) 		 { transform: rotate(3deg) !important;  }
 
 		span { display: block; }
 
@@ -68,6 +73,7 @@
 		background-color: var(--bright);
 		color: white;
 		font-size: 2rem;
+		cursor: pointer;
 	}
 
   @media (min-width: $tablet) {
