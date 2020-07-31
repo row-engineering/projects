@@ -25,6 +25,8 @@ var BlockMyFamily = {
 		this.buildStage();
 		this.updateImage();
 		this.addEvents();
+
+		LazyLoad.observe();
 	},
 
 	addEvents: function(){
