@@ -7,11 +7,19 @@ Templates.main = `
 		<button class="sotd-cards__next meta">Next Plz</button>
 	</div>
 	<div class="sotd-section sotd-section--related">
-		<% this.taggedHTML %>
+		<% this.relatedHTML %>
 	</div>
 `
 
-/********************************* CARD *********************************/
+/********************************* STACK *********************************/
+Templates.stack = `
+	<ul id="elasticstack" class="elasticstack sotd-cards">
+		<%= for (var i = 0, l = this.cards.length; i < l; i++) { %>
+			<% template(Templates.card, this.cards[i]) %>
+		<%= } %>
+	</ul>
+`
+
 Templates.card = `
 	<%=
 	var cardClass = '';
@@ -32,6 +40,33 @@ Templates.card = `
 			</div>
 			<div class="sotd-cards__card-footer__tags"><% this.tags %></div>
 		</div>
+	</li>
+`
+
+/********************************* RELATED *********************************/
+Templates.related = `
+	<div class="sotd-tagged">
+		<h4 class="sotd-tagged__header">
+			More stats on
+			<select class="sotd-tagged__header-dropdown">
+				<%= for (var i = 0, l = this.tags.length; i < l; i++) { %>
+					<%= var selectedAttr = this.tags[i] === this.selectedTag ? 'selected' : ''; %>
+					<option value="<% this.tags[i] %>" <% selectedAttr %>><% this.tags[i] %></option>
+				<%= } %>
+			</select>
+		</h4>
+		<ul class="sotd-tagged__list">
+			<%= for (var i = 0, l = this.stats.length; i < l; i++) { %>
+				<% template(Templates.relatedStat, this.stats[i]) %>
+			<%= } %>
+		</ul>
+	</div>
+`
+
+Templates.relatedStat = `
+	<li class="sotd-tagged__list-item" style="--bright:<% this.color %>;">
+		<div class="sotd-tagged__list-item__stat sotd-stat sotd-tagged__list-item__stat--<% this.fontSize %>"><% this.statistic %></div>
+		<div class="sotd-tagged__list-item__desc sotd-desc"><% this.description %></div>
 	</li>
 `
 
