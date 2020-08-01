@@ -92,20 +92,31 @@
       .sotd-cards__card-footer__tags {
         font-size: 1.6rem; } }
 
-.sotd-tagged__item {
-  display: flex;
-  padding: 20px 0;
-  border-bottom: 1px solid #CACACA; }
-  .sotd-tagged__item-stat {
-    width: 275px;
-    flex-shrink: 0;
-    align-self: center; }
-    .sotd-tagged__item-stat--sm {
-      font-size: 5rem; }
-    .sotd-tagged__item-stat--md {
-      font-size: 6rem; }
-    .sotd-tagged__item-stat--lg {
-      font-size: 8rem; }
+.sotd-tagged {
+  margin-top: 30px; }
+  .sotd-tagged__header {
+    padding-bottom: 20px;
+    border-bottom: 1px solid black; }
+    .sotd-tagged__header-dropdown {
+      background: transparent;
+      border: none;
+      margin-left: 5px;
+      position: relative;
+      bottom: 1px; }
+  .sotd-tagged__list-item {
+    display: flex;
+    padding: 20px 0;
+    border-bottom: 1px solid #CACACA; }
+    .sotd-tagged__list-item__stat {
+      width: 275px;
+      flex-shrink: 0;
+      align-self: center; }
+      .sotd-tagged__list-item__stat--sm {
+        font-size: 5rem; }
+      .sotd-tagged__list-item__stat--md {
+        font-size: 6rem; }
+      .sotd-tagged__list-item__stat--lg {
+        font-size: 8rem; }
 
 .post--blue-sky {
   padding-top: 40px; }

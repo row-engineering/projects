@@ -47,8 +47,11 @@ import '../../shared/utils/template'
 
     init() {
       this.socialBtns = social
-      this.colors = ['#0043EF', '#0DCC6C', '#5FC9AF', '#A732D0', '#D231A0', '#EF7F31', '#D74E45']
-      this.tagged = this.getTaggedStats()
+      this.colors = this.shuffle(['#0043EF', '#0DCC6C', '#5FC9AF', '#A732D0', '#D231A0', '#EF7F31', '#D74E45'])
+
+      this.currentStat = this.stats[0]
+      this.tags = this.getTags()
+      this.tag = this.tags ? this.tags[0] : false
 
       this.insertHTML()
       // this.loadStackScripts()
@@ -66,10 +69,9 @@ import '../../shared/utils/template'
     },
 
     stackHTML() {
-      const colors = this.shuffle(this.colors)
       let stackHTML = ''
       this.stats.forEach((c, i) => {
-        const color = colors[i % colors.length]
+        const color = this.colors[i % this.colors.length]
         const isFirst = i === 0
         stackHTML += this.getCardHTML(c, color, isFirst)
       })
@@ -82,15 +84,33 @@ import '../../shared/utils/template'
     },
 
     taggedHTML() {
-      const colors = this.shuffle(this.colors)
-      let taggedHTML = ''
-      this.tagged.forEach((c, i) => taggedHTML += this.getTaggedHTML(c, colors[i]))
+      if (!this.tags) return ''
+
+      let tagOptions = '<select class="sotd-tagged__header-dropdown">'
+      this.tags.forEach(t => tagOptions += `<option value="${t}" ${t === this.tag ? 'selected' : ''}>${t}</option>`)
+      tagOptions += '</select>'
+
+      const taggedHTML = this.taggedListHTML()
 
       return `
-        <ul class="sotd-tagged">
-          ${taggedHTML}
-        </ul>
+        <div class="sotd-tagged">
+          <h4 class="sotd-tagged__header">
+            More stats on ${tagOptions}
+          </h4>
+          <ul class="sotd-tagged__list">
+            ${taggedHTML}
+          </ul>
+        </div>
       `
+    },
+
+    taggedListHTML() {
+      const taggedStats = this.getTaggedStats(this.tag)
+      
+      let taggedHTML = ''
+      taggedStats.forEach((c, i) => taggedHTML += this.getTaggedHTML(c, this.colors[i]))
+
+      return taggedHTML
     },
 
     getCardHTML(card, color, isFirst) {
@@ -124,9 +144,9 @@ import '../../shared/utils/template'
       const fontSize = card.statistic.length < 5 ? 'lg' : (card.statistic.length < 10 ? 'md' : 'sm')
 
       return `
-        <li class="sotd-tagged__item" style="--bright:${color};">
-          <div class="sotd-tagged__item-stat sotd-stat sotd-tagged__item-stat--${fontSize}">${card.statistic}</div>
-          <div class="sotd-tagged__item-desc sotd-desc">${card.description}</div>
+        <li class="sotd-tagged__list-item" style="--bright:${color};">
+          <div class="sotd-tagged__list-item__stat sotd-stat sotd-tagged__list-item__stat--${fontSize}">${card.statistic}</div>
+          <div class="sotd-tagged__list-item__desc sotd-desc">${card.description}</div>
         </li>
       `
     },
@@ -155,27 +175,36 @@ import '../../shared/utils/template'
     //   ajax('/wp-content/projects/vendor/elastistack/elastistack.js', this.initStack)
     // },
 
-    getTaggedStats() {
-      const tags = this.stats[0].tags.split(',')
-      const tag = tags[0]
-      
-      let related
-      if (tag.trim().length) {
-        related = this.stats.filter(s => {
-          const isRelated = s.tags.split(',').indexOf(tag) > -1
-          const isntTopCard = s.slug !== this.stats[0].slug
-          return isRelated && isntTopCard
-        })
-      } else {
-        related = false
-      }
+    getTags() {
+      const tags = this.currentStat.tags.split(',')
+      return tags[0].trim().length ? tags : false
+    },
+
+    getTaggedStats(tag) {
+      let related = this.stats.filter(s => {
+        const isRelated = s.tags.split(',').indexOf(tag) > -1
+        const isntTopCard = s.slug !== this.stats[0].slug
+        return isRelated && isntTopCard
+      })
+      related = this.shuffle(related).slice(0,5)
 
       return related
+    },
+
+    updateTags(e) {
+      this.tag = e.currentTarget.value
+      const tagList = document.querySelector('.sotd-tagged__list')
+      tagList.innerHTML = this.taggedListHTML()
     },
 
     addEventListeners() {
       const nextBtn = this.container.querySelector('.sotd-cards__next')
       nextBtn.addEventListener('click', () => this.flingCard())
+
+      const tagSelect = this.container.querySelector('.sotd-tagged__header-dropdown')
+      if (tagSelect) {
+        tagSelect.addEventListener('change', (e) => this.updateTags(e))
+      }
     },
 
     initStack() {

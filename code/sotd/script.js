@@ -47,8 +47,10 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
     },
     init: function init() {
       this.socialBtns = _social.default;
-      this.colors = ['#0043EF', '#0DCC6C', '#5FC9AF', '#A732D0', '#D231A0', '#EF7F31', '#D74E45'];
-      this.tagged = this.getTaggedStats();
+      this.colors = this.shuffle(['#0043EF', '#0DCC6C', '#5FC9AF', '#A732D0', '#D231A0', '#EF7F31', '#D74E45']);
+      this.currentStat = this.stats[0];
+      this.tags = this.getTags();
+      this.tag = this.tags ? this.tags[0] : false;
       this.insertHTML(); // this.loadStackScripts()
 
       Sharing.customize();
@@ -67,10 +69,9 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
     stackHTML: function stackHTML() {
       var _this = this;
 
-      var colors = this.shuffle(this.colors);
       var stackHTML = '';
       this.stats.forEach(function (c, i) {
-        var color = colors[i % colors.length];
+        var color = _this.colors[i % _this.colors.length];
         var isFirst = i === 0;
         stackHTML += _this.getCardHTML(c, color, isFirst);
       });
@@ -79,12 +80,24 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
     taggedHTML: function taggedHTML() {
       var _this2 = this;
 
-      var colors = this.shuffle(this.colors);
-      var taggedHTML = '';
-      this.tagged.forEach(function (c, i) {
-        return taggedHTML += _this2.getTaggedHTML(c, colors[i]);
+      if (!this.tags) return '';
+      var tagOptions = '<select class="sotd-tagged__header-dropdown">';
+      this.tags.forEach(function (t) {
+        return tagOptions += "<option value=\"".concat(t, "\" ").concat(t === _this2.tag ? 'selected' : '', ">").concat(t, "</option>");
       });
-      return "\n        <ul class=\"sotd-tagged\">\n          ".concat(taggedHTML, "\n        </ul>\n      ");
+      tagOptions += '</select>';
+      var taggedHTML = this.taggedListHTML();
+      return "\n        <div class=\"sotd-tagged\">\n          <h4 class=\"sotd-tagged__header\">\n            More stats on ".concat(tagOptions, "\n          </h4>\n          <ul class=\"sotd-tagged__list\">\n            ").concat(taggedHTML, "\n          </ul>\n        </div>\n      ");
+    },
+    taggedListHTML: function taggedListHTML() {
+      var _this3 = this;
+
+      var taggedStats = this.getTaggedStats(this.tag);
+      var taggedHTML = '';
+      taggedStats.forEach(function (c, i) {
+        return taggedHTML += _this3.getTaggedHTML(c, _this3.colors[i]);
+      });
+      return taggedHTML;
     },
     getCardHTML: function getCardHTML(card, color, isFirst) {
       var source = card['source-link'] || false;
@@ -114,7 +127,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
     },
     getTaggedHTML: function getTaggedHTML(card, color) {
       var fontSize = card.statistic.length < 5 ? 'lg' : card.statistic.length < 10 ? 'md' : 'sm';
-      return "\n        <li class=\"sotd-tagged__item\" style=\"--bright:".concat(color, ";\">\n          <div class=\"sotd-tagged__item-stat sotd-stat sotd-tagged__item-stat--").concat(fontSize, "\">").concat(card.statistic, "</div>\n          <div class=\"sotd-tagged__item-desc sotd-desc\">").concat(card.description, "</div>\n        </li>\n      ");
+      return "\n        <li class=\"sotd-tagged__list-item\" style=\"--bright:".concat(color, ";\">\n          <div class=\"sotd-tagged__list-item__stat sotd-stat sotd-tagged__list-item__stat--").concat(fontSize, "\">").concat(card.statistic, "</div>\n          <div class=\"sotd-tagged__list-item__desc sotd-desc\">").concat(card.description, "</div>\n        </li>\n      ");
     },
     getMetaHTML: function getMetaHTML(source, date) {
       if (source) source = "<a href=\"".concat(source, "\" target=\"_blank\">source</a>");
@@ -141,32 +154,40 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
     //   ajax('/wp-content/projects/vendor/draggabilly/draggabilly.pkgd.min.js', this.hello)
     //   ajax('/wp-content/projects/vendor/elastistack/elastistack.js', this.initStack)
     // },
-    getTaggedStats: function getTaggedStats() {
-      var _this3 = this;
+    getTags: function getTags() {
+      var tags = this.currentStat.tags.split(',');
+      return tags[0].trim().length ? tags : false;
+    },
+    getTaggedStats: function getTaggedStats(tag) {
+      var _this4 = this;
 
-      var tags = this.stats[0].tags.split(',');
-      var tag = tags[0];
-      var related;
-
-      if (tag.trim().length) {
-        related = this.stats.filter(function (s) {
-          var isRelated = s.tags.split(',').indexOf(tag) > -1;
-          var isntTopCard = s.slug !== _this3.stats[0].slug;
-          return isRelated && isntTopCard;
-        });
-      } else {
-        related = false;
-      }
-
+      var related = this.stats.filter(function (s) {
+        var isRelated = s.tags.split(',').indexOf(tag) > -1;
+        var isntTopCard = s.slug !== _this4.stats[0].slug;
+        return isRelated && isntTopCard;
+      });
+      related = this.shuffle(related).slice(0, 5);
       return related;
     },
+    updateTags: function updateTags(e) {
+      this.tag = e.currentTarget.value;
+      var tagList = document.querySelector('.sotd-tagged__list');
+      tagList.innerHTML = this.taggedListHTML();
+    },
     addEventListeners: function addEventListeners() {
-      var _this4 = this;
+      var _this5 = this;
 
       var nextBtn = this.container.querySelector('.sotd-cards__next');
       nextBtn.addEventListener('click', function () {
-        return _this4.flingCard();
+        return _this5.flingCard();
       });
+      var tagSelect = this.container.querySelector('.sotd-tagged__header-dropdown');
+
+      if (tagSelect) {
+        tagSelect.addEventListener('change', function (e) {
+          return _this5.updateTags(e);
+        });
+      }
     },
     initStack: function initStack() {
       if (typeof ElastiStack !== 'undefined') {
