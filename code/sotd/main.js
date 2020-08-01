@@ -173,7 +173,8 @@ import '../../shared/utils/template'
       }
 
       const relatedStats = this.getRelatedStats()
-      relatedStats.forEach((c, i) => relatedData.stats.push(this.relatedStatData(c, this.colors[i])))
+      const colors = this.shuffle(this.colors)
+      relatedStats.forEach((c, i) => relatedData.stats.push(this.relatedStatData(c, colors[i])))
 
       return template(Templates.related, relatedData)
     },
@@ -203,10 +204,11 @@ import '../../shared/utils/template'
     updateTags(e) {
       this.tag = e.currentTarget.value
       const relatedStats = this.getRelatedStats()
+      const colors = this.shuffle(this.colors)
 
       let relatedHTML = ''
       relatedStats.forEach((c, i) => {
-        const statData = this.relatedStatData(c, this.colors[i])
+        const statData = this.relatedStatData(c, colors[i])
         relatedHTML += template(Templates.relatedStat, statData)
       })
 
@@ -266,4 +268,5 @@ import '../../shared/utils/template'
   }
 
   SOTD.loadData()
+  window.SOTD = SOTD
 }())

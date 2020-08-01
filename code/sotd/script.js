@@ -182,8 +182,9 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
         stats: []
       };
       var relatedStats = this.getRelatedStats();
+      var colors = this.shuffle(this.colors);
       relatedStats.forEach(function (c, i) {
-        return relatedData.stats.push(_this5.relatedStatData(c, _this5.colors[i]));
+        return relatedData.stats.push(_this5.relatedStatData(c, colors[i]));
       });
       return template(_template.default.related, relatedData);
     },
@@ -212,9 +213,10 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
 
       this.tag = e.currentTarget.value;
       var relatedStats = this.getRelatedStats();
+      var colors = this.shuffle(this.colors);
       var relatedHTML = '';
       relatedStats.forEach(function (c, i) {
-        var statData = _this7.relatedStatData(c, _this7.colors[i]);
+        var statData = _this7.relatedStatData(c, colors[i]);
 
         relatedHTML += template(_template.default.relatedStat, statData);
       });
@@ -268,6 +270,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
     }
   };
   SOTD.loadData();
+  window.SOTD = SOTD;
 })();
 
 },{"../../shared/social":3,"../../shared/utils/ajax":4,"../../shared/utils/template":5,"./template":2}],2:[function(require,module,exports){
