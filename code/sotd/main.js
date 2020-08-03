@@ -113,6 +113,7 @@ import '../../shared/utils/template'
         fontSize,
         colorStyle,
         isFirst,
+        slug: card.slug,
         statistic: card.statistic,
         description: card.description,
         explanation: card.explanation,

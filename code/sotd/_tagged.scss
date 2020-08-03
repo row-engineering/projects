@@ -17,7 +17,6 @@
 
 	&__list {
 		&-item {
-			display: flex;
 			padding: 20px 0;
 			border-bottom: 1px solid $lightgrey;
 
@@ -27,8 +26,27 @@
 				align-self: center;
 
 				&--sm { font-size: 5rem; }
-				&--md { font-size: 6rem; }
+				&--md { font-size: 5.5rem; }
 				&--lg { font-size: 8rem; }
+			}
+
+			&__desc {
+				.no-relation {
+					font-style: italic;
+					span {
+						display: block;
+						font-style: normal;
+						margin-top: 7px;
+					}
+				}
+			}
+		}
+	}
+
+	@media (min-width: $tablet) {
+		&__list {
+			&-item {
+				display: flex;
 			}
 		}
 	}
