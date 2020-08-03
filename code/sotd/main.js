@@ -19,17 +19,18 @@ import '../../shared/utils/template'
       this.socialBtns = social
       this.colors = this.shuffle(['#0043EF', '#0DCC6C', '#5FC9AF', '#A732D0', '#D231A0', '#EF7F31', '#D74E45'])
 
-      this.updateCurrentStat(this.stats[0])
+      this.updateStatVars(this.stats[0])
 
       this.insertHTML()
       // this.loadStackScripts()
       Sharing.customize()
+      LazyLoad.observe()
       this.initStack()
       this.saveSelectors()
       this.addEventListeners()
     },
 
-    updateCurrentStat(stat) {
+    updateStatVars(stat) {
       this.currentStat = stat
       this.tags        = this.getTags()
       this.tag         = this.tags ? this.tags[0] : false
@@ -71,16 +72,37 @@ import '../../shared/utils/template'
     saveSelectors() {
       this.topCard = this.container.getElementsByClassName('top-card')
       this.tagList = this.container.querySelector('.sotd-tagged__list')
+      this.tagSelect = this.container.querySelector('.sotd-tagged__header-dropdown')
+      this.relatedSection = this.container.querySelector('.sotd-section--related')
     },
 
     addEventListeners() {
       const nextBtn = this.container.querySelector('.sotd-cards__next')
       nextBtn.addEventListener('click', () => this.flingCard())
 
-      const tagSelect = this.container.querySelector('.sotd-tagged__header-dropdown')
-      if (tagSelect) {
-        tagSelect.addEventListener('change', (e) => this.updateTags(e))
+      this.tagSelect.addEventListener('change', (e) => {
+        this.tag = e.currentTarget.value
+        this.updateTags(e)
+      })
+    },
+
+    // called by ElastiStack
+    updateCurrentStat(slug) {
+      const matchingStat = this.stats.filter(s => s.slug === slug)
+      const stat = matchingStat.length ? matchingStat[0] : false
+      if (stat) {
+        this.updateStatVars(stat)
+        this.updateTags()
+        this.updateURL(slug)
+
+        let newTagOpts = ''
+        this.tags.forEach(t => newTagOpts += `<option value="${t}">${t}</option>`)
+        this.tagSelect.innerHTML = newTagOpts
       }
+    },
+
+    updateURL(slug) {
+      history.pushState({}, 'Stat of the Day', `/2020/stat-of-the-day/${slug}`)
     },
 
     /************************************************************ stack ************************************************************/
@@ -159,7 +181,9 @@ import '../../shared/utils/template'
         this.elastiStack.draggie.position.x = 400
         this.elastiStack._disableDragg()
         this.elastiStack._updateStackOrder(this.elastiStack.draggie)
+        this.elastiStack._onEndTransFn(this.elastiStack.draggie)
         activeCard.classList.remove('fling')
+        this.updateURL(activeCard.dataset.slug)
       }, 300) // length of transition
     },
 
@@ -183,10 +207,19 @@ import '../../shared/utils/template'
     getRelatedStats() {
       let related = this.stats.filter(s => {
         const isRelated = s.tags.split(',').indexOf(this.tag) > -1
-        const isntTopCard = s.slug !== this.stats[0].slug
+        const isntTopCard = s.slug !== this.currentStat.slug
         return isRelated && isntTopCard
       })
-      related = this.shuffle(related).slice(0,5)
+
+      // provide fallback 'none found' message if there are no related stats for the tag
+      if (related.length) {
+        related = this.shuffle(related).slice(0,5)
+      } else {
+        related = [{
+          statistic: '0',
+          description: `<span class="no-relation">Number of other stats tagged '${this.tag}'<span>(⊙_⊙)</span></span>`
+        }]
+      }
 
       return related
     },
@@ -202,8 +235,7 @@ import '../../shared/utils/template'
       }
     },
 
-    updateTags(e) {
-      this.tag = e.currentTarget.value
+    updateTags() {
       const relatedStats = this.getRelatedStats()
       const colors = this.shuffle(this.colors)
 

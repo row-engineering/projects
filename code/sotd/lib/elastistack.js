@@ -120,10 +120,19 @@ function initElastiStack() {
 		// item also fades out
 		instance.element.style.opacity = 0;
 
-		this._updateStackOrder( instance )
+		// after transition ends..
+		if( supportTransitions ) {
+			instance.element.addEventListener( transEndEventName, this._onEndTransFn.bind(this, instance) );
+		}
+		else {
+			onEndTransFn.call();
+		}
+
+		// update stack with new order
+		this._updateStackOrder()
 	};
 
-	ElastiStack.prototype._updateStackOrder = function( instance ) {
+	ElastiStack.prototype._updateStackOrder = function() {
 		// other items move back to stack
 		var item2 = this._secondItem(), item3 = this._thirdItem();
 
@@ -137,61 +146,56 @@ function initElastiStack() {
 			classie.add( item3, 'animate' );
 			setTransformStyle( item3, is3d ? 'translate3d(0,0,-120px)' : 'translate(0,0)' );
 		}
+	};
 
-		// after transition ends..
-		var self = this,
-			onEndTransFn = function() {
-				instance.element.removeEventListener( transEndEventName, onEndTransFn );
-				
-				// reset first item
-				setTransformStyle( instance.element, is3d ? 'translate3d(0,0,-180px)' : 'translate(0,0,0)' );
-				instance.element.style.left = instance.element.style.top = '0px';
-				instance.element.style.zIndex = -1;
-				classie.remove( instance.element, 'animate' );
-				
-				// remove RoW custom-added classes
-				var item1 = self._firstItem(), item2 = self._secondItem(), item3 = self._thirdItem();
-				classie.remove( item1, 'top-card' );
-				classie.remove( item1, 'drag-along' );
-				classie.remove( item2, 'drag-along' );
-				classie.remove( item3, 'drag-along' );
+	ElastiStack.prototype._onEndTransFn = function(instance) {
+		instance.element.removeEventListener( transEndEventName, this._onEndTransFn );
+		
+		// reset first item
+		setTransformStyle( instance.element, is3d ? 'translate3d(0,0,-180px)' : 'translate(0,0,0)' );
+		instance.element.style.left = instance.element.style.top = '0px';
+		instance.element.style.zIndex = -1;
+		classie.remove( instance.element, 'animate' );
+		
+		// remove RoW custom-added classes
+		var item1 = this._firstItem(), item2 = this._secondItem(), item3 = this._thirdItem();
+		classie.remove( item1, 'top-card' );
+		classie.remove( item1, 'drag-along' );
+		classie.remove( item2, 'drag-along' );
+		classie.remove( item3, 'drag-along' );
 
-				// reorder stack
-				self.current = self.current < self.itemsCount - 1 ? self.current + 1 : 0;
-				// new front items
-				var new1 = self._firstItem(),
-					new2 = self._secondItem(),
-					new3 = self._thirdItem();
+		// reorder stack
+		this.current = this.current < this.itemsCount - 1 ? this.current + 1 : 0;
+		// new front items
+		var new1 = this._firstItem(),
+			new2 = this._secondItem(),
+			new3 = this._thirdItem();
 
-				// reset transition timing function
-				classie.add( new1, 'top-card' );
-				classie.remove( new1, 'move-back' );
-				if( new2 ) classie.remove( new2, 'move-back' );
-				if( new3 ) classie.remove( new3, 'move-back' );
+		// update RoW current stat
+		SOTD.updateCurrentStat(new1.dataset.slug)
 
-				setTimeout( function() {
-					// the upcoming one will animate..
-					classie.add( self._lastItem(), 'animate' );
-					// reset style
-					self._setStackStyle();
-				}, 25 );
+		// reset transition timing function
+		classie.add( new1, 'top-card' );
+		classie.remove( new1, 'move-back' );
+		if( new2 ) classie.remove( new2, 'move-back' );
+		if( new3 ) classie.remove( new3, 'move-back' );
 
-				// add dragging capability
-				self._initDragg();
+		var self = this
+		setTimeout( function() {
+			// the upcoming one will animate..
+			classie.add( self._lastItem(), 'animate' );
+			// reset style
+			self._setStackStyle();
+		}, 25 );
 
-				// init drag events on new current item
-				self._initEvents();
+		// add dragging capability
+		this._initDragg();
 
-				// callback
-				self.options.onUpdateStack( self.current );
-			};
+		// init drag events on new current item
+		this._initEvents();
 
-		if( supportTransitions ) {
-			instance.element.addEventListener( transEndEventName, onEndTransFn );
-		}
-		else {
-			onEndTransFn.call();
-		}
+		// callback
+		this.options.onUpdateStack( this.current );
 	};
 
 	ElastiStack.prototype._moveBack = function( instance ) {

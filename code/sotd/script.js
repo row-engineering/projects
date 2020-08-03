@@ -23,15 +23,16 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
     init: function init() {
       this.socialBtns = _social.default;
       this.colors = this.shuffle(['#0043EF', '#0DCC6C', '#5FC9AF', '#A732D0', '#D231A0', '#EF7F31', '#D74E45']);
-      this.updateCurrentStat(this.stats[0]);
+      this.updateStatVars(this.stats[0]);
       this.insertHTML(); // this.loadStackScripts()
 
       Sharing.customize();
+      LazyLoad.observe();
       this.initStack();
       this.saveSelectors();
       this.addEventListeners();
     },
-    updateCurrentStat: function updateCurrentStat(stat) {
+    updateStatVars: function updateStatVars(stat) {
       this.currentStat = stat;
       this.tags = this.getTags();
       this.tag = this.tags ? this.tags[0] : false;
@@ -73,6 +74,8 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
     saveSelectors: function saveSelectors() {
       this.topCard = this.container.getElementsByClassName('top-card');
       this.tagList = this.container.querySelector('.sotd-tagged__list');
+      this.tagSelect = this.container.querySelector('.sotd-tagged__header-dropdown');
+      this.relatedSection = this.container.querySelector('.sotd-section--related');
     },
     addEventListeners: function addEventListeners() {
       var _this2 = this;
@@ -81,13 +84,32 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       nextBtn.addEventListener('click', function () {
         return _this2.flingCard();
       });
-      var tagSelect = this.container.querySelector('.sotd-tagged__header-dropdown');
+      this.tagSelect.addEventListener('change', function (e) {
+        _this2.tag = e.currentTarget.value;
 
-      if (tagSelect) {
-        tagSelect.addEventListener('change', function (e) {
-          return _this2.updateTags(e);
+        _this2.updateTags(e);
+      });
+    },
+    // called by ElastiStack
+    updateCurrentStat: function updateCurrentStat(slug) {
+      var matchingStat = this.stats.filter(function (s) {
+        return s.slug === slug;
+      });
+      var stat = matchingStat.length ? matchingStat[0] : false;
+
+      if (stat) {
+        this.updateStatVars(stat);
+        this.updateTags();
+        this.updateURL(slug);
+        var newTagOpts = '';
+        this.tags.forEach(function (t) {
+          return newTagOpts += "<option value=\"".concat(t, "\">").concat(t, "</option>");
         });
+        this.tagSelect.innerHTML = newTagOpts;
       }
+    },
+    updateURL: function updateURL(slug) {
+      history.pushState({}, 'Stat of the Day', "/2020/stat-of-the-day/".concat(slug));
     },
 
     /************************************************************ stack ************************************************************/
@@ -168,7 +190,11 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
 
         _this4.elastiStack._updateStackOrder(_this4.elastiStack.draggie);
 
+        _this4.elastiStack._onEndTransFn(_this4.elastiStack.draggie);
+
         activeCard.classList.remove('fling');
+
+        _this4.updateURL(activeCard.dataset.slug);
       }, 300); // length of transition
     },
 
@@ -194,10 +220,19 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
 
       var related = this.stats.filter(function (s) {
         var isRelated = s.tags.split(',').indexOf(_this6.tag) > -1;
-        var isntTopCard = s.slug !== _this6.stats[0].slug;
+        var isntTopCard = s.slug !== _this6.currentStat.slug;
         return isRelated && isntTopCard;
-      });
-      related = this.shuffle(related).slice(0, 5);
+      }); // provide fallback 'none found' message if there are no related stats for the tag
+
+      if (related.length) {
+        related = this.shuffle(related).slice(0, 5);
+      } else {
+        related = [{
+          statistic: '0',
+          description: "<span class=\"no-relation\">Number of other stats tagged '".concat(this.tag, "'<span>(\u2299_\u2299)</span></span>")
+        }];
+      }
+
       return related;
     },
     relatedStatData: function relatedStatData(card, color) {
@@ -209,10 +244,9 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
         description: card.description
       };
     },
-    updateTags: function updateTags(e) {
+    updateTags: function updateTags() {
       var _this7 = this;
 
-      this.tag = e.currentTarget.value;
       var relatedStats = this.getRelatedStats();
       var colors = this.shuffle(this.colors);
       var relatedHTML = '';
