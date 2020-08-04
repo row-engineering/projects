@@ -207,3 +207,16 @@
     padding-top: 40px; }
   .sotd-header {
     margin-bottom: 60px; } }
+
+@media (min-width: 992px) {
+  .sotd-header {
+    position: absolute;
+    top: 90px;
+    left: calc((50vw - 475px)/2);
+    width: 175px;
+    margin: 0;
+    transform: rotate(-7deg); } }
+
+@media (min-width: 1440px) {
+  .sotd-header {
+    left: calc(50vw - 700px + 123px); } }

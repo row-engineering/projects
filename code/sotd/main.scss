@@ -43,8 +43,21 @@
 	.post--blue-sky {
 		padding-top: 40px;
 	}
+	
+	.sotd-header { margin-bottom: 60px; }
+}
 
-	.sotd {
-		&-header { margin-bottom: 60px; }
+@media (min-width: $desktop) {
+	.sotd-header {
+		position: absolute;
+    top: 90px;
+    left: calc((50vw - 475px)/2);
+    width: 175px;
+    margin: 0;
+    transform: rotate(-7deg);
 	}
+}
+
+@media (min-width: $maxwidth) {
+	.sotd-header { left: calc(50vw - 700px + 123px); }
 }
