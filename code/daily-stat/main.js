@@ -144,7 +144,7 @@ import ajax from '../../shared/utils/ajax'
 		if (answer === 'c') {
 			html = '<h3>&#x1F3C6 ' + correct[ Math.floor(Math.random() * correct.length) ] + '</h3>'
 		} else {
-			html = '<h3>' + incorrect[ Math.floor(Math.random() * incorrect.length) ] + '</h3>'
+			html = '<h3>&#x1F62C ' + incorrect[ Math.floor(Math.random() * incorrect.length) ] + '</h3>'
 		}
 		document.getElementById('sotd-quiz').innerHTML = html
 	},
