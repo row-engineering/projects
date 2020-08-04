@@ -58,14 +58,18 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
     initStack: function initStack() {
       var _this = this;
 
+      var opts = {
+        onUpdateStack: this.updateCurrentStat.bind(this)
+      };
+
       if (typeof ElastiStack !== 'undefined') {
-        this.elastiStack = new ElastiStack(document.getElementById('elasticstack'));
+        this.elastiStack = new ElastiStack(document.getElementById('elasticstack'), opts);
       } else {
         var interval = setInterval(function () {
           console.log('ElastiStack defined yet?');
 
           if (typeof ElastiStack !== 'undefined') {
-            _this.elastiStack = new ElastiStack(document.getElementById('elasticstack'));
+            _this.elastiStack = new ElastiStack(document.getElementById('elasticstack'), opts);
             clearInterval(interval);
           }
         }, 200);
@@ -91,7 +95,8 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       });
     },
     // called by ElastiStack
-    updateCurrentStat: function updateCurrentStat(slug) {
+    updateCurrentStat: function updateCurrentStat(card) {
+      var slug = card.dataset.slug;
       var matchingStat = this.stats.filter(function (s) {
         return s.slug === slug;
       });
@@ -193,9 +198,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
         _this4.elastiStack._onEndTransFn(_this4.elastiStack.draggie);
 
         activeCard.classList.remove('fling');
-
-        _this4.updateURL(activeCard.dataset.slug);
-      }, 300); // length of transition
+      }, 250); // length of transition
     },
 
     /*********************************************************** related ***********************************************************/
@@ -300,7 +303,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
     },
     tidyStats: function tidyStats(stats) {
       return stats.filter(function (stat) {
-        return stat.publish.toUpperCase() === 'Y' && stat.statistic !== '' && stat.description !== '' && stat.explanation !== '';
+        return stat.publish.toUpperCase() === 'Y' && stat.slug !== '' && stat.statistic !== '' && stat.description !== '' && stat.explanation !== '';
       });
     }
   };

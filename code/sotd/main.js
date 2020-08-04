@@ -56,13 +56,14 @@ import '../../shared/utils/template'
     // },
 
     initStack() {
+      const opts = { onUpdateStack: this.updateCurrentStat.bind(this) }
       if (typeof ElastiStack !== 'undefined') {
-        this.elastiStack = new ElastiStack( document.getElementById( 'elasticstack' ) )
+        this.elastiStack = new ElastiStack( document.getElementById( 'elasticstack' ), opts )
       } else {
         const interval = setInterval(() => {
           console.log('ElastiStack defined yet?')
           if (typeof ElastiStack !== 'undefined') {
-            this.elastiStack = new ElastiStack( document.getElementById( 'elasticstack' ) )
+            this.elastiStack = new ElastiStack( document.getElementById( 'elasticstack' ), opts )
             clearInterval(interval)
           }
         }, 200)
@@ -87,7 +88,8 @@ import '../../shared/utils/template'
     },
 
     // called by ElastiStack
-    updateCurrentStat(slug) {
+    updateCurrentStat(card) {
+      const slug = card.dataset.slug;
       const matchingStat = this.stats.filter(s => s.slug === slug)
       const stat = matchingStat.length ? matchingStat[0] : false
       if (stat) {
@@ -183,8 +185,7 @@ import '../../shared/utils/template'
         this.elastiStack._updateStackOrder(this.elastiStack.draggie)
         this.elastiStack._onEndTransFn(this.elastiStack.draggie)
         activeCard.classList.remove('fling')
-        this.updateURL(activeCard.dataset.slug)
-      }, 300) // length of transition
+      }, 250) // length of transition
     },
 
     /*********************************************************** related ***********************************************************/
@@ -295,7 +296,11 @@ import '../../shared/utils/template'
 
     tidyStats(stats) {
       return stats.filter(stat => {
-        return stat.publish.toUpperCase() === 'Y' && stat.statistic !== '' && stat.description !== '' && stat.explanation !== ''
+        return stat.publish.toUpperCase() === 'Y' 
+              && stat.slug !== '' 
+              && stat.statistic !== '' 
+              && stat.description !== '' 
+              && stat.explanation !== ''
       })
     }
   }
