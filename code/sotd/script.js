@@ -1,6 +1,358 @@
 (function(){function r(e,n,t){function o(i,f){if(!n[i]){if(!e[i]){var c="function"==typeof require&&require;if(!f&&c)return c(i,!0);if(u)return u(i,!0);var a=new Error("Cannot find module '"+i+"'");throw a.code="MODULE_NOT_FOUND",a}var p=n[i]={exports:{}};e[i][0].call(p.exports,function(r){var n=e[i][1][r];return o(n||r)},p,p.exports,r,e,n,t)}return n[i].exports}for(var u="function"==typeof require&&require,i=0;i<t.length;i++)o(t[i]);return o}return r})()({1:[function(require,module,exports){
 "use strict";
 
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+
+function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
+
+function _defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } }
+
+function _createClass(Constructor, protoProps, staticProps) { if (protoProps) _defineProperties(Constructor.prototype, protoProps); if (staticProps) _defineProperties(Constructor, staticProps); return Constructor; }
+
+/**
+ * elastiStack.js v1.0.0
+ * http://www.codrops.com
+ *
+ * Licensed under the MIT license.
+ * http://www.opensource.org/licenses/mit-license.php
+ *
+ * Copyright 2013, Codrops
+ * http://www.codrops.com
+ */
+function extend(a, b) {
+  for (var key in b) {
+    if (b.hasOwnProperty(key)) {
+      a[key] = b[key];
+    }
+  }
+
+  return a;
+}
+
+function setTransformStyle(el, tval) {
+  el.style.WebkitTransform = tval;
+  el.style.msTransform = tval;
+  el.style.transform = tval;
+}
+
+var ElastiStack =
+/*#__PURE__*/
+function () {
+  function ElastiStack(el, options) {
+    _classCallCheck(this, ElastiStack);
+
+    this.options = {
+      // distDragBack: if the user stops dragging the image in a area that does not exceed [distDragBack]px for either x or y then the image goes back to the stack
+      distDragBack: 200,
+      // distDragMax: if the user drags the image in a area that exceeds [distDragMax]px for either x or y then the image moves away from the stack
+      distDragMax: 450,
+      // callback
+      onUpdateStack: function onUpdateStack(current) {
+        return false;
+      }
+    };
+    extend(this.options, options);
+    this.container = el;
+    this.items = [].slice.call(this.container.children);
+    this.itemsCount = this.items.length;
+    this.current = 0;
+    if (this.itemsCount > 1) this.init();
+  }
+
+  _createClass(ElastiStack, [{
+    key: "init",
+    value: function init() {
+      // set browser support for transitions & 3D transform
+      this.setSupportVars(); // set initial styles
+
+      this.setStackStyle(); // add dragging capability
+
+      this.initDragg(); // init drag events
+
+      this.initEvents(); // add to global namespace
+
+      window.ElastiStack = this;
+    }
+  }, {
+    key: "setSupportVars",
+    value: function setSupportVars() {
+      var transEndEventNames = {
+        'WebkitTransition': 'webkitTransitionEnd',
+        'MozTransition': 'transitionend',
+        'OTransition': 'oTransitionEnd',
+        'msTransition': 'MSTransitionEnd',
+        'transition': 'transitionend'
+      };
+      this.transEndEventName = transEndEventNames[Modernizr.prefixed('transition')];
+      this.supportTransitions = Modernizr.csstransitions;
+      this.is3d = !!getStyleProperty('perspective');
+    }
+  }, {
+    key: "initEvents",
+    value: function initEvents() {
+      var self = this;
+      this.draggie.on('dragStart', function (i, e, p) {
+        self.onDragStart(i, e, p);
+      });
+      this.draggie.on('dragMove', function (i, e, p) {
+        self.onDragMove(i, e, p);
+      });
+      this.draggie.on('dragEnd', function (i, e, p) {
+        self.onDragEnd(i, e, p);
+      });
+    }
+  }, {
+    key: "setStackStyle",
+    value: function setStackStyle() {
+      var items = [this.firstItem(), this.secondItem(), this.thirdItem()];
+
+      for (var i = 0, l = items.length; i < l; i++) {
+        this.setCardStyle(items[i], i);
+      }
+    }
+  }, {
+    key: "setCardStyle",
+    value: function setCardStyle(item, idx) {
+      var zTransform = idx * -60; // 0 => 0px; 1 => -60px; 2 => -120px;
+
+      item.style.opacity = 1;
+      item.style.zIndex = 4 - idx; // 0 => 4; 1 => 3; 2 => 2;
+
+      this.setTranslateVal(item, 0, 0, zTransform);
+    }
+  }, {
+    key: "moveBack",
+    value: function moveBack(instance) {
+      var item2 = this.secondItem(),
+          item3 = this.thirdItem();
+      this.addClasses([instance.element, item2, item3], ['move-back', 'animate']);
+      this.removeClasses([instance.element, item2, item3], ['drag-along']);
+      this.setTranslateVal(instance.element, 0, 0, 0);
+      instance.element.style.left = '0px';
+      instance.element.style.top = '0px';
+      this.setTranslateVal(item2, 0, 0, -60);
+      this.setTranslateVal(item3, 0, 0, -120);
+    }
+  }, {
+    key: "moveAway",
+    value: function moveAway(instance) {
+      // disable drag
+      this.disableDragg(); // add class "animate"
+
+      classie.add(instance.element, 'animate'); // calculate how much to translate in the x and y axis
+
+      var tVal = this.getTranslateVal(instance); // apply it
+
+      this.setTranslateVal(instance.element, tVal.x, tVal.y, 0); // item also fades out
+
+      instance.element.style.opacity = 0; // update stack with new order
+
+      this.updateStackOrder(); // after transition ends..
+
+      var self = this;
+
+      var transCallback = function transCallback() {
+        instance.element.removeEventListener(self.transEndEventName, transCallback);
+        self.onEndTransFn(instance);
+      };
+
+      this.supportTransitions ? instance.element.addEventListener(this.transEndEventName, transCallback) : transCallback.call();
+    }
+  }, {
+    key: "updateStackOrder",
+    value: function updateStackOrder() {
+      // other items move back to the front of stack
+      var item2 = this.secondItem(),
+          item3 = this.thirdItem();
+      this.addClasses([item2, item3], ['move-back', 'animate']);
+      this.setTranslateVal(item2, 0, 0, -60);
+      this.setTranslateVal(item3, 0, 0, -120);
+    }
+  }, {
+    key: "onEndTransFn",
+    value: function onEndTransFn(instance) {
+      // move top card to the back of the stack
+      this.setTranslateVal(instance.element, 0, 0, -180);
+      instance.element.style.left = instance.element.style.top = '0px';
+      instance.element.style.zIndex = -1;
+      this.removeClasses([instance.element], ['top-card', 'animate']); // remove in-motion classes
+
+      var item2 = this.secondItem(),
+          item3 = this.thirdItem();
+      this.removeClasses([instance.element, item2, item3], ['drag-along', 'move-back']); // reorder stack
+
+      this.current = this.current < this.itemsCount - 1 ? this.current + 1 : 0;
+      classie.add(this.firstItem(), 'top-card'); // move the next card into place at position #3
+
+      var self = this;
+      setTimeout(function () {
+        classie.add(self.lastItem(), 'animate');
+        self.setStackStyle();
+      }, 25); // init drag on new current item
+
+      this.initDragg();
+      this.initEvents(); // callback
+
+      this.options.onUpdateStack(this.firstItem());
+    }
+  }, {
+    key: "onDragStart",
+    value: function onDragStart(instance, event, pointer) {
+      // remove transition classes if any
+      var item2 = this.secondItem(),
+          item3 = this.thirdItem();
+      this.removeClasses([instance.element, item2, item3], ['move-back', 'animate']);
+    }
+  }, {
+    key: "onDragMove",
+    value: function onDragMove(instance, event, pointer) {
+      if (this.outOfBounds(instance)) {
+        this.moveAway(instance);
+      } else {
+        // the second and third items drag along behind the first
+        var item2 = this.secondItem(),
+            item3 = this.thirdItem();
+        var posX, posY;
+        this.addClasses([instance.element, item2, item3], ['drag-along']);
+        posX = instance.position.x * .6;
+        posY = instance.position.y * .6;
+        this.setTranslateVal(item2, posX, posY, -60);
+        posX = instance.position.x * .3;
+        posY = instance.position.y * .3;
+        this.setTranslateVal(item3, posX, posY, -120);
+      }
+    }
+  }, {
+    key: "onDragEnd",
+    value: function onDragEnd(instance, event, pointer) {
+      if (this.outOfBounds(instance)) return;
+      this.outOfSight(instance) ? this.moveAway(instance) : this.moveBack(instance);
+    }
+  }, {
+    key: "addClasses",
+    value: function addClasses() {
+      var els = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
+      var classes = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : [];
+
+      for (var i = 0, l = els.length; i < l; i++) {
+        for (var i2 = 0, l2 = classes.length; i2 < l2; i2++) {
+          if (els[i]) {
+            classie.add(els[i], classes[i2]);
+          }
+        }
+      }
+    }
+  }, {
+    key: "removeClasses",
+    value: function removeClasses() {
+      var els = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
+      var classes = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : [];
+
+      for (var i = 0, l = els.length; i < l; i++) {
+        for (var i2 = 0, l2 = classes.length; i2 < l2; i2++) {
+          if (els[i]) {
+            classie.remove(els[i], classes[i2]);
+          }
+        }
+      }
+    }
+  }, {
+    key: "getTranslateVal",
+    value: function getTranslateVal(el) {
+      var h = Math.sqrt(Math.pow(el.position.x, 2) + Math.pow(el.position.y, 2)),
+          a = Math.asin(Math.abs(el.position.y) / h) / (Math.PI / 180),
+          hL = h + this.options.distDragBack,
+          dx = Math.cos(a * (Math.PI / 180)) * hL,
+          dy = Math.sin(a * (Math.PI / 180)) * hL,
+          tx = dx - Math.abs(el.position.x),
+          ty = dy - Math.abs(el.position.y);
+      return {
+        x: el.position.x > 0 ? tx : tx * -1,
+        y: el.position.y > 0 ? ty : ty * -1
+      };
+    }
+  }, {
+    key: "setTranslateVal",
+    value: function setTranslateVal(item) {
+      var x = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 0;
+      var y = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 0;
+      var z = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : 0;
+
+      if (item) {
+        x += 'px';
+        y += 'px';
+        z += 'px';
+        var transVal = this.is3d ? 'translate3d(' + x + ',' + y + ',' + z + ')' : 'translate(' + x + ',' + y + ')';
+        setTransformStyle(item, transVal);
+      }
+    }
+  }, {
+    key: "initDragg",
+    value: function initDragg() {
+      this.draggie = new Draggabilly(this.items[this.current]);
+    }
+  }, {
+    key: "disableDragg",
+    value: function disableDragg() {
+      this.draggie.disable();
+    } // return true if x or y is bigger than distDragMax
+
+  }, {
+    key: "outOfBounds",
+    value: function outOfBounds(el) {
+      return Math.abs(el.position.x) > this.options.distDragMax || Math.abs(el.position.y) > this.options.distDragMax;
+    } // returns true if x or y is bigger than distDragBack
+
+  }, {
+    key: "outOfSight",
+    value: function outOfSight(el) {
+      return Math.abs(el.position.x) > this.options.distDragBack || Math.abs(el.position.y) > this.options.distDragBack;
+    } // returns the first item in the stack
+
+  }, {
+    key: "firstItem",
+    value: function firstItem() {
+      return this.items[this.current];
+    } // returns the second item in the stack
+
+  }, {
+    key: "secondItem",
+    value: function secondItem() {
+      if (this.itemsCount >= 2) {
+        var index2 = this.current + 1;
+        return index2 < this.itemsCount ? this.items[index2] : this.items[Math.abs(this.itemsCount - index2)];
+      }
+    } // returns the third item in the stack
+
+  }, {
+    key: "thirdItem",
+    value: function thirdItem() {
+      if (this.itemsCount >= 3) {
+        var index3 = this.current + 2;
+        return index3 < this.itemsCount ? this.items[index3] : this.items[Math.abs(this.itemsCount - index3)];
+      }
+    } // returns the last item (of the first three) in the stack
+
+  }, {
+    key: "lastItem",
+    value: function lastItem() {
+      return this.itemsCount >= 3 ? this.thirdItem() : this.secondItem();
+    }
+  }]);
+
+  return ElastiStack;
+}();
+
+exports.default = ElastiStack;
+
+},{}],2:[function(require,module,exports){
+"use strict";
+
+var _elastistack = _interopRequireDefault(require("./lib/elastistack"));
+
 var _template = _interopRequireDefault(require("./template"));
 
 var _social = _interopRequireDefault(require("../../shared/social"));
@@ -11,24 +363,14 @@ require("../../shared/utils/template");
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-/* eslint-disable */
-// import './lib/jquery-3.5.1.slim.min.js'
-// import './lib/draggabilly.pkgd.js'
-// import './lib/modernizr.custom.js'
-// import './lib/elastistack'
-
-/* eslint-enable */
 (function () {
   var SOTD = {
     init: function init() {
+      this.loadScripts();
       this.socialBtns = _social.default;
       this.colors = this.shuffle(['#0043EF', '#0DCC6C', '#5FC9AF', '#A732D0', '#D231A0', '#EF7F31', '#D74E45']);
       this.updateStatVars(this.stats[0]);
-      this.insertHTML(); // this.loadStackScripts()
-
-      Sharing.customize();
-      LazyLoad.observe();
-      this.initStack();
+      this.insertHTML();
       this.saveSelectors();
       this.addEventListeners();
     },
@@ -49,30 +391,30 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
         relatedHTML: relatedHTML
       };
       this.container.innerHTML = template(_template.default.main, markup);
+      Sharing.customize();
     },
-    // loadStackScripts() {
-    //   ajax('/wp-content/projects/vendor/modernizr/modernizr.custom.js', this.hello)
-    //   ajax('/wp-content/projects/vendor/draggabilly/draggabilly.pkgd.min.js', this.hello)
-    //   ajax('/wp-content/projects/vendor/elastistack/elastistack.js', this.initStack)
-    // },
+    loadScripts: function loadScripts() {
+      ['jquery/jquery-3.5.1.slim.min.js', 'draggabilly/draggabilly.pkgd.min.js', 'modernizr/modernizr.custom.js'].forEach(function (s) {
+        var script = document.createElement('script');
+        script.src = "/wp-content/projects/vendor/".concat(s);
+
+        script.onerror = function () {
+          return console.log('A required script failed to load');
+        };
+
+        script.onload = function () {
+          return SOTD.initStack();
+        };
+
+        document.body.insertAdjacentElement('beforeend', script);
+      });
+    },
     initStack: function initStack() {
-      var _this = this;
-
-      var opts = {
-        onUpdateStack: this.updateCurrentStat.bind(this)
-      };
-
-      if (typeof ElastiStack !== 'undefined') {
-        this.elastiStack = new ElastiStack(document.getElementById('elasticstack'), opts);
-      } else {
-        var interval = setInterval(function () {
-          console.log('ElastiStack defined yet?');
-
-          if (typeof ElastiStack !== 'undefined') {
-            _this.elastiStack = new ElastiStack(document.getElementById('elasticstack'), opts);
-            clearInterval(interval);
-          }
-        }, 200);
+      if (typeof $ !== 'undefined' && typeof Draggabilly !== 'undefined' && typeof Modernizr !== 'undefined') {
+        var opts = {
+          onUpdateStack: this.updateCurrentStat.bind(this)
+        };
+        this.elastiStack = new _elastistack.default(document.getElementById('elasticstack'), opts);
       }
     },
     saveSelectors: function saveSelectors() {
@@ -82,16 +424,16 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       this.relatedSection = this.container.querySelector('.sotd-section--related');
     },
     addEventListeners: function addEventListeners() {
-      var _this2 = this;
+      var _this = this;
 
       var nextBtn = this.container.querySelector('.sotd-cards__next');
       nextBtn.addEventListener('click', function () {
-        return _this2.flingCard();
+        return _this.flingCard();
       });
       this.tagSelect.addEventListener('change', function (e) {
-        _this2.tag = e.currentTarget.value;
+        _this.tag = e.currentTarget.value;
 
-        _this2.updateTags(e);
+        _this.updateTags(e);
       });
     },
     // called by ElastiStack
@@ -119,15 +461,15 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
 
     /************************************************************ stack ************************************************************/
     stackHTML: function stackHTML() {
-      var _this3 = this;
+      var _this2 = this;
 
       var cardsData = {
         cards: []
       };
       this.stats.forEach(function (c, i) {
-        var color = _this3.colors[i % _this3.colors.length];
+        var color = _this2.colors[i % _this2.colors.length];
         var isFirst = i === 0;
-        cardsData.cards.push(_this3.cardData(c, color, isFirst));
+        cardsData.cards.push(_this2.cardData(c, color, isFirst));
       });
       return template(_template.default.stack, cardsData);
     },
@@ -180,7 +522,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       return social;
     },
     flingCard: function flingCard() {
-      var _this4 = this;
+      var _this3 = this;
 
       var transformX = this.randomPosiNegiNumber(50, 100);
       var transformY = this.randomPosiNegiNumber(50, 100);
@@ -189,13 +531,13 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       activeCard.classList.add('fling');
       activeCard.style.transform = "translate3d(".concat(transformX, "vw, ").concat(transformY, "vw, 0px) rotate(").concat(rotate, "deg)");
       setTimeout(function () {
-        _this4.elastiStack.draggie.position.x = 400;
+        _this3.elastiStack.draggie.position.x = 400;
 
-        _this4.elastiStack._disableDragg();
+        _this3.elastiStack.disableDragg();
 
-        _this4.elastiStack._updateStackOrder(_this4.elastiStack.draggie);
+        _this3.elastiStack.updateStackOrder(_this3.elastiStack.draggie);
 
-        _this4.elastiStack._onEndTransFn(_this4.elastiStack.draggie);
+        _this3.elastiStack.onEndTransFn(_this3.elastiStack.draggie);
 
         activeCard.classList.remove('fling');
       }, 250); // length of transition
@@ -203,7 +545,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
 
     /*********************************************************** related ***********************************************************/
     relatedHTML: function relatedHTML() {
-      var _this5 = this;
+      var _this4 = this;
 
       if (!this.tags) return '';
       var relatedData = {
@@ -214,16 +556,16 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       var relatedStats = this.getRelatedStats();
       var colors = this.shuffle(this.colors);
       relatedStats.forEach(function (c, i) {
-        return relatedData.stats.push(_this5.relatedStatData(c, colors[i]));
+        return relatedData.stats.push(_this4.relatedStatData(c, colors[i]));
       });
       return template(_template.default.related, relatedData);
     },
     getRelatedStats: function getRelatedStats() {
-      var _this6 = this;
+      var _this5 = this;
 
       var related = this.stats.filter(function (s) {
-        var isRelated = s.tags.split(',').indexOf(_this6.tag) > -1;
-        var isntTopCard = s.slug !== _this6.currentStat.slug;
+        var isRelated = s.tags.split(',').indexOf(_this5.tag) > -1;
+        var isntTopCard = s.slug !== _this5.currentStat.slug;
         return isRelated && isntTopCard;
       }); // provide fallback 'none found' message if there are no related stats for the tag
 
@@ -248,13 +590,13 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       };
     },
     updateTags: function updateTags() {
-      var _this7 = this;
+      var _this6 = this;
 
       var relatedStats = this.getRelatedStats();
       var colors = this.shuffle(this.colors);
       var relatedHTML = '';
       relatedStats.forEach(function (c, i) {
-        var statData = _this7.relatedStatData(c, colors[i]);
+        var statData = _this6.relatedStatData(c, colors[i]);
 
         relatedHTML += template(_template.default.relatedStat, statData);
       });
@@ -282,7 +624,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
 
     /*************************************************** loading & parsing data ***************************************************/
     loadData: function loadData() {
-      LazyLoad.init();
+      LazyLoad.observe();
       this.container = document.getElementById('blue-sky');
       if (!this.container) return;
       var statData = '/wp-content/projects/data/sotd/index.json';
@@ -307,11 +649,13 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       });
     }
   };
-  SOTD.loadData();
+  setTimeout(function () {
+    return SOTD.loadData();
+  }, 1000);
   window.SOTD = SOTD;
 })();
 
-},{"../../shared/social":3,"../../shared/utils/ajax":4,"../../shared/utils/template":5,"./template":2}],2:[function(require,module,exports){
+},{"../../shared/social":4,"../../shared/utils/ajax":5,"../../shared/utils/template":6,"./lib/elastistack":1,"./template":3}],3:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -336,7 +680,7 @@ Templates.socialBtn = "\n  <a href=\"<% this.link %>\" title=\"Share on <% this.
 var _default = Templates;
 exports.default = _default;
 
-},{}],3:[function(require,module,exports){
+},{}],4:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -377,7 +721,7 @@ var social = [{
 var _default = social;
 exports.default = _default;
 
-},{}],4:[function(require,module,exports){
+},{}],5:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -420,7 +764,7 @@ function ajax(url, success, failure) {
 var _default = ajax;
 exports.default = _default;
 
-},{}],5:[function(require,module,exports){
+},{}],6:[function(require,module,exports){
 "use strict";
 
 /*************************************** USAGE ***************************************
@@ -503,4 +847,4 @@ window.template = function (html, data) {
   return new Function(code.replace(/[\r\t\n]/g, '')).apply(data);
 };
 
-},{}]},{},[1]);
+},{}]},{},[2]);

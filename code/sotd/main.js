@@ -1,12 +1,4 @@
-/* eslint-disable */
-
-// import './lib/jquery-3.5.1.slim.min.js'
-// import './lib/draggabilly.pkgd.js'
-// import './lib/modernizr.custom.js'
-// import './lib/elastistack'
-
-/* eslint-enable */
-
+import ElastiStack from './lib/elastistack';
 import Templates from './template'
 import social from '../../shared/social'
 
@@ -16,16 +8,14 @@ import '../../shared/utils/template'
 (function() {
   const SOTD = {
     init() {
+      this.loadScripts()
+
       this.socialBtns = social
       this.colors = this.shuffle(['#0043EF', '#0DCC6C', '#5FC9AF', '#A732D0', '#D231A0', '#EF7F31', '#D74E45'])
 
       this.updateStatVars(this.stats[0])
 
       this.insertHTML()
-      // this.loadStackScripts()
-      Sharing.customize()
-      LazyLoad.observe()
-      this.initStack()
       this.saveSelectors()
       this.addEventListeners()
     },
@@ -47,26 +37,24 @@ import '../../shared/utils/template'
       const markup = { stackHTML, relatedHTML }
 
       this.container.innerHTML = template(Templates.main, markup)
+
+      Sharing.customize()
     },
 
-    // loadStackScripts() {
-    //   ajax('/wp-content/projects/vendor/modernizr/modernizr.custom.js', this.hello)
-    //   ajax('/wp-content/projects/vendor/draggabilly/draggabilly.pkgd.min.js', this.hello)
-    //   ajax('/wp-content/projects/vendor/elastistack/elastistack.js', this.initStack)
-    // },
+    loadScripts() {
+      ['jquery/jquery-3.5.1.slim.min.js', 'draggabilly/draggabilly.pkgd.min.js', 'modernizr/modernizr.custom.js'].forEach(s => {
+        const script = document.createElement('script')
+        script.src = `/wp-content/projects/vendor/${s}`
+        script.onerror = () => console.log('A required script failed to load')
+        script.onload = () => SOTD.initStack()
+        document.body.insertAdjacentElement('beforeend', script)
+      })
+    },
 
     initStack() {
-      const opts = { onUpdateStack: this.updateCurrentStat.bind(this) }
-      if (typeof ElastiStack !== 'undefined') {
+      if (typeof $ !== 'undefined' && typeof Draggabilly !== 'undefined' && typeof Modernizr !== 'undefined') {
+        const opts = { onUpdateStack: this.updateCurrentStat.bind(this) }
         this.elastiStack = new ElastiStack( document.getElementById( 'elasticstack' ), opts )
-      } else {
-        const interval = setInterval(() => {
-          console.log('ElastiStack defined yet?')
-          if (typeof ElastiStack !== 'undefined') {
-            this.elastiStack = new ElastiStack( document.getElementById( 'elasticstack' ), opts )
-            clearInterval(interval)
-          }
-        }, 200)
       }
     },
 
@@ -181,9 +169,9 @@ import '../../shared/utils/template'
 
       setTimeout(() => {
         this.elastiStack.draggie.position.x = 400
-        this.elastiStack._disableDragg()
-        this.elastiStack._updateStackOrder(this.elastiStack.draggie)
-        this.elastiStack._onEndTransFn(this.elastiStack.draggie)
+        this.elastiStack.disableDragg()
+        this.elastiStack.updateStackOrder(this.elastiStack.draggie)
+        this.elastiStack.onEndTransFn(this.elastiStack.draggie)
         activeCard.classList.remove('fling')
       }, 250) // length of transition
     },
@@ -271,7 +259,7 @@ import '../../shared/utils/template'
 
     /*************************************************** loading & parsing data ***************************************************/
     loadData() {
-      LazyLoad.init()
+      LazyLoad.observe()
 
       this.container = document.getElementById('blue-sky')
       if (!this.container) return
@@ -296,15 +284,15 @@ import '../../shared/utils/template'
 
     tidyStats(stats) {
       return stats.filter(stat => {
-        return stat.publish.toUpperCase() === 'Y' 
-              && stat.slug !== '' 
-              && stat.statistic !== '' 
-              && stat.description !== '' 
+        return stat.publish.toUpperCase() === 'Y'
+              && stat.slug !== ''
+              && stat.statistic !== ''
+              && stat.description !== ''
               && stat.explanation !== ''
       })
     }
   }
 
-  SOTD.loadData()
+  setTimeout(() => SOTD.loadData(), 1000)
   window.SOTD = SOTD
 }())
