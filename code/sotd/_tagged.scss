@@ -1,0 +1,57 @@
+.sotd-tagged {
+	margin-top: 30px;
+
+	&__header {
+		padding-bottom: 20px;
+		border-bottom: 1px solid black;
+
+		&-dropdown {
+			background: transparent;
+			border: none;
+			margin-left: 5px;
+			position: relative;
+			bottom: 1px;
+			// -webkit-appearance: none;
+		}
+	}
+
+	&__list {
+		&-item {
+			display: block;
+			padding: 20px 0;
+			border-bottom: 1px solid $lightgrey;
+
+			&__stat {
+				&--sm { font-size: 5rem; }
+				&--md { font-size: 5.5rem; }
+				&--lg { font-size: 8rem; }
+			}
+
+			&__desc {
+				.no-relation {
+					font-style: italic;
+					span {
+						display: block;
+						font-style: normal;
+						margin-top: 7px;
+					}
+				}
+			}
+
+			&__date { margin-top: 10px; }
+		}
+	}
+
+	@media (min-width: $tablet) {
+		&__list {
+			&-item {
+				display: flex;
+				&__stat {
+					width: 275px;
+					flex-shrink: 0;
+					margin-bottom: 0;
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,86 @@
+window.Templates = {}
+
+/********************************* MAIN *********************************/
+Templates.main = `
+	<header class="sotd-header"><h1>Stat of the Day</h1></header>
+	<div class="sotd-section sotd-section--stack">
+		<% this.stackHTML %>
+		<button class="sotd-cards__next meta">Next Stat Plz</button>
+	</div>
+	<div class="sotd-section sotd-section--related">
+		<% this.relatedHTML %>
+	</div>
+`
+
+/********************************* STACK *********************************/
+Templates.stack = `
+	<ul id="elasticstack" class="elasticstack sotd-cards">
+		<%= for (var i = 0, l = this.cards.length; i < l; i++) { %>
+			<% template(Templates.card, this.cards[i]) %>
+		<%= } %>
+	</ul>
+`
+
+Templates.card = `
+	<%=
+	var cardClass = '';
+	if (this.isFirst) {
+		this.colorStyle = '';
+		cardClass = 'top-card';
+	}
+	%>
+	<li class="sotd-cards__card <% cardClass %>" style="<% this.colorStyle %>" data-slug="<% this.slug %>">
+		<div class="sotd-cards__card-info">
+			<div class="sotd-cards__card-stat sotd-stat sotd-cards__card-stat--<% this.fontSize %>"><% this.statistic %></div>
+			<div class="sotd-cards__card-desc sotd-desc"><% this.description %></div>
+			<div class="sotd-cards__card-expl"><% this.explanation %> <% this.meta %></div>
+		</div>
+		<div class="sotd-cards__card-footer">
+			<div class="sotd-cards__card-footer__social">
+				<%= for (var i = 0, l = this.socialBtns.length; i < l; i++) { %>
+					<% template(Templates.socialBtn, this.socialBtns[i]) %>
+				<%= } %>
+			</div>
+			<div class="sotd-cards__card-footer__tags"><% this.tags %></div>
+		</div>
+	</li>
+`
+
+/********************************* RELATED *********************************/
+Templates.related = `
+	<div class="sotd-tagged">
+		<h4 class="sotd-tagged__header">
+			Previous stats on
+			<select class="sotd-tagged__header-dropdown">
+				<%= for (var i = 0, l = this.tags.length; i < l; i++) { %>
+					<%= var selectedAttr = this.tags[i] === this.selectedTag ? 'selected' : ''; %>
+					<option value="<% this.tags[i] %>" <% selectedAttr %>><% this.tags[i] %></option>
+				<%= } %>
+			</select>
+		</h4>
+		<ul class="sotd-tagged__list">
+			<%= for (var i = 0, l = this.stats.length; i < l; i++) { %>
+				<% template(Templates.relatedStat, this.stats[i]) %>
+			<%= } %>
+		</ul>
+	</div>
+`
+
+Templates.relatedStat = `
+	<a class="sotd-tagged__list-item" style="--bright:<% this.color %>;" href="/2020/stat-of-the-day/<% this.slug %>">
+		<div class="sotd-tagged__list-item__stat sotd-stat sotd-tagged__list-item__stat--<% this.fontSize %>"><% this.statistic %></div>
+		<div class="sotd-tagged__list-item__info">
+			<div class="sotd-tagged__list-item__desc sotd-desc"><% this.description %></div>
+			<div class="sotd-tagged__list-item__date meta"><% this.date %></div>
+		</div>
+	</a>
+`
+
+/********************************* SOCIAL *********************************/
+Templates.socialBtn = `
+  <a href="<% this.link %>" title="Share on <% this.medium %>" data-platform="<% this.medium %>" target="_blank" rel="noopener noreferrer" class="share-btns__btn share-icon share-icon--<% this.medium %>">
+    <svg><use xlink:href="#<% this.medium %>"></use></svg>
+  </a>
+`
+
+export default Templates
