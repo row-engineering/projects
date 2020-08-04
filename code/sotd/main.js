@@ -1,4 +1,4 @@
-import ElastiStack from '../../vendor/elastistack/elastistack';
+import ElastiStack from '../../vendor/elastistack/elastistack.row';
 import Templates from './template'
 import social from '../../shared/social'
 
@@ -55,7 +55,10 @@ import '../../shared/utils/template'
 
     initStack() {
       if (typeof Draggabilly !== 'undefined' && typeof Modernizr !== 'undefined') {
-        const opts = { onUpdateStack: this.updateCurrentStat.bind(this) }
+        const opts = {
+          stackSize: 2,
+          onUpdateStack: this.updateCurrentStat.bind(this)
+        }
         this.elastiStack = new ElastiStack( document.getElementById( 'elasticstack' ), opts )
       }
     },
@@ -98,8 +101,9 @@ import '../../shared/utils/template'
 
     /************************************************************ stack ************************************************************/
     stackHTML() {
+      const first10 = this.stats.slice(1, 10)
       const cardsData = { cards: [] }
-      this.stats.forEach((c, i) => {
+      first10.forEach((c, i) => {
         const color = this.colors[i % this.colors.length]
         const isFirst = i === 0
         cardsData.cards.push(this.cardData(c, color, isFirst))

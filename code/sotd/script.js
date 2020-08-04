@@ -1,7 +1,7 @@
 (function(){function r(e,n,t){function o(i,f){if(!n[i]){if(!e[i]){var c="function"==typeof require&&require;if(!f&&c)return c(i,!0);if(u)return u(i,!0);var a=new Error("Cannot find module '"+i+"'");throw a.code="MODULE_NOT_FOUND",a}var p=n[i]={exports:{}};e[i][0].call(p.exports,function(r){var n=e[i][1][r];return o(n||r)},p,p.exports,r,e,n,t)}return n[i].exports}for(var u="function"==typeof require&&require,i=0;i<t.length;i++)o(t[i]);return o}return r})()({1:[function(require,module,exports){
 "use strict";
 
-var _elastistack = _interopRequireDefault(require("../../vendor/elastistack/elastistack"));
+var _elastistack = _interopRequireDefault(require("../../vendor/elastistack/elastistack.row"));
 
 var _template = _interopRequireDefault(require("./template"));
 
@@ -63,6 +63,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
     initStack: function initStack() {
       if (typeof Draggabilly !== 'undefined' && typeof Modernizr !== 'undefined') {
         var opts = {
+          stackSize: 2,
           onUpdateStack: this.updateCurrentStat.bind(this)
         };
         this.elastiStack = new _elastistack.default(document.getElementById('elasticstack'), opts);
@@ -115,10 +116,11 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
     stackHTML: function stackHTML() {
       var _this3 = this;
 
+      var first10 = this.stats.slice(1, 10);
       var cardsData = {
         cards: []
       };
-      this.stats.forEach(function (c, i) {
+      first10.forEach(function (c, i) {
         var color = _this3.colors[i % _this3.colors.length];
         var isFirst = i === 0;
         cardsData.cards.push(_this3.cardData(c, color, isFirst));
@@ -332,7 +334,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
   window.SOTD = SOTD;
 })();
 
-},{"../../shared/social":3,"../../shared/utils/ajax":4,"../../shared/utils/template":5,"../../vendor/elastistack/elastistack":6,"./template":2}],2:[function(require,module,exports){
+},{"../../shared/social":3,"../../shared/utils/ajax":4,"../../shared/utils/template":5,"../../vendor/elastistack/elastistack.row":6,"./template":2}],2:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -571,6 +573,8 @@ function () {
     _classCallCheck(this, ElastiStack);
 
     this.options = {
+      // stackSize: how many cards to drag along, including the top one [1 - 4]
+      stackSize: 3,
       // distDragBack: if the user stops dragging the image in a area that does not exceed [distDragBack]px for either x or y then the image goes back to the stack
       distDragBack: 200,
       // distDragMax: if the user drags the image in a area that exceeds [distDragMax]px for either x or y then the image moves away from the stack
@@ -580,6 +584,11 @@ function () {
         return false;
       }
     };
+
+    if (options.stackSize) {
+      options.stackSize = options.stackSize < 1 ? 1 : options.stackSize > 4 ? 4 : options.stackSize;
+    }
+
     extend(this.options, options);
     this.container = el;
     this.items = [].slice.call(this.container.children);
@@ -633,7 +642,7 @@ function () {
   }, {
     key: "setStackStyle",
     value: function setStackStyle() {
-      var items = [this.firstItem(), this.secondItem(), this.thirdItem()];
+      var items = [this.firstItem(), this.getItem(2), this.getItem(3), this.getItem(4)];
 
       for (var i = 0, l = items.length; i < l; i++) {
         this.setCardStyle(items[i], i);
@@ -642,25 +651,29 @@ function () {
   }, {
     key: "setCardStyle",
     value: function setCardStyle(item, idx) {
-      var zTransform = idx * -60; // 0 => 0px; 1 => -60px; 2 => -120px;
+      if (item) {
+        var zTransform = idx * -60; // 0 => 0px; 1 => -60px; 2 => -120px;
 
-      item.style.opacity = 1;
-      item.style.zIndex = 4 - idx; // 0 => 4; 1 => 3; 2 => 2;
+        item.style.opacity = 1;
+        item.style.zIndex = 4 - idx; // 0 => 4; 1 => 3; 2 => 2;
 
-      this.setTranslateVal(item, 0, 0, zTransform);
+        this.setTranslateVal(item, 0, 0, zTransform);
+      }
     }
   }, {
     key: "moveBack",
     value: function moveBack(instance) {
-      var item2 = this.secondItem(),
-          item3 = this.thirdItem();
-      this.addClasses([instance.element, item2, item3], ['move-back', 'animate']);
-      this.removeClasses([instance.element, item2, item3], ['drag-along']);
+      var item2 = this.getItem(2),
+          item3 = this.getItem(3),
+          item4 = this.getItem(4);
+      this.addClasses([instance.element, item2, item3, item4], ['move-back', 'animate']);
+      this.removeClasses([instance.element, item2, item3, item4], ['drag-along']);
       this.setTranslateVal(instance.element, 0, 0, 0);
       instance.element.style.left = '0px';
       instance.element.style.top = '0px';
       this.setTranslateVal(item2, 0, 0, -60);
       this.setTranslateVal(item3, 0, 0, -120);
+      this.setTranslateVal(item4, 0, 0, -180);
     }
   }, {
     key: "moveAway",
@@ -691,11 +704,13 @@ function () {
     key: "updateStackOrder",
     value: function updateStackOrder() {
       // other items move back to the front of stack
-      var item2 = this.secondItem(),
-          item3 = this.thirdItem();
-      this.addClasses([item2, item3], ['move-back', 'animate']);
+      var item2 = this.getItem(2),
+          item3 = this.getItem(3),
+          item4 = this.getItem(4);
+      this.addClasses([item2, item3, item4], ['move-back', 'animate']);
       this.setTranslateVal(item2, 0, 0, -60);
       this.setTranslateVal(item3, 0, 0, -120);
+      this.setTranslateVal(item4, 0, 0, -180);
     }
   }, {
     key: "onEndTransFn",
@@ -706,9 +721,10 @@ function () {
       instance.element.style.zIndex = -1;
       this.removeClasses([instance.element], ['top-card', 'animate']); // remove in-motion classes
 
-      var item2 = this.secondItem(),
-          item3 = this.thirdItem();
-      this.removeClasses([instance.element, item2, item3], ['drag-along', 'move-back']); // reorder stack
+      var item2 = this.getItem(2),
+          item3 = this.getItem(3),
+          item4 = this.getItem(4);
+      this.removeClasses([instance.element, item2, item3, item4], ['drag-along', 'move-back']); // reorder stack
 
       this.current = this.current < this.itemsCount - 1 ? this.current + 1 : 0;
       classie.add(this.firstItem(), 'top-card'); // move the next card into place at position #3
@@ -728,9 +744,10 @@ function () {
     key: "onDragStart",
     value: function onDragStart(instance, event, pointer) {
       // remove transition classes if any
-      var item2 = this.secondItem(),
-          item3 = this.thirdItem();
-      this.removeClasses([instance.element, item2, item3], ['move-back', 'animate']);
+      var item2 = this.getItem(2),
+          item3 = this.getItem(3),
+          item4 = this.getItem(4);
+      this.removeClasses([instance.element, item2, item3, item4], ['move-back', 'animate']);
     }
   }, {
     key: "onDragMove",
@@ -739,16 +756,20 @@ function () {
         this.moveAway(instance);
       } else {
         // the second and third items drag along behind the first
-        var item2 = this.secondItem(),
-            item3 = this.thirdItem();
+        var item2 = this.getItem(2),
+            item3 = this.getItem(3),
+            item4 = this.getItem(4);
         var posX, posY;
-        this.addClasses([instance.element, item2, item3], ['drag-along']);
+        this.addClasses([instance.element, item2, item3, item4], ['drag-along']);
+        posX = instance.position.x * .8;
+        posY = instance.position.y * .8;
+        this.setTranslateVal(item2, posX, posY, -60);
         posX = instance.position.x * .6;
         posY = instance.position.y * .6;
-        this.setTranslateVal(item2, posX, posY, -60);
-        posX = instance.position.x * .3;
-        posY = instance.position.y * .3;
         this.setTranslateVal(item3, posX, posY, -120);
+        posX = instance.position.x * .4;
+        posY = instance.position.y * .4;
+        this.setTranslateVal(item4, posX, posY, -180);
       }
     }
   }, {
@@ -842,30 +863,22 @@ function () {
     key: "firstItem",
     value: function firstItem() {
       return this.items[this.current];
-    } // returns the second item in the stack
+    } // returns one of the drag-along items in the stack
 
   }, {
-    key: "secondItem",
-    value: function secondItem() {
-      if (this.itemsCount >= 2) {
-        var index2 = this.current + 1;
-        return index2 < this.itemsCount ? this.items[index2] : this.items[Math.abs(this.itemsCount - index2)];
+    key: "getItem",
+    value: function getItem(pos) {
+      if (this.itemsCount >= pos && this.options.stackSize >= pos) {
+        var idx = this.current + pos - 1;
+        return idx < this.itemsCount ? this.items[idx] : this.items[Math.abs(this.itemsCount - idx)];
       }
-    } // returns the third item in the stack
-
-  }, {
-    key: "thirdItem",
-    value: function thirdItem() {
-      if (this.itemsCount >= 3) {
-        var index3 = this.current + 2;
-        return index3 < this.itemsCount ? this.items[index3] : this.items[Math.abs(this.itemsCount - index3)];
-      }
-    } // returns the last item (of the first three) in the stack
+    } // returns the last draggable item in the stack
 
   }, {
     key: "lastItem",
     value: function lastItem() {
-      return this.itemsCount >= 3 ? this.thirdItem() : this.secondItem();
+      var stackSize = this.options.stackSize;
+      return this.itemsCount >= stackSize ? this.getItem(stackSize) : this.items[this.items.length - 1];
     }
   }]);
 

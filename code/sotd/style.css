@@ -45,6 +45,26 @@
     .sotd-cards__card.fling {
       transition: transform .3s ease-in, opacity .1s ease-out;
       pointer-events: none; }
+    .sotd-cards__card:nth-child(1) {
+      z-index: -1; }
+    .sotd-cards__card:nth-child(2) {
+      z-index: -2; }
+    .sotd-cards__card:nth-child(3) {
+      z-index: -3; }
+    .sotd-cards__card:nth-child(4) {
+      z-index: -4; }
+    .sotd-cards__card:nth-child(5) {
+      z-index: -5; }
+    .sotd-cards__card:nth-child(6) {
+      z-index: -6; }
+    .sotd-cards__card:nth-child(7) {
+      z-index: -7; }
+    .sotd-cards__card:nth-child(8) {
+      z-index: -8; }
+    .sotd-cards__card:nth-child(9) {
+      z-index: -9; }
+    .sotd-cards__card:nth-child(10) {
+      z-index: -10; }
     .sotd-cards__card:nth-child(4n - 3):not(.drag-along):not(.top-card) {
       transform: rotate(-1.5deg) !important; }
     .sotd-cards__card:nth-child(4n - 2):not(.drag-along):not(.top-card) {
