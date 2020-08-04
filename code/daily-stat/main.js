@@ -32,7 +32,7 @@ import ajax from '../../shared/utils/ajax'
     init() {
       this.output()
       this.addListeners()
-
+	  this.checkForQuizAnswer()
       this.idx = 0
       this.total = this.stats.length
       this.statCaro = document.querySelector('.sotd-stats')
@@ -71,7 +71,8 @@ import ajax from '../../shared/utils/ajax'
       }
 
       this.container.innerHTML += `
-        <section class="sotd">
+		<section class="sotd">
+		  <div id="sotd-quiz"></div>
           <header class="sotd-header">Stat of the day</header>
           <div class="sotd-content">
             <div class="sotd-stats__wrapper">
@@ -118,7 +119,43 @@ import ajax from '../../shared/utils/ajax'
 
       this.statNav.querySelector('.sotd-nav__list__item--active').classList.remove('sotd-nav__list__item--active')
       this.statNav.querySelector(`.sotd-nav__list__item[data-idx="${this.idx}"]`).classList.add('sotd-nav__list__item--active')
-    }
+	},
+
+	checkForQuizAnswer() {
+		const params = this.getUrlVars()
+		const answer = params['sotd-quiz'] || false;
+		if (answer) {
+			this.outputResults( answer )
+		}
+	},
+
+	outputResults( answer ) {
+		let html = ''
+		const correct = [
+			'You got it right',
+			'Congrats! That\'s correct',
+			'That\'s the right answer!'
+		]
+		const incorrect = [
+			'So close!',
+			'Not the correct answer. Almost had it!',
+			'Better luck next time!'
+		]
+		if (answer === 'c') {
+			html = '<h3>&#x1F3C6 ' + correct[ Math.floor(Math.random() * correct.length) ] + '</h3>'
+		} else {
+			html = '<h3>' + incorrect[ Math.floor(Math.random() * incorrect.length) ] + '</h3>'
+		}
+		document.getElementById('sotd-quiz').innerHTML = html
+	},
+
+	getUrlVars () {
+		let vars = {};
+		const p = window.location.href.replace(/[?&]+([^=&]+)=([^&]*)/gi, function(m,k,v) {
+			vars[k] = v.split('#')[0];
+		});
+		return vars;
+	}
   }
 
   SOTD.loadData('freeform-sotd')
