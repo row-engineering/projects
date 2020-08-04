@@ -1,4 +1,4 @@
-import ElastiStack from './lib/elastistack';
+import ElastiStack from '../../vendor/elastistack/elastistack';
 import Templates from './template'
 import social from '../../shared/social'
 
@@ -42,7 +42,7 @@ import '../../shared/utils/template'
     },
 
     loadScripts() {
-      ['jquery/jquery-3.5.1.slim.min.js', 'draggabilly/draggabilly.pkgd.min.js', 'modernizr/modernizr.custom.js'].forEach(s => {
+      ['draggabilly/draggabilly.pkgd.min.js', 'modernizr/modernizr.custom.js'].forEach(s => {
         const script = document.createElement('script')
         script.src = `/wp-content/projects/vendor/${s}`
         script.onerror = () => console.log('A required script failed to load')
@@ -52,7 +52,7 @@ import '../../shared/utils/template'
     },
 
     initStack() {
-      if (typeof $ !== 'undefined' && typeof Draggabilly !== 'undefined' && typeof Modernizr !== 'undefined') {
+      if (typeof Draggabilly !== 'undefined' && typeof Modernizr !== 'undefined') {
         const opts = { onUpdateStack: this.updateCurrentStat.bind(this) }
         this.elastiStack = new ElastiStack( document.getElementById( 'elasticstack' ), opts )
       }
