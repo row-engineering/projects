@@ -33,6 +33,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
     init: function init() {
       this.output();
       this.addListeners();
+      this.checkForQuizAnswer();
       this.idx = 0;
       this.total = this.stats.length;
       this.statCaro = document.querySelector('.sotd-stats');
@@ -57,7 +58,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
         nav = "\n          <div class=\"sotd-nav\">\n            <button class=\"sotd-nav__btn sotd-nav__btn--prev\"><</button>\n            <ul class=\"sotd-nav__list\">".concat(statNav, "</ul>\n            <button class=\"sotd-nav__btn sotd-nav__btn--next\">></button>\n          </div>\n        ");
       }
 
-      this.container.innerHTML += "\n        <section class=\"sotd\">\n          <header class=\"sotd-header\">Stat of the day</header>\n          <div class=\"sotd-content\">\n            <div class=\"sotd-stats__wrapper\">\n              <ul class=\"sotd-stats\">".concat(statsList, "</ul>\n            </div>\n            <ul class=\"sotd-details\">").concat(deetsList, "</ul>\n          </div>\n          ").concat(nav, "\n        </section>\n      ");
+      this.container.innerHTML += "\n\t\t<section class=\"sotd\">\n\t\t  <div id=\"sotd-quiz\"></div>\n          <header class=\"sotd-header\">Stat of the day</header>\n          <div class=\"sotd-content\">\n            <div class=\"sotd-stats__wrapper\">\n              <ul class=\"sotd-stats\">".concat(statsList, "</ul>\n            </div>\n            <ul class=\"sotd-details\">").concat(deetsList, "</ul>\n          </div>\n          ").concat(nav, "\n        </section>\n      ");
     },
     addListeners: function addListeners() {
       var _this = this;
@@ -96,6 +97,34 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       this.statDeets.querySelector(".sotd-details__item[data-idx=\"".concat(this.idx, "\"]")).classList.add('sotd-details__item--active');
       this.statNav.querySelector('.sotd-nav__list__item--active').classList.remove('sotd-nav__list__item--active');
       this.statNav.querySelector(".sotd-nav__list__item[data-idx=\"".concat(this.idx, "\"]")).classList.add('sotd-nav__list__item--active');
+    },
+    checkForQuizAnswer: function checkForQuizAnswer() {
+      var params = this.getUrlVars();
+      var answer = params['sotd-quiz'] || false;
+
+      if (answer) {
+        this.outputResults(answer);
+      }
+    },
+    outputResults: function outputResults(answer) {
+      var html = '';
+      var correct = ['You got it right', 'Congrats! That\'s correct', 'That\'s the right answer!'];
+      var incorrect = ['So close!', 'Not the correct answer. Almost had it!', 'Better luck next time!'];
+
+      if (answer === 'c') {
+        html = '<h3>&#x1F3C6 ' + correct[Math.floor(Math.random() * correct.length)] + '</h3>';
+      } else {
+        html = '<h3>' + incorrect[Math.floor(Math.random() * incorrect.length)] + '</h3>';
+      }
+
+      document.getElementById('sotd-quiz').innerHTML = html;
+    },
+    getUrlVars: function getUrlVars() {
+      var vars = {};
+      var p = window.location.href.replace(/[?&]+([^=&]+)=([^&]*)/gi, function (m, k, v) {
+        vars[k] = v.split('#')[0];
+      });
+      return vars;
     }
   };
   SOTD.loadData('freeform-sotd');
