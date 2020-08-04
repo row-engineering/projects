@@ -16,6 +16,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
 (function () {
   var SOTD = {
     init: function init() {
+      document.documentElement.scrollTop = 0;
       this.loadScripts();
       this.socialBtns = _social.default;
       this.colors = this.shuffle(['#0043EF', '#0DCC6C', '#5FC9AF', '#A732D0', '#D231A0', '#EF7F31', '#D74E45']);
@@ -83,11 +84,12 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       this.tagSelect.addEventListener('change', function (e) {
         _this.tag = e.currentTarget.value;
 
-        _this.updateTags(e);
+        _this.updateRelatedList(true);
       });
     },
-    // called by ElastiStack
     updateCurrentStat: function updateCurrentStat(card) {
+      var _this2 = this;
+
       var slug = card.dataset.slug;
       var matchingStat = this.stats.filter(function (s) {
         return s.slug === slug;
@@ -96,11 +98,11 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
 
       if (stat) {
         this.updateStatVars(stat);
-        this.updateTags();
+        this.updateRelatedList();
         this.updateURL(slug);
         var newTagOpts = '';
         this.tags.forEach(function (t) {
-          return newTagOpts += "<option value=\"".concat(t, "\">").concat(t, "</option>");
+          return newTagOpts += "<option value=\"".concat(t, "\" ").concat(t === _this2.tag ? 'selected' : '', ">").concat(t, "</option>");
         });
         this.tagSelect.innerHTML = newTagOpts;
       }
@@ -111,15 +113,15 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
 
     /************************************************************ stack ************************************************************/
     stackHTML: function stackHTML() {
-      var _this2 = this;
+      var _this3 = this;
 
       var cardsData = {
         cards: []
       };
       this.stats.forEach(function (c, i) {
-        var color = _this2.colors[i % _this2.colors.length];
+        var color = _this3.colors[i % _this3.colors.length];
         var isFirst = i === 0;
-        cardsData.cards.push(_this2.cardData(c, color, isFirst));
+        cardsData.cards.push(_this3.cardData(c, color, isFirst));
       });
       return template(_template.default.stack, cardsData);
     },
@@ -171,8 +173,9 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       });
       return social;
     },
+    // animate the card away when using the 'NEXT' button
     flingCard: function flingCard() {
-      var _this3 = this;
+      var _this4 = this;
 
       var transformX = this.randomPosiNegiNumber(50, 100);
       var transformY = this.randomPosiNegiNumber(50, 100);
@@ -181,41 +184,74 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       activeCard.classList.add('fling');
       activeCard.style.transform = "translate3d(".concat(transformX, "vw, ").concat(transformY, "vw, 0px) rotate(").concat(rotate, "deg)");
       setTimeout(function () {
-        _this3.elastiStack.draggie.position.x = 400;
+        _this4.elastiStack.draggie.position.x = 400;
 
-        _this3.elastiStack.disableDragg();
+        _this4.elastiStack.disableDragg();
 
-        _this3.elastiStack.updateStackOrder(_this3.elastiStack.draggie);
+        _this4.elastiStack.updateStackOrder(_this4.elastiStack.draggie);
 
-        _this3.elastiStack.onEndTransFn(_this3.elastiStack.draggie);
+        _this4.elastiStack.onEndTransFn(_this4.elastiStack.draggie);
 
         activeCard.classList.remove('fling');
       }, 250); // length of transition
     },
 
     /*********************************************************** related ***********************************************************/
+    // render initial markup for related section - called only on first load
     relatedHTML: function relatedHTML() {
-      var _this4 = this;
+      var _this5 = this;
 
       if (!this.tags) return '';
+      var relatedStats = this.getRelatedForCard();
+      var colors = this.shuffle(this.colors);
       var relatedData = {
         selectedTag: this.tag,
         tags: this.tags,
         stats: []
       };
-      var relatedStats = this.getRelatedStats();
-      var colors = this.shuffle(this.colors);
       relatedStats.forEach(function (c, i) {
-        return relatedData.stats.push(_this4.relatedStatData(c, colors[i]));
+        return relatedData.stats.push(_this5.relatedStatData(c, colors[i]));
       });
       return template(_template.default.related, relatedData);
     },
-    getRelatedStats: function getRelatedStats() {
-      var _this5 = this;
+    // refresh the related tags when a card is flipped or a new tag is selected from the dropdown
+    updateRelatedList: function updateRelatedList() {
+      var _this6 = this;
 
+      var dropdown = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
+      var relatedStats = dropdown ? this.getRelatedForTag() : this.getRelatedForCard();
+      var colors = this.shuffle(this.colors);
+      var relatedHTML = '';
+      relatedStats.forEach(function (c, i) {
+        var statData = _this6.relatedStatData(c, colors[i]);
+
+        relatedHTML += template(_template.default.relatedStat, statData);
+      });
+      this.tagList.innerHTML = relatedHTML;
+    },
+    getRelatedForCard: function getRelatedForCard() {
+      var relatedStats = this.getRelatedForTag(); // if the first listed tag has no related stats, check the other tags
+
+      if (relatedStats[0].empty && this.tags.length > 1) {
+        for (var i = 1, l = this.tags.length; i < l; i++) {
+          var getRelated = this.getRelatedForTag(this.tags[i]);
+
+          if (!getRelated[0].empty && getRelated.length > relatedStats.length) {
+            this.tag = this.tags[i];
+            relatedStats = getRelated;
+          }
+        }
+      }
+
+      return relatedStats;
+    },
+    getRelatedForTag: function getRelatedForTag() {
+      var _this7 = this;
+
+      var tag = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : this.tag;
       var related = this.stats.filter(function (s) {
-        var isRelated = s.tags.split(',').indexOf(_this5.tag) > -1;
-        var isntTopCard = s.slug !== _this5.currentStat.slug;
+        var isRelated = s.tags.split(',').indexOf(tag) > -1;
+        var isntTopCard = s.slug !== _this7.currentStat.slug;
         return isRelated && isntTopCard;
       }); // provide fallback 'none found' message if there are no related stats for the tag
 
@@ -224,7 +260,9 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       } else {
         related = [{
           statistic: '0',
-          description: "<span class=\"no-relation\">Number of other stats tagged '".concat(this.tag, "'<span>(\u2299_\u2299)</span></span>")
+          description: "<span class=\"no-relation\">Number of other stats tagged '".concat(this.tag, "'<span>(\u2299_\u2299)</span></span>"),
+          date: '',
+          empty: true
         }];
       }
 
@@ -235,22 +273,11 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       return {
         color: color,
         fontSize: fontSize,
+        date: card.date,
+        slug: card.slug,
         statistic: card.statistic,
         description: card.description
       };
-    },
-    updateTags: function updateTags() {
-      var _this6 = this;
-
-      var relatedStats = this.getRelatedStats();
-      var colors = this.shuffle(this.colors);
-      var relatedHTML = '';
-      relatedStats.forEach(function (c, i) {
-        var statData = _this6.relatedStatData(c, colors[i]);
-
-        relatedHTML += template(_template.default.relatedStat, statData);
-      });
-      this.tagList.innerHTML = relatedHTML;
     },
 
     /********************************************************** utilities **********************************************************/
@@ -322,8 +349,8 @@ Templates.stack = "\n\t<ul id=\"elasticstack\" class=\"elasticstack sotd-cards\"
 Templates.card = "\n\t<%=\n\tvar cardClass = '';\n\tif (this.isFirst) {\n\t\tthis.colorStyle = '';\n\t\tcardClass = 'top-card';\n\t}\n\t%>\n\t<li class=\"sotd-cards__card <% cardClass %>\" style=\"<% this.colorStyle %>\" data-slug=\"<% this.slug %>\">\n\t\t<div class=\"sotd-cards__card-info\">\n\t\t\t<div class=\"sotd-cards__card-stat sotd-stat sotd-cards__card-stat--<% this.fontSize %>\"><% this.statistic %></div>\n\t\t\t<div class=\"sotd-cards__card-desc sotd-desc\"><% this.description %></div>\n\t\t\t<div class=\"sotd-cards__card-expl\"><% this.explanation %> <% this.meta %></div>\n\t\t</div>\n\t\t<div class=\"sotd-cards__card-footer\">\n\t\t\t<div class=\"sotd-cards__card-footer__social\">\n\t\t\t\t<%= for (var i = 0, l = this.socialBtns.length; i < l; i++) { %>\n\t\t\t\t\t<% template(Templates.socialBtn, this.socialBtns[i]) %>\n\t\t\t\t<%= } %>\n\t\t\t</div>\n\t\t\t<div class=\"sotd-cards__card-footer__tags\"><% this.tags %></div>\n\t\t</div>\n\t</li>\n";
 /********************************* RELATED *********************************/
 
-Templates.related = "\n\t<div class=\"sotd-tagged\">\n\t\t<h4 class=\"sotd-tagged__header\">\n\t\t\tMore stats on\n\t\t\t<select class=\"sotd-tagged__header-dropdown\">\n\t\t\t\t<%= for (var i = 0, l = this.tags.length; i < l; i++) { %>\n\t\t\t\t\t<%= var selectedAttr = this.tags[i] === this.selectedTag ? 'selected' : ''; %>\n\t\t\t\t\t<option value=\"<% this.tags[i] %>\" <% selectedAttr %>><% this.tags[i] %></option>\n\t\t\t\t<%= } %>\n\t\t\t</select>\n\t\t</h4>\n\t\t<ul class=\"sotd-tagged__list\">\n\t\t\t<%= for (var i = 0, l = this.stats.length; i < l; i++) { %>\n\t\t\t\t<% template(Templates.relatedStat, this.stats[i]) %>\n\t\t\t<%= } %>\n\t\t</ul>\n\t</div>\n";
-Templates.relatedStat = "\n\t<li class=\"sotd-tagged__list-item\" style=\"--bright:<% this.color %>;\">\n\t\t<div class=\"sotd-tagged__list-item__stat sotd-stat sotd-tagged__list-item__stat--<% this.fontSize %>\"><% this.statistic %></div>\n\t\t<div class=\"sotd-tagged__list-item__desc sotd-desc\"><% this.description %></div>\n\t</li>\n";
+Templates.related = "\n\t<div class=\"sotd-tagged\">\n\t\t<h4 class=\"sotd-tagged__header\">\n\t\t\tPrevious stats on\n\t\t\t<select class=\"sotd-tagged__header-dropdown\">\n\t\t\t\t<%= for (var i = 0, l = this.tags.length; i < l; i++) { %>\n\t\t\t\t\t<%= var selectedAttr = this.tags[i] === this.selectedTag ? 'selected' : ''; %>\n\t\t\t\t\t<option value=\"<% this.tags[i] %>\" <% selectedAttr %>><% this.tags[i] %></option>\n\t\t\t\t<%= } %>\n\t\t\t</select>\n\t\t</h4>\n\t\t<ul class=\"sotd-tagged__list\">\n\t\t\t<%= for (var i = 0, l = this.stats.length; i < l; i++) { %>\n\t\t\t\t<% template(Templates.relatedStat, this.stats[i]) %>\n\t\t\t<%= } %>\n\t\t</ul>\n\t</div>\n";
+Templates.relatedStat = "\n\t<a class=\"sotd-tagged__list-item\" style=\"--bright:<% this.color %>;\" href=\"/2020/stat-of-the-day/<% this.slug %>\">\n\t\t<div class=\"sotd-tagged__list-item__stat sotd-stat sotd-tagged__list-item__stat--<% this.fontSize %>\"><% this.statistic %></div>\n\t\t<div class=\"sotd-tagged__list-item__info\">\n\t\t\t<div class=\"sotd-tagged__list-item__desc sotd-desc\"><% this.description %></div>\n\t\t\t<div class=\"sotd-tagged__list-item__date meta\"><% this.date %></div>\n\t\t</div>\n\t</a>\n";
 /********************************* SOCIAL *********************************/
 
 Templates.socialBtn = "\n  <a href=\"<% this.link %>\" title=\"Share on <% this.medium %>\" data-platform=\"<% this.medium %>\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"share-btns__btn share-icon share-icon--<% this.medium %>\">\n    <svg><use xlink:href=\"#<% this.medium %>\"></use></svg>\n  </a>\n";

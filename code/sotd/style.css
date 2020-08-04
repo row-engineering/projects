@@ -148,27 +148,30 @@
       position: relative;
       bottom: 1px; }
   .sotd-tagged__list-item {
+    display: block;
     padding: 20px 0;
     border-bottom: 1px solid #CACACA; }
-    .sotd-tagged__list-item__stat {
-      width: 275px;
-      flex-shrink: 0;
-      align-self: center; }
-      .sotd-tagged__list-item__stat--sm {
-        font-size: 5rem; }
-      .sotd-tagged__list-item__stat--md {
-        font-size: 5.5rem; }
-      .sotd-tagged__list-item__stat--lg {
-        font-size: 8rem; }
+    .sotd-tagged__list-item__stat--sm {
+      font-size: 5rem; }
+    .sotd-tagged__list-item__stat--md {
+      font-size: 5.5rem; }
+    .sotd-tagged__list-item__stat--lg {
+      font-size: 8rem; }
     .sotd-tagged__list-item__desc .no-relation {
       font-style: italic; }
       .sotd-tagged__list-item__desc .no-relation span {
         display: block;
         font-style: normal;
         margin-top: 7px; }
+    .sotd-tagged__list-item__date {
+      margin-top: 10px; }
   @media (min-width: 768px) {
     .sotd-tagged__list-item {
-      display: flex; } }
+      display: flex; }
+      .sotd-tagged__list-item__stat {
+        width: 275px;
+        flex-shrink: 0;
+        margin-bottom: 0; } }
 
 .post--blue-sky {
   padding: 20px; }

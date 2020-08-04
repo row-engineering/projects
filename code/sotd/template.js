@@ -50,7 +50,7 @@ Templates.card = `
 Templates.related = `
 	<div class="sotd-tagged">
 		<h4 class="sotd-tagged__header">
-			More stats on
+			Previous stats on
 			<select class="sotd-tagged__header-dropdown">
 				<%= for (var i = 0, l = this.tags.length; i < l; i++) { %>
 					<%= var selectedAttr = this.tags[i] === this.selectedTag ? 'selected' : ''; %>
@@ -67,10 +67,13 @@ Templates.related = `
 `
 
 Templates.relatedStat = `
-	<li class="sotd-tagged__list-item" style="--bright:<% this.color %>;">
+	<a class="sotd-tagged__list-item" style="--bright:<% this.color %>;" href="/2020/stat-of-the-day/<% this.slug %>">
 		<div class="sotd-tagged__list-item__stat sotd-stat sotd-tagged__list-item__stat--<% this.fontSize %>"><% this.statistic %></div>
-		<div class="sotd-tagged__list-item__desc sotd-desc"><% this.description %></div>
-	</li>
+		<div class="sotd-tagged__list-item__info">
+			<div class="sotd-tagged__list-item__desc sotd-desc"><% this.description %></div>
+			<div class="sotd-tagged__list-item__date meta"><% this.date %></div>
+		</div>
+	</a>
 `
 
 /********************************* SOCIAL *********************************/

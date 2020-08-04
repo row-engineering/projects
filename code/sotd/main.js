@@ -8,6 +8,8 @@ import '../../shared/utils/template'
 (function() {
   const SOTD = {
     init() {
+      document.documentElement.scrollTop = 0
+
       this.loadScripts()
 
       this.socialBtns = social
@@ -71,22 +73,21 @@ import '../../shared/utils/template'
 
       this.tagSelect.addEventListener('change', (e) => {
         this.tag = e.currentTarget.value
-        this.updateTags(e)
+        this.updateRelatedList(true)
       })
     },
 
-    // called by ElastiStack
     updateCurrentStat(card) {
       const slug = card.dataset.slug;
       const matchingStat = this.stats.filter(s => s.slug === slug)
       const stat = matchingStat.length ? matchingStat[0] : false
       if (stat) {
         this.updateStatVars(stat)
-        this.updateTags()
+        this.updateRelatedList()
         this.updateURL(slug)
 
         let newTagOpts = ''
-        this.tags.forEach(t => newTagOpts += `<option value="${t}">${t}</option>`)
+        this.tags.forEach(t => newTagOpts += `<option value="${t}" ${t === this.tag ? 'selected' : ''}>${t}</option>`)
         this.tagSelect.innerHTML = newTagOpts
       }
     },
@@ -158,6 +159,7 @@ import '../../shared/utils/template'
       return social
     },
 
+    // animate the card away when using the 'NEXT' button
     flingCard() {
       const transformX = this.randomPosiNegiNumber(50, 100)
       const transformY = this.randomPosiNegiNumber(50, 100)
@@ -177,25 +179,56 @@ import '../../shared/utils/template'
     },
 
     /*********************************************************** related ***********************************************************/
+    // render initial markup for related section - called only on first load
     relatedHTML() {
       if (!this.tags) return ''
 
+      const relatedStats = this.getRelatedForCard()
+      const colors = this.shuffle(this.colors)
       const relatedData = {
         selectedTag: this.tag,
         tags: this.tags,
         stats: []
       }
-
-      const relatedStats = this.getRelatedStats()
-      const colors = this.shuffle(this.colors)
       relatedStats.forEach((c, i) => relatedData.stats.push(this.relatedStatData(c, colors[i])))
 
       return template(Templates.related, relatedData)
     },
 
-    getRelatedStats() {
+    // refresh the related tags when a card is flipped or a new tag is selected from the dropdown
+    updateRelatedList(dropdown = false) {
+      const relatedStats = dropdown ? this.getRelatedForTag() : this.getRelatedForCard()
+      const colors = this.shuffle(this.colors)
+
+      let relatedHTML = ''
+      relatedStats.forEach((c, i) => {
+        const statData = this.relatedStatData(c, colors[i])
+        relatedHTML += template(Templates.relatedStat, statData)
+      })
+
+      this.tagList.innerHTML = relatedHTML
+    },
+
+    getRelatedForCard() {
+      let relatedStats = this.getRelatedForTag()
+
+      // if the first listed tag has no related stats, check the other tags
+      if (relatedStats[0].empty && this.tags.length > 1) {
+        for (let i = 1, l = this.tags.length; i < l; i++) {
+          const getRelated = this.getRelatedForTag(this.tags[i])
+          if (!getRelated[0].empty && getRelated.length > relatedStats.length) {
+            this.tag = this.tags[i]
+            relatedStats = getRelated
+          }
+        }
+      }
+
+      return relatedStats
+    },
+
+    getRelatedForTag(tag = this.tag) {
       let related = this.stats.filter(s => {
-        const isRelated = s.tags.split(',').indexOf(this.tag) > -1
+        const isRelated = s.tags.split(',').indexOf(tag) > -1
         const isntTopCard = s.slug !== this.currentStat.slug
         return isRelated && isntTopCard
       })
@@ -206,7 +239,9 @@ import '../../shared/utils/template'
       } else {
         related = [{
           statistic: '0',
-          description: `<span class="no-relation">Number of other stats tagged '${this.tag}'<span>(⊙_⊙)</span></span>`
+          description: `<span class="no-relation">Number of other stats tagged '${this.tag}'<span>(⊙_⊙)</span></span>`,
+          date: '',
+          empty: true
         }]
       }
 
@@ -219,22 +254,11 @@ import '../../shared/utils/template'
       return {
         color,
         fontSize,
+        date: card.date,
+        slug: card.slug,
         statistic: card.statistic,
         description: card.description
       }
-    },
-
-    updateTags() {
-      const relatedStats = this.getRelatedStats()
-      const colors = this.shuffle(this.colors)
-
-      let relatedHTML = ''
-      relatedStats.forEach((c, i) => {
-        const statData = this.relatedStatData(c, colors[i])
-        relatedHTML += template(Templates.relatedStat, statData)
-      })
-
-      this.tagList.innerHTML = relatedHTML
     },
 
     /********************************************************** utilities **********************************************************/

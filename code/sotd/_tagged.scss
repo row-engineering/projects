@@ -17,14 +17,11 @@
 
 	&__list {
 		&-item {
+			display: block;
 			padding: 20px 0;
 			border-bottom: 1px solid $lightgrey;
 
 			&__stat {
-				width: 275px;
-				flex-shrink: 0;
-				align-self: center;
-
 				&--sm { font-size: 5rem; }
 				&--md { font-size: 5.5rem; }
 				&--lg { font-size: 8rem; }
@@ -40,6 +37,8 @@
 					}
 				}
 			}
+
+			&__date { margin-top: 10px; }
 		}
 	}
 
@@ -47,6 +46,11 @@
 		&__list {
 			&-item {
 				display: flex;
+				&__stat {
+					width: 275px;
+					flex-shrink: 0;
+					margin-bottom: 0;
+				}
 			}
 		}
 	}
