@@ -2,45 +2,28 @@ import ElastiStack from '../../vendor/elastistack/elastistack.row';
 import Templates from './template'
 import social from '../../shared/social'
 
-import ajax from '../../shared/utils/ajax'
 import '../../shared/utils/template'
 
 (function() {
   const SOTD = {
     init() {
-      document.documentElement.scrollTop = 0
+      this.callWhenReady('LazyLoad')
 
-      this.loadScripts()
+      this.container = document.getElementById('blue-sky')
+      if (!this.container || !window._items) return
+
+      document.documentElement.scrollTop = 0
 
       this.socialBtns = social
       this.colors = this.shuffle(['#0043EF', '#0DCC6C', '#5FC9AF', '#A732D0', '#D231A0', '#EF7F31', '#D74E45'])
+      this.currentIdx = 0
 
-      this.updateStatVars(this.stats[0])
-
+      this.loadScripts()
+      this.setStats()
+      this.updateStatVars()
       this.insertHTML()
       this.saveSelectors()
       this.addEventListeners()
-    },
-
-    updateStatVars(stat) {
-      this.currentStat = stat
-      this.tags        = this.getTags()
-      this.tag         = this.tags ? this.tags[0] : false
-    },
-
-    getTags() {
-      const tags = this.currentStat.tags.split(',')
-      return tags[0].trim().length ? tags : false
-    },
-
-    insertHTML() {
-      const stackHTML = this.stackHTML()
-      const relatedHTML = this.relatedHTML()
-      const markup = { stackHTML, relatedHTML }
-
-      this.container.innerHTML = template(Templates.main, markup)
-
-      Sharing.customize()
     },
 
     loadScripts() {
@@ -57,14 +40,53 @@ import '../../shared/utils/template'
       if (typeof Draggabilly !== 'undefined' && typeof Modernizr !== 'undefined') {
         const opts = {
           stackSize: 2,
-          onUpdateStack: this.updateCurrentStat.bind(this)
+          itemsClassName: 'sotd-cards__card',
+          onUpdateStack: this.updateStat.bind(this)
         }
         this.elastiStack = new ElastiStack( document.getElementById( 'elasticstack' ), opts )
       }
     },
 
+    setStats() {
+      const path = location.pathname.replace(/^\/|\/$/g, '')  // trim leading & trailing slash
+      const pathParts = path.split('/')                       // ['2020', 'stat-of-the-day', 'bitcoin-argentina-high']
+      const theSlug = pathParts[pathParts.length - 1]
+      const isLanding = theSlug === 'stat-of-the-day'
+
+      let stats = Object.values(window._items)
+      if (!isLanding) {
+        const currentStat = window._items[theSlug]
+        if (currentStat) {
+          stats = [currentStat]
+          delete window._items[theSlug]
+          stats = stats.concat(this.shuffle(Object.values(window._items)))
+        }
+      }
+      stats = this.tidyStats(stats)
+
+      this.stats = stats
+    },
+
+    updateStatVars() {
+      this.currentStat = this.stats[this.currentIdx]
+      this.tags        = this.getTags()
+      this.tag         = this.tags ? this.tags[0] : false
+    },
+
+    insertHTML() {
+      const stackHTML = this.stackHTML()
+      const relatedHTML = this.relatedHTML()
+      const markup = { stackHTML, relatedHTML }
+
+      this.container.innerHTML = template(Templates.main, markup)
+
+      this.callWhenReady('Sharing')
+    },
+
     saveSelectors() {
+      this.stack = this.container.querySelector('.sotd-cards')
       this.topCard = this.container.getElementsByClassName('top-card')
+      this.prevCard = this.container.getElementsByClassName('prev-card')
       this.tagList = this.container.querySelector('.sotd-tagged__list')
       this.tagSelect = this.container.querySelector('.sotd-tagged__header-dropdown')
       this.relatedSection = this.container.querySelector('.sotd-section--related')
@@ -80,28 +102,38 @@ import '../../shared/utils/template'
       })
     },
 
-    updateCurrentStat(card) {
-      const slug = card.dataset.slug;
-      const matchingStat = this.stats.filter(s => s.slug === slug)
-      const stat = matchingStat.length ? matchingStat[0] : false
-      if (stat) {
-        this.updateStatVars(stat)
-        this.updateRelatedList()
-        this.updateURL(slug)
+    updateStat() {
+      this.currentIdx++
+      if (this.currentIdx >= this.stats.length) this.currentIdx = 0
 
-        let newTagOpts = ''
-        this.tags.forEach(t => newTagOpts += `<option value="${t}" ${t === this.tag ? 'selected' : ''}>${t}</option>`)
-        this.tagSelect.innerHTML = newTagOpts
-      }
+      this.updateStatVars()
+      this.updateRelatedList()
+      this.updateURL(this.currentStat.slug)
+      this.switchInNextCard()
+
+      let newTagOpts = ''
+      this.tags.forEach(t => newTagOpts += `<option value="${t}" ${t === this.tag ? 'selected' : ''}>${t}</option>`)
+      this.tagSelect.innerHTML = newTagOpts
     },
 
     updateURL(slug) {
       history.pushState({}, 'Stat of the Day', `/2020/stat-of-the-day/${slug}`)
     },
 
+    getTags() {
+      const tags = this.currentStat.tags.split(',')
+      return tags[0].trim().length ? tags : false
+    },
+
+    tidyStats(stats) {
+      return stats.filter(stat => {
+        return stat.statistic !== '' && stat.description !== '' && stat.explanation !== ''
+      })
+    },
+
     /************************************************************ stack ************************************************************/
     stackHTML() {
-      const first10 = this.stats.slice(1, 10)
+      const first10 = this.stats.slice(0, 10)
       const cardsData = { cards: [] }
       first10.forEach((c, i) => {
         const color = this.colors[i % this.colors.length]
@@ -180,6 +212,19 @@ import '../../shared/utils/template'
         this.elastiStack.onEndTransFn(this.elastiStack.draggie)
         activeCard.classList.remove('fling')
       }, 250) // length of transition
+    },
+
+    switchInNextCard() {
+      const nextIdxUp = this.currentIdx + 9
+      const nextStatUp = nextIdxUp < this.stats.length ? this.stats[nextIdxUp] : this.stats[ Math.abs(this.stats.length - (nextIdxUp)) ]
+      const color = this.colors[ this.currentIdx % this.colors.length ]
+      const cardData = this.cardData(nextStatUp, color, false)
+      const newCard = template(Templates.card, cardData)
+      setTimeout(() => {
+        this.prevCard[0].insertAdjacentHTML('afterend', newCard)
+        this.stack.removeChild(this.prevCard[0])
+        Sharing.customize( this.stack.querySelector(`[data-slug="${cardData.slug}"]`) )
+      }, 300)
     },
 
     /*********************************************************** related ***********************************************************/
@@ -285,42 +330,26 @@ import '../../shared/utils/template'
       return this.randomNumber(min, max) * ( Math.random() > .5 ? -1 : 1 )
     },
 
-    /*************************************************** loading & parsing data ***************************************************/
-    loadData() {
-      LazyLoad.observe()
-
-      this.container = document.getElementById('blue-sky')
-      if (!this.container) return
-
-      const statData = '/wp-content/projects/data/sotd/index.json'
-      ajax(statData, this.parse.bind(this))
-    },
-
-    parse(data) {
-      this.stats = false
-
-      try {
-        this.stats = this.tidyStats(JSON.parse(data))
-      } catch(e) {
-        console.log('failed to parse Stat of the Day data')
-      }
-
-      if (this.stats) {
-        this.init()
-      }
-    },
-
-    tidyStats(stats) {
-      return stats.filter(stat => {
-        return stat.publish.toUpperCase() === 'Y'
-              && stat.slug !== ''
-              && stat.statistic !== ''
-              && stat.description !== ''
-              && stat.explanation !== ''
-      })
+    callWhenReady(lateToTheParty) {
+      const interval = setInterval(() => {
+        let success = true
+        try {
+          switch (lateToTheParty) {
+            case 'LazyLoad':
+              LazyLoad.observe()
+            case 'Sharing':
+              Sharing.customize()
+          }
+        } catch(e) {
+          success = false
+        }
+        if (success) {
+          clearInterval(interval)
+        }
+      }, 200)
     }
   }
 
-  setTimeout(() => SOTD.loadData(), 1000)
+  SOTD.init()
   window.SOTD = SOTD
 }())

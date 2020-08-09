@@ -7,8 +7,6 @@ var _template = _interopRequireDefault(require("./template"));
 
 var _social = _interopRequireDefault(require("../../shared/social"));
 
-var _ajax = _interopRequireDefault(require("../../shared/utils/ajax"));
-
 require("../../shared/utils/template");
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
@@ -16,33 +14,19 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
 (function () {
   var SOTD = {
     init: function init() {
+      this.callWhenReady('LazyLoad');
+      this.container = document.getElementById('blue-sky');
+      if (!this.container || !window._items) return;
       document.documentElement.scrollTop = 0;
-      this.loadScripts();
       this.socialBtns = _social.default;
       this.colors = this.shuffle(['#0043EF', '#0DCC6C', '#5FC9AF', '#A732D0', '#D231A0', '#EF7F31', '#D74E45']);
-      this.updateStatVars(this.stats[0]);
+      this.currentIdx = 0;
+      this.loadScripts();
+      this.setStats();
+      this.updateStatVars();
       this.insertHTML();
       this.saveSelectors();
       this.addEventListeners();
-    },
-    updateStatVars: function updateStatVars(stat) {
-      this.currentStat = stat;
-      this.tags = this.getTags();
-      this.tag = this.tags ? this.tags[0] : false;
-    },
-    getTags: function getTags() {
-      var tags = this.currentStat.tags.split(',');
-      return tags[0].trim().length ? tags : false;
-    },
-    insertHTML: function insertHTML() {
-      var stackHTML = this.stackHTML();
-      var relatedHTML = this.relatedHTML();
-      var markup = {
-        stackHTML: stackHTML,
-        relatedHTML: relatedHTML
-      };
-      this.container.innerHTML = template(_template.default.main, markup);
-      Sharing.customize();
     },
     loadScripts: function loadScripts() {
       ['draggabilly/draggabilly.pkgd.min.js', 'modernizr/modernizr.custom.js'].forEach(function (s) {
@@ -64,13 +48,53 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       if (typeof Draggabilly !== 'undefined' && typeof Modernizr !== 'undefined') {
         var opts = {
           stackSize: 2,
-          onUpdateStack: this.updateCurrentStat.bind(this)
+          itemsClassName: 'sotd-cards__card',
+          onUpdateStack: this.updateStat.bind(this)
         };
         this.elastiStack = new _elastistack.default(document.getElementById('elasticstack'), opts);
       }
     },
+    setStats: function setStats() {
+      var path = location.pathname.replace(/^\/|\/$/g, ''); // trim leading & trailing slash
+
+      var pathParts = path.split('/'); // ['2020', 'stat-of-the-day', 'bitcoin-argentina-high']
+
+      var theSlug = pathParts[pathParts.length - 1];
+      var isLanding = theSlug === 'stat-of-the-day';
+      var stats = Object.values(window._items);
+
+      if (!isLanding) {
+        var currentStat = window._items[theSlug];
+
+        if (currentStat) {
+          stats = [currentStat];
+          delete window._items[theSlug];
+          stats = stats.concat(this.shuffle(Object.values(window._items)));
+        }
+      }
+
+      stats = this.tidyStats(stats);
+      this.stats = stats;
+    },
+    updateStatVars: function updateStatVars() {
+      this.currentStat = this.stats[this.currentIdx];
+      this.tags = this.getTags();
+      this.tag = this.tags ? this.tags[0] : false;
+    },
+    insertHTML: function insertHTML() {
+      var stackHTML = this.stackHTML();
+      var relatedHTML = this.relatedHTML();
+      var markup = {
+        stackHTML: stackHTML,
+        relatedHTML: relatedHTML
+      };
+      this.container.innerHTML = template(_template.default.main, markup);
+      this.callWhenReady('Sharing');
+    },
     saveSelectors: function saveSelectors() {
+      this.stack = this.container.querySelector('.sotd-cards');
       this.topCard = this.container.getElementsByClassName('top-card');
+      this.prevCard = this.container.getElementsByClassName('prev-card');
       this.tagList = this.container.querySelector('.sotd-tagged__list');
       this.tagSelect = this.container.querySelector('.sotd-tagged__header-dropdown');
       this.relatedSection = this.container.querySelector('.sotd-section--related');
@@ -88,35 +112,39 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
         _this.updateRelatedList(true);
       });
     },
-    updateCurrentStat: function updateCurrentStat(card) {
+    updateStat: function updateStat() {
       var _this2 = this;
 
-      var slug = card.dataset.slug;
-      var matchingStat = this.stats.filter(function (s) {
-        return s.slug === slug;
+      this.currentIdx++;
+      if (this.currentIdx >= this.stats.length) this.currentIdx = 0;
+      this.updateStatVars();
+      this.updateRelatedList();
+      this.updateURL(this.currentStat.slug);
+      this.switchInNextCard();
+      var newTagOpts = '';
+      this.tags.forEach(function (t) {
+        return newTagOpts += "<option value=\"".concat(t, "\" ").concat(t === _this2.tag ? 'selected' : '', ">").concat(t, "</option>");
       });
-      var stat = matchingStat.length ? matchingStat[0] : false;
-
-      if (stat) {
-        this.updateStatVars(stat);
-        this.updateRelatedList();
-        this.updateURL(slug);
-        var newTagOpts = '';
-        this.tags.forEach(function (t) {
-          return newTagOpts += "<option value=\"".concat(t, "\" ").concat(t === _this2.tag ? 'selected' : '', ">").concat(t, "</option>");
-        });
-        this.tagSelect.innerHTML = newTagOpts;
-      }
+      this.tagSelect.innerHTML = newTagOpts;
     },
     updateURL: function updateURL(slug) {
       history.pushState({}, 'Stat of the Day', "/2020/stat-of-the-day/".concat(slug));
+    },
+    getTags: function getTags() {
+      var tags = this.currentStat.tags.split(',');
+      return tags[0].trim().length ? tags : false;
+    },
+    tidyStats: function tidyStats(stats) {
+      return stats.filter(function (stat) {
+        return stat.statistic !== '' && stat.description !== '' && stat.explanation !== '';
+      });
     },
 
     /************************************************************ stack ************************************************************/
     stackHTML: function stackHTML() {
       var _this3 = this;
 
-      var first10 = this.stats.slice(1, 10);
+      var first10 = this.stats.slice(0, 10);
       var cardsData = {
         cards: []
       };
@@ -197,11 +225,27 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
         activeCard.classList.remove('fling');
       }, 250); // length of transition
     },
+    switchInNextCard: function switchInNextCard() {
+      var _this5 = this;
+
+      var nextIdxUp = this.currentIdx + 9;
+      var nextStatUp = nextIdxUp < this.stats.length ? this.stats[nextIdxUp] : this.stats[Math.abs(this.stats.length - nextIdxUp)];
+      var color = this.colors[this.currentIdx % this.colors.length];
+      var cardData = this.cardData(nextStatUp, color, false);
+      var newCard = template(_template.default.card, cardData);
+      setTimeout(function () {
+        _this5.prevCard[0].insertAdjacentHTML('afterend', newCard);
+
+        _this5.stack.removeChild(_this5.prevCard[0]);
+
+        Sharing.customize(_this5.stack.querySelector("[data-slug=\"".concat(cardData.slug, "\"]")));
+      }, 300);
+    },
 
     /*********************************************************** related ***********************************************************/
     // render initial markup for related section - called only on first load
     relatedHTML: function relatedHTML() {
-      var _this5 = this;
+      var _this6 = this;
 
       if (!this.tags) return '';
       var relatedStats = this.getRelatedForCard();
@@ -212,20 +256,20 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
         stats: []
       };
       relatedStats.forEach(function (c, i) {
-        return relatedData.stats.push(_this5.relatedStatData(c, colors[i]));
+        return relatedData.stats.push(_this6.relatedStatData(c, colors[i]));
       });
       return template(_template.default.related, relatedData);
     },
     // refresh the related tags when a card is flipped or a new tag is selected from the dropdown
     updateRelatedList: function updateRelatedList() {
-      var _this6 = this;
+      var _this7 = this;
 
       var dropdown = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
       var relatedStats = dropdown ? this.getRelatedForTag() : this.getRelatedForCard();
       var colors = this.shuffle(this.colors);
       var relatedHTML = '';
       relatedStats.forEach(function (c, i) {
-        var statData = _this6.relatedStatData(c, colors[i]);
+        var statData = _this7.relatedStatData(c, colors[i]);
 
         relatedHTML += template(_template.default.relatedStat, statData);
       });
@@ -248,12 +292,12 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       return relatedStats;
     },
     getRelatedForTag: function getRelatedForTag() {
-      var _this7 = this;
+      var _this8 = this;
 
       var tag = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : this.tag;
       var related = this.stats.filter(function (s) {
         var isRelated = s.tags.split(',').indexOf(tag) > -1;
-        var isntTopCard = s.slug !== _this7.currentStat.slug;
+        var isntTopCard = s.slug !== _this8.currentStat.slug;
         return isRelated && isntTopCard;
       }); // provide fallback 'none found' message if there are no related stats for the tag
 
@@ -300,41 +344,33 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       // if min = 50 & max = 100, return number between 50 & 100 or -50 & -100
       return this.randomNumber(min, max) * (Math.random() > .5 ? -1 : 1);
     },
+    callWhenReady: function callWhenReady(lateToTheParty) {
+      var interval = setInterval(function () {
+        var success = true;
 
-    /*************************************************** loading & parsing data ***************************************************/
-    loadData: function loadData() {
-      LazyLoad.observe();
-      this.container = document.getElementById('blue-sky');
-      if (!this.container) return;
-      var statData = '/wp-content/projects/data/sotd/index.json';
-      (0, _ajax.default)(statData, this.parse.bind(this));
-    },
-    parse: function parse(data) {
-      this.stats = false;
+        try {
+          switch (lateToTheParty) {
+            case 'LazyLoad':
+              LazyLoad.observe();
 
-      try {
-        this.stats = this.tidyStats(JSON.parse(data));
-      } catch (e) {
-        console.log('failed to parse Stat of the Day data');
-      }
+            case 'Sharing':
+              Sharing.customize();
+          }
+        } catch (e) {
+          success = false;
+        }
 
-      if (this.stats) {
-        this.init();
-      }
-    },
-    tidyStats: function tidyStats(stats) {
-      return stats.filter(function (stat) {
-        return stat.publish.toUpperCase() === 'Y' && stat.slug !== '' && stat.statistic !== '' && stat.description !== '' && stat.explanation !== '';
-      });
+        if (success) {
+          clearInterval(interval);
+        }
+      }, 200);
     }
   };
-  setTimeout(function () {
-    return SOTD.loadData();
-  }, 1000);
+  SOTD.init();
   window.SOTD = SOTD;
 })();
 
-},{"../../shared/social":3,"../../shared/utils/ajax":4,"../../shared/utils/template":5,"../../vendor/elastistack/elastistack.row":6,"./template":2}],2:[function(require,module,exports){
+},{"../../shared/social":3,"../../shared/utils/template":4,"../../vendor/elastistack/elastistack.row":5,"./template":2}],2:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -401,49 +437,6 @@ var _default = social;
 exports.default = _default;
 
 },{}],4:[function(require,module,exports){
-"use strict";
-
-Object.defineProperty(exports, "__esModule", {
-  value: true
-});
-exports.default = void 0;
-
-function ajax(url, success, failure) {
-  var method = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : 'GET';
-  var async = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : true;
-
-  if (!success) {
-    success = function success() {
-      return;
-    };
-  }
-
-  if (!failure) {
-    failure = function failure() {
-      console.log('request to ' + url + ' failed');
-    };
-  }
-
-  var xhr = new XMLHttpRequest();
-
-  xhr.onreadystatechange = function () {
-    if (xhr.readyState === XMLHttpRequest.DONE) {
-      if (xhr.status === 200) {
-        success(xhr.response);
-      } else {
-        failure();
-      }
-    }
-  };
-
-  xhr.open(method, url, async);
-  xhr.send();
-}
-
-var _default = ajax;
-exports.default = _default;
-
-},{}],5:[function(require,module,exports){
 "use strict";
 
 /*************************************** USAGE ***************************************
@@ -526,7 +519,7 @@ window.template = function (html, data) {
   return new Function(code.replace(/[\r\t\n]/g, '')).apply(data);
 };
 
-},{}],6:[function(require,module,exports){
+},{}],5:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -579,6 +572,8 @@ function () {
       distDragBack: 200,
       // distDragMax: if the user drags the image in a area that exceeds [distDragMax]px for either x or y then the image moves away from the stack
       distDragMax: 450,
+      // itemsClassName: optional className for selecting stack cards
+      itemsClassName: false,
       // callback
       onUpdateStack: function onUpdateStack(current) {
         return false;
@@ -591,7 +586,7 @@ function () {
 
     extend(this.options, options);
     this.container = el;
-    this.items = [].slice.call(this.container.children);
+    this.items = this.options.itemsClassName ? el.getElementsByClassName(this.options.itemsClassName) : [].slice.call(el.children);
     this.itemsCount = this.items.length;
     this.current = 0;
     if (this.itemsCount > 1) this.init();
@@ -724,7 +719,10 @@ function () {
       var item2 = this.getItem(2),
           item3 = this.getItem(3),
           item4 = this.getItem(4);
-      this.removeClasses([instance.element, item2, item3, item4], ['drag-along', 'move-back']); // reorder stack
+      this.removeClasses([instance.element, item2, item3, item4], ['drag-along', 'move-back']); // update 'previous card' class
+
+      classie.remove(this.prevItem(), 'prev-card');
+      classie.add(instance.element, 'prev-card'); // reorder stack
 
       this.current = this.current < this.itemsCount - 1 ? this.current + 1 : 0;
       classie.add(this.firstItem(), 'top-card'); // move the next card into place at position #3
@@ -872,6 +870,13 @@ function () {
         var idx = this.current + pos - 1;
         return idx < this.itemsCount ? this.items[idx] : this.items[Math.abs(this.itemsCount - idx)];
       }
+    } // returns the previous top card
+
+  }, {
+    key: "prevItem",
+    value: function prevItem() {
+      var idx = this.current - 1;
+      return idx >= 0 ? this.items[idx] : this.items[this.itemsCount - 1];
     } // returns the last draggable item in the stack
 
   }, {
