@@ -33,6 +33,8 @@ export default class ElastiStack {
 			distDragBack : 200,
 			// distDragMax: if the user drags the image in a area that exceeds [distDragMax]px for either x or y then the image moves away from the stack
 			distDragMax : 450,
+			// itemsClassName: optional className for selecting stack cards
+			itemsClassName : false,
 			// callback
 			onUpdateStack : function( current ) { return false; }
 		}
@@ -42,7 +44,7 @@ export default class ElastiStack {
 		extend( this.options, options );
 
 		this.container = el;
-		this.items = [].slice.call( this.container.children );
+		this.items = this.options.itemsClassName ? el.getElementsByClassName(this.options.itemsClassName) : [].slice.call( el.children );
 		this.itemsCount = this.items.length;
 		this.current = 0;
 
@@ -162,6 +164,10 @@ export default class ElastiStack {
 		// remove in-motion classes
 		var item2 = this.getItem(2), item3 = this.getItem(3), item4 = this.getItem(4);
 		this.removeClasses( [instance.element, item2, item3, item4], ['drag-along', 'move-back'] );
+
+		// update 'previous card' class
+		classie.remove( this.prevItem(), 'prev-card' )
+		classie.add( instance.element, 'prev-card' );
 
 		// reorder stack
 		this.current = this.current < this.itemsCount - 1 ? this.current + 1 : 0;
@@ -289,6 +295,12 @@ export default class ElastiStack {
 			var idx = this.current + pos - 1;
 			return idx < this.itemsCount ? this.items[idx] : this.items[ Math.abs(this.itemsCount - (idx)) ];
 		}
+	}
+
+	// returns the previous top card
+	prevItem() {
+		var idx = this.current - 1;
+		return idx >= 0 ? this.items[idx] : this.items[ this.itemsCount - 1 ];
 	}
 
 	// returns the last draggable item in the stack
