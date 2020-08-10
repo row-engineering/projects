@@ -139,7 +139,7 @@ import ajax from '../../shared/utils/ajax'
 		const incorrect = [
 			'Almost. Check out the right answer below.',
 			'So close! You’ll get it next time.',
-			'&#x1F629C Sorry! Try again next week.'
+			'&#x1F629 Sorry! Try again next week.'
 		]
 		if (answer === 'c') {
 			html = '<h3>&#x1F3C6 ' + correct[ Math.floor(Math.random() * correct.length) ] + '</h3>'
