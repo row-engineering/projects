@@ -1,0 +1,87 @@
+@import '../../../themes/orbis/static-assets/scss/global/_variables.scss';
+
+.article--classic {
+	&:not(.mast-ahoy) .masthead-content { border: none; }
+	
+	main {
+		padding-top: 0;
+		margin-top: 83px;
+	}
+	
+	.post {
+		&-header {
+			display: flex;
+			flex-direction: column-reverse;
+	
+			&__text {
+				margin-top: 20px;
+				border-bottom: 3px solid var(--bright);
+				&__section span { font-size: 1.8rem; }
+			}
+	
+			&__image {
+				display: none;
+	
+				&.image figcaption {
+					display: block;
+					text-align: right;
+					margin-top: 5px;
+				}
+			}
+		}
+	
+		&-subheader__meta { border-bottom: 0; }
+	
+		&-image-credit { display: none; }
+	
+		&-content > p:first-child {
+			font-family: $gtsectra;
+		}
+	
+		.qa-image img {
+			border-radius: 50%;
+			border: $default-border;
+			max-width: 120px;
+			margin-bottom: 20px;
+		}
+	
+		@media (min-width: $tablet) and (max-width: $desktop) {
+			&-header__text {
+				&__title { font-size: 3.6rem; }	
+				&__dek { font-size: 2.4rem; }
+			}
+		}
+	
+		@media (min-width: $tablet) {
+			&-header {
+				flex-direction: row;
+				max-width: none;
+				width: calc(100vw - 40px);
+				margin: 0 20px;
+				padding-bottom: 15px;
+				border-bottom: 3px solid var(--bright);
+	
+				&__text,
+				&__image {
+					flex-basis: 50%;
+				}
+	
+				&__text {
+					display: flex;
+					flex-direction: column;
+					justify-content: center;
+					height: calc(50vw - 20px);
+					margin: 0;
+					padding: 0;
+					border: 0;
+					&__section span { font-size: 2.4rem; }
+					&__title { margin-top: 20px; }
+				}
+
+				&__image figcaption { font-size: 1rem; }
+			}
+	
+			&-content { margin-top: 0; }
+		}
+	}
+}
