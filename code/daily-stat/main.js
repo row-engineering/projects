@@ -132,19 +132,19 @@ import ajax from '../../shared/utils/ajax'
 	outputResults( answer ) {
 		let html = ''
 		const correct = [
-			'You got it right',
-			'Congrats! That\'s correct',
-			'That\'s the right answer!'
+			'Well done! You’re a regular quizmaster.',
+			'That\'s right! Check out all these other amazing stats.',
+			'Nice one. Or as they say in Japan, よくがんばったね！'
 		]
 		const incorrect = [
-			'So close!',
-			'Not the correct answer. Almost had it!',
-			'Better luck next time!'
+			'Almost. Check out the right answer below.',
+			'So close! You’ll get it next time.',
+			'&#x1F629C Sorry! Try again next week.'
 		]
 		if (answer === 'c') {
 			html = '<h3>&#x1F3C6 ' + correct[ Math.floor(Math.random() * correct.length) ] + '</h3>'
 		} else {
-			html = '<h3>&#x1F62C ' + incorrect[ Math.floor(Math.random() * incorrect.length) ] + '</h3>'
+			html = '<h3>' + incorrect[ Math.floor(Math.random() * incorrect.length) ] + '</h3>'
 		}
 		document.getElementById('sotd-quiz').innerHTML = html
 	},

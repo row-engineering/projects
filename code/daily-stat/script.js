@@ -108,8 +108,8 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
     },
     outputResults: function outputResults(answer) {
       var html = '';
-      var correct = ['You got it right', 'Congrats! That\'s correct', 'That\'s the right answer!'];
-      var incorrect = ['So close!', 'Not the correct answer. Almost had it!', 'Better luck next time!'];
+      var correct = ['Well done! You’re a regular quizmaster.', 'That\'s right! Check out all these other amazing stats.', 'Nice one. Or as they say in Japan, よくがんばったね！'];
+      var incorrect = ['Almost. Check out the right answer below.', 'So close! You’ll get it next time.', '&#x1F629C Sorry! Try again next week.'];
 
       if (answer === 'c') {
         html = '<h3>&#x1F3C6 ' + correct[Math.floor(Math.random() * correct.length)] + '</h3>';
