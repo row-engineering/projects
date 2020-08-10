@@ -27,7 +27,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
     },
     tidyStats: function tidyStats(stats) {
       return stats.filter(function (stat) {
-        return stat.publish.toUpperCase() === 'Y' && stat.statistic !== '' && stat.description !== '' && stat.explanation !== '';
+        return stat.statistic !== '' && stat.description !== '' && stat.explanation !== '';
       });
     },
     init: function init() {

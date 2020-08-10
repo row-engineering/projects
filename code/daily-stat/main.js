@@ -25,7 +25,7 @@ import ajax from '../../shared/utils/ajax'
 
     tidyStats(stats) {
       return stats.filter(stat => {
-        return stat.publish.toUpperCase() === 'Y' && stat.statistic !== '' && stat.description !== '' && stat.explanation !== ''
+        return stat.statistic !== '' && stat.description !== '' && stat.explanation !== ''
       })
     },
 
