@@ -15,8 +15,14 @@
 
 			&__text {
 				margin-top: 20px;
+				padding-bottom: 30px;
 				border-bottom: 3px solid var(--bright);
-				&__section span { font-size: 1.8rem; }
+				&__section {
+					margin: 0;
+					span { font-size: 1.8rem; }
+				}
+				&__title { margin: 20px 0 0; }
+				&__dek { margin: 10px 0 0; }
 			}
 
 			&__image {
@@ -56,7 +62,7 @@
 				max-width: none;
 				width: calc(100vw - 40px);
 				margin: 0 20px;
-				padding-bottom: 15px;
+				padding-bottom: 5px;
 				border-bottom: 3px solid var(--bright);
 
 				&__text {
@@ -71,7 +77,6 @@
 					padding: 0;
 					border: 0;
 					&__section span { font-size: 2.4rem; }
-					&__title { margin-top: 20px; }
 				}
 
 				&__image {
