@@ -1,58 +1,58 @@
 @import '../../../themes/orbis/static-assets/scss/global/_variables.scss';
+@import '../../../themes/orbis/static-assets/scss/global/_helpers.scss';
 
 .article--classic {
-	&:not(.mast-ahoy) .masthead-content { border: none; }
-	
-	main {
-		padding-top: 0;
-		margin-top: 83px;
-	}
-	
+	--mast: var(--bright);
+
+	.masthead { visibility: hidden; }	// hide until style class is updated
+
+	main { padding-top: 0; }
+
 	.post {
 		&-header {
 			display: flex;
 			flex-direction: column-reverse;
-	
+
 			&__text {
 				margin-top: 20px;
 				border-bottom: 3px solid var(--bright);
 				&__section span { font-size: 1.8rem; }
 			}
-	
+
 			&__image {
 				display: none;
-	
+
 				&.image figcaption {
 					display: block;
 					text-align: right;
+					max-width: calc(100vw - 40px);
 					margin-top: 5px;
 				}
 			}
 		}
-	
+
 		&-subheader__meta { border-bottom: 0; }
-	
+
 		&-image-credit { display: none; }
-	
+
 		&-content > p:first-child {
 			font-family: $gtsectra;
 		}
-	
+
 		.qa-image img {
 			border-radius: 50%;
 			border: $default-border;
 			max-width: 120px;
 			margin-bottom: 20px;
 		}
-	
-		@media (min-width: $tablet) and (max-width: $desktop) {
-			&-header__text {
-				&__title { font-size: 3.6rem; }	
-				&__dek { font-size: 2.4rem; }
-			}
-		}
-	
-		@media (min-width: $tablet) {
+	}
+
+	@media (min-width: $tablet) {
+		main { padding-top: 20px; }
+
+		.masthead-content { border-bottom: $default-border; }
+
+		.post {
 			&-header {
 				flex-direction: row;
 				max-width: none;
@@ -60,28 +60,45 @@
 				margin: 0 20px;
 				padding-bottom: 15px;
 				border-bottom: 3px solid var(--bright);
-	
-				&__text,
-				&__image {
-					flex-basis: 50%;
-				}
-	
+
 				&__text {
+					flex-basis: calc(50% - 100px);
+					flex-grow: 1;
 					display: flex;
 					flex-direction: column;
 					justify-content: center;
 					height: calc(50vw - 20px);
-					margin: 0;
+					max-height: calc(100vh - var(--header-height-1) - 40px);
+					margin: 0 20px 0 0;
 					padding: 0;
 					border: 0;
 					&__section span { font-size: 2.4rem; }
 					&__title { margin-top: 20px; }
 				}
 
-				&__image figcaption { font-size: 1rem; }
+				&__image {
+					flex-basis: 50%;
+					flex-shrink: 1;
+					max-width: calc(100vh - var(--header-height-1) - 40px);
+					figcaption { font-size: 1rem; }
+				}
 			}
-	
+
 			&-content { margin-top: 0; }
 		}
+	}
+
+	@media (min-width: $tablet) and (max-width: $desktop) {
+		.post {
+			&-header__text {
+				&__section span { font-size: 1.8rem; }
+				&__title { font-size: 3.6rem; }
+				&__dek { font-size: 2.4rem; }
+			}
+		}
+	}
+
+	@media (min-width: $desktop) {
+		.post-header__text { margin: 0 40px 0 60px; }
 	}
 }

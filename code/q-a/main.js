@@ -5,6 +5,8 @@
 
 			if (!this.img) return
 
+			this.switchMasthead()
+
 			this.srcset = this.getImgSrcset()
 
 			this.amendImage()
@@ -14,6 +16,12 @@
 		getImg: function() {
 			const img = document.querySelector('.post-header__image img') || false
 			return img
+		},
+
+		switchMasthead: function() {
+			document.body.classList.remove('masthead-state-1')
+			document.body.classList.add('masthead-state-2')
+			document.querySelector('.masthead').style.visibility = 'visible'
 		},
 
 		getImgSrcset: function() {

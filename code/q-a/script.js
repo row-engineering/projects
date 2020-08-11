@@ -6,6 +6,7 @@
     init: function init() {
       this.img = this.getImg();
       if (!this.img) return;
+      this.switchMasthead();
       this.srcset = this.getImgSrcset();
       this.amendImage();
       this.amendReadingHeader();
@@ -13,6 +14,11 @@
     getImg: function getImg() {
       var img = document.querySelector('.post-header__image img') || false;
       return img;
+    },
+    switchMasthead: function switchMasthead() {
+      document.body.classList.remove('masthead-state-1');
+      document.body.classList.add('masthead-state-2');
+      document.querySelector('.masthead').style.visibility = 'visible';
     },
     getImgSrcset: function getImgSrcset() {
       var loaded = !!this.img.srcset;
