@@ -50,8 +50,6 @@
 	@media (min-width: $tablet) {
 		main { padding-top: 20px; }
 
-		.masthead-content { border-bottom: $default-border; }
-
 		.post {
 			&-header {
 				flex-direction: row;
