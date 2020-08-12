@@ -11,15 +11,18 @@ require("../../shared/utils/template");
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
 (function () {
   var SOTD = {
     init: function init() {
       this.callWhenReady('LazyLoad');
       this.container = document.getElementById('blue-sky');
       if (!this.container || !window._items) return;
+      this.updateMasthead();
       document.documentElement.scrollTop = 0;
       this.socialBtns = _social.default;
-      this.colors = this.shuffle(['#0043EF', '#0DCC6C', '#5FC9AF', '#A732D0', '#D231A0', '#EF7F31', '#D74E45']);
+      this.palettes = this.shuffle(['palette-10', 'palette-20', 'palette-30', 'palette-40', 'palette-50', 'palette-60', 'palette-70']);
       this.currentIdx = 0;
       this.loadScripts();
       this.setStats();
@@ -27,6 +30,11 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       this.insertHTML();
       this.saveSelectors();
       this.addEventListeners();
+    },
+    updateMasthead: function updateMasthead() {
+      document.body.classList.remove('masthead-state-1');
+      document.body.classList.add('masthead-state-2');
+      document.querySelector('.masthead').style.visibility = 'visible';
     },
     loadScripts: function loadScripts() {
       ['draggabilly/draggabilly.pkgd.min.js', 'modernizr/modernizr.custom.js'].forEach(function (s) {
@@ -111,6 +119,12 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
 
         _this.updateRelatedList(true);
       });
+      var explanations = this.container.querySelectorAll('.sotd-cards__card-expl span');
+      explanations.forEach(function (exp) {
+        return exp.addEventListener('click', function (e) {
+          return _this.toggleExpl(e.currentTarget);
+        });
+      });
     },
     updateStat: function updateStat() {
       var _this2 = this;
@@ -149,42 +163,39 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
         cards: []
       };
       first10.forEach(function (c, i) {
-        var color = _this3.colors[i % _this3.colors.length];
+        var palette = _this3.palettes[i % _this3.palettes.length];
         var isFirst = i === 0;
-        cardsData.cards.push(_this3.cardData(c, color, isFirst));
+        cardsData.cards.push(_this3.cardData(c, palette, isFirst));
       });
       return template(_template.default.stack, cardsData);
     },
-    cardData: function cardData(card, color, isFirst) {
-      var source = card['source-link'] || false;
+    cardData: function cardData(card, palette, isFirst) {
+      var _ref;
+
       var date = card.date || false;
-      var meta = this.getMetaHTML(source, date);
+      var source = this.getSourceHTML(card['source'], card['source-link']);
       var fontSize = card.statistic.length < 5 ? 'lg' : card.statistic.length < 10 ? 'md' : 'sm';
-      var colorStyle = "--bright:".concat(color, ";");
       var tags = card.tags.trim().length ? card.tags.split(',') : false;
       tags = tags ? tags.map(function (t) {
         return "#".concat(t);
       }).join(' ') : ''; // tag1,tag2 => #tag1 #tag2
 
-      return {
+      return _ref = {
         source: source,
         date: date,
-        meta: meta,
         tags: tags,
         fontSize: fontSize,
-        colorStyle: colorStyle,
+        palette: palette,
         isFirst: isFirst,
-        slug: card.slug,
-        statistic: card.statistic,
-        description: card.description,
-        explanation: card.explanation,
-        socialBtns: this.updateSocialLinks("".concat(card.statistic, " - ").concat(card.description))
-      };
+        slug: card.slug
+      }, _defineProperty(_ref, "date", card.date), _defineProperty(_ref, "statistic", card.statistic), _defineProperty(_ref, "description", card.description), _defineProperty(_ref, "explanation", card.explanation), _defineProperty(_ref, "socialBtns", this.updateSocialLinks("".concat(card.statistic, " - ").concat(card.description))), _ref;
     },
-    getMetaHTML: function getMetaHTML(source, date) {
-      if (source) source = "<a href=\"".concat(source, "\" target=\"_blank\">source</a>");
-      var meta = "(".concat(source ? date ? "".concat(source, " / ").concat(date) : source : date ? date : '', ")");
-      return meta;
+    getSourceHTML: function getSourceHTML(source, sourceLink) {
+      source = source || 'source';
+      return sourceLink ? "(<a href=\"".concat(sourceLink, "\" target=\"_blank\">").concat(source, "</a>)") : '';
+    },
+    toggleExpl: function toggleExpl(expl) {
+      expl.classList.contains('expanded') ? expl.classList.remove('expanded') : expl.classList.add('expanded');
     },
     updateSocialLinks: function updateSocialLinks(headline) {
       var link = location.href + '?utm-source=sharing';
@@ -230,15 +241,21 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
 
       var nextIdxUp = this.currentIdx + 9;
       var nextStatUp = nextIdxUp < this.stats.length ? this.stats[nextIdxUp] : this.stats[Math.abs(this.stats.length - nextIdxUp)];
-      var color = this.colors[this.currentIdx % this.colors.length];
-      var cardData = this.cardData(nextStatUp, color, false);
-      var newCard = template(_template.default.card, cardData);
+      var palette = this.palettes[this.currentIdx % this.palettes.length];
+      var cardData = this.cardData(nextStatUp, palette, false);
+      var newCardHTML = template(_template.default.card, cardData);
       setTimeout(function () {
-        _this5.prevCard[0].insertAdjacentHTML('afterend', newCard);
+        _this5.prevCard[0].insertAdjacentHTML('afterend', newCardHTML);
 
         _this5.stack.removeChild(_this5.prevCard[0]);
 
-        Sharing.customize(_this5.stack.querySelector("[data-slug=\"".concat(cardData.slug, "\"]")));
+        var newCard = _this5.stack.querySelector("[data-slug=\"".concat(cardData.slug, "\"]"));
+
+        var explanation = newCard.querySelector('.sotd-cards__card-expl span');
+        Sharing.customize(newCard);
+        explanation.addEventListener('click', function (e) {
+          return _this5.toggleExpl(e.currentTarget);
+        });
       }, 300);
     },
 
@@ -249,14 +266,14 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
 
       if (!this.tags) return '';
       var relatedStats = this.getRelatedForCard();
-      var colors = this.shuffle(this.colors);
+      var palettes = this.shuffle(this.palettes);
       var relatedData = {
         selectedTag: this.tag,
         tags: this.tags,
         stats: []
       };
       relatedStats.forEach(function (c, i) {
-        return relatedData.stats.push(_this6.relatedStatData(c, colors[i]));
+        return relatedData.stats.push(_this6.relatedStatData(c, palettes[i]));
       });
       return template(_template.default.related, relatedData);
     },
@@ -266,10 +283,10 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
 
       var dropdown = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
       var relatedStats = dropdown ? this.getRelatedForTag() : this.getRelatedForCard();
-      var colors = this.shuffle(this.colors);
+      var palettes = this.shuffle(this.palettes);
       var relatedHTML = '';
       relatedStats.forEach(function (c, i) {
-        var statData = _this7.relatedStatData(c, colors[i]);
+        var statData = _this7.relatedStatData(c, palettes[i]);
 
         relatedHTML += template(_template.default.relatedStat, statData);
       });
@@ -314,10 +331,10 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
 
       return related;
     },
-    relatedStatData: function relatedStatData(card, color) {
+    relatedStatData: function relatedStatData(card, palette) {
       var fontSize = card.statistic.length < 5 ? 'lg' : card.statistic.length < 10 ? 'md' : 'sm';
       return {
-        color: color,
+        palette: palette,
         fontSize: fontSize,
         date: card.date,
         slug: card.slug,
@@ -384,11 +401,11 @@ Templates.main = "\n\t<header class=\"sotd-header\"><h1>Stat of the Day</h1></he
 /********************************* STACK *********************************/
 
 Templates.stack = "\n\t<ul id=\"elasticstack\" class=\"elasticstack sotd-cards\">\n\t\t<%= for (var i = 0, l = this.cards.length; i < l; i++) { %>\n\t\t\t<% template(Templates.card, this.cards[i]) %>\n\t\t<%= } %>\n\t</ul>\n";
-Templates.card = "\n\t<%=\n\tvar cardClass = '';\n\tif (this.isFirst) {\n\t\tthis.colorStyle = '';\n\t\tcardClass = 'top-card';\n\t}\n\t%>\n\t<li class=\"sotd-cards__card <% cardClass %>\" style=\"<% this.colorStyle %>\" data-slug=\"<% this.slug %>\">\n\t\t<div class=\"sotd-cards__card-info\">\n\t\t\t<div class=\"sotd-cards__card-stat sotd-stat sotd-cards__card-stat--<% this.fontSize %>\"><% this.statistic %></div>\n\t\t\t<div class=\"sotd-cards__card-desc sotd-desc\"><% this.description %></div>\n\t\t\t<div class=\"sotd-cards__card-expl\"><% this.explanation %> <% this.meta %></div>\n\t\t</div>\n\t\t<div class=\"sotd-cards__card-footer\">\n\t\t\t<div class=\"sotd-cards__card-footer__social\">\n\t\t\t\t<%= for (var i = 0, l = this.socialBtns.length; i < l; i++) { %>\n\t\t\t\t\t<% template(Templates.socialBtn, this.socialBtns[i]) %>\n\t\t\t\t<%= } %>\n\t\t\t</div>\n\t\t\t<div class=\"sotd-cards__card-footer__tags\"><% this.tags %></div>\n\t\t</div>\n\t</li>\n";
+Templates.card = "\n\t<%= var cardClass = this.isFirst ? 'top-card' : this.palette; %>\n\t<li class=\"sotd-cards__card <% cardClass %>\" data-slug=\"<% this.slug %>\">\n\t\t<div class=\"sotd-cards__card-info\">\n\t\t\t<div class=\"sotd-cards__card-stat sotd-stat sotd-cards__card-stat--<% this.fontSize %>\"><% this.statistic %></div>\n\t\t\t<div class=\"sotd-cards__card-desc sotd-desc\"><% this.description %></div>\n\t\t\t<div class=\"sotd-cards__card-expl\"><span><% this.explanation %></span> <% this.source %></div>\n\t\t\t<div class=\"sotd-cards__card-date sotd-date meta\"><% this.date %></div>\n\t\t</div>\n\t\t<div class=\"sotd-cards__card-footer\">\n\t\t\t<div class=\"sotd-cards__card-footer__social\">\n\t\t\t\t<%= for (var i = 0, l = this.socialBtns.length; i < l; i++) { %>\n\t\t\t\t\t<% template(Templates.socialBtn, this.socialBtns[i]) %>\n\t\t\t\t<%= } %>\n\t\t\t</div>\n\t\t\t<div class=\"sotd-cards__card-footer__tags\"><% this.tags %></div>\n\t\t</div>\n\t</li>\n";
 /********************************* RELATED *********************************/
 
 Templates.related = "\n\t<div class=\"sotd-tagged\">\n\t\t<h4 class=\"sotd-tagged__header\">\n\t\t\tPrevious stats on\n\t\t\t<select class=\"sotd-tagged__header-dropdown\">\n\t\t\t\t<%= for (var i = 0, l = this.tags.length; i < l; i++) { %>\n\t\t\t\t\t<%= var selectedAttr = this.tags[i] === this.selectedTag ? 'selected' : ''; %>\n\t\t\t\t\t<option value=\"<% this.tags[i] %>\" <% selectedAttr %>><% this.tags[i] %></option>\n\t\t\t\t<%= } %>\n\t\t\t</select>\n\t\t</h4>\n\t\t<ul class=\"sotd-tagged__list\">\n\t\t\t<%= for (var i = 0, l = this.stats.length; i < l; i++) { %>\n\t\t\t\t<% template(Templates.relatedStat, this.stats[i]) %>\n\t\t\t<%= } %>\n\t\t</ul>\n\t</div>\n";
-Templates.relatedStat = "\n\t<a class=\"sotd-tagged__list-item\" style=\"--bright:<% this.color %>;\" href=\"/2020/stat-of-the-day/<% this.slug %>\">\n\t\t<div class=\"sotd-tagged__list-item__stat sotd-stat sotd-tagged__list-item__stat--<% this.fontSize %>\"><% this.statistic %></div>\n\t\t<div class=\"sotd-tagged__list-item__info\">\n\t\t\t<div class=\"sotd-tagged__list-item__desc sotd-desc\"><% this.description %></div>\n\t\t\t<div class=\"sotd-tagged__list-item__date meta\"><% this.date %></div>\n\t\t</div>\n\t</a>\n";
+Templates.relatedStat = "\n\t<a class=\"sotd-tagged__list-item <% this.palette %>\" href=\"/2020/stat-of-the-day/<% this.slug %>\">\n\t\t<div class=\"sotd-tagged__list-item__stat sotd-stat sotd-tagged__list-item__stat--<% this.fontSize %>\"><% this.statistic %></div>\n\t\t<div class=\"sotd-tagged__list-item__info\">\n\t\t\t<div class=\"sotd-tagged__list-item__desc sotd-desc\"><% this.description %></div>\n\t\t\t<div class=\"sotd-tagged__list-item__date sotd-date meta\"><% this.date %></div>\n\t\t</div>\n\t</a>\n";
 /********************************* SOCIAL *********************************/
 
 Templates.socialBtn = "\n  <a href=\"<% this.link %>\" title=\"Share on <% this.medium %>\" data-platform=\"<% this.medium %>\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"share-btns__btn share-icon share-icon--<% this.medium %>\">\n    <svg><use xlink:href=\"#<% this.medium %>\"></use></svg>\n  </a>\n";
@@ -568,9 +585,9 @@ function () {
     this.options = {
       // stackSize: how many cards to drag along, including the top one [1 - 4]
       stackSize: 3,
-      // distDragBack: if the user stops dragging the image in a area that does not exceed [distDragBack]px for either x or y then the image goes back to the stack
+      // distDragBack: if the user stops dragging the card in an area that does not exceed [distDragBack]px for either x or y then the card goes back to the stack
       distDragBack: 200,
-      // distDragMax: if the user drags the image in a area that exceeds [distDragMax]px for either x or y then the image moves away from the stack
+      // distDragMax: if the user drags the card in a area that exceeds [distDragMax]px for either x or y then the card moves away from the stack
       distDragMax: 450,
       // itemsClassName: optional className for selecting stack cards
       itemsClassName: false,
@@ -725,7 +742,7 @@ function () {
       classie.add(instance.element, 'prev-card'); // reorder stack
 
       this.current = this.current < this.itemsCount - 1 ? this.current + 1 : 0;
-      classie.add(this.firstItem(), 'top-card'); // move the next card into place at position #3
+      classie.add(this.firstItem(), 'top-card'); // move the next card into place
 
       var self = this;
       setTimeout(function () {

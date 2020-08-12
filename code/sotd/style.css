@@ -16,6 +16,31 @@
 /*--------------------------------------------------------------
 # Etc.
 --------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Images
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Text
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Article Layout
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Masthead
+--------------------------------------------------------------*/
+/*
+* Masthead State 1:
+* tagline, centered logo, hamburger icon
+* - used on homepage and top of article page
+*/
+/*
+* Masthead State 2:
+* left-aligned logo, no tagline, diacritic icon
+* - used on pages (static, search, author) and article reading state
+*/
+/*--------------------------------------------------------------
+# Etc
+--------------------------------------------------------------*/
 /* stylelint-disable declaration-no-important */
 .sotd-cards {
   position: relative;
@@ -73,8 +98,6 @@
       transform: rotate(1.5deg) !important; }
     .sotd-cards__card:nth-child(4n):not(.drag-along):not(.top-card) {
       transform: rotate(3deg) !important; }
-    .sotd-cards__card span {
-      display: block; }
     .sotd-cards__card-stat--sm {
       font-size: 4.5rem; }
     .sotd-cards__card-stat--md {
@@ -85,7 +108,10 @@
       font-size: 2rem;
       margin-bottom: 10px; }
     .sotd-cards__card-expl {
-      font-size: 1.4rem; }
+      font-size: 1.4rem;
+      font-style: italic; }
+      .sotd-cards__card-expl span:first-child {
+        font-style: normal; }
     .sotd-cards__card-footer {
       display: flex;
       flex-direction: column-reverse; }
@@ -97,19 +123,12 @@
         border-top: 1px solid #CACACA;
         border-bottom: 1px solid #CACACA; }
   .sotd-cards__next {
-    width: 100%;
-    height: 40px;
-    background-color: var(--bright);
-    color: white;
-    font-size: 1.8rem;
-    cursor: pointer; }
+    display: none; }
   @media (max-width: 350px) {
     .sotd-cards {
       height: calc(600px - 20vw); }
       .sotd-cards__card-desc {
-        font-size: 1.9rem; }
-      .sotd-cards__next {
-        display: none; } }
+        font-size: 1.9rem; } }
   @media (max-width: 400px) {
     .sotd-cards {
       height: calc(600px - 25vw); } }
@@ -152,8 +171,14 @@
             margin: 0;
             border: none; }
       .sotd-cards__next {
-        height: 60px;
-        font-size: 2rem; } }
+        display: block;
+        height: 50px;
+        width: 80%;
+        margin: 0 10%;
+        background-color: var(--bright);
+        color: white;
+        font-size: 1.6rem;
+        cursor: pointer; } }
 
 /* stylelint-enable */
 .sotd-tagged {
@@ -183,8 +208,6 @@
         display: block;
         font-style: normal;
         margin-top: 7px; }
-    .sotd-tagged__list-item__date {
-      margin-top: 10px; }
   @media (min-width: 768px) {
     .sotd-tagged__list-item {
       display: flex; }
@@ -195,6 +218,13 @@
 
 .post--blue-sky {
   padding: 20px; }
+
+.masthead {
+  --mast: var(--bright);
+  visibility: hidden; }
+
+.post-recirc {
+  display: none; }
 
 .sotd-header {
   margin-bottom: 20px; }
@@ -222,6 +252,9 @@
   line-height: 1.3;
   padding-bottom: 3px; }
 
+.sotd-date {
+  margin-top: 10px; }
+
 @media (min-width: 768px) {
   .post--blue-sky {
     padding-top: 40px; }
@@ -232,7 +265,7 @@
   .sotd-header {
     position: absolute;
     top: 90px;
-    left: calc((50vw - 475px)/2);
+    left: calc((50vw - 475px) / 2);
     width: 175px;
     margin: 0;
     transform: rotate(-7deg); } }
