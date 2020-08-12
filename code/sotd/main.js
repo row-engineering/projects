@@ -12,10 +12,11 @@ import '../../shared/utils/template'
       this.container = document.getElementById('blue-sky')
       if (!this.container || !window._items) return
 
+      this.updateMasthead()
       document.documentElement.scrollTop = 0
 
       this.socialBtns = social
-      this.colors = this.shuffle(['#0043EF', '#0DCC6C', '#5FC9AF', '#A732D0', '#D231A0', '#EF7F31', '#D74E45'])
+      this.palettes = this.shuffle(['palette-10', 'palette-20', 'palette-30', 'palette-40', 'palette-50', 'palette-60', 'palette-70'])
       this.currentIdx = 0
 
       this.loadScripts()
@@ -24,6 +25,12 @@ import '../../shared/utils/template'
       this.insertHTML()
       this.saveSelectors()
       this.addEventListeners()
+    },
+
+    updateMasthead() {
+      document.body.classList.remove('masthead-state-1')
+			document.body.classList.add('masthead-state-2')
+			document.querySelector('.masthead').style.visibility = 'visible'
     },
 
     loadScripts() {
@@ -100,6 +107,9 @@ import '../../shared/utils/template'
         this.tag = e.currentTarget.value
         this.updateRelatedList(true)
       })
+
+      const explanations = this.container.querySelectorAll('.sotd-cards__card-expl span')
+      explanations.forEach(exp => exp.addEventListener('click', (e) => this.toggleExpl(e.currentTarget)))
     },
 
     updateStat() {
@@ -136,20 +146,18 @@ import '../../shared/utils/template'
       const first10 = this.stats.slice(0, 10)
       const cardsData = { cards: [] }
       first10.forEach((c, i) => {
-        const color = this.colors[i % this.colors.length]
+        const palette = this.palettes[i % this.palettes.length]
         const isFirst = i === 0
-        cardsData.cards.push(this.cardData(c, color, isFirst))
+        cardsData.cards.push(this.cardData(c, palette, isFirst))
       })
 
       return template(Templates.stack, cardsData)
     },
 
-    cardData(card, color, isFirst) {
-      const source = card['source-link'] || false
+    cardData(card, palette, isFirst) {
       const date = card.date || false
-      const meta = this.getMetaHTML(source, date)
+      const source = this.getSourceHTML(card['source'], card['source-link'])
       const fontSize = card.statistic.length < 5 ? 'lg' : (card.statistic.length < 10 ? 'md' : 'sm')
-      const colorStyle = `--bright:${color};`
 
       let tags = card.tags.trim().length ? card.tags.split(',') : false
       tags = tags ? tags.map(t => { return `#${t}` }).join(' ') : ''  // tag1,tag2 => #tag1 #tag2
@@ -157,12 +165,12 @@ import '../../shared/utils/template'
       return {
         source,
         date,
-        meta,
         tags,
         fontSize,
-        colorStyle,
+        palette,
         isFirst,
         slug: card.slug,
+        date: card.date,
         statistic: card.statistic,
         description: card.description,
         explanation: card.explanation,
@@ -170,12 +178,13 @@ import '../../shared/utils/template'
       }
     },
 
-    getMetaHTML(source, date) {
-      if (source) source = `<a href="${source}" target="_blank">source</a>`
+    getSourceHTML(source, sourceLink) {
+      source = source || 'source'
+      return sourceLink ? `<a href="${sourceLink}" target="_blank">${source}</a>` : ''
+    },
 
-      const meta = `(${source ? ( date ? `${source} / ${date}` : source ) : ( date ? date : '' )})`
-
-      return meta
+    toggleExpl(expl) {
+      expl.classList.contains('expanded') ? expl.classList.remove('expanded') : expl.classList.add('expanded')
     },
 
     updateSocialLinks(headline) {
@@ -217,13 +226,17 @@ import '../../shared/utils/template'
     switchInNextCard() {
       const nextIdxUp = this.currentIdx + 9
       const nextStatUp = nextIdxUp < this.stats.length ? this.stats[nextIdxUp] : this.stats[ Math.abs(this.stats.length - (nextIdxUp)) ]
-      const color = this.colors[ this.currentIdx % this.colors.length ]
-      const cardData = this.cardData(nextStatUp, color, false)
-      const newCard = template(Templates.card, cardData)
+      const palette = this.palettes[ this.currentIdx % this.palettes.length ]
+      const cardData = this.cardData(nextStatUp, palette, false)
+      const newCardHTML = template(Templates.card, cardData)
       setTimeout(() => {
-        this.prevCard[0].insertAdjacentHTML('afterend', newCard)
+        this.prevCard[0].insertAdjacentHTML('afterend', newCardHTML)
         this.stack.removeChild(this.prevCard[0])
-        Sharing.customize( this.stack.querySelector(`[data-slug="${cardData.slug}"]`) )
+
+        const newCard = this.stack.querySelector(`[data-slug="${cardData.slug}"]`)
+        const explanation = newCard.querySelector('.sotd-cards__card-expl span')
+        Sharing.customize(newCard)
+        explanation.addEventListener('click', (e) => this.toggleExpl(e.currentTarget))
       }, 300)
     },
 
@@ -233,13 +246,13 @@ import '../../shared/utils/template'
       if (!this.tags) return ''
 
       const relatedStats = this.getRelatedForCard()
-      const colors = this.shuffle(this.colors)
+      const palettes = this.shuffle(this.palettes)
       const relatedData = {
         selectedTag: this.tag,
         tags: this.tags,
         stats: []
       }
-      relatedStats.forEach((c, i) => relatedData.stats.push(this.relatedStatData(c, colors[i])))
+      relatedStats.forEach((c, i) => relatedData.stats.push(this.relatedStatData(c, palettes[i])))
 
       return template(Templates.related, relatedData)
     },
@@ -247,11 +260,11 @@ import '../../shared/utils/template'
     // refresh the related tags when a card is flipped or a new tag is selected from the dropdown
     updateRelatedList(dropdown = false) {
       const relatedStats = dropdown ? this.getRelatedForTag() : this.getRelatedForCard()
-      const colors = this.shuffle(this.colors)
+      const palettes = this.shuffle(this.palettes)
 
       let relatedHTML = ''
       relatedStats.forEach((c, i) => {
-        const statData = this.relatedStatData(c, colors[i])
+        const statData = this.relatedStatData(c, palettes[i])
         relatedHTML += template(Templates.relatedStat, statData)
       })
 
@@ -297,11 +310,11 @@ import '../../shared/utils/template'
       return related
     },
 
-    relatedStatData(card, color) {
+    relatedStatData(card, palette) {
       const fontSize = card.statistic.length < 5 ? 'lg' : (card.statistic.length < 10 ? 'md' : 'sm')
 
       return {
-        color,
+        palette,
         fontSize,
         date: card.date,
         slug: card.slug,

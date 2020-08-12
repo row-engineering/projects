@@ -29,10 +29,12 @@ export default class ElastiStack {
 		this.options = {
 			// stackSize: how many cards to drag along, including the top one [1 - 4]
 			stackSize: 3,
-			// distDragBack: if the user stops dragging the image in a area that does not exceed [distDragBack]px for either x or y then the image goes back to the stack
-			distDragBack : 200,
-			// distDragMax: if the user drags the image in a area that exceeds [distDragMax]px for either x or y then the image moves away from the stack
-			distDragMax : 450,
+			// distDragBack: if the user stops dragging the card in an area that does not exceed [distDragBack]px for either x or y then the card goes back to the stack
+			distDragBackMobile : 50,
+			distDragBackDesktop : 200,
+			// distDragMax: if the user drags the card in a area that exceeds [distDragMax]px for either x or y then the card moves away from the stack
+			distDragMaxMobile : 100,
+			distDragMaxDesktop : 400,
 			// itemsClassName: optional className for selecting stack cards
 			itemsClassName : false,
 			// callback
@@ -52,6 +54,8 @@ export default class ElastiStack {
 	}
 
 	init() {
+		// set drag distances based on breakpoint
+		this.setDragDists()
 		// set browser support for transitions & 3D transform
 		this.setSupportVars();
 		// set initial styles
@@ -63,6 +67,12 @@ export default class ElastiStack {
 
 		// add to global namespace
 		window.ElastiStack = this;
+	}
+
+	setDragDists() {
+		var isMobile = window.matchMedia('(max-width: 768px)').matches
+		this.options.distDragBack = isMobile ? this.options.distDragBackMobile : this.options.distDragBackDesktop
+		this.options.distDragMax = isMobile ? this.options.distDragMaxMobile : this.options.distDragMaxDesktop
 	}
 
 	setSupportVars() {
@@ -173,7 +183,7 @@ export default class ElastiStack {
 		this.current = this.current < this.itemsCount - 1 ? this.current + 1 : 0;
 		classie.add( this.firstItem(), 'top-card' );
 
-		// move the next card into place at position #3
+		// move the next card into place
 		var self = this
 		setTimeout( function() {
 			classie.add( self.lastItem(), 'animate' );

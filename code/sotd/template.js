@@ -22,18 +22,16 @@ Templates.stack = `
 `
 
 Templates.card = `
-	<%=
-	var cardClass = '';
-	if (this.isFirst) {
-		this.colorStyle = '';
-		cardClass = 'top-card';
-	}
-	%>
-	<li class="sotd-cards__card <% cardClass %>" style="<% this.colorStyle %>" data-slug="<% this.slug %>">
+	<%= var cardClass = this.isFirst ? 'top-card' : this.palette; %>
+	<li class="sotd-cards__card <% cardClass %>" data-slug="<% this.slug %>">
 		<div class="sotd-cards__card-info">
 			<div class="sotd-cards__card-stat sotd-stat sotd-cards__card-stat--<% this.fontSize %>"><% this.statistic %></div>
 			<div class="sotd-cards__card-desc sotd-desc"><% this.description %></div>
-			<div class="sotd-cards__card-expl"><% this.explanation %> <% this.meta %></div>
+			<div class="sotd-cards__card-expl">
+				<span class="expl-text"><% this.explanation %></span> 
+				<span class="expl-src"><% this.source %></span>
+			</div>
+			<div class="sotd-cards__card-date sotd-date meta"><% this.date %></div>
 		</div>
 		<div class="sotd-cards__card-footer">
 			<div class="sotd-cards__card-footer__social">
@@ -67,11 +65,11 @@ Templates.related = `
 `
 
 Templates.relatedStat = `
-	<a class="sotd-tagged__list-item" style="--bright:<% this.color %>;" href="/2020/stat-of-the-day/<% this.slug %>">
+	<a class="sotd-tagged__list-item <% this.palette %>" href="/2020/stat-of-the-day/<% this.slug %>">
 		<div class="sotd-tagged__list-item__stat sotd-stat sotd-tagged__list-item__stat--<% this.fontSize %>"><% this.statistic %></div>
 		<div class="sotd-tagged__list-item__info">
 			<div class="sotd-tagged__list-item__desc sotd-desc"><% this.description %></div>
-			<div class="sotd-tagged__list-item__date meta"><% this.date %></div>
+			<div class="sotd-tagged__list-item__date sotd-date meta"><% this.date %></div>
 		</div>
 	</a>
 `
