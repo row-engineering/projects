@@ -192,7 +192,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     getSourceHTML: function getSourceHTML(source, sourceLink) {
       source = source || 'source';
-      return sourceLink ? "(<a href=\"".concat(sourceLink, "\" target=\"_blank\">").concat(source, "</a>)") : '';
+      return sourceLink ? "<a href=\"".concat(sourceLink, "\" target=\"_blank\">").concat(source, "</a>") : '';
     },
     toggleExpl: function toggleExpl(expl) {
       expl.classList.contains('expanded') ? expl.classList.remove('expanded') : expl.classList.add('expanded');
@@ -401,7 +401,7 @@ Templates.main = "\n\t<header class=\"sotd-header\"><h1>Stat of the Day</h1></he
 /********************************* STACK *********************************/
 
 Templates.stack = "\n\t<ul id=\"elasticstack\" class=\"elasticstack sotd-cards\">\n\t\t<%= for (var i = 0, l = this.cards.length; i < l; i++) { %>\n\t\t\t<% template(Templates.card, this.cards[i]) %>\n\t\t<%= } %>\n\t</ul>\n";
-Templates.card = "\n\t<%= var cardClass = this.isFirst ? 'top-card' : this.palette; %>\n\t<li class=\"sotd-cards__card <% cardClass %>\" data-slug=\"<% this.slug %>\">\n\t\t<div class=\"sotd-cards__card-info\">\n\t\t\t<div class=\"sotd-cards__card-stat sotd-stat sotd-cards__card-stat--<% this.fontSize %>\"><% this.statistic %></div>\n\t\t\t<div class=\"sotd-cards__card-desc sotd-desc\"><% this.description %></div>\n\t\t\t<div class=\"sotd-cards__card-expl\"><span><% this.explanation %></span> <% this.source %></div>\n\t\t\t<div class=\"sotd-cards__card-date sotd-date meta\"><% this.date %></div>\n\t\t</div>\n\t\t<div class=\"sotd-cards__card-footer\">\n\t\t\t<div class=\"sotd-cards__card-footer__social\">\n\t\t\t\t<%= for (var i = 0, l = this.socialBtns.length; i < l; i++) { %>\n\t\t\t\t\t<% template(Templates.socialBtn, this.socialBtns[i]) %>\n\t\t\t\t<%= } %>\n\t\t\t</div>\n\t\t\t<div class=\"sotd-cards__card-footer__tags\"><% this.tags %></div>\n\t\t</div>\n\t</li>\n";
+Templates.card = "\n\t<%= var cardClass = this.isFirst ? 'top-card' : this.palette; %>\n\t<li class=\"sotd-cards__card <% cardClass %>\" data-slug=\"<% this.slug %>\">\n\t\t<div class=\"sotd-cards__card-info\">\n\t\t\t<div class=\"sotd-cards__card-stat sotd-stat sotd-cards__card-stat--<% this.fontSize %>\"><% this.statistic %></div>\n\t\t\t<div class=\"sotd-cards__card-desc sotd-desc\"><% this.description %></div>\n\t\t\t<div class=\"sotd-cards__card-expl\">\n\t\t\t\t<span class=\"expl-text\"><% this.explanation %></span> \n\t\t\t\t<span class=\"expl-src\"><% this.source %></span>\n\t\t\t</div>\n\t\t\t<div class=\"sotd-cards__card-date sotd-date meta\"><% this.date %></div>\n\t\t</div>\n\t\t<div class=\"sotd-cards__card-footer\">\n\t\t\t<div class=\"sotd-cards__card-footer__social\">\n\t\t\t\t<%= for (var i = 0, l = this.socialBtns.length; i < l; i++) { %>\n\t\t\t\t\t<% template(Templates.socialBtn, this.socialBtns[i]) %>\n\t\t\t\t<%= } %>\n\t\t\t</div>\n\t\t\t<div class=\"sotd-cards__card-footer__tags\"><% this.tags %></div>\n\t\t</div>\n\t</li>\n";
 /********************************* RELATED *********************************/
 
 Templates.related = "\n\t<div class=\"sotd-tagged\">\n\t\t<h4 class=\"sotd-tagged__header\">\n\t\t\tPrevious stats on\n\t\t\t<select class=\"sotd-tagged__header-dropdown\">\n\t\t\t\t<%= for (var i = 0, l = this.tags.length; i < l; i++) { %>\n\t\t\t\t\t<%= var selectedAttr = this.tags[i] === this.selectedTag ? 'selected' : ''; %>\n\t\t\t\t\t<option value=\"<% this.tags[i] %>\" <% selectedAttr %>><% this.tags[i] %></option>\n\t\t\t\t<%= } %>\n\t\t\t</select>\n\t\t</h4>\n\t\t<ul class=\"sotd-tagged__list\">\n\t\t\t<%= for (var i = 0, l = this.stats.length; i < l; i++) { %>\n\t\t\t\t<% template(Templates.relatedStat, this.stats[i]) %>\n\t\t\t<%= } %>\n\t\t</ul>\n\t</div>\n";
@@ -586,9 +586,11 @@ function () {
       // stackSize: how many cards to drag along, including the top one [1 - 4]
       stackSize: 3,
       // distDragBack: if the user stops dragging the card in an area that does not exceed [distDragBack]px for either x or y then the card goes back to the stack
-      distDragBack: 200,
+      distDragBackMobile: 50,
+      distDragBackDesktop: 200,
       // distDragMax: if the user drags the card in a area that exceeds [distDragMax]px for either x or y then the card moves away from the stack
-      distDragMax: 450,
+      distDragMaxMobile: 100,
+      distDragMaxDesktop: 400,
       // itemsClassName: optional className for selecting stack cards
       itemsClassName: false,
       // callback
@@ -612,7 +614,9 @@ function () {
   _createClass(ElastiStack, [{
     key: "init",
     value: function init() {
-      // set browser support for transitions & 3D transform
+      // set drag distances based on breakpoint
+      this.setDragDists(); // set browser support for transitions & 3D transform
+
       this.setSupportVars(); // set initial styles
 
       this.setStackStyle(); // add dragging capability
@@ -622,6 +626,13 @@ function () {
       this.initEvents(); // add to global namespace
 
       window.ElastiStack = this;
+    }
+  }, {
+    key: "setDragDists",
+    value: function setDragDists() {
+      var isMobile = window.matchMedia('(max-width: 768px)').matches;
+      this.options.distDragBack = isMobile ? this.options.distDragBackMobile : this.options.distDragBackDesktop;
+      this.options.distDragMax = isMobile ? this.options.distDragMaxMobile : this.options.distDragMaxDesktop;
     }
   }, {
     key: "setSupportVars",

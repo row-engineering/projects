@@ -3,7 +3,8 @@
 .sotd-cards {
 	position: relative;
 	width: 100%;
-	height: calc(600px - 30vw); // height will decrease as width increases
+	height: calc(100vh - 150px);
+	max-height: 450px;
 	margin: 0 auto 20px;
 	perspective: 1000px;
 	perspective-origin: 50% 150%;
@@ -61,7 +62,11 @@
 		&-expl {
 			font-size: 1.4rem;
 			font-style: italic;
-			span:first-child { font-style: normal; }
+			.expl-text {
+				@include overflow-line-ellipsis(4);
+				font-style: normal;
+				&.expanded { display: block; }
+			}
 		}
 
 		&-footer {
@@ -84,12 +89,14 @@
 	}
 
   @media (max-width: 350px) {
-		height: calc(600px - 20vw);
-		&__card-desc { font-size: 1.9rem; }
-	}
-	
-	@media (max-width: 400px) {
-		height: calc(600px - 25vw);
+		&__card {
+			&-stat {
+				&--sm { font-size: 3.2rem; }
+				&--md { font-size: 4rem; }
+				&--lg { font-size: 6rem; }
+			}
+			&-desc { font-size: 1.6rem; }
+		}
 	}
 
   @media (min-width: $tablet) {
@@ -118,6 +125,7 @@
 
 			&-expl {
 				font-size: 1.6rem;
+				.expl-text { @include overflow-line-ellipsis(5); }
 			}
 
 			&-footer {

@@ -107,6 +107,9 @@ import '../../shared/utils/template'
         this.tag = e.currentTarget.value
         this.updateRelatedList(true)
       })
+
+      const explanations = this.container.querySelectorAll('.sotd-cards__card-expl span')
+      explanations.forEach(exp => exp.addEventListener('click', (e) => this.toggleExpl(e.currentTarget)))
     },
 
     updateStat() {
@@ -177,12 +180,11 @@ import '../../shared/utils/template'
 
     getSourceHTML(source, sourceLink) {
       source = source || 'source'
-      return sourceLink ? `(<a href="${sourceLink}" target="_blank">${source}</a>)` : ''
+      return sourceLink ? `<a href="${sourceLink}" target="_blank">${source}</a>` : ''
     },
 
-      const meta = `(${source ? ( date ? `${source} / ${date}` : source ) : ( date ? date : '' )})`
-
-      return meta
+    toggleExpl(expl) {
+      expl.classList.contains('expanded') ? expl.classList.remove('expanded') : expl.classList.add('expanded')
     },
 
     updateSocialLinks(headline) {
@@ -226,13 +228,15 @@ import '../../shared/utils/template'
       const nextStatUp = nextIdxUp < this.stats.length ? this.stats[nextIdxUp] : this.stats[ Math.abs(this.stats.length - (nextIdxUp)) ]
       const palette = this.palettes[ this.currentIdx % this.palettes.length ]
       const cardData = this.cardData(nextStatUp, palette, false)
-      const color = this.colors[ this.currentIdx % this.colors.length ]
-      const cardData = this.cardData(nextStatUp, color, false)
-      const newCard = template(Templates.card, cardData)
+      const newCardHTML = template(Templates.card, cardData)
       setTimeout(() => {
-        this.prevCard[0].insertAdjacentHTML('afterend', newCard)
+        this.prevCard[0].insertAdjacentHTML('afterend', newCardHTML)
         this.stack.removeChild(this.prevCard[0])
-        Sharing.customize( this.stack.querySelector(`[data-slug="${cardData.slug}"]`) )
+
+        const newCard = this.stack.querySelector(`[data-slug="${cardData.slug}"]`)
+        const explanation = newCard.querySelector('.sotd-cards__card-expl span')
+        Sharing.customize(newCard)
+        explanation.addEventListener('click', (e) => this.toggleExpl(e.currentTarget))
       }, 300)
     },
 
