@@ -143,7 +143,7 @@
   @media (min-width: 768px) {
     .sotd-cards {
       width: 500px;
-      height: 500px;
+      max-height: 500px;
       margin-bottom: 75px; }
       .sotd-cards__card {
         padding-bottom: 25px; }

@@ -29,11 +29,11 @@ export default class ElastiStack {
 		this.options = {
 			// stackSize: how many cards to drag along, including the top one [1 - 4]
 			stackSize: 3,
-			// distDragBack: if the user stops dragging the card in an area that does not exceed [distDragBack]px for either x or y then the card goes back to the stack
-			distDragBackMobile : 50,
+			// distDragBack: [distDragBack]px dragging distance required for the card to move away when you let go (instead of returning to stack)
+			distDragBackMobile : 100,
 			distDragBackDesktop : 200,
-			// distDragMax: if the user drags the card in a area that exceeds [distDragMax]px for either x or y then the card moves away from the stack
-			distDragMaxMobile : 100,
+			// distDragMax: [distDragMax]px dragging distance required for the card to move away automatically
+			distDragMaxMobile : 200,
 			distDragMaxDesktop : 400,
 			// itemsClassName: optional className for selecting stack cards
 			itemsClassName : false,
@@ -85,14 +85,14 @@ export default class ElastiStack {
 		}
 		this.transEndEventName = transEndEventNames[ Modernizr.prefixed( 'transition' ) ];
 		this.supportTransitions = Modernizr.csstransitions;
-		this.is3d = !!getStyleProperty( 'perspective' );
+		this.is3d = !!Modernizr.csstransforms3d;
 	}
 
 	initEvents() {
 		var self = this;
-		this.draggie.on( 'dragStart', function( i, e, p ) { self.onDragStart( i, e, p ); } );
-		this.draggie.on( 'dragMove', function( i, e, p ) { self.onDragMove( i, e, p ); } );
-		this.draggie.on( 'dragEnd', function( i, e, p ) { self.onDragEnd( i, e, p ); } );
+		this.draggie.on( 'dragStart', function( e, p ) { self.onDragStart( e, p, this ); } );
+		this.draggie.on( 'dragMove', function( e, p ) { self.onDragMove( e, p, this ); } );
+		this.draggie.on( 'dragEnd', function( e, p ) { self.onDragEnd( e, p, this ); } );
 	}
 
 	setStackStyle() {
@@ -131,7 +131,7 @@ export default class ElastiStack {
 		this.disableDragg();
 
 		// add class "animate"
-		classie.add( instance.element, 'animate' );
+		instance.element.classList.add( 'animate' );
 
 		// calculate how much to translate in the x and y axis
 		var tVal = this.getTranslateVal( instance );
@@ -176,17 +176,17 @@ export default class ElastiStack {
 		this.removeClasses( [instance.element, item2, item3, item4], ['drag-along', 'move-back'] );
 
 		// update 'previous card' class
-		classie.remove( this.prevItem(), 'prev-card' )
-		classie.add( instance.element, 'prev-card' );
+		this.prevItem().classList.remove( 'prev-card' )
+		instance.element.classList.add( 'prev-card' );
 
 		// reorder stack
 		this.current = this.current < this.itemsCount - 1 ? this.current + 1 : 0;
-		classie.add( this.firstItem(), 'top-card' );
+		this.firstItem().classList.add( 'top-card' );
 
 		// move the next card into place
 		var self = this
 		setTimeout( function() {
-			classie.add( self.lastItem(), 'animate' );
+			self.lastItem().classList.add( 'animate' );
 			self.setStackStyle();
 		}, 25 );
 
@@ -198,13 +198,13 @@ export default class ElastiStack {
 		this.options.onUpdateStack( this.firstItem() );
 	}
 
-	onDragStart( instance, event, pointer ) {
+	onDragStart( event, pointer, instance ) {
 		// remove transition classes if any
 		var item2 = this.getItem(2), item3 = this.getItem(3), item4 = this.getItem(4);
 		this.removeClasses( [instance.element, item2, item3, item4], ['move-back', 'animate'] );
 	}
 
-	onDragMove( instance, event, pointer ) {
+	onDragMove( event, pointer, instance ) {
 		if ( this.outOfBounds( instance ) ) {
 			this.moveAway( instance );
 		} else {
@@ -228,7 +228,7 @@ export default class ElastiStack {
 		}
 	}
 
-	onDragEnd( instance, event, pointer ) {
+	onDragEnd( event, pointer, instance ) {
 		if ( this.outOfBounds( instance ) ) return;
 		this.outOfSight(instance) ? this.moveAway( instance ) : this.moveBack( instance );
 	}
@@ -237,7 +237,7 @@ export default class ElastiStack {
 		for ( var i = 0, l = els.length; i < l; i++ ) {
 			for ( var i2 = 0, l2 = classes.length; i2 < l2; i2++ ) {
 				if ( els[i] ) {
-					classie.add( els[i], classes[i2] );
+					els[i].classList.add( classes[i2] );
 				}
 			}
 		}
@@ -247,7 +247,7 @@ export default class ElastiStack {
 		for ( var i = 0, l = els.length; i < l; i++ ) {
 			for ( var i2 = 0, l2 = classes.length; i2 < l2; i2++ ) {
 				if ( els[i] ) {
-					classie.remove( els[i], classes[i2] );
+					els[i].classList.remove( classes[i2] );
 				}
 			}
 		}
