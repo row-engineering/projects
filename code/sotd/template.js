@@ -27,11 +27,11 @@ Templates.card = `
 		<div class="sotd-cards__card-info">
 			<div class="sotd-cards__card-stat sotd-stat sotd-cards__card-stat--<% this.fontSize %>"><% this.statistic %></div>
 			<div class="sotd-cards__card-desc sotd-desc"><% this.description %></div>
-			<div class="sotd-cards__card-expl">
-				<span class="expl-text"><% this.explanation %></span> 
-				<span class="expl-src"><% this.source %></span>
+			<div class="sotd-cards__card-expl"><% this.explanation %></div> 
+			<div class="sotd-cards__card-meta">
+				<span class="sotd-date meta"><% this.date %></span>
+				<span class="sotd-src"><% this.source %></span>
 			</div>
-			<div class="sotd-cards__card-date sotd-date meta"><% this.date %></div>
 		</div>
 		<div class="sotd-cards__card-footer">
 			<div class="sotd-cards__card-footer__social">

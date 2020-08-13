@@ -119,7 +119,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
         _this.updateRelatedList(true);
       });
-      var explanations = this.container.querySelectorAll('.sotd-cards__card-expl span');
+      var explanations = this.container.querySelectorAll('.sotd-cards__card-expl');
       explanations.forEach(function (exp) {
         return exp.addEventListener('click', function (e) {
           return _this.toggleExpl(e.currentTarget);
@@ -192,7 +192,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     getSourceHTML: function getSourceHTML(source, sourceLink) {
       source = source || 'source';
-      return sourceLink ? "<a href=\"".concat(sourceLink, "\" target=\"_blank\">").concat(source, "</a>") : '';
+      return sourceLink ? "<a href=\"".concat(sourceLink, "\" target=\"_blank\" rel=\"noopener noreferrer\">").concat(source, "</a>") : '';
     },
     toggleExpl: function toggleExpl(expl) {
       expl.classList.contains('expanded') ? expl.classList.remove('expanded') : expl.classList.add('expanded');
@@ -251,7 +251,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
         var newCard = _this5.stack.querySelector("[data-slug=\"".concat(cardData.slug, "\"]"));
 
-        var explanation = newCard.querySelector('.sotd-cards__card-expl span');
+        var explanation = newCard.querySelector('.sotd-cards__card-expl');
         Sharing.customize(newCard);
         explanation.addEventListener('click', function (e) {
           return _this5.toggleExpl(e.currentTarget);
@@ -401,7 +401,7 @@ Templates.main = "\n\t<header class=\"sotd-header\"><h1>Stat of the Day</h1></he
 /********************************* STACK *********************************/
 
 Templates.stack = "\n\t<ul id=\"elasticstack\" class=\"elasticstack sotd-cards\">\n\t\t<%= for (var i = 0, l = this.cards.length; i < l; i++) { %>\n\t\t\t<% template(Templates.card, this.cards[i]) %>\n\t\t<%= } %>\n\t</ul>\n";
-Templates.card = "\n\t<%= var cardClass = this.isFirst ? 'top-card' : this.palette; %>\n\t<li class=\"sotd-cards__card <% cardClass %>\" data-slug=\"<% this.slug %>\">\n\t\t<div class=\"sotd-cards__card-info\">\n\t\t\t<div class=\"sotd-cards__card-stat sotd-stat sotd-cards__card-stat--<% this.fontSize %>\"><% this.statistic %></div>\n\t\t\t<div class=\"sotd-cards__card-desc sotd-desc\"><% this.description %></div>\n\t\t\t<div class=\"sotd-cards__card-expl\">\n\t\t\t\t<span class=\"expl-text\"><% this.explanation %></span> \n\t\t\t\t<span class=\"expl-src\"><% this.source %></span>\n\t\t\t</div>\n\t\t\t<div class=\"sotd-cards__card-date sotd-date meta\"><% this.date %></div>\n\t\t</div>\n\t\t<div class=\"sotd-cards__card-footer\">\n\t\t\t<div class=\"sotd-cards__card-footer__social\">\n\t\t\t\t<%= for (var i = 0, l = this.socialBtns.length; i < l; i++) { %>\n\t\t\t\t\t<% template(Templates.socialBtn, this.socialBtns[i]) %>\n\t\t\t\t<%= } %>\n\t\t\t</div>\n\t\t\t<div class=\"sotd-cards__card-footer__tags\"><% this.tags %></div>\n\t\t</div>\n\t</li>\n";
+Templates.card = "\n\t<%= var cardClass = this.isFirst ? 'top-card' : this.palette; %>\n\t<li class=\"sotd-cards__card <% cardClass %>\" data-slug=\"<% this.slug %>\">\n\t\t<div class=\"sotd-cards__card-info\">\n\t\t\t<div class=\"sotd-cards__card-stat sotd-stat sotd-cards__card-stat--<% this.fontSize %>\"><% this.statistic %></div>\n\t\t\t<div class=\"sotd-cards__card-desc sotd-desc\"><% this.description %></div>\n\t\t\t<div class=\"sotd-cards__card-expl\"><% this.explanation %></div> \n\t\t\t<div class=\"sotd-cards__card-meta\">\n\t\t\t\t<span class=\"sotd-date meta\"><% this.date %></span>\n\t\t\t\t<span class=\"sotd-src\"><% this.source %></span>\n\t\t\t</div>\n\t\t</div>\n\t\t<div class=\"sotd-cards__card-footer\">\n\t\t\t<div class=\"sotd-cards__card-footer__social\">\n\t\t\t\t<%= for (var i = 0, l = this.socialBtns.length; i < l; i++) { %>\n\t\t\t\t\t<% template(Templates.socialBtn, this.socialBtns[i]) %>\n\t\t\t\t<%= } %>\n\t\t\t</div>\n\t\t\t<div class=\"sotd-cards__card-footer__tags\"><% this.tags %></div>\n\t\t</div>\n\t</li>\n";
 /********************************* RELATED *********************************/
 
 Templates.related = "\n\t<div class=\"sotd-tagged\">\n\t\t<h4 class=\"sotd-tagged__header\">\n\t\t\tPrevious stats on\n\t\t\t<select class=\"sotd-tagged__header-dropdown\">\n\t\t\t\t<%= for (var i = 0, l = this.tags.length; i < l; i++) { %>\n\t\t\t\t\t<%= var selectedAttr = this.tags[i] === this.selectedTag ? 'selected' : ''; %>\n\t\t\t\t\t<option value=\"<% this.tags[i] %>\" <% selectedAttr %>><% this.tags[i] %></option>\n\t\t\t\t<%= } %>\n\t\t\t</select>\n\t\t</h4>\n\t\t<ul class=\"sotd-tagged__list\">\n\t\t\t<%= for (var i = 0, l = this.stats.length; i < l; i++) { %>\n\t\t\t\t<% template(Templates.relatedStat, this.stats[i]) %>\n\t\t\t<%= } %>\n\t\t</ul>\n\t</div>\n";
