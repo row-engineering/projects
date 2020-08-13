@@ -108,7 +108,7 @@ import '../../shared/utils/template'
         this.updateRelatedList(true)
       })
 
-      const explanations = this.container.querySelectorAll('.sotd-cards__card-expl span')
+      const explanations = this.container.querySelectorAll('.sotd-cards__card-expl')
       explanations.forEach(exp => exp.addEventListener('click', (e) => this.toggleExpl(e.currentTarget)))
     },
 
@@ -180,7 +180,7 @@ import '../../shared/utils/template'
 
     getSourceHTML(source, sourceLink) {
       source = source || 'source'
-      return sourceLink ? `<a href="${sourceLink}" target="_blank">${source}</a>` : ''
+      return sourceLink ? `<a href="${sourceLink}" target="_blank" rel="noopener noreferrer">${source}</a>` : ''
     },
 
     toggleExpl(expl) {
@@ -234,7 +234,7 @@ import '../../shared/utils/template'
         this.stack.removeChild(this.prevCard[0])
 
         const newCard = this.stack.querySelector(`[data-slug="${cardData.slug}"]`)
-        const explanation = newCard.querySelector('.sotd-cards__card-expl span')
+        const explanation = newCard.querySelector('.sotd-cards__card-expl')
         Sharing.customize(newCard)
         explanation.addEventListener('click', (e) => this.toggleExpl(e.currentTarget))
       }, 300)
