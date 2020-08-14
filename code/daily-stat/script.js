@@ -118,6 +118,9 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       }
 
       document.getElementById('sotd-quiz').innerHTML = html;
+      setTimeout(function () {
+        document.getElementById('sotd-quiz').scrollIntoView();
+      }, 498);
     },
     getUrlVars: function getUrlVars() {
       var vars = {};

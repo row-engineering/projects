@@ -147,6 +147,10 @@ import ajax from '../../shared/utils/ajax'
 			html = '<h3>' + incorrect[ Math.floor(Math.random() * incorrect.length) ] + '</h3>'
 		}
 		document.getElementById('sotd-quiz').innerHTML = html
+
+		setTimeout(function(){
+			document.getElementById('sotd-quiz').scrollIntoView();
+		}, 498)
 	},
 
 	getUrlVars () {
