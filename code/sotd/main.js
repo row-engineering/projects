@@ -174,7 +174,7 @@ import '../../shared/utils/template'
         statistic: card.statistic,
         description: card.description,
         explanation: card.explanation,
-        socialBtns: this.updateSocialLinks(`${card.statistic} - ${card.description}`)
+        socialBtns: this.updateSocialLinks(card.slug, `${card.statistic} - ${card.description}`)
       }
     },
 
@@ -187,8 +187,8 @@ import '../../shared/utils/template'
       expl.classList.contains('expanded') ? expl.classList.remove('expanded') : expl.classList.add('expanded')
     },
 
-    updateSocialLinks(headline) {
-      const link = location.href + '?utm-source=sharing'
+    updateSocialLinks(slug, headline) {
+      const link = `${location.origin}/2020/stat-of-the-day/${slug}?utm-source=sharing`
       const linkEncoded = encodeURIComponent(link)
       const headEncoded = encodeURIComponent(headline)
       const social = []

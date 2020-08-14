@@ -188,7 +188,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         palette: palette,
         isFirst: isFirst,
         slug: card.slug
-      }, _defineProperty(_ref, "date", card.date), _defineProperty(_ref, "statistic", card.statistic), _defineProperty(_ref, "description", card.description), _defineProperty(_ref, "explanation", card.explanation), _defineProperty(_ref, "socialBtns", this.updateSocialLinks("".concat(card.statistic, " - ").concat(card.description))), _ref;
+      }, _defineProperty(_ref, "date", card.date), _defineProperty(_ref, "statistic", card.statistic), _defineProperty(_ref, "description", card.description), _defineProperty(_ref, "explanation", card.explanation), _defineProperty(_ref, "socialBtns", this.updateSocialLinks(card.slug, "".concat(card.statistic, " - ").concat(card.description))), _ref;
     },
     getSourceHTML: function getSourceHTML(source, sourceLink) {
       source = source || 'source';
@@ -197,8 +197,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     toggleExpl: function toggleExpl(expl) {
       expl.classList.contains('expanded') ? expl.classList.remove('expanded') : expl.classList.add('expanded');
     },
-    updateSocialLinks: function updateSocialLinks(headline) {
-      var link = location.href + '?utm-source=sharing';
+    updateSocialLinks: function updateSocialLinks(slug, headline) {
+      var link = "".concat(location.origin, "/2020/stat-of-the-day/").concat(slug, "?utm-source=sharing");
       var linkEncoded = encodeURIComponent(link);
       var headEncoded = encodeURIComponent(headline);
       var social = [];
@@ -688,9 +688,9 @@ function () {
     value: function moveBack(instance) {
       var item2 = this.getItem(2),
           item3 = this.getItem(3),
-          item4 = this.getItem(4);
-      this.addClasses([instance.element, item2, item3, item4], ['move-back', 'animate']);
-      this.removeClasses([instance.element, item2, item3, item4], ['drag-along']);
+          item4 = this.getItem(4); // this.addClasses( [instance.element, item2, item3, item4], ['move-back', 'animate'] );
+      // this.removeClasses( [instance.element, item2, item3, item4], ['drag-along'] );
+
       this.setTranslateVal(instance.element, 0, 0, 0);
       instance.element.style.left = '0px';
       instance.element.style.top = '0px';
