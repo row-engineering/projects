@@ -60,13 +60,15 @@ import '../../shared/utils/template'
       const theSlug = pathParts[pathParts.length - 1]
       const isLanding = theSlug === 'stat-of-the-day'
 
-      let stats = Object.values(window._items)
+      let stats = Object.keys(window._items).map(key => { return window._items[key] });
       if (!isLanding) {
         const currentStat = window._items[theSlug]
         if (currentStat) {
           stats = [currentStat]
           delete window._items[theSlug]
-          stats = stats.concat(this.shuffle(Object.values(window._items)))
+          
+          const restOfStats = Object.keys(window._items).map(key => { return window._items[key] });
+          stats = stats.concat(this.shuffle(restOfStats))
         }
       }
       stats = this.tidyStats(stats)
@@ -174,7 +176,7 @@ import '../../shared/utils/template'
         statistic: card.statistic,
         description: card.description,
         explanation: card.explanation,
-        socialBtns: this.updateSocialLinks(`${card.statistic} - ${card.description}`)
+        socialBtns: this.updateSocialLinks(card.slug, `${card.statistic} - ${card.description}`)
       }
     },
 
@@ -187,8 +189,8 @@ import '../../shared/utils/template'
       expl.classList.contains('expanded') ? expl.classList.remove('expanded') : expl.classList.add('expanded')
     },
 
-    updateSocialLinks(headline) {
-      const link = location.href + '?utm-source=sharing'
+    updateSocialLinks(slug, headline) {
+      const link = `${location.origin}/2020/stat-of-the-day/${slug}?utm-source=sharing`
       const linkEncoded = encodeURIComponent(link)
       const headEncoded = encodeURIComponent(headline)
       const social = []
