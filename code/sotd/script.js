@@ -69,7 +69,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
       var theSlug = pathParts[pathParts.length - 1];
       var isLanding = theSlug === 'stat-of-the-day';
-      var stats = Object.values(window._items);
+      var stats = Object.keys(window._items).map(function (key) {
+        return window._items[key];
+      });
 
       if (!isLanding) {
         var currentStat = window._items[theSlug];
@@ -77,7 +79,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         if (currentStat) {
           stats = [currentStat];
           delete window._items[theSlug];
-          stats = stats.concat(this.shuffle(Object.values(window._items)));
+          var restOfStats = Object.keys(window._items).map(function (key) {
+            return window._items[key];
+          });
+          stats = stats.concat(this.shuffle(restOfStats));
         }
       }
 
@@ -688,8 +693,8 @@ function () {
     value: function moveBack(instance) {
       var item2 = this.getItem(2),
           item3 = this.getItem(3),
-          item4 = this.getItem(4); // this.addClasses( [instance.element, item2, item3, item4], ['move-back', 'animate'] );
-      // this.removeClasses( [instance.element, item2, item3, item4], ['drag-along'] );
+          item4 = this.getItem(4);
+      this.addClasses([instance.element, item2, item3, item4], ['move-back', 'animate']); // this.removeClasses( [instance.element, item2, item3, item4], ['drag-along'] );
 
       this.setTranslateVal(instance.element, 0, 0, 0);
       instance.element.style.left = '0px';

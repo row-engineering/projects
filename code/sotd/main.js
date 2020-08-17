@@ -60,13 +60,15 @@ import '../../shared/utils/template'
       const theSlug = pathParts[pathParts.length - 1]
       const isLanding = theSlug === 'stat-of-the-day'
 
-      let stats = Object.values(window._items)
+      let stats = Object.keys(window._items).map(key => { return window._items[key] });
       if (!isLanding) {
         const currentStat = window._items[theSlug]
         if (currentStat) {
           stats = [currentStat]
           delete window._items[theSlug]
-          stats = stats.concat(this.shuffle(Object.values(window._items)))
+          
+          const restOfStats = Object.keys(window._items).map(key => { return window._items[key] });
+          stats = stats.concat(this.shuffle(restOfStats))
         }
       }
       stats = this.tidyStats(stats)

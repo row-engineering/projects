@@ -115,7 +115,6 @@ export default class ElastiStack {
 		var item2 = this.getItem(2), item3 = this.getItem(3), item4 = this.getItem(4);
 
 		this.addClasses( [instance.element, item2, item3, item4], ['move-back', 'animate'] );
-		this.removeClasses( [instance.element, item2, item3, item4], ['drag-along'] );
 
 		this.setTranslateVal( instance.element, 0, 0, 0 );
 		instance.element.style.left = '0px';
