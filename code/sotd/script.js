@@ -19,8 +19,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.callWhenReady('LazyLoad');
       this.container = document.getElementById('blue-sky');
       if (!this.container || !window._items) return;
-      this.updateMasthead();
       document.documentElement.scrollTop = 0;
+      this.adjustMasthead();
+      this.adjustRecirc();
       this.socialBtns = _social.default;
       this.palettes = this.shuffle(['palette-10', 'palette-20', 'palette-30', 'palette-40', 'palette-50', 'palette-60', 'palette-70']);
       this.currentIdx = 0;
@@ -31,10 +32,19 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.saveSelectors();
       this.addEventListeners();
     },
-    updateMasthead: function updateMasthead() {
+    adjustMasthead: function adjustMasthead() {
       document.body.classList.remove('masthead-state-1');
       document.body.classList.add('masthead-state-2');
       document.querySelector('.masthead').style.visibility = 'visible';
+    },
+    adjustRecirc: function adjustRecirc() {
+      var recirc = document.querySelector('.post-recirc__blocks.block--grid');
+
+      if (recirc) {
+        recirc.classList.add('mobile-view');
+        var header = document.querySelector('.post-recirc__header');
+        if (header) header.innerHTML = 'Recent stories';
+      }
     },
     loadScripts: function loadScripts() {
       ['draggabilly/draggabilly.pkgd.min.js', 'modernizr/modernizr.custom.js'].forEach(function (s) {
@@ -694,8 +704,7 @@ function () {
       var item2 = this.getItem(2),
           item3 = this.getItem(3),
           item4 = this.getItem(4);
-      this.addClasses([instance.element, item2, item3, item4], ['move-back', 'animate']); // this.removeClasses( [instance.element, item2, item3, item4], ['drag-along'] );
-
+      this.addClasses([instance.element, item2, item3, item4], ['move-back', 'animate']);
       this.setTranslateVal(instance.element, 0, 0, 0);
       instance.element.style.left = '0px';
       instance.element.style.top = '0px';
