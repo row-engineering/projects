@@ -23,7 +23,7 @@ Templates.stack = `
 
 Templates.card = `
 	<%= var cardClass = this.isFirst ? 'top-card' : this.palette; %>
-	<li class="sotd-cards__card <% cardClass %>" data-slug="<% this.slug %>">
+	<li class="sotd-cards__card <% cardClass %>" data-slug="<% this.slug %>" tabindex="0">
 		<div class="sotd-cards__card-info">
 			<div class="sotd-cards__card-stat sotd-stat sotd-cards__card-stat--<% this.fontSize %>"><% this.statistic %></div>
 			<div class="sotd-cards__card-desc sotd-desc"><% this.description %></div>
@@ -41,6 +41,12 @@ Templates.card = `
 			</div>
 			<div class="sotd-cards__card-footer__tags"><% this.tags %></div>
 		</div>
+		<button class="screen-reader-text" onclick="document.querySelector('.sotd-tagged__header-dropdown').focus();">
+			Related Stats
+		</button>
+		<button class="screen-reader-text" onclick="SOTD.flingCard();setTimeout(function(){document.querySelector('.top-card').focus()},300);">
+			Next Stat Please
+		</button>
 	</li>
 `
 
@@ -61,6 +67,9 @@ Templates.related = `
 				<% template(Templates.relatedStat, this.stats[i]) %>
 			<%= } %>
 		</ul>
+		<button class="screen-reader-text" onclick="SOTD.flingCard();setTimeout(function(){document.querySelector('.top-card').focus()},300);">
+			Next Stat Please
+		</button>
 	</div>
 `
 
