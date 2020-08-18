@@ -19,8 +19,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.callWhenReady('LazyLoad');
       this.container = document.getElementById('blue-sky');
       if (!this.container || !window._items) return;
-      this.updateMasthead();
       document.documentElement.scrollTop = 0;
+      this.adjustMasthead();
+      this.adjustRecirc();
       this.socialBtns = _social.default;
       this.palettes = this.shuffle(['palette-10', 'palette-20', 'palette-30', 'palette-40', 'palette-50', 'palette-60', 'palette-70']);
       this.currentIdx = 0;
@@ -31,10 +32,19 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.saveSelectors();
       this.addEventListeners();
     },
-    updateMasthead: function updateMasthead() {
+    adjustMasthead: function adjustMasthead() {
       document.body.classList.remove('masthead-state-1');
       document.body.classList.add('masthead-state-2');
       document.querySelector('.masthead').style.visibility = 'visible';
+    },
+    adjustRecirc: function adjustRecirc() {
+      var recirc = document.querySelector('.post-recirc__blocks.block--grid');
+
+      if (recirc) {
+        recirc.classList.add('mobile-view');
+        var header = document.querySelector('.post-recirc__header');
+        if (header) header.innerHTML = 'Recent stories';
+      }
     },
     loadScripts: function loadScripts() {
       ['draggabilly/draggabilly.pkgd.min.js', 'modernizr/modernizr.custom.js'].forEach(function (s) {
@@ -140,6 +150,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.updateRelatedList();
       this.updateURL(this.currentStat.slug);
       this.switchInNextCard();
+      this.sendPageView();
       var newTagOpts = '';
       this.tags.forEach(function (t) {
         return newTagOpts += "<option value=\"".concat(t, "\" ").concat(t === _this2.tag ? 'selected' : '', ">").concat(t, "</option>");
@@ -148,6 +159,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     updateURL: function updateURL(slug) {
       history.pushState({}, 'Stat of the Day', "/2020/stat-of-the-day/".concat(slug));
+    },
+    sendPageView: function sendPageView() {
+      window.dataLayer.location = window.location.href.split('?')[0];
+      window.dataLayer.title = this.currentStat.description;
+      document.title = window.dataLayer.title + ' - Rest of World';
+      window.ga('send', 'pageview', window.dataLayer);
     },
     getTags: function getTags() {
       var tags = this.currentStat.tags.split(',');
@@ -406,10 +423,10 @@ Templates.main = "\n\t<header class=\"sotd-header\"><h1>Stat of the Day</h1></he
 /********************************* STACK *********************************/
 
 Templates.stack = "\n\t<ul id=\"elasticstack\" class=\"elasticstack sotd-cards\">\n\t\t<%= for (var i = 0, l = this.cards.length; i < l; i++) { %>\n\t\t\t<% template(Templates.card, this.cards[i]) %>\n\t\t<%= } %>\n\t</ul>\n";
-Templates.card = "\n\t<%= var cardClass = this.isFirst ? 'top-card' : this.palette; %>\n\t<li class=\"sotd-cards__card <% cardClass %>\" data-slug=\"<% this.slug %>\">\n\t\t<div class=\"sotd-cards__card-info\">\n\t\t\t<div class=\"sotd-cards__card-stat sotd-stat sotd-cards__card-stat--<% this.fontSize %>\"><% this.statistic %></div>\n\t\t\t<div class=\"sotd-cards__card-desc sotd-desc\"><% this.description %></div>\n\t\t\t<div class=\"sotd-cards__card-expl\"><% this.explanation %></div> \n\t\t\t<div class=\"sotd-cards__card-meta\">\n\t\t\t\t<span class=\"sotd-date meta\"><% this.date %></span>\n\t\t\t\t<span class=\"sotd-src\"><% this.source %></span>\n\t\t\t</div>\n\t\t</div>\n\t\t<div class=\"sotd-cards__card-footer\">\n\t\t\t<div class=\"sotd-cards__card-footer__social\">\n\t\t\t\t<%= for (var i = 0, l = this.socialBtns.length; i < l; i++) { %>\n\t\t\t\t\t<% template(Templates.socialBtn, this.socialBtns[i]) %>\n\t\t\t\t<%= } %>\n\t\t\t</div>\n\t\t\t<div class=\"sotd-cards__card-footer__tags\"><% this.tags %></div>\n\t\t</div>\n\t</li>\n";
+Templates.card = "\n\t<%= var cardClass = this.isFirst ? 'top-card' : this.palette; %>\n\t<li class=\"sotd-cards__card <% cardClass %>\" data-slug=\"<% this.slug %>\" tabindex=\"0\">\n\t\t<div class=\"sotd-cards__card-info\">\n\t\t\t<div class=\"sotd-cards__card-stat sotd-stat sotd-cards__card-stat--<% this.fontSize %>\"><% this.statistic %></div>\n\t\t\t<div class=\"sotd-cards__card-desc sotd-desc\"><% this.description %></div>\n\t\t\t<div class=\"sotd-cards__card-expl\"><% this.explanation %></div> \n\t\t\t<div class=\"sotd-cards__card-meta\">\n\t\t\t\t<span class=\"sotd-date meta\"><% this.date %></span>\n\t\t\t\t<span class=\"sotd-src\"><% this.source %></span>\n\t\t\t</div>\n\t\t</div>\n\t\t<div class=\"sotd-cards__card-footer\">\n\t\t\t<div class=\"sotd-cards__card-footer__social\">\n\t\t\t\t<%= for (var i = 0, l = this.socialBtns.length; i < l; i++) { %>\n\t\t\t\t\t<% template(Templates.socialBtn, this.socialBtns[i]) %>\n\t\t\t\t<%= } %>\n\t\t\t</div>\n\t\t\t<div class=\"sotd-cards__card-footer__tags\"><% this.tags %></div>\n\t\t</div>\n\t\t<button class=\"screen-reader-text\" onclick=\"document.querySelector('.sotd-tagged__header-dropdown').focus();\">\n\t\t\tRelated Stats\n\t\t</button>\n\t\t<button class=\"screen-reader-text\" onclick=\"SOTD.flingCard();setTimeout(function(){document.querySelector('.top-card').focus()},300);\">\n\t\t\tNext Stat Please\n\t\t</button>\n\t</li>\n";
 /********************************* RELATED *********************************/
 
-Templates.related = "\n\t<div class=\"sotd-tagged\">\n\t\t<h4 class=\"sotd-tagged__header\">\n\t\t\tPrevious stats on\n\t\t\t<select class=\"sotd-tagged__header-dropdown\">\n\t\t\t\t<%= for (var i = 0, l = this.tags.length; i < l; i++) { %>\n\t\t\t\t\t<%= var selectedAttr = this.tags[i] === this.selectedTag ? 'selected' : ''; %>\n\t\t\t\t\t<option value=\"<% this.tags[i] %>\" <% selectedAttr %>><% this.tags[i] %></option>\n\t\t\t\t<%= } %>\n\t\t\t</select>\n\t\t</h4>\n\t\t<ul class=\"sotd-tagged__list\">\n\t\t\t<%= for (var i = 0, l = this.stats.length; i < l; i++) { %>\n\t\t\t\t<% template(Templates.relatedStat, this.stats[i]) %>\n\t\t\t<%= } %>\n\t\t</ul>\n\t</div>\n";
+Templates.related = "\n\t<div class=\"sotd-tagged\">\n\t\t<h4 class=\"sotd-tagged__header\">\n\t\t\tPrevious stats on\n\t\t\t<select class=\"sotd-tagged__header-dropdown\">\n\t\t\t\t<%= for (var i = 0, l = this.tags.length; i < l; i++) { %>\n\t\t\t\t\t<%= var selectedAttr = this.tags[i] === this.selectedTag ? 'selected' : ''; %>\n\t\t\t\t\t<option value=\"<% this.tags[i] %>\" <% selectedAttr %>><% this.tags[i] %></option>\n\t\t\t\t<%= } %>\n\t\t\t</select>\n\t\t</h4>\n\t\t<ul class=\"sotd-tagged__list\">\n\t\t\t<%= for (var i = 0, l = this.stats.length; i < l; i++) { %>\n\t\t\t\t<% template(Templates.relatedStat, this.stats[i]) %>\n\t\t\t<%= } %>\n\t\t</ul>\n\t\t<button class=\"screen-reader-text\" onclick=\"SOTD.flingCard();setTimeout(function(){document.querySelector('.top-card').focus()},300);\">\n\t\t\tNext Stat Please\n\t\t</button>\n\t</div>\n";
 Templates.relatedStat = "\n\t<a class=\"sotd-tagged__list-item <% this.palette %>\" href=\"/2020/stat-of-the-day/<% this.slug %>\">\n\t\t<div class=\"sotd-tagged__list-item__stat sotd-stat sotd-tagged__list-item__stat--<% this.fontSize %>\"><% this.statistic %></div>\n\t\t<div class=\"sotd-tagged__list-item__info\">\n\t\t\t<div class=\"sotd-tagged__list-item__desc sotd-desc\"><% this.description %></div>\n\t\t\t<div class=\"sotd-tagged__list-item__date sotd-date meta\"><% this.date %></div>\n\t\t</div>\n\t</a>\n";
 /********************************* SOCIAL *********************************/
 
@@ -694,8 +711,7 @@ function () {
       var item2 = this.getItem(2),
           item3 = this.getItem(3),
           item4 = this.getItem(4);
-      this.addClasses([instance.element, item2, item3, item4], ['move-back', 'animate']); // this.removeClasses( [instance.element, item2, item3, item4], ['drag-along'] );
-
+      this.addClasses([instance.element, item2, item3, item4], ['move-back', 'animate']);
       this.setTranslateVal(instance.element, 0, 0, 0);
       instance.element.style.left = '0px';
       instance.element.style.top = '0px';

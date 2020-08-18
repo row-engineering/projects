@@ -12,8 +12,9 @@ import '../../shared/utils/template'
       this.container = document.getElementById('blue-sky')
       if (!this.container || !window._items) return
 
-      this.updateMasthead()
       document.documentElement.scrollTop = 0
+      this.adjustMasthead()
+      this.adjustRecirc()
 
       this.socialBtns = social
       this.palettes = this.shuffle(['palette-10', 'palette-20', 'palette-30', 'palette-40', 'palette-50', 'palette-60', 'palette-70'])
@@ -27,10 +28,19 @@ import '../../shared/utils/template'
       this.addEventListeners()
     },
 
-    updateMasthead() {
+    adjustMasthead() {
       document.body.classList.remove('masthead-state-1')
 			document.body.classList.add('masthead-state-2')
 			document.querySelector('.masthead').style.visibility = 'visible'
+    },
+
+    adjustRecirc() {
+      const recirc = document.querySelector('.post-recirc__blocks.block--grid')
+      if (recirc) {
+        recirc.classList.add('mobile-view')
+        const header = document.querySelector('.post-recirc__header')
+        if (header) header.innerHTML = 'Recent stories'
+      }
     },
 
     loadScripts() {
@@ -66,7 +76,7 @@ import '../../shared/utils/template'
         if (currentStat) {
           stats = [currentStat]
           delete window._items[theSlug]
-          
+
           const restOfStats = Object.keys(window._items).map(key => { return window._items[key] });
           stats = stats.concat(this.shuffle(restOfStats))
         }
@@ -115,13 +125,14 @@ import '../../shared/utils/template'
     },
 
     updateStat() {
-      this.currentIdx++
-      if (this.currentIdx >= this.stats.length) this.currentIdx = 0
+        this.currentIdx++
+        if (this.currentIdx >= this.stats.length) this.currentIdx = 0
 
       this.updateStatVars()
       this.updateRelatedList()
       this.updateURL(this.currentStat.slug)
       this.switchInNextCard()
+      this.sendPageView()
 
       let newTagOpts = ''
       this.tags.forEach(t => newTagOpts += `<option value="${t}" ${t === this.tag ? 'selected' : ''}>${t}</option>`)
@@ -130,6 +141,13 @@ import '../../shared/utils/template'
 
     updateURL(slug) {
       history.pushState({}, 'Stat of the Day', `/2020/stat-of-the-day/${slug}`)
+    },
+
+    sendPageView() {
+      window.dataLayer.location = window.location.href.split('?')[0]
+      window.dataLayer.title = this.currentStat.description
+      document.title = window.dataLayer.title + ' - Rest of World';
+      window.ga( 'send', 'pageview', window.dataLayer );
     },
 
     getTags() {

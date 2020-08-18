@@ -21,6 +21,8 @@
 			padding: 20px 0;
 			border-bottom: 1px solid $lightgrey;
 
+			&:last-child { border-bottom: none; }
+
 			&__stat {
 				&--sm { font-size: 5rem; }
 				&--md { font-size: 5.5rem; }
