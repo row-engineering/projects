@@ -150,6 +150,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.updateRelatedList();
       this.updateURL(this.currentStat.slug);
       this.switchInNextCard();
+      this.sendPageView();
       var newTagOpts = '';
       this.tags.forEach(function (t) {
         return newTagOpts += "<option value=\"".concat(t, "\" ").concat(t === _this2.tag ? 'selected' : '', ">").concat(t, "</option>");
@@ -158,6 +159,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     updateURL: function updateURL(slug) {
       history.pushState({}, 'Stat of the Day', "/2020/stat-of-the-day/".concat(slug));
+    },
+    sendPageView: function sendPageView() {
+      window.dataLayer.location = window.location.href.split('?')[0];
+      window.dataLayer.title = this.currentStat.description;
+      document.title = window.dataLayer.title + ' - Rest of World';
+      window.ga('send', 'pageview', window.dataLayer);
     },
     getTags: function getTags() {
       var tags = this.currentStat.tags.split(',');

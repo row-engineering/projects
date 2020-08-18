@@ -132,6 +132,7 @@ import '../../shared/utils/template'
       this.updateRelatedList()
       this.updateURL(this.currentStat.slug)
       this.switchInNextCard()
+      this.sendPageView()
 
       let newTagOpts = ''
       this.tags.forEach(t => newTagOpts += `<option value="${t}" ${t === this.tag ? 'selected' : ''}>${t}</option>`)
@@ -140,6 +141,13 @@ import '../../shared/utils/template'
 
     updateURL(slug) {
       history.pushState({}, 'Stat of the Day', `/2020/stat-of-the-day/${slug}`)
+    },
+
+    sendPageView() {
+      window.dataLayer.location = window.location.href.split('?')[0]
+      window.dataLayer.title = this.currentStat.description
+      document.title = window.dataLayer.title + ' - Rest of World';
+      window.ga( 'send', 'pageview', window.dataLayer );
     },
 
     getTags() {
