@@ -2,7 +2,7 @@ window.Templates = {}
 
 /********************************* MAIN *********************************/
 Templates.main = `
-	<header class="sotd-header"><h1>Stat of the Day</h1></header>
+	<header class="sotd-header"><% this.header %></header>
 	<div class="sotd-section sotd-section--stack">
 		<% this.stackHTML %>
 		<button class="sotd-cards__next meta">Next Stat Plz</button>
@@ -26,7 +26,7 @@ Templates.card = `
 	<li class="sotd-cards__card <% cardClass %>" data-slug="<% this.slug %>" tabindex="0">
 		<div class="sotd-cards__card-info">
 			<div class="sotd-cards__card-stat sotd-stat sotd-cards__card-stat--<% this.fontSize %>"><% this.statistic %></div>
-			<div class="sotd-cards__card-desc sotd-desc"><% this.description %></div>
+			<<% this.tag %> class="sotd-cards__card-desc sotd-desc"><% this.description %></<% this.tag %>>
 			<div class="sotd-cards__card-expl"><% this.explanation %></div> 
 			<div class="sotd-cards__card-meta">
 				<span class="sotd-date meta"><% this.date %></span>

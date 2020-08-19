@@ -78,12 +78,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var pathParts = path.split('/'); // ['2020', 'stat-of-the-day', 'bitcoin-argentina-high']
 
       var theSlug = pathParts[pathParts.length - 1];
-      var isLanding = theSlug === 'stat-of-the-day';
+      this.isLanding = theSlug === 'stat-of-the-day';
       var stats = Object.keys(window._items).map(function (key) {
         return window._items[key];
       });
 
-      if (!isLanding) {
+      if (!this.isLanding) {
         var currentStat = window._items[theSlug];
 
         if (currentStat) {
@@ -105,9 +105,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.tag = this.tags ? this.tags[0] : false;
     },
     insertHTML: function insertHTML() {
+      var header = this.isLanding ? '<h1>Stat of the day</h1>' : '<h2>Stat of the day</h2>';
       var stackHTML = this.stackHTML();
       var relatedHTML = this.relatedHTML();
       var markup = {
+        header: header,
         stackHTML: stackHTML,
         relatedHTML: relatedHTML
       };
@@ -147,18 +149,18 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.currentIdx++;
       if (this.currentIdx >= this.stats.length) this.currentIdx = 0;
       this.updateStatVars();
+      this.updateURL();
       this.updateRelatedList();
-      this.updateURL(this.currentStat.slug);
-      this.switchInNextCard();
       this.sendPageView();
+      this.queueNewCard();
       var newTagOpts = '';
       this.tags.forEach(function (t) {
         return newTagOpts += "<option value=\"".concat(t, "\" ").concat(t === _this2.tag ? 'selected' : '', ">").concat(t, "</option>");
       });
       this.tagSelect.innerHTML = newTagOpts;
     },
-    updateURL: function updateURL(slug) {
-      history.pushState({}, 'Stat of the Day', "/2020/stat-of-the-day/".concat(slug));
+    updateURL: function updateURL() {
+      history.pushState({}, 'Stat of the Day', "/2020/stat-of-the-day/".concat(this.currentStat.slug));
     },
     sendPageView: function sendPageView() {
       window.dataLayer.location = window.location.href.split('?')[0];
@@ -197,6 +199,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var date = card.date || false;
       var source = this.getSourceHTML(card['source'], card['source-link']);
       var fontSize = card.statistic.length < 5 ? 'lg' : card.statistic.length < 10 ? 'md' : 'sm';
+      var tag = isFirst ? this.isLanding ? 'h2' : 'h1' : 'div';
       var tags = card.tags.trim().length ? card.tags.split(',') : false;
       tags = tags ? tags.map(function (t) {
         return "#".concat(t);
@@ -209,6 +212,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         fontSize: fontSize,
         palette: palette,
         isFirst: isFirst,
+        tag: tag,
         slug: card.slug
       }, _defineProperty(_ref, "date", card.date), _defineProperty(_ref, "statistic", card.statistic), _defineProperty(_ref, "description", card.description), _defineProperty(_ref, "explanation", card.explanation), _defineProperty(_ref, "socialBtns", this.updateSocialLinks(card.slug, "".concat(card.statistic, " - ").concat(card.description))), _ref;
     },
@@ -258,7 +262,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         activeCard.classList.remove('fling');
       }, 250); // length of transition
     },
-    switchInNextCard: function switchInNextCard() {
+    queueNewCard: function queueNewCard() {
       var _this5 = this;
 
       var nextIdxUp = this.currentIdx + 9;
@@ -419,11 +423,11 @@ exports.default = void 0;
 window.Templates = {};
 /********************************* MAIN *********************************/
 
-Templates.main = "\n\t<header class=\"sotd-header\"><h1>Stat of the Day</h1></header>\n\t<div class=\"sotd-section sotd-section--stack\">\n\t\t<% this.stackHTML %>\n\t\t<button class=\"sotd-cards__next meta\">Next Stat Plz</button>\n\t</div>\n\t<div class=\"sotd-section sotd-section--related\">\n\t\t<% this.relatedHTML %>\n\t</div>\n";
+Templates.main = "\n\t<header class=\"sotd-header\"><% this.header %></header>\n\t<div class=\"sotd-section sotd-section--stack\">\n\t\t<% this.stackHTML %>\n\t\t<button class=\"sotd-cards__next meta\">Next Stat Plz</button>\n\t</div>\n\t<div class=\"sotd-section sotd-section--related\">\n\t\t<% this.relatedHTML %>\n\t</div>\n";
 /********************************* STACK *********************************/
 
 Templates.stack = "\n\t<ul id=\"elasticstack\" class=\"elasticstack sotd-cards\">\n\t\t<%= for (var i = 0, l = this.cards.length; i < l; i++) { %>\n\t\t\t<% template(Templates.card, this.cards[i]) %>\n\t\t<%= } %>\n\t</ul>\n";
-Templates.card = "\n\t<%= var cardClass = this.isFirst ? 'top-card' : this.palette; %>\n\t<li class=\"sotd-cards__card <% cardClass %>\" data-slug=\"<% this.slug %>\" tabindex=\"0\">\n\t\t<div class=\"sotd-cards__card-info\">\n\t\t\t<div class=\"sotd-cards__card-stat sotd-stat sotd-cards__card-stat--<% this.fontSize %>\"><% this.statistic %></div>\n\t\t\t<div class=\"sotd-cards__card-desc sotd-desc\"><% this.description %></div>\n\t\t\t<div class=\"sotd-cards__card-expl\"><% this.explanation %></div> \n\t\t\t<div class=\"sotd-cards__card-meta\">\n\t\t\t\t<span class=\"sotd-date meta\"><% this.date %></span>\n\t\t\t\t<span class=\"sotd-src\"><% this.source %></span>\n\t\t\t</div>\n\t\t</div>\n\t\t<div class=\"sotd-cards__card-footer\">\n\t\t\t<div class=\"sotd-cards__card-footer__social\">\n\t\t\t\t<%= for (var i = 0, l = this.socialBtns.length; i < l; i++) { %>\n\t\t\t\t\t<% template(Templates.socialBtn, this.socialBtns[i]) %>\n\t\t\t\t<%= } %>\n\t\t\t</div>\n\t\t\t<div class=\"sotd-cards__card-footer__tags\"><% this.tags %></div>\n\t\t</div>\n\t\t<button class=\"screen-reader-text\" onclick=\"document.querySelector('.sotd-tagged__header-dropdown').focus();\">\n\t\t\tRelated Stats\n\t\t</button>\n\t\t<button class=\"screen-reader-text\" onclick=\"SOTD.flingCard();setTimeout(function(){document.querySelector('.top-card').focus()},300);\">\n\t\t\tNext Stat Please\n\t\t</button>\n\t</li>\n";
+Templates.card = "\n\t<%= var cardClass = this.isFirst ? 'top-card' : this.palette; %>\n\t<li class=\"sotd-cards__card <% cardClass %>\" data-slug=\"<% this.slug %>\" tabindex=\"0\">\n\t\t<div class=\"sotd-cards__card-info\">\n\t\t\t<div class=\"sotd-cards__card-stat sotd-stat sotd-cards__card-stat--<% this.fontSize %>\"><% this.statistic %></div>\n\t\t\t<<% this.tag %> class=\"sotd-cards__card-desc sotd-desc\"><% this.description %></<% this.tag %>>\n\t\t\t<div class=\"sotd-cards__card-expl\"><% this.explanation %></div> \n\t\t\t<div class=\"sotd-cards__card-meta\">\n\t\t\t\t<span class=\"sotd-date meta\"><% this.date %></span>\n\t\t\t\t<span class=\"sotd-src\"><% this.source %></span>\n\t\t\t</div>\n\t\t</div>\n\t\t<div class=\"sotd-cards__card-footer\">\n\t\t\t<div class=\"sotd-cards__card-footer__social\">\n\t\t\t\t<%= for (var i = 0, l = this.socialBtns.length; i < l; i++) { %>\n\t\t\t\t\t<% template(Templates.socialBtn, this.socialBtns[i]) %>\n\t\t\t\t<%= } %>\n\t\t\t</div>\n\t\t\t<div class=\"sotd-cards__card-footer__tags\"><% this.tags %></div>\n\t\t</div>\n\t\t<button class=\"screen-reader-text\" onclick=\"document.querySelector('.sotd-tagged__header-dropdown').focus();\">\n\t\t\tRelated Stats\n\t\t</button>\n\t\t<button class=\"screen-reader-text\" onclick=\"SOTD.flingCard();setTimeout(function(){document.querySelector('.top-card').focus()},300);\">\n\t\t\tNext Stat Please\n\t\t</button>\n\t</li>\n";
 /********************************* RELATED *********************************/
 
 Templates.related = "\n\t<div class=\"sotd-tagged\">\n\t\t<h4 class=\"sotd-tagged__header\">\n\t\t\tPrevious stats on\n\t\t\t<select class=\"sotd-tagged__header-dropdown\">\n\t\t\t\t<%= for (var i = 0, l = this.tags.length; i < l; i++) { %>\n\t\t\t\t\t<%= var selectedAttr = this.tags[i] === this.selectedTag ? 'selected' : ''; %>\n\t\t\t\t\t<option value=\"<% this.tags[i] %>\" <% selectedAttr %>><% this.tags[i] %></option>\n\t\t\t\t<%= } %>\n\t\t\t</select>\n\t\t</h4>\n\t\t<ul class=\"sotd-tagged__list\">\n\t\t\t<%= for (var i = 0, l = this.stats.length; i < l; i++) { %>\n\t\t\t\t<% template(Templates.relatedStat, this.stats[i]) %>\n\t\t\t<%= } %>\n\t\t</ul>\n\t\t<button class=\"screen-reader-text\" onclick=\"SOTD.flingCard();setTimeout(function(){document.querySelector('.top-card').focus()},300);\">\n\t\t\tNext Stat Please\n\t\t</button>\n\t</div>\n";
