@@ -68,10 +68,11 @@ import '../../shared/utils/template'
       const path = location.pathname.replace(/^\/|\/$/g, '')  // trim leading & trailing slash
       const pathParts = path.split('/')                       // ['2020', 'stat-of-the-day', 'bitcoin-argentina-high']
       const theSlug = pathParts[pathParts.length - 1]
-      const isLanding = theSlug === 'stat-of-the-day'
+      
+      this.isLanding = theSlug === 'stat-of-the-day'
 
       let stats = Object.keys(window._items).map(key => { return window._items[key] });
-      if (!isLanding) {
+      if (!this.isLanding) {
         const currentStat = window._items[theSlug]
         if (currentStat) {
           stats = [currentStat]
@@ -93,9 +94,10 @@ import '../../shared/utils/template'
     },
 
     insertHTML() {
+      const header = this.isLanding ? '<h1>Stat of the day</h1>' : '<h2>Stat of the day</h2>'
       const stackHTML = this.stackHTML()
       const relatedHTML = this.relatedHTML()
-      const markup = { stackHTML, relatedHTML }
+      const markup = { header, stackHTML, relatedHTML }
 
       this.container.innerHTML = template(Templates.main, markup)
 
@@ -125,22 +127,22 @@ import '../../shared/utils/template'
     },
 
     updateStat() {
-        this.currentIdx++
-        if (this.currentIdx >= this.stats.length) this.currentIdx = 0
+      this.currentIdx++
+      if (this.currentIdx >= this.stats.length) this.currentIdx = 0
 
       this.updateStatVars()
+      this.updateURL()
       this.updateRelatedList()
-      this.updateURL(this.currentStat.slug)
-      this.switchInNextCard()
       this.sendPageView()
+      this.queueNewCard()
 
       let newTagOpts = ''
       this.tags.forEach(t => newTagOpts += `<option value="${t}" ${t === this.tag ? 'selected' : ''}>${t}</option>`)
       this.tagSelect.innerHTML = newTagOpts
     },
 
-    updateURL(slug) {
-      history.pushState({}, 'Stat of the Day', `/2020/stat-of-the-day/${slug}`)
+    updateURL() {
+      history.pushState({}, 'Stat of the Day', `/2020/stat-of-the-day/${this.currentStat.slug}`)
     },
 
     sendPageView() {
@@ -178,6 +180,7 @@ import '../../shared/utils/template'
       const date = card.date || false
       const source = this.getSourceHTML(card['source'], card['source-link'])
       const fontSize = card.statistic.length < 5 ? 'lg' : (card.statistic.length < 10 ? 'md' : 'sm')
+      const tag = isFirst ? (this.isLanding ? 'h2' : 'h1') : 'div'
 
       let tags = card.tags.trim().length ? card.tags.split(',') : false
       tags = tags ? tags.map(t => { return `#${t}` }).join(' ') : ''  // tag1,tag2 => #tag1 #tag2
@@ -189,6 +192,7 @@ import '../../shared/utils/template'
         fontSize,
         palette,
         isFirst,
+        tag,
         slug: card.slug,
         date: card.date,
         statistic: card.statistic,
@@ -243,7 +247,7 @@ import '../../shared/utils/template'
       }, 250) // length of transition
     },
 
-    switchInNextCard() {
+    queueNewCard() {
       const nextIdxUp = this.currentIdx + 9
       const nextStatUp = nextIdxUp < this.stats.length ? this.stats[nextIdxUp] : this.stats[ Math.abs(this.stats.length - (nextIdxUp)) ]
       const palette = this.palettes[ this.currentIdx % this.palettes.length ]

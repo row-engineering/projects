@@ -34,7 +34,7 @@ export default class ElastiStack {
 			distDragBackDesktop : 200,
 			// distDragMax: [distDragMax]px dragging distance required for the card to move away automatically
 			distDragMaxMobile : 200,
-			distDragMaxDesktop : 400,
+			distDragMaxDesktop : 600,
 			// itemsClassName: optional className for selecting stack cards
 			itemsClassName : false,
 			// callback
