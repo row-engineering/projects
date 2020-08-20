@@ -23,6 +23,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.adjustMasthead();
       this.adjustRecirc();
       this.socialBtns = _social.default;
+      window.socialBtns = _social.default;
+      console.log('this.socialBtns', this.socialBtns);
       this.palettes = this.shuffle(['palette-10', 'palette-20', 'palette-30', 'palette-40', 'palette-50', 'palette-60', 'palette-70']);
       this.currentIdx = 0;
       this.loadScripts();
@@ -214,7 +216,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         isFirst: isFirst,
         tag: tag,
         slug: card.slug
-      }, _defineProperty(_ref, "date", card.date), _defineProperty(_ref, "statistic", card.statistic), _defineProperty(_ref, "description", card.description), _defineProperty(_ref, "explanation", card.explanation), _defineProperty(_ref, "socialBtns", this.updateSocialLinks(card.slug, "".concat(card.statistic, " - ").concat(card.description))), _ref;
+      }, _defineProperty(_ref, "date", card.date), _defineProperty(_ref, "statistic", card.statistic), _defineProperty(_ref, "description", card.description), _defineProperty(_ref, "explanation", card.explanation), _defineProperty(_ref, "socialBtns", this.updateSocialLinks(card.slug, "".concat(card.statistic, " - ").concat(card.description), card.explanation)), _ref;
     },
     getSourceHTML: function getSourceHTML(source, sourceLink) {
       source = source || 'source';
@@ -223,12 +225,22 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     toggleExpl: function toggleExpl(expl) {
       expl.classList.contains('expanded') ? expl.classList.remove('expanded') : expl.classList.add('expanded');
     },
-    updateSocialLinks: function updateSocialLinks(slug, headline) {
+    updateSocialLinks: function updateSocialLinks(slug, headline, explanation) {
       var link = "".concat(location.origin, "/2020/stat-of-the-day/").concat(slug, "?utm-source=sharing");
       var linkEncoded = encodeURIComponent(link);
       var headEncoded = encodeURIComponent(headline);
       var social = [];
       this.socialBtns.forEach(function (platform) {
+        if (platform.medium === 'twitter') {
+          platform.link = platform.link.replace('_HEAD_', '');
+        }
+
+        if (platform.medium === 'email') {
+          var dot = explanation.length > 280 ? '...' : '';
+          platform.link = platform.link.split('&subject')[0] + '&subject=' + encodeURIComponent('Stat of the day');
+          platform.link = platform.link.replace(/_HEAD_%0D%0A%0D%0A/g, '_HEAD_%0D%0A%0D%0A' + encodeURIComponent(explanation.replace(/^(.{280}[^\s]*).*/, '$1')) + dot + '%0D%0A%0D%0A');
+        }
+
         var href = platform.link;
         href = href.replace(/_LINK_/g, link);
         href = href.replace(/_ENCODEDLINK_/g, linkEncoded);
