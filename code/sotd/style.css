@@ -206,14 +206,18 @@
         background-color: var(--bright);
         color: white;
         font-size: 1.6rem;
-        cursor: pointer; } }
+        cursor: pointer;
+        border-radius: 2px; }
+        .sotd-cards__next:hover {
+          opacity: 0.92; } }
 
 /* stylelint-enable */
 .sotd-tagged {
   margin-top: 30px; }
   .sotd-tagged__header {
     padding-bottom: 20px;
-    border-bottom: 1px solid black; }
+    border-bottom: 1px solid black;
+    text-align: center; }
     .sotd-tagged__header-dropdown {
       background: transparent;
       border: none;
