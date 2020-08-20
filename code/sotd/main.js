@@ -198,7 +198,7 @@ import '../../shared/utils/template'
         statistic: card.statistic,
         description: card.description,
         explanation: card.explanation,
-        socialBtns: this.updateSocialLinks(card.slug, `${card.statistic} - ${card.description}`)
+        socialBtns: this.updateSocialLinks(card.slug, `${card.statistic} - ${card.description}`, card.explanation)
       }
     },
 
@@ -211,13 +211,24 @@ import '../../shared/utils/template'
       expl.classList.contains('expanded') ? expl.classList.remove('expanded') : expl.classList.add('expanded')
     },
 
-    updateSocialLinks(slug, headline) {
+    updateSocialLinks(slug, headline, explanation) {
       const link = `${location.origin}/2020/stat-of-the-day/${slug}?utm-source=sharing`
       const linkEncoded = encodeURIComponent(link)
       const headEncoded = encodeURIComponent(headline)
       const social = []
 
       this.socialBtns.forEach(platform => {
+	    if (platform.medium === 'twitter') {
+			platform.link = platform.link.replace('_HEAD_', '')
+		}
+	    if (platform.medium === 'email') {
+			const dot = (explanation.length > 280) ? '...' : ''
+			platform.link = platform.link.split('&subject')[0] + '&subject=' + encodeURIComponent('Stat of the day')
+			platform.link = platform.link.replace(
+				/_HEAD_%0D%0A%0D%0A/g,
+				'_HEAD_%0D%0A%0D%0A' + encodeURIComponent(explanation.replace(/^(.{280}[^\s]*).*/, '$1')) + dot + '%0D%0A%0D%0A'
+			)
+	    }
         let href = platform.link
         href = href.replace(/_LINK_/g, link)
         href = href.replace(/_ENCODEDLINK_/g, linkEncoded)
