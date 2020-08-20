@@ -54,11 +54,11 @@ Templates.card = `
 Templates.related = `
 	<div class="sotd-tagged">
 		<h4 class="sotd-tagged__header">
-			Previous stats on
+			More stats on
 			<select class="sotd-tagged__header-dropdown">
 				<%= for (var i = 0, l = this.tags.length; i < l; i++) { %>
 					<%= var selectedAttr = this.tags[i] === this.selectedTag ? 'selected' : ''; %>
-					<option value="<% this.tags[i] %>" <% selectedAttr %>><% this.tags[i] %></option>
+					<option value="<% this.tags[i] %>" <% selectedAttr %>>#<% this.tags[i] %></option>
 				<%= } %>
 			</select>
 		</h4>
