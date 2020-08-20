@@ -23,8 +23,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.adjustMasthead();
       this.adjustRecirc();
       this.socialBtns = _social.default;
-      window.socialBtns = _social.default;
-      console.log('this.socialBtns', this.socialBtns);
       this.palettes = this.shuffle(['palette-10', 'palette-20', 'palette-30', 'palette-40', 'palette-50', 'palette-60', 'palette-70']);
       this.currentIdx = 0;
       this.loadScripts();
