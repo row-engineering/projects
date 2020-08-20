@@ -52,7 +52,8 @@ Templates.card = `
 
 /********************************* RELATED *********************************/
 Templates.related = `
-	<div class="sotd-tagged">
+	<%= var emptyClass = this.tags === false ? 'sotd-tagged--empty' : ''; %>
+	<div class="sotd-tagged <% emptyClass %>">
 		<h4 class="sotd-tagged__header">
 			More stats on
 			<select class="sotd-tagged__header-dropdown">

@@ -214,6 +214,11 @@
 /* stylelint-enable */
 .sotd-tagged {
   margin-top: 30px; }
+  .sotd-tagged--empty {
+    opacity: 0;
+    pointer-events: none;
+    height: 40px;
+    overflow: hidden; }
   .sotd-tagged__header {
     padding-bottom: 20px;
     border-bottom: 1px solid black;
