@@ -1,6 +1,7 @@
 @import '../../../themes/orbis/static-assets/scss/global/_variables.scss';
 
 .video-callout {
+	position: relative;
 	padding: 25px 0;
 	border-top: 1px solid $lightgrey;
 	border-bottom: 1px solid $lightgrey;
@@ -23,7 +24,6 @@
 
 	figcaption {
 		font-family: $moderat;
-		font-weight: bold;
 		font-size: 1.8rem;
 		line-height: 1.2;
 		text-align: left;

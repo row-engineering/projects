@@ -17,6 +17,7 @@
 # Etc.
 --------------------------------------------------------------*/
 .video-callout {
+  position: relative;
   padding: 25px 0;
   border-top: 1px solid #CACACA;
   border-bottom: 1px solid #CACACA; }
@@ -34,7 +35,6 @@
     border: 1px solid black; }
   .video-callout figcaption {
     font-family: "Moderat", sans-serif;
-    font-weight: bold;
     font-size: 1.8rem;
     line-height: 1.2;
     text-align: left;
