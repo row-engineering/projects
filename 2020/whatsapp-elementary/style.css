@@ -16,13 +16,15 @@
 /*--------------------------------------------------------------
 # Etc.
 --------------------------------------------------------------*/
-.video-callout {
+.video-callout,
+.embed--vimeo {
   position: relative;
   padding: 25px 0;
   background: var(--body);
   border-top: 1px solid #CACACA;
   border-bottom: 1px solid #CACACA; }
-  .video-callout .embed__wrapper {
+  .video-callout .embed__wrapper,
+  .embed--vimeo .embed__wrapper {
     display: block;
     width: calc(100vw - 83px);
     max-width: 322px;
@@ -31,10 +33,14 @@
     background: white;
     border-radius: 30px;
     border: 1px solid black; }
-  .video-callout video {
+  .video-callout iframe,
+  .video-callout video,
+  .embed--vimeo iframe,
+  .embed--vimeo video {
     width: 100%;
     border: 1px solid black; }
-  .video-callout figcaption {
+  .video-callout figcaption,
+  .embed--vimeo figcaption {
     font-family: "Moderat", sans-serif;
     font-size: 1.8rem;
     line-height: 1.2;
@@ -42,7 +48,8 @@
     max-width: 300px;
     margin-top: 25px; }
   @media (min-width: 768px) {
-    .video-callout {
+    .video-callout,
+    .embed--vimeo {
       display: -webkit-box;
       display: -ms-flexbox;
       display: flex;
@@ -54,16 +61,20 @@
               align-items: center;
       max-width: calc(100vw - 40px); }
       .video-callout .embed__wrapper,
-      .video-callout figcaption {
+      .video-callout figcaption,
+      .embed--vimeo .embed__wrapper,
+      .embed--vimeo figcaption {
         -ms-flex-negative: 1;
             flex-shrink: 1;
         -webkit-box-flex: 0;
             -ms-flex-positive: 0;
                 flex-grow: 0;
         margin: 0; }
-      .video-callout figcaption {
+      .video-callout figcaption,
+      .embed--vimeo figcaption {
         font-size: 2.4rem;
         margin-left: 40px; } }
   @media (min-width: 992px) {
-    .video-callout figcaption {
+    .video-callout figcaption,
+    .embed--vimeo figcaption {
       margin-left: 60px; } }

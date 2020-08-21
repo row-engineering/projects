@@ -1,6 +1,7 @@
 @import '../../../themes/orbis/static-assets/scss/global/_variables.scss';
 
-.video-callout {
+.video-callout,
+.embed--vimeo {
 	position: relative;
 	padding: 25px 0;
 	background: var(--body);
@@ -18,6 +19,7 @@
     border: 1px solid black;
 	}
 
+	iframe,
 	video {
 		width: 100%;
     border: 1px solid black;
