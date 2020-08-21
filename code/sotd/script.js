@@ -154,9 +154,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.sendPageView();
       this.queueNewCard();
       var newTagOpts = '';
-      this.tags.forEach(function (t) {
-        return newTagOpts += "<option value=\"".concat(t, "\" ").concat(t === _this2.tag ? 'selected' : '', ">").concat(t, "</option>");
-      });
+
+      if (this.tags) {
+        this.tags.forEach(function (t) {
+          return newTagOpts += "<option value=\"".concat(t, "\" ").concat(t === _this2.tag ? 'selected' : '', ">").concat(t, "</option>");
+        });
+      }
+
       this.tagSelect.innerHTML = newTagOpts;
     },
     updateURL: function updateURL() {
@@ -317,22 +321,25 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var _this7 = this;
 
       var dropdownEvt = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
+      var relatedHTML = '';
 
-      if (!dropdownEvt) {
-        this.tags ? this.relatedSection.classList.remove('sotd-tagged--empty') : this.relatedSection.classList.add('sotd-tagged--empty');
+      if (this.tags) {
+        if (!dropdownEvt) this.relatedSection.classList.remove('sotd-tagged--empty');
+        var relatedStats = dropdownEvt ? this.getRelatedForTag() : this.getRelatedForCard();
+        var palettes = this.shuffle(this.palettes);
+        relatedStats.forEach(function (c, i) {
+          var statData = _this7.relatedStatData(c, palettes[i]);
+
+          relatedHTML += template(_template.default.relatedStat, statData);
+        });
+      } else {
+        this.relatedSection.classList.add('sotd-tagged--empty');
       }
 
-      var relatedStats = dropdownEvt ? this.getRelatedForTag() : this.getRelatedForCard();
-      var palettes = this.shuffle(this.palettes);
-      var relatedHTML = '';
-      relatedStats.forEach(function (c, i) {
-        var statData = _this7.relatedStatData(c, palettes[i]);
-
-        relatedHTML += template(_template.default.relatedStat, statData);
-      });
       this.tagList.innerHTML = relatedHTML;
     },
     getRelatedForCard: function getRelatedForCard() {
+      if (!this.tags) return [];
       var relatedStats = this.getRelatedForTag(); // if the first listed tag has no related stats, check the other tags
 
       if (relatedStats[0].empty && this.tags.length > 1) {

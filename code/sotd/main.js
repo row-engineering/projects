@@ -137,7 +137,9 @@ import '../../shared/utils/template'
       this.queueNewCard()
 
       let newTagOpts = ''
-      this.tags.forEach(t => newTagOpts += `<option value="${t}" ${t === this.tag ? 'selected' : ''}>${t}</option>`)
+      if (this.tags) {
+        this.tags.forEach(t => newTagOpts += `<option value="${t}" ${t === this.tag ? 'selected' : ''}>${t}</option>`)
+      }
       this.tagSelect.innerHTML = newTagOpts
     },
 
@@ -292,23 +294,27 @@ import '../../shared/utils/template'
 
     // refresh the related tags when a card is flipped or a new tag is selected from the dropdown
     updateRelatedList(dropdownEvt = false) {
-      if (!dropdownEvt) {
-        this.tags ? this.relatedSection.classList.remove('sotd-tagged--empty') : this.relatedSection.classList.add('sotd-tagged--empty')
-      }
-
-      const relatedStats = dropdownEvt ? this.getRelatedForTag() : this.getRelatedForCard()
-      const palettes = this.shuffle(this.palettes)
-
       let relatedHTML = ''
-      relatedStats.forEach((c, i) => {
-        const statData = this.relatedStatData(c, palettes[i])
-        relatedHTML += template(Templates.relatedStat, statData)
-      })
+      if (this.tags) {
+        if (!dropdownEvt) this.relatedSection.classList.remove('sotd-tagged--empty')
+
+        const relatedStats = dropdownEvt ? this.getRelatedForTag() : this.getRelatedForCard()
+        const palettes = this.shuffle(this.palettes)
+
+        relatedStats.forEach((c, i) => {
+          const statData = this.relatedStatData(c, palettes[i])
+          relatedHTML += template(Templates.relatedStat, statData)
+        })
+      } else {
+        this.relatedSection.classList.add('sotd-tagged--empty')
+      }
 
       this.tagList.innerHTML = relatedHTML
     },
 
     getRelatedForCard() {
+      if (!this.tags) return []
+
       let relatedStats = this.getRelatedForTag()
 
       // if the first listed tag has no related stats, check the other tags
