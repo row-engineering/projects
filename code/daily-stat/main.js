@@ -5,7 +5,8 @@ import ajax from '../../shared/utils/ajax'
     loadData(container) {
       this.container = document.getElementById(container)
 
-      const statData = '/wp-content/projects/data/daily-stat/index.json'
+	//   const statData = '/wp-content/projects/data/daily-stat/index.json'
+	  const statData = '/wp-content/projects/data/stat-of-the-day/latest.js'
       ajax(statData, this.parse.bind(this))
     },
 
@@ -24,9 +25,14 @@ import ajax from '../../shared/utils/ajax'
     },
 
     tidyStats(stats) {
-      return stats.filter(stat => {
-        return stat.statistic !== '' && stat.description !== '' && stat.explanation !== ''
-      })
+		let s = []
+		for (const key in stats) {
+			const stat = stats[key]
+			if (stat.statistic !== '' && stat.description !== '' && stat.explanation !== '') {
+				s.push( stat )
+			}
+		}
+		return s
     },
 
     init() {

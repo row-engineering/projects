@@ -8,8 +8,9 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
 (function () {
   var SOTD = {
     loadData: function loadData(container) {
-      this.container = document.getElementById(container);
-      var statData = '/wp-content/projects/data/daily-stat/index.json';
+      this.container = document.getElementById(container); //   const statData = '/wp-content/projects/data/daily-stat/index.json'
+
+      var statData = '/wp-content/projects/data/stat-of-the-day/latest.js';
       (0, _ajax.default)(statData, this.parse.bind(this));
     },
     parse: function parse(data) {
@@ -26,9 +27,17 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       }
     },
     tidyStats: function tidyStats(stats) {
-      return stats.filter(function (stat) {
-        return stat.statistic !== '' && stat.description !== '' && stat.explanation !== '';
-      });
+      var s = [];
+
+      for (var key in stats) {
+        var stat = stats[key];
+
+        if (stat.statistic !== '' && stat.description !== '' && stat.explanation !== '') {
+          s.push(stat);
+        }
+      }
+
+      return s;
     },
     init: function init() {
       this.output();
