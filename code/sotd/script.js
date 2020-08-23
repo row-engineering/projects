@@ -120,9 +120,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.stack = this.container.querySelector('.sotd-cards');
       this.topCard = this.container.getElementsByClassName('top-card');
       this.prevCard = this.container.getElementsByClassName('prev-card');
-      this.tagList = this.container.querySelector('.sotd-tagged__list');
-      this.tagSelect = this.container.querySelector('.sotd-tagged__header-dropdown');
-      this.relatedSection = this.container.querySelector('.sotd-section--related');
+      this.relatedSection = this.container.querySelector('.sotd-tagged');
+      this.tagList = this.relatedSection.querySelector('.sotd-tagged__list');
+      this.tagSelect = this.relatedSection.querySelector('.sotd-tagged__header-dropdown');
     },
     addEventListeners: function addEventListeners() {
       var _this = this;
@@ -154,9 +154,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.sendPageView();
       this.queueNewCard();
       var newTagOpts = '';
-      this.tags.forEach(function (t) {
-        return newTagOpts += "<option value=\"".concat(t, "\" ").concat(t === _this2.tag ? 'selected' : '', ">").concat(t, "</option>");
-      });
+
+      if (this.tags) {
+        this.tags.forEach(function (t) {
+          return newTagOpts += "<option value=\"".concat(t, "\" ").concat(t === _this2.tag ? 'selected' : '', ">").concat(t, "</option>");
+        });
+      }
+
       this.tagSelect.innerHTML = newTagOpts;
     },
     updateURL: function updateURL() {
@@ -300,7 +304,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     relatedHTML: function relatedHTML() {
       var _this6 = this;
 
-      if (!this.tags) return '';
       var relatedStats = this.getRelatedForCard();
       var palettes = this.shuffle(this.palettes);
       var relatedData = {
@@ -317,18 +320,26 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     updateRelatedList: function updateRelatedList() {
       var _this7 = this;
 
-      var dropdown = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
-      var relatedStats = dropdown ? this.getRelatedForTag() : this.getRelatedForCard();
-      var palettes = this.shuffle(this.palettes);
+      var dropdownEvt = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
       var relatedHTML = '';
-      relatedStats.forEach(function (c, i) {
-        var statData = _this7.relatedStatData(c, palettes[i]);
 
-        relatedHTML += template(_template.default.relatedStat, statData);
-      });
+      if (this.tags) {
+        if (!dropdownEvt) this.relatedSection.classList.remove('sotd-tagged--empty');
+        var relatedStats = dropdownEvt ? this.getRelatedForTag() : this.getRelatedForCard();
+        var palettes = this.shuffle(this.palettes);
+        relatedStats.forEach(function (c, i) {
+          var statData = _this7.relatedStatData(c, palettes[i]);
+
+          relatedHTML += template(_template.default.relatedStat, statData);
+        });
+      } else {
+        this.relatedSection.classList.add('sotd-tagged--empty');
+      }
+
       this.tagList.innerHTML = relatedHTML;
     },
     getRelatedForCard: function getRelatedForCard() {
+      if (!this.tags) return [];
       var relatedStats = this.getRelatedForTag(); // if the first listed tag has no related stats, check the other tags
 
       if (relatedStats[0].empty && this.tags.length > 1) {
@@ -440,7 +451,7 @@ Templates.stack = "\n\t<ul id=\"elasticstack\" class=\"elasticstack sotd-cards\"
 Templates.card = "\n\t<%= var cardClass = this.isFirst ? 'top-card' : this.palette; %>\n\t<li class=\"sotd-cards__card <% cardClass %>\" data-slug=\"<% this.slug %>\" tabindex=\"0\">\n\t\t<div class=\"sotd-cards__card-info\">\n\t\t\t<div class=\"sotd-cards__card-stat sotd-stat sotd-cards__card-stat--<% this.fontSize %>\"><% this.statistic %></div>\n\t\t\t<<% this.tag %> class=\"sotd-cards__card-desc sotd-desc\"><% this.description %></<% this.tag %>>\n\t\t\t<div class=\"sotd-cards__card-expl\"><% this.explanation %></div> \n\t\t\t<div class=\"sotd-cards__card-meta\">\n\t\t\t\t<span class=\"sotd-date meta\"><% this.date %></span>\n\t\t\t\t<span class=\"sotd-src\"><% this.source %></span>\n\t\t\t</div>\n\t\t</div>\n\t\t<div class=\"sotd-cards__card-footer\">\n\t\t\t<div class=\"sotd-cards__card-footer__social\">\n\t\t\t\t<%= for (var i = 0, l = this.socialBtns.length; i < l; i++) { %>\n\t\t\t\t\t<% template(Templates.socialBtn, this.socialBtns[i]) %>\n\t\t\t\t<%= } %>\n\t\t\t</div>\n\t\t\t<div class=\"sotd-cards__card-footer__tags\"><% this.tags %></div>\n\t\t</div>\n\t\t<button class=\"screen-reader-text\" onclick=\"document.querySelector('.sotd-tagged__header-dropdown').focus();\">\n\t\t\tRelated Stats\n\t\t</button>\n\t\t<button class=\"screen-reader-text\" onclick=\"SOTD.flingCard();setTimeout(function(){document.querySelector('.top-card').focus()},300);\">\n\t\t\tNext Stat Please\n\t\t</button>\n\t</li>\n";
 /********************************* RELATED *********************************/
 
-Templates.related = "\n\t<div class=\"sotd-tagged\">\n\t\t<h4 class=\"sotd-tagged__header\">\n\t\t\tMore stats on\n\t\t\t<select class=\"sotd-tagged__header-dropdown\">\n\t\t\t\t<%= for (var i = 0, l = this.tags.length; i < l; i++) { %>\n\t\t\t\t\t<%= var selectedAttr = this.tags[i] === this.selectedTag ? 'selected' : ''; %>\n\t\t\t\t\t<option value=\"<% this.tags[i] %>\" <% selectedAttr %>>#<% this.tags[i] %></option>\n\t\t\t\t<%= } %>\n\t\t\t</select>\n\t\t</h4>\n\t\t<ul class=\"sotd-tagged__list\">\n\t\t\t<%= for (var i = 0, l = this.stats.length; i < l; i++) { %>\n\t\t\t\t<% template(Templates.relatedStat, this.stats[i]) %>\n\t\t\t<%= } %>\n\t\t</ul>\n\t\t<button class=\"screen-reader-text\" onclick=\"SOTD.flingCard();setTimeout(function(){document.querySelector('.top-card').focus()},300);\">\n\t\t\tNext Stat Please\n\t\t</button>\n\t</div>\n";
+Templates.related = "\n\t<%= var emptyClass = this.tags === false ? 'sotd-tagged--empty' : ''; %>\n\t<div class=\"sotd-tagged <% emptyClass %>\">\n\t\t<h4 class=\"sotd-tagged__header\">\n\t\t\tMore stats on\n\t\t\t<select class=\"sotd-tagged__header-dropdown\">\n\t\t\t\t<%= for (var i = 0, l = this.tags.length; i < l; i++) { %>\n\t\t\t\t\t<%= var selectedAttr = this.tags[i] === this.selectedTag ? 'selected' : ''; %>\n\t\t\t\t\t<option value=\"<% this.tags[i] %>\" <% selectedAttr %>>#<% this.tags[i] %></option>\n\t\t\t\t<%= } %>\n\t\t\t</select>\n\t\t</h4>\n\t\t<ul class=\"sotd-tagged__list\">\n\t\t\t<%= for (var i = 0, l = this.stats.length; i < l; i++) { %>\n\t\t\t\t<% template(Templates.relatedStat, this.stats[i]) %>\n\t\t\t<%= } %>\n\t\t</ul>\n\t\t<button class=\"screen-reader-text\" onclick=\"SOTD.flingCard();setTimeout(function(){document.querySelector('.top-card').focus()},300);\">\n\t\t\tNext Stat Please\n\t\t</button>\n\t</div>\n";
 Templates.relatedStat = "\n\t<a class=\"sotd-tagged__list-item <% this.palette %>\" href=\"/2020/stat-of-the-day/<% this.slug %>\">\n\t\t<div class=\"sotd-tagged__list-item__stat sotd-stat sotd-tagged__list-item__stat--<% this.fontSize %>\"><% this.statistic %></div>\n\t\t<div class=\"sotd-tagged__list-item__info\">\n\t\t\t<div class=\"sotd-tagged__list-item__desc sotd-desc\"><% this.description %></div>\n\t\t\t<div class=\"sotd-tagged__list-item__date sotd-date meta\"><% this.date %></div>\n\t\t</div>\n\t</a>\n";
 /********************************* SOCIAL *********************************/
 
@@ -612,7 +623,9 @@ function setTransformStyle(el, tval) {
   el.style.transform = tval;
 }
 
-var ElastiStack = /*#__PURE__*/function () {
+var ElastiStack =
+/*#__PURE__*/
+function () {
   function ElastiStack(el, options) {
     _classCallCheck(this, ElastiStack);
 

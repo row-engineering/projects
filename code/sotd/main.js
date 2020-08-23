@@ -68,7 +68,7 @@ import '../../shared/utils/template'
       const path = location.pathname.replace(/^\/|\/$/g, '')  // trim leading & trailing slash
       const pathParts = path.split('/')                       // ['2020', 'stat-of-the-day', 'bitcoin-argentina-high']
       const theSlug = pathParts[pathParts.length - 1]
-      
+
       this.isLanding = theSlug === 'stat-of-the-day'
 
       let stats = Object.keys(window._items).map(key => { return window._items[key] });
@@ -108,9 +108,9 @@ import '../../shared/utils/template'
       this.stack = this.container.querySelector('.sotd-cards')
       this.topCard = this.container.getElementsByClassName('top-card')
       this.prevCard = this.container.getElementsByClassName('prev-card')
-      this.tagList = this.container.querySelector('.sotd-tagged__list')
-      this.tagSelect = this.container.querySelector('.sotd-tagged__header-dropdown')
-      this.relatedSection = this.container.querySelector('.sotd-section--related')
+      this.relatedSection = this.container.querySelector('.sotd-tagged')
+      this.tagList = this.relatedSection.querySelector('.sotd-tagged__list')
+      this.tagSelect = this.relatedSection.querySelector('.sotd-tagged__header-dropdown')
     },
 
     addEventListeners() {
@@ -137,7 +137,9 @@ import '../../shared/utils/template'
       this.queueNewCard()
 
       let newTagOpts = ''
-      this.tags.forEach(t => newTagOpts += `<option value="${t}" ${t === this.tag ? 'selected' : ''}>${t}</option>`)
+      if (this.tags) {
+        this.tags.forEach(t => newTagOpts += `<option value="${t}" ${t === this.tag ? 'selected' : ''}>${t}</option>`)
+      }
       this.tagSelect.innerHTML = newTagOpts
     },
 
@@ -278,8 +280,6 @@ import '../../shared/utils/template'
     /*********************************************************** related ***********************************************************/
     // render initial markup for related section - called only on first load
     relatedHTML() {
-      if (!this.tags) return ''
-
       const relatedStats = this.getRelatedForCard()
       const palettes = this.shuffle(this.palettes)
       const relatedData = {
@@ -293,20 +293,28 @@ import '../../shared/utils/template'
     },
 
     // refresh the related tags when a card is flipped or a new tag is selected from the dropdown
-    updateRelatedList(dropdown = false) {
-      const relatedStats = dropdown ? this.getRelatedForTag() : this.getRelatedForCard()
-      const palettes = this.shuffle(this.palettes)
-
+    updateRelatedList(dropdownEvt = false) {
       let relatedHTML = ''
-      relatedStats.forEach((c, i) => {
-        const statData = this.relatedStatData(c, palettes[i])
-        relatedHTML += template(Templates.relatedStat, statData)
-      })
+      if (this.tags) {
+        if (!dropdownEvt) this.relatedSection.classList.remove('sotd-tagged--empty')
+
+        const relatedStats = dropdownEvt ? this.getRelatedForTag() : this.getRelatedForCard()
+        const palettes = this.shuffle(this.palettes)
+
+        relatedStats.forEach((c, i) => {
+          const statData = this.relatedStatData(c, palettes[i])
+          relatedHTML += template(Templates.relatedStat, statData)
+        })
+      } else {
+        this.relatedSection.classList.add('sotd-tagged--empty')
+      }
 
       this.tagList.innerHTML = relatedHTML
     },
 
     getRelatedForCard() {
+      if (!this.tags) return []
+
       let relatedStats = this.getRelatedForTag()
 
       // if the first listed tag has no related stats, check the other tags
