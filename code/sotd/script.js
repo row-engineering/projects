@@ -202,7 +202,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
       var date = card.date || false;
       var source = this.getSourceHTML(card['source'], card['source-link']);
-      var fontSize = card.statistic.length < 5 ? 'lg' : card.statistic.length < 10 ? 'md' : 'sm';
+      var fontSize = card.statistic.length < 7 ? 'lg' : card.statistic.length < 10 ? 'md' : 'sm';
       var tag = isFirst ? this.isLanding ? 'h2' : 'h1' : 'div';
       var tags = card.tags.trim().length ? card.tags.split(',') : false;
       tags = tags ? tags.map(function (t) {

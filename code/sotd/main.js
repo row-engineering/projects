@@ -181,7 +181,7 @@ import '../../shared/utils/template'
     cardData(card, palette, isFirst) {
       const date = card.date || false
       const source = this.getSourceHTML(card['source'], card['source-link'])
-      const fontSize = card.statistic.length < 5 ? 'lg' : (card.statistic.length < 10 ? 'md' : 'sm')
+      const fontSize = card.statistic.length < 7 ? 'lg' : (card.statistic.length < 10 ? 'md' : 'sm')
       const tag = isFirst ? (this.isLanding ? 'h2' : 'h1') : 'div'
 
       let tags = card.tags.trim().length ? card.tags.split(',') : false
