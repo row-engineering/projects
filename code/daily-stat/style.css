@@ -26,6 +26,8 @@
     line-height: 1.1;
     font-weight: bold;
     margin-bottom: 5px; }
+    .sotd-header a {
+      border-bottom: 0; }
   .sotd #sotd-quiz h3 {
     padding: 20px 0 12px 0; }
   .sotd-stats {
@@ -41,7 +43,7 @@
     .sotd-stats__item {
       flex-basis: 100%;
       flex-shrink: 0;
-      font-family: "Moderat", sans-serif;
+      font-family: "Input Mono", "SFMono-Regular", "Roboto Mono", "Lucida Console", Monaco, Courier, monospace;
       font-size: 8rem;
       line-height: 1;
       font-weight: bold;
@@ -112,6 +114,18 @@
         .sotd-nav__list__item--active {
           background: var(--bright);
           transform: scale(1.5); }
+  .sotd-link {
+    margin: 20px 0 10px 0;
+    display: block;
+    text-align: right; }
+    .sotd-link a {
+      color: var(--bright);
+      text-transform: uppercase;
+      font-size: 1.2rem;
+      border-bottom: 0;
+      font-family: "Input Mono", "SFMono-Regular", "Roboto Mono", "Lucida Console", Monaco, Courier, monospace; }
+      .sotd-link a:hover {
+        border-bottom: 1px solid var(--bright); }
   @media (min-width: 768px) {
     .sotd {
       padding: 20px 0;
@@ -138,7 +152,11 @@
         flex-basis: calc(66.66% - 8px); }
       .sotd-nav {
         width: calc(33.33% - 8px);
-        justify-content: flex-start; } }
+        justify-content: flex-start; }
+      .sotd-link {
+        float: right;
+        width: 200px;
+        margin-top: -25px; } }
   @media (min-width: 992px) {
     .sotd-header {
       margin-bottom: 20px; }

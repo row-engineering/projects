@@ -10,7 +10,10 @@
     font-size: 2.8rem;
     line-height: 1.1;
     font-weight: bold;
-    margin-bottom: 5px;
+	margin-bottom: 5px;
+	a {
+		border-bottom: 0;
+	}
   }
 
   #sotd-quiz {
@@ -35,7 +38,7 @@
     &__item {
       flex-basis: 100%;
       flex-shrink: 0;
-      font-family: $moderat;
+	  font-family: $monospace;
       font-size: 8rem;
       line-height: 1;
       font-weight: bold;
@@ -127,6 +130,22 @@
     }
   }
 
+  &-link{
+	  margin: 20px 0 10px 0;
+	  display: block;
+	  text-align: right;
+	  a {
+		color: var(--bright);
+		text-transform: uppercase;
+		font-size: 1.2rem;
+		border-bottom: 0;
+		font-family: $monospace;
+		&:hover {
+			border-bottom: 1px solid var(--bright);
+		}
+	  }
+  }
+
   @media (min-width: $tablet) {
     padding: 20px 0;
     margin: 0 30px;
@@ -162,7 +181,13 @@
     &-nav {
       width: calc(33.33% - 8px);
       justify-content: flex-start;
-    }
+	}
+
+	&-link {
+		float: right;
+		width: 200px;
+		margin-top: -25px;
+	  }
   }
 
   @media (min-width: $desktop) {

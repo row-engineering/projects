@@ -79,14 +79,15 @@ import ajax from '../../shared/utils/ajax'
       this.container.innerHTML += `
 		<section class="sotd">
 		  <div id="sotd-quiz"></div>
-          <header class="sotd-header">Stat of the day</header>
+          <header class="sotd-header"><a href="/2020/stat-of-the-day/">Stat of the day</a></header>
           <div class="sotd-content">
             <div class="sotd-stats__wrapper">
               <ul class="sotd-stats">${statsList}</ul>
             </div>
-            <ul class="sotd-details">${deetsList}</ul>
+			<ul class="sotd-details">${deetsList}</ul>
           </div>
           ${nav}
+		  <span class='sotd-link'><a href="/2020/stat-of-the-day/">Explore more Stats ></a></span>
         </section>
       `
     },

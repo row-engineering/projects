@@ -67,7 +67,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
         nav = "\n          <div class=\"sotd-nav\">\n            <button class=\"sotd-nav__btn sotd-nav__btn--prev\"><</button>\n            <ul class=\"sotd-nav__list\">".concat(statNav, "</ul>\n            <button class=\"sotd-nav__btn sotd-nav__btn--next\">></button>\n          </div>\n        ");
       }
 
-      this.container.innerHTML += "\n\t\t<section class=\"sotd\">\n\t\t  <div id=\"sotd-quiz\"></div>\n          <header class=\"sotd-header\">Stat of the day</header>\n          <div class=\"sotd-content\">\n            <div class=\"sotd-stats__wrapper\">\n              <ul class=\"sotd-stats\">".concat(statsList, "</ul>\n            </div>\n            <ul class=\"sotd-details\">").concat(deetsList, "</ul>\n          </div>\n          ").concat(nav, "\n        </section>\n      ");
+      this.container.innerHTML += "\n\t\t<section class=\"sotd\">\n\t\t  <div id=\"sotd-quiz\"></div>\n          <header class=\"sotd-header\"><a href=\"/2020/stat-of-the-day/\">Stat of the day</a></header>\n          <div class=\"sotd-content\">\n            <div class=\"sotd-stats__wrapper\">\n              <ul class=\"sotd-stats\">".concat(statsList, "</ul>\n            </div>\n\t\t\t<ul class=\"sotd-details\">").concat(deetsList, "</ul>\n          </div>\n          ").concat(nav, "\n\t\t  <span class='sotd-link'><a href=\"/2020/stat-of-the-day/\">Explore more Stats ></a></span>\n        </section>\n      ");
     },
     addListeners: function addListeners() {
       var _this = this;
