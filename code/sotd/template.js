@@ -2,7 +2,7 @@ window.Templates = {}
 
 /********************************* MAIN *********************************/
 Templates.main = `
-	<header class="sotd-header"><% this.header %></header>
+	<header class="sotd-header"><a href="/2020/stat-of-the-day"><% this.header %></a></header>
 	<div class="sotd-section sotd-section--stack">
 		<% this.stackHTML %>
 		<button class="sotd-cards__next meta">Next Stat Plz</button>

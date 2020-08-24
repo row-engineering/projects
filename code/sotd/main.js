@@ -220,17 +220,17 @@ import '../../shared/utils/template'
       const social = []
 
       this.socialBtns.forEach(platform => {
-	    if (platform.medium === 'twitter') {
-			platform.link = platform.link.replace('_HEAD_', '')
-		}
-	    if (platform.medium === 'email') {
-			const dot = (explanation.length > 280) ? '...' : ''
-			platform.link = platform.link.split('&subject')[0] + '&subject=' + encodeURIComponent('Stat of the day')
-			platform.link = platform.link.replace(
-				/_HEAD_%0D%0A%0D%0A/g,
-				'_HEAD_%0D%0A%0D%0A' + encodeURIComponent(explanation.replace(/^(.{280}[^\s]*).*/, '$1')) + dot + '%0D%0A%0D%0A'
-			)
-	    }
+        if (platform.medium === 'twitter') {
+          platform.link = platform.link.replace('_HEAD_', '')
+        }
+        if (platform.medium === 'email') {
+          const dot = (explanation.length > 280) ? '...' : ''
+          platform.link = platform.link.split('&subject')[0] + '&subject=' + encodeURIComponent('Stat of the day')
+          platform.link = platform.link.replace(
+            /_HEAD_%0D%0A%0D%0A/g,
+            '_HEAD_%0D%0A%0D%0A' + encodeURIComponent(explanation.replace(/^(.{280}[^\s]*).*/, '$1')) + dot + '%0D%0A%0D%0A'
+          )
+        }
         let href = platform.link
         href = href.replace(/_LINK_/g, link)
         href = href.replace(/_ENCODEDLINK_/g, linkEncoded)

@@ -4,7 +4,7 @@
 	position: relative;
 	width: 100%;
 	height: calc(100vh - 150px);
-	max-height: 450px;
+	max-height: 420px;
 	margin: 0 auto 20px;
 	perspective: 1000px;
 	perspective-origin: 50% 150%;
@@ -96,6 +96,7 @@
 				margin: 15px 0 5px;
 				border-top: 1px solid $lightgrey;
 				border-bottom: 1px solid $lightgrey;
+				&:empty { border-top: 0; }
 			}
 		}
 	}
@@ -104,7 +105,7 @@
 		display: none;
 	}
 
-  @media (max-width: 350px) {
+  @media (max-width: 375px) {
 		&__card {
 			&-stat {
 				&--sm { font-size: 3.2rem; }

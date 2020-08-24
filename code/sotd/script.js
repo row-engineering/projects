@@ -444,7 +444,7 @@ exports.default = void 0;
 window.Templates = {};
 /********************************* MAIN *********************************/
 
-Templates.main = "\n\t<header class=\"sotd-header\"><% this.header %></header>\n\t<div class=\"sotd-section sotd-section--stack\">\n\t\t<% this.stackHTML %>\n\t\t<button class=\"sotd-cards__next meta\">Next Stat Plz</button>\n\t</div>\n\t<div class=\"sotd-section sotd-section--related\">\n\t\t<% this.relatedHTML %>\n\t</div>\n";
+Templates.main = "\n\t<header class=\"sotd-header\"><a href=\"/2020/stat-of-the-day\"><% this.header %></a></header>\n\t<div class=\"sotd-section sotd-section--stack\">\n\t\t<% this.stackHTML %>\n\t\t<button class=\"sotd-cards__next meta\">Next Stat Plz</button>\n\t</div>\n\t<div class=\"sotd-section sotd-section--related\">\n\t\t<% this.relatedHTML %>\n\t</div>\n";
 /********************************* STACK *********************************/
 
 Templates.stack = "\n\t<ul id=\"elasticstack\" class=\"elasticstack sotd-cards\">\n\t\t<%= for (var i = 0, l = this.cards.length; i < l; i++) { %>\n\t\t\t<% template(Templates.card, this.cards[i]) %>\n\t\t<%= } %>\n\t</ul>\n";

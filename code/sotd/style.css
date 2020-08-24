@@ -46,7 +46,7 @@
   position: relative;
   width: 100%;
   height: calc(100vh - 150px);
-  max-height: 450px;
+  max-height: 420px;
   margin: 0 auto 20px;
   perspective: 1000px;
   perspective-origin: 50% 150%; }
@@ -144,9 +144,11 @@
         margin: 15px 0 5px;
         border-top: 1px solid #CACACA;
         border-bottom: 1px solid #CACACA; }
+        .sotd-cards__card-footer__tags:empty {
+          border-top: 0; }
   .sotd-cards__next {
     display: none; }
-  @media (max-width: 350px) {
+  @media (max-width: 375px) {
     .sotd-cards__card-stat--sm {
       font-size: 3.2rem; }
     .sotd-cards__card-stat--md {
@@ -213,7 +215,7 @@
 
 /* stylelint-enable */
 .sotd-tagged {
-  margin-top: 30px; }
+  margin-top: 40px; }
   .sotd-tagged--empty {
     opacity: 0;
     pointer-events: none;
@@ -314,7 +316,7 @@
     padding-top: 40px; }
   .sotd-header {
     position: absolute;
-    top: 90px;
+    top: 150px;
     left: calc((50vw - 475px) / 2);
     width: 175px;
     margin: 0;
