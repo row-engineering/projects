@@ -138,14 +138,16 @@
       display: flex;
       flex-direction: column-reverse; }
       .sotd-cards__card-footer__tags {
-        font-family: "Input Mono", "SFMono-Regular", "Roboto Mono", "Lucida Console", Monaco, Courier, monospace;
-        font-size: 1.1rem;
         padding: 10px 0;
         margin: 15px 0 5px;
         border-top: 1px solid #CACACA;
         border-bottom: 1px solid #CACACA; }
         .sotd-cards__card-footer__tags:empty {
           border-top: 0; }
+        .sotd-cards__card-footer__tags button {
+          font-family: "Input Mono", "SFMono-Regular", "Roboto Mono", "Lucida Console", Monaco, Courier, monospace;
+          font-size: 1.1rem;
+          margin-left: 7px; }
   .sotd-cards__next {
     display: none; }
   @media (max-width: 375px) {
@@ -196,10 +198,11 @@
           border-top: 1px solid #CACACA; }
           .sotd-cards__card-footer__tags {
             flex-shrink: 0;
-            font-size: 1.3rem;
             padding: 0;
             margin: 0;
             border: none; }
+            .sotd-cards__card-footer__tags button {
+              font-size: 1.3rem; }
       .sotd-cards__next {
         display: block;
         height: 50px;
@@ -215,7 +218,11 @@
 
 /* stylelint-enable */
 .sotd-tagged {
+  position: relative;
   margin-top: 40px; }
+  .sotd-tagged #related-list {
+    position: absolute;
+    top: calc(-1 * var(--header-height-2) - 30px); }
   .sotd-tagged--empty {
     opacity: 0;
     pointer-events: none;

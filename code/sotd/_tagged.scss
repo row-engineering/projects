@@ -1,5 +1,11 @@
 .sotd-tagged {
+	position: relative;
 	margin-top: 40px;
+
+	#related-list {
+		position: absolute;
+		top: calc(-1 * var(--header-height-2) - 30px);
+	}
 
 	&--empty {
 		opacity: 0;
