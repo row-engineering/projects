@@ -54,7 +54,8 @@
       .sotd-stats__item--md {
         font-size: 6rem; }
       .sotd-stats__item a {
-        border-bottom: 0; }
+        border-bottom: 0;
+        color: var(--bright); }
   .sotd-details {
     display: flex;
     flex-wrap: nowrap; }
