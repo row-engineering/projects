@@ -350,9 +350,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         for (var i = 1, l = this.tags.length; i < l; i++) {
           var getRelated = this.getRelatedForTag(this.tags[i]);
 
-          if (!getRelated[0].empty && getRelated.length > relatedStats.length) {
-            this.tag = this.tags[i];
-            relatedStats = getRelated;
+          if (!getRelated[0].empty) {
+            if (relatedStats[0].empty || getRelated.length > relatedStats.length) {
+              this.tag = this.tags[i];
+              relatedStats = getRelated;
+            }
           }
         }
       }
@@ -631,7 +633,9 @@ function setTransformStyle(el, tval) {
   el.style.transform = tval;
 }
 
-var ElastiStack = /*#__PURE__*/function () {
+var ElastiStack =
+/*#__PURE__*/
+function () {
   function ElastiStack(el, options) {
     _classCallCheck(this, ElastiStack);
 

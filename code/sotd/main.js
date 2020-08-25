@@ -324,9 +324,11 @@ import '../../shared/utils/template'
       if (relatedStats[0].empty && this.tags.length > 1) {
         for (let i = 1, l = this.tags.length; i < l; i++) {
           const getRelated = this.getRelatedForTag(this.tags[i])
-          if (!getRelated[0].empty && getRelated.length > relatedStats.length) {
-            this.tag = this.tags[i]
-            relatedStats = getRelated
+          if (!getRelated[0].empty) {
+            if (relatedStats[0].empty || getRelated.length > relatedStats.length) {
+              this.tag = this.tags[i]
+              relatedStats = getRelated
+            }
           }
         }
       }
