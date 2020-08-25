@@ -53,6 +53,8 @@
         font-size: 5rem; }
       .sotd-stats__item--md {
         font-size: 6rem; }
+      .sotd-stats__item a {
+        border-bottom: 0; }
   .sotd-details {
     display: flex;
     flex-wrap: nowrap; }
@@ -76,6 +78,8 @@
         line-height: 1.1;
         font-weight: bold;
         margin-bottom: 20px; }
+        .sotd-details__item__desc a {
+          border-bottom: 0; }
       .sotd-details__item__expl {
         font-family: "GT Sectra", serif;
         font-size: 1.6rem;

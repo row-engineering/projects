@@ -8,8 +8,8 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
 (function () {
   var SOTD = {
     loadData: function loadData(container) {
-      this.container = document.getElementById(container); //   const statData = '/wp-content/projects/data/daily-stat/index.json'
-
+      this.getUrlVars();
+      this.container = document.getElementById(container);
       var statData = '/wp-content/projects/data/stat-of-the-day/latest.js';
       (0, _ajax.default)(statData, this.parse.bind(this));
     },
@@ -28,12 +28,17 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
     },
     tidyStats: function tidyStats(stats) {
       var s = [];
+      var slug = this.params['sotd'] || false;
 
       for (var key in stats) {
         var stat = stats[key];
 
         if (stat.statistic !== '' && stat.description !== '' && stat.explanation !== '') {
-          s.push(stat);
+          if (slug === stat.slug) {
+            s.unshift(stat);
+          } else {
+            s.push(stat);
+          }
         }
       }
 
@@ -57,8 +62,8 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       this.stats.forEach(function (stat, idx) {
         var source = stat['source-link'] ? "(<a href=\"".concat(stat['source-link'], "\" target=\"_blank\">source</a>)") : '';
         var statFont = stat.statistic.length < 5 ? 'lg' : stat.statistic.length < 10 ? 'md' : 'sm';
-        statsList += "<li class=\"sotd-stats__item sotd-stats__item--".concat(statFont, "\">").concat(stat.statistic, "</li>");
-        deetsList += "\n          <li class=\"sotd-details__item ".concat(idx === 0 ? 'sotd-details__item--active' : '', "\" data-idx=\"").concat(idx, "\">\n            <div class=\"sotd-details__item__desc\">").concat(stat.description, "</div>\n            <div class=\"sotd-details__item__expl\">").concat(stat.explanation, " ").concat(source, "</div>\n          </li>\n        ");
+        statsList += "<li class=\"sotd-stats__item sotd-stats__item--".concat(statFont, "\"><a href=\"").concat(stat.path, "\">").concat(stat.statistic, "</a></li>");
+        deetsList += "\n          <li class=\"sotd-details__item ".concat(idx === 0 ? 'sotd-details__item--active' : '', "\" data-idx=\"").concat(idx, "\">\n\t\t\t<div class=\"sotd-details__item__desc\">\n\t\t\t  <a href=\"").concat(stat.path, "\">").concat(stat.description, "</a>\n\t\t\t</div>\n            <div class=\"sotd-details__item__expl\">").concat(stat.explanation, " ").concat(source, "</div>\n          </li>\n        ");
         statNav += "<button class=\"sotd-nav__list__item ".concat(idx === 0 ? 'sotd-nav__list__item--active' : '', "\" data-idx=\"").concat(idx, "\" arial-label=\"navigate to stat ").concat(idx, "\"></button>");
       });
       var nav = '';
@@ -108,8 +113,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       this.statNav.querySelector(".sotd-nav__list__item[data-idx=\"".concat(this.idx, "\"]")).classList.add('sotd-nav__list__item--active');
     },
     checkForQuizAnswer: function checkForQuizAnswer() {
-      var params = this.getUrlVars();
-      var answer = params['sotd-quiz'] || false;
+      var answer = this.params['sotd-quiz'] || false;
 
       if (answer) {
         this.outputResults(answer);
@@ -136,7 +140,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       var p = window.location.href.replace(/[?&]+([^=&]+)=([^&]*)/gi, function (m, k, v) {
         vars[k] = v.split('#')[0];
       });
-      return vars;
+      this.params = vars;
     }
   };
   SOTD.loadData('freeform-sotd');

@@ -3,9 +3,8 @@ import ajax from '../../shared/utils/ajax'
 (function() {
   const SOTD = {
     loadData(container) {
+	  this.getUrlVars()
       this.container = document.getElementById(container)
-
-	//   const statData = '/wp-content/projects/data/daily-stat/index.json'
 	  const statData = '/wp-content/projects/data/stat-of-the-day/latest.js'
       ajax(statData, this.parse.bind(this))
     },
@@ -26,10 +25,15 @@ import ajax from '../../shared/utils/ajax'
 
     tidyStats(stats) {
 		let s = []
+		const slug = this.params['sotd'] || false;
 		for (const key in stats) {
 			const stat = stats[key]
 			if (stat.statistic !== '' && stat.description !== '' && stat.explanation !== '') {
-				s.push( stat )
+				if (slug === stat.slug) {
+					s.unshift( stat )
+				} else {
+					s.push( stat )
+				}
 			}
 		}
 		return s
@@ -37,7 +41,7 @@ import ajax from '../../shared/utils/ajax'
 
     init() {
       this.output()
-      this.addListeners()
+	  this.addListeners()
 	  this.checkForQuizAnswer()
       this.idx = 0
       this.total = this.stats.length
@@ -55,10 +59,12 @@ import ajax from '../../shared/utils/ajax'
       this.stats.forEach((stat, idx) => {
         const source = stat['source-link'] ? `(<a href="${stat['source-link']}" target="_blank">source</a>)` : ''
         const statFont = stat.statistic.length < 5 ? 'lg' : (stat.statistic.length < 10 ? 'md' : 'sm')
-        statsList += `<li class="sotd-stats__item sotd-stats__item--${statFont}">${stat.statistic}</li>`
+        statsList += `<li class="sotd-stats__item sotd-stats__item--${statFont}"><a href="${stat.path}">${stat.statistic}</a></li>`
         deetsList += `
           <li class="sotd-details__item ${idx === 0 ? 'sotd-details__item--active' : ''}" data-idx="${idx}">
-            <div class="sotd-details__item__desc">${stat.description}</div>
+			<div class="sotd-details__item__desc">
+			  <a href="${stat.path}">${stat.description}</a>
+			</div>
             <div class="sotd-details__item__expl">${stat.explanation} ${source}</div>
           </li>
         `
@@ -129,8 +135,7 @@ import ajax from '../../shared/utils/ajax'
 	},
 
 	checkForQuizAnswer() {
-		const params = this.getUrlVars()
-		const answer = params['sotd-quiz'] || false;
+		const answer = this.params['sotd-quiz'] || false;
 		if (answer) {
 			this.outputResults( answer )
 		}
@@ -161,11 +166,11 @@ import ajax from '../../shared/utils/ajax'
 	},
 
 	getUrlVars () {
-		let vars = {};
+		let vars = {}
 		const p = window.location.href.replace(/[?&]+([^=&]+)=([^&]*)/gi, function(m,k,v) {
-			vars[k] = v.split('#')[0];
-		});
-		return vars;
+			vars[k] = v.split('#')[0]
+		})
+		this.params = vars
 	}
   }
 
