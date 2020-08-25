@@ -40,7 +40,7 @@ Templates.card = `
 				<%= } %>
 			</div>
 			<div class="sotd-cards__card-footer__tags">
-					<%= for (var i = 0, l = this.tags.length; i < l; i++) { %>
+					<%= for (var i = 0, l = this.tags.length; (i < l && i < 3); i++) { %>
 						<%= var tag = this.tags[i]; %>
 						<button data-tag="<% tag %>" aria-label="See more stats tagged <% tag %>">#<% tag %></button>
 					<%= } %>
