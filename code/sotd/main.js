@@ -117,13 +117,16 @@ import '../../shared/utils/template'
       const nextBtn = this.container.querySelector('.sotd-cards__next')
       nextBtn.addEventListener('click', () => this.flingCard())
 
-      this.tagSelect.addEventListener('change', (e) => {
-        this.tag = e.currentTarget.value
-        this.updateRelatedList(true)
-      })
+      const cardTags = this.stack.querySelectorAll('.sotd-cards__card-footer__tags button')
+      cardTags.forEach(t => t.addEventListener('click', e => {
+        location.href = '#related-list'
+        this.tagSelect.value = e.currentTarget.dataset.tag
+        this.updateDropdown(e.currentTarget.dataset.tag)
+      }))
+      this.tagSelect.addEventListener('change', e => this.updateDropdown(e.currentTarget.value))
 
       const explanations = this.container.querySelectorAll('.sotd-cards__card-expl')
-      explanations.forEach(exp => exp.addEventListener('click', (e) => this.toggleExpl(e.currentTarget)))
+      explanations.forEach(exp => exp.addEventListener('click', e => this.toggleExpl(e.currentTarget)))
     },
 
     updateStat() {
@@ -181,11 +184,10 @@ import '../../shared/utils/template'
     cardData(card, palette, isFirst) {
       const date = card.date || false
       const source = this.getSourceHTML(card['source'], card['source-link'])
-      const fontSize = card.statistic.length < 5 ? 'lg' : (card.statistic.length < 10 ? 'md' : 'sm')
-      const tag = isFirst ? (this.isLanding ? 'h2' : 'h1') : 'div'
+      const fontSize = card.statistic.length < 7 ? 'lg' : (card.statistic.length < 10 ? 'md' : 'sm')
+      const hTag = isFirst ? (this.isLanding ? 'h2' : 'h1') : 'div'
 
-      let tags = card.tags.trim().length ? card.tags.split(',') : false
-      tags = tags ? tags.map(t => { return `#${t}` }).join(' ') : ''  // tag1,tag2 => #tag1 #tag2
+      let tags = card.tags.trim().length ? card.tags.split(',') : []
 
       return {
         source,
@@ -194,7 +196,7 @@ import '../../shared/utils/template'
         fontSize,
         palette,
         isFirst,
-        tag,
+        hTag,
         slug: card.slug,
         date: card.date,
         statistic: card.statistic,
@@ -220,17 +222,17 @@ import '../../shared/utils/template'
       const social = []
 
       this.socialBtns.forEach(platform => {
-	    if (platform.medium === 'twitter') {
-			platform.link = platform.link.replace('_HEAD_', '')
-		}
-	    if (platform.medium === 'email') {
-			const dot = (explanation.length > 280) ? '...' : ''
-			platform.link = platform.link.split('&subject')[0] + '&subject=' + encodeURIComponent('Stat of the day')
-			platform.link = platform.link.replace(
-				/_HEAD_%0D%0A%0D%0A/g,
-				'_HEAD_%0D%0A%0D%0A' + encodeURIComponent(explanation.replace(/^(.{280}[^\s]*).*/, '$1')) + dot + '%0D%0A%0D%0A'
-			)
-	    }
+        if (platform.medium === 'twitter') {
+          platform.link = platform.link.replace('_HEAD_', '')
+        }
+        if (platform.medium === 'email') {
+          const dot = (explanation.length > 280) ? '...' : ''
+          platform.link = platform.link.split('&subject')[0] + '&subject=' + encodeURIComponent('Stat of the day')
+          platform.link = platform.link.replace(
+            /_HEAD_%0D%0A%0D%0A/g,
+            '_HEAD_%0D%0A%0D%0A' + encodeURIComponent(explanation.replace(/^(.{280}[^\s]*).*/, '$1')) + dot + '%0D%0A%0D%0A'
+          )
+        }
         let href = platform.link
         href = href.replace(/_LINK_/g, link)
         href = href.replace(/_ENCODEDLINK_/g, linkEncoded)
@@ -272,6 +274,7 @@ import '../../shared/utils/template'
 
         const newCard = this.stack.querySelector(`[data-slug="${cardData.slug}"]`)
         const explanation = newCard.querySelector('.sotd-cards__card-expl')
+        const tags = newCard.querySelector('.sotd-cards__card-expl')
         Sharing.customize(newCard)
         explanation.addEventListener('click', (e) => this.toggleExpl(e.currentTarget))
       }, 300)
@@ -364,6 +367,11 @@ import '../../shared/utils/template'
         statistic: card.statistic,
         description: card.description
       }
+    },
+
+    updateDropdown(value) {
+      this.tag = value
+      this.updateRelatedList(true)
     },
 
     /********************************************************** utilities **********************************************************/

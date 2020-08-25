@@ -16,15 +16,13 @@
 /*--------------------------------------------------------------
 # Etc.
 --------------------------------------------------------------*/
-.video-callout,
-.embed--vimeo {
+.video-callout {
   position: relative;
   padding: 25px 0;
   background: var(--body);
   border-top: 1px solid #CACACA;
   border-bottom: 1px solid #CACACA; }
-  .video-callout .embed__wrapper,
-  .embed--vimeo .embed__wrapper {
+  .video-callout .embed__wrapper {
     display: block;
     width: calc(100vw - 83px);
     max-width: 322px;
@@ -34,22 +32,30 @@
     border-radius: 30px;
     border: 1px solid black; }
   .video-callout iframe,
-  .video-callout video,
-  .embed--vimeo iframe,
-  .embed--vimeo video {
+  .video-callout video {
     width: 100%;
     border: 1px solid black; }
-  .video-callout figcaption,
-  .embed--vimeo figcaption {
+  .video-callout figcaption {
     font-family: "Moderat", sans-serif;
     font-size: 1.8rem;
     line-height: 1.2;
     text-align: left;
     max-width: 300px;
     margin-top: 25px; }
+    .video-callout figcaption::before {
+      content: '';
+      display: block;
+      width: calc(100vw - 40px);
+      height: 75px;
+      margin-bottom: 10px;
+      background-size: contain;
+      background-repeat: no-repeat; }
+  .video-callout.sing-song figcaption::before {
+    background-image: url(/wp-content/projects/2020/whatsapp-elementary/assets/sing-song.svg); }
+  .video-callout.pratiquez-vocabulaire figcaption::before {
+    background-image: url(/wp-content/projects/2020/whatsapp-elementary/assets/pratiquez-vocabulaire.svg); }
   @media (min-width: 768px) {
-    .video-callout,
-    .embed--vimeo {
+    .video-callout {
       display: -webkit-box;
       display: -ms-flexbox;
       display: flex;
@@ -61,20 +67,19 @@
               align-items: center;
       max-width: calc(100vw - 40px); }
       .video-callout .embed__wrapper,
-      .video-callout figcaption,
-      .embed--vimeo .embed__wrapper,
-      .embed--vimeo figcaption {
+      .video-callout figcaption {
         -ms-flex-negative: 1;
             flex-shrink: 1;
         -webkit-box-flex: 0;
             -ms-flex-positive: 0;
                 flex-grow: 0;
         margin: 0; }
-      .video-callout figcaption,
-      .embed--vimeo figcaption {
+      .video-callout figcaption {
         font-size: 2.4rem;
-        margin-left: 40px; } }
+        margin-left: 40px; }
+        .video-callout figcaption::before {
+          height: 115px;
+          margin-bottom: 30px; } }
   @media (min-width: 992px) {
-    .video-callout figcaption,
-    .embed--vimeo figcaption {
+    .video-callout figcaption {
       margin-left: 60px; } }

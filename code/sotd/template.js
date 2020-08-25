@@ -2,7 +2,7 @@ window.Templates = {}
 
 /********************************* MAIN *********************************/
 Templates.main = `
-	<header class="sotd-header"><% this.header %></header>
+	<header class="sotd-header"><a href="/2020/stat-of-the-day"><% this.header %></a></header>
 	<div class="sotd-section sotd-section--stack">
 		<% this.stackHTML %>
 		<button class="sotd-cards__next meta">Next Stat Plz</button>
@@ -26,7 +26,7 @@ Templates.card = `
 	<li class="sotd-cards__card <% cardClass %>" data-slug="<% this.slug %>" tabindex="0">
 		<div class="sotd-cards__card-info">
 			<div class="sotd-cards__card-stat sotd-stat sotd-cards__card-stat--<% this.fontSize %>"><% this.statistic %></div>
-			<<% this.tag %> class="sotd-cards__card-desc sotd-desc"><% this.description %></<% this.tag %>>
+			<<% this.hTag %> class="sotd-cards__card-desc sotd-desc"><% this.description %></<% this.hTag %>>
 			<div class="sotd-cards__card-expl"><% this.explanation %></div> 
 			<div class="sotd-cards__card-meta">
 				<span class="sotd-date meta"><% this.date %></span>
@@ -39,7 +39,12 @@ Templates.card = `
 					<% template(Templates.socialBtn, this.socialBtns[i]) %>
 				<%= } %>
 			</div>
-			<div class="sotd-cards__card-footer__tags"><% this.tags %></div>
+			<div class="sotd-cards__card-footer__tags">
+					<%= for (var i = 0, l = this.tags.length; i < l; i++) { %>
+						<%= var tag = this.tags[i]; %>
+						<button data-tag="<% tag %>" aria-label="See more stats tagged <% tag %>">#<% tag %></button>
+					<%= } %>
+			</div>
 		</div>
 		<button class="screen-reader-text" onclick="document.querySelector('.sotd-tagged__header-dropdown').focus();">
 			Related Stats
@@ -54,6 +59,7 @@ Templates.card = `
 Templates.related = `
 	<%= var emptyClass = this.tags === false ? 'sotd-tagged--empty' : ''; %>
 	<div class="sotd-tagged <% emptyClass %>">
+		<div id="related-list"></div>
 		<h4 class="sotd-tagged__header">
 			More stats on
 			<select class="sotd-tagged__header-dropdown">

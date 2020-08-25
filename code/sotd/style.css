@@ -46,7 +46,7 @@
   position: relative;
   width: 100%;
   height: calc(100vh - 150px);
-  max-height: 450px;
+  max-height: 420px;
   margin: 0 auto 20px;
   perspective: 1000px;
   perspective-origin: 50% 150%; }
@@ -138,19 +138,23 @@
       display: flex;
       flex-direction: column-reverse; }
       .sotd-cards__card-footer__tags {
-        font-family: "Input Mono", "SFMono-Regular", "Roboto Mono", "Lucida Console", Monaco, Courier, monospace;
-        font-size: 1.1rem;
         padding: 10px 0;
         margin: 15px 0 5px;
         border-top: 1px solid #CACACA;
         border-bottom: 1px solid #CACACA; }
+        .sotd-cards__card-footer__tags:empty {
+          border-top: 0; }
+        .sotd-cards__card-footer__tags button {
+          font-family: "Input Mono", "SFMono-Regular", "Roboto Mono", "Lucida Console", Monaco, Courier, monospace;
+          font-size: 1.1rem;
+          margin-left: 7px; }
   .sotd-cards__next {
     display: none; }
-  @media (max-width: 350px) {
+  @media (max-width: 375px) {
     .sotd-cards__card-stat--sm {
       font-size: 3.2rem; }
     .sotd-cards__card-stat--md {
-      font-size: 4rem; }
+      font-size: 4.2rem; }
     .sotd-cards__card-stat--lg {
       font-size: 6rem; }
     .post .sotd-cards__card-desc {
@@ -194,10 +198,11 @@
           border-top: 1px solid #CACACA; }
           .sotd-cards__card-footer__tags {
             flex-shrink: 0;
-            font-size: 1.3rem;
             padding: 0;
             margin: 0;
             border: none; }
+            .sotd-cards__card-footer__tags button {
+              font-size: 1.3rem; }
       .sotd-cards__next {
         display: block;
         height: 50px;
@@ -213,7 +218,11 @@
 
 /* stylelint-enable */
 .sotd-tagged {
-  margin-top: 30px; }
+  position: relative;
+  margin-top: 40px; }
+  .sotd-tagged #related-list {
+    position: absolute;
+    top: calc(-1 * var(--header-height-2) - 30px); }
   .sotd-tagged--empty {
     opacity: 0;
     pointer-events: none;
@@ -314,7 +323,7 @@
     padding-top: 40px; }
   .sotd-header {
     position: absolute;
-    top: 90px;
+    top: 150px;
     left: calc((50vw - 475px) / 2);
     width: 175px;
     margin: 0;
