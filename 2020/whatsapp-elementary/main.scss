@@ -10,18 +10,18 @@
 	.embed__wrapper {
 		display: block;
 		width: calc(100vw - 83px);
-    max-width: 322px;		// 322px width - 20px padding - 2px border = 300px video
+		max-width: 322px;		// 322px width - 20px padding - 2px border = 300px video
 		padding: 35px 10px 25px;
 		margin: 0 auto;
-    background: white;
-    border-radius: 30px;
-    border: 1px solid black;
+		background: white;
+		border-radius: 30px;
+		border: 1px solid black;
 	}
 
 	iframe,
 	video {
 		width: 100%;
-    border: 1px solid black;
+    	border: 1px solid black;
 	}
 
 	figcaption {
@@ -31,23 +31,6 @@
 		text-align: left;
 		max-width: 300px;
 		margin-top: 25px;
-
-		&::before {
-			content: '';
-			display: block;
-			width: calc(100vw - 40px);
-			height: 75px;
-			margin-bottom: 10px;
-			background-size: contain;
-			background-repeat: no-repeat;
-		}
-	}
-
-	&.sing-song figcaption::before {
-		background-image: url(/wp-content/projects/2020/whatsapp-elementary/assets/sing-song.svg);
-	}
-	&.pratiquez-vocabulaire figcaption::before {
-		background-image: url(/wp-content/projects/2020/whatsapp-elementary/assets/pratiquez-vocabulaire.svg);
 	}
 
 	@media (min-width: $tablet) {
@@ -66,11 +49,6 @@
 		figcaption {
 			font-size: 2.4rem;
 			margin-left: 40px;
-
-			&::before {
-				height: 115px;
-				margin-bottom: 30px;
-			}
 		}
 	}
 
