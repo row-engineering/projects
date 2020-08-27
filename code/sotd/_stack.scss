@@ -41,7 +41,7 @@
 			&:nth-child(#{$i}) {
 				z-index: -#{$i};
 			}
-	 }
+	 	}
 
 		&:nth-child(4n - 3):not(.drag-along):not(.top-card) { transform: rotate(-1.5deg) !important; }
 		&:nth-child(4n - 2):not(.drag-along):not(.top-card) { transform: rotate(-3deg) !important; }

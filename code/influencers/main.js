@@ -7,7 +7,11 @@ import '../../shared/utils/template'
 (function() {
   const Influencers = {
     loadData() {
-      const indexData = '/wp-content/projects/data/influencer/index.json'
+      this.key = 'influencer'
+      if (window.mtiConfig && mtiConfig.key) {
+        this.key = mtiConfig.key
+      }
+      const indexData = `/wp-content/projects/data/${this.key}/index.json`
       ajax(indexData, this.init.bind(this), this.redirect404 )
     },
 
@@ -32,7 +36,6 @@ import '../../shared/utils/template'
     tidyInfluencerData(data) {
       data = data.filter(inf => {
         return (
-          inf.publish.toLowerCase()[0]    === 'y' &&
           inf.handle                      !== '' &&
           inf.link                        !== '' &&
           inf.platform                    !== '' &&
@@ -63,7 +66,7 @@ import '../../shared/utils/template'
       if (this.html[influencer]) {
         // TO DO: create data cache
       } else {
-        const influencerData = `/wp-content/projects/data/influencer/${influencer}.json`
+        const influencerData = `/wp-content/projects/data/${this.key}/${influencer}.json`
         ajax(influencerData, this.showInfluencer.bind(this, influencer, updateHistory), () => this.showLanding(true))
       }
     },
@@ -72,14 +75,16 @@ import '../../shared/utils/template'
       if (this.html.landingPage) {
         this.container.innerHTML = this.html.landingPage
       } else {
+        const emojiClass = window.mtiConfig && mtiConfig.emoji ? mtiConfig.emoji : 'hearts'
         const data = {
           influencers: this.data.influencers,
-          socialBtns: { social: this.updateSocialLinks('Meet the Influencer') }
+          socialBtns: { social: this.updateSocialLinks('Meet the Influencer') },
+          emojiClass
         }
         const landingPageHTML = template(Templates.landingPage, data)
 
         this.container.innerHTML = landingPageHTML
-        this.html.landingPage = landingPageHTML.replace('hearts animate', 'hearts') // this means the hearts will only animate on the first visit to the landing page
+        this.html.landingPage = landingPageHTML.replace('emoji animate', 'emoji') // this means the emoji will only animate on the first visit to the landing page
       }
 
       const linksSelector = '.landing-index__item'
