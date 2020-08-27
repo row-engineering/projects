@@ -14,7 +14,13 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
 (function () {
   var Influencers = {
     loadData: function loadData() {
-      var indexData = '/wp-content/projects/data/influencer/index.json';
+      this.key = 'influencer';
+
+      if (window.mtiConfig && mtiConfig.key) {
+        this.key = mtiConfig.key;
+      }
+
+      var indexData = "/wp-content/projects/data/".concat(this.key, "/index.json");
       (0, _ajax.default)(indexData, this.init.bind(this), this.redirect404);
     },
     init: function init(data) {
@@ -42,7 +48,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
     },
     tidyInfluencerData: function tidyInfluencerData(data) {
       data = data.filter(function (inf) {
-        return inf.publish.toLowerCase()[0] === 'y' && inf.handle !== '' && inf.link !== '' && inf.platform !== '' && inf.name !== '' && inf.followers !== '' && inf['intro-bio'] !== '' && inf['profile-image'] !== '' && inf['profile-image-thumbnail'] !== '' && inf['profile-image-preload'] !== '' && (inf.city !== '' || inf.country !== '');
+        return inf.handle !== '' && inf.link !== '' && inf.platform !== '' && inf.name !== '' && inf.followers !== '' && inf['intro-bio'] !== '' && inf['profile-image'] !== '' && inf['profile-image-thumbnail'] !== '' && inf['profile-image-preload'] !== '' && (inf.city !== '' || inf.country !== '');
       });
       data.map(function (inf) {
         return inf.websafeHandle = inf.handle.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
@@ -62,7 +68,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
 
       if (this.html[influencer]) {// TO DO: create data cache
       } else {
-        var influencerData = "/wp-content/projects/data/influencer/".concat(influencer, ".json");
+        var influencerData = "/wp-content/projects/data/".concat(this.key, "/").concat(influencer, ".json");
         (0, _ajax.default)(influencerData, this.showInfluencer.bind(this, influencer, updateHistory), function () {
           return _this2.showLanding(true);
         });
@@ -72,15 +78,17 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       if (this.html.landingPage) {
         this.container.innerHTML = this.html.landingPage;
       } else {
+        var emojiClass = window.mtiConfig && mtiConfig.emoji ? mtiConfig.emoji : 'hearts';
         var data = {
           influencers: this.data.influencers,
           socialBtns: {
             social: this.updateSocialLinks('Meet the Influencer')
-          }
+          },
+          emojiClass: emojiClass
         };
         var landingPageHTML = template(_templates.default.landingPage, data);
         this.container.innerHTML = landingPageHTML;
-        this.html.landingPage = landingPageHTML.replace('hearts animate', 'hearts'); // this means the hearts will only animate on the first visit to the landing page
+        this.html.landingPage = landingPageHTML.replace('emoji animate', 'emoji'); // this means the emoji will only animate on the first visit to the landing page
       }
 
       var linksSelector = '.landing-index__item';
@@ -198,7 +206,7 @@ exports.default = void 0;
 window.Templates = {};
 /********************************* LANDING PAGE *********************************/
 
-Templates.landingPage = "\n  <article class=\"landing mti\">\n    <header class=\"landing-header\">\n      <h1 class=\"landing-header__headline\">Meet the influencers</h1>\n      <div class=\"landing-header__byline\">By <a href=\"/author/andrew-deck/\" title=\"Posts by Andrew Deck\" class=\"author url fn\" rel=\"author\">Andrew Deck</a></div>\n      <div class=\"landing-header__dek\">What connects all these individuals? A thriving social platform, lots of creativity and, er, influence. Let us introduce you to some of our favorites.</div>\n    </header>\n    <section class=\"landing-index\">\n      <%= for (var i = 0, l = this.influencers.length; i < l; i++) { %>\n        <% template(Templates.influencerIndex, this.influencers[i]) %>\n      <%= } %>\n    </section>\n    <footer class=\"landing-footer\">\n      <% template(Templates.socialShare, this.socialBtns) %>\n      <div class=\"landing-footer__newsletter\">\n        <% template(Templates.metaHeader, {text: 'Get the Newsletter'}) %>\n        <form class=\"landing-footer__newsletter-form newsletter-form form form--short\">\n          <div class=\"landing-footer__newsletter-form__field form__field form__field--name\">\n            <label for=\"name\">Name</label>\n            <input id=\"name\" name=\"name\" type=\"text\" onblur=\"if(this.value==''){this.style.background='transparent';}\" onfocus=\"this.style.background='var(--body, white)'\">\n          </div>\n          <div class=\"landing-footer__newsletter-form__field form__field form__field--email\">\n            <label for=\"email\">Email</label>\n            <input id=\"email\" name=\"email\" type=\"text\" required onblur=\"if(this.value==''){this.style.background='transparent';}\" onfocus=\"this.style.background='var(--body, white)'\">\n\t\t        <span class=\"form__field__error\"></span>\n          </div>\n          <div class=\"landing-footer__newsletter-form__submit newsletter-form__submit form__submit\">\n            <input class=\"form__submit__btn mti-btn\" type=\"submit\" value=\"Sign Up\">\n            <input name=\"b_c76200c89df50977d8e39d720_b91e039431\" tabindex=\"-1\" value=\"\" aria-hidden=\"true\" type=\"hidden\">\n            <div class=\"landing-footer__newsletter-form__feedback form__submit__success\"></div>\n          </div>\n        </form>\n      </div>\n    </footer>\n    <div class=\"hearts animate\">\n      <span class=\"hearts__swell\"></span>\n      <span class=\"hearts__swell\"></span>\n      <span class=\"hearts__swell\"></span>\n      <span class=\"hearts__swell\"></span>\n      <span class=\"hearts__swell\"></span>\n      <span class=\"hearts__swell\"></span>\n      <span class=\"hearts__swell\"></span>\n      <span class=\"hearts__swell\"></span>\n      <span class=\"hearts__swell\"></span>\n    </div>\n  </article>\n";
+Templates.landingPage = "\n  <article class=\"landing mti\">\n    <header class=\"landing-header\">\n      <h1 class=\"landing-header__headline\">Meet the influencers</h1>\n      <div class=\"landing-header__byline\">By <a href=\"/author/andrew-deck/\" title=\"Posts by Andrew Deck\" class=\"author url fn\" rel=\"author\">Andrew Deck</a></div>\n      <div class=\"landing-header__dek\">What connects all these individuals? A thriving social platform, lots of creativity and, er, influence. Let us introduce you to some of our favorites.</div>\n    </header>\n    <section class=\"landing-index\">\n      <%= for (var i = 0, l = this.influencers.length; i < l; i++) { %>\n        <% template(Templates.influencerIndex, this.influencers[i]) %>\n      <%= } %>\n    </section>\n    <footer class=\"landing-footer\">\n      <% template(Templates.socialShare, this.socialBtns) %>\n      <div class=\"landing-footer__newsletter\">\n        <% template(Templates.metaHeader, {text: 'Get the Newsletter'}) %>\n        <form class=\"landing-footer__newsletter-form newsletter-form form form--short\">\n          <div class=\"landing-footer__newsletter-form__field form__field form__field--name\">\n            <label for=\"name\">Name</label>\n            <input id=\"name\" name=\"name\" type=\"text\" onblur=\"if(this.value==''){this.style.background='transparent';}\" onfocus=\"this.style.background='var(--body, white)'\">\n          </div>\n          <div class=\"landing-footer__newsletter-form__field form__field form__field--email\">\n            <label for=\"email\">Email</label>\n            <input id=\"email\" name=\"email\" type=\"text\" required onblur=\"if(this.value==''){this.style.background='transparent';}\" onfocus=\"this.style.background='var(--body, white)'\">\n\t\t        <span class=\"form__field__error\"></span>\n          </div>\n          <div class=\"landing-footer__newsletter-form__submit newsletter-form__submit form__submit\">\n            <input class=\"form__submit__btn mti-btn\" type=\"submit\" value=\"Sign Up\">\n            <input name=\"b_c76200c89df50977d8e39d720_b91e039431\" tabindex=\"-1\" value=\"\" aria-hidden=\"true\" type=\"hidden\">\n            <div class=\"landing-footer__newsletter-form__feedback form__submit__success\"></div>\n          </div>\n        </form>\n      </div>\n    </footer>\n    <div class=\"emoji animate <% this.emojiClass %>\">\n      <span class=\"emoji__swell\"></span>\n      <span class=\"emoji__swell\"></span>\n      <span class=\"emoji__swell\"></span>\n      <span class=\"emoji__swell\"></span>\n      <span class=\"emoji__swell\"></span>\n      <span class=\"emoji__swell\"></span>\n      <span class=\"emoji__swell\"></span>\n      <span class=\"emoji__swell\"></span>\n      <span class=\"emoji__swell\"></span>\n    </div>\n  </article>\n";
 Templates.influencerIndex = "\n  <button class=\"landing-index__item\" data-id=\"<% this.websafeHandle %>\" aria-label=\"Read our Q&A with <% this.handle %>\">\n    <figure class=\"landing-index__item__img-container image unloaded preload\">\n      <div class=\"landing-index__item__img image__container\">\n        <div class=\"image__wrapper\">\n          <img\n            src=\"<% this['profile-image-preload'] %>\"\n            data-src=\"<% this['profile-image'] %>\"\n            alt=\"<% this.handle %>\"\n          />\n        </div>\n      </div>\n    </figure>\n    <div class=\"landing-index__item__text\">\n      <%= var location = this.country ? this.country : this.city; %>\n      <span class=\"landing-index__item__country mono\"><span><% location %></span></span>\n      <h3 class=\"landing-index__item__handle\"><span><% this.handle %></span></h3>\n    </div>\n  </button>\n";
 /********************************* INFLUENCER PAGE *********************************/
 

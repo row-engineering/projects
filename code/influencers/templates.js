@@ -36,16 +36,16 @@ Templates.landingPage = `
         </form>
       </div>
     </footer>
-    <div class="hearts animate">
-      <span class="hearts__swell"></span>
-      <span class="hearts__swell"></span>
-      <span class="hearts__swell"></span>
-      <span class="hearts__swell"></span>
-      <span class="hearts__swell"></span>
-      <span class="hearts__swell"></span>
-      <span class="hearts__swell"></span>
-      <span class="hearts__swell"></span>
-      <span class="hearts__swell"></span>
+    <div class="emoji animate <% this.emojiClass %>">
+      <span class="emoji__swell"></span>
+      <span class="emoji__swell"></span>
+      <span class="emoji__swell"></span>
+      <span class="emoji__swell"></span>
+      <span class="emoji__swell"></span>
+      <span class="emoji__swell"></span>
+      <span class="emoji__swell"></span>
+      <span class="emoji__swell"></span>
+      <span class="emoji__swell"></span>
     </div>
   </article>
 `
