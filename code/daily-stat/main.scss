@@ -10,16 +10,12 @@
     font-size: 2.8rem;
     line-height: 1.1;
     font-weight: bold;
-	margin-bottom: 5px;
-	a {
-		border-bottom: 0;
-	}
+	  margin-bottom: 5px;
+	  a { border-bottom: 0; }
   }
 
-  #sotd-quiz {
-	h3 {
+  #sotd-quiz h3 {
 	  padding: 20px 0 12px 0;
-	}
   }
 
   &-stats {
@@ -38,7 +34,7 @@
     &__item {
       flex-basis: 100%;
       flex-shrink: 0;
-	  font-family: $monospace;
+	    font-family: $monospace;
       font-size: 8rem;
       line-height: 1;
       font-weight: bold;
@@ -46,12 +42,12 @@
       margin-bottom: 0;
 
       &--sm { font-size: 5rem; }
-	  &--md { font-size: 6rem; }
+	    &--md { font-size: 6rem; }
 
-	  a {
-		border-bottom: 0;
-		color: var(--bright);
-	  }
+      a {
+        border-bottom: 0;
+        color: var(--bright);
+      }
     }
   }
 
@@ -81,10 +77,8 @@
         font-size: 2.2rem;
         line-height: 1.1;
         font-weight: bold;
-		margin-bottom: 20px;
-		a {
-			border-bottom: 0;
-		}
+        margin-bottom: 20px;
+        a { border-bottom: 0; }
       }
 
       &__expl {
@@ -119,7 +113,7 @@
     &__list {
       display: flex;
       flex-wrap: nowrap;
-      justify-content: space-between;
+      justify-content: space-around;
       width: 100%;
 
       &__item {
@@ -138,19 +132,18 @@
     }
   }
 
-  &-link{
+  &-link {
 	  margin: 20px 0 10px 0;
 	  display: block;
 	  text-align: right;
-	  a {
-		color: var(--bright);
-		text-transform: uppercase;
-		font-size: 1.2rem;
-		border-bottom: 0;
-		font-family: $monospace;
-		&:hover {
-			border-bottom: 1px solid var(--bright);
-		}
+
+    a {
+      color: var(--bright);
+      text-transform: uppercase;
+      font-size: 1.2rem;
+      border-bottom: 0;
+      font-family: $monospace;
+      &:hover { border-bottom: 1px solid var(--bright); }
 	  }
   }
 
@@ -189,12 +182,12 @@
     &-nav {
       width: calc(33.33% - 8px);
       justify-content: flex-start;
-	}
+	  }
 
-	&-link {
-		float: right;
-		width: 200px;
-		margin-top: -25px;
+	  &-link {
+      float: right;
+      width: 200px;
+      margin-top: -25px;
 	  }
   }
 
@@ -229,7 +222,7 @@
           width: calc(50% - 20px);
           flex-basis: calc(50% - 20px);
           margin-right: 40px;
-		  margin-bottom: 0;
+		      margin-bottom: 0;
         }
 
         &__expl {

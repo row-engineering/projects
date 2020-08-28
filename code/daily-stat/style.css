@@ -107,7 +107,7 @@
     .sotd-nav__list {
       display: flex;
       flex-wrap: nowrap;
-      justify-content: space-between;
+      justify-content: space-around;
       width: 100%; }
       .sotd-nav__list__item {
         background: #CACACA;
