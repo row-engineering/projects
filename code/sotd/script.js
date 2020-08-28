@@ -177,6 +177,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       window.dataLayer.location = window.location.href.split('?')[0];
       window.dataLayer.title = this.currentStat.description;
       document.title = window.dataLayer.title + ' - Rest of World';
+      window.ga('set', 'page', window.dataLayer.location);
       window.ga('send', 'pageview', window.dataLayer);
     },
     getTags: function getTags() {
@@ -633,9 +634,7 @@ function setTransformStyle(el, tval) {
   el.style.transform = tval;
 }
 
-var ElastiStack =
-/*#__PURE__*/
-function () {
+var ElastiStack = /*#__PURE__*/function () {
   function ElastiStack(el, options) {
     _classCallCheck(this, ElastiStack);
 

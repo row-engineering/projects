@@ -153,7 +153,8 @@ import '../../shared/utils/template'
     sendPageView() {
       window.dataLayer.location = window.location.href.split('?')[0]
       window.dataLayer.title = this.currentStat.description
-      document.title = window.dataLayer.title + ' - Rest of World';
+	  document.title = window.dataLayer.title + ' - Rest of World';
+	  window.ga( 'set', 'page', window.dataLayer.location );
       window.ga( 'send', 'pageview', window.dataLayer );
     },
 
