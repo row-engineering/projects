@@ -154,7 +154,7 @@ import '../../shared/utils/template'
       window.dataLayer.location = window.location.href.split('?')[0]
       window.dataLayer.title = this.currentStat.description
 	  document.title = window.dataLayer.title + ' - Rest of World';
-	  window.ga( 'set', 'page', window.dataLayer.location );
+	  window.ga( 'set', 'page', window.location.pathname );
       window.ga( 'send', 'pageview', window.dataLayer );
     },
 
