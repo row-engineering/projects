@@ -77,6 +77,9 @@ import '../../shared/utils/template'
       } else {
         const emojiClass = window.mtiConfig && mtiConfig.emoji ? mtiConfig.emoji : 'hearts'
         const data = {
+          hed: document.querySelector('.post-header__text__title').innerText,
+          dek: document.querySelector('.post-header__text__dek').innerText,
+          byline: document.querySelector('.post-subheader__byline').innerHTML,
           influencers: this.data.influencers,
           socialBtns: { social: this.updateSocialLinks('Meet the Influencer') },
           emojiClass

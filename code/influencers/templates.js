@@ -5,9 +5,9 @@ window.Templates = {}
 Templates.landingPage = `
   <article class="landing mti">
     <header class="landing-header">
-      <h1 class="landing-header__headline">Meet the influencers</h1>
-      <div class="landing-header__byline">By <a href="/author/andrew-deck/" title="Posts by Andrew Deck" class="author url fn" rel="author">Andrew Deck</a></div>
-      <div class="landing-header__dek">What connects all these individuals? A thriving social platform, lots of creativity and, er, influence. Let us introduce you to some of our favorites.</div>
+      <h1 class="landing-header__headline"><% this.hed %></h1>
+      <div class="landing-header__byline"><% this.byline %></div>
+      <div class="landing-header__dek"><% this.dek %></div>
     </header>
     <section class="landing-index">
       <%= for (var i = 0, l = this.influencers.length; i < l; i++) { %>
