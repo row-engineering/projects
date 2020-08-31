@@ -446,4 +446,10 @@
       }
     }
   }
+
+  @media (min-width: $maxwidth) {
+    &__landing-link {
+      left: calc((100vw - 1440px) / 2 + 14px);
+    }
+  }
 }
