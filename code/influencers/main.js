@@ -22,6 +22,7 @@ import '../../shared/utils/template'
         socialBtns: { social }
       }
       this.html = {}
+      this.hed = document.querySelector('.post-header__text__title').innerText || 'Meet the influencers'
 
       try {
         this.tidyInfluencerData(JSON.parse(data))
@@ -77,11 +78,11 @@ import '../../shared/utils/template'
       } else {
         const emojiClass = window.mtiConfig && mtiConfig.emoji ? mtiConfig.emoji : 'hearts'
         const data = {
-          hed: document.querySelector('.post-header__text__title').innerText,
+          hed: this.hed,
           dek: document.querySelector('.post-header__text__dek').innerText,
           byline: document.querySelector('.post-subheader__byline').innerHTML,
           influencers: this.data.influencers,
-          socialBtns: { social: this.updateSocialLinks('Meet the Influencer') },
+          socialBtns: { social: this.updateSocialLinks(this.hed) },
           emojiClass
         }
         const landingPageHTML = template(Templates.landingPage, data)
@@ -106,7 +107,7 @@ import '../../shared/utils/template'
       const qTotal = content.filter(i => i.type.toLowerCase() === 'question').length
       const data = {
         index: this.data.influencers,
-        socialBtns:  { social: this.updateSocialLinks(`${influencer} | Meet the Influencer`) },
+        socialBtns:  { social: this.updateSocialLinks(`${influencer} | ${this.hed}`) },
         influencer: {
           content,
           info,

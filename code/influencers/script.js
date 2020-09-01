@@ -34,6 +34,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
         }
       };
       this.html = {};
+      this.hed = document.querySelector('.post-header__text__title').innerText || 'Meet the influencers';
 
       try {
         this.tidyInfluencerData(JSON.parse(data));
@@ -80,12 +81,12 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       } else {
         var emojiClass = window.mtiConfig && mtiConfig.emoji ? mtiConfig.emoji : 'hearts';
         var data = {
-          hed: document.querySelector('.post-header__text__title').innerText,
+          hed: this.hed,
           dek: document.querySelector('.post-header__text__dek').innerText,
           byline: document.querySelector('.post-subheader__byline').innerHTML,
           influencers: this.data.influencers,
           socialBtns: {
-            social: this.updateSocialLinks('Meet the Influencer')
+            social: this.updateSocialLinks(this.hed)
           },
           emojiClass: emojiClass
         };
@@ -114,7 +115,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       var data = {
         index: this.data.influencers,
         socialBtns: {
-          social: this.updateSocialLinks("".concat(influencer, " | Meet the Influencer"))
+          social: this.updateSocialLinks("".concat(influencer, " | ").concat(this.hed))
         },
         influencer: {
           content: content,
