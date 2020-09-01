@@ -107,10 +107,10 @@ Templates.influencerPage = `
       </div>
       <div class="influencer-main__column column--primary">
         <header class="influencer-header">
-          <h1 class="influencer-header__person">
-            <span class="influencer-header__person-handle"><% info.handle %></span>
+          <div class="influencer-header__person">
+            <h1 class="influencer-header__person-handle"><% info.handle %></h1>
             <span class="influencer-header__person-info"><span class="name"><% info.name %></span><span class="age"><% info.age %></span></span>
-          </h1>
+          </div>
           <div class="influencer-header__meta meta">
             <% info.followers %> <span class="influencer-header__meta-followers">Followers on</span> <% info.platform %>
             <span class="influencer-header__meta-location">

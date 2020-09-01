@@ -634,7 +634,9 @@ function setTransformStyle(el, tval) {
   el.style.transform = tval;
 }
 
-var ElastiStack = /*#__PURE__*/function () {
+var ElastiStack =
+/*#__PURE__*/
+function () {
   function ElastiStack(el, options) {
     _classCallCheck(this, ElastiStack);
 

@@ -119,13 +119,14 @@
     &__person,
     &__meta {
       color: var(--bright);
-      line-height: 1.5;
     }
 
     &__person {
-      margin-bottom: 0;
-      
+      margin-bottom: 5px;
+      line-height: 1.3;
+
       &-handle {
+        display: inline;
         font-size: 1.7rem;
         font-weight: normal;
       }
@@ -136,7 +137,7 @@
 
         .name::before {
           content: ', ';
-          margin-left: -8px;
+          margin-left: -4px;
           font-size: 1.4rem;
         }
 
@@ -145,6 +146,8 @@
     }
 
     &__meta {
+      line-height: 1.5;
+
       &-followers { text-transform: none; }
 
       &-location {
@@ -326,10 +329,7 @@
     &-header {
       &__person {
         &-handle { font-size: 1.9rem; }
-        &-info {
-          font-size: 2rem;
-          .name::before { margin-left: -12px; }
-        }
+        &-info { font-size: 2rem; }
       }
 
       &__meta { font-size: 1rem; }
@@ -398,7 +398,7 @@
         display: table-row;
         margin: 0;
       }
-      
+
       &__credit { margin-top: 5px; }
 
       .image__wrapper {
