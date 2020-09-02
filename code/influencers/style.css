@@ -105,6 +105,10 @@
 
 #blue-sky .landing-footer {
   padding: 40px 20px 20px; }
+  #blue-sky .landing-footer__more-mti {
+    margin-bottom: 40px; }
+    #blue-sky .landing-footer__more-mti a {
+      border-bottom: none; }
   #blue-sky .landing-footer .footer-share {
     margin-bottom: 50px; }
 
@@ -341,8 +345,12 @@
     font-size: 1.2rem;
     line-height: 1.3;
     margin: 15px 0 30px; }
-    #blue-sky .influencer-footer__meta-reporting__contribs::before {
-      content: '\2022'; }
+    #blue-sky .influencer-footer__meta-reporting__contribs {
+      text-transform: none; }
+      #blue-sky .influencer-footer__meta-reporting__contribs span {
+        text-transform: uppercase; }
+      #blue-sky .influencer-footer__meta-reporting__contribs::before {
+        content: '\2022'; }
 
 @media (min-width: 768px) {
   #blue-sky .influencer.mti {
@@ -552,21 +560,21 @@
     transform: rotate(45deg);
     transform-origin: 100% 100%; }
   .emoji.animate.hearts .emoji__swell:nth-child(1) {
-    opacity: 0.6; }
-  .emoji.animate.hearts .emoji__swell:nth-child(2) {
-    opacity: 0.8; }
-  .emoji.animate.hearts .emoji__swell:nth-child(3) {
     opacity: 0.4; }
+  .emoji.animate.hearts .emoji__swell:nth-child(2) {
+    opacity: 0.4; }
+  .emoji.animate.hearts .emoji__swell:nth-child(3) {
+    opacity: 0.8; }
   .emoji.animate.hearts .emoji__swell:nth-child(4) {
-    opacity: 0.6; }
-  .emoji.animate.hearts .emoji__swell:nth-child(5) {
     opacity: 0.5; }
+  .emoji.animate.hearts .emoji__swell:nth-child(5) {
+    opacity: 0.9; }
   .emoji.animate.hearts .emoji__swell:nth-child(6) {
-    opacity: 0.6; }
+    opacity: 1; }
   .emoji.animate.hearts .emoji__swell:nth-child(7) {
     opacity: 0.7; }
   .emoji.animate.hearts .emoji__swell:nth-child(8) {
-    opacity: 0.5; }
+    opacity: 0.7; }
   .emoji.animate.hearts .emoji__swell:nth-child(9) {
     opacity: 0.6; }
   .emoji.animate.clap .emoji__swell {

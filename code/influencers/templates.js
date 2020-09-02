@@ -15,7 +15,15 @@ Templates.landingPage = `
       <%= } %>
     </section>
     <footer class="landing-footer">
-      <% template(Templates.socialShare, this.socialBtns) %>
+      <div class="landing-footer__more">
+        <div class="landing-footer__more-mti">
+          <% template(Templates.metaHeader, {text: 'See More'}) %>
+          <%= for (var i = 0, l = this.mtiRecirc.length; i < l; i++) { %>
+            <a class="meta" href="<% this.mtiRecirc[i].link %>?utm-source=mti-mtiRecirc"><% this.mtiRecirc[i].text %></a>
+          <%= } %>
+        </div>
+        <% template(Templates.socialShare, this.socialBtns) %>
+      </div>
       <div class="landing-footer__newsletter">
         <% template(Templates.metaHeader, {text: 'Get the Newsletter'}) %>
         <form class="landing-footer__newsletter-form newsletter-form form form--short">
@@ -145,7 +153,7 @@ Templates.influencerPage = `
               <%= var contribs = info['additional-contributors']; %>
               <%= if (contribs) { %>
                 <span class="influencer-footer__meta-reporting__contribs">
-                  <% contribs %> contributed reporting
+                  Interview by <span><% contribs %></span>
                 </span>
               <%= } %>
             </div>

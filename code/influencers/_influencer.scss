@@ -252,7 +252,11 @@
         line-height: 1.3;
         margin: 15px 0 30px;
 
-        &__contribs::before { content: '\2022'; }
+        &__contribs {
+          text-transform: none;
+          span { text-transform: uppercase; }
+          &::before { content: '\2022'; }
+        }
       }
     }
   }
