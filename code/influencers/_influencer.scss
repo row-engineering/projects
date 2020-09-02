@@ -255,6 +255,7 @@
         &__contribs {
           text-transform: none;
           span { text-transform: uppercase; }
+          a { border: none; }
           &::before { content: '\2022'; }
         }
       }
