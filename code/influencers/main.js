@@ -187,7 +187,7 @@ import '../../shared/utils/template'
           link: '/2020/meet-the-influencers/'
         },
         'influencer-activists': {
-          text: 'Meet our second round of influencers - activist edition',
+          text: 'Meet our second round of influencers - activists',
           link: '/2020/meet-the-influencers-activists'
         }
       }
