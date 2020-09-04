@@ -10,10 +10,7 @@ import ajax from '../../shared/utils/ajax'
 			this.switchMasthead()
 			this.parallax()
 			this.arrangeHeader()
-
-			// this.srcset = this.getImgSrcset()
-
-			// this.amendReadingHeader()
+			this.amendReadingHeader()
 		},
 
 		switchMasthead() {
@@ -62,20 +59,24 @@ import ajax from '../../shared/utils/ajax'
 		},
 
 		arrangeHeader() {
+			// fetch elements
 			const headshot = document.querySelector('.post-content .image--float:first-child')
 			const info = headshot.nextElementSibling
 			const header = document.querySelector('.post-header__text')
 
+			// wrap rubric, title & dek in container div
 			const headerContents = header.innerHTML
 			header.innerHTML = ''
 			header.innerHTML = `<div class="office-hours__header">${headerContents}</div>`
 
+			// move expert headshot & info into the header
 			const div = document.createElement('div')
 			div.className = 'office-hours__expert'
 			div.insertAdjacentElement('afterbegin', headshot)
 			div.insertAdjacentElement('beforeend', info)
 			header.insertAdjacentElement('beforeend', div)
 
+			// update the headshot sizes attribute
 			const img = headshot.querySelector('img')
 			if (img) img.setAttribute('sizes', '(min-width: 992px) 200px, (min-width: 768px) 150px, 110px')
 		},
@@ -84,28 +85,16 @@ import ajax from '../../shared/utils/ajax'
 			const readingHeader = document.querySelector('div.reading-header h2') || false
 			if (readingHeader) {
 
-				const headerImg = document.querySelector('figure.post-header__image img') || false
-				if (headerImg) {
-					let imgUrl = ''
-					const interval = window.setInterval(function() {
-						try {
-							imgUrl = window.schema.NewsArticle.image.url
-							clearInterval(interval)
-							OfficeHours.addImage(readingHeader, imgUrl)
-						} catch(e) {}
-					}, 300)
+				const headshot = document.querySelector('.office-hours__expert img') || false
+				if (headshot) {
+					const div = document.createElement( 'div' )
+					div.className = 'reading-header__image'
+					div.innerHTML = `<img src="${headshot.src}" srcset="${headshot.srcset}" sizes="(min-width: 992px) 120px, 0px"/>`
+
+					readingHeader.parentNode.insertBefore(div, readingHeader)
 				}
 			}
 		},
-
-		addImage(el, imgUrl) {
-			const div = document.createElement( 'div' )
-			div.id = 'office-hours-image'
-			div.className = 'office-hours-image'
-			div.innerHTML = `<img src="${imgUrl}" srcset="${this.srcset}" sizes="(min-width: 992px) 120px, 0px"/>`
-
-			el.parentNode.insertBefore( div, el )
-		}
 	}
 
 	OfficeHours.init()

@@ -141,6 +141,11 @@
     .page--article .post-header__text .office-hours__expert {
       justify-content: center; } }
   @media (min-width: 992px) {
+    .page--article .reading-header__image img {
+      border-radius: 50%;
+      border: 1px solid var(--bright);
+      max-width: 120px;
+      margin-bottom: 20px; }
     .page--article .post-header__text {
       display: flex;
       justify-content: center;

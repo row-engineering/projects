@@ -12,8 +12,8 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       if (!this.container) return;
       this.switchMasthead();
       this.parallax();
-      this.arrangeHeader(); // this.srcset = this.getImgSrcset()
-      // this.amendReadingHeader()
+      this.arrangeHeader();
+      this.amendReadingHeader();
     },
     switchMasthead: function switchMasthead() {
       document.body.classList.remove('masthead-state-1');
@@ -58,17 +58,21 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       this.parallax = new Parallax(this.container);
     },
     arrangeHeader: function arrangeHeader() {
+      // fetch elements
       var headshot = document.querySelector('.post-content .image--float:first-child');
       var info = headshot.nextElementSibling;
-      var header = document.querySelector('.post-header__text');
+      var header = document.querySelector('.post-header__text'); // wrap rubric, title & dek in container div
+
       var headerContents = header.innerHTML;
       header.innerHTML = '';
-      header.innerHTML = "<div class=\"office-hours__header\">".concat(headerContents, "</div>");
+      header.innerHTML = "<div class=\"office-hours__header\">".concat(headerContents, "</div>"); // move expert headshot & info into the header
+
       var div = document.createElement('div');
       div.className = 'office-hours__expert';
       div.insertAdjacentElement('afterbegin', headshot);
       div.insertAdjacentElement('beforeend', info);
-      header.insertAdjacentElement('beforeend', div);
+      header.insertAdjacentElement('beforeend', div); // update the headshot sizes attribute
+
       var img = headshot.querySelector('img');
       if (img) img.setAttribute('sizes', '(min-width: 992px) 200px, (min-width: 768px) 150px, 110px');
     },
@@ -76,26 +80,15 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       var readingHeader = document.querySelector('div.reading-header h2') || false;
 
       if (readingHeader) {
-        var headerImg = document.querySelector('figure.post-header__image img') || false;
+        var headshot = document.querySelector('.office-hours__expert img') || false;
 
-        if (headerImg) {
-          var imgUrl = '';
-          var interval = window.setInterval(function () {
-            try {
-              imgUrl = window.schema.NewsArticle.image.url;
-              clearInterval(interval);
-              OfficeHours.addImage(readingHeader, imgUrl);
-            } catch (e) {}
-          }, 300);
+        if (headshot) {
+          var div = document.createElement('div');
+          div.className = 'reading-header__image';
+          div.innerHTML = "<img src=\"".concat(headshot.src, "\" srcset=\"").concat(headshot.srcset, "\" sizes=\"(min-width: 992px) 120px, 0px\"/>");
+          readingHeader.parentNode.insertBefore(div, readingHeader);
         }
       }
-    },
-    addImage: function addImage(el, imgUrl) {
-      var div = document.createElement('div');
-      div.id = 'office-hours-image';
-      div.className = 'office-hours-image';
-      div.innerHTML = "<img src=\"".concat(imgUrl, "\" srcset=\"").concat(this.srcset, "\" sizes=\"(min-width: 992px) 120px, 0px\"/>");
-      el.parentNode.insertBefore(div, el);
     }
   };
   OfficeHours.init();
