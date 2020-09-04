@@ -1,5 +1,3 @@
-import ajax from '../../shared/utils/ajax'
-
 (function() {
 	const OfficeHours = {
 		init() {
@@ -35,8 +33,8 @@ import ajax from '../../shared/utils/ajax'
 			for (let i = 1; i <= layersCount; i++) {
 				const img = document.createElement('img')
 				const path = '/wp-content/projects/code/office-hours/assets'
-				img.src = `${path}/office_hours_desktop_${i}.png`
-				img.srcset = `${path}/office_hours_desktop_${i}.png 2800w, ${path}/office_hours_mobile_${i}.png 1200w`
+				img.src = `${path}/Office_Hours_Desktop_${i}.png`
+				img.srcset = `${path}/Office_Hours_Desktop_${i}.png 2800w, ${path}/Office_Hours_Mobile_${i}.png 1200w`
 				img.sizes = '100vw'
 				img.dataset.depth = i === 1 ? 0.1 : i * 0.2;
 				this.container.insertAdjacentElement('beforeend', img)

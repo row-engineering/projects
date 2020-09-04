@@ -1,10 +1,6 @@
 (function(){function r(e,n,t){function o(i,f){if(!n[i]){if(!e[i]){var c="function"==typeof require&&require;if(!f&&c)return c(i,!0);if(u)return u(i,!0);var a=new Error("Cannot find module '"+i+"'");throw a.code="MODULE_NOT_FOUND",a}var p=n[i]={exports:{}};e[i][0].call(p.exports,function(r){var n=e[i][1][r];return o(n||r)},p,p.exports,r,e,n,t)}return n[i].exports}for(var u="function"==typeof require&&require,i=0;i<t.length;i++)o(t[i]);return o}return r})()({1:[function(require,module,exports){
 "use strict";
 
-var _ajax = _interopRequireDefault(require("../../shared/utils/ajax"));
-
-function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
-
 (function () {
   var OfficeHours = {
     init: function init() {
@@ -35,8 +31,8 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
       for (var i = 1; i <= layersCount; i++) {
         var img = document.createElement('img');
         var path = '/wp-content/projects/code/office-hours/assets';
-        img.src = "".concat(path, "/office_hours_desktop_").concat(i, ".png");
-        img.srcset = "".concat(path, "/office_hours_desktop_").concat(i, ".png 2800w, ").concat(path, "/office_hours_mobile_").concat(i, ".png 1200w");
+        img.src = "".concat(path, "/Office_Hours_Desktop_").concat(i, ".png");
+        img.srcset = "".concat(path, "/Office_Hours_Desktop_").concat(i, ".png 2800w, ").concat(path, "/Office_Hours_Mobile_").concat(i, ".png 1200w");
         img.sizes = '100vw';
         img.dataset.depth = i === 1 ? 0.1 : i * 0.2;
         this.container.insertAdjacentElement('beforeend', img);
@@ -95,48 +91,5 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
   };
   OfficeHours.init();
 })();
-
-},{"../../shared/utils/ajax":2}],2:[function(require,module,exports){
-"use strict";
-
-Object.defineProperty(exports, "__esModule", {
-  value: true
-});
-exports.default = void 0;
-
-function ajax(url, success, failure) {
-  var method = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : 'GET';
-  var async = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : true;
-
-  if (!success) {
-    success = function success() {
-      return;
-    };
-  }
-
-  if (!failure) {
-    failure = function failure() {
-      console.log('request to ' + url + ' failed');
-    };
-  }
-
-  var xhr = new XMLHttpRequest();
-
-  xhr.onreadystatechange = function () {
-    if (xhr.readyState === XMLHttpRequest.DONE) {
-      if (xhr.status === 200) {
-        success(xhr.response);
-      } else {
-        failure();
-      }
-    }
-  };
-
-  xhr.open(method, url, async);
-  xhr.send();
-}
-
-var _default = ajax;
-exports.default = _default;
 
 },{}]},{},[1]);
