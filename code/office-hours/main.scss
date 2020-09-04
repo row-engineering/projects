@@ -1,0 +1,152 @@
+@import '../../../themes/orbis/static-assets/scss/global/_variables.scss';
+@import 'helpers';
+
+.page--article {
+	--mast: var(--bright);
+
+	.masthead {
+		visibility: hidden;	// hide until style class is updated
+	}
+
+	&:not(.mast-ahoy) .masthead {
+		position: absolute;
+		background: transparent;
+	}
+
+	.post-header {
+		color: black;
+
+		&__text {
+			width: calc(100% - 40px);
+			padding: 0;
+			bottom: auto;
+			top: calc(var(--header-height-2) + 20px);
+
+			&::before { content: none; }
+
+			&__section {
+				margin-bottom: 5px;
+				span {
+					background: transparent;
+					color: var(--bright);
+					font-size: 1.4rem;
+					padding: 0;
+				}
+			}
+
+			&__title,
+			&__dek {
+				text-shadow: none;
+			}
+
+			&__title { margin: 0 0 5px; }
+
+			&__dek {
+				font-family: $gtsectra;
+				font-size: 1.8rem;
+				margin: 0 0 20px;
+			}
+
+			.office-hours {
+				&__header {
+					border-bottom: 1px solid #777;
+					margin-bottom: 20px;
+				}
+
+				&__expert {
+					display: flex;
+					.image--float:first-child {
+						@extend %expert-headshot;
+						.image__container { float: none; }
+						+ ul { @extend %expert-info; }
+					}
+				}
+			}
+		}
+
+		&__image {
+			.image__wrapper.parallax {
+				background: #AFDDFF;
+				img { min-height: 100vh; }
+			}
+		}
+	}
+
+	.post-image-credit::before,
+	.post-subheader::before {
+		content: none;
+	}
+
+	// in case the JS fails, these styles will still apply to the headshot & info
+	// in their original location, within the post body
+	.post-content {
+		.image--float:first-child {
+			@extend %expert-headshot;
+			+ ul {
+				@extend %expert-info;
+				+ p { clear: both; }
+			}
+		}
+	}
+
+	@media (min-width: $fullwell) {
+		.post-header__text {
+			width: calc(100vw - 120px);
+			max-width: calc(100vw - 120px);
+			margin: 0 60px;
+		}
+	}
+
+	@media (min-width: $tablet) {
+		.post-header__text {
+			&__section span { font-size: 1.8rem; }
+			&__dek { font-size: 2.8rem; }
+			.office-hours__expert { justify-content: center; }
+		}
+	}
+
+	@media (min-width: $desktop) {
+		.reading-header__image img {
+			border-radius: 50%;
+			border: $default-border;
+			max-width: 120px;
+			margin-bottom: 20px;
+		}
+
+		.post-header__text {
+			display: flex;
+			justify-content: center;
+			top: calc(var(--header-height-2) + 40px);
+
+			&__section,
+			&__title {
+				margin-bottom: 10px;
+			}
+
+			&__section span { font-size: 2rem; }
+
+			.office-hours {
+				&__header {
+					border: none;
+					min-width: 400px;
+					margin: 0 40px 0 0;
+				}
+
+				&__expert {
+					justify-content: flex-start;
+				}
+			}
+		}
+
+		.post-content {
+			.image--float:first-child {
+				.image__container {
+					height: 150px;
+					width: 150px;
+				}
+
+				+ ul { height: 150px; }
+			}
+		}
+	}
+}
