@@ -87,9 +87,12 @@ import ajax from '../../shared/utils/ajax'
 
 				const headshot = document.querySelector('.office-hours__expert img') || false
 				if (headshot) {
+					const src = headshot.src || headshot.dataset.src
+					const srcset = headshot.srcset || headshot.dataset.srcset
+
 					const div = document.createElement( 'div' )
 					div.className = 'reading-header__image'
-					div.innerHTML = `<img src="${headshot.src}" srcset="${headshot.srcset}" sizes="(min-width: 992px) 120px, 0px"/>`
+					div.innerHTML = `<img src="${src}" srcset="${srcset}" sizes="(min-width: 992px) 120px, 0px"/>`
 
 					readingHeader.parentNode.insertBefore(div, readingHeader)
 				}

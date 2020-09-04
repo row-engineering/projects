@@ -83,9 +83,11 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
         var headshot = document.querySelector('.office-hours__expert img') || false;
 
         if (headshot) {
+          var src = headshot.src || headshot.dataset.src;
+          var srcset = headshot.srcset || headshot.dataset.srcset;
           var div = document.createElement('div');
           div.className = 'reading-header__image';
-          div.innerHTML = "<img src=\"".concat(headshot.src, "\" srcset=\"").concat(headshot.srcset, "\" sizes=\"(min-width: 992px) 120px, 0px\"/>");
+          div.innerHTML = "<img src=\"".concat(src, "\" srcset=\"").concat(srcset, "\" sizes=\"(min-width: 992px) 120px, 0px\"/>");
           readingHeader.parentNode.insertBefore(div, readingHeader);
         }
       }
