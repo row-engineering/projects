@@ -26,15 +26,16 @@
     },
     addParallaxLayers: function addParallaxLayers() {
       // add layers
-      var layersCount = 3;
+      var layersCount = 6;
+      var layerMvmts = [.05, .35, .2, .45, 1, .05];
 
       for (var i = 1; i <= layersCount; i++) {
         var img = document.createElement('img');
         var path = '/wp-content/projects/code/office-hours/assets';
-        img.src = "".concat(path, "/Office_Hours_Desktop_").concat(i, ".png");
-        img.srcset = "".concat(path, "/Office_Hours_Desktop_").concat(i, ".png 2800w, ").concat(path, "/Office_Hours_Mobile_").concat(i, ".png 1200w");
+        img.src = "".concat(path, "/office_hours_desktop-").concat(i, ".png");
+        img.srcset = "".concat(path, "/office_hours_desktop-").concat(i, ".png 2800w, ").concat(path, "/office_hours_mobile-").concat(i, ".png 1200w");
         img.sizes = '100vw';
-        img.dataset.depth = i === 1 ? 0.1 : i * 0.15 - .1;
+        img.dataset.depth = layerMvmts[i - 1];
         this.container.insertAdjacentElement('beforeend', img);
       } // update lazy load classes
 
