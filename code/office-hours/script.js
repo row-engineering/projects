@@ -34,7 +34,7 @@
         img.src = "".concat(path, "/Office_Hours_Desktop_").concat(i, ".png");
         img.srcset = "".concat(path, "/Office_Hours_Desktop_").concat(i, ".png 2800w, ").concat(path, "/Office_Hours_Mobile_").concat(i, ".png 1200w");
         img.sizes = '100vw';
-        img.dataset.depth = i === 1 ? 0.1 : i * 0.2;
+        img.dataset.depth = i === 1 ? 0.1 : i * 0.15 - .1;
         this.container.insertAdjacentElement('beforeend', img);
       } // update lazy load classes
 
@@ -51,7 +51,12 @@
       var pic = this.container.querySelector('picture') || this.container.querySelector('img');
       if (pic) this.container.removeChild(pic); // init parallax
 
-      this.parallax = new Parallax(this.container);
+      this.parallax = new Parallax(this.container, {
+        scalarX: 5,
+        scalarY: 3,
+        frictionX: .05,
+        frictionY: .03
+      });
     },
     arrangeHeader: function arrangeHeader() {
       // fetch elements

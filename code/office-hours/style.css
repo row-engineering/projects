@@ -122,7 +122,8 @@
     .page--article .post-header__image .image__wrapper.parallax {
       background: #AFDDFF; }
       .page--article .post-header__image .image__wrapper.parallax img {
-        min-height: 100vh; }
+        min-height: 100vh;
+        transition: none; }
   .page--article .post-image-credit::before,
   .page--article .post-subheader::before {
     content: none; }

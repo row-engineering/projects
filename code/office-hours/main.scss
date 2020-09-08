@@ -67,7 +67,10 @@
 		&__image {
 			.image__wrapper.parallax {
 				background: #AFDDFF;
-				img { min-height: 100vh; }
+				img {
+					min-height: 100vh;
+					transition: none;
+				}
 			}
 		}
 	}
