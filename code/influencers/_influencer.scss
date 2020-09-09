@@ -259,6 +259,10 @@
           &::before { content: '\2022'; }
         }
       }
+
+      &-correction {
+        text-transform: none;
+      }
     }
   }
 

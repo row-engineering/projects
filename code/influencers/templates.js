@@ -157,6 +157,12 @@ Templates.influencerPage = `
                 </span>
               <%= } %>
             </div>
+            <%= var correction = info.correction; %>
+            <%= if (correction) { %>
+              <div class="influencer-footer__meta-correction post-footer__corrections meta">
+                <strong>Correction:</strong> <% correction %>
+              </div>
+            <%= } %>
           </div>
           <% template(Templates.socialShare, this.socialBtns) %>
         </footer>
