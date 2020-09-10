@@ -79,6 +79,10 @@
 
 @media (min-width: 992px) {
   .page-content .team {
-    max-width: 950px; }
+    max-width: 790px;
+    justify-content: flex-start; }
     .page-content .team .person {
-      flex-basis: calc(33.33% - 20px); } }
+      flex-basis: 250px;
+      margin-right: 20px; }
+      .page-content .team .person:nth-child(3n + 3) {
+        margin-right: 0; } }

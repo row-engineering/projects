@@ -80,8 +80,14 @@
 
 	@media (min-width: $desktop) {
 		.team {
-			max-width: 950px;
-			.person { flex-basis: calc(33.33% - 20px); }
+			max-width: 790px;
+			justify-content: flex-start;
+			
+			.person {
+				flex-basis: 250px;
+				margin-right: 20px;
+				&:nth-child(3n + 3) { margin-right: 0; }
+			}
 		}
 	}
 }
