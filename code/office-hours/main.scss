@@ -155,6 +155,8 @@
 
 				&__expert {
 					justify-content: flex-start;
+					flex-basis: 45%;
+					flex-shrink: 0;
 				}
 			}
 		}
@@ -168,6 +170,12 @@
 
 				+ ul { height: 150px; }
 			}
+		}
+	}
+
+	@media (min-width: $maxwidth) {
+		.post-header__text {
+			max-width: 1320px;
 		}
 	}
 }
