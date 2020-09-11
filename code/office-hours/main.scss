@@ -73,8 +73,8 @@
 					width: 100%;
 					height: auto;
 					min-height: 0;
-					object-fit: contain;
-					object-position: center bottom;
+					max-height: 50vh;
+					object-position: center top;
 					position: absolute !important; 	// override parallax.js style
 					top: auto !important;	// override parallax.js style
 					bottom: 0;

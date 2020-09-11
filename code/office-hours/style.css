@@ -126,10 +126,9 @@
         width: 100%;
         height: auto;
         min-height: 0;
-        -o-object-fit: contain;
-           object-fit: contain;
-        -o-object-position: center bottom;
-           object-position: center bottom;
+        max-height: 50vh;
+        -o-object-position: center top;
+           object-position: center top;
         position: absolute !important;
         top: auto !important;
         bottom: 0;
