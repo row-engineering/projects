@@ -1,3 +1,5 @@
+/* stylelint-disable declaration-no-important */
+
 @import '../../../themes/orbis/static-assets/scss/global/_variables.scss';
 @import 'helpers';
 
@@ -68,7 +70,14 @@
 			.image__wrapper.parallax {
 				background: #AFDDFF;
 				img {
-					height: 100%;
+					width: 100%;
+					height: auto;
+					min-height: 0;
+					object-fit: contain;
+					object-position: center bottom;
+					position: absolute !important; 	// override parallax.js style
+					top: auto !important;	// override parallax.js style
+					bottom: 0;
 					transition: none;
 				}
 			}
@@ -105,6 +114,15 @@
 			&__section span { font-size: 1.8rem; }
 			&__dek { font-size: 2.8rem; }
 			.office-hours__expert { justify-content: center; }
+		}
+	}
+
+	@media (min-width: $tablet) and (orientation: portrait) {
+		.post-header {
+			height: calc(var(--vh, 1vh) * 80);
+			&__image {
+				.image__container { padding-bottom: calc(var(--vh, 1vh) * 80); }
+			}
 		}
 	}
 
@@ -153,3 +171,5 @@
 		}
 	}
 }
+
+/* stylelint-enable */

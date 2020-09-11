@@ -1,3 +1,4 @@
+/* stylelint-disable declaration-no-important */
 /*--------------------------------------------------------------
 # Colors
 --------------------------------------------------------------*/
@@ -122,7 +123,16 @@
     .page--article .post-header__image .image__wrapper.parallax {
       background: #AFDDFF; }
       .page--article .post-header__image .image__wrapper.parallax img {
-        height: 100%;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        -o-object-fit: contain;
+           object-fit: contain;
+        -o-object-position: center bottom;
+           object-position: center bottom;
+        position: absolute !important;
+        top: auto !important;
+        bottom: 0;
         transition: none; }
   .page--article .post-image-credit::before,
   .page--article .post-subheader::before {
@@ -141,6 +151,11 @@
       font-size: 2.8rem; }
     .page--article .post-header__text .office-hours__expert {
       justify-content: center; } }
+  @media (min-width: 768px) and (orientation: portrait) {
+    .page--article .post-header {
+      height: calc(var(--vh, 1vh) * 80); }
+      .page--article .post-header__image .image__container {
+        padding-bottom: calc(var(--vh, 1vh) * 80); } }
   @media (min-width: 992px) {
     .page--article .reading-header__image img {
       border-radius: 50%;
@@ -166,3 +181,5 @@
       width: 150px; }
     .page--article .post-content .image--float:first-child + ul {
       height: 150px; } }
+
+/* stylelint-enable */
