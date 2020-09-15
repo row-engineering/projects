@@ -8,27 +8,23 @@
 			this.header.insertAdjacentElement('beforeend', this.headerImg)
 
 			// other customizations
-			this.addFeaturedImage()
+			this.moveFeaturedImage()
 			this.switchMasthead()
 			this.moveMeta()
 
 			// init intersection listeners for desktop scroll
 			const isDesktop = window.matchMedia('(min-width: 992px)').matches
 			if (isDesktop) this.initStickyImage()
+			this.addResizeListener()
 
 			// init lazy-loading
 			LazyLoad.observe()
 		},
 
-		addFeaturedImage() {
-			let image = false
-			const interval = window.setInterval(function() {
-				try {
-					image = window.schema.NewsArticle.image
-					clearInterval(interval)
-					Lingo.addImage(image.url, image.width)
-				} catch(e) {}
-			}, 300)
+		moveFeaturedImage() {
+			const img = document.querySelector('.post-content > .image--inline:first-child')
+			img.dataset.idx = 0
+			this.headerImg.insertAdjacentElement('afterbegin', img)
 		},
 
 		switchMasthead() {
@@ -41,25 +37,6 @@
 			const meta = document.querySelector('.post-subheader')
 			const introEnd = document.querySelector('.chapter_break')
 			introEnd.insertAdjacentElement('beforebegin', meta)
-		},
-
-		addImage(url, width) {
-			if (this.headerImg.innerHTML !== '') return
-
-			const relativeUrl = '/wp-content/' + url.split('/wp-content/')[1]
-			const parts = relativeUrl.split('.')
-			const path = parts[0]
-			const ext = parts[1]
-			const sizes = ['768x432', '1600x900', '2800x1575']
-
-			let srcset = ''
-			sizes.forEach(s => {
-				const w = parseInt(s.split('x')[0])
-				if (width >= w) srcset += `${path}-${s}.${ext} ${w}w,`
-			})
-
-			const img = `<img class="featured-image" srcset="${srcset}" src="${path}-768x432.${ext}" sizes="(min-width: 992px) 50vw, 100vw">`
-			this.headerImg.innerHTML = img
 		},
 
 		initStickyImage() {
@@ -75,7 +52,9 @@
 			const entries = content.innerHTML.split('<span class="chapter_break"></span>')
 			let count = 1
 			entries.forEach((e, i) => {
-				if (e.indexOf('</h2>') >= 0) {	// contains a dictionary entry
+				if (i === 0) {	// lingo intro
+					entries[i] = `<div class="lingo-intro lingo-entry" data-idx="0">${e}</div>`
+				} else if (e.indexOf('</h2>') >= 0) {	// lingo entry
 					entries[i] = `<div class="lingo-entry" data-idx="${count}">${e}</div>`
 					count++
 				}
@@ -86,19 +65,20 @@
 		},
 
 		copyImagesToHeader() {
-			this.entries.forEach((e, i) => {
+			this.entries.forEach(e => {
 				const figure = e.querySelector('.image--inline')
 				if (figure) {
-					figure.dataset.idx = i + 1
+					const idx = figure.parentElement.dataset.idx
+					figure.dataset.idx = idx
 					this.headerImg.innerHTML += figure.outerHTML
 				}
 			})
 		},
 
 		addObserver() {
-			const rootMargin = `-${parseInt(window.innerHeight / 4)}px 0px -${parseInt(window.innerHeight / 2.5)}px`
-			const observer = new IntersectionObserver(this.onEntry, { rootMargin: rootMargin } )
-			this.entries.forEach((e) => observer.observe(e))
+			const rootMargin = `-40% 0px -55%`
+			this.observer = this.observer || new IntersectionObserver(this.onEntry, { rootMargin: rootMargin } )
+			this.entries.forEach((e) => this.observer.observe(e))
 		},
 
 		onEntry(entries) {
@@ -124,6 +104,19 @@
 			const activeEntry = document.querySelector('.lingo-entry.lingo-active') || false
 			if (activeEntry) activeEntry.classList.remove('lingo-active')
 			entry.classList.add('lingo-active')
+		},
+
+		addResizeListener() {
+			window.addEventListener('resize', () => {
+				const isDesktop = window.matchMedia('(min-width: 992px)').matches
+				if (isDesktop) {
+					this.entries ? this.addObserver() : this.initStickyImage()
+				} else {
+					if (this.entries) {
+						this.entries.forEach((e) => this.observer.unobserve(e))
+					}
+				}
+			})
 		}
 	}
 

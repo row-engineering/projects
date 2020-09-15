@@ -26,6 +26,11 @@
   .article--blue-sky .post-container,
   .article--blue-sky .post-footer {
     display: block !important; }
+  .article--blue-sky .post-container .image--inline.screenshot .image__container {
+    border: 1px solid var(--bright); }
+  .article--blue-sky .post-container .image--inline figcaption {
+    font-size: 1rem;
+    text-align: right; }
   .article--blue-sky .post-header {
     display: -webkit-box;
     display: -ms-flexbox;
@@ -39,71 +44,56 @@
       .article--blue-sky .post-header__text__section, .article--blue-sky .post-header__text__dek {
         display: none; }
       .article--blue-sky .post-header__text__title {
-        margin: 20px 0 0; }
-    .article--blue-sky .post-header__image.image figcaption:not(:empty) {
-      display: block;
-      text-align: right; }
+        margin: 0; }
+    .article--blue-sky .post-header__image .image {
+      margin: 20px 0; }
+  .article--blue-sky .post-subheader__byline {
+    padding-top: 10px; }
   .article--blue-sky .post-subheader__meta {
     padding-bottom: 0; }
   .article--blue-sky .post-image-credit {
     display: none; }
-  .article--blue-sky .post-container h2 {
-    margin-bottom: 18px; }
-  .article--blue-sky .post-container .image--inline.screenshot .image__container {
-    border: 1px solid var(--bright); }
-  .article--blue-sky .post-container .image--inline figcaption {
-    font-size: 1rem;
-    text-align: right; }
-  .article--blue-sky .post-container p > strong {
-    font-family: "Moderat", sans-serif; }
-  .article--blue-sky .post-container .chapter_break {
-    height: 1px;
-    width: 100%;
-    margin: 30px auto;
-    border-bottom: 1px solid #CACACA; }
-    .article--blue-sky .post-container .chapter_break:first-of-type {
-      border-bottom: 3px solid var(--bright); }
-    .article--blue-sky .post-container .chapter_break svg {
+  .article--blue-sky .post-content {
+    margin-top: 20px; }
+    .article--blue-sky .post-content h2 {
+      margin-bottom: 18px; }
+    .article--blue-sky .post-content .image--inline:first-child {
       display: none; }
-  .article--blue-sky .post-container .endmark {
-    white-space: nowrap; }
-    .article--blue-sky .post-container .endmark__background {
-      display: -webkit-inline-box;
-      display: -ms-inline-flexbox;
-      display: inline-flex;
-      -webkit-box-pack: center;
-          -ms-flex-pack: center;
-              justify-content: center;
-      -webkit-box-align: center;
-          -ms-flex-align: center;
-              align-items: center;
-      width: 24px;
-      height: 24px;
-      background-color: var(--bright);
-      margin-left: 10px;
-      position: relative;
-      top: 2px; }
-      .article--blue-sky .post-container .endmark__background svg {
-        fill: white;
-        stroke: white;
-        width: 18px;
-        height: 18px; }
+    .article--blue-sky .post-content p > strong {
+      font-family: "Moderat", sans-serif; }
+    .article--blue-sky .post-content .chapter_break {
+      height: 1px;
+      width: 100%;
+      margin: 30px auto;
+      border-bottom: 1px solid #CACACA; }
+      .article--blue-sky .post-content .chapter_break:first-of-type {
+        border-bottom: 3px solid var(--bright); }
+      .article--blue-sky .post-content .chapter_break svg {
+        display: none; }
+    .article--blue-sky .post-content .endmark__background {
+      display: none; }
   .article--blue-sky .post-footer__authors {
     display: none; }
   .article--blue-sky .post-footer__contributors {
     border-bottom: none; }
   @media (max-width: 640px) {
-    .article--blue-sky .post-container .image--inline {
+    .article--blue-sky .post-content .lingo-entry > * {
+      margin-left: 0;
+      margin-right: 0; }
+    .article--blue-sky .post-content > .image--inline {
       margin: 0 20px 20px; } }
   @media (min-width: 640px) {
-    .article--blue-sky .post-header__text {
+    .article--blue-sky .post-header {
       width: 100%;
       max-width: 600px;
       margin-left: auto;
       margin-right: auto; }
     .article--blue-sky .post-subheader {
-      margin-left: 0;
-      margin-right: 0; } }
+      margin-left: auto;
+      margin-right: auto; } }
+  @media (max-width: 992px) {
+    .article--blue-sky .post-header__image .image:not(:first-child) {
+      display: none; } }
   @media (min-width: 992px) {
     .article--blue-sky .reading-header {
       display: none; }
@@ -136,6 +126,7 @@
           margin: 0 auto; }
           .article--blue-sky .post-header__image .image--inline {
             position: absolute;
+            margin: 0;
             opacity: 0;
             pointer-events: none;
             -webkit-transition: opacity 100ms ease;
@@ -145,23 +136,31 @@
               pointer-events: all;
               -webkit-transition: opacity 200ms ease-in;
               transition: opacity 200ms ease-in; }
+              .article--blue-sky .post-header__image .image--inline.lingo-active + .image--inline ~ .image--inline {
+                display: none; }
           .article--blue-sky .post-header__image img {
             width: auto;
             max-width: 100%;
             max-height: 50vh; }
       .article--blue-sky .post-subheader, .article--blue-sky .post-content > * {
         max-width: none; }
-      .article--blue-sky .post-content .lingo-entry.lingo-active h2 {
-        color: var(--bright); }
-      .article--blue-sky .post-content .image--inline {
-        display: none; }
+      .article--blue-sky .post-content {
+        margin-top: 0; }
+        .article--blue-sky .post-content .lingo-entry.lingo-active h2 {
+          color: var(--bright); }
+        .article--blue-sky .post-content .image--inline {
+          display: none; }
     .article--blue-sky .post-recirc,
     .article--blue-sky .footer {
       z-index: 200;
       position: relative; }
     .article--blue-sky .post-recirc {
       background: var(--body); } }
-  @media (min-width: 1440px) {
-    .article--blue-sky .post-header {
-      width: 720px;
-      left: calc(50vw - 720px); } }
+  @media (min-width: 1140px) {
+    .article--blue-sky .post {
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto; }
+      .article--blue-sky .post-header {
+        width: 550px;
+        left: calc(50vw - 550px); } }

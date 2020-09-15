@@ -16,6 +16,17 @@
 	}
 
 	.post {
+		&-container {
+			.image--inline {
+				&.screenshot .image__container { border: $default-border; }
+
+				figcaption {
+					font-size: 1rem;
+					text-align: right;
+				}
+			}
+		}
+
 		&-header {
 			display: flex;
 			flex-direction: column-reverse;
@@ -28,31 +39,25 @@
 					display: none;
 				}
 
-				&__title { margin: 20px 0 0; }
+				&__title { margin: 0; }
 			}
 
-
-			&__image.image figcaption:not(:empty) {
-				display: block;
-				text-align: right;
-			}
+			&__image .image { margin: 20px 0; }
 		}
 
-		&-subheader__meta { padding-bottom: 0; }
+		&-subheader {
+			&__byline { padding-top: 10px; }
+			&__meta { padding-bottom: 0; }
+		}
 
 		&-image-credit { display: none; }
 
-		&-container {
+		&-content {
+			margin-top: 20px;
+
 			h2 { margin-bottom: 18px; }
 
-			.image--inline {
-				&.screenshot .image__container { border: $default-border; }
-
-				figcaption {
-					font-size: 1rem;
-					text-align: right;
-				}
-			}
+			.image--inline:first-child { display: none; }
 
 			p > strong { font-family: $moderat; }
 
@@ -65,28 +70,7 @@
 				svg { display: none; }
 			}
 
-			.endmark {
-				white-space: nowrap;
-
-				&__background {
-					display: inline-flex;
-					justify-content: center;
-					align-items: center;
-					width: 24px;
-					height: 24px;
-					background-color: var(--bright);
-					margin-left: 10px;
-					position: relative;
-					top: 2px;
-
-					svg {
-						fill: white;
-						stroke: white;
-						width: 18px;
-						height: 18px;
-					}
-				}
-			}
+			.endmark__background { display: none; }
 		}
 
 		&-footer {
@@ -96,22 +80,33 @@
 	}
 
 	@media (max-width: $fullwell) {
-		.post-container .image--inline { margin: 0 20px 20px; }
+		.post-content {
+			// if the window is resized from desktop, everything will be grouped within .lingo-entry and lose the .post-content > * styles
+			.lingo-entry > * {
+				margin-left: 0;
+				margin-right: 0;
+			}
+			> .image--inline { margin: 0 20px 20px; }
+		}
 	}
 
 	@media (min-width: $fullwell) {
 		.post {
-			&-header__text {
+			&-header {
 				width: 100%;
 				max-width: 600px;
 				margin-left: auto;
 				margin-right: auto;
 			}
 			&-subheader {
-				margin-left: 0;
-				margin-right: 0;
+				margin-left: auto;
+				margin-right: auto;
 			}
 		}
+	}
+
+	@media (max-width: $desktop) {
+		.post-header__image .image:not(:first-child) { display: none; }
 	}
 
 	@media (min-width: $desktop) {
@@ -150,6 +145,7 @@
 
 					.image--inline {
 						position: absolute;
+						margin: 0;
 						opacity: 0;
 						pointer-events: none;
 						transition: opacity 100ms ease;
@@ -158,6 +154,8 @@
 							opacity: 1;
 							pointer-events: all;
 							transition: opacity 200ms ease-in;
+
+							+ .image--inline ~ .image--inline { display: none; }	// prevent all images from being loaded on page load
 						}
 					}
 
@@ -175,9 +173,9 @@
 			}
 
 			&-content {
-				.lingo-entry.lingo-active {
-					h2 { color: var(--bright); }
-				}
+				margin-top: 0;
+
+				.lingo-entry.lingo-active h2 { color: var(--bright); }
 
 				.image--inline { display: none; }
 			}
@@ -192,10 +190,17 @@
 		.post-recirc { background: var(--body); }
 	}
 
-	@media (min-width: $maxwidth) {
-		.post-header {
-			width: 720px;
-			left: calc(50vw - 720px);
+	// recirc max-width is 1100px; let's limit the content to match that width
+	@media (min-width: 1140px) {
+		.post {
+			max-width: 1100px;
+			margin-left: auto;
+			margin-right: auto;
+
+			&-header {
+				width: 550px;
+				left: calc(50vw - 550px);
+			}
 		}
 	}
 }
