@@ -47,7 +47,8 @@
 		addImage(url, width) {
 			if (this.image.innerHTML !== '') return
 
-			const parts = url.split('.')
+			const relativeUrl = '/wp-content/' + url.split('/wp-content/')[1]
+			const parts = relativeUrl.split('.')
 			const path = parts[0]
 			const ext = parts[1]
 			const sizes = ['768x432', '1600x900', '2800x1575']
