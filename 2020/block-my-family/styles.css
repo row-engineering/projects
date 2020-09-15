@@ -183,7 +183,7 @@ footer.footer,
     max-width: 520px;
 }
 
-#ibmf-share-tools  {
+#ibmf-share-tools {
 	position: absolute;
 	bottom: 0;
 	width: 120px;
@@ -212,7 +212,6 @@ footer.footer,
 /* Mobile */
 
 @media only screen and (max-width: 420px) {
-
 	header.masthead {
 		height: 68px;
 		background-color: var(--body);
@@ -228,7 +227,6 @@ footer.footer,
 		position: relative;
 		overflow: hidden;
 		height: 102px;
-		
 	}
 
 	#custom-header {
@@ -249,7 +247,6 @@ footer.footer,
 		height: 22px;
 		display: inline-block;
 		position: relative;
-
 	}
 
 	#custom-header h1 {
@@ -287,7 +284,7 @@ footer.footer,
 		width: initial;
 	}
 
-	#ibmf-share-tools  {
+	#ibmf-share-tools {
 		display: none;
 	}
 }
