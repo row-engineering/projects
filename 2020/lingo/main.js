@@ -104,7 +104,6 @@
 		onEntry(entries) {
 			entries.forEach((entry) => {
 				if (entry.intersectionRatio > 0) {
-					console.log(entry.target, entry.intersectionRatio)
 					Lingo.updateActiveEntry(entry.target)
 				}
 			})
@@ -112,7 +111,6 @@
 
 		updateActiveEntry(entry) {
 			const idx = entry.dataset.idx
-			console.log(idx)
 
 			// update active image
 			const entryImg = this.headerImg.querySelector(`figure[data-idx="${idx}"]`)
