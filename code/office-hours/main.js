@@ -18,6 +18,13 @@
 		},
 
 		parallax() {
+			// if the connection is slow, skip parallax and keep the page lightweight
+			const connection = navigator.connection || false;
+			if (connection && connection.effectiveType.indexOf('3g') > -1 ) {
+			// if (true) {
+				return
+			}
+
 			const min = location.host.split('.')[1] === 'org' ? '.min' : ''
 			const path = `/wp-content/themes/orbis/static-assets/js/vendor/parallax${min}.js`
 
@@ -34,8 +41,9 @@
 			for (let i = 1; i <= layersCount; i++) {
 				const img = document.createElement('img')
 				const path = '/wp-content/projects/code/office-hours/assets'
-				img.src = `${path}/office_hours_desktop-${i}.png`
-				img.srcset = `${path}/office_hours_desktop-${i}.png 2800w, ${path}/office_hours_mobile-${i}.png 1200w`
+				const ext = i === 1 ? 'jpg' : 'png'
+				img.src = `${path}/office_hours_desktop-${i}.${ext}`
+				img.srcset = `${path}/office_hours_desktop-${i}.${ext} 2800w, ${path}/office_hours_mobile-${i}.${ext} 1200w`
 				img.sizes = '100vw'
 				img.dataset.depth = layerMvmts[i - 1]
 				this.container.insertAdjacentElement('beforeend', img)
