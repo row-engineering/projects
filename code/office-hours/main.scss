@@ -3,6 +3,8 @@
 @import '../../../themes/orbis/static-assets/scss/global/_variables.scss';
 @import 'helpers';
 
+$skyblue: #AFDDFF;
+
 .page--article {
 	--mast: var(--bright);
 
@@ -16,13 +18,15 @@
 	}
 
 	.post-header {
+		height: auto;
 		color: black;
+		background: $skyblue;
 
 		&__text {
+			position: relative;
 			width: calc(100% - 40px);
-			padding: 0;
+			padding-top: calc(var(--header-height-2) + 20px);
 			bottom: auto;
-			top: calc(var(--header-height-2) + 20px);
 
 			&::before { content: none; }
 
@@ -67,18 +71,20 @@
 		}
 
 		&__image {
-			.image__wrapper.parallax {
-				background: #AFDDFF;
-				img {
-					width: 100%;
+			height: auto;
+
+			.image {
+				&__container {
 					height: auto;
-					min-height: 0;
-					max-height: 60vh;
-					object-position: center top;
-					position: absolute !important; 	// override parallax.js style
-					top: auto !important;	// override parallax.js style
-					bottom: 0;
-					transition: none;
+					padding: 0;
+				}
+
+				&__wrapper.parallax {
+					position: relative;
+					top: 0;
+					background: $skyblue;
+
+					img { transition: none; }
 				}
 			}
 		}
@@ -117,15 +123,6 @@
 		}
 	}
 
-	@media (min-width: $tablet) and (orientation: portrait) {
-		.post-header {
-			height: calc(var(--vh, 1vh) * 80);
-			&__image {
-				.image__container { padding-bottom: calc(var(--vh, 1vh) * 80); }
-			}
-		}
-	}
-
 	@media (min-width: $desktop) {
 		.reading-header__image img {
 			border-radius: 50%;
@@ -134,29 +131,61 @@
 			margin-bottom: 20px;
 		}
 
-		.post-header__text {
-			display: flex;
-			justify-content: center;
-			top: calc(var(--header-height-2) + 40px);
+		.post-header {
+			height: calc(var(--vh, 1vh) * 100);
 
-			&__section,
-			&__title {
-				margin-bottom: 10px;
-			}
+			&__text {
+				position: absolute;
+				display: flex;
+				justify-content: center;
+				padding: 0;
+				top: calc(var(--header-height-2) + 40px);
 
-			&__section span { font-size: 2rem; }
-
-			.office-hours {
-				&__header {
-					border: none;
-					min-width: 400px;
-					margin: 0 40px 0 0;
+				&__section,
+				&__title {
+					margin-bottom: 10px;
 				}
 
-				&__expert {
-					justify-content: flex-start;
-					flex-basis: 45%;
-					flex-shrink: 0;
+				&__section span { font-size: 2rem; }
+
+				.office-hours {
+					&__header {
+						border: none;
+						min-width: 400px;
+						margin: 0 40px 0 0;
+					}
+
+					&__expert {
+						justify-content: flex-start;
+						flex-basis: 45%;
+						flex-shrink: 0;
+					}
+				}
+			}
+
+			&__image {
+				height: 100%;
+
+				.image {
+					&__container {
+						height: 0;
+						padding-bottom: calc(var(--vh, 1vh) * 100);
+					}
+
+					&__wrapper.parallax {
+						position: absolute;
+
+						img {
+							width: 100%;
+							height: auto;
+							min-height: 0;
+							max-height: 60vh;
+							object-position: center top;
+							position: absolute !important; 	// override parallax.js style
+							top: auto !important;	// override parallax.js style
+							bottom: 0;
+						}
+					}
 				}
 			}
 		}

@@ -90,12 +90,14 @@
     position: absolute;
     background: transparent; }
   .page--article .post-header {
-    color: black; }
+    height: auto;
+    color: black;
+    background: #AFDDFF; }
     .page--article .post-header__text {
+      position: relative;
       width: calc(100% - 40px);
-      padding: 0;
-      bottom: auto;
-      top: calc(var(--header-height-2) + 20px); }
+      padding-top: calc(var(--header-height-2) + 20px);
+      bottom: auto; }
       .page--article .post-header__text::before {
         content: none; }
       .page--article .post-header__text__section {
@@ -120,19 +122,17 @@
         display: flex; }
         .page--article .post-header__text .office-hours__expert .image--float:first-child .image__container {
           float: none; }
-    .page--article .post-header__image .image__wrapper.parallax {
-      background: #AFDDFF; }
-      .page--article .post-header__image .image__wrapper.parallax img {
-        width: 100%;
+    .page--article .post-header__image {
+      height: auto; }
+      .page--article .post-header__image .image__container {
         height: auto;
-        min-height: 0;
-        max-height: 60vh;
-        -o-object-position: center top;
-           object-position: center top;
-        position: absolute !important;
-        top: auto !important;
-        bottom: 0;
-        transition: none; }
+        padding: 0; }
+      .page--article .post-header__image .image__wrapper.parallax {
+        position: relative;
+        top: 0;
+        background: #AFDDFF; }
+        .page--article .post-header__image .image__wrapper.parallax img {
+          transition: none; }
   .page--article .post-image-credit::before,
   .page--article .post-subheader::before {
     content: none; }
@@ -150,33 +150,49 @@
       font-size: 2.8rem; }
     .page--article .post-header__text .office-hours__expert {
       justify-content: center; } }
-  @media (min-width: 768px) and (orientation: portrait) {
-    .page--article .post-header {
-      height: calc(var(--vh, 1vh) * 80); }
-      .page--article .post-header__image .image__container {
-        padding-bottom: calc(var(--vh, 1vh) * 80); } }
   @media (min-width: 992px) {
     .page--article .reading-header__image img {
       border-radius: 50%;
       border: 1px solid var(--bright);
       max-width: 120px;
       margin-bottom: 20px; }
-    .page--article .post-header__text {
-      display: flex;
-      justify-content: center;
-      top: calc(var(--header-height-2) + 40px); }
-      .page--article .post-header__text__section, .page--article .post-header__text__title {
-        margin-bottom: 10px; }
-      .page--article .post-header__text__section span {
-        font-size: 2rem; }
-      .page--article .post-header__text .office-hours__header {
-        border: none;
-        min-width: 400px;
-        margin: 0 40px 0 0; }
-      .page--article .post-header__text .office-hours__expert {
-        justify-content: flex-start;
-        flex-basis: 45%;
-        flex-shrink: 0; }
+    .page--article .post-header {
+      height: calc(var(--vh, 1vh) * 100); }
+      .page--article .post-header__text {
+        position: absolute;
+        display: flex;
+        justify-content: center;
+        padding: 0;
+        top: calc(var(--header-height-2) + 40px); }
+        .page--article .post-header__text__section, .page--article .post-header__text__title {
+          margin-bottom: 10px; }
+        .page--article .post-header__text__section span {
+          font-size: 2rem; }
+        .page--article .post-header__text .office-hours__header {
+          border: none;
+          min-width: 400px;
+          margin: 0 40px 0 0; }
+        .page--article .post-header__text .office-hours__expert {
+          justify-content: flex-start;
+          flex-basis: 45%;
+          flex-shrink: 0; }
+      .page--article .post-header__image {
+        height: 100%; }
+        .page--article .post-header__image .image__container {
+          height: 0;
+          padding-bottom: calc(var(--vh, 1vh) * 100); }
+        .page--article .post-header__image .image__wrapper.parallax {
+          position: absolute; }
+          .page--article .post-header__image .image__wrapper.parallax img {
+            width: 100%;
+            height: auto;
+            min-height: 0;
+            max-height: 60vh;
+            -o-object-position: center top;
+               object-position: center top;
+            position: absolute !important;
+            top: auto !important;
+            bottom: 0; }
     .page--article .post-content .image--float:first-child .image__container {
       height: 150px;
       width: 150px; }
