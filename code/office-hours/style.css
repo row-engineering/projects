@@ -129,8 +129,7 @@
         padding: 0; }
       .page--article .post-header__image .image__wrapper.parallax {
         position: relative;
-        top: 0;
-        background: #AFDDFF; }
+        top: 0; }
         .page--article .post-header__image .image__wrapper.parallax img {
           transition: none; }
   .page--article .post-image-credit::before,

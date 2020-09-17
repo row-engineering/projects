@@ -17,6 +17,14 @@
       document.querySelector('.masthead').style.visibility = 'visible';
     },
     parallax: function parallax() {
+      // if the connection is slow, skip parallax and keep the page lightweight
+      var connection = navigator.connection || false;
+
+      if (connection && connection.effectiveType.indexOf('3g') > -1) {
+        // if (true) {
+        return;
+      }
+
       var min = location.host.split('.')[1] === 'org' ? '.min' : '';
       var path = "/wp-content/themes/orbis/static-assets/js/vendor/parallax".concat(min, ".js");
       var script = document.createElement('script');
@@ -32,8 +40,9 @@
       for (var i = 1; i <= layersCount; i++) {
         var img = document.createElement('img');
         var path = '/wp-content/projects/code/office-hours/assets';
-        img.src = "".concat(path, "/office_hours_desktop-").concat(i, ".png");
-        img.srcset = "".concat(path, "/office_hours_desktop-").concat(i, ".png 2800w, ").concat(path, "/office_hours_mobile-").concat(i, ".png 1200w");
+        var ext = i === 1 ? 'jpg' : 'png';
+        img.src = "".concat(path, "/office_hours_desktop-").concat(i, ".").concat(ext);
+        img.srcset = "".concat(path, "/office_hours_desktop-").concat(i, ".").concat(ext, " 2800w, ").concat(path, "/office_hours_mobile-").concat(i, ".").concat(ext, " 1200w");
         img.sizes = '100vw';
         img.dataset.depth = layerMvmts[i - 1];
         this.container.insertAdjacentElement('beforeend', img);
