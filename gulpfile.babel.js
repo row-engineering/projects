@@ -2,7 +2,7 @@
  * To use this gulpfile:
  *  1. run `npm install` (1x only, unless package.json has been updated)
  *  2. run `gulp`
- * 
+ *
  * This gulpfile defines two tasks:
  *
  * `gulp`
@@ -13,25 +13,25 @@
  *    - code/____/main.js --> code/____/script.js
  * 3. watch any *.scss & *.js files within the ./code/ and ./utils/ subdirectories for changes
  *    - (except for the compiled files, script(.min).js & style(.min).css)
- * 
+ *
  * `gulp build`
  * 1. minifies SCSS
  *    - code/____/style.css --> code/____/style.min.css
  * 2. minifies JS
  *    - code/____/script.js --> code/____/script.min.js
- * 
+ *
  * IMPORTANT NOTES
  * `gulp` looks only for files named main.scss and main.js. then it compiles them into style.css and script.js
  *    This means if you have named your primary SCSS/JS files something different, they won't be compiled
  * `gulp build` is automatically run on every deployment to staging and production
  * `gulp build` looks only for files named style.css and script.js
  *    This means if you haven't committed these files, the `gulp build` command will not create minified source files for that project
- * 
+ *
  * TAKEAWAYS
  * always name your primary style/script files main.scss and main.js
  * always run `gulp` while developing
  * always commit style.css and script.js
- * 
+ *
  * Go forth and prosper!
 ************************************/
 
@@ -65,27 +65,27 @@ function failOnError(error) {
   Styles
 */
 const compileCSS = () => {
-  return gulp.src('code/*/main.scss')
+  return gulp.src(['code/*/main.scss', '20**/*/main.scss'], {base: './'})
     .pipe(scss())
     .on('error', streamError)
     .pipe(stylelint({ reporters: [{formatter: 'string', console: true }] }))
     .pipe(autoprefixer())
     .pipe(rename({ basename: 'style' }))
-    .pipe(gulp.dest('code'))
+    .pipe(gulp.dest('.'))
 }
 const minifyCSS = () => {
-  return gulp.src('code/*/style.css')
+  return gulp.src(['code/*/style.css', '20**/*/style.css'], {base: './'})
     .pipe(cleanCSS())
     .on('error', failOnError)
     .pipe(rename({ suffix: '.min' }))
-    .pipe(gulp.dest('code'))
+    .pipe(gulp.dest('.'))
 }
 
 /*
   Scripts
 */
 const compileJS = (done) => {
-  glob('code/*/main.js', (err, entries) => {
+  glob('*(code|20**)/*/main.js', (err, entries) => {
     if (err) done(err)
 
     const streams = entries.map((entry) => {
@@ -102,7 +102,7 @@ const compileJS = (done) => {
   })
 }
 const minifyJS = (done) => {
-  glob('code/*/script.js', (err, entries) => {
+  glob('*(code|20**)/*/script.js', (err, entries) => {
     if (err) done(err)
 
     const streams = entries.map((entry) => {
@@ -121,8 +121,8 @@ const minifyJS = (done) => {
   Watch for Changes
 */
 const watch = () => {
-  gulp.watch(['code/*/*.js', 'shared/**/*.js', '!code/*/script.js', '!code/*/script.min.js'], compileJS)
-  gulp.watch(['code/*/*.scss', 'shared/**/*.scss', '!code/*/style.css', '!code/*/style.min.css'], compileCSS)
+  gulp.watch(['code/*/*.js', '20**/*/*.js', 'shared/**/*.js', '!code/*/script.js', '!20**/*/script.js', '!code/*/script.min.js', '!20**/*/script.min.js'], compileJS)
+  gulp.watch(['code/*/*.scss', '20**/*/*.scss', 'shared/**/*.scss', '!code/*/style.css', '!20**/*/style.css', '!code/*/style.min.css', '!20**/*/style.min.css'], compileCSS)
 }
 
 /***************************** Exported Tasks *****************************/
