@@ -18,10 +18,13 @@
 		},
 
 		parallax() {
-			// if the connection is slow, skip parallax and keep the page lightweight
+			// if the connection is slow, skip parallax to keep the page lightweight
 			const connection = navigator.connection || false;
-			if (connection && connection.effectiveType.indexOf('3g') > -1 ) {
-			// if (true) {
+			const slowNetwork = connection && (connection.effectiveType.indexOf('3g') > -1 || connection.effectiveType.indexOf('2g') > -1)
+			// if the user has selected that they prefer reduced motion, skip parallax
+			const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+			if (slowNetwork || reducedMotion) {
+				this.handleFallbackImg()
 				return
 			}
 
@@ -110,6 +113,25 @@
 				}
 			}
 		},
+
+		handleFallbackImg() {
+			const path = '/wp-content/projects/code/office-hours/assets'
+			this.container.innerHTML = `
+				<img src="${path}/office_hours_mobile.jpg"
+						 srcset="${path}/office_hours_desktop.jpg 2800w, ${path}/office_hours_mobile.jpg 800w"
+						 sizes="100vw"
+				/>
+			`
+			const wrapper = document.querySelector('.post-header__image')
+			if (wrapper.classList.contains('unloaded')) {
+				wrapper.classList.remove('unloaded')
+				wrapper.classList.remove('preload')
+				wrapper.classList.add('loaded')
+			}
+			const headerText = document.querySelector('.post-header__text')
+			headerText.classList.add('no-parallax')
+			wrapper.classList.add('no-parallax')
+		}
 	}
 
 	OfficeHours.init()

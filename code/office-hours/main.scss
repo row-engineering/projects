@@ -73,6 +73,8 @@ $skyblue: #AFDDFF;
 		&__image {
 			height: auto;
 
+			picture { display: none; }	// prevent the fallback image from loading unless necessary
+
 			.image {
 				&__container {
 					height: auto;
@@ -83,7 +85,10 @@ $skyblue: #AFDDFF;
 					position: relative;
 					top: 0;
 
-					img { transition: none; }
+					img {
+						transition: none;
+						position: relative;
+					}
 				}
 			}
 		}
@@ -134,11 +139,12 @@ $skyblue: #AFDDFF;
 			height: calc(var(--vh, 1vh) * 100);
 
 			&__text {
-				position: absolute;
 				display: flex;
 				justify-content: center;
 				padding: 0;
 				top: calc(var(--header-height-2) + 40px);
+
+				&:not(.no-parallax) { position: absolute; }
 
 				&__section,
 				&__title {
@@ -162,7 +168,7 @@ $skyblue: #AFDDFF;
 				}
 			}
 
-			&__image {
+			&__image:not(.no-parallax) {
 				height: 100%;
 
 				.image {
@@ -178,7 +184,7 @@ $skyblue: #AFDDFF;
 							width: 100%;
 							height: auto;
 							min-height: 0;
-							max-height: 60vh;
+							max-height: 63vh;
 							object-position: center top;
 							position: absolute !important; 	// override parallax.js style
 							top: auto !important;	// override parallax.js style

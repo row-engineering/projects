@@ -17,11 +17,14 @@
       document.querySelector('.masthead').style.visibility = 'visible';
     },
     parallax: function parallax() {
-      // if the connection is slow, skip parallax and keep the page lightweight
+      // if the connection is slow, skip parallax to keep the page lightweight
       var connection = navigator.connection || false;
+      var slowNetwork = connection && (connection.effectiveType.indexOf('3g') > -1 || connection.effectiveType.indexOf('2g') > -1); // if the user has selected that they prefer reduced motion, skip parallax
 
-      if (connection && connection.effectiveType.indexOf('3g') > -1) {
-        // if (true) {
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (slowNetwork || reducedMotion) {
+        this.handleFallbackImg();
         return;
       }
 
@@ -102,6 +105,21 @@
           readingHeader.parentNode.insertBefore(div, readingHeader);
         }
       }
+    },
+    handleFallbackImg: function handleFallbackImg() {
+      var path = '/wp-content/projects/code/office-hours/assets';
+      this.container.innerHTML = "\n\t\t\t\t<img src=\"".concat(path, "/office_hours_mobile.jpg\"\n\t\t\t\t\t\t srcset=\"").concat(path, "/office_hours_desktop.jpg 2800w, ").concat(path, "/office_hours_mobile.jpg 800w\"\n\t\t\t\t\t\t sizes=\"100vw\"\n\t\t\t\t/>\n\t\t\t");
+      var wrapper = document.querySelector('.post-header__image');
+
+      if (wrapper.classList.contains('unloaded')) {
+        wrapper.classList.remove('unloaded');
+        wrapper.classList.remove('preload');
+        wrapper.classList.add('loaded');
+      }
+
+      var headerText = document.querySelector('.post-header__text');
+      headerText.classList.add('no-parallax');
+      wrapper.classList.add('no-parallax');
     }
   };
   OfficeHours.init();

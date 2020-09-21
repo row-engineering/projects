@@ -124,6 +124,8 @@
           float: none; }
     .page--article .post-header__image {
       height: auto; }
+      .page--article .post-header__image picture {
+        display: none; }
       .page--article .post-header__image .image__container {
         height: auto;
         padding: 0; }
@@ -131,7 +133,8 @@
         position: relative;
         top: 0; }
         .page--article .post-header__image .image__wrapper.parallax img {
-          transition: none; }
+          transition: none;
+          position: relative; }
   .page--article .post-image-credit::before,
   .page--article .post-subheader::before {
     content: none; }
@@ -158,11 +161,12 @@
     .page--article .post-header {
       height: calc(var(--vh, 1vh) * 100); }
       .page--article .post-header__text {
-        position: absolute;
         display: flex;
         justify-content: center;
         padding: 0;
         top: calc(var(--header-height-2) + 40px); }
+        .page--article .post-header__text:not(.no-parallax) {
+          position: absolute; }
         .page--article .post-header__text__section, .page--article .post-header__text__title {
           margin-bottom: 10px; }
         .page--article .post-header__text__section span {
@@ -175,18 +179,18 @@
           justify-content: flex-start;
           flex-basis: 45%;
           flex-shrink: 0; }
-      .page--article .post-header__image {
+      .page--article .post-header__image:not(.no-parallax) {
         height: 100%; }
-        .page--article .post-header__image .image__container {
+        .page--article .post-header__image:not(.no-parallax) .image__container {
           height: 0;
           padding-bottom: calc(var(--vh, 1vh) * 100); }
-        .page--article .post-header__image .image__wrapper.parallax {
+        .page--article .post-header__image:not(.no-parallax) .image__wrapper.parallax {
           position: absolute; }
-          .page--article .post-header__image .image__wrapper.parallax img {
+          .page--article .post-header__image:not(.no-parallax) .image__wrapper.parallax img {
             width: 100%;
             height: auto;
             min-height: 0;
-            max-height: 60vh;
+            max-height: 63vh;
             -o-object-position: center top;
                object-position: center top;
             position: absolute !important;
