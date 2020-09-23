@@ -44,23 +44,14 @@
     margin-top: 25px; }
   @media (min-width: 768px) {
     .video-callout {
-      display: -webkit-box;
-      display: -ms-flexbox;
       display: flex;
-      -webkit-box-pack: center;
-          -ms-flex-pack: center;
-              justify-content: center;
-      -webkit-box-align: center;
-          -ms-flex-align: center;
-              align-items: center;
+      justify-content: center;
+      align-items: center;
       max-width: calc(100vw - 40px); }
       .video-callout .embed__wrapper,
       .video-callout figcaption {
-        -ms-flex-negative: 1;
-            flex-shrink: 1;
-        -webkit-box-flex: 0;
-            -ms-flex-positive: 0;
-                flex-grow: 0;
+        flex-shrink: 1;
+        flex-grow: 0;
         margin: 0; }
       .video-callout figcaption {
         font-size: 2.4rem;

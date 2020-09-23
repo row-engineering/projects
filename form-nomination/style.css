@@ -1,0 +1,63 @@
+/*--------------------------------------------------------------
+# Colors
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Palettes
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Fonts
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Breakpoints
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Sizes
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+# Etc.
+--------------------------------------------------------------*/
+.nomination-form h4 {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin: 30px auto 12px; }
+
+.nomination-form__submit__success {
+  line-height: 1.45; }
+  .nomination-form__submit__success:empty {
+    display: none; }
+
+@media (min-width: 768px) {
+  .nomination-form h4 {
+    font-size: 2rem; }
+  .nomination-form__row {
+    display: flex; }
+    .nomination-form__row .nomination-form__field {
+      width: calc(50% - 8px); }
+      .nomination-form__row .nomination-form__field:first-child {
+        margin-right: 20px; }
+      .nomination-form__row .nomination-form__field input {
+        width: 100%; }
+  .nomination-form__submit__success {
+    margin-top: 50px; } }
+
+.nomination-form select {
+  padding: 12px 17px 10px 12px;
+  clear: unset;
+  display: block;
+  color: #555555;
+  font-size: 1.2rem;
+  border: 1px solid #CACACA;
+  min-width: 200px; }
+
+.nomination-form .form__select label {
+  position: relative; }
+
+.nomination-form .form__select select[name="newsletter"] {
+  display: inline-block;
+  min-width: 68px; }
+
+.nomination-form .required::after {
+  content: '*';
+  color: red;
+  font-size: 10px;
+  vertical-align: super; }
