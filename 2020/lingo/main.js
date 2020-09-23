@@ -76,7 +76,7 @@
 		},
 
 		addObserver() {
-			const rootMargin = `-40% 0px -55%`
+			const rootMargin = '-40% 0px -55%'
 			this.observer = this.observer || new IntersectionObserver(this.onEntry, { rootMargin: rootMargin } )
 			this.entries.forEach((e) => this.observer.observe(e))
 		},
