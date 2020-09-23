@@ -8,13 +8,13 @@
 		visibility: hidden;	// hide until style class is updated
 	}
 
-	.main { padding-top: 0; }
+  .main { padding-top: 0; }
 
-  /* stylelint-disable declaration-no-important */
-	.post-container,
-	.post-footer {
-		display: block !important;
-	}
+  .post-container,
+  .post-footer {
+    /* stylelint-disable-next-line declaration-no-important */
+    display: block !important;
+  }
 
 	.post {
 		&-container {
