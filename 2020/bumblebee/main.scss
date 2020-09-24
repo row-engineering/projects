@@ -1,12 +1,11 @@
 /* Bumblebee */
-
 /* stylelint-disable declaration-no-important */
+
 .image--landscape.image--screenshot-browser {
 	max-width: calc(100vw - 540px) !important;
 	margin-right: auto !important;
 	margin-left: auto !important;
 }
-/* stylelint-enable declaration-no-important */
 
 .image--landscape.image--screenshot-browser .image__container {
 	max-width: 600px;
