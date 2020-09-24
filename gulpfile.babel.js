@@ -15,22 +15,19 @@
  *    - (except for the compiled files, script(.min).js & style(.min).css)
  *
  * `gulp build`
- * 1. minifies SCSS
- *    - code/____/style.css --> code/____/style.min.css
- * 2. minifies JS
- *    - code/____/script.js --> code/____/script.min.js
+ * 1. lints, autoprefixes, compiles and minifies SCSS on the server
+ *    - code/____/main.scss --> code/____/style.css --> code/____/style.min.css
+ * 2. transpiles, lints and minifies JS
+ *    - code/____/main.js --> code/____/script.js --> code/____/script.min.js
  *
  * IMPORTANT NOTES
  * `gulp` looks only for files named main.scss and main.js. then it compiles them into style.css and script.js
  *    This means if you have named your primary SCSS/JS files something different, they won't be compiled
  * `gulp build` is automatically run on every deployment to staging and production
- * `gulp build` looks only for files named style.css and script.js
- *    This means if you haven't committed these files, the `gulp build` command will not create minified source files for that project
  *
  * TAKEAWAYS
  * always name your primary style/script files main.scss and main.js
  * always run `gulp` while developing
- * always commit style.css and script.js
  *
  * Go forth and prosper!
 ************************************/
@@ -39,7 +36,11 @@ const gulp = require('gulp'),
   browserify = require('browserify'),             // bundle packages for client-side use
   stream = require('vinyl-source-stream'),        // convert to vinyl-backed stream
   buffer = require('vinyl-buffer'),               // convert to buffered vinyl file object
-  es = require('event-stream'),                   // merge event streams from compiling multiple JS scripts
+  es = require('event-stream'),                   // merge event streams from compiling multiple JS
+  fs = require('fs'),                             // access filesystem
+  replace = require('gulp-replace'),              // gulp string replace
+  gulpif = require('gulp-if'),                    // gulp conditional pipe
+  // scripts
   glob = require('glob'),                         // enable glob use for JS entrypoints
   uglify = require('gulp-uglify'),                // minify scripts
   stylelint = require('gulp-stylelint'),          // lint SCSS
@@ -62,10 +63,34 @@ function failOnError(error) {
 }
 
 /*
+  Resolve SCSS symlinks to push to git
+*/
+function resolveSymlinks() {
+  fs.copyFile('symlinked-styles/_variables.scss', 'symlinked-styles/production/_variables.scss', (err) => {
+    if (err) throw err;
+    console.log('SASS variables symlinks resolved succesfully');
+  })
+  fs.copyFile('symlinked-styles/_helpers.scss', 'symlinked-styles/production/_helpers.scss', (err) => {
+    if (err) throw err;
+    console.log('SASS helpers symlinks resolved succesfully');
+  })
+}
+
+/*
+  Set environment variable
+*/
+function setBuildEnv() {
+  process.env.GULP_ENV = 'build'
+}
+
+/*
   Styles
 */
 const compileCSS = () => {
+  resolveSymlinks()
   return gulp.src(['code/*/main.scss', '20**/*/main.scss'], {base: './'})
+    .pipe(gulpif(process.env.GULP_ENV, replace('@import \'../../symlinked-styles/variables\';', '@import \'../../symlinked-styles/production/variables\';')))
+    .pipe(gulpif(process.env.GULP_ENV, replace('@import \'../../symlinked-styles/helpers\';', '@import \'../../symlinked-styles/production/helpers\';')))
     .pipe(scss())
     .on('error', streamError)
     .pipe(stylelint({ reporters: [{formatter: 'string', console: true }] }))
@@ -127,5 +152,5 @@ const watch = () => {
 
 /***************************** Exported Tasks *****************************/
 exports.default = gulp.series(gulp.parallel(compileCSS, compileJS), watch);
-exports.build = gulp.series(gulp.parallel(compileCSS, compileJS), gulp.parallel(minifyCSS, minifyJS));
+exports.build = gulp.series(setBuildEnv, gulp.parallel(compileCSS, compileJS), gulp.parallel(minifyCSS, minifyJS));
 /**************************************************************************/
