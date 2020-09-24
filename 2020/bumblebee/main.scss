@@ -1,10 +1,12 @@
 /* Bumblebee */
 
+/* stylelint-disable declaration-no-important */
 .image--landscape.image--screenshot-browser {
 	max-width: calc(100vw - 540px) !important;
 	margin-right: auto !important;
 	margin-left: auto !important;
 }
+/* stylelint-enable declaration-no-important */
 
 .image--landscape.image--screenshot-browser .image__container {
 	max-width: 600px;
@@ -32,7 +34,7 @@
 }
 
 .post-content h4 > span {
-	font-family: Input Mono;
+	font-family: Input Mono, 'SFMono-Regular', 'Roboto Mono', 'Lucida Console', Monaco, Courier, monospace;
 	font-style: normal;
 	font-weight: bold;
 	font-size: 20px;
