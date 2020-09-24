@@ -1,15 +1,15 @@
-@import '../../../themes/orbis/static-assets/scss/global/_variables.scss';
+@import '../../symlinked-styles/variables';
 
 .post {
 	&-header__image {
 		display: none;
-		
+
 		&.image figcaption {
 			display: block;
 			text-align: right;
 		}
 	}
-	
+
 	&-image-credit { display: none; }
 
 	&-subheader__byline {
@@ -44,7 +44,7 @@
 			max-width: 375px;
 			border-bottom: 0;
 		}
-		
+
 		&-content { margin-top: 0; }
 	}
 

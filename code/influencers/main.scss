@@ -1,7 +1,7 @@
 /* stylelint-disable declaration-block-no-duplicate-properties, declaration-no-important */
 
-@import '../../../themes/orbis/static-assets/scss/global/_variables.scss';
-@import '../../../themes/orbis/static-assets/scss/global/_helpers.scss';
+@import '../../symlinked-styles/variables';
+@import '../../symlinked-styles/helpers';
 @import 'variables';
 @import 'landing';
 @import 'influencer';

@@ -1,4 +1,4 @@
-@import '../../../themes/orbis/static-assets/scss/global/_variables.scss';
+@import '../../symlinked-styles/variables';
 
 .page-content {
 	.person {
@@ -82,7 +82,7 @@
 		.team {
 			max-width: 790px;
 			justify-content: flex-start;
-			
+
 			.person {
 				flex-basis: 250px;
 				margin-right: 20px;
