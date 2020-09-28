@@ -136,7 +136,7 @@ const minifyJS = (done) => {
 */
 const watch = () => {
   gulp.watch(['code/*/*.js', '20**/*/*.js', 'shared/**/*.js', '!code/*/script.js', '!20**/*/script.js', '!code/*/script.min.js', '!20**/*/script.min.js'], compileJS)
-  gulp.watch(['symlinked-styles/_variables.scss', 'sylinked-styles/_helpers.scss', '!symlinked-styles/production/*.scss'], resolveSymlinks)
+  gulp.watch(['symlinked-styles/*.scss', '!symlinked-styles/production/*.scss'], resolveSymlinks)
   gulp.watch(['code/*/*.scss', '20**/*/*.scss', 'shared/**/*.scss', '!code/*/style.css', '!20**/*/style.css', '!code/*/style.min.css', '!20**/*/style.min.css'], compileCSS)
 }
 
