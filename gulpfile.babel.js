@@ -6,31 +6,30 @@
  * This gulpfile defines two tasks:
  *
  * `gulp`
- * 1. lints, autoprefixes and compiles SCSS
+ * 1. the contents of some symlinked global styles are copied. this is so we can build everything on the server instead of having to commit final compiled files to git.
+ *    - symlinked-styles/_variables.scss --> symlinked-styles/production/_variables.scss
+ * 2. lints, autoprefixes and compiles SCSS
  *    - code/____/main.scss --> code/____/style.css
  *    - (all available stylelint rules can be seen here: https://github.com/stylelint/stylelint/tree/master/lib/rules)
- * 2. transpiles and lints JS
+ * 3. transpiles and lints JS
  *    - code/____/main.js --> code/____/script.js
- * 3. watch any *.scss & *.js files within the ./code/ and ./utils/ subdirectories for changes
+ * 4. watch any *.scss & *.js files within the ./code/ and ./utils/ subdirectories for changes
  *    - (except for the compiled files, script(.min).js & style(.min).css)
  *
  * `gulp build`
- * 1. minifies SCSS
- *    - code/____/style.css --> code/____/style.min.css
- * 2. minifies JS
- *    - code/____/script.js --> code/____/script.min.js
+ * 1. lints, autoprefixes, compiles and minifies SCSS on the server
+ *    - code/____/main.scss --> code/____/style.css --> code/____/style.min.css
+ * 2. transpiles, lints and minifies JS on the server
+ *    - code/____/main.js --> code/____/script.js --> code/____/script.min.js
  *
  * IMPORTANT NOTES
  * `gulp` looks only for files named main.scss and main.js. then it compiles them into style.css and script.js
  *    This means if you have named your primary SCSS/JS files something different, they won't be compiled
  * `gulp build` is automatically run on every deployment to staging and production
- * `gulp build` looks only for files named style.css and script.js
- *    This means if you haven't committed these files, the `gulp build` command will not create minified source files for that project
  *
  * TAKEAWAYS
  * always name your primary style/script files main.scss and main.js
  * always run `gulp` while developing
- * always commit style.css and script.js
  *
  * Go forth and prosper!
 ************************************/
@@ -40,6 +39,7 @@ const gulp = require('gulp'),
   stream = require('vinyl-source-stream'),        // convert to vinyl-backed stream
   buffer = require('vinyl-buffer'),               // convert to buffered vinyl file object
   es = require('event-stream'),                   // merge event streams from compiling multiple JS scripts
+  fs = require('fs'),                             // access filesystem
   glob = require('glob'),                         // enable glob use for JS entrypoints
   uglify = require('gulp-uglify'),                // minify scripts
   stylelint = require('gulp-stylelint'),          // lint SCSS
@@ -64,6 +64,20 @@ function failOnError(error) {
 /*
   Styles
 */
+const resolveSymlinks = () => {
+  return new Promise((resolve, reject) => {
+    fs.copyFile('symlinked-styles/_variables.scss', 'symlinked-styles/production/_variables.scss', (err) => {
+      if (err) reject(err)
+      console.log('SASS variables symlinks resolved succesfully')
+    })
+    fs.copyFile('symlinked-styles/_helpers.scss', 'symlinked-styles/production/_helpers.scss', (err) => {
+        if (err) reject(err)
+        console.log('SASS helpers symlinks resolved succesfully')
+      }
+    )
+    resolve('all global SASS rules resolved succesfully')
+  })
+}
 const compileCSS = () => {
   return gulp.src(['code/*/main.scss', '20**/*/main.scss'], {base: './'})
     .pipe(scss())
@@ -122,10 +136,11 @@ const minifyJS = (done) => {
 */
 const watch = () => {
   gulp.watch(['code/*/*.js', '20**/*/*.js', 'shared/**/*.js', '!code/*/script.js', '!20**/*/script.js', '!code/*/script.min.js', '!20**/*/script.min.js'], compileJS)
+  gulp.watch(['symlinked-styles/*.scss', '!symlinked-styles/production/*.scss'], resolveSymlinks)
   gulp.watch(['code/*/*.scss', '20**/*/*.scss', 'shared/**/*.scss', '!code/*/style.css', '!20**/*/style.css', '!code/*/style.min.css', '!20**/*/style.min.css'], compileCSS)
 }
 
 /***************************** Exported Tasks *****************************/
-exports.default = gulp.series(gulp.parallel(compileCSS, compileJS), watch);
+exports.default = gulp.series(resolveSymlinks, gulp.parallel(compileCSS, compileJS), watch);
 exports.build = gulp.series(gulp.parallel(compileCSS, compileJS), gulp.parallel(minifyCSS, minifyJS));
 /**************************************************************************/

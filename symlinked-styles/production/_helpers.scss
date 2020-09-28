@@ -1,0 +1,279 @@
+/*--------------------------------------------------------------
+# Images
+--------------------------------------------------------------*/
+@mixin center-image {
+  position: relative;
+  img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/*--------------------------------------------------------------
+# Text
+--------------------------------------------------------------*/
+@mixin overflow-width-ellipsis {
+  display: block;
+  max-width: 100%;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+@mixin overflow-line-ellipsis($lines) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@mixin meta-header {
+  display: flex;
+  flex-wrap: nowrap;
+
+  &__text {
+    @extend %mono;
+    display: block;
+    font-size: 1.2rem;
+    line-height: 1.1;
+    color: var(--bright);
+    flex-shrink: 0;
+    margin-right: 10px;
+  }
+
+  &__rule {
+    display: block;
+    width: 100%;
+    border-bottom: $default-border;
+    position: relative;
+    bottom: 8px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Article Layout
+--------------------------------------------------------------*/
+@mixin article-width {
+  margin-right: auto;
+  margin-left: auto;
+  max-width: $content-width--full;
+
+  @media (min-width: $fullwell) {
+    max-width: $content-width;
+  }
+
+  @media (min-width: $desktop) and (max-width: 1140px) {
+    max-width: $content-width--min-margin;
+  }
+}
+
+@mixin wide-right {
+  @media (min-width: $fullwell) {
+    margin-right: 20px;
+    margin-left: 20px;
+    max-width: $content-width--full;
+  }
+  @media (min-width: $desktop) {
+    margin-left: auto;
+    max-width: calc(100% - 290px);
+  }
+  @media (min-width: 1140px) {
+    max-width: calc(100% - (50% - 280px));
+  }
+}
+
+@mixin right-rail {
+  margin-left: 20px;
+  margin-right: 20px;
+
+  @media (min-width: $fullwell) {
+    float: right;
+    margin: 0 20px 20px 40px;
+    width: 370px;
+  }
+
+  @media (min-width: $desktop) {
+    width: calc(50% - 340px);
+    min-width: 370px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Masthead
+--------------------------------------------------------------*/
+/*
+* Masthead State 1:
+* tagline, centered logo, hamburger icon
+* - used on homepage and top of article page
+*/
+@mixin masthead-state-1 {
+  position: absolute;
+  height: var(--header-height-1);
+  top: -100px;
+  margin-top: 100px;
+  background: transparent;
+
+  &-content {
+    height: auto;
+    padding: 16px 0;
+    border-bottom: 0;
+  }
+
+  &-menu {
+    display: block;
+    visibility: hidden;
+    height: 0;
+    overflow: hidden;
+  }
+
+  &-branding {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    pointer-events: none;
+
+    &__logo { pointer-events: all; }
+
+    &__tagline {
+      display: block;
+      color: var(--mast);
+      font-size: 1.2rem;
+      line-height: 1;
+      text-align: center;
+      margin-top: 4px;
+    }
+  }
+
+  &-navigation__open {
+    top: -8px;
+    right: -12px;
+
+    .icon-burger {
+      display: block;
+      fill: var(--mast);
+      width: 20px;
+      height: 12px;
+      top: 18px;
+    }
+
+    .icon-diacritic { display: none; }
+  }
+
+  @media (min-width: $tablet) {
+    &-menu {
+      display: block;
+      visibility: visible;
+      overflow: visible;
+      height: auto;
+      position: relative;
+      top: -5px;
+
+      &__links {
+        padding: 0;
+        display: flex;
+
+        .menu__item {
+          font-family: $moderat;
+          font-size: 1.4rem;
+          line-height: 1;
+          margin: 0 15px 0 0;
+
+          &::before { display: none; }
+        }
+      }
+    }
+
+    @media (min-width: $tablet) {
+      &-navigation__search {
+        position: relative;
+        top: -7px;
+        right: -20px;
+      }
+    }
+  }
+
+  @media (min-width: $desktop) {
+    &-branding__tagline {
+      font-size: 1.3rem;
+      margin-top: 5px;
+    }
+  }
+}
+
+/*
+* Masthead State 2:
+* left-aligned logo, no tagline, diacritic icon
+* - used on pages (static, search, author) and article reading state
+*/
+@mixin masthead-state-2 {
+  position: fixed;
+  height: var(--header-height-2);
+  top: 0;
+  margin-top: 0;
+  background: var(--body);
+  transition: top 1s $outexpo 250ms;
+
+  &-content {
+    height: 65px;
+    padding: 20px 0;
+    border-bottom: $default-border;
+  }
+
+  &-menu,
+  &-branding__tagline {
+    display: none;
+  }
+
+  &-navigation__open {
+    top: 0;
+    right: -5px;
+
+    .icon-burger { display: none; }
+
+    .icon-diacritic {
+      position: relative;
+      display: block;
+      fill: none;
+      stroke: var(--bright);
+
+      &--square {
+        height: 25px;
+        width: 32px;
+        right: 6px;
+        margin: 0 0 0 auto;
+      }
+
+      &--wide {
+        height: 20px;
+        width: 40px;
+        right: -4px;
+      }
+    }
+
+    &:hover .icon-diacritic { fill: var(--bright); }
+  }
+
+  @media (min-width: $tablet) {
+    &-navigation__search {
+      position: relative;
+      top: 2px;
+      right: 0;
+    }
+  }
+}
+
+/*--------------------------------------------------------------
+# Etc
+--------------------------------------------------------------*/
+@mixin logo($height) {
+  height: $height;
+  width: calc(#{$height} * 4.45);
+  svg {
+    display: block;
+    height: 100%;
+    width: calc(#{$height} * 4.45);
+    margin: 0 auto;
+  }
+}
