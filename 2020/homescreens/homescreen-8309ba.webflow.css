@@ -1,0 +1,890 @@
+body {
+	font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+	color: #333;
+	font-size: 14px;
+	line-height: 20px;
+  }
+  
+  a {
+	color: #000;
+	text-decoration: none;
+  }
+  
+  .homescreen-header {
+	height: 50px;
+	margin: 20px -40px 40px;
+	border-bottom: 1px solid #0dcc6c;
+  }
+  
+  .logo {
+	position: static;
+	left: 0%;
+	top: 0%;
+	right: auto;
+	bottom: auto;
+	width: 180px;
+	margin-top: 0px;
+	margin-left: 0px;
+	padding-bottom: 0px;
+  }
+  
+  .div-block-134 {
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: -ms-flexbox;
+	display: flex;
+	margin-bottom: 80px;
+	padding-bottom: 80px;
+	-webkit-box-orient: vertical;
+	-webkit-box-direction: normal;
+	-webkit-flex-direction: column;
+	-ms-flex-direction: column;
+	flex-direction: column;
+	border-bottom: 3px solid #0dcc6c;
+  }
+  
+  .homescreen-featured {
+	position: -webkit-sticky;
+	position: sticky;
+	top: 40px;
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: -ms-flexbox;
+	display: flex;
+	margin-bottom: 0px;
+	-webkit-box-orient: vertical;
+	-webkit-box-direction: normal;
+	-webkit-flex-direction: column;
+	-ms-flex-direction: column;
+	flex-direction: column;
+	-webkit-box-align: start;
+	-webkit-align-items: flex-start;
+	-ms-flex-align: start;
+	align-items: flex-start;
+	-webkit-align-self: flex-end;
+	-ms-flex-item-align: end;
+	align-self: flex-end;
+  }
+  
+  .intro-homescreen {
+	display: block;
+	width: 100%;
+	margin-bottom: 10px;
+	border: 1px none #000;
+	border-radius: 10px;
+	-o-object-fit: contain;
+	object-fit: contain;
+  }
+  
+  .publish-date {
+	width: 66%;
+	margin-bottom: 0px;
+	-webkit-align-self: flex-end;
+	-ms-flex-item-align: end;
+	align-self: flex-end;
+	font-family: Inputmono, sans-serif;
+	color: #000;
+	font-size: 12px;
+	text-align: left;
+	letter-spacing: 0.15em;
+  }
+  
+  .text-span-22 {
+	border-bottom: 2px solid #cacaca;
+  }
+  
+  .intro-block-right {
+	margin-top: 400px;
+  }
+  
+  .intro-caption-wrapper {
+	border-radius: 10px;
+	background-color: #fdd0ea;
+	opacity: 1;
+  }
+  
+  .author {
+	width: 66%;
+	margin-bottom: 5px;
+	-webkit-align-self: flex-end;
+	-ms-flex-item-align: end;
+	align-self: flex-end;
+	font-family: Moderat, sans-serif;
+	color: #000;
+	font-weight: 700;
+  }
+  
+  .homescreen-preview {
+	position: relative;
+	z-index: 100;
+	display: -ms-grid;
+	display: grid;
+	margin-top: -207px;
+	margin-bottom: 0px;
+	padding-right: 40px;
+	padding-bottom: 0px;
+	padding-left: 40px;
+	grid-auto-columns: 1fr;
+	grid-column-gap: 60px;
+	grid-row-gap: 16px;
+	-ms-grid-columns: 1fr 1fr 1fr;
+	grid-template-columns: 1fr 1fr 1fr;
+	-ms-grid-rows: auto;
+	grid-template-rows: auto;
+	border-bottom-width: 3px;
+	border-bottom-color: #0dcc6c;
+  }
+  
+  .caption-bold-text {
+	color: #000;
+	font-size: 20px;
+	line-height: 1.15em;
+  }
+  
+  .bold {
+	font-family: Moderat, sans-serif;
+	color: #000;
+	font-size: 64px;
+	line-height: 1.05em;
+  }
+  
+  .intro-block-center {
+	margin-top: 800px;
+	margin-bottom: 95vh;
+  }
+  
+  .caption-text {
+	padding: 20px;
+  }
+  
+  .heading-5 {
+	position: -webkit-sticky;
+	position: sticky;
+	width: 75%;
+	margin-top: 0px;
+	margin-bottom: 60px;
+	color: #000;
+	font-size: 36px;
+	line-height: 1.15em;
+  }
+  
+  .dek {
+	position: static;
+	width: 66%;
+	margin-bottom: 40px;
+	-webkit-align-self: flex-end;
+	-ms-flex-item-align: end;
+	align-self: flex-end;
+	font-family: 'Gt sectra book', sans-serif;
+	color: #000;
+	font-size: 36px;
+	line-height: 1.2em;
+	font-weight: 400;
+  }
+  
+  .text-block-141 {
+	position: relative;
+	z-index: 100;
+	margin-left: 0px;
+	padding-bottom: 0px;
+	padding-left: 0px;
+	-webkit-align-self: center;
+	-ms-flex-item-align: center;
+	-ms-grid-row-align: center;
+	align-self: center;
+	-webkit-box-flex: 0;
+	-webkit-flex: 0 0 auto;
+	-ms-flex: 0 0 auto;
+	flex: 0 0 auto;
+	border-bottom: 1px none #0dcc6c;
+	background-color: #fff3fa;
+	font-family: Moderat, sans-serif;
+	font-size: 14px;
+	line-height: 1.15em;
+	font-weight: 700;
+	text-decoration: none;
+  }
+  
+  .link-block-3 {
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: -ms-flexbox;
+	display: flex;
+	padding-bottom: 20px;
+	-webkit-box-pack: justify;
+	-webkit-justify-content: space-between;
+	-ms-flex-pack: justify;
+	justify-content: space-between;
+  }
+  
+  .div-block-143 {
+	position: static;
+	width: 100%;
+	margin-right: 10px;
+	margin-left: 10px;
+	-webkit-align-self: center;
+	-ms-flex-item-align: center;
+	-ms-grid-row-align: center;
+	align-self: center;
+	border-top: 1px solid #cacaca;
+  }
+  
+  .text-column {
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: -ms-flexbox;
+	display: flex;
+	width: 100%;
+	-webkit-box-pack: center;
+	-webkit-justify-content: center;
+	-ms-flex-pack: center;
+	justify-content: center;
+	-webkit-box-flex: 0;
+	-webkit-flex: 0 auto;
+	-ms-flex: 0 auto;
+	flex: 0 auto;
+  }
+  
+  .introduction {
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: -ms-flexbox;
+	display: flex;
+	-webkit-box-pack: center;
+	-webkit-justify-content: center;
+	-ms-flex-pack: center;
+	justify-content: center;
+  }
+  
+  .introduction-text {
+	display: block;
+	width: 100%;
+	max-width: 600px;
+	margin-bottom: 80px;
+	-webkit-align-self: center;
+	-ms-flex-item-align: center;
+	-ms-grid-row-align: center;
+	align-self: center;
+	font-family: 'Gt sectra book', sans-serif;
+	color: #000;
+	font-size: 21px;
+	line-height: 1.55em;
+	text-align: left;
+  }
+  
+  .text-block-142 {
+	position: relative;
+	z-index: 100;
+	padding-right: 0px;
+	-webkit-align-self: center;
+	-ms-flex-item-align: center;
+	-ms-grid-row-align: center;
+	align-self: center;
+	background-color: #fff3fa;
+	font-family: Inputmono, sans-serif;
+	color: #0dcc6c;
+	font-size: 12px;
+	line-height: 1em;
+	letter-spacing: 0.15em;
+  }
+  
+  .chapter-list {
+	width: 500px;
+	max-width: 500px;
+	margin-top: 300px;
+	margin-right: 20px;
+	margin-left: 20px;
+	-webkit-align-self: flex-start;
+	-ms-flex-item-align: start;
+	align-self: flex-start;
+	-webkit-box-flex: 0;
+	-webkit-flex: 0 auto;
+	-ms-flex: 0 auto;
+	flex: 0 auto;
+	-o-object-fit: fill;
+	object-fit: fill;
+  }
+  
+  .text-block-143 {
+	margin-top: 0px;
+	margin-bottom: 30px;
+	color: #000;
+	font-size: 20px;
+	font-weight: 700;
+  }
+  
+  .banner-seperator {
+	width: 100vw;
+	margin-bottom: 60px;
+	margin-left: -60px;
+  }
+  
+  .seperator-div {
+	min-height: 15px;
+	background-image: none;
+	background-position: 50% 50%;
+	background-size: contain;
+  }
+  
+  .interview-header-bold {
+	font-family: Moderat, sans-serif;
+	color: #000;
+	font-size: 36px;
+	line-height: 1.05em;
+	font-weight: 700;
+  }
+  
+  .interview-intro {
+	position: -webkit-sticky;
+	position: sticky;
+	top: 40px;
+	display: block;
+	width: 600px;
+	height: auto;
+	-webkit-box-orient: vertical;
+	-webkit-box-direction: normal;
+	-webkit-flex-direction: column;
+	-ms-flex-direction: column;
+	flex-direction: column;
+	-webkit-align-self: auto;
+	-ms-flex-item-align: auto;
+	-ms-grid-row-align: auto;
+	align-self: auto;
+	-webkit-box-flex: 0;
+	-webkit-flex: 0 auto;
+	-ms-flex: 0 auto;
+	flex: 0 auto;
+  }
+  
+  .interview-lead {
+	margin-bottom: 20px;
+	padding-bottom: 0px;
+	padding-left: 20px;
+	border-left: 3px solid #0dcc6c;
+	font-family: 'Gt sectra book', sans-serif;
+	color: #1a1a1a;
+	font-size: 21px;
+	line-height: 1.55em;
+  }
+  
+  .interview-meta {
+	margin-top: 0px;
+	padding-bottom: 10px;
+	padding-left: 20px;
+	font-family: Inputmono, sans-serif;
+	color: #0dcc6c;
+	font-size: 18px;
+	letter-spacing: 0.15em;
+  }
+  
+  .text-span-24 {
+	text-align: left;
+  }
+  
+  .interview-header {
+	margin-bottom: 15px;
+	padding-left: 20px;
+	font-size: 50px;
+	font-weight: 700;
+  }
+  
+  .interview-wrapper {
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: -ms-flexbox;
+	display: flex;
+	margin-bottom: 80px;
+	-webkit-box-pack: justify;
+	-webkit-justify-content: space-between;
+	-ms-flex-pack: justify;
+	justify-content: space-between;
+	-webkit-box-align: start;
+	-webkit-align-items: flex-start;
+	-ms-flex-align: start;
+	align-items: flex-start;
+	-webkit-box-flex: 0;
+	-webkit-flex: 0 auto;
+	-ms-flex: 0 auto;
+	flex: 0 auto;
+  }
+  
+  .text-block-header {
+	font-family: Moderat, sans-serif;
+	color: #000;
+	text-align: left;
+  }
+  
+  .homescreen-image {
+	position: -webkit-sticky;
+	position: sticky;
+	top: 5vh;
+	height: 90vh;
+	padding-left: 0px;
+	-webkit-align-self: center;
+	-ms-flex-item-align: center;
+	-ms-grid-row-align: center;
+	align-self: center;
+	-webkit-box-flex: 0;
+	-webkit-flex: 0 auto;
+	-ms-flex: 0 auto;
+	flex: 0 auto;
+	border-radius: 10px;
+	-o-object-fit: contain;
+	object-fit: contain;
+  }
+  
+  .scroll-text-block {
+	position: relative;
+	z-index: 100;
+	margin-top: 70vh;
+	margin-right: 20px;
+	margin-left: 20px;
+	padding: 15px 20px;
+	border-radius: 10px;
+	background-color: rgba(255, 208, 235, 0.85);
+	opacity: 1;
+	font-size: 24px;
+	line-height: 1.35em;
+	text-align: left;
+  }
+  
+  .scroll-text-block.lastscrolly {
+	margin-right: 40px;
+	margin-bottom: 95vh;
+	margin-left: 40px;
+  }
+  
+  .interview-homescreen {
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: -ms-flexbox;
+	display: flex;
+	width: 600px;
+	-webkit-box-orient: vertical;
+	-webkit-box-direction: normal;
+	-webkit-flex-direction: column;
+	-ms-flex-direction: column;
+	flex-direction: column;
+	-webkit-box-pack: center;
+	-webkit-justify-content: center;
+	-ms-flex-pack: center;
+	justify-content: center;
+	-webkit-box-align: center;
+	-webkit-align-items: center;
+	-ms-flex-align: center;
+	align-items: center;
+	-webkit-box-flex: 0;
+	-webkit-flex: 0 auto;
+	-ms-flex: 0 auto;
+	flex: 0 auto;
+  }
+  
+  .text-block-caption {
+	font-family: 'Gt sectra book', sans-serif;
+	color: #000;
+	font-size: 21px;
+	line-height: 1.35em;
+	font-weight: 400;
+  }
+  
+  .homescreen-scroll-block {
+	max-width: 600px;
+	-webkit-align-self: center;
+	-ms-flex-item-align: center;
+	-ms-grid-row-align: center;
+	align-self: center;
+	-webkit-box-flex: 0;
+	-webkit-flex: 0 0 auto;
+	-ms-flex: 0 0 auto;
+	flex: 0 0 auto;
+  }
+  
+  .body-homescreens {
+	margin-right: 60px;
+	margin-left: 60px;
+	background-color: #fff3fa;
+  }
+  
+  .headline {
+	position: -webkit-sticky;
+	position: sticky;
+	width: 75%;
+	margin-top: 0px;
+	margin-bottom: 60px;
+	color: #000;
+	font-size: 36px;
+	line-height: 1.15em;
+  }
+  
+  @media screen and (max-width: 991px) {
+	.div-block-134 {
+	  margin-bottom: 60px;
+	  padding-bottom: 60px;
+	}
+	.publish-date {
+	  width: 80%;
+	  margin-bottom: 0px;
+	}
+	.text-span-22 {
+	  border-bottom-width: 1px;
+	  line-height: 1.05em;
+	}
+	.intro-block-right {
+	  margin-top: 33vh;
+	}
+	.author {
+	  width: 80%;
+	}
+	.homescreen-preview {
+	  display: -ms-grid;
+	  display: grid;
+	  margin-top: 28px;
+	  padding-right: 10px;
+	  padding-bottom: 0px;
+	  padding-left: 10px;
+	  grid-auto-columns: 1fr;
+	  grid-column-gap: 30px;
+	  grid-row-gap: 16px;
+	  -ms-grid-columns: 1fr 1fr 1fr;
+	  grid-template-columns: 1fr 1fr 1fr;
+	  -ms-grid-rows: auto;
+	  grid-template-rows: auto;
+	}
+	.bold {
+	  font-size: 32px;
+	}
+	.intro-block-center {
+	  margin-top: 66vh;
+	  margin-bottom: 25vh;
+	}
+	.caption-text {
+	  display: none;
+	}
+	.heading-5 {
+	  width: 80%;
+	  margin-bottom: 30px;
+	  line-height: 1.05em;
+	}
+	.dek {
+	  width: 80%;
+	  margin-bottom: 30px;
+	  font-size: 24px;
+	  line-height: 1.2em;
+	}
+	.text-block-141 {
+	  font-size: 20px;
+	}
+	.introduction {
+	  -webkit-box-orient: vertical;
+	  -webkit-box-direction: normal;
+	  -webkit-flex-direction: column;
+	  -ms-flex-direction: column;
+	  flex-direction: column;
+	}
+	.chapter-list {
+	  width: 100%;
+	  max-width: 600px;
+	  margin: 0px 0px 60px;
+	  -webkit-align-self: center;
+	  -ms-flex-item-align: center;
+	  -ms-grid-row-align: center;
+	  align-self: center;
+	  -webkit-box-ordinal-group: 2;
+	  -webkit-order: 1;
+	  -ms-flex-order: 1;
+	  order: 1;
+	}
+	.text-block-143 {
+	  margin-top: 0px;
+	}
+	.interview-intro {
+	  position: static;
+	  top: 0px;
+	  width: 100%;
+	  margin-bottom: 50px;
+	}
+	.interview-wrapper {
+	  -webkit-box-orient: vertical;
+	  -webkit-box-direction: normal;
+	  -webkit-flex-direction: column;
+	  -ms-flex-direction: column;
+	  flex-direction: column;
+	}
+	.interview-homescreen {
+	  width: 100%;
+	}
+	.homescreen-scroll-block {
+	  max-width: none;
+	  -webkit-align-self: stretch;
+	  -ms-flex-item-align: stretch;
+	  -ms-grid-row-align: stretch;
+	  align-self: stretch;
+	}
+	.body-homescreens {
+	  margin-right: 60px;
+	  margin-bottom: 60px;
+	  margin-left: 60px;
+	}
+	.headline {
+	  width: 80%;
+	  margin-bottom: 30px;
+	  line-height: 1.05em;
+	}
+  }
+  
+  @media screen and (max-width: 767px) {
+	.homescreen-header {
+	  height: 40px;
+	  margin-right: 0px;
+	  margin-bottom: 30px;
+	  margin-left: 0px;
+	}
+	.logo {
+	  width: 150px;
+	}
+	.div-block-134 {
+	  margin-bottom: 40px;
+	  padding-bottom: 40px;
+	}
+	.homescreen-featured {
+	  top: 30px;
+	  margin-bottom: 0px;
+	}
+	.intro-homescreen {
+	  display: block;
+	  width: auto;
+	  height: 70vh;
+	  -webkit-align-self: flex-end;
+	  -ms-flex-item-align: end;
+	  align-self: flex-end;
+	  text-align: right;
+	}
+	.publish-date {
+	  width: 100%;
+	  margin-bottom: 0px;
+	}
+	.text-span-22 {
+	  line-height: 1.05em;
+	}
+	.intro-block-right {
+	  margin-top: 0px;
+	}
+	.author {
+	  width: 100%;
+	  font-size: 12px;
+	}
+	.homescreen-preview {
+	  margin-top: -69px;
+	  margin-bottom: 40px;
+	  grid-column-gap: 20px;
+	  -ms-grid-columns: 1fr;
+	  grid-template-columns: 1fr;
+	  -ms-grid-rows: auto auto auto;
+	  grid-template-rows: auto auto auto;
+	}
+	.bold {
+	  font-size: 32px;
+	}
+	.intro-block-left {
+	  display: -webkit-box;
+	  display: -webkit-flex;
+	  display: -ms-flexbox;
+	  display: flex;
+	  margin-top: 0px;
+	  -webkit-box-orient: vertical;
+	  -webkit-box-direction: normal;
+	  -webkit-flex-direction: column;
+	  -ms-flex-direction: column;
+	  flex-direction: column;
+	  -webkit-box-pack: end;
+	  -webkit-justify-content: flex-end;
+	  -ms-flex-pack: end;
+	  justify-content: flex-end;
+	}
+	.intro-block-center {
+	  margin-top: 0px;
+	  margin-bottom: 0vh;
+	}
+	.heading-5 {
+	  width: 100%;
+	  line-height: 1.05em;
+	}
+	.dek {
+	  width: 100%;
+	  font-size: 22px;
+	}
+	.text-block-141 {
+	  font-size: 14px;
+	}
+	.link-block-3 {
+	  width: 100%;
+	  max-width: 100%;
+	}
+	.introduction {
+	  width: 100%;
+	}
+	.introduction-text {
+	  font-size: 20px;
+	}
+	.text-block-142 {
+	  font-size: 10px;
+	}
+	.chapter-list {
+	  -webkit-align-self: stretch;
+	  -ms-flex-item-align: stretch;
+	  -ms-grid-row-align: stretch;
+	  align-self: stretch;
+	}
+	.banner-seperator {
+	  margin-left: -20px;
+	}
+	.interview-header-bold {
+	  font-size: 32px;
+	}
+	.interview-lead {
+	  margin-left: -10px;
+	  padding-left: 10px;
+	  font-size: 20px;
+	}
+	.interview-meta {
+	  padding-left: 0px;
+	  font-size: 16px;
+	}
+	.interview-header {
+	  padding-left: 0px;
+	  font-size: 34px;
+	}
+	.interview-wrapper {
+	  margin-bottom: 60px;
+	}
+	.text-block-header {
+	  font-size: 21px;
+	}
+	.scroll-text-block.lastscrolly {
+	  margin-right: 20px;
+	  margin-left: 20px;
+	}
+	.homescreen-scroll-block {
+	  -webkit-align-self: stretch;
+	  -ms-flex-item-align: stretch;
+	  -ms-grid-row-align: stretch;
+	  align-self: stretch;
+	}
+	.headline {
+	  width: 100%;
+	  line-height: 1.05em;
+	}
+  }
+  
+  @media screen and (max-width: 479px) {
+	.div-block-134 {
+	  margin-bottom: 40px;
+	  padding-bottom: 40px;
+	}
+	.intro-homescreen {
+	  height: 50vh;
+	}
+	.homescreen-preview {
+	  margin-top: 0px;
+	  grid-column-gap: 10px;
+	}
+	.intro-block-left {
+	  margin-top: 0vh;
+	}
+	.intro-block-center {
+	  margin-top: 0vh;
+	  margin-bottom: 0vh;
+	}
+	.text-block-141 {
+	  font-size: 14px;
+	}
+	.homescreen-image {
+	  -webkit-box-flex: 0;
+	  -webkit-flex: 0 auto;
+	  -ms-flex: 0 auto;
+	  flex: 0 auto;
+	  -o-object-fit: contain;
+	  object-fit: contain;
+	}
+	.scroll-text-block {
+	  margin-right: -10px;
+	  margin-left: -10px;
+	}
+	.scroll-text-block.lastscrolly {
+	  margin-right: -10px;
+	  margin-left: -10px;
+	}
+	.body-homescreens {
+	  margin-right: 20px;
+	  margin-left: 20px;
+	}
+  }
+  
+  #w-node-6382d8e5edac-f527c5bf {
+	-webkit-align-self: auto;
+	-ms-flex-item-align: auto;
+	-ms-grid-row-align: auto;
+	align-self: auto;
+  }
+  
+  @media screen and (max-width: 767px) {
+	#w-node-6382d8e5edac-f527c5bf {
+	  -ms-grid-column-align: end;
+	  justify-self: end;
+	}
+	#w-node-6382d8e5edb3-f527c5bf {
+	  -ms-grid-column-align: start;
+	  justify-self: start;
+	}
+	#w-node-6382d8e5edba-f527c5bf {
+	  -ms-grid-column-align: center;
+	  justify-self: center;
+	}
+  }
+  
+  @media screen and (max-width: 479px) {
+	#w-node-6382d8e5edb3-f527c5bf {
+	  -ms-grid-column-align: start;
+	  justify-self: start;
+	}
+	#w-node-6382d8e5edba-f527c5bf {
+	  -ms-grid-column-align: center;
+	  justify-self: center;
+	}
+  }
+  
+  @font-face {
+	font-family: 'Gt sectra book';
+	src: url('../fonts/GT-Sectra-Book-Italic.woff2') format('woff2');
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+  }
+  @font-face {
+	font-family: 'Moderat';
+	src: url('../fonts/Moderat-Bold.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+  }
+  @font-face {
+	font-family: 'Gt sectra book';
+	src: url('../fonts/GT-Sectra-Book.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+  }
+  @font-face {
+	font-family: 'Moderat';
+	src: url('../fonts/Moderat-Regular.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+  }
+  @font-face {
+	font-family: 'Inputmono';
+	src: url('../fonts/InputMono-Regular.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+  }
