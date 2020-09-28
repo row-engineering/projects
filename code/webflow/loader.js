@@ -1,6 +1,10 @@
 var WF_Loader = {
 	init: function() {
 
+		if (window.LazyLoad) {
+			LazyLoad.observe();
+		}
+
 		if (location.hash === '#/original') {
 			console.log('Displaying original post');
 			return;
