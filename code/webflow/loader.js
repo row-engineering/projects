@@ -1,10 +1,6 @@
 var WF_Loader = {
 	init: function() {
 
-		if (window.LazyLoad) {
-			LazyLoad.observe();
-		}
-
 		if (location.hash === '#/original') {
 			console.log('Displaying original post');
 			return;
@@ -23,8 +19,6 @@ var WF_Loader = {
 		];
 
 		this.styles = [
-			// 'css/normalize.css',
-			// 'css/homescreen-8309ba.webflow.css',
 			this.baseDir + 'css/webflow.css',
 			this.baseDir + 'css/overrides.css'
 		];
@@ -47,12 +41,12 @@ var WF_Loader = {
 		
 		}
 
-		// WF_Config
-		//letters.concat(numbers);
-
-		
-
 		this.loadMarkup();
+
+		if (window.LazyLoad) {
+			LazyLoad.observe();
+		}
+
 	},
 
 	loadMarkup: function( ) {
@@ -65,13 +59,10 @@ var WF_Loader = {
 			self.handleMarkup( html );
 			self.loadStyles();
 			self.loadScripts();
-
-			//console.log('test', test);
 		}
 
 		request.open( 'GET', this.markup );
 		request.send();
-
 	},
 
 	handleMarkup: function( html ) {
@@ -91,19 +82,31 @@ var WF_Loader = {
 			scripts[i].removeAttribute( 'src' );
 		}
 
-		/*
-		<div class="post-header__text">
-			<h5 class="post-header__text__section section"><span></span></h5>
-			<h1 class="post-header__text__title">Homescreen Roulette</h1>
-			<h3 class="post-header__text__dek">Nine home screens of health care workers from around the world</h3>
-		</div>		</header>
-		<div class="post-subheader">
-					<div class="post-subheader__byline">By <a href="http://restofworld.test/author/admin/" title="Posts by admin" class="author url fn" rel="author">admin</a></div>
-				<div class="post-subheader__meta meta">
-			<div class="post-subheader__meta-date"> <time datetime="1601288514">28 September 2020</time></div>
-		</div>
-			</div>
-		*/
+		// Rewrite IMAGE srcs imageDir
+		var images = sandbox.querySelectorAll('img');
+		var imageDir = WF_Config.imageDir + '/';
+
+		console.log('WF_Config', WF_Config);
+
+		var len = 7;
+
+		for (var i = 0, l = images.length; i < l; i++) {
+			var imageSrc = images[i].getAttribute('src');
+
+			console.log('imageSrc', imageSrc.substring(0, len), imageDir, imageSrc);
+			if (imageSrc.substring(0, len) === imageDir) {
+				console.log('update image...');
+				images[i].setAttribute( 'src', WF_Config.baseDir + imageSrc );
+
+			//	Update SRCSET too
+				var imageSrcset = images[i].getAttribute('srcset');
+				if (imageSrcset) {
+					imageSrcset = imageSrcset.replace( new RegExp(imageDir, 'g'), WF_Config.baseDir +  imageDir);
+					images[i].setAttribute( 'srcset', imageSrcset );
+				}
+
+			}
+		}
 
 	/*  From original WP post... */
 		var headline = document.querySelector('h1').innerText || false;
@@ -147,23 +150,10 @@ var WF_Loader = {
 			}
 		}
 		
-		// Update basic Article information
-
-
-		// var h = document.querySelector('h1');
-		// var test = self.getDeepestElement(h);
-
-
+		// Update BODY classNames
 		document.querySelector('article').innerHTML = sandbox.querySelector('body').innerHTML;
 
 		console.log('sandbox', sandbox );
-
-		// console.log( 'handleMarkup' , response );
-		// var html = response.responseText;
-		// console.log( 'html' , html );
-
-		// Loader.loadStyles();
-		// Loader.loadScripts();
 	},
 
 
