@@ -57,10 +57,10 @@ body {
 	-webkit-flex-direction: column;
 	-ms-flex-direction: column;
 	flex-direction: column;
-	-webkit-box-align: start;
-	-webkit-align-items: flex-start;
-	-ms-flex-align: start;
-	align-items: flex-start;
+	-webkit-box-align: end;
+	-webkit-align-items: flex-end;
+	-ms-flex-align: end;
+	align-items: flex-end;
 	-webkit-align-self: flex-end;
 	-ms-flex-item-align: end;
 	align-self: flex-end;
@@ -94,7 +94,7 @@ body {
   }
   
   .intro-block-right {
-	margin-top: 400px;
+	margin-top: 300px;
   }
   
   .intro-caption-wrapper {
@@ -119,7 +119,7 @@ body {
 	z-index: 100;
 	display: -ms-grid;
 	display: grid;
-	margin-top: -207px;
+	margin-top: -320px;
 	margin-bottom: 0px;
 	padding-right: 40px;
 	padding-bottom: 0px;
@@ -136,6 +136,7 @@ body {
   }
   
   .caption-bold-text {
+	font-family: Moderat, sans-serif;
 	color: #000;
 	font-size: 20px;
 	line-height: 1.15em;
@@ -144,13 +145,13 @@ body {
   .bold {
 	font-family: Moderat, sans-serif;
 	color: #000;
-	font-size: 64px;
+	font-size: 68px;
 	line-height: 1.05em;
   }
   
   .intro-block-center {
-	margin-top: 800px;
-	margin-bottom: 95vh;
+	margin-top: 600px;
+	margin-bottom: 50vh;
   }
   
   .caption-text {
@@ -183,7 +184,7 @@ body {
   }
   
   .text-block-141 {
-	position: relative;
+	position: static;
 	z-index: 100;
 	margin-left: 0px;
 	padding-bottom: 0px;
@@ -193,16 +194,20 @@ body {
 	-ms-grid-row-align: center;
 	align-self: center;
 	-webkit-box-flex: 0;
-	-webkit-flex: 0 0 auto;
-	-ms-flex: 0 0 auto;
-	flex: 0 0 auto;
+	-webkit-flex: 0 auto;
+	-ms-flex: 0 auto;
+	flex: 0 auto;
 	border-bottom: 1px none #0dcc6c;
 	background-color: #fff3fa;
 	font-family: Moderat, sans-serif;
-	font-size: 14px;
+	font-size: 16px;
 	line-height: 1.15em;
 	font-weight: 700;
 	text-decoration: none;
+  }
+  
+  .text-block-141:hover {
+	color: #0dcc6c;
   }
   
   .link-block-3 {
@@ -210,7 +215,8 @@ body {
 	display: -webkit-flex;
 	display: -ms-flexbox;
 	display: flex;
-	padding-bottom: 20px;
+	padding-top: 10px;
+	padding-bottom: 10px;
 	-webkit-box-pack: justify;
 	-webkit-justify-content: space-between;
 	-ms-flex-pack: justify;
@@ -250,17 +256,26 @@ body {
 	display: -webkit-flex;
 	display: -ms-flexbox;
 	display: flex;
+	width: 100%;
+	margin-top: 60px;
+	padding-top: 60px;
+	padding-bottom: 60px;
 	-webkit-box-pack: center;
 	-webkit-justify-content: center;
 	-ms-flex-pack: center;
 	justify-content: center;
+	-webkit-box-align: center;
+	-webkit-align-items: center;
+	-ms-flex-align: center;
+	align-items: center;
+	border-top: 3px solid #0dcc6c;
   }
   
   .introduction-text {
 	display: block;
-	width: 100%;
+	width: 600px;
 	max-width: 600px;
-	margin-bottom: 80px;
+	margin-bottom: 0px;
 	-webkit-align-self: center;
 	-ms-flex-item-align: center;
 	-ms-grid-row-align: center;
@@ -289,25 +304,33 @@ body {
   }
   
   .chapter-list {
-	width: 500px;
-	max-width: 500px;
-	margin-top: 300px;
+	width: 600px;
+	max-width: 600px;
+	margin-top: 0px;
 	margin-right: 20px;
 	margin-left: 20px;
-	-webkit-align-self: flex-start;
-	-ms-flex-item-align: start;
-	align-self: flex-start;
+	padding-top: 25px;
+	padding-bottom: 15px;
+	-webkit-align-self: center;
+	-ms-flex-item-align: center;
+	-ms-grid-row-align: center;
+	align-self: center;
 	-webkit-box-flex: 0;
 	-webkit-flex: 0 auto;
 	-ms-flex: 0 auto;
 	flex: 0 auto;
+	border-top: 1px solid #0dcc6c;
+	border-bottom: 3px solid #0dcc6c;
 	-o-object-fit: fill;
 	object-fit: fill;
   }
   
   .text-block-143 {
 	margin-top: 0px;
-	margin-bottom: 30px;
+	margin-bottom: 5px;
+	padding-bottom: 20px;
+	border-bottom: 1px solid #cacaca;
+	font-family: Moderat, sans-serif;
 	color: #000;
 	font-size: 20px;
 	font-weight: 700;
@@ -321,7 +344,7 @@ body {
   
   .seperator-div {
 	min-height: 15px;
-	background-image: none;
+	background-image: url('../images/o1-cedilla.png');
 	background-position: 50% 50%;
 	background-size: contain;
   }
@@ -357,12 +380,14 @@ body {
   }
   
   .interview-lead {
+	margin-top: 5px;
 	margin-bottom: 20px;
+	padding-top: 0px;
 	padding-bottom: 0px;
 	padding-left: 20px;
 	border-left: 3px solid #0dcc6c;
 	font-family: 'Gt sectra book', sans-serif;
-	color: #1a1a1a;
+	color: #111;
 	font-size: 21px;
 	line-height: 1.55em;
   }
@@ -375,6 +400,7 @@ body {
 	color: #0dcc6c;
 	font-size: 18px;
 	letter-spacing: 0.15em;
+	text-transform: uppercase;
   }
   
   .text-span-24 {
@@ -418,6 +444,7 @@ body {
 	position: -webkit-sticky;
 	position: sticky;
 	top: 5vh;
+	z-index: -1;
 	height: 90vh;
 	padding-left: 0px;
 	-webkit-align-self: center;
@@ -436,22 +463,19 @@ body {
   .scroll-text-block {
 	position: relative;
 	z-index: 100;
-	margin-top: 70vh;
+	margin-top: 30vh;
 	margin-right: 20px;
 	margin-left: 20px;
 	padding: 15px 20px;
 	border-radius: 10px;
 	background-color: rgba(255, 208, 235, 0.85);
-	opacity: 1;
 	font-size: 24px;
 	line-height: 1.35em;
 	text-align: left;
   }
   
   .scroll-text-block.lastscrolly {
-	margin-right: 40px;
 	margin-bottom: 95vh;
-	margin-left: 40px;
   }
   
   .interview-homescreen {
@@ -508,12 +532,112 @@ body {
   .headline {
 	position: -webkit-sticky;
 	position: sticky;
-	width: 75%;
+	width: 66%;
 	margin-top: 0px;
-	margin-bottom: 60px;
+	margin-bottom: 40px;
 	color: #000;
 	font-size: 36px;
 	line-height: 1.15em;
+  }
+  
+  .text-span-25 {
+	display: inline;
+	border-bottom: 1px solid #0dcc6c;
+  }
+  
+  .text-span-26 {
+	text-transform: uppercase;
+  }
+  
+  .text-span-27 {
+	text-transform: uppercase;
+  }
+  
+  .text-span-28 {
+	text-transform: uppercase;
+  }
+  
+  .text-span-29 {
+	text-transform: uppercase;
+  }
+  
+  .text-span-30 {
+	text-transform: uppercase;
+  }
+  
+  .text-block-144 {
+	width: 600px;
+	margin-bottom: 40px;
+	font-family: Inputmono, sans-serif;
+  }
+  
+  .contributors {
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: -ms-flexbox;
+	display: flex;
+	-webkit-box-pack: center;
+	-webkit-justify-content: center;
+	-ms-flex-pack: center;
+	justify-content: center;
+  }
+  
+  .link {
+	border-bottom: 1px solid #0dcc6c;
+  }
+  
+  .link:hover {
+	color: #0dcc6c;
+  }
+  
+  .link-2 {
+	border-bottom: 1px solid #0dcc6c;
+	color: #000;
+  }
+  
+  .link-2:hover {
+	color: #0dcc6c;
+  }
+  
+  .text-block-145 {
+	display: block;
+	width: 55px;
+	margin-top: -35px;
+	background-color: #fff3fa;
+	font-family: Inputmono, sans-serif;
+	color: #0dcc6c;
+	letter-spacing: 0.15em;
+  }
+  
+  .text-block-146 {
+	position: static;
+	left: 60px;
+	top: auto;
+	right: auto;
+	bottom: 2.5vw;
+	z-index: 100;
+	display: block;
+	width: 130px;
+	padding: 5px 10px;
+	border-radius: 20px;
+	background-color: #cacaca;
+	font-family: Inputmono, sans-serif;
+	font-size: 12px;
+	text-align: center;
+	letter-spacing: 0.15em;
+  }
+  
+  .backtotop {
+	position: fixed;
+	left: auto;
+	top: auto;
+	right: 60px;
+	bottom: 2.5vw;
+	z-index: 1000;
+  }
+  
+  .bold-text {
+	font-size: 10px;
   }
   
   @media screen and (max-width: 991px) {
@@ -530,7 +654,7 @@ body {
 	  line-height: 1.05em;
 	}
 	.intro-block-right {
-	  margin-top: 33vh;
+	  margin-top: 30vh;
 	}
 	.author {
 	  width: 80%;
@@ -551,11 +675,11 @@ body {
 	  grid-template-rows: auto;
 	}
 	.bold {
-	  font-size: 32px;
+	  font-size: 60px;
 	}
 	.intro-block-center {
-	  margin-top: 66vh;
-	  margin-bottom: 25vh;
+	  margin-top: 60vh;
+	  margin-bottom: 30vh;
 	}
 	.caption-text {
 	  display: none;
@@ -581,10 +705,14 @@ body {
 	  -ms-flex-direction: column;
 	  flex-direction: column;
 	}
+	.introduction-text {
+	  margin-bottom: 60px;
+	}
 	.chapter-list {
 	  width: 100%;
 	  max-width: 600px;
 	  margin: 0px 0px 60px;
+	  padding-top: 25px;
 	  -webkit-align-self: center;
 	  -ms-flex-item-align: center;
 	  -ms-grid-row-align: center;
@@ -596,6 +724,9 @@ body {
 	}
 	.text-block-143 {
 	  margin-top: 0px;
+	}
+	.seperator-div {
+	  background-image: url('../images/o1-cedilla.png');
 	}
 	.interview-intro {
 	  position: static;
@@ -609,6 +740,11 @@ body {
 	  -webkit-flex-direction: column;
 	  -ms-flex-direction: column;
 	  flex-direction: column;
+	}
+	.scroll-text-block {
+	  width: 100%;
+	  margin-right: 0px;
+	  margin-left: 0px;
 	}
 	.interview-homescreen {
 	  width: 100%;
@@ -628,6 +764,9 @@ body {
 	.headline {
 	  width: 80%;
 	  margin-bottom: 30px;
+	  -webkit-align-self: flex-start;
+	  -ms-flex-item-align: start;
+	  align-self: flex-start;
 	  line-height: 1.05em;
 	}
   }
@@ -674,7 +813,7 @@ body {
 	  font-size: 12px;
 	}
 	.homescreen-preview {
-	  margin-top: -69px;
+	  margin-top: 0px;
 	  margin-bottom: 40px;
 	  grid-column-gap: 20px;
 	  -ms-grid-columns: 1fr;
@@ -714,7 +853,7 @@ body {
 	  font-size: 22px;
 	}
 	.text-block-141 {
-	  font-size: 14px;
+	  font-size: 18px;
 	}
 	.link-block-3 {
 	  width: 100%;
@@ -724,26 +863,28 @@ body {
 	  width: 100%;
 	}
 	.introduction-text {
+	  margin-bottom: 40px;
 	  font-size: 20px;
 	}
 	.text-block-142 {
 	  font-size: 10px;
 	}
 	.chapter-list {
+	  margin-bottom: 0px;
 	  -webkit-align-self: stretch;
 	  -ms-flex-item-align: stretch;
 	  -ms-grid-row-align: stretch;
 	  align-self: stretch;
 	}
 	.banner-seperator {
-	  margin-left: -20px;
+	  margin-left: -60px;
 	}
 	.interview-header-bold {
 	  font-size: 32px;
 	}
 	.interview-lead {
-	  margin-left: -10px;
-	  padding-left: 10px;
+	  margin-left: -20px;
+	  padding-left: 20px;
 	  font-size: 20px;
 	}
 	.interview-meta {
@@ -760,9 +901,8 @@ body {
 	.text-block-header {
 	  font-size: 21px;
 	}
-	.scroll-text-block.lastscrolly {
-	  margin-right: 20px;
-	  margin-left: 20px;
+	.text-block-caption {
+	  font-size: 20px;
 	}
 	.homescreen-scroll-block {
 	  -webkit-align-self: stretch;
@@ -772,7 +912,11 @@ body {
 	}
 	.headline {
 	  width: 100%;
+	  margin-bottom: 20px;
 	  line-height: 1.05em;
+	}
+	.text-block-145 {
+	  margin-top: -35px;
 	}
   }
   
@@ -796,7 +940,15 @@ body {
 	  margin-bottom: 0vh;
 	}
 	.text-block-141 {
-	  font-size: 14px;
+	  font-size: 16px;
+	}
+	.banner-seperator {
+	  margin-left: -20px;
+	}
+	.interview-lead {
+	  margin-left: -10px;
+	  padding-left: 10px;
+	  border-left-width: 2px;
 	}
 	.homescreen-image {
 	  -webkit-box-flex: 0;
@@ -807,16 +959,16 @@ body {
 	  object-fit: contain;
 	}
 	.scroll-text-block {
-	  margin-right: -10px;
-	  margin-left: -10px;
-	}
-	.scroll-text-block.lastscrolly {
-	  margin-right: -10px;
-	  margin-left: -10px;
+	  margin-right: 0px;
+	  margin-left: 0px;
 	}
 	.body-homescreens {
 	  margin-right: 20px;
 	  margin-left: 20px;
+	}
+	.backtotop {
+	  right: 20px;
+	  bottom: 5vw;
 	}
   }
   
@@ -887,4 +1039,4 @@ body {
 	font-weight: 400;
 	font-style: normal;
 	font-display: swap;
-  }
+  } 
