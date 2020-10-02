@@ -61,3 +61,7 @@ Replace "Inputmono" with "Input Mono"
 
 "Input Mono",SFMono-Regular,"Roboto Mono","Lucida Console",Monaco,Courier,monospace
 
+6. Update font on L268
+
+<div class="contributors" style="font-family: 'Input Mono';">
+
