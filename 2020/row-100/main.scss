@@ -1,0 +1,56 @@
+@import '../../symlinked-styles/production/variables';
+
+.row-100 {
+	&__list {
+		li {
+			margin-bottom: 10px;
+		
+			&::before {
+				font-family: $monospace;
+				font-size: 1.6rem;
+				top: 3px;
+			}
+
+			> a { border-bottom: none; }
+		}
+		
+		&-hed {
+			font-family: $moderat;
+			line-height: 1.1;
+		}
+		
+		&-country {
+			position: relative;
+			bottom: 2px;
+			margin-right: 10px;
+		}
+		
+		@media (min-width: $tablet) {
+			li::before { font-size: 1.8rem; }
+		}
+	}
+
+	&__stat {
+		background: #FFE0E0;
+		font-family: $moderat;
+		font-size: 2.2rem;
+    position: relative;
+    left: -40px;
+    width: calc(100% + 40px);
+    padding: 10px;
+    margin-bottom: 20px;
+		
+		.meta-header {
+			margin: 10px 0;
+			&__text { font-size: 1.2rem; }
+		}
+
+		.stat {
+			font-family: $monospace;
+			font-weight: bold;
+			font-size: 5rem;
+			color: var(--bright);
+			padding-right: 10px;
+		}
+	}
+}
