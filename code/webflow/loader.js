@@ -23,6 +23,8 @@ var WF_Loader = {
 			this.baseDir + 'css/overrides.css'
 		];
 
+		this.hide();
+
 		if (WF_Config.baseDir) {
 			if (WF_Config.styles) {
 				for (var i = 0, l = WF_Config.styles.length; i < l; i++) {
@@ -42,23 +44,24 @@ var WF_Loader = {
 		}
 
 		this.loadMarkup();
-
-		if (window.LazyLoad) {
-			LazyLoad.observe();
-		}
-
 	},
 
 	loadMarkup: function( ) {
 
 		var request = new XMLHttpRequest();
-		var self =this;
+		var self = this;
 
 		request.onload = function(e) {
 			var html = request.responseText;
 			self.handleMarkup( html );
 			self.loadStyles();
 			self.loadScripts();
+
+			if (window.LazyLoad) {
+				LazyLoad.observe();
+			}
+
+			self.show();
 		}
 
 		request.open( 'GET', this.markup );
@@ -66,8 +69,6 @@ var WF_Loader = {
 	},
 
 	handleMarkup: function( html ) {
-
-		console.log( 'handleMarkup')
 		var sandbox = document.createElement('HTML');
 		sandbox.innerHTML = html;
 
@@ -85,26 +86,18 @@ var WF_Loader = {
 		// Rewrite IMAGE srcs imageDir
 		var images = sandbox.querySelectorAll('img');
 		var imageDir = WF_Config.imageDir + '/';
-
-		console.log('WF_Config', WF_Config);
-
-		var len = 7;
+		var imageDirLen = imageDir.length;
 
 		for (var i = 0, l = images.length; i < l; i++) {
 			var imageSrc = images[i].getAttribute('src');
-
-			console.log('imageSrc', imageSrc.substring(0, len), imageDir, imageSrc);
-			if (imageSrc.substring(0, len) === imageDir) {
-				console.log('update image...');
+			if (imageSrc.substring(0, imageDirLen) === imageDir) {
 				images[i].setAttribute( 'src', WF_Config.baseDir + imageSrc );
-
 			//	Update SRCSET too
 				var imageSrcset = images[i].getAttribute('srcset');
 				if (imageSrcset) {
 					imageSrcset = imageSrcset.replace( new RegExp(imageDir, 'g'), WF_Config.baseDir +  imageDir);
 					images[i].setAttribute( 'srcset', imageSrcset );
 				}
-
 			}
 		}
 
@@ -113,11 +106,20 @@ var WF_Loader = {
 		var dek = document.querySelector('.post-header__text__dek').innerText || false;
 		var byline = document.querySelector('.post-subheader__byline').innerHTML || false;
 		var pubishDate = document.querySelector('.post-subheader__meta-date').innerHTML || false;
+		var elContributors = document.querySelector('.post-footer__contributors') || false;
 
-		console.log('headline', headline);
+		if (elContributors) {
+			var sbContributors = sandbox.querySelector('div.contributors') || false;
+			if (sbContributors) {
+				var el = this.getDeepestElement( sbContributors );
+				if (el) {
+					el.innerHTML = elContributors.innerHTML;
+				}
+			}
+		}
+
 		if (headline) {
 			var sbHeadline = sandbox.querySelector('h1') || false;
-			console.log('sbHeadline', sbHeadline);
 			if (sbHeadline) {
 				var el = this.getDeepestElement( sbHeadline );
 				if (el) {
@@ -136,7 +138,6 @@ var WF_Loader = {
 
 		if (byline) {
 			var sbByline = sandbox.querySelector('div.author') || false;
-			console.log('sbByline', sbByline);
 			if (sbByline) {
 				sbByline.innerHTML = byline;
 			}
@@ -144,7 +145,6 @@ var WF_Loader = {
 
 		if (pubishDate) {
 			var sbPubishDate = sandbox.querySelector('div.publish-date') || false;
-			console.log('sbByline', sbByline);
 			if (sbPubishDate) {
 				sbPubishDate.innerHTML = pubishDate;
 			}
@@ -154,6 +154,7 @@ var WF_Loader = {
 		document.querySelector('article').innerHTML = sandbox.querySelector('body').innerHTML;
 
 		console.log('sandbox', sandbox );
+
 	},
 
 
@@ -191,6 +192,19 @@ var WF_Loader = {
 			return el.parentNode;
 		}
 		return this.getDeepestElement( el.firstChild );
+	},
+
+	hide: function() {
+		var el = document.getElementById('content') || false;
+		if (el) {
+			el.style.visibility = 'hidden';
+		}
+	},
+	show: function() {
+		var el = document.getElementById('content') || false;
+		if (el) {
+			el.style.visibility = 'visible';
+		}
 	}
 };
 WF_Loader.init();
