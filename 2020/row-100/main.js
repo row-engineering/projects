@@ -48,7 +48,7 @@
 					${desc}
 				</div>
 				`
-				precedingStory.insertAdjacentHTML('afterend', html)
+				precedingStory.parentElement.insertAdjacentHTML('afterend', html)
 				idx += interval
 			})
 		}
