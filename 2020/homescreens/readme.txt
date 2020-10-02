@@ -1,0 +1,63 @@
+# Changes
+
+1. Copied remote logo file to local, replaced:
+https://uploads-ssl.webflow.com/5a45cf227b791a00019c7aa8/5f18a0824a154b1f2dfd65d4_Asset%2015%203.png
+to
+images/row-logo.png
+
+2. Copied remote file to local, replaced 2 image paths:
+https://uploads-ssl.webflow.com/5a45cf227b791a00019c7aa8/5f6a26ff32c9ea75afa7c858_IMG-20200804-WA0019.jpg
+to
+images/1-homescreen-medical-intern.jpg
+
+3. Modify url path in CSS file, in two places...
+
+.seperator-div {
+	min-height: 15px;
+	background-image: url('../images/o1-cedilla.png');
+	background-position: 50% 50%;
+	background-size: contain;
+  }
+
+  to 
+  
+  .seperator-div {
+	min-height: 15px;
+	background-image: url('./images/o1-cedilla.png');
+	background-position: 50% 50%;
+	background-size: contain;
+  }
+
+4. Add CSS to position
+
+#content {
+  visibility: hidden;
+}
+
+.author a {
+    text-transform: uppercase;
+}
+
+#Introduction,
+.interview-wrapper {
+    max-width: 960px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.chapter-list a {
+  border-bottom: 0;
+}
+
+div.contributors {
+    max-width: 620px;
+    margin: 0 auto 40px auto;
+	font-family: "Input Mono", sans-serif;
+}
+
+5. Update font-names...
+
+Replace "Inputmono" with "Input Mono"
+
+"Input Mono",SFMono-Regular,"Roboto Mono","Lucida Console",Monaco,Courier,monospace
+

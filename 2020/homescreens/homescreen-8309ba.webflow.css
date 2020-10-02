@@ -82,7 +82,7 @@ body {
 	-webkit-align-self: flex-end;
 	-ms-flex-item-align: end;
 	align-self: flex-end;
-	font-family: Inputmono, sans-serif;
+	font-family: "Input Mono", sans-serif;
 	color: #000;
 	font-size: 12px;
 	text-align: left;
@@ -296,7 +296,7 @@ body {
 	-ms-grid-row-align: center;
 	align-self: center;
 	background-color: #fff3fa;
-	font-family: Inputmono, sans-serif;
+	font-family: "Input Mono", sans-serif;
 	color: #0dcc6c;
 	font-size: 12px;
 	line-height: 1em;
@@ -344,7 +344,7 @@ body {
   
   .seperator-div {
 	min-height: 15px;
-	background-image: url('../images/o1-cedilla.png');
+	background-image: url('./images/o1-cedilla.png');
 	background-position: 50% 50%;
 	background-size: contain;
   }
@@ -396,7 +396,7 @@ body {
 	margin-top: 0px;
 	padding-bottom: 10px;
 	padding-left: 20px;
-	font-family: Inputmono, sans-serif;
+	font-family: "Input Mono", sans-serif;
 	color: #0dcc6c;
 	font-size: 18px;
 	letter-spacing: 0.15em;
@@ -568,7 +568,7 @@ body {
   .text-block-144 {
 	width: 600px;
 	margin-bottom: 40px;
-	font-family: Inputmono, sans-serif;
+	font-family: "Input Mono", sans-serif;
   }
   
   .contributors {
@@ -604,7 +604,7 @@ body {
 	width: 55px;
 	margin-top: -35px;
 	background-color: #fff3fa;
-	font-family: Inputmono, sans-serif;
+	font-family: "Input Mono", sans-serif;
 	color: #0dcc6c;
 	letter-spacing: 0.15em;
   }
@@ -621,7 +621,7 @@ body {
 	padding: 5px 10px;
 	border-radius: 20px;
 	background-color: #cacaca;
-	font-family: Inputmono, sans-serif;
+	font-family: "Input Mono", sans-serif;
 	font-size: 12px;
 	text-align: center;
 	letter-spacing: 0.15em;
@@ -726,7 +726,7 @@ body {
 	  margin-top: 0px;
 	}
 	.seperator-div {
-	  background-image: url('../images/o1-cedilla.png');
+	  background-image: url('./images/o1-cedilla.png');
 	}
 	.interview-intro {
 	  position: static;
