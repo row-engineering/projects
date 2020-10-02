@@ -26,29 +26,40 @@
 			if (!this.statList) return
 
 			this.statList.parentElement.removeChild(this.statList)
-			
-			const stats = this.statList.querySelectorAll('li')
-			const totalStats = stats.length
+
+			const statGroups = this.statList.querySelectorAll('ul')
+			const totalGroups = statGroups.length
 			const totalStories = this.stories.length
-			const interval = Math.floor(totalStories/totalStats)
-			
+			const interval = Math.floor(totalStories/totalGroups)
+
 			let idx = interval - 1
-			stats.forEach(stat => {
-				const parts = stat.innerText.split(' – ')
-				const num = parts[0]
-				const desc = parts[1] ? parts[1] : ''
+			statGroups.forEach(group => {
+				const stats = group.querySelectorAll('li')
+				let statsHTML = ''
+				stats.forEach(stat => {
+					const parts = stat.innerText.split(' – ')
+					const num = parts[0]
+					const desc = parts[1] ? parts[1] : ''
+					statsHTML += `
+					<span class="stat">
+						<span class="num">${num}</span>
+						${desc}
+					</span>
+					`
+				})
+
 				const precedingStory = this.stories[idx]
 				const html = `
 				<div class="row-100__stat">
 					<div class="meta-header">
-						<span class="meta-header__text">RoW Stat</span>
+						<span class="meta-header__text">Rest of World at 100 Stories</span>
 						<span class="meta-header__rule"></span>
 					</div>
-					<span class="stat">${num}</span>
-					${desc}
+					${statsHTML}
 				</div>
 				`
 				precedingStory.parentElement.insertAdjacentHTML('afterend', html)
+
 				idx += interval
 			})
 		}
