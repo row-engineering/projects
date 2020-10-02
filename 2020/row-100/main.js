@@ -30,7 +30,7 @@
 			const statGroups = this.statList.querySelectorAll('ul')
 			const totalGroups = statGroups.length
 			const totalStories = this.stories.length
-			const interval = Math.floor(totalStories/totalGroups)
+			const interval = Math.floor(totalStories/(totalGroups + 1))
 
 			let idx = interval - 1
 			statGroups.forEach(group => {
@@ -48,11 +48,12 @@
 					`
 				})
 
+				// &#x1f4af; ==> 💯
 				const precedingStory = this.stories[idx]
 				const html = `
 				<div class="row-100__stat">
 					<div class="meta-header">
-						<span class="meta-header__text">Rest of World at 100 Stories</span>
+						<span class="meta-header__text">Rest of World at <span class="stat-moji">&#x1f4af;</span></span>
 						<span class="meta-header__rule"></span>
 					</div>
 					${statsHTML}

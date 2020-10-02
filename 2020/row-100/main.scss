@@ -1,4 +1,18 @@
 @import '../../symlinked-styles/production/variables';
+@import '../../symlinked-styles/production/helpers';
+
+/* article overrides */
+.article--classic .post-header {
+	display: flex;
+	flex-direction: column-reverse;
+
+	&__text {
+		@include article-width;
+		width: 100%;
+		padding-bottom: 0;
+		&__dek { display: none; }
+	}
+}
 
 .row-100 {
 	&__list {
@@ -40,7 +54,14 @@
 
 		.meta-header {
 			margin: 10px 0;
+
 			&__text { font-size: 1.2rem; }
+
+			.stat-moji {
+				font-size: 1.6rem;
+				position: relative;
+				top: 3px;
+			}
 		}
 
 		.stat {
