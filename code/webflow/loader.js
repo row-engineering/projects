@@ -1,6 +1,7 @@
 var WF_Loader = {
 	init: function() {
 
+
 		if (location.hash === '#/original') {
 			console.log('Displaying original post');
 			return;
@@ -23,6 +24,8 @@ var WF_Loader = {
 			this.baseDir + 'css/overrides.css'
 		];
 
+		this.log = [];
+		this.stylesLoadedCounter = 0;
 		this.hide();
 
 		if (WF_Config.baseDir) {
@@ -38,12 +41,11 @@ var WF_Loader = {
 					this.scripts.push( WF_Config.baseDir + src );
 				}
 			}
-
 			this.markup = WF_Config.baseDir + WF_Config.html;
-		
 		}
 
 		this.loadMarkup();
+		console.log(this.log);
 	},
 
 	loadMarkup: function( ) {
@@ -56,12 +58,9 @@ var WF_Loader = {
 			self.handleMarkup( html );
 			self.loadStyles();
 			self.loadScripts();
-
 			if (window.LazyLoad) {
 				LazyLoad.observe();
 			}
-
-			self.show();
 		}
 
 		request.open( 'GET', this.markup );
@@ -130,7 +129,6 @@ var WF_Loader = {
 
 		if (dek) {
 			var sbDek = sandbox.querySelector('div.dek') || false;
-			console.log('sbDek', sbDek);
 			if (sbDek) {
 				sbDek.innerHTML = dek;
 			}
@@ -154,26 +152,25 @@ var WF_Loader = {
 		document.querySelector('article').innerHTML = sandbox.querySelector('body').innerHTML;
 
 		console.log('sandbox', sandbox );
-
 	},
 
 
 	loadScripts: function() {
-		console.log('loadScripts');
+		this.log.push('Loading JS');
 		for (var i = 0, l = this.scripts.length; i < l; i++) {
 			var src = this.scripts[i];
 			var el = document.createElement('script');
 			el.src = src;
 			el.async = false;
-			el.onload = function(e){
-				console.log('JSe', this.src );
-			};
+			el.onload = function(e){};
 			document.body.insertAdjacentElement( 'beforeend', el );
 		}
 	},
 
 	loadStyles: function() {
-		console.log('loadStyles');
+		this.log.push('Loading CSS');
+		var self = this;
+		var l = this.styles.length;
 		for (var i = 0, l = this.styles.length; i < l; i++) {
 			var href = this.styles[i];
 			var el = document.createElement('link');
@@ -181,7 +178,12 @@ var WF_Loader = {
 			el.setAttribute( 'type', 'text/css' );
 			el.href = href;
 			el.onload = function(e){
-				console.log('CSS', this.href );
+				self.stylesLoadedCounter++;
+				self.log.push('Loading CSS: ' + self.stylesLoadedCounter + ' of ' + l );
+				if (self.stylesLoadedCounter === l) {
+					self.log.push('CSS complete, show page');
+					self.show();
+				}
 			};
 			document.head.appendChild( el );
 		}
@@ -200,6 +202,7 @@ var WF_Loader = {
 			el.style.visibility = 'hidden';
 		}
 	},
+
 	show: function() {
 		var el = document.getElementById('content') || false;
 		if (el) {
