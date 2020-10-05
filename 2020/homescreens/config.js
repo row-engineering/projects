@@ -13,12 +13,29 @@ WF_Config = {
 var BackToTop = {
 	run: function() {
 		window.addEventListener('scroll', this.watchScrolling, false);
-		window.addEventListener('click', this.click, false);
-	},
-	click: function() {
+		this.watchButton();
+
+		var contributorEl = document.querySelector('div.contributors') || false;
+		if (contributorEl) {
+			contributorEl.style.fontFamily = "Input Mono";
+		}
+
 		document.body.scrollTop = 0;
 		document.documentElement.scrollTop = 0;
 	},
+
+	watchButton: function(){
+		var x = setTimeout(function(){
+			var backToTop = document.getElementById('back-to-top') || false;
+			if (backToTop) {
+				backToTop.addEventListener('click', function(){
+					document.body.scrollTop = 0;
+					document.documentElement.scrollTop = 0;
+				}, false);
+			}
+		}, 3000);
+	},
+
 	watchScrolling: function() {
 		var st = window.pageYOffset || (document.documentElement || document.body.parentNode || document.body).scrollTop
 		var vh = Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0);
@@ -36,4 +53,7 @@ var BackToTop = {
 		}
 	}
 };
+
 BackToTop.run();
+
+
