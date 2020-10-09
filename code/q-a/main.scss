@@ -19,7 +19,7 @@
 				border-bottom: 3px solid var(--bright);
 				&__section {
 					margin: 0;
-					span { font-size: 1.8rem; }
+					a { font-size: 1.8rem; }
 				}
 				&__title { margin: 20px 0 0; }
 				&__dek { margin: 10px 0 0; }
@@ -76,7 +76,7 @@
 					margin: 0 20px 0 0;
 					padding: 0;
 					border: 0;
-					&__section span { font-size: 2.4rem; }
+					&__section a { font-size: 2.4rem; }
 				}
 
 				&__image {
@@ -94,7 +94,7 @@
 	@media (min-width: $tablet) and (max-width: $desktop) {
 		.post {
 			&-header__text {
-				&__section span { font-size: 1.8rem; }
+				&__section a { font-size: 1.8rem; }
 				&__title { font-size: 3.6rem; }
 				&__dek { font-size: 2.4rem; }
 			}
