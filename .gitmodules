@@ -1,0 +1,3 @@
+[submodule "card-builder"]
+	path = card-builder
+	url = git@github.com:row-engineering/card-builder.git
