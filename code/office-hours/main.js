@@ -8,6 +8,7 @@
 			this.switchMasthead()
 			this.parallax()
 			this.arrangeHeader()
+			this.formatQuestioneer()
 			this.amendReadingHeader()
 		},
 
@@ -77,23 +78,43 @@
 			// fetch elements
 			const headshot = document.querySelector('.post-content .image--float:first-child')
 			const info = headshot.nextElementSibling
-			const header = document.querySelector('.post-header__text')
+			const header = document.querySelector('.post-header')
+			const headerText = header.querySelector('.post-header__text')
 
 			// wrap rubric, title & dek in container div
-			const headerContents = header.innerHTML
-			header.innerHTML = ''
-			header.innerHTML = `<div class="office-hours__header">${headerContents}</div>`
+			const headerContents = headerText.innerHTML
+			headerText.innerHTML = ''
+			headerText.innerHTML = `<div class="office-hours__header">${headerContents}</div>`
 
 			// move expert headshot & info into the header
 			const div = document.createElement('div')
 			div.className = 'office-hours__expert'
 			div.insertAdjacentElement('afterbegin', headshot)
 			div.insertAdjacentElement('beforeend', info)
-			header.insertAdjacentElement('beforeend', div)
+			headerText.insertAdjacentElement('beforeend', div)
+
+			// wrap the header text in a container
+			const wrapper = document.createElement('div')
+			wrapper.className = 'post-header__text-wrapper'
+			header.insertAdjacentElement('afterbegin', wrapper)
+			header.removeChild(headerText)
+			wrapper.insertAdjacentElement('afterbegin', headerText)
 
 			// update the headshot sizes attribute
 			const img = headshot.querySelector('img')
 			if (img) img.setAttribute('sizes', '(min-width: 992px) 200px, (min-width: 768px) 150px, 110px')
+		},
+
+		formatQuestioneer() {
+			const questioneers = document.querySelectorAll('.post-content h3 + h4')
+			questioneers.forEach(q => {
+				let parts = q.innerText.split('/')
+				parts = parts.map((p, i) => {
+					const classAttr = i === 0 ? '' : 'class="meta"'
+					return `<span ${classAttr}> ${p.trim()}</span>`
+				})
+				q.innerHTML = parts.join('')
+			})
 		},
 
 		amendReadingHeader() {
