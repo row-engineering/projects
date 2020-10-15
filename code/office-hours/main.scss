@@ -18,26 +18,31 @@ $skyblue: #AFDDFF;
 	}
 
 	.post-header {
+		display: flex;
+    flex-direction: column-reverse;
+    padding-top: var(--header-height-2);
 		height: auto;
-		color: black;
 		background: $skyblue;
 
 		&__text {
 			position: relative;
-			width: calc(100% - 40px);
-			padding-top: calc(var(--header-height-2) + 20px);
+			width: 100%;
+			padding: 20px;
+			margin: 0;
 			bottom: auto;
 
 			&::before { content: none; }
 
+			&-wrapper { background: var(--bright); }
+
 			&__section {
-				margin-bottom: 5px;
+				margin-bottom: 10px;
+
 				a {
-					background: transparent;
-					color: var(--bright);
-					border-bottom: 0;
 					font-size: 1.4rem;
 					padding: 0;
+					background: transparent;
+					border-bottom: 0;
 				}
 			}
 
@@ -46,17 +51,17 @@ $skyblue: #AFDDFF;
 				text-shadow: none;
 			}
 
-			&__title { margin: 0 0 5px; }
+			&__title { display: none; }
 
 			&__dek {
 				font-family: $gtsectra;
-				font-size: 1.8rem;
-				margin: 0 0 20px;
+				font-size: 2rem;
+				margin: 0 0 30px;
 			}
 
 			.office-hours {
 				&__header {
-					border-bottom: 1px solid #777;
+					border-bottom: 1px solid white;
 					margin-bottom: 20px;
 				}
 
@@ -84,7 +89,8 @@ $skyblue: #AFDDFF;
 
 				&__wrapper.parallax {
 					position: relative;
-					top: 0;
+					top: auto;
+					bottom: -20px;
 
 					img {
 						transition: none;
@@ -95,14 +101,16 @@ $skyblue: #AFDDFF;
 		}
 	}
 
+	.post-subheader__byline { display: none; }
+
 	.post-image-credit::before,
 	.post-subheader::before {
 		content: none;
 	}
 
-	// in case the JS fails, these styles will still apply to the headshot & info
-	// in their original location, within the post body
 	.post-content {
+		// in case the JS fails, these styles will still apply to the headshot & info
+		// in their original location, within the post body
 		.image--float:first-child {
 			@extend %expert-headshot;
 			+ ul {
@@ -110,21 +118,26 @@ $skyblue: #AFDDFF;
 				+ p { clear: both; }
 			}
 		}
+
+		// format the name / title / location of the answer-seekers
+		h3 + h4 {
+			span:nth-child(2),
+			span:nth-child(3) {
+				font-size: 1.4rem;
+				font-weight: normal;
+			}
+
+			span:nth-child(2) {
+				text-transform: none;
+				&::after { content: ','; }
+			}
+		}
 	}
 
 	@media (min-width: $fullwell) {
 		.post-header__text {
-			width: calc(100vw - 120px);
-			max-width: calc(100vw - 120px);
-			margin: 0 60px;
-		}
-	}
-
-	@media (min-width: $tablet) {
-		.post-header__text {
-			&__section a { font-size: 1.8rem; }
-			&__dek { font-size: 2.8rem; }
-			.office-hours__expert { justify-content: center; }
+			padding: 20px 60px;
+    	max-width: none;
 		}
 	}
 
@@ -137,59 +150,44 @@ $skyblue: #AFDDFF;
 		}
 
 		.post-header {
-			height: calc(var(--vh, 1vh) * 100);
+			padding-top: 0;
 
 			&__text {
 				display: flex;
 				justify-content: center;
-				padding: 0;
-				top: calc(var(--header-height-2) + 40px);
+				padding: 30px !important;
+				
+				&-wrapper { border-bottom: 40px solid var(--body); }
 
-				&:not(.no-parallax) { position: absolute; }
-
-				&__section,
-				&__title {
+				&__section {
 					margin-bottom: 10px;
+					a { font-size: 2.6rem; }
 				}
 
-				&__section a { font-size: 2rem; }
+				&__dek { font-size: 2.8rem; }
 
 				.office-hours {
 					&__header {
 						border: none;
-						min-width: 400px;
+						flex: 0 1 50%;
+						min-width: 440px;
 						margin: 0 40px 0 0;
 					}
 
 					&__expert {
 						justify-content: flex-start;
-						flex-basis: 45%;
-						flex-shrink: 0;
-					}
-				}
-			}
+						flex: 1 0 50%;
+						min-width: 500px;
 
-			&__image:not(.no-parallax) {
-				height: 100%;
+						.image--float:first-child {
+							position: absolute;
+							top: 50%;
+    					transform: translateY(-50%);
 
-				.image {
-					&__container {
-						height: 0;
-						padding-bottom: calc(var(--vh, 1vh) * 100);
-					}
-
-					&__wrapper.parallax {
-						position: absolute;
-
-						img {
-							width: 100%;
-							height: auto;
-							min-height: 0;
-							max-height: 63vh;
-							object-position: center top;
-							position: absolute !important; 	// override parallax.js style
-							top: auto !important;	// override parallax.js style
-							bottom: 0;
+							+ ul {
+								height: auto;
+								margin-left: 240px;
+							}
 						}
 					}
 				}
@@ -211,6 +209,7 @@ $skyblue: #AFDDFF;
 	@media (min-width: $maxwidth) {
 		.post-header__text {
 			max-width: 1320px;
+			margin: 0 auto;
 		}
 	}
 }

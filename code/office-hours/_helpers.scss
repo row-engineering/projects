@@ -2,14 +2,15 @@
 	.image {
 		&__container {
 			margin: 0 15px 20px 0;
-			width: 110px;
-			height: 110px;
+			width: 100px;
+			height: 100px;
 		}
 
 		&__wrapper {
 			border-radius: 50%;
 			overflow: hidden;
-			border: 3px solid var(--bright);
+			border: 2px solid var(--bright);
+			box-shadow: 4px 4px 4px rgba(0,0,0,.25);
 		}
 	}
 
@@ -23,8 +24,9 @@
 	@media (min-width: $desktop) {
 		.image {
 			&__container {
-				width: 200px;
-				height: 200px;
+				width: 220px;
+				height: 220px;
+				margin-bottom: 0;
 			}
 
 			&__wrapper { border-width: 5px; }
@@ -36,10 +38,9 @@
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
-	height: 110px;
-	max-width: calc(100vw - 165px);
+	height: 100px;
+	max-width: calc(100vw - 155px);
 	padding-left: 0;
-	margin: 0 0 20px 0;
 
 	li {
 		font-family: $monospace;
@@ -51,7 +52,7 @@
 		&:first-child {
 			font-family: $moderat;
 			font-weight: bold;
-			font-size: 2.2rem;
+			font-size: 2.4rem;
 			text-transform: none;
 		}
 
@@ -66,24 +67,14 @@
 
 	@media (min-width: $tablet) {
 		height: 150px;
-
-		li {
-			font-size: 1.4rem;
-			margin-bottom: 5px;
-
-			&:first-child {
-				font-size: 2.8rem;
-				margin-bottom: 15px;
-			}
-		}
 	}
 
 	@media (min-width: $desktop) {
-		height: 200px;
+		height: 220px;
 
 		li {
-			margin-bottom: 10px;
-			&:first-child { margin-bottom: 20px; }
+			font-size: 1.4rem;
+			&:first-child { font-size: 3.6rem; }
 		}
 	}
 }
