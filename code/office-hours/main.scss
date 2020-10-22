@@ -83,14 +83,15 @@ $skyblue: #AFDDFF;
 
 			.image {
 				&__container {
-					height: auto;
+					height: 25vw;
 					padding: 0;
 				}
 
 				&__wrapper.parallax {
 					position: relative;
-					top: auto;
-					bottom: -20px;
+					min-height: calc(100% + 15px);
+					top: 0;
+					bottom: -15px;
 
 					img {
 						transition: none;
@@ -109,6 +110,8 @@ $skyblue: #AFDDFF;
 	}
 
 	.post-content {
+		margin-top: 25px;
+
 		// in case the JS fails, these styles will still apply to the headshot & info
 		// in their original location, within the post body
 		.image--float:first-child {
@@ -121,6 +124,8 @@ $skyblue: #AFDDFF;
 
 		// format the name / title / location of the answer-seekers
 		h3 + h4 {
+			margin-bottom: 15px;
+
 			span:nth-child(2),
 			span:nth-child(3) {
 				font-size: 1.4rem;
@@ -141,6 +146,51 @@ $skyblue: #AFDDFF;
 		}
 	}
 
+	@media (min-width: $tablet) {
+		.post-header {
+			&__text {
+				display: flex;
+				justify-content: center;
+				padding: 30px !important;
+
+				&-wrapper { border-bottom: 40px solid var(--body); }
+
+				&__section { margin-bottom: 10px; }
+
+				&__dek { margin-bottom: 0; }
+
+				.office-hours {
+					&__header {
+						display: flex;
+						flex-direction: column;
+						justify-content: center;
+						flex: 0 1 50%;
+						margin: 0 40px 0 0;
+						border: none;
+					}
+
+					&__expert {
+						justify-content: flex-start;
+						flex: 1 0 50%;
+						min-width: 370px;
+
+						.image--float:first-child {
+							position: absolute;
+							top: -3px;	// account for border & box-shadow
+
+							.image__container { margin: 0; }
+
+							+ ul {
+								height: auto;
+								margin-left: 190px;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
 	@media (min-width: $desktop) {
 		.reading-header__image img {
 			border-radius: 50%;
@@ -153,41 +203,24 @@ $skyblue: #AFDDFF;
 			padding-top: 0;
 
 			&__text {
-				display: flex;
-				justify-content: center;
-				padding: 30px !important;
-				
-				&-wrapper { border-bottom: 40px solid var(--body); }
+				max-width: 1200px;
+				margin: 0 auto;
 
-				&__section {
-					margin-bottom: 10px;
-					a { font-size: 2.6rem; }
-				}
+				&__section a { font-size: 2.6rem; }
 
 				&__dek { font-size: 2.8rem; }
 
 				.office-hours {
-					&__header {
-						border: none;
-						flex: 0 1 50%;
-						min-width: 440px;
-						margin: 0 40px 0 0;
-					}
+					&__header { min-width: 440px; }
 
 					&__expert {
-						justify-content: flex-start;
-						flex: 1 0 50%;
 						min-width: 500px;
 
 						.image--float:first-child {
-							position: absolute;
 							top: 50%;
-    					transform: translateY(-50%);
+							transform: translateY(-50%);
 
-							+ ul {
-								height: auto;
-								margin-left: 240px;
-							}
+							+ ul { margin-left: 240px; }
 						}
 					}
 				}
@@ -195,6 +228,8 @@ $skyblue: #AFDDFF;
 		}
 
 		.post-content {
+			margin-top: 30px;
+
 			.image--float:first-child {
 				.image__container {
 					height: 150px;
@@ -203,13 +238,6 @@ $skyblue: #AFDDFF;
 
 				+ ul { height: 150px; }
 			}
-		}
-	}
-
-	@media (min-width: $maxwidth) {
-		.post-header__text {
-			max-width: 1320px;
-			margin: 0 auto;
 		}
 	}
 }
