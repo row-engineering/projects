@@ -5,7 +5,8 @@ import ajax from '../../shared/utils/ajax'
     loadData(container) {
 	  this.getUrlVars()
       this.container = document.getElementById(container)
-	  const statData = '/wp-content/projects/data/stat-of-the-day/latest.js'
+	  // Math creates new cache busting string every 15 minutes
+	  const statData = `/wp-content/projects/data/stat-of-the-day/latest.js?${Math.ceil( Math.round( Date.now() / 1000 / 60 ) / 15) * 15}`
       ajax(statData, this.parse.bind(this))
     },
 

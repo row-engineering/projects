@@ -1,9 +1,15 @@
 /*--------------------------------------------------------------
 # Colors
 --------------------------------------------------------------*/
-$black:      #000000;
-$darkgrey:   #555555;
-$lightgrey:  #CACACA;
+$black:    	#000000;
+$charcoal:	#111111;
+$basalt:	 	#262626;
+$ash:  			#555555;
+$pumice: 		#CACACA;
+
+// TO DO: remove once new variable names have been deployed on 'projects' and have had a bit of time to clear cache
+$darkgrey:	$ash;
+$lightgrey: $pumice;
 
 
 /*--------------------------------------------------------------
