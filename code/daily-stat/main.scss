@@ -3,7 +3,7 @@
 .sotd {
   padding: 0 0 20px;
   margin: 0 20px;
-  border-bottom: 1px solid $lightgrey;
+  border-bottom: 1px solid $pumice;
 
   &-header {
     font-family: $moderat;
@@ -117,7 +117,7 @@
       width: 100%;
 
       &__item {
-        background: $lightgrey;
+        background: $pumice;
         height: 10px;
         width: 10px;
         border-radius: 50%;
