@@ -20,15 +20,9 @@
 	}
 
 	&__video {
-		// width: calc(100vw - 40px);
-    // flex: 0 0 calc(100vw - 40px);
 		margin-right: 10px;
-		// padding: 0 10px;
     display: flex;
 		flex-direction: column;
-
-		// &:first-child { padding-left: 0; }
-		// &:last-child { padding-right: 0; }
 
 		.embed__wrapper {
 			display: block;
