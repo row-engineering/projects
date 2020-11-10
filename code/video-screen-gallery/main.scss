@@ -38,7 +38,7 @@
 		iframe,
 		video {
 			height: 55vh;
-			width: auto;
+			width: 31vh;
 			border: 1px solid black;
 			pointer-events: none;
 		}
@@ -99,7 +99,9 @@
 			iframe,
 			video {
 				height: 80vh;
+				width: 45vh;
 				min-height: 600px;
+				min-width: 337px;
 			}
 
 			.embed__wrapper,
