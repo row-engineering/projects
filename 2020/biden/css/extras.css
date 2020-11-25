@@ -1,0 +1,30 @@
+
+main {
+    width: 100%;
+}
+
+.author a {
+	display: inline-block;
+}
+
+.footer {
+	width: 100%;
+}
+
+.recirc,
+.accordionwrapper {
+    margin: 0 auto;
+}
+
+nav.nav,
+header.masthead,
+.footer_biden {
+	display: none;
+}
+
+/* Mobile */
+
+/* .recirc {
+    margin-right: 0;
+    margin-left: 0;
+} */
