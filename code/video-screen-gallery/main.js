@@ -1,22 +1,20 @@
 (function() {
-	const VideoGallery = {
-		init() {
-			this.videos = document.querySelectorAll('.video-gallery__video')
-
-			if (!this.videos) return
+	class VideoGallery {
+		constructor(videos, galleryIdx) {
+			this.videos = videos
 
 			const bookmark = this.videos[0].previousElementSibling
 			const galleryHTML = `
 				<div class="video-gallery">
 					<div class="video-gallery__wrapper">
-						<div class="video-gallery__container">
+						<div class="video-gallery__container" data-idx="${galleryIdx}">
 						</div>
 					</div>
 				</div>
 			`
 			bookmark.insertAdjacentHTML('afterend', galleryHTML)
 
-			this.container = document.querySelector('.video-gallery__container')
+			this.container = document.querySelector(`.video-gallery__container[data-idx="${galleryIdx}"]`)
 			this.activeIdx = 0
 
 			this.initVideoNav()
@@ -25,7 +23,7 @@
 				this.placeInContainer(video)
 				video.addEventListener('click', (e) => this.updateActive(e.currentTarget))
 			})
-		},
+		}
 
 		initVideoNav() {
 			this.videos[0].classList.add('video-gallery__video--active')
@@ -33,12 +31,12 @@
 			if (this.videos[1]) {
 				this.videos[1].dataset.dir = 'next'
 			}
-		},
+		}
 
 		placeInContainer(video) {
 			video.parentElement.removeChild(video)
 			this.container.insertAdjacentElement('beforeend', video)
-		},
+		}
 
 		updateActive(video) {
 			const curr = this.videos[this.activeIdx]
@@ -70,5 +68,27 @@
 		}
 	}
 
-	VideoGallery.init()
+	const VideoGalleries = {
+		init() {
+			const videos = document.querySelectorAll('.video-gallery__video')
+
+			if (!videos) return
+
+			let idx = 1
+			let gallery = []
+			videos.forEach(v => {
+				gallery.push(v)
+
+				// if this is the last video of this particular gallery:
+				if (!v.nextElementSibling.classList.contains('video-gallery__video')) {
+					new VideoGallery(gallery, idx)
+					console.log(gallery, idx)
+					gallery = []
+					idx++
+				}
+			})
+		}
+	}
+
+	VideoGalleries.init()
 })()

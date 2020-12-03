@@ -14,7 +14,7 @@
 
 	&__container {
 		display: flex;
-		padding: 0 calc((100vw - 33vh + 2px)/2);	// (screen width - ((55vh / 16*9) - 2vh frame padding + 2px border)) / 2
+		padding: 0 calc((100vw - 33vh + 2px) / 2);	// (screen width - ((55vh / 16*9) - 2vh frame padding + 2px border)) / 2
 		transform: translateX(0);
 		transition: transform 300ms $outexpo;
 	}
