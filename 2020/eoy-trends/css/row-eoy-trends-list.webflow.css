@@ -53,7 +53,6 @@ ol {
 
 .pagename {
   display: inline;
-  max-width: 600px;
   padding: 20px 40px;
   color: #fff3f3;
   font-size: 80px;
@@ -68,9 +67,12 @@ ol {
   z-index: 100;
   display: -ms-grid;
   display: grid;
+  max-width: 800px;
   margin-top: -100vh;
-  margin-right: 60px;
-  margin-left: 60px;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 80px;
+  padding-left: 80px;
   -webkit-box-orient: vertical;
   -webkit-box-direction: normal;
   -webkit-flex-direction: column;
@@ -165,7 +167,6 @@ ol {
 
 .accordionwrapper {
   position: relative;
-  max-width: 600px;
   margin-right: auto;
   margin-bottom: 70px;
   margin-left: auto;
@@ -239,6 +240,7 @@ ol {
   position: -webkit-sticky;
   position: sticky;
   top: 0px;
+  z-index: 0;
   display: -webkit-box;
   display: -webkit-flex;
   display: -ms-flexbox;
@@ -305,6 +307,7 @@ ol {
   display: -webkit-flex;
   display: -ms-flexbox;
   display: flex;
+  width: 800px;
   height: 100vh;
   max-width: 800px;
   margin-right: auto;
@@ -322,13 +325,13 @@ ol {
 
 .text-span {
   display: inline;
-  padding: 10px 20px;
+  padding-top: 10px;
+  padding-bottom: 10px;
   line-height: 1.2em;
   text-shadow: -1px 1px 15px #000, 1px 0 15px #000;
 }
 
 .category_blurb {
-  max-width: 600px;
   margin-top: 25px;
   margin-right: auto;
   margin-left: auto;
@@ -370,6 +373,9 @@ ol {
 }
 
 .category_copy_wrapper {
+  max-width: 800px;
+  padding-right: 80px;
+  padding-left: 80px;
   border-radius: 40px;
 }
 
@@ -382,7 +388,7 @@ ol {
 }
 
 .dek {
-  max-width: 600px;
+  max-width: 640px;
   margin-right: auto;
   margin-left: auto;
   font-family: Moderat, sans-serif;
@@ -408,6 +414,7 @@ ol {
 }
 
 .div-block {
+  z-index: 500;
   display: -webkit-box;
   display: -webkit-flex;
   display: -ms-flexbox;
@@ -423,7 +430,6 @@ ol {
 }
 
 .text-block-2 {
-  position: relative;
   z-index: 100;
   font-family: Moderat, sans-serif;
   color: #fff;
@@ -439,8 +445,8 @@ ol {
   }
 
   .intro_wrapper {
-    margin-right: 20px;
-    margin-left: 20px;
+    padding-right: 40px;
+    padding-left: 40px;
   }
 
   .header {
@@ -453,14 +459,29 @@ ol {
   }
 
   .category_section-content {
-    padding-right: 20px;
-    padding-left: 20px;
+    padding-right: 40px;
+    padding-left: 40px;
   }
 
   .list_wrapper {
     width: auto;
-    padding-right: 20px;
-    padding-left: 20px;
+    padding: 40px;
+  }
+
+  .intro_copy_wrapper {
+    width: auto;
+    max-width: none;
+  }
+
+  .category_copy_wrapper {
+    padding-right: 40px;
+    padding-left: 40px;
+  }
+
+  .dek {
+    max-width: 800px;
+    padding-right: 40px;
+    padding-left: 40px;
   }
 
   .text-block-2 {
@@ -519,6 +540,11 @@ ol {
     width: 30px;
   }
 
+  .category_section-content {
+    padding-right: 40px;
+    padding-left: 40px;
+  }
+
   .category_title {
     display: block;
     background-color: transparent;
@@ -527,9 +553,9 @@ ol {
 
   .list_wrapper {
     margin-bottom: 100px;
-    padding-top: 35px;
-    padding-bottom: 50px;
-    border-radius: 20px;
+    padding-top: 40px;
+    padding-bottom: 40px;
+    border-radius: 40px;
   }
 
   .contributor {
@@ -537,9 +563,12 @@ ol {
     font-size: 16px;
   }
 
+  .intro_copy_wrapper {
+    width: auto;
+    max-width: none;
+  }
+
   .category_blurb {
-    padding-right: 20px;
-    padding-left: 20px;
     font-size: 24px;
     line-height: 1.4em;
   }
@@ -548,17 +577,13 @@ ol {
     width: 100%;
     margin-right: auto;
     margin-left: auto;
-  }
-
-  .intro_rule {
-    width: auto;
-    margin-right: 20px;
-    margin-left: 20px;
+    padding-right: 40px;
+    padding-left: 40px;
   }
 
   .dek {
-    margin-right: 20px;
-    margin-left: 20px;
+    margin-right: auto;
+    margin-left: auto;
     font-size: 26px;
   }
 
@@ -580,6 +605,8 @@ ol {
   }
 
   .intro_wrapper {
+    padding-right: 20px;
+    padding-left: 20px;
     -ms-grid-columns: 1fr;
     grid-template-columns: 1fr;
   }
@@ -613,15 +640,33 @@ ol {
     object-position: 50% 50%;
   }
 
-  .category_title {
-    white-space: break-spaces;
+  .category_section-content {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .list_wrapper {
+    padding-top: 30px;
+    padding-right: 20px;
+    padding-left: 20px;
+    border-radius: 30px;
   }
 
   .text-span {
     display: inline-block;
-    padding-right: 0px;
-    padding-left: 0px;
     line-height: 1em;
+  }
+
+  .category_copy_wrapper {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .dek {
+    margin-right: auto;
+    margin-left: auto;
+    padding-right: 20px;
+    padding-left: 20px;
   }
 }
 

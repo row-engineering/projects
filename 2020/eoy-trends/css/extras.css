@@ -61,12 +61,19 @@ header.masthead,
     margin-bottom: -160px;
 }
 
+.post {
+    padding-bottom: 150px;
+}
+
 @media screen and (max-width: 767px) {
 	.intro_wrapper {
 		margin-bottom: 0;	
 	}
 	.bg_wrapper {
 		margin-bottom: -100px;
+	}
+	.post {
+		padding-bottom: 80px;
 	}
 }
 
