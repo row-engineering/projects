@@ -65,7 +65,14 @@ header.masthead,
     padding-bottom: 150px;
 }
 
+.post h1 {
+    font-size: 8.2rem;
+}
+
 @media screen and (max-width: 767px) {
+	.post h1 {
+		font-size: 4.8rem;
+	}
 	.intro_wrapper {
 		margin-bottom: 0;	
 	}
