@@ -45,7 +45,6 @@ var WF_Loader = {
 		}
 
 		this.loadMarkup();
-		console.log(this.log);
 	},
 
 	loadMarkup: function( ) {
@@ -68,8 +67,18 @@ var WF_Loader = {
 	},
 
 	handleMarkup: function( html ) {
-		var sandbox = document.createElement('HTML');
-		sandbox.innerHTML = html;
+
+		var parser = new DOMParser();
+		var sandbox = parser.parseFromString( html, "text/html")
+
+		var sandboxHTML = sandbox.querySelector('html');
+		dataWFPage = sandboxHTML.getAttribute('data-wf-page') || '';
+		dataWFSite = sandboxHTML.getAttribute('data-wf-site') || '';
+		if (dataWFPage || dataWFSite) {
+			var currentHTML = document.querySelector('html');
+			currentHTML.setAttribute( 'data-wf-page', dataWFPage );
+			currentHTML.setAttribute( 'data-wf-site', dataWFSite );
+		}
 
 		// Catch BODY class
 		var currentClass = document.body.className.replace('masthead-state-1', '');
@@ -150,8 +159,6 @@ var WF_Loader = {
 		
 		// Update BODY classNames
 		document.querySelector('article').innerHTML = sandbox.querySelector('body').innerHTML;
-
-		console.log('sandbox', sandbox );
 	},
 
 
