@@ -10,14 +10,64 @@
 (function() {
 	const BTBT = {
 		init: function() {
+			this.switchMasthead()
 			this.img = this.getImg()
-
+			this.insertHeaderTreatment()
+			this.insertExplainer()
 			if (!this.img) return
 
 			this.srcset = this.getImgSrcset()
 
 			this.amendImage()
 			this.amendReadingHeader()
+		},
+
+		switchMasthead: function switchMasthead() {
+			document.body.classList.remove('masthead-state-1');
+			document.body.classList.add('masthead-state-2');
+			document.querySelector('.masthead').style.visibility = 'visible';
+		},
+
+		insertHeaderTreatment: function (){
+
+			const div = document.createElement('div')
+			div.id = 'opinion-header'
+			div.className = 'reading-header-x'
+			div.innerHTML = `
+				<div id="qa-image" class="qa-image"><img src="https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/09/Velez-transparent2.png" srcset="
+					com/wp-content/uploads/2020/09/Velez-transparent2-1200x1200.png 1200w,
+					com/wp-content/uploads/2020/09/Velez-transparent2-900x900.png 900w,
+					com/wp-content/uploads/2020/09/Velez-transparent2-640x640.png 640w,
+					com/wp-content/uploads/2020/09/Velez-transparent2-320x320.png 320w,
+					com/wp-content/uploads/2020/09/Velez-transparent2-160x160.png 160w
+					" sizes="(min-width: 992px) 120px, 0px"></div>
+				<h2 class="reading-header__headline">The man behind Latin America’s “anti-bank”</h2>
+				<div class="reading-header__sharing">
+					<h5 class="reading-header__sharing-header">Share this story</h5>
+				</div>`
+
+			const articleEl = document.querySelector('article.post')
+			articleEl.parentNode.insertBefore( div, articleEl )
+		},
+
+		insertExplainer: function() {
+
+			const firstTextBlock = document.querySelector('.post-content p')
+			const div = document.createElement( 'div' )
+			div.className = 'image--right-rail image image--portrait'
+			div.id = 'opinion-explainer'
+			div.innerHTML = `
+				<div class="image__container ">
+					<a href=''>
+						<h3><span>Ideas</span> Voices from the rest of the world share their perpsectives</h3>
+					</a>
+				</div>`
+
+			let insertedNode = firstTextBlock.parentNode.insertBefore( div, firstTextBlock )
+
+
+			console.log('insertExplainer firstTextBlock', firstTextBlock)
+
 		},
 
 		getImg: function() {
@@ -50,7 +100,7 @@
 
 			let wideClassName = 'image--wide image image--landscape';
 			if (imgContainer.className.indexOf('loaded') > -1) {
-				wideClassName += ' loaded';
+				//wideClassName += ' loaded';
 			}
 			imgContainer.className = wideClassName;
 
