@@ -8,46 +8,90 @@
 */
 
 (function() {
-	const BTBT = {
+	const Opinion = {
 		init: function() {
-			this.switchMasthead()
+			this.isMobile = ((Math.max(document.documentElement.clientWidth, window.innerWidth || 0) > 768) ? 0 : 1)
 			this.img = this.getImg()
-			this.insertHeaderTreatment()
+			this.editMasthead()
+			this.editImage()
+			this.insertHeader()
 			this.insertExplainer()
+			this.editReadingHeader()
+
 			if (!this.img) return
 
 			this.srcset = this.getImgSrcset()
 
-			this.amendImage()
-			this.amendReadingHeader()
+			//this.amendReadingHeader()
 		},
 
-		switchMasthead: function switchMasthead() {
+		editMasthead: function switchMasthead() {
 			document.body.classList.remove('masthead-state-1');
 			document.body.classList.add('masthead-state-2');
 			document.querySelector('.masthead').style.visibility = 'visible';
 		},
 
-		insertHeaderTreatment: function (){
+		searchForSchema: function() {
+			this.schema = {}
+			const el = document.querySelector('script.schema') || false
+			if (el && el.innerText.length > 0) {
+				window.schema = {}
+				const json = JSON.parse(el.innerText)
+				const graph = json['@graph'] || false
+				if (graph) {
+					graph.forEach(g => {
+						const type = g['@type'] || false
+						if (type) {
+							this.schema[type] = g
+						}
+					})
+				}
+				window.schema = this.schema
+			}
+		},
 
-			const div = document.createElement('div')
-			div.id = 'opinion-header'
-			div.className = 'reading-header-x'
-			div.innerHTML = `
-				<div id="qa-image" class="qa-image"><img src="https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/09/Velez-transparent2.png" srcset="
-					com/wp-content/uploads/2020/09/Velez-transparent2-1200x1200.png 1200w,
-					com/wp-content/uploads/2020/09/Velez-transparent2-900x900.png 900w,
-					com/wp-content/uploads/2020/09/Velez-transparent2-640x640.png 640w,
-					com/wp-content/uploads/2020/09/Velez-transparent2-320x320.png 320w,
-					com/wp-content/uploads/2020/09/Velez-transparent2-160x160.png 160w
-					" sizes="(min-width: 992px) 120px, 0px"></div>
-				<h2 class="reading-header__headline">The man behind Latin America’s “anti-bank”</h2>
-				<div class="reading-header__sharing">
-					<h5 class="reading-header__sharing-header">Share this story</h5>
-				</div>`
+		insertHeader: function (){
 
-			const articleEl = document.querySelector('article.post')
-			articleEl.parentNode.insertBefore( div, articleEl )
+			if (!window.schema.NewsArticle) {
+				this.searchForSchema()
+			}
+
+			const author = window.schema.NewsArticle.author[0] || false;
+			if (author) {
+
+				const article = window.schema.NewsArticle
+				const d = new Date( article.datePublished )
+				const month = d.toLocaleString('default', { month: 'long' })
+				let day = '' + d.getDate()
+				if (day.length < 2) {
+					day = '0' + day
+				}
+				const publishDate = [ day, month, d.getFullYear() ].join(' ')
+
+				const div = document.createElement('div')
+				div.id = 'opinion-header'
+				div.innerHTML = `
+					<div class='opinion-header-profile'><img class='opinion-profile-image' src="${author.image}"></div>
+					<div class='opinion-header-group'>
+						<h2 class="opinion-author">By <span>${author.name}</span></h2>
+						<p class="opinion-header__headline">${author.description}</p>
+						<div class="post-subheader__meta meta">
+							<div class="post-subheader__meta-date">${publishDate}</div>
+						</div>
+					</div>`
+
+				let targetEl = null;
+				if (this.isMobile) {
+					console.log('mobile')
+					targetEl = document.querySelector('.post-header__text')
+					targetEl.parentNode.insertBefore( div, targetEl.nextSibling)
+				} else {
+					targetEl = document.querySelector('article.post')
+					targetEl.parentNode.insertBefore( div, targetEl )
+				}
+
+
+			}
 		},
 
 		insertExplainer: function() {
@@ -68,6 +112,50 @@
 
 			console.log('insertExplainer firstTextBlock', firstTextBlock)
 
+		},
+
+		editReadingHeader: function (){
+
+			// add rubric above Hed
+			// Below Hed
+			// - add Author
+			// - Add author image
+
+			if (this.isMobile) {
+				return;
+			}
+
+			if (!window.schema.NewsArticle) {
+				this.searchForSchema()
+			}
+
+			const author = window.schema.NewsArticle.author[0] || false;
+			if (author) {
+
+				const headlineEl = document.querySelector('.reading-header__headline') || false;
+				if (headlineEl) {
+					
+					const originalRubricEl = document.querySelector('.post-header h5') || false;
+					if (originalRubricEl) {
+						const rubricEl = document.createElement('h5')
+						rubricEl.className = 'section'
+						rubricEl.innerHTML = originalRubricEl.innerHTML
+						headlineEl.parentNode.insertBefore( rubricEl, headlineEl )
+					}
+
+					const authorImageEl = document.createElement('div')
+					authorImageEl.innerHTML = `<img class='opinion-profile-image' src="${author.image}">`
+					headlineEl.parentNode.insertBefore( authorImageEl, headlineEl.nextSibling)
+
+					const authorEl = document.createElement('h2')
+					authorEl.className = 'opinion-author'
+					authorEl.innerHTML = `By <span>${author.name}</span>`
+					headlineEl.parentNode.insertBefore( authorEl, headlineEl.nextSibling)
+
+					
+				}
+
+			}
 		},
 
 		getImg: function() {
@@ -95,7 +183,7 @@
 			return newSrcset
 		},
 
-		amendImage: function(){
+		editImage: function(){
 			const imgContainer = document.querySelector('.post-header__image')
 
 			let wideClassName = 'image--wide image image--landscape';
@@ -103,77 +191,9 @@
 				//wideClassName += ' loaded';
 			}
 			imgContainer.className = wideClassName;
-
-			// const loaded = !!this.img.srcset
-			// if (loaded) {
-			// 	this.img.srcset = this.srcset
-			// } else {
-			// 	this.img.dataset.srcset = this.srcset
-			// }
-			// this.img.sizes = '(max-width: 480px) 100vw, 450px'
-			// imgContainer.style.display = 'block'
-		},
-
-		amendReadingHeader: function(){
-			const readingHeader = document.querySelector('div.reading-header h2') || false
-			if (readingHeader) {
-
-				const subHeaderEl = document.querySelector('article .post-subheader') || false
-				if (subHeaderEl) {
-					const postAuthorEl = subHeaderEl.querySelector('.post-subheader__byline')
-
-					// readingHeader.parentNode.insertBefore(postAuthorEl, readingHeader.nextSibling)
-
-					//const postSubHeader = subHeaderEl.querySelector('.post-subheader__meta meta').outerHTML || ''
-					// let postAuthorBio = ''
-					
-
-					let postMetaEl= document.querySelector('.post-subheader__meta')
-					if (postMetaEl) {
-						readingHeader.parentNode.insertBefore(postMetaEl, readingHeader.nextSibling)
-					} else {
-						console.log('postMetaEl', postMetaEl)
-					}
-
-					if (postAuthorEl) {
-						let postAuthorBioEl = document.querySelector('.post-footer__authors__author')
-						if (postAuthorBioEl) {
-						readingHeader.parentNode.insertBefore(postAuthorBioEl, readingHeader.nextSibling)
-						} else {
-							console.log('postAuthorBioEl', postAuthorBioEl)
-						}
-					}
-
-					console.log('subHeaderEl', subHeaderEl)
-					readingHeader.innerHTML = postAuthorEl.innerHTML
-					
-
-				}
-
-				const headerImg = document.querySelector('figure.post-header__image img') || false
-				if (headerImg) {
-
-					let imgUrl = ''
-					const interval = window.setInterval(function() {
-						try {
-							imgUrl = window.schema.NewsArticle.image.url
-							clearInterval(interval)
-							BTBT.addImage(readingHeader, imgUrl)
-						} catch(e) {}
-					}, 300)
-				}
-			}
-		},
-
-		addImage: function(el, imgUrl) {
-			const div = document.createElement( 'div' )
-			div.id = 'btbt-image'
-			div.className = 'btbt-image'
-			div.innerHTML = `<img src="${imgUrl}" srcset="${this.srcset}" sizes="(min-width: 992px) 120px, 0px"/>`
-
-			el.parentNode.insertBefore( div, el )
 		}
+
 	}
 
-	BTBT.init()
+	Opinion.init()
 }())
