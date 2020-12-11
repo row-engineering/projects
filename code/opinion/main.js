@@ -70,8 +70,13 @@
 
 				const div = document.createElement('div')
 				div.id = 'opinion-header'
-				div.innerHTML = `
-					<div class='opinion-header-profile'><img class='opinion-profile-image' src="${author.image}"></div>
+
+				let html = '';
+
+				if (author.image) {
+					html += `<div class='opinion-header-profile'><img class='opinion-profile-image' src="${author.image}"></div>`
+				}
+				html += `
 					<div class='opinion-header-group'>
 						<h2 class="opinion-author">By <span>${author.name}</span></h2>
 						<p class="opinion-header__headline">${author.description}</p>
@@ -79,6 +84,8 @@
 							<div class="post-subheader__meta-date">${publishDate}</div>
 						</div>
 					</div>`
+
+				div.innerHTML = html
 
 				let targetEl = null;
 				if (this.isMobile) {
@@ -98,7 +105,7 @@
 
 			const firstTextBlock = document.querySelector('.post-content p')
 			const div = document.createElement( 'div' )
-			div.className = 'image--right-rail image image--portrait'
+			div.className = 'image--right-rail'
 			div.id = 'opinion-explainer'
 			div.innerHTML = `
 				<div class="image__container ">
