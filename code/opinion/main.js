@@ -1,33 +1,22 @@
 /*
-
-
-	Modify Featured Image, change classNames to:
-
-		image--wide image image--landscape loaded
-
+	Opinion
 */
 
 (function() {
 	const Opinion = {
 		init: function() {
 			this.isMobile = ((Math.max(document.documentElement.clientWidth, window.innerWidth || 0) > 768) ? 0 : 1)
-			this.img = this.getImg()
 			this.editMasthead()
 			this.editImage()
 			this.insertHeader()
 			this.insertExplainer()
 			this.editReadingHeader()
-
-			if (!this.img) return
-
-			this.srcset = this.getImgSrcset()
-
-			//this.amendReadingHeader()
 		},
 
 		editMasthead: function switchMasthead() {
 			document.body.classList.remove('masthead-state-1');
 			document.body.classList.add('masthead-state-2');
+			document.body.classList.add('series-opinion');
 			document.querySelector('.masthead').style.visibility = 'visible';
 		},
 
@@ -89,20 +78,16 @@
 
 				let targetEl = null;
 				if (this.isMobile) {
-					console.log('mobile')
 					targetEl = document.querySelector('.post-header__text')
 					targetEl.parentNode.insertBefore( div, targetEl.nextSibling)
 				} else {
 					targetEl = document.querySelector('article.post')
 					targetEl.parentNode.insertBefore( div, targetEl )
 				}
-
-
 			}
 		},
 
 		insertExplainer: function() {
-
 			const firstTextBlock = document.querySelector('.post-content p')
 			const div = document.createElement( 'div' )
 			div.className = 'image--right-rail'
@@ -115,18 +100,15 @@
 				</div>`
 
 			let insertedNode = firstTextBlock.parentNode.insertBefore( div, firstTextBlock )
-
-
-			console.log('insertExplainer firstTextBlock', firstTextBlock)
-
 		},
 
+	/*
+		Add rubric above Hed
+		Below Hed, you should
+		- add Author
+		- Add author image
+	*/
 		editReadingHeader: function (){
-
-			// add rubric above Hed
-			// Below Hed
-			// - add Author
-			// - Add author image
 
 			if (this.isMobile) {
 				return;
@@ -158,48 +140,19 @@
 					authorEl.className = 'opinion-author'
 					authorEl.innerHTML = `By <span>${author.name}</span>`
 					headlineEl.parentNode.insertBefore( authorEl, headlineEl.nextSibling)
-
-					
 				}
 
 			}
 		},
 
-		getImg: function() {
-			const img = document.querySelector('.post-header__image img') || false
-			return img
-		},
-
-		getImgSrcset: function() {
-			const loaded = !!this.img.srcset
-			const srcset = loaded ? this.img.srcset : this.img.dataset.srcset
-			const imgUrl = srcset.match(/([\w\d\/-]*)-[\d]{1,4}x[\d]{1,4}.(jpg|jpeg|png)\s[\d]+w/)
-			let newSrcset = srcset
-			if (imgUrl) {
-				const path = imgUrl[1]
-				const ext = imgUrl[2]
-				newSrcset = `
-					${path}-1200x1200.${ext} 1200w,
-					${path}-900x900.${ext} 900w,
-					${path}-640x640.${ext} 640w,
-					${path}-320x320.${ext} 320w,
-					${path}-160x160.${ext} 160w
-				`
-			}
-
-			return newSrcset
-		},
-
 		editImage: function(){
 			const imgContainer = document.querySelector('.post-header__image')
-
 			let wideClassName = 'image--wide image image--landscape';
 			if (imgContainer.className.indexOf('loaded') > -1) {
 				//wideClassName += ' loaded';
 			}
 			imgContainer.className = wideClassName;
 		}
-
 	}
 
 	Opinion.init()
