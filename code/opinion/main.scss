@@ -6,6 +6,10 @@
 	--mast: var(--bright);
 	.masthead { visibility: hidden; }
 
+	.post-image-credit {
+		display: none;
+	}
+
 	.post-content {
 		margin-top: 18px;
 	}
@@ -60,6 +64,7 @@
 		margin-top: 6px;
 		font-size: 1.8rem;
 		line-height: 1.15em;
+
 		span {
 			text-transform: uppercase;
 		}
@@ -67,9 +72,6 @@
 
 	#opinion-header {
 		display: block;
-		// position: absolute;
-		// left: 0px;
-		// top: 0px;
 		margin: 0px 30px 0 20px;
 
 		p {
@@ -90,7 +92,7 @@
 		float: none;
 		max-width: 600px;
 		margin: 5px auto 20px auto;
-		width: 100%;
+		width: calc(100vw - 40px);
 		min-width: 320px;
 
 		& > div {
@@ -117,13 +119,14 @@
 	}
 
 	.post {
-
 		&-header__text {
-			margin: 0 20px;
-			max-width: 600px;
 			& > * {
 				margin-left: 0;
 			}
+		}
+
+		figcaption {
+			text-align: right;
 		}
 	}
 
@@ -133,12 +136,12 @@
 			margin: 0;
 		}
 	
+		#opinion-explainer {
+			width: 100%;
+		}
+
 		.post {
 	
-			&-header__text {
-				margin: 0 auto;
-			}
-
 			#opinion-header {
 				max-width: 600px;
 				margin: 0 auto;
@@ -180,25 +183,15 @@
 				font-weight: normal;
 				a { font-weight: bold; }
 			}
-	
 
-				// .post-header__text {
-				// 	max-width: calc(100vw - 345px);
-				// }
+			.post-header {
+				max-width: unset;
+				margin: 0 auto;
 	
-				.post-header {
+				figcaption {
 					max-width: unset;
-					margin: 0 auto;
-		
-					figcaption {
-						max-width: unset;
-						text-align: right;
-					}
 				}
-		
-	
-	
-
+			}
 		}
 	}
 	
@@ -236,26 +229,7 @@
 			top: 0px;
 			width: 220px;
 			margin: 100px 30px 0 20px;
-
-			// p {
-			// 	font-family: $moderat;
-			// 	margin-top: 10px;
-			// 	margin-top: 15px;
-			// 	font-size: 1.4rem;
-			// 	line-height: 1.35em;
-			// }
-
-			// .post-subheader__meta {
-			// 	padding-top: 0;
-			// 	border: none;
-			// }
 		}
-
-		// &-header__image.image {
-		// 	max-width: 450px;
-		// 	margin-right: -150px;
-		// }
-		// .article--classic &-subheader__meta { max-width: 500px; }
 
 		&-header__text {
 			margin: 0 auto;
@@ -265,8 +239,34 @@
 			}
 		}
 	}
+}
 
+
+@media (min-width: $desktop) {
+	.reading-header {
+		top: -440px;
+	}
 }
 
 
 
+.post {
+	&-header__text {
+		margin: 0 20px;
+		max-width: 600px;
+	}
+}
+
+@media (min-width: $fullwell) {
+	.post-header__text {
+	    margin-right: 20px;
+    	margin-left: 20px;
+    	max-width: calc(100vw - 40px);
+	}
+}
+
+@media (min-width: $tablet) {
+	.post-header__text {
+		margin-left: calc( 50% - 300px );
+	}
+}
