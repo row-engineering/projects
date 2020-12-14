@@ -110,7 +110,7 @@
 			div.innerHTML = `
 				<div class="image__container ">
 					<a href=''>
-						<h3><span>Ideas</span> Voices from the rest of the world share their perpsectives</h3>
+						<h3><span>Ideas</span> Arguments, opinions and essays from a global perspective</h3>
 					</a>
 				</div>`
 
