@@ -94,7 +94,10 @@
 			div.id = 'opinion-explainer'
 			div.innerHTML = `
 				<div class="image__container ">
-					<a href=''>
+					<a href="/series/ideas/">
+						<svg id="opinion-explainer-arrow" width="26" height="15" viewBox="0 0 26 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<path d="M1 1L13 13L25 1" stroke="var(--bright)" stroke-width="2"/>
+						</svg>
 						<h3><span>Ideas</span> Arguments, opinions and essays from a global perspective</h3>
 					</a>
 				</div>`
