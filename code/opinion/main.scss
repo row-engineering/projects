@@ -134,21 +134,22 @@
 			border: 0;
 			border-left: 1px solid #CACACA;
 			position: absolute;
-			right: 34px;
+			right: 40px;
 			top: 0;
 			margin: 12px;
-			height: calc( 98% - 20px );
+			height: calc( 90% - 15px);
 		}
 	}
 
 	#opinion-explainer-arrow {
 		transform: rotate(270deg);
-		float: right;
 		position: absolute;
 		right: 12px;
 		top: 0;
 		bottom: 0;
 		margin: auto;
+		height: 32px;
+    	width: 34px;
 	}
 
 	.post {
