@@ -147,11 +147,20 @@
 
 		editImage: function(){
 			const imgContainer = document.querySelector('.post-header__image')
-			let wideClassName = 'image--wide image image--landscape';
-			if (imgContainer.className.indexOf('loaded') > -1) {
-				//wideClassName += ' loaded';
+			if (imgContainer) {
+				let wideClassName = 'image--wide image image--landscape';
+				if (imgContainer.className.indexOf('loaded') > -1) {
+					//wideClassName += ' loaded';
+				}
+				if (imgContainer.className.indexOf('preload') > -1) {
+					wideClassName += ' preload';
+				}
+				imgContainer.className = wideClassName;
+				if (window.LazyLoad) {
+					LazyLoad.observe();
+				}
 			}
-			imgContainer.className = wideClassName;
+
 		}
 	}
 
