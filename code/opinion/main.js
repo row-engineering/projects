@@ -153,12 +153,24 @@
 					//wideClassName += ' loaded';
 				}
 				if (imgContainer.className.indexOf('preload') > -1) {
-					wideClassName += ' preload';
+					wideClassName += ' preload'
 				}
 				imgContainer.className = wideClassName;
 				if (window.LazyLoad) {
-					LazyLoad.observe();
+					LazyLoad.observe()
 				}
+				let t = setTimeout(function(){
+					let img = imgContainer.querySelector('img') || false
+					if (img) {
+						if (img.src.indexOf('-40x') > -1) {
+							let dataSrc = img.getAttribute( 'data-src' ) || false
+							if (dataSrc) {
+								img.src = dataSrc
+								imgContainer.className = imgContainer.className.replace('preload', '')
+							}
+						}
+					}
+				}, 200)
 			}
 
 		}
