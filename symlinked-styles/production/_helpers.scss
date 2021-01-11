@@ -226,6 +226,11 @@
     display: none;
   }
 
+  &-branding {
+    position: relative;
+    width: auto;
+  }
+
   &-navigation__open {
     top: 0;
     right: -5px;
