@@ -245,13 +245,13 @@
     }
 
     &-content {
-      width: calc(100% - 240px);
-      margin-left: 240px;
+      width: calc(75% - 6.25px);
+      margin-left: calc(25% + 6.25px);
     }
 
     &-nav {
-      width: calc((100% - 240px)/3 - 26.66px);
-      margin-left: 240px;
+      width: calc(25% - 18.75px);
+      margin-left: calc(25% + 6.25px);
     }
 
     &-link {
