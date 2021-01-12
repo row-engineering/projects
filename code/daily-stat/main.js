@@ -69,7 +69,7 @@ import ajax from '../../shared/utils/ajax'
             <div class="sotd-details__item__expl">${stat.explanation} ${source}</div>
           </li>
         `
-        statNav += `<button class="sotd-nav__list__item ${idx === 0 ? 'sotd-nav__list__item--active' : ''}" data-idx="${idx}" arial-label="navigate to stat ${idx}"></button>`
+        statNav += `<button class="sotd-nav__list__item ${idx === 0 ? 'sotd-nav__list__item--active' : ''}" data-idx="${idx}" aria-label="navigate to stat ${idx}"></button>`
       })
 
       let nav = ''
