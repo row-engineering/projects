@@ -2,9 +2,7 @@
 
 .sotd {
   padding: 20px 0;
-  margin: 0 20px;
-  border-bottom: 1px solid $pumice;
-  border-top: 1px solid $pumice;
+  margin: 20px 20px 0;
 
   &-header {
     font-family: $moderat;
@@ -239,7 +237,7 @@
 
   @media (min-width: 1180px) {
     max-width: var(--max-width);
-    margin: 0 auto;
+    margin: 20px auto 0;
 
     &-header {
       position: absolute;
