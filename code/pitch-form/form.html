@@ -2,7 +2,7 @@
 	<h4>Tell us about yourself</h4>
 	<div class="pitch-form__row">
 		<div class="pitch-form__field form__field">
-			<label for="name">Name</label>
+			<label for="name">Full Name</label>
 			<input name="name" type="text" style="background-image:none;" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }">
 		</div>
 		<div class="pitch-form__field form__field">
@@ -14,39 +14,26 @@
 		<label for="location">City and country you're located in</label>
 		<input name="location" type="text" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }">
 	</div>
+
 	<h4>Tell us your story idea</h4>
-	<div class="pitch-form__field form__field form__textarea--lg">
-		<label for="pitch">Describe your pitch within 300 words, including the thesis of your story.</label>
-		<textarea name="pitch" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }"></textarea>
-	</div>
-	<div class="pitch-form__field form__field form__textarea--lg">
-		<label for="focus">Tell us what you already know about the story. What is the story really about?</label>
-		<textarea name="focus" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }"></textarea>
-	</div>
-	<div class="pitch-form__field form__field form__textarea--lg">
-		<label for="importance">Why is the story important right now (300 words or less)</label>
-		<textarea name="importance" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }"></textarea>
-	</div>
-	<div class="pitch-form__field form__field form__textarea--md">
-		<label for="contacts">Who will you speak with for the story (include your central characters, diverse sources)</label>
-		<textarea name="contacts" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }"></textarea>
-	</div>
+
 	<div class="pitch-form__field form__field form__textarea--sm">
 		<label for="headline">A working headline for your story</label>
 		<textarea name="headline" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }"></textarea>
 	</div>
-	<div class="pitch-form__field form__field form__textarea--md">
-		<label for="excerpt">A working excerpt for your story (think of this as a tweet)</label>
-		<textarea name="excerpt" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }"></textarea>
+
+	<div class="pitch-form__field form__field form__textarea--lg">
+		<label for="pitch">Describe your pitch within 300 words, including the thesis of your story.</label>
+		<textarea name="pitch" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }"></textarea>
 	</div>
-	<div class="pitch-form__field form__field form__textarea--sm">
-		<label for="length">Proposed length of story</label>
-		<textarea name="length" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }"></textarea>
+
+	<h4>Include three links to your previous work</h4>
+	<div class="pitch-form__field form__field">
+		<input name="link-1" type="text" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }" style="z-index: 1;">
+		<input name="link-2" type="text" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }" style="z-index: 1;">
+		<input name="link-3" type="text" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }" style="z-index: 1;">
 	</div>
-	<div class="pitch-form__field form__field form__textarea--md">
-		<label for="visual">Do you have a visual idea for your story? Tell us</label>
-		<textarea name="visual" onfocus="this.style.zIndex='3'" onblur="if (this.value==='') { this.style.zIndex='1' }"></textarea>
-	</div>
+
 	<div class="pitch-form__submit form__submit">
 		<div class="form__submit-wrapper">
 			<input type="submit" value="Submit" class="pitch-form__submit__btn form__submit__btn">
