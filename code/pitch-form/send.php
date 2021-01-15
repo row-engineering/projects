@@ -1,6 +1,6 @@
 <?php
 /*
-	pitch-form/send.php
+	/projects/code/pitch-form/send.php
 
 	Accept data from a form submission, then:
 	- Ensure the required fields are not empty
@@ -40,7 +40,12 @@ class PitchForm {
 				"entry.1273893366" => $formData[ 'headline' ],
 				"entry.298881526"  => $formData[ 'excerpt' ],
 				"entry.1221603065" => $formData[ 'length' ],
-				"entry.966785548"  => $formData[ 'visual' ]
+				"entry.966785548"  => $formData[ 'visual' ],
+
+				"entry.1784457696" => $formData[ 'link1' ],
+				"entry.823324470"  => $formData[ 'link2' ],
+				"entry.1937525348" => $formData[ 'link3' ]
+
 			) );
 			$this->status['message'] = 'Thank you for pitching us. We review pitches every Monday and our editors will be in touch within a week if we like your idea.';
 		} else {
@@ -54,33 +59,39 @@ class PitchForm {
 	}
 
 	function getFormData() {
-		$name 			= isset( $_REQUEST['name'] ) 				? 	htmlspecialchars( $_REQUEST['name'] ) 			: false;
-		$email 			= isset( $_REQUEST['email'] ) 			? 	htmlspecialchars( $_REQUEST['email'] ) 			: false;
-		$location 	= isset( $_REQUEST['location'] ) 		? 	htmlspecialchars( $_REQUEST['location'] )   : false;
-		$pitch 			= isset( $_REQUEST['pitch'] )   		? 	htmlspecialchars( $_REQUEST['pitch'] )   		: false;
-		$focus 			= isset( $_REQUEST['focus'] )   		? 	htmlspecialchars( $_REQUEST['focus'] )   		: false;
-		$importance = isset( $_REQUEST['importance'] ) 	? 	htmlspecialchars( $_REQUEST['importance'] )	: false;
-		$contacts 	= isset( $_REQUEST['contacts'] )   	? 	htmlspecialchars( $_REQUEST['contacts'] ) 	: false;
-		$headline 	= isset( $_REQUEST['headline'] )  	? 	htmlspecialchars( $_REQUEST['headline'] )  	: false;
-		$excerpt 		= isset( $_REQUEST['excerpt'] ) 		? 	htmlspecialchars( $_REQUEST['excerpt'] ) 		: false;
-		$length 		= isset( $_REQUEST['length'] ) 			? 	htmlspecialchars( $_REQUEST['length'] ) 		: false;
-		$visual 		= isset( $_REQUEST['visual'] )  		? 	htmlspecialchars( $_REQUEST['visual'] )  		: '';
+		$name 		= isset( $_REQUEST['name'] ) 		? 	htmlspecialchars( $_REQUEST['name'] ) 		: '';
+		$email 		= isset( $_REQUEST['email'] ) 		? 	htmlspecialchars( $_REQUEST['email'] ) 		: '';
+		$location 	= isset( $_REQUEST['location'] ) 	? 	htmlspecialchars( $_REQUEST['location'] )   : '';
+		$pitch 		= isset( $_REQUEST['pitch'] )   	? 	htmlspecialchars( $_REQUEST['pitch'] )   	: '';
+		$focus 		= isset( $_REQUEST['focus'] )   	? 	htmlspecialchars( $_REQUEST['focus'] )   	: '';
+		$importance = isset( $_REQUEST['importance'] ) 	? 	htmlspecialchars( $_REQUEST['importance'] )	: '';
+		$contacts 	= isset( $_REQUEST['contacts'] )   	? 	htmlspecialchars( $_REQUEST['contacts'] ) 	: '';
+		$headline 	= isset( $_REQUEST['headline'] )  	? 	htmlspecialchars( $_REQUEST['headline'] )  	: '';
+		$excerpt 	= isset( $_REQUEST['excerpt'] ) 	? 	htmlspecialchars( $_REQUEST['excerpt'] ) 	: '';
+		$length 	= isset( $_REQUEST['length'] ) 		? 	htmlspecialchars( $_REQUEST['length'] ) 	: '';
+		$visual 	= isset( $_REQUEST['visual'] )  	? 	htmlspecialchars( $_REQUEST['visual'] )  	: '';
+		$link1	 	= isset( $_REQUEST['link1'] )  	? 	htmlspecialchars( $_REQUEST['link1'] )  	: '';
+		$link2	 	= isset( $_REQUEST['link2'] )  	? 	htmlspecialchars( $_REQUEST['link2'] )  	: '';
+		$link3	 	= isset( $_REQUEST['link3'] )  	? 	htmlspecialchars( $_REQUEST['link3'] )  	: '';
 
-		if ( !$name || !$email || !$location || !$pitch || !$headline || !$excerpt || !$length || !$importance || !$contacts ) {
+		if ( !$name || !$email || !$location || !$pitch || !$headline ) {
 			$form_data = array();
 		} else {
 			$form_data = array(
-				'name' 				=> $name,
-				'email'  			=> $email,
-				'location'    => $location,
-				'pitch'    		=> $pitch,
-				'focus'    		=> $focus,
-				'importance'	=> $importance,
-				'contacts'    => $contacts,
-				'headline'   	=> $headline,
-				'excerpt' 		=> $excerpt,
-				'length'  		=> $length,
-				'visual'   		=> $visual
+				'name'		=> $name,
+				'email'		=> $email,
+				'location'	=> $location,
+				'pitch'		=> $pitch,
+				'focus'		=> $focus,
+				'importance' => $importance,
+				'contacts'	=> $contacts,
+				'headline'	=> $headline,
+				'excerpt'	=> $excerpt,
+				'length'	=> $length,
+				'visual'	=> $visual,
+				'link1'	=> $link1,
+				'link2'	=> $link2,
+				'link3'	=> $link3
 			);
 		}
 
@@ -103,6 +114,8 @@ class PitchForm {
 				'message' => curl_error( $curl )
 			);
 		}
+
+		$this->status = $data;
 
 		curl_close($curl);
 	}
