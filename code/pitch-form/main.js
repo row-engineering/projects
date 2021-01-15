@@ -35,7 +35,8 @@
 
 			for (let i = 0, l = PitchForm.fields.length; i < l; i++) {
 				const field = PitchForm.fields[i]
-				if (field.value === '' && field.name !== 'visual') {
+
+				if ( field.value === '' && field.name !== 'visual' && !field.getAttribute('data-optional') ) {
 					field.parentElement.classList.add('form__field--invalid')
 					valid = false
 				} else {
