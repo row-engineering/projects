@@ -41,7 +41,6 @@ class PitchForm {
 				"entry.298881526"  => $formData[ 'excerpt' ],
 				"entry.1221603065" => $formData[ 'length' ],
 				"entry.966785548"  => $formData[ 'visual' ],
-
 				"entry.1784457696" => $formData[ 'link1' ],
 				"entry.823324470"  => $formData[ 'link2' ],
 				"entry.1937525348" => $formData[ 'link3' ]
@@ -114,8 +113,6 @@ class PitchForm {
 				'message' => curl_error( $curl )
 			);
 		}
-
-		$this->status = $data;
 
 		curl_close($curl);
 	}
