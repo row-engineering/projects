@@ -46,7 +46,7 @@ class PitchForm {
 				"entry.1937525348" => $formData[ 'link3' ]
 
 			) );
-			$this->status['message'] = 'Thank you for pitching us. We review pitches every Monday and our editors will be in touch within a week if we like your idea.';
+			$this->status['message'] = 'Thank you for your pitch. Our team meets every Tuesday to discuss story ideas and successful pitches will receive a response within ten days.';
 		} else {
 			$this->status = array(
 				'status'  => 412,
