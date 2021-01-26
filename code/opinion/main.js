@@ -153,11 +153,8 @@
 			const img = imgContainer.querySelector('img') || false
 			if (imgContainer && img) {
 				let wideClassName = 'image--wide image image--landscape';
-				if (imgContainer.className.indexOf('loaded') > -1) {
-					//wideClassName += ' loaded';
-				}
 				if (imgContainer.className.indexOf('preload') > -1) {
-					wideClassName += ' preload'
+					wideClassName += ' preload unloaded'
 				}
 				imgContainer.className = wideClassName;
 				img.sizes = '(max-width: 640px) 100vw, (max-width: 992px) calc(100vw - 40px), (max-width: 1140px) calc(100vw - 290px), calc(100vw - ((100vw - 640px)/2))';
