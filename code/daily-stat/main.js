@@ -3,10 +3,10 @@ import ajax from '../../shared/utils/ajax'
 (function() {
   const SOTD = {
     loadData(container) {
-	  this.getUrlVars()
+      this.getUrlVars()
       this.container = document.getElementById(container)
-	  // Math creates new cache busting string every 15 minutes
-	  const statData = `/wp-content/projects/data/stat-of-the-day/latest.js?${Math.ceil( Math.round( Date.now() / 1000 / 60 ) / 15) * 15}`
+      // Math creates new cache busting string every 15 minutes
+      const statData = `/wp-content/projects/data/stat-of-the-day/latest.js?${Math.ceil( Math.round( Date.now() / 1000 / 60 ) / 15) * 15}`
       ajax(statData, this.parse.bind(this))
     },
 
@@ -63,9 +63,9 @@ import ajax from '../../shared/utils/ajax'
         statsList += `<li class="sotd-stats__item sotd-stats__item--${statFont}"><a href="${stat.path}">${stat.statistic}</a></li>`
         deetsList += `
           <li class="sotd-details__item ${idx === 0 ? 'sotd-details__item--active' : ''}" data-idx="${idx}">
-			<div class="sotd-details__item__desc">
-			  <a href="${stat.path}">${stat.description}</a>
-			</div>
+            <div class="sotd-details__item__desc">
+              <a href="${stat.path}">${stat.description}</a>
+            </div>
             <div class="sotd-details__item__expl">${stat.explanation} ${source}</div>
           </li>
         `

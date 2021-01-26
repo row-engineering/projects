@@ -150,7 +150,8 @@
 
 		editImage: function(){
 			const imgContainer = document.querySelector('.post-header__image')
-			if (imgContainer) {
+			const img = imgContainer.querySelector('img') || false
+			if (imgContainer && img) {
 				let wideClassName = 'image--wide image image--landscape';
 				if (imgContainer.className.indexOf('loaded') > -1) {
 					//wideClassName += ' loaded';
@@ -159,18 +160,16 @@
 					wideClassName += ' preload'
 				}
 				imgContainer.className = wideClassName;
+				img.sizes = '(max-width: 640px) 100vw, (max-width: 992px) calc(100vw - 40px), (max-width: 1140px) calc(100vw - 290px), calc(100vw - ((100vw - 640px)/2))';
 				if (window.LazyLoad) {
 					LazyLoad.observe()
 				}
 				let t = setTimeout(function(){
-					let img = imgContainer.querySelector('img') || false
-					if (img) {
-						if (img.src.indexOf('-40x') > -1) {
-							let dataSrc = img.getAttribute( 'data-src' ) || false
-							if (dataSrc) {
-								img.src = dataSrc
-								imgContainer.className = imgContainer.className.replace('preload', '')
-							}
+					if (img.src.indexOf('-40x') > -1) {
+						let dataSrc = img.getAttribute( 'data-src' ) || false
+						if (dataSrc) {
+							img.src = dataSrc
+							imgContainer.className = imgContainer.className.replace('preload', '')
 						}
 					}
 				}, 200)
