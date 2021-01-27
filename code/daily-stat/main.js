@@ -125,7 +125,7 @@ import ajax from '../../shared/utils/ajax'
     },
 
     clickThrough(e) {
-      this.idx = e.currentTarget.dataset.idx
+      this.idx = parseInt(e.currentTarget.dataset.idx)
       this.update()
     },
 
