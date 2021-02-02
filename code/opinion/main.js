@@ -5,7 +5,7 @@
 (function() {
 	const Opinion = {
 		init: function() {
-			this.isMobile = ((Math.max(document.documentElement.clientWidth, window.innerWidth || 0) > 768) ? 0 : 1)
+			this.isMobile = ((Math.max(document.documentElement.clientWidth, window.innerWidth || 0) >= 992) ? false : true)
 			this.editMasthead()
 			this.editImage()
 			this.insertHeader()
