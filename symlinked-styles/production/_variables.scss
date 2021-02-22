@@ -7,9 +7,8 @@ $basalt:	 	#262626;
 $ash:  			#555555;
 $pumice: 		#CACACA;
 
-// TO DO: remove once new variable names have been deployed on 'projects' and have had a bit of time to clear cache
-$darkgrey:	$ash;
-$lightgrey: $pumice;
+// Safari doesn't process 'transparent' correctly when used in a linear gradient
+$transparent:	rgba(255, 255, 255, 0);
 
 
 /*--------------------------------------------------------------
