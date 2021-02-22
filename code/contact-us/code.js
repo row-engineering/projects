@@ -39,7 +39,7 @@ var ContactUs = {
 			for (var i = 0; i < len; i++) {
 				params.push( formEls[i].name + '=' + formEls[i].value );
 			}
-			http.open('POST', '/wp-content/projects/2020/contact-us/send.php', true);
+			http.open('POST', '/wp-content/projects/code/contact-us/send.php', true);
 			http.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
 			http.onreadystatechange = function() {
 				if (http.readyState === 4 && http.status === 200) {
