@@ -1,8 +1,157 @@
+import Lightbox from '../lightbox/main'
+
 (function() {
+	class Chapter {
+		constructor(slides) {
+			this.idx = 1
+			this.total = slides.length
+			this.slides = slides
+			this.wrapper = slides[0].parentElement
+			this.container = this.wrapper.parentElement
+
+			this.formatSlidesByType()
+			this.createSlideNav()
+			this.addNavListeners()
+		}
+
+		formatSlidesByType() {
+			this.slides.forEach((s, i) => {
+				const type = this.getSlideType(s, i)
+				s.dataset.type = type
+			})
+		}
+
+		getSlideType(slide, idx) {
+			const els = Array.from(slide.children).filter(e => {
+				return e.tagName.toLowerCase() === 'p' || e.classList.contains('pullquote') || e.classList.contains('image')
+			})
+			const tags = Array.from(slide.children).map(e => { return e.tagName.toLowerCase() })
+			const images = els.filter(e => { return e.classList.contains('image') })
+
+			let type = 'unknown'
+			if (
+				idx === 0
+				&& tags[0] === 'h2'
+				&& tags[1] === 'figure'
+				&& tags[2] === 'h3'
+				&& tags[3] === 'h4'
+				&& tags[4] === 'h5'
+				&& images.length === 1) {
+					type = 'intro'
+			} else if (
+				els.length === images.length
+				&& images.length === 1
+			) {
+				type = 'full-bleed'
+			} else if (
+				els.length === images.length
+				&& images.length <= 3
+			) {
+				type = 'gallery'
+			} else if (
+				els.length <= 4
+				&& els[els.length - 1] === images[images.length - 1]
+				&& images.length === 1
+			) {
+				type = 'mixed'
+			}
+
+			return type
+		}
+
+		createSlideNav() {
+			this.createNavDots()
+			this.createNavArrows()
+		}
+
+		createNavDots() {
+			let dots = ''
+			this.slides.forEach((s, i) => {
+				const selectedClass = i === 0 ? 'selected' :''
+				dots += `<button class="chapter-dots__dot ${selectedClass}" data-idx="${i + 1}"></button>`
+			})
+			const slideNav = `<nav class="chapter-dots">${dots}</nav>`
+			this.container.insertAdjacentHTML('beforeend', slideNav)
+		}
+
+		createNavArrows() {
+			if (this.total > 1) {
+				const arrowPath = '<svg xmlns="http://www.w3.org/2000/svg" width="31" height="16" viewBox="0 0 31 16"><path d="M30.7071 8.70711C31.0976 8.31659 31.0976 7.68342 30.7071 7.2929L24.3431 0.928934C23.9526 0.53841 23.3195 0.53841 22.9289 0.928934C22.5384 1.31946 22.5384 1.95262 22.9289 2.34315L28.5858 8L22.9289 13.6569C22.5384 14.0474 22.5384 14.6805 22.9289 15.0711C23.3195 15.4616 23.9526 15.4616 24.3431 15.0711L30.7071 8.70711ZM-8.74228e-08 9L30 9L30 7L8.74228e-08 7L-8.74228e-08 9Z"/>'
+				const prev = `<button class="chapter-arrow chapter-arrow--prev hidden" data-dir="prev" aria-label="previous slide">${arrowPath}</button>`
+				const next = `<button class="chapter-arrow chapter-arrow--next" data-dir="next" aria-label="next slide">${arrowPath}</button>`
+
+				this.container.insertAdjacentHTML('beforeend', `${prev}${next}`)
+			}
+		}
+
+		addNavListeners() {
+			this.dots = this.container.querySelectorAll('.chapter-dots__dot')
+			this.dots.forEach(d => {
+				d.addEventListener('click', (e) => this.onDotClick(e))
+			})
+
+			this.arrows = this.container.querySelectorAll('.chapter-arrow')
+			this.arrows.forEach(a => {
+				a.addEventListener('click', (e) => this.onArrowClick(e))
+			})
+		}
+
+		onDotClick(e) {
+			this.idx = parseInt(e.currentTarget.dataset.idx)
+			this.navigate()
+		}
+
+		onArrowClick(e) {
+			if (e.currentTarget.dataset.dir === 'next') {
+				this.idx++
+			} else {
+				this.idx--
+			}
+			this.navigate()
+		}
+
+		navigate() {
+			this.wrapper.style.transform = `translateX(-${parseInt(this.idx - 1) * 100}%)`
+
+			this.updateDots()
+			this.updateArrows()
+		}
+
+		updateDots() {
+			this.dots.forEach(d => {
+				if (d.classList.contains('selected')) {
+					d.classList.remove('selected')
+				} else if (`${this.idx}` === d.dataset.idx) {
+					d.classList.add('selected')
+				}
+			})
+		}
+
+		updateArrows() {
+			if (this.idx === 1) {
+				this.arrows[0].classList.add('hidden')
+				this.arrows[1].classList.remove('hidden')
+			} else if (this.idx === this.total) {
+				this.arrows[0].classList.remove('hidden')
+				this.arrows[1].classList.add('hidden')
+			} else {
+				this.arrows[0].classList.remove('hidden')
+				this.arrows[1].classList.remove('hidden')
+			}
+		}
+	}
+
 	const PhotoEssay = {
 		init() {
 			document.body.classList.add('photo-essay')
 
+			this.adjustMarkup()
+			this.createDesktopSlides()
+
+			Lightbox.init()
+		},
+
+		adjustMarkup() {
 			this.amendImage()
 			this.showPubDate()
 			this.chapterHeaders()
@@ -77,6 +226,55 @@
 			if (nextBtn) {
 				nextBtn.insertAdjacentText('afterbegin', 'Next')
 			}
+		},
+
+		createDesktopSlides() {
+			const chapterHeadings = document.querySelectorAll('.list-item h2')
+			chapterHeadings.forEach(h => {
+				let slides = []
+
+				let nextEl = h
+				while (nextEl) {
+					// create the slide container
+					const container = document.createElement('div')
+					container.classList.add('chapter-slide')
+					container.dataset.idx = slides.length + 1
+					nextEl.insertAdjacentElement('beforebegin', container)
+
+					// end of slide 	=> 	nextEl.tagName.toLowerCase() === 'pre'
+					// end of chapter => 	nextEl.classList.contains('list__nav')
+
+					while (nextEl && nextEl.tagName.toLowerCase() !== 'pre' && !nextEl.classList.contains('list__nav')) {
+						// move next element into slide
+						const next = nextEl.nextElementSibling
+						container.insertAdjacentElement('beforeend', nextEl)
+						nextEl = next
+					}
+
+					slides.push(container)
+
+					if (nextEl) {
+						if (nextEl.tagName.toLowerCase() === 'pre') {
+							// delete the <pre> demarcation element
+							const next = nextEl.nextElementSibling
+							nextEl.parentElement.removeChild(nextEl)
+							nextEl = next
+						} else if (nextEl.classList.contains('list__nav')) {
+							// exit the loop
+							break
+						}
+					}
+				}
+
+				// create a wrapper for the slides carousel
+				const wrapper = document.createElement('div')
+				wrapper.classList.add('chapter-wrapper')
+				slides[0].parentElement.insertAdjacentElement('afterbegin', wrapper)
+				slides.forEach(s => wrapper.insertAdjacentElement('beforeend', s))
+
+				// init slides functionality
+				new Chapter(slides)
+			})
 		}
 	}
 
