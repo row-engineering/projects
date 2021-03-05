@@ -143,6 +143,20 @@ import Lightbox from '../lightbox/main'
 
 	const PhotoEssay = {
 		init() {
+			const listTplInitiated = !!document.querySelector('.list-item')
+			if (listTplInitiated) {
+				if (this.check) {
+					clearInterval(this.check)
+				}
+				this.setup()
+			} else {
+				if (!this.check) {
+					this.check = setInterval(() => this.init(), 100)
+				}
+			}
+		},
+
+		setup() {
 			document.body.classList.add('photo-essay')
 
 			this.adjustMarkup()
