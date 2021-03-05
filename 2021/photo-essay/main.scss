@@ -97,6 +97,7 @@
 
 		background-color: var(--background);
 		color: var(--text);
+		position: relative;
 
 		h2,
 		h3,
@@ -156,6 +157,11 @@
 			p {
 				color: var(--text);
 			}
+		}
+
+		.c-nav {
+			position: absolute;
+			top: 0;
 		}
 
 		.chapter {

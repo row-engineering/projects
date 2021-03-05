@@ -1,4 +1,4 @@
-import Lightbox from '../lightbox/main'
+// import Lightbox from '../lightbox/main'
 
 (function() {
 	class Chapter {
@@ -162,7 +162,7 @@ import Lightbox from '../lightbox/main'
 			this.adjustMarkup()
 			this.createDesktopSlides()
 
-			Lightbox.init()
+			// Lightbox.init()
 		},
 
 		adjustMarkup() {
@@ -170,6 +170,7 @@ import Lightbox from '../lightbox/main'
 			this.showPubDate()
 			this.chapterHeaders()
 			this.modifyNextBtn()
+			this.createCountryNav()
 		},
 
 		amendImage() {
@@ -288,6 +289,51 @@ import Lightbox from '../lightbox/main'
 
 				// init slides functionality
 				new Chapter(slides)
+			})
+		},
+
+		// TODO: styles and make links take people to proper section
+		createCountryNav() {
+			const sections = [...document.querySelectorAll('.list-item')] || false
+			const heds = [...document.querySelectorAll('.list-item h2')] || false
+
+			sections && heds && sections.length > 0 && heds.length > 0 && 
+			
+			sections.forEach(section => {
+
+					const container = document.createElement('div')
+					const button = document.createElement('button')
+					const nav = document.createElement('nav')
+					const navList = document.createElement('ul')
+
+					container.classList.add('c-nav')
+					button.classList.add('c-nav__bttn')
+					button.innerText = 'Countries'
+					nav.classList.add('c-nav__cont')
+					navList.classList.add('c-nav__list')
+
+					button.addEventListener('click', ({currentTarget: { nextElementSibling: {classList}}}) => classList.toggle('c-nav__cont--expanded'))
+
+					container.appendChild(button)
+					container.appendChild(nav)
+					nav.appendChild(navList)
+
+					heds.forEach(hed => {
+						const navItem = document.createElement('li')
+						const navLink = document.createElement('a')
+						const navText = hed.id.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1))
+
+						navItem.classList.add('c-nav__item')
+						navLink.classList.add('c-nav__link')
+						section.dataset.slug === hed.id && navLink.classList.add('c-nav--current')
+						navLink.href = `#${hed.id}`
+						navLink.innerText = `${navText[0]}, ${navText[1]}`
+
+						navItem.appendChild(navLink)
+						navList.appendChild(navItem)
+					})
+
+					section.insertBefore(container, section.firstChild)
 			})
 		}
 	}
