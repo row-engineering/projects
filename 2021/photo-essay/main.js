@@ -47,7 +47,7 @@ import Lightbox from '../lightbox/main'
 				els.length === images.length
 				&& images.length <= 3
 			) {
-				type = 'gallery'
+				type = `gallery-${images.length}`
 			} else if (
 				els.length <= 4
 				&& els[els.length - 1] === images[images.length - 1]
