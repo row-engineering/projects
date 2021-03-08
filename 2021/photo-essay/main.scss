@@ -108,6 +108,11 @@
 		h4,
 		h5 {
 			color: var(--headline);
+
+			a {
+				color: var(--headline);
+				border-bottom: none;
+			}
 		}
 
 		// location
@@ -169,7 +174,8 @@
 		}
 
 		.chapter {
-			&-slide[data-type='intro'] {
+			&-slide[data-type='intro'],
+			&-slide[data-type='mixed'] {
 				.image figcaption {
 					display: none;
 				}
