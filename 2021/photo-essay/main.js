@@ -10,6 +10,7 @@
 			this.container = this.wrapper.parentElement
 
 			this.formatSlidesByType()
+			this.addShareTools()
 			this.createSlideNav()
 			this.addNavListeners()
 		}
@@ -57,6 +58,17 @@
 			}
 
 			return type
+		}
+
+		addShareTools() {
+			const introSlide = this.container.querySelector('.chapter-slide[data-type="intro"]')
+			const shareBtns = document.querySelector('.sharing-btns')
+			if (introSlide && shareBtns) {
+				let shareHTML = shareBtns.outerHTML
+				let regex = new RegExp(`${window.location.pathname}|${encodeURIComponent(window.location.pathname)}`, 'g')
+				shareHTML = shareHTML.replace(regex, `${window.location.pathname}#/${this.container.dataset.slug}`)
+				introSlide.insertAdjacentHTML('beforeend', shareHTML)
+			}
 		}
 
 		createSlideNav() {

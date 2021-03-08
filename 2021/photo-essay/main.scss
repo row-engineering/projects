@@ -181,6 +181,12 @@
 				}
 			}
 
+			&-slide[data-type='intro'] {
+				.sharing-btns {
+					display: none;
+				}
+			}
+
 			&-dots,
 			&-arrow {
 				display: none;
@@ -409,6 +415,14 @@
 
 						.image {
 							grid-area: image;
+						}
+
+						.sharing-btns {
+							display: block;
+
+							svg {
+								fill: var(--headline);
+							}
 						}
 					}
 
