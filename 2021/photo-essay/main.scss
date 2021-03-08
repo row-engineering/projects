@@ -545,6 +545,7 @@
 						margin-right: 10px;
 						border-radius: 50%;
 						border: 1px solid var(--headline);
+						cursor: pointer;
 
 						&:last-child {
 							margin-right: 0;
@@ -558,16 +559,26 @@
 
 				&-arrow {
 					height: 45px;
-					width: 65px;
+					min-width: 65px;
+					padding: 10px;
 					position: absolute;
 					top: 50%;
 					transform: translateY(-50%);
 					margin: 0;
 					background: var(--background);
 					border: 1px solid var(--headline);
+					cursor: pointer;
+
+					span {
+						color: var(--headline);
+						font-size: 1.4rem;
+						line-height: 25px;
+						margin-right: 12px;
+					}
 
 					svg {
 						fill: var(--headline);
+						transform: translateY(2px);
 					}
 
 					&--prev {
@@ -580,6 +591,18 @@
 
 					&--next {
 						right: 30px;
+					}
+
+					&--end {
+						right: 30px;
+
+						.icon-diacritic {
+							display: block;
+							height: 25px;
+							width: 25px;
+							margin: 0 auto;
+							transform: translateY(-2px);
+						}
 					}
 				}
 			}
