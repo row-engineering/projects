@@ -170,6 +170,7 @@
 			this.showPubDate()
 			this.chapterHeaders()
 			this.modifyNextBtn()
+			this.insertMetaHeader()
 			this.createCountryNav()
 		},
 
@@ -240,6 +241,26 @@
 			const nextBtn = document.querySelector('.list__btn--next')
 			if (nextBtn) {
 				nextBtn.insertAdjacentText('afterbegin', 'Next')
+			}
+		},
+
+		insertMetaHeader() {
+			const intro = document.querySelector('.list-item[data-slug="intro"]')
+			const logo = document.querySelector('.masthead-branding__logo')
+			const title = document.querySelector('.post-header__text__title')
+			const sharingBtns = document.querySelector('.sharing-btns')
+			if (intro && logo && title && sharingBtns) {
+				const html = `
+					<div class="photo-essay__meta-header">
+						<div class="photo-essay__meta-header__logo">${logo.outerHTML}</div>
+						<span class="photo-essay__meta-header__title">${title.innerText}</span>
+						<div class="photo-essay__meta-header__sharing">
+							<span class="photo-essay__meta-header__sharing-header meta">Share this story</span>
+							${sharingBtns.outerHTML}
+						</div>
+					</div>
+				`
+				intro.insertAdjacentHTML('afterbegin', html)
 			}
 		},
 
