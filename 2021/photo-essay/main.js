@@ -171,7 +171,7 @@
 			this.chapterHeaders()
 			this.modifyNextBtn()
 			this.insertMetaHeader()
-			this.createCountryNav()
+			// this.createCountryNav()
 		},
 
 		amendImage() {
