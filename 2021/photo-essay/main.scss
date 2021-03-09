@@ -197,12 +197,14 @@
 	&.list-js {
 		.list {
 			&__btn--next {
-				color: white;
+				color: var(--background);
+				background: var(--headline);
 				height: 40px;
 				width: 100px;
 				border-radius: 0;
 
 				svg {
+					fill: var(--background);
 					width: 20px;
 					margin-left: 5px;
 				}
@@ -585,7 +587,7 @@
 						left: 30px;
 
 						svg {
-							transform: rotate(180deg);
+							transform: rotate(180deg) translateY(-2px);
 						}
 					}
 

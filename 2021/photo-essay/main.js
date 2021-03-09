@@ -1,6 +1,9 @@
 // import Lightbox from '../lightbox/main'
 
 (function() {
+	/*
+	 * CHAPTER
+	 */
 	class Chapter {
 		constructor(slides) {
 			this.idx = 1
@@ -12,8 +15,14 @@
 			this.formatSlidesByType()
 			this.addShareTools()
 			this.createSlideNav()
+
+			this.navigation = this.container.querySelector('.chapter-navigation')
+			this.dots = this.container.querySelectorAll('.chapter-dots__dot')
+			this.prevBtn = this.navigation.querySelector('.chapter-arrow--prev')
+			this.nextBtn = this.navigation.querySelector('.chapter-arrow--next')
+			this.endBtn = this.navigation.querySelector('.chapter-arrow--end')
+
 			this.addNavListeners()
-			this.addResizeListener()
 		}
 
 		formatSlidesByType() {
@@ -73,8 +82,10 @@
 		}
 
 		createSlideNav() {
-			this.createNavDots()
-			this.createNavArrows()
+			const dots = this.createNavDots()
+			const arrows = this.createNavArrows()
+
+			this.container.insertAdjacentHTML('beforeend', `<div class="chapter-navigation">${dots}${arrows}</div>`)
 		}
 
 		createNavDots() {
@@ -83,8 +94,8 @@
 				const selectedClass = i === 0 ? 'selected' :''
 				dots += `<button class="chapter-dots__dot ${selectedClass}" data-idx="${i + 1}"></button>`
 			})
-			const slideNav = `<nav class="chapter-dots">${dots}</nav>`
-			this.container.insertAdjacentHTML('beforeend', slideNav)
+
+			return `<nav class="chapter-dots">${dots}</nav>`
 		}
 
 		createNavArrows() {
@@ -94,7 +105,7 @@
 				const next = `<button class="chapter-arrow chapter-arrow--next" data-dir="next" aria-label="next slide">${arrowPath}</button>`
 				const chapterEnd = this.getEndChapterLink(arrowPath)
 
-				this.container.insertAdjacentHTML('beforeend', `${prev}${next}${chapterEnd}`)
+				return `${prev}${next}${chapterEnd}`
 			}
 		}
 
@@ -123,14 +134,10 @@
 		}
 
 		addNavListeners() {
-			this.dots = this.container.querySelectorAll('.chapter-dots__dot')
 			this.dots.forEach(d => {
 				d.addEventListener('click', (e) => this.onDotClick(e))
-			})
+			});
 
-			this.prevBtn = this.container.querySelector('.chapter-arrow--prev')
-			this.nextBtn = this.container.querySelector('.chapter-arrow--next')
-			this.endBtn = this.container.querySelector('.chapter-arrow--end');
 			[this.prevBtn, this.nextBtn].forEach(a => {
 				a.addEventListener('click', (e) => this.onArrowClick(e))
 			})
@@ -150,16 +157,12 @@
 			this.navigate()
 		}
 
-		restart() {
-			this.idx = 1
-			this.navigate()
-		}
-
 		navigate() {
 			this.wrapper.style.transform = `translateX(-${parseInt(this.idx - 1) * 100}%)`
 
 			this.updateDots()
 			this.updateArrows()
+			this.checkColorScheme()
 		}
 
 		updateDots() {
@@ -188,15 +191,24 @@
 			}
 		}
 
-		addResizeListener() {
-			window.addEventListener('resize', () => {
-				if (window.matchMedia('(max-width: 992px)').matches) {
-					this.restart()
-				}
-			})
+		checkColorScheme() {
+			// on full-bleed slides, override the typical color scheme
+			if (this.slides[this.idx - 1].dataset.type === 'full-bleed') {
+				this.navigation.style = '--background: rgba(0,0,0,.5); --headline: white;'
+			} else {
+				this.navigation.style = ''
+			}
+		}
+
+		restart() {
+			this.idx = 1
+			this.navigate()
 		}
 	}
 
+	/*
+	 * ESSAY
+	 */
 	const PhotoEssay = {
 		init() {
 			const listTplInitiated = !!document.querySelector('.list-item')
@@ -219,7 +231,7 @@
 
 			this.adjustMarkup()
 			this.createDesktopSlides()
-			this.addRestartListener()
+			this.addListeners()
 
 			// Lightbox.init()
 		},
@@ -297,9 +309,19 @@
 		},
 
 		modifyNextBtn() {
-			const nextBtn = document.querySelector('.list__btn--next')
-			if (nextBtn) {
-				nextBtn.insertAdjacentText('afterbegin', 'Next')
+			this.mobileNextBtn = document.querySelector('.list__btn--next')
+			if (this.mobileNextBtn) {	// not present on desktop
+				this.mobileNextBtn.insertAdjacentText('afterbegin', 'Next')
+				this.setNextBtnColors()
+			}
+		},
+
+		setNextBtnColors() {
+			const currentSlide = document.body.style.getPropertyValue('--i')
+			if (currentSlide && parseInt(currentSlide) % 2 === 0 && currentSlide !== '0') {
+				this.mobileNextBtn.style = '--background: var(--bright); --headline: var(--body);'
+			} else {
+				this.mobileNextBtn.style = '--background: var(--body); --headline: var(--bright);'
 			}
 		},
 
@@ -375,6 +397,24 @@
 			})
 		},
 
+		addListeners() {
+			this.addRestartListener()
+			this.addResizeListener()
+			
+			if (this.mobileNextBtn) {
+				this.addNextBtnColorListener()
+			}
+		},
+
+		addNextBtnColorListener() {
+			const nextHotspots = document.querySelectorAll('.list__hotspot--next')
+			const prevHotspots = document.querySelectorAll('.list__hotspot--prev');
+
+			[this.mobileNextBtn, ...nextHotspots, ...prevHotspots].forEach(btn => {
+				btn.addEventListener('click', () => this.setNextBtnColors())
+			})
+		},
+
 		addRestartListener() {
 			const restartBtn = document.querySelector('.chapter-arrow--end[data-dir="restart"]')
 			if (restartBtn) {
@@ -382,6 +422,14 @@
 					this.chapters.forEach(c => c.restart())
 				})
 			}
+		},
+
+		addResizeListener() {
+			window.addEventListener('resize', () => {
+				if (window.matchMedia('(max-width: 992px)').matches) {
+					this.chapters.forEach(c => c.restart())
+				}
+			})
 		},
 
 		// TODO: styles and make links take people to proper section
