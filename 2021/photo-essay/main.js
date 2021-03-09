@@ -1,4 +1,4 @@
-// import Lightbox from '../lightbox/main'
+import Lightbox from '../lightbox/main'
 
 (function() {
 	/*
@@ -233,7 +233,7 @@
 			this.createDesktopSlides()
 			this.addListeners()
 
-			// Lightbox.init()
+			Lightbox.init()
 		},
 
 		adjustMarkup() {
