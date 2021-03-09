@@ -1,0 +1,111 @@
+@import '../../symlinked-styles/production/variables';
+
+.simple-lightbox {
+	&.lightbox-open {
+		overflow: hidden;
+	}
+
+	.image {
+		pointer-events: none;
+	}
+
+	.image__container {
+		position: relative;
+	}
+
+	.lightbox {
+		position: fixed;
+		top: 0;
+		left: 0;
+		height: 100vh;
+		width: 100vw;
+		background: rgba(0, 0, 0, .85);
+		z-index: 200;
+		opacity: 0;
+		visibility: hidden;
+		transition: opacity ease-out 200ms;
+
+		&--open {
+			opacity: 1;
+			visibility: visible;
+
+			.lightbox__expand {
+				display: none;
+			}
+		}
+
+		&__container {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			height: 100%;
+			padding: 60px 100px;
+
+			.image {
+				max-width: 1000px;
+				max-height: 1000px;
+				margin: 0 auto;
+
+				&,
+				&__container,
+				&__wrapper,
+				img {
+					width: 100%;
+					height: 100%;
+				}
+
+				img {
+					object-fit: contain;
+				}
+			}
+
+			figcaption {
+				display: none;
+			}
+		}
+
+		&__button {
+			font-family: $monospace;
+			color: white;
+			font-size: 1.8rem;
+			position: absolute;
+
+			&--close {
+				top: 20px;
+				right: 20px;
+				height: 70px;
+    		width: 70px;
+				border: 1px solid white;
+    		border-radius: 50%;
+				cursor: pointer;
+
+				&::before,
+				&::after {
+					content: '';
+					width: 1px;
+					height: 25px;
+					background: white;
+					display: block;
+					position: absolute;
+					top: 50%;
+					left: 50%;
+				}
+
+				&::before {
+					transform: translate(-50%, -50%) rotate(45deg);
+				}
+
+				&::after {
+					transform: translate(-50%, -50%) rotate(-45deg);
+				}
+			}
+		}
+	}
+
+	@media (min-width: $tablet) {
+		.image {
+			pointer-events: all;
+			cursor: pointer;
+		}
+	}
+}
