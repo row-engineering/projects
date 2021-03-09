@@ -1,5 +1,5 @@
 /* stylelint-disable declaration-no-important */
-@import '../../symlinked-styles/production/variables';
+@import '../lightbox/main';
 
 .article--list.photo-essay {
 	.list-item h2::before {
@@ -168,6 +168,11 @@
 			}
 		}
 
+		.has-drop-cap > span:first-child {
+			color: var(--bright);
+    	-webkit-text-stroke: 2px var(--body);
+		}
+
 		.c-nav {
 			position: absolute;
 			top: 0;
@@ -177,6 +182,12 @@
 			&-slide[data-type='intro'],
 			&-slide[data-type='mixed'] {
 				.image figcaption {
+					display: none;
+				}
+			}
+
+			&-slide[data-type='intro'] {
+				.sharing-btns {
 					display: none;
 				}
 			}
@@ -191,12 +202,14 @@
 	&.list-js {
 		.list {
 			&__btn--next {
-				color: white;
+				color: var(--background);
+				background: var(--headline);
 				height: 40px;
 				width: 100px;
 				border-radius: 0;
 
 				svg {
+					fill: var(--background);
 					width: 20px;
 					margin-left: 5px;
 				}
@@ -410,6 +423,14 @@
 						.image {
 							grid-area: image;
 						}
+
+						.sharing-btns {
+							display: block;
+
+							svg {
+								fill: var(--headline);
+							}
+						}
 					}
 
 					&[data-type='mixed'] {
@@ -531,6 +552,7 @@
 						margin-right: 10px;
 						border-radius: 50%;
 						border: 1px solid var(--headline);
+						cursor: pointer;
 
 						&:last-child {
 							margin-right: 0;
@@ -544,28 +566,50 @@
 
 				&-arrow {
 					height: 45px;
-					width: 65px;
+					min-width: 65px;
+					padding: 10px;
 					position: absolute;
 					top: 50%;
 					transform: translateY(-50%);
 					margin: 0;
 					background: var(--background);
 					border: 1px solid var(--headline);
+					cursor: pointer;
+
+					span {
+						color: var(--headline);
+						font-size: 1.4rem;
+						line-height: 25px;
+						margin-right: 12px;
+					}
 
 					svg {
 						fill: var(--headline);
+						transform: translateY(2px);
 					}
 
 					&--prev {
 						left: 30px;
 
 						svg {
-							transform: rotate(180deg);
+							transform: rotate(180deg) translateY(-2px);
 						}
 					}
 
 					&--next {
 						right: 30px;
+					}
+
+					&--end {
+						right: 30px;
+
+						.icon-diacritic {
+							display: block;
+							height: 25px;
+							width: 25px;
+							margin: 0 auto;
+							transform: translateY(-2px);
+						}
 					}
 				}
 			}

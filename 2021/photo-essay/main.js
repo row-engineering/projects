@@ -1,6 +1,9 @@
-// import Lightbox from '../lightbox/main'
+import Lightbox from '../lightbox/main'
 
 (function() {
+	/*
+	 * CHAPTER
+	 */
 	class Chapter {
 		constructor(slides) {
 			this.idx = 1
@@ -10,7 +13,15 @@
 			this.container = this.wrapper.parentElement
 
 			this.formatSlidesByType()
+			this.addShareTools()
 			this.createSlideNav()
+
+			this.navigation = this.container.querySelector('.chapter-navigation')
+			this.dots = this.container.querySelectorAll('.chapter-dots__dot')
+			this.prevBtn = this.navigation.querySelector('.chapter-arrow--prev')
+			this.nextBtn = this.navigation.querySelector('.chapter-arrow--next')
+			this.endBtn = this.navigation.querySelector('.chapter-arrow--end')
+
 			this.addNavListeners()
 		}
 
@@ -59,9 +70,22 @@
 			return type
 		}
 
+		addShareTools() {
+			const introSlide = this.container.querySelector('.chapter-slide[data-type="intro"]')
+			const shareBtns = document.querySelector('.sharing-btns')
+			if (introSlide && shareBtns) {
+				let shareHTML = shareBtns.outerHTML
+				let regex = new RegExp(`${window.location.pathname}|${encodeURIComponent(window.location.pathname)}`, 'g')
+				shareHTML = shareHTML.replace(regex, `${window.location.pathname}#/${this.container.dataset.slug}`)
+				introSlide.insertAdjacentHTML('beforeend', shareHTML)
+			}
+		}
+
 		createSlideNav() {
-			this.createNavDots()
-			this.createNavArrows()
+			const dots = this.createNavDots()
+			const arrows = this.createNavArrows()
+
+			this.container.insertAdjacentHTML('beforeend', `<div class="chapter-navigation">${dots}${arrows}</div>`)
 		}
 
 		createNavDots() {
@@ -70,8 +94,8 @@
 				const selectedClass = i === 0 ? 'selected' :''
 				dots += `<button class="chapter-dots__dot ${selectedClass}" data-idx="${i + 1}"></button>`
 			})
-			const slideNav = `<nav class="chapter-dots">${dots}</nav>`
-			this.container.insertAdjacentHTML('beforeend', slideNav)
+
+			return `<nav class="chapter-dots">${dots}</nav>`
 		}
 
 		createNavArrows() {
@@ -79,19 +103,42 @@
 				const arrowPath = '<svg xmlns="http://www.w3.org/2000/svg" width="31" height="16" viewBox="0 0 31 16"><path d="M30.7071 8.70711C31.0976 8.31659 31.0976 7.68342 30.7071 7.2929L24.3431 0.928934C23.9526 0.53841 23.3195 0.53841 22.9289 0.928934C22.5384 1.31946 22.5384 1.95262 22.9289 2.34315L28.5858 8L22.9289 13.6569C22.5384 14.0474 22.5384 14.6805 22.9289 15.0711C23.3195 15.4616 23.9526 15.4616 24.3431 15.0711L30.7071 8.70711ZM-8.74228e-08 9L30 9L30 7L8.74228e-08 7L-8.74228e-08 9Z"/>'
 				const prev = `<button class="chapter-arrow chapter-arrow--prev hidden" data-dir="prev" aria-label="previous slide">${arrowPath}</button>`
 				const next = `<button class="chapter-arrow chapter-arrow--next" data-dir="next" aria-label="next slide">${arrowPath}</button>`
+				const chapterEnd = this.getEndChapterLink(arrowPath)
 
-				this.container.insertAdjacentHTML('beforeend', `${prev}${next}`)
+				return `${prev}${next}${chapterEnd}`
 			}
 		}
 
+		getEndChapterLink(arrowPath) {
+			const hasNextChapter = this.container.nextElementSibling && this.container.nextElementSibling.classList.contains('list-item')
+
+			let linkContent = ''
+			let label = ''
+			let linkHash = '#'
+			let direction = 'next-chapter'
+			if (hasNextChapter) {
+				const nextChapter = this.container.nextElementSibling
+				const nextLocation = nextChapter.querySelector('h2').innerText
+				const nextSlug = `chapter-${nextChapter.dataset.slug}`
+				linkContent = `<span>${nextLocation}</span>${arrowPath}`
+				label = nextLocation
+				linkHash += nextSlug
+			} else {
+				const pageDiacritic = document.querySelector('.masthead .icon-diacritic')
+				linkContent = pageDiacritic.outerHTML
+				label = 'Return to top'
+				direction = 'restart'
+			}
+
+			return `<a class="chapter-arrow chapter-arrow--end hidden" href="${linkHash}" aria-label="${label}" data-dir="${direction}">${linkContent}</a>`
+		}
+
 		addNavListeners() {
-			this.dots = this.container.querySelectorAll('.chapter-dots__dot')
 			this.dots.forEach(d => {
 				d.addEventListener('click', (e) => this.onDotClick(e))
-			})
+			});
 
-			this.arrows = this.container.querySelectorAll('.chapter-arrow')
-			this.arrows.forEach(a => {
+			[this.prevBtn, this.nextBtn].forEach(a => {
 				a.addEventListener('click', (e) => this.onArrowClick(e))
 			})
 		}
@@ -115,6 +162,7 @@
 
 			this.updateDots()
 			this.updateArrows()
+			this.checkColorScheme()
 		}
 
 		updateDots() {
@@ -129,18 +177,38 @@
 
 		updateArrows() {
 			if (this.idx === 1) {
-				this.arrows[0].classList.add('hidden')
-				this.arrows[1].classList.remove('hidden')
+				this.prevBtn.classList.add('hidden')
+				this.nextBtn.classList.remove('hidden')
+				this.endBtn.classList.add('hidden')
 			} else if (this.idx === this.total) {
-				this.arrows[0].classList.remove('hidden')
-				this.arrows[1].classList.add('hidden')
+				this.prevBtn.classList.remove('hidden')
+				this.nextBtn.classList.add('hidden')
+				this.endBtn.classList.remove('hidden')
 			} else {
-				this.arrows[0].classList.remove('hidden')
-				this.arrows[1].classList.remove('hidden')
+				this.prevBtn.classList.remove('hidden')
+				this.nextBtn.classList.remove('hidden')
+				this.endBtn.classList.add('hidden')
 			}
+		}
+
+		checkColorScheme() {
+			// on full-bleed slides, override the typical color scheme
+			if (this.slides[this.idx - 1].dataset.type === 'full-bleed') {
+				this.navigation.style = '--background: rgba(0,0,0,.5); --headline: white;'
+			} else {
+				this.navigation.style = ''
+			}
+		}
+
+		restart() {
+			this.idx = 1
+			this.navigate()
 		}
 	}
 
+	/*
+	 * ESSAY
+	 */
 	const PhotoEssay = {
 		init() {
 			const listTplInitiated = !!document.querySelector('.list-item')
@@ -159,10 +227,13 @@
 		setup() {
 			document.body.classList.add('photo-essay')
 
+			this.chapters = []
+
 			this.adjustMarkup()
 			this.createDesktopSlides()
+			this.addListeners()
 
-			// Lightbox.init()
+			Lightbox.init()
 		},
 
 		adjustMarkup() {
@@ -238,9 +309,19 @@
 		},
 
 		modifyNextBtn() {
-			const nextBtn = document.querySelector('.list__btn--next')
-			if (nextBtn) {
-				nextBtn.insertAdjacentText('afterbegin', 'Next')
+			this.mobileNextBtn = document.querySelector('.list__btn--next')
+			if (this.mobileNextBtn) {	// not present on desktop
+				this.mobileNextBtn.insertAdjacentText('afterbegin', 'Next')
+				this.setNextBtnColors()
+			}
+		},
+
+		setNextBtnColors() {
+			const currentSlide = document.body.style.getPropertyValue('--i')
+			if (currentSlide && parseInt(currentSlide) % 2 === 0 && currentSlide !== '0') {
+				this.mobileNextBtn.style = '--background: var(--bright); --headline: var(--body);'
+			} else {
+				this.mobileNextBtn.style = '--background: var(--body); --headline: var(--bright);'
 			}
 		},
 
@@ -268,6 +349,9 @@
 			const chapterHeadings = document.querySelectorAll('.list-item h2')
 			chapterHeadings.forEach(h => {
 				let slides = []
+
+				// add an ID to the slide for chapter-end navigation
+				h.closest('.list-item').id = `chapter-${h.id}`
 
 				let nextEl = h
 				while (nextEl) {
@@ -309,7 +393,42 @@
 				slides.forEach(s => wrapper.insertAdjacentElement('beforeend', s))
 
 				// init slides functionality
-				new Chapter(slides)
+				this.chapters.push(new Chapter(slides))
+			})
+		},
+
+		addListeners() {
+			this.addRestartListener()
+			this.addResizeListener()
+			
+			if (this.mobileNextBtn) {
+				this.addNextBtnColorListener()
+			}
+		},
+
+		addNextBtnColorListener() {
+			const nextHotspots = document.querySelectorAll('.list__hotspot--next')
+			const prevHotspots = document.querySelectorAll('.list__hotspot--prev');
+
+			[this.mobileNextBtn, ...nextHotspots, ...prevHotspots].forEach(btn => {
+				btn.addEventListener('click', () => this.setNextBtnColors())
+			})
+		},
+
+		addRestartListener() {
+			const restartBtn = document.querySelector('.chapter-arrow--end[data-dir="restart"]')
+			if (restartBtn) {
+				restartBtn.addEventListener('click', () => {
+					this.chapters.forEach(c => c.restart())
+				})
+			}
+		},
+
+		addResizeListener() {
+			window.addEventListener('resize', () => {
+				if (window.matchMedia('(max-width: 992px)').matches) {
+					this.chapters.forEach(c => c.restart())
+				}
 			})
 		},
 
@@ -318,8 +437,8 @@
 			const sections = [...document.querySelectorAll('.list-item')] || false
 			const heds = [...document.querySelectorAll('.list-item h2')] || false
 
-			sections && heds && sections.length > 0 && heds.length > 0 && 
-			
+			sections && heds && sections.length > 0 && heds.length > 0 &&
+
 			sections.forEach(section => {
 
 					const container = document.createElement('div')
