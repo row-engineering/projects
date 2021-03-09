@@ -168,6 +168,11 @@
 			}
 		}
 
+		.has-drop-cap > span:first-child {
+			color: var(--bright);
+    	-webkit-text-stroke: 2px var(--body);
+		}
+
 		.c-nav {
 			position: absolute;
 			top: 0;
