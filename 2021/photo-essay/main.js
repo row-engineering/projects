@@ -17,10 +17,11 @@ import Lightbox from '../lightbox/main'
 			this.createSlideNav()
 
 			this.navigation = this.container.querySelector('.chapter-navigation')
-			this.dots = this.container.querySelectorAll('.chapter-dots__dot')
-			this.prevBtn = this.navigation.querySelector('.chapter-arrow--prev')
-			this.nextBtn = this.navigation.querySelector('.chapter-arrow--next')
-			this.endBtn = this.navigation.querySelector('.chapter-arrow--end')
+			this.arrows 		= this.navigation.querySelector('.chapter-arrows')
+			this.prevBtn 		= this.arrows.querySelector('.chapter-arrow--prev')
+			this.nextBtn 		= this.arrows.querySelector('.chapter-arrow--next')
+			this.endBtn 		= this.arrows.querySelector('.chapter-arrow--end')
+			this.dots 			= this.navigation.querySelectorAll('.chapter-dots__dot')
 
 			this.addNavListeners()
 		}
@@ -58,7 +59,7 @@ import Lightbox from '../lightbox/main'
 				els.length === images.length
 				&& images.length <= 3
 			) {
-				type = `gallery-${images.length}`
+				type = 'gallery'
 			} else if (
 				els.length <= 4
 				&& els[els.length - 1] === images[images.length - 1]
@@ -105,7 +106,7 @@ import Lightbox from '../lightbox/main'
 				const next = `<button class="chapter-arrow chapter-arrow--next" data-dir="next" aria-label="next slide">${arrowPath}</button>`
 				const chapterEnd = this.getEndChapterLink(arrowPath)
 
-				return `${prev}${next}${chapterEnd}`
+				return `<div class="chapter-arrows">${prev}${next}${chapterEnd}</div>`
 			}
 		}
 
@@ -192,11 +193,18 @@ import Lightbox from '../lightbox/main'
 		}
 
 		checkColorScheme() {
-			// on full-bleed slides, override the typical color scheme
-			if (this.slides[this.idx - 1].dataset.type === 'full-bleed') {
-				this.navigation.style = '--background: rgba(0,0,0,.5); --headline: white;'
+			const alternateScheme = '--background: rgba(0,0,0,.5); --headline: white;'
+
+			const slideType = this.slides[this.idx - 1].dataset.type
+			if (slideType === 'full-bleed') {
+				this.navigation.style = alternateScheme
+				this.arrows.style = ''
+			} else if (slideType === 'gallery') {
+				this.navigation.style = ''
+				this.arrows.style = alternateScheme
 			} else {
 				this.navigation.style = ''
+				this.arrows.style = ''
 			}
 		}
 
@@ -400,7 +408,7 @@ import Lightbox from '../lightbox/main'
 		addListeners() {
 			this.addRestartListener()
 			this.addResizeListener()
-			
+
 			if (this.mobileNextBtn) {
 				this.addNextBtnColorListener()
 			}
