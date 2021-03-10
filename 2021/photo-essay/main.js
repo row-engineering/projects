@@ -239,6 +239,7 @@ import Lightbox from '../lightbox/main'
 
 			this.adjustMarkup()
 			this.createDesktopSlides()
+			this.createCountryNav()
 			this.addListeners()
 
 			Lightbox.init()
@@ -250,7 +251,6 @@ import Lightbox from '../lightbox/main'
 			this.chapterHeaders()
 			this.modifyNextBtn()
 			this.insertMetaHeader()
-			// this.createCountryNav()
 		},
 
 		amendImage() {
@@ -440,49 +440,32 @@ import Lightbox from '../lightbox/main'
 			})
 		},
 
-		// TODO: styles and make links take people to proper section
 		createCountryNav() {
-			const sections = [...document.querySelectorAll('.list-item')] || false
-			const heds = [...document.querySelectorAll('.list-item h2')] || false
+			const chapters = document.querySelectorAll('.list-item:not([data-slug="intro"]) h2')
 
-			sections && heds && sections.length > 0 && heds.length > 0 &&
+			if (chapters) {
+				let navItems = ''
 
-			sections.forEach(section => {
+				chapters.forEach(heading => {
+					const title = heading.innerText
+					const link = `#${heading.id}`
+					navItems += `<li><a href="${link}">${title}</a></li>`
+				})
 
-					const container = document.createElement('div')
-					const button = document.createElement('button')
-					const nav = document.createElement('nav')
-					const navList = document.createElement('ul')
+				const navHTML = `
+					<div class="chapter-menu">
+						<button class="chapter-menu__button">Countries</button>
+						<nav class="chapter-menu__nav">
+							<ul>
+								${navItems}
+							</ul>
+						</nav>
+					</div>
+				`
 
-					container.classList.add('c-nav')
-					button.classList.add('c-nav__bttn')
-					button.innerText = 'Countries'
-					nav.classList.add('c-nav__cont')
-					navList.classList.add('c-nav__list')
-
-					button.addEventListener('click', ({currentTarget: { nextElementSibling: {classList}}}) => classList.toggle('c-nav__cont--expanded'))
-
-					container.appendChild(button)
-					container.appendChild(nav)
-					nav.appendChild(navList)
-
-					heds.forEach(hed => {
-						const navItem = document.createElement('li')
-						const navLink = document.createElement('a')
-						const navText = hed.id.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1))
-
-						navItem.classList.add('c-nav__item')
-						navLink.classList.add('c-nav__link')
-						section.dataset.slug === hed.id && navLink.classList.add('c-nav--current')
-						navLink.href = `#${hed.id}`
-						navLink.innerText = `${navText[0]}, ${navText[1]}`
-
-						navItem.appendChild(navLink)
-						navList.appendChild(navItem)
-					})
-
-					section.insertBefore(container, section.firstChild)
-			})
+				const sections = document.querySelectorAll('.list-item')
+				sections.forEach(s => s.insertAdjacentHTML('afterbegin', navHTML))
+			}
 		}
 	}
 
