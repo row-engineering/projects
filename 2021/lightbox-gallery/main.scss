@@ -1,0 +1,142 @@
+@import '../../symlinked-styles/production/variables';
+
+.lightbox-gallery {
+	.image__container {
+		position: relative;
+	}
+
+	.lightbox {
+		position: fixed;
+		top: 0;
+		left: 0;
+		height: 100vh;
+		width: 100vw;
+		background: black;
+		z-index: 200;
+		opacity: 0;
+		visibility: hidden;
+		transition: opacity ease-out 200ms;
+
+		&--open {
+			opacity: 1;
+			visibility: visible;
+
+			.lightbox__expand {
+				display: none;
+			}
+		}
+
+		&__expand {
+			position: absolute;
+			bottom: 10px;
+			right: 10px;
+			background: white;
+			padding: 5px 10px;
+			line-height: 1;
+		}
+
+		&__container {
+			display: flex;
+			flex-wrap: nowrap;
+			align-items: flex-start;
+			padding-top: 100px;
+			transition: transform $outexpo 300ms;
+		}
+
+		&__button {
+			font-family: $monospace;
+			color: white;
+			font-size: 1.8rem;
+			position: absolute;
+
+			&--close {
+				top: 20px;
+				right: 20px;
+				height: 70px;
+    		width: 70px;
+				border: 1px solid white;
+    		border-radius: 50%;
+				cursor: pointer;
+
+				&::before,
+				&::after {
+					content: '';
+					width: 1px;
+					height: 25px;
+					background: white;
+					display: block;
+					position: absolute;
+					top: 50%;
+					left: 50%;
+				}
+
+				&::before {
+					transform: translate(-50%, -50%) rotate(45deg);
+				}
+
+				&::after {
+					transform: translate(-50%, -50%) rotate(-45deg);
+				}
+			}
+
+			&--prev,
+			&--next {
+				height: 100%;
+				top: 50%;
+				transform: translateY(-50%);
+				padding: 0 20px;
+
+				&.disabled {
+					display: none;
+				}
+			}
+
+			&--prev {
+				left: 0;
+			}
+
+			&--next {
+				right: 0;
+			}
+		}
+
+		&__nav {
+			position: absolute;
+			bottom: 20px;
+			width: 100%;
+			display: flex;
+			justify-content: center;
+
+			&-dot {
+				background: white;
+				height: 8px;
+				width: 8px;
+				border-radius: 50%;
+				margin-right: 10px;
+				opacity: .6;
+				transition: transform ease-in 100ms;
+
+				&:last-child {
+					margin-right: 0;
+				}
+
+				&.current {
+					position: relative;
+					bottom: 1px;
+					opacity: 1;
+					transform: scale(1.5);
+				}
+			}
+		}
+
+		.image {
+			flex: 100% 1 0;
+			padding: 0 20px;
+		}
+
+		figcaption {
+			color: white;
+			max-width: none;
+		}
+	}
+}
