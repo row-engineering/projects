@@ -59,7 +59,7 @@ import Lightbox from '../lightbox/main'
 				els.length === images.length
 				&& images.length <= 3
 			) {
-				type = 'gallery'
+				type = `gallery-${images.length}`
 			} else if (
 				els.length <= 4
 				&& els[els.length - 1] === images[images.length - 1]
@@ -119,14 +119,14 @@ import Lightbox from '../lightbox/main'
 			let direction = 'next-chapter'
 			if (hasNextChapter) {
 				const nextChapter = this.container.nextElementSibling
-				const nextLocation = nextChapter.querySelector('h2').innerText
+				const nextLocation = nextChapter.querySelector('h2 .chapter-country').innerText
 				const nextSlug = `chapter-${nextChapter.dataset.slug}`
 				linkContent = `<span>${nextLocation}</span>${arrowPath}`
 				label = nextLocation
 				linkHash += nextSlug
 			} else {
-				const pageDiacritic = document.querySelector('.masthead .icon-diacritic')
-				linkContent = pageDiacritic.outerHTML
+				const restartArrow = '<svg xmlns="http://www.w3.org/2000/svg" width="45" height="40" viewBox="0 0 45 40"><path d="M44.2856 19.593C44.2856 14.572 42.3755 9.55311 38.5532 5.73187C30.9107 -1.91062 18.4745 -1.91062 10.832 5.73187C6.06318 10.5007 4.2816 17.5065 6.06717 24.4754C6.27243 25.2755 7.0865 25.7578 7.88562 25.5525C8.68475 25.3473 9.16502 24.5312 8.96274 23.7341C7.44222 17.7974 8.93186 11.8598 12.9454 7.84526C19.4231 1.36858 29.9622 1.36858 36.4398 7.84526C42.9165 14.3229 42.9165 24.863 36.4398 31.3407C33.3021 34.4784 29.1301 36.2062 24.6921 36.2062C20.2541 36.2062 16.0821 34.4784 12.9444 31.3407C12.3615 30.7568 11.4149 30.7568 10.831 31.3407C10.2471 31.9246 10.2471 32.8702 10.831 33.4541C14.5327 37.1567 19.456 39.1954 24.6921 39.1954C29.9283 39.1954 34.8506 37.1567 38.5532 33.4541C42.3745 29.6328 44.2856 24.6119 44.2856 19.593Z"></path><path d="M8.96681 24.5651C8.96681 24.1525 8.79742 23.743 8.46561 23.4481L2.48913 18.1312C1.87235 17.5822 0.927749 17.638 0.378726 18.2548C-0.171294 18.8706 -0.115495 19.8162 0.502281 20.3652L6.47877 25.682C7.09555 26.2311 8.04015 26.1753 8.58917 25.5585C8.84226 25.2735 8.96681 24.9178 8.96681 24.5651Z"></path><path d="M14.5695 19.2522C14.5695 18.8835 14.434 18.5139 14.159 18.2249C13.5911 17.6251 12.6455 17.6002 12.0466 18.1681L6.44379 23.48C5.84394 24.047 5.81903 24.9935 6.38699 25.5924C6.95495 26.1922 7.90054 26.2171 8.49939 25.6492L14.1022 20.3373C14.4131 20.0434 14.5695 19.6488 14.5695 19.2522Z"></path></svg>'
+				linkContent = restartArrow
 				label = 'Return to top'
 				direction = 'restart'
 			}
@@ -199,7 +199,7 @@ import Lightbox from '../lightbox/main'
 			if (slideType === 'full-bleed') {
 				this.navigation.style = alternateScheme
 				this.arrows.style = ''
-			} else if (slideType === 'gallery') {
+			} else if (slideType.indexOf('gallery') === 0) {
 				this.navigation.style = ''
 				this.arrows.style = alternateScheme
 			} else {
@@ -239,6 +239,7 @@ import Lightbox from '../lightbox/main'
 
 			this.adjustMarkup()
 			this.createDesktopSlides()
+			this.createCountryNav()
 			this.addListeners()
 
 			Lightbox.init()
@@ -246,11 +247,22 @@ import Lightbox from '../lightbox/main'
 
 		adjustMarkup() {
 			this.amendImage()
+			this.amendHed()
 			this.showPubDate()
 			this.chapterHeaders()
 			this.modifyNextBtn()
 			this.insertMetaHeader()
-			// this.createCountryNav()
+		},
+
+		amendHed() {
+			const hed = document.querySelector('.post-header__text__title')
+			if (hed) {
+				let words = hed.innerText.split(' ')
+				words = words.map((word, idx) => {
+					return word.length > 4 || idx === 0 || idx === words.length - 1 ? word : `<span class="text-stroke">${word}</span>`
+				})
+				hed.innerHTML = words.join(' ')
+			}
 		},
 
 		amendImage() {
@@ -405,13 +417,56 @@ import Lightbox from '../lightbox/main'
 			})
 		},
 
+		createCountryNav() {
+			const chapters = document.querySelectorAll('.list-item:not([data-slug="intro"]) h2')
+
+			if (chapters) {
+				let navItems = ''
+
+				chapters.forEach(heading => {
+					const title = heading.innerText
+					const slug 	= heading.id
+					const href 	= `#${heading.id}`
+					navItems += `<li data-slug="${slug}"><a href="${href}">${title}</a></li>`
+				})
+
+				const navHTML = `
+					<div class="chapter-menu">
+						<button class="chapter-menu__button">Countries</button>
+						<nav class="chapter-menu__nav">
+							<ul>
+								${navItems}
+							</ul>
+						</nav>
+					</div>
+				`
+
+				const sections = document.querySelectorAll('.list-item')
+				sections.forEach(s => {
+					const currentClassAdded = navHTML.replace(`data-slug="${s.dataset.slug}"`, `data-slug="${s.dataset.slug}" class="current"`)
+					s.insertAdjacentHTML('afterbegin', currentClassAdded)
+				})
+			}
+		},
+
 		addListeners() {
+			this.addMenuListener()
 			this.addRestartListener()
 			this.addResizeListener()
 
 			if (this.mobileNextBtn) {
 				this.addNextBtnColorListener()
 			}
+		},
+
+		addMenuListener() {
+			const menuBtns = document.querySelectorAll('.chapter-menu__button')
+			menuBtns.forEach(btn => {
+				btn.addEventListener('click', () => {
+					const menu = btn.nextElementSibling
+					menu.classList.toggle('open')
+				})
+			})
 		},
 
 		addNextBtnColorListener() {
@@ -437,51 +492,6 @@ import Lightbox from '../lightbox/main'
 				if (window.matchMedia('(max-width: 992px)').matches) {
 					this.chapters.forEach(c => c.restart())
 				}
-			})
-		},
-
-		// TODO: styles and make links take people to proper section
-		createCountryNav() {
-			const sections = [...document.querySelectorAll('.list-item')] || false
-			const heds = [...document.querySelectorAll('.list-item h2')] || false
-
-			sections && heds && sections.length > 0 && heds.length > 0 &&
-
-			sections.forEach(section => {
-
-					const container = document.createElement('div')
-					const button = document.createElement('button')
-					const nav = document.createElement('nav')
-					const navList = document.createElement('ul')
-
-					container.classList.add('c-nav')
-					button.classList.add('c-nav__bttn')
-					button.innerText = 'Countries'
-					nav.classList.add('c-nav__cont')
-					navList.classList.add('c-nav__list')
-
-					button.addEventListener('click', ({currentTarget: { nextElementSibling: {classList}}}) => classList.toggle('c-nav__cont--expanded'))
-
-					container.appendChild(button)
-					container.appendChild(nav)
-					nav.appendChild(navList)
-
-					heds.forEach(hed => {
-						const navItem = document.createElement('li')
-						const navLink = document.createElement('a')
-						const navText = hed.id.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1))
-
-						navItem.classList.add('c-nav__item')
-						navLink.classList.add('c-nav__link')
-						section.dataset.slug === hed.id && navLink.classList.add('c-nav--current')
-						navLink.href = `#${hed.id}`
-						navLink.innerText = `${navText[0]}, ${navText[1]}`
-
-						navItem.appendChild(navLink)
-						navList.appendChild(navItem)
-					})
-
-					section.insertBefore(container, section.firstChild)
 			})
 		}
 	}
