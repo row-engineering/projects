@@ -162,9 +162,22 @@
 
 		.pullquote {
 			border-color: var(--text);
+			border-top: initial;
+			border-bottom: initial;
+			border-left: 2px solid;
+			padding: 0;
+			margin: 2rem auto;
 
 			p {
+				font-family: $moderat;
+				font-weight: bold;
+				font-size: 2.2rem;
+				text-transform: uppercase;
+				letter-spacing: .05em;
+				line-height: 1.2;
 				color: var(--text);
+				padding: 8px 0px 8px 24px;
+				margin: 0;
 			}
 		}
 
@@ -407,7 +420,6 @@
 					text-transform: none;
 				}
 			}
-
 		}
 
 		.list-item {
@@ -464,6 +476,8 @@
 
 					.pullquote {
 						background: transparent;
+
+						p { font-size: 2.8rem; }
 					}
 
 					.image {
