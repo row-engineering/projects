@@ -119,7 +119,7 @@ import Lightbox from '../lightbox/main'
 			let direction = 'next-chapter'
 			if (hasNextChapter) {
 				const nextChapter = this.container.nextElementSibling
-				const nextLocation = nextChapter.querySelector('h2').innerText
+				const nextLocation = nextChapter.querySelector('h2 .chapter-country').innerText
 				const nextSlug = `chapter-${nextChapter.dataset.slug}`
 				linkContent = `<span>${nextLocation}</span>${arrowPath}`
 				label = nextLocation
