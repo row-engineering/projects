@@ -120,7 +120,7 @@
 			font-size: 4.7rem;
 			line-height: 1;
 			position: relative;
-			padding-top: 25px;
+			padding-top: 75px;
 			margin-bottom: 40px;
 
 			.chapter-country {
@@ -175,14 +175,15 @@
 
 		.chapter {
 			&-menu {
+				position: absolute;
 				color: white;
 				width: 100vw;
 				max-width: none;
 				margin: 0;
+				z-index: 10;
 
 				&__button,
 				&__nav li {
-					height: 50px;
 					width: 100%;
 				}
 
@@ -190,6 +191,7 @@
 					color: white;
 					background: black;
 					font-size: 1.8rem;
+					height: 45px;
 				}
 
 				&__nav {
@@ -199,7 +201,6 @@
 					overflow: hidden;
 					background: black;
 					transition: height 300ms $outexpo;
-					z-index: 10;
 
 					&.open {
 						height: 450px;
@@ -213,10 +214,11 @@
 						font-family: $moderat;
 						font-size: 1.8rem;
 						line-height: 50px;
+						height: 50px;
 						padding: 0 20px;
 						margin: 0;
 						border-bottom: 1px solid var(--body);
-						opacity: .8;
+						opacity: .6;
 
 						&.current {
 							opacity: 1;
@@ -276,19 +278,19 @@
 		}
 	}
 
-	@media (max-width: $fullwell) {
-		.list-item {
-			h2 {
-				height: 120px;
+	// @media (max-width: $fullwell) {
+	// 	.list-item {
+	// 		h2 {
+	// 			height: 120px;
 
-				.chapter-country {
-					position: absolute;
-					top: 75px;
-					right: 0;
-				}
-			}
-		}
-	}
+	// 			.chapter-country {
+	// 				position: absolute;
+	// 				top: 75px;
+	// 				right: 0;
+	// 			}
+	// 		}
+	// 	}
+	// }
 
 	@media (min-width: $tablet) {
 		.post {
@@ -341,10 +343,31 @@
 
 			&[data-slug='intro'] {
 				padding: 80px 0;
+
+				.chapter-menu {
+					left: 20px;
+				}
 			}
 
 			&:not([data-slug='intro']) {
 				padding-bottom: 60px;
+
+				h2 {
+					padding-top: 95px;
+				}
+			}
+
+			.chapter-menu {
+				left: calc(50vw - 300px);
+				top: 30px;
+
+				&__button {
+					width: 150px;
+				}
+
+				&__nav {
+					width: 350px;
+				}
 			}
 		}
 	}
@@ -401,6 +424,10 @@
 			}
 
 			.chapter {
+				&-menu {
+					left: 40px;
+				}
+
 				&-wrapper {
 					display: flex;
 					flex-wrap: nowrap;
@@ -412,9 +439,9 @@
 				&-slide {
 					flex: 100vw 1 0;
 					max-width: $maxwidth;
-					padding: 80px 30px 75px;
+					padding: 90px 30px 75px;
 
-					--slide-height: calc(100vh - 155px);
+					--slide-height: calc(100vh - 165px);
 
 					> * {
 						margin-left: 0;
@@ -774,7 +801,8 @@
 		}
 
 		@media (min-width: $mw-plus) {
-			.photo-essay__meta-header {
+			.photo-essay__meta-header,
+			.list-item[data-slug="intro"] .chapter-menu {
 				left: 0;
 			}
 		}

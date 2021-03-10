@@ -405,13 +405,56 @@ import Lightbox from '../lightbox/main'
 			})
 		},
 
+		createCountryNav() {
+			const chapters = document.querySelectorAll('.list-item:not([data-slug="intro"]) h2')
+
+			if (chapters) {
+				let navItems = ''
+
+				chapters.forEach(heading => {
+					const title = heading.innerText
+					const slug 	= heading.id
+					const href 	= `#${heading.id}`
+					navItems += `<li data-slug="${slug}"><a href="${href}">${title}</a></li>`
+				})
+
+				const navHTML = `
+					<div class="chapter-menu">
+						<button class="chapter-menu__button">Countries</button>
+						<nav class="chapter-menu__nav">
+							<ul>
+								${navItems}
+							</ul>
+						</nav>
+					</div>
+				`
+
+				const sections = document.querySelectorAll('.list-item')
+				sections.forEach(s => {
+					const currentClassAdded = navHTML.replace(`data-slug="${s.dataset.slug}"`, `data-slug="${s.dataset.slug}" class="current"`)
+					s.insertAdjacentHTML('afterbegin', currentClassAdded)
+				})
+			}
+		},
+
 		addListeners() {
+			this.addMenuListener()
 			this.addRestartListener()
 			this.addResizeListener()
 
 			if (this.mobileNextBtn) {
 				this.addNextBtnColorListener()
 			}
+		},
+
+		addMenuListener() {
+			const menuBtns = document.querySelectorAll('.chapter-menu__button')
+			menuBtns.forEach(btn => {
+				btn.addEventListener('click', () => {
+					const menu = btn.nextElementSibling
+					menu.classList.toggle('open')
+				})
+			})
 		},
 
 		addNextBtnColorListener() {
@@ -438,34 +481,6 @@ import Lightbox from '../lightbox/main'
 					this.chapters.forEach(c => c.restart())
 				}
 			})
-		},
-
-		createCountryNav() {
-			const chapters = document.querySelectorAll('.list-item:not([data-slug="intro"]) h2')
-
-			if (chapters) {
-				let navItems = ''
-
-				chapters.forEach(heading => {
-					const title = heading.innerText
-					const link = `#${heading.id}`
-					navItems += `<li><a href="${link}">${title}</a></li>`
-				})
-
-				const navHTML = `
-					<div class="chapter-menu">
-						<button class="chapter-menu__button">Countries</button>
-						<nav class="chapter-menu__nav">
-							<ul>
-								${navItems}
-							</ul>
-						</nav>
-					</div>
-				`
-
-				const sections = document.querySelectorAll('.list-item')
-				sections.forEach(s => s.insertAdjacentHTML('afterbegin', navHTML))
-			}
 		}
 	}
 
