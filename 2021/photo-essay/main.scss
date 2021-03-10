@@ -576,18 +576,24 @@
 						}
 					}
 
-					&[data-type='gallery'] {
-						display: flex;
+					&[data-type^='gallery'] {
+						display: grid;
 						justify-content: center;
 						align-items: center;
 						grid-gap: 0 20px;
 						padding-left: 0;
 						padding-right: 0;
 
+						&[data-type='gallery-2'] {
+							grid-template-columns: repeat(2, 1fr);
+						}
+
+						&[data-type='gallery-3'] {
+							grid-template-columns: repeat(3, 1fr);
+						}
+
 						.image {
 							position: relative;
-							flex-grow: 1;
-							flex-basis: 50%;
 
 							figcaption {
 								position: absolute;
@@ -602,12 +608,10 @@
 							}
 
 							&--portrait {
-								display: grid;
-								grid-template-rows: 1fr auto auto;
-								height: 100%;
-
 								img {
 									height: 100%;
+									max-height: calc(var(--slide-height) - 80px);
+									object-fit: contain;
 									width: auto;
 									margin: 0 auto;
 								}

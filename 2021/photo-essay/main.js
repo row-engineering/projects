@@ -59,7 +59,7 @@ import Lightbox from '../lightbox/main'
 				els.length === images.length
 				&& images.length <= 3
 			) {
-				type = 'gallery'
+				type = `gallery-${images.length}`
 			} else if (
 				els.length <= 4
 				&& els[els.length - 1] === images[images.length - 1]
@@ -199,7 +199,7 @@ import Lightbox from '../lightbox/main'
 			if (slideType === 'full-bleed') {
 				this.navigation.style = alternateScheme
 				this.arrows.style = ''
-			} else if (slideType === 'gallery') {
+			} else if (slideType.indexOf('gallery') === 0) {
 				this.navigation.style = ''
 				this.arrows.style = alternateScheme
 			} else {
