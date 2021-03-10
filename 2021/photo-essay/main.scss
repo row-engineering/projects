@@ -724,12 +724,9 @@
 					&--end {
 						right: 30px;
 
-						.icon-diacritic {
-							display: block;
-							height: 25px;
-							width: 25px;
-							margin: 0 auto;
+						svg {
 							transform: translateY(-2px);
+							height: 27px;
 						}
 					}
 				}
