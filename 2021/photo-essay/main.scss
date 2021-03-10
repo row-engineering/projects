@@ -38,7 +38,13 @@
 				}
 
 				&__title {
+					color: var(--bright);
 					max-width: 100% !important;	// override headline line-adjuster
+
+					.text-stroke {
+						color: var(--body);
+						-webkit-text-stroke: 1px var(--bright);
+					}
 				}
 
 				&__date {

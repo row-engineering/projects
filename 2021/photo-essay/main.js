@@ -247,10 +247,22 @@ import Lightbox from '../lightbox/main'
 
 		adjustMarkup() {
 			this.amendImage()
+			this.amendHed()
 			this.showPubDate()
 			this.chapterHeaders()
 			this.modifyNextBtn()
 			this.insertMetaHeader()
+		},
+
+		amendHed() {
+			const hed = document.querySelector('.post-header__text__title')
+			if (hed) {
+				let words = hed.innerText.split(' ')
+				words = words.map((word, idx) => {
+					return word.length > 4 || idx === 0 || idx === words.length - 1 ? word : `<span class="text-stroke">${word}</span>`
+				})
+				hed.innerHTML = words.join(' ')
+			}
 		},
 
 		amendImage() {
