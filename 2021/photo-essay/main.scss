@@ -593,6 +593,10 @@
 
 					--slide-height: calc(105vh - 165px);
 
+					@media (min-height: 1000px) {
+						--slide-height: 835px;
+					}
+
 					> * {
 						margin-left: 0;
 						margin-right: 0;
@@ -887,6 +891,10 @@
 					padding-bottom: 80px;
 
 					--slide-height: calc(100vh - 160px);
+
+					@media (min-height: 1000px) {
+						--slide-height: 840px;
+					}
 
 					h2 {
 						font-size: 8rem;
