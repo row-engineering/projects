@@ -131,10 +131,6 @@
 		color: var(--text);
 		position: relative;
 		padding-bottom: 6rem;
-		&[data-slug='intro'] {
-			padding-top: initial;
-			div + p { padding-top: 8rem; }
-		}
 
 		h2,
 		h3,
@@ -457,8 +453,6 @@
 				.chapter-menu {
 					top: 10px;
 				}
-
-				div + p { padding-top: initial; }
 			}
 
 			&:not([data-slug='intro']) {
@@ -612,7 +606,7 @@
 					max-width: $maxwidth;
 					padding: 90px 30px 75px;
 
-					--slide-height: calc(100vh - 165px);
+					--slide-height: calc(105vh - 165px);
 
 					> * {
 						margin-left: 0;
