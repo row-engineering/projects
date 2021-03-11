@@ -145,11 +145,11 @@
 
 		// location
 		h2 {
-			font-size: 4.7rem;
+			font-size: 4.2rem;
 			line-height: 1;
 			position: relative;
-			padding-top: 75px;
-			margin-bottom: 40px;
+			padding-top: 30px;
+			margin-bottom: 30px;
 
 			&::before {
 				content: none;
@@ -224,19 +224,32 @@
 				color: white;
 				width: 100vw;
 				max-width: none;
+				top: 0;
 				margin: 0;
-				z-index: 10;
+				z-index: 200;
 
-				&__button,
+				&.open {
+					background: var(--background);
+				}
+
 				&__nav li {
 					width: 100%;
 				}
 
 				&__button {
-					color: white;
-					background: black;
-					font-size: 1.8rem;
-					height: 45px;
+					height: 50px;
+					width: 60px;
+					transform: translateX(calc(100vw - 60px));
+
+					span {
+						display: none;
+					}
+
+					.geo-pin {
+						fill: var(--headline);
+						height: 30px;
+						width: 30px;
+					}
 				}
 
 				&__nav {
@@ -244,12 +257,8 @@
 					height: 0;
 					width: 100%;
 					overflow: hidden;
-					background: black;
+					background: var(--background);
 					transition: height 300ms $outexpo;
-
-					&.open {
-						height: 450px;
-					}
 
 					ul {
 						padding: 0;
@@ -260,27 +269,32 @@
 						font-size: 1.8rem;
 						line-height: 50px;
 						height: 50px;
-						padding: 0 20px;
 						margin: 0;
-						border-bottom: 1px solid var(--body);
-						opacity: .6;
-
-						&.current {
-							opacity: 1;
-						}
+						border-bottom: 1px solid var(--headline);
 
 						&:first-child {
-							border-top: 1px solid var(--body);
+							border-top: 1px solid var(--headline);
 						}
 
-						&:last-child {
-							border-bottom: none;
+						&.current {
+							a {
+								opacity: 1;
+							}
 						}
 
 						a {
-							color: white;
+							display: block;
+							color: var(--headline);
+							padding: 0 20px;
 							border-bottom: none;
+							opacity: .6;
 						}
+					}
+				}
+
+				&.open {
+					.chapter-menu__nav {
+						height: 450px;
 					}
 				}
 			}
@@ -338,35 +352,33 @@
 	// }
 
 	@media (min-width: $tablet) {
-		&:not(.mast-ahoy) {
-			.masthead {
+		.masthead {
+			height: var(--header-height-1);
+			background: transparent;
+
+			&-content {
 				height: var(--header-height-1);
-				background: transparent;
+				padding: 16px 0;
+				border-bottom: none;
+			}
 
-				&-content {
-					height: var(--header-height-1);
-					padding: 16px 0;
-					border-bottom: none;
+			&-branding {
+				position: absolute;
+				left: 25%;
+				transform: translateX(-50%);
+
+				&__logo svg {
+					fill: var(--bright);
 				}
 
-				&-branding {
-					position: absolute;
-					left: 25%;
-					transform: translateX(-50%);
-
-					&__logo svg {
-						fill: var(--bright);
-					}
-
-					&__tagline {
-						display: block;
-						color: black;
-					}
+				&__tagline {
+					display: block;
+					color: black;
 				}
+			}
 
-				&-navigation {
-					display: none;
-				}
+			&-navigation {
+				display: none;
 			}
 		}
 
@@ -438,7 +450,7 @@
 				padding: 80px 0;
 
 				.chapter-menu {
-					left: 20px;
+					top: 10px;
 				}
 			}
 
@@ -450,16 +462,59 @@
 				}
 			}
 
+			h2 {
+				font-size: 4.7rem;
+			}
+
 			.chapter-menu {
+				width: auto;
 				left: calc(50vw - 300px);
 				top: 30px;
 
+				&.open {
+					width: auto;
+				}
+
 				&__button {
+					background: var(--headline);
+					color: var(--background);
+					height: 40px;
 					width: 150px;
+					transform: none;
+
+					span {
+						display: block;
+						color: var(--background);
+						line-height: 40px;
+
+						.down-chevron {
+							width: 15px;
+							height: 15px;
+							stroke: var(--background);
+							stroke-width: 3px;
+							margin-left: 10px;
+							transform: translateY(2px);
+						}
+					}
+
+					.geo-pin {
+						display: none;
+					}
 				}
 
 				&__nav {
+					background: var(--headline);
 					width: 350px;
+					border-left: 1px solid var(--headline);
+					border-right: 1px solid var(--headline);
+
+					li {
+						border-color: var(--background);
+
+						a {
+							color: var(--background);
+						}
+					}
 				}
 			}
 		}
@@ -515,6 +570,12 @@
 
 		.list-item {
 			position: relative;
+
+			&[data-slug='intro'] {
+				.chapter-menu {
+					left: 20px;
+				}
+			}
 
 			&:not([data-slug='intro']) {
 				width: 100vw;
