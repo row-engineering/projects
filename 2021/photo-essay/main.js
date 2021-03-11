@@ -77,7 +77,7 @@ import Lightbox from '../lightbox/main'
 			if (introSlide && shareBtns) {
 				let shareHTML = shareBtns.outerHTML
 				let regex = new RegExp(`${window.location.pathname}|${encodeURIComponent(window.location.pathname)}`, 'g')
-				shareHTML = shareHTML.replace(regex, `${window.location.pathname}#/${this.container.dataset.slug}`)
+				shareHTML = shareHTML.replace(regex, `${window.location.pathname}${encodeURIComponent('#/')}${this.container.dataset.slug}`)
 				introSlide.insertAdjacentHTML('beforeend', shareHTML)
 			}
 		}
