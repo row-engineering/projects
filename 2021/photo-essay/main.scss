@@ -887,6 +887,10 @@
 	@media (min-width: $xlarge) {
 		.list-item {
 			.chapter {
+				&-menu {
+					left: 90px;
+				}
+
 				&-slide {
 					grid-gap: 0 60px;
 					padding-bottom: 80px;
