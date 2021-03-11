@@ -148,7 +148,6 @@
 		h2 {
 			font-size: 4.2rem;
 			line-height: 1;
-			position: relative;
 			padding-top: 30px;
 			margin-bottom: 30px;
 
@@ -161,7 +160,7 @@
 				-webkit-text-stroke: 1px var(--headline);
 				display: block;
 				position: relative;
-				left: 120px;
+				left: 80px;
 
 				&::before {
 					content: '';
@@ -337,20 +336,6 @@
 			}
 		}
 	}
-
-	// @media (max-width: $fullwell) {
-	// 	.list-item {
-	// 		h2 {
-	// 			height: 120px;
-
-	// 			.chapter-country {
-	// 				position: absolute;
-	// 				top: 75px;
-	// 				right: 0;
-	// 			}
-	// 		}
-	// 	}
-	// }
 
 	@media (min-width: $tablet) {
 		.masthead {
@@ -588,7 +573,7 @@
 
 			.chapter {
 				&-menu {
-					left: 40px;
+					left: 30px;
 				}
 
 				&-wrapper {
@@ -616,11 +601,19 @@
 					h2 {
 						font-size: 6rem;
 						padding-top: 0;
-						left: -70px;	// 90px - 30px
 
-						.chapter-country::before {
+						.chapter-city {
+							position: absolute;
+							left: 30px;
+						}
+
+						.chapter-country {
+							margin-top: 60px;	// clear the absolutely-positioned city
+
+							&::before {
 							left: -35px;
 						}
+					}
 					}
 
 					p {
@@ -889,10 +882,6 @@
 	@media (min-width: $xlarge) {
 		.list-item {
 			.chapter {
-				&-menu {
-					left: 90px;
-				}
-
 				&-slide {
 					grid-gap: 0 60px;
 					padding-bottom: 80px;
@@ -901,10 +890,9 @@
 
 					h2 {
 						font-size: 8rem;
-						left: -140px;	// 170px - 30px
 
 						.chapter-country {
-							left: 190px;
+							margin-top: 80px;
 
 							&::before {
 								height: 100px;
