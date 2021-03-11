@@ -77,7 +77,7 @@ import Lightbox from '../lightbox/main'
 			if (introSlide && shareBtns) {
 				let shareHTML = shareBtns.outerHTML
 				let regex = new RegExp(`${window.location.pathname}|${encodeURIComponent(window.location.pathname)}`, 'g')
-				shareHTML = shareHTML.replace(regex, `${window.location.pathname}#/${this.container.dataset.slug}`)
+				shareHTML = shareHTML.replace(regex, `${window.location.pathname}${encodeURIComponent('#/')}${this.container.dataset.slug}`)
 				introSlide.insertAdjacentHTML('beforeend', shareHTML)
 			}
 		}
@@ -104,7 +104,7 @@ import Lightbox from '../lightbox/main'
 				const arrowPath = '<svg xmlns="http://www.w3.org/2000/svg" width="31" height="16" viewBox="0 0 31 16"><path d="M30.7071 8.70711C31.0976 8.31659 31.0976 7.68342 30.7071 7.2929L24.3431 0.928934C23.9526 0.53841 23.3195 0.53841 22.9289 0.928934C22.5384 1.31946 22.5384 1.95262 22.9289 2.34315L28.5858 8L22.9289 13.6569C22.5384 14.0474 22.5384 14.6805 22.9289 15.0711C23.3195 15.4616 23.9526 15.4616 24.3431 15.0711L30.7071 8.70711ZM-8.74228e-08 9L30 9L30 7L8.74228e-08 7L-8.74228e-08 9Z"/>'
 				const prev = `<button class="chapter-arrow chapter-arrow--prev hidden" data-dir="prev" aria-label="previous slide">${arrowPath}</button>`
 				const next = `<button class="chapter-arrow chapter-arrow--next" data-dir="next" aria-label="next slide">${arrowPath}</button>`
-				const chapterEnd = this.getEndChapterLink(arrowPath)
+				const chapterEnd = this.getEndChapterLink('&#8595;')
 
 				return `<div class="chapter-arrows">${prev}${next}${chapterEnd}</div>`
 			}

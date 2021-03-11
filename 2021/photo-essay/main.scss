@@ -130,6 +130,7 @@
 		background-color: var(--background);
 		color: var(--text);
 		position: relative;
+		padding-bottom: 6rem;
 
 		h2,
 		h3,
@@ -455,8 +456,6 @@
 			}
 
 			&:not([data-slug='intro']) {
-				padding-bottom: 60px;
-
 				h2 {
 					padding-top: 95px;
 				}
@@ -579,7 +578,7 @@
 
 			&:not([data-slug='intro']) {
 				width: 100vw;
-				height: 100vh;
+				height: 105vh;
 				min-height: 500px;
 				max-height: 1000px;
 				max-width: $maxwidth;
@@ -595,6 +594,8 @@
 				&-wrapper {
 					display: flex;
 					flex-wrap: nowrap;
+					position: absolute;
+					top: 0;
 					height: 100%;
 					margin: 0;
 					transition: transform 300ms $outexpo;
@@ -605,7 +606,7 @@
 					max-width: $maxwidth;
 					padding: 90px 30px 75px;
 
-					--slide-height: calc(100vh - 165px);
+					--slide-height: calc(105vh - 165px);
 
 					> * {
 						margin-left: 0;
@@ -873,6 +874,7 @@
 
 					&--end {
 						right: 30px;
+						color: var(--headline);
 
 						svg {
 							transform: translateY(-2px);
@@ -951,7 +953,7 @@
 
 	.chapter-slide > * {
 		max-width: calc(100vw - 40px);
-		margin: 0 auto 20px;
+		margin: 0 auto 25px;
 	}
 
 	@media (min-width: $fullwell) {
@@ -965,6 +967,9 @@
 			max-width: calc(100vw - 540px);
 		}
 	}
+
+	// override default list template style
+	.list-item > *:nth-last-child(3) { padding-bottom: initial; }
 }
 
 /* stylelint-enable */
