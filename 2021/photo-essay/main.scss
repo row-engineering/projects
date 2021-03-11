@@ -2,11 +2,23 @@
 @import '../lightbox/main';
 
 .article--list.photo-essay {
-	.list-item h2::before {
-		content: none;
+	.masthead {
+		background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 0%, $transparent 100%);
+
+		&-content {
+			border-bottom-color: var(--body);
+		}
+
+		&-branding__logo svg {
+			fill: var(--body);
+		}
+
+		&-navigation__open .icon-diacritic {
+			stroke: var(--body);
+		}
 	}
 
-	.photo-essay__meta-header {
+	.progress-bar {
 		display: none;
 	}
 
@@ -21,8 +33,11 @@
 			&__text {
 				text-align: center;
 				position: relative;
-				margin: 50px 20px 80px;
-				flex-grow: 0;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				flex-grow: 1;
+				margin: 30px 20px 80px;
 
 				&__title,
 				&__dek,
@@ -39,12 +54,17 @@
 
 				&__title {
 					color: var(--bright);
+					font-size: 3.6rem;
 					max-width: 100% !important;	// override headline line-adjuster
 
 					.text-stroke {
 						color: var(--body);
 						-webkit-text-stroke: 1px var(--bright);
 					}
+				}
+
+				&__dek {
+					display: none;
 				}
 
 				&__date {
@@ -55,9 +75,7 @@
 
 			&__image {
 				display: none;
-				height: auto;
-				max-height: 50vh;
-				flex-grow: 1;
+				height: 50vh;
 
 				&::before,
 				&::after {
@@ -92,6 +110,10 @@
 		}
 	}
 
+	.photo-essay__meta-header {
+		display: none;
+	}
+
 	.list-item {
 		&:nth-child(odd) {
 			--background: var(--body);
@@ -123,11 +145,15 @@
 
 		// location
 		h2 {
-			font-size: 4.7rem;
+			font-size: 4.2rem;
 			line-height: 1;
 			position: relative;
-			padding-top: 75px;
-			margin-bottom: 40px;
+			padding-top: 30px;
+			margin-bottom: 30px;
+
+			&::before {
+				content: none;
+			}
 
 			.chapter-country {
 				color: var(--background);
@@ -198,19 +224,32 @@
 				color: white;
 				width: 100vw;
 				max-width: none;
+				top: 0;
 				margin: 0;
-				z-index: 10;
+				z-index: 200;
 
-				&__button,
+				&.open {
+					background: var(--background);
+				}
+
 				&__nav li {
 					width: 100%;
 				}
 
 				&__button {
-					color: white;
-					background: black;
-					font-size: 1.8rem;
-					height: 45px;
+					height: 50px;
+					width: 60px;
+					transform: translateX(calc(100vw - 60px));
+
+					span {
+						display: none;
+					}
+
+					.geo-pin {
+						fill: var(--headline);
+						height: 30px;
+						width: 30px;
+					}
 				}
 
 				&__nav {
@@ -218,12 +257,8 @@
 					height: 0;
 					width: 100%;
 					overflow: hidden;
-					background: black;
+					background: var(--background);
 					transition: height 300ms $outexpo;
-
-					&.open {
-						height: 450px;
-					}
 
 					ul {
 						padding: 0;
@@ -234,27 +269,32 @@
 						font-size: 1.8rem;
 						line-height: 50px;
 						height: 50px;
-						padding: 0 20px;
 						margin: 0;
-						border-bottom: 1px solid var(--body);
-						opacity: .6;
-
-						&.current {
-							opacity: 1;
-						}
+						border-bottom: 1px solid var(--headline);
 
 						&:first-child {
-							border-top: 1px solid var(--body);
+							border-top: 1px solid var(--headline);
 						}
 
-						&:last-child {
-							border-bottom: none;
+						&.current {
+							a {
+								opacity: 1;
+							}
 						}
 
 						a {
-							color: white;
+							display: block;
+							color: var(--headline);
+							padding: 0 20px;
 							border-bottom: none;
+							opacity: .6;
 						}
+					}
+				}
+
+				&.open {
+					.chapter-menu__nav {
+						height: 450px;
 					}
 				}
 			}
@@ -312,6 +352,43 @@
 	// }
 
 	@media (min-width: $tablet) {
+		.masthead {
+			height: var(--header-height-1);
+			background: transparent;
+
+			&-content {
+				height: var(--header-height-1);
+				padding: 16px 0;
+				border-bottom: none;
+			}
+
+			&-branding {
+				position: absolute;
+				left: 25%;
+				transform: translateX(-50%);
+
+				&__logo svg {
+					fill: var(--bright);
+				}
+
+				&__tagline {
+					display: block;
+					color: black;
+				}
+			}
+
+			&-navigation {
+				display: none;
+			}
+		}
+
+		&.mast-ahoy {
+			.masthead,
+			.reading-header {
+				display: none;
+			}
+		}
+
 		.post {
 			&-header {
 				flex-direction: row;
@@ -319,8 +396,8 @@
 				max-height: 75vw;
 
 				&__text {
-					height: 100%;
-					margin: 0 20px;
+					height: calc(100% - 100px);
+					margin: 100px 20px 0;
 					z-index: initial;
 
 					&__section,
@@ -331,10 +408,19 @@
 						margin-left: auto;
 						margin-right: auto;
 					}
+
+					&__title {
+						font-size: 5.2rem;
+					}
+
+					&__dek {
+						display: block;
+						font-size: 2.4rem;
+					}
 				}
 
 				&__image {
-					max-height: none;
+					height: auto;
 					flex: 50% 1 0;
 
 					.image__wrapper {
@@ -364,7 +450,7 @@
 				padding: 80px 0;
 
 				.chapter-menu {
-					left: 20px;
+					top: 10px;
 				}
 			}
 
@@ -376,16 +462,59 @@
 				}
 			}
 
+			h2 {
+				font-size: 4.7rem;
+			}
+
 			.chapter-menu {
+				width: auto;
 				left: calc(50vw - 300px);
 				top: 30px;
 
+				&.open {
+					width: auto;
+				}
+
 				&__button {
+					background: var(--headline);
+					color: var(--background);
+					height: 40px;
 					width: 150px;
+					transform: none;
+
+					span {
+						display: block;
+						color: var(--background);
+						line-height: 40px;
+
+						.down-chevron {
+							width: 15px;
+							height: 15px;
+							stroke: var(--background);
+							stroke-width: 3px;
+							margin-left: 10px;
+							transform: translateY(2px);
+						}
+					}
+
+					.geo-pin {
+						display: none;
+					}
 				}
 
 				&__nav {
+					background: var(--headline);
 					width: 350px;
+					border-left: 1px solid var(--headline);
+					border-right: 1px solid var(--headline);
+
+					li {
+						border-color: var(--background);
+
+						a {
+							color: var(--background);
+						}
+					}
 				}
 			}
 		}
@@ -394,6 +523,17 @@
 	@media (min-width: $desktop) {
 		.post-header {
 			max-height: none;
+
+			&__text {
+				&__section span {
+					font-size: 1.6rem;
+				}
+
+				&__title {
+					font-size: 7.2rem;
+					max-width: 550px !important;
+				}
+			}
 		}
 
 		.photo-essay__meta-header {
@@ -430,6 +570,12 @@
 
 		.list-item {
 			position: relative;
+
+			&[data-slug='intro'] {
+				.chapter-menu {
+					left: 20px;
+				}
+			}
 
 			&:not([data-slug='intro']) {
 				width: 100vw;
@@ -734,42 +880,6 @@
 						}
 					}
 				}
-			}
-		}
-
-		&:not(.mast-ahoy) {
-			.masthead {
-				height: var(--header-height-1);
-
-				&-content {
-					height: var(--header-height-1);
-					padding: 16px 0;
-					border-bottom: none;
-				}
-
-				&-branding {
-					position: absolute;
-					left: 25%;
-					transform: translateX(-50%);
-
-					&__tagline {
-						display: block;
-						color: black;
-					}
-				}
-
-				&-navigation {
-					display: none;
-				}
-			}
-		}
-
-		&.mast-ahoy {
-			.masthead-branding,
-			.masthead-navigation,
-			.reading-header,
-			.progress-bar {
-				display: none;
 			}
 		}
 	}

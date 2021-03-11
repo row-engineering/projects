@@ -432,7 +432,13 @@ import Lightbox from '../lightbox/main'
 
 				const navHTML = `
 					<div class="chapter-menu">
-						<button class="chapter-menu__button">Countries</button>
+						<button class="chapter-menu__button" aria-label="view chapters">
+							<span>
+								Chapters
+								<svg class="down-chevron" xmlns="http://www.w3.org/2000/svg" width="30" height="14" viewBox="0 0 30 14" fill="none"><path d="M29 0.999997L15.2154 13L0.999999 1"></path></svg>
+							</span>
+							<svg class="geo-pin" xmlns="http://www.w3.org/2000/svg" height="100px" width="100px" viewBox="0 0 100 100" x="0px" y="0px"><circle cx="50" cy="45.94" r="8.69" transform="translate(-8.22 10.99) rotate(-11.6)"/><path d="M50,6A44,44,0,1,0,94,50,44,44,0,0,0,50,6Zm8.64,57.18a54,54,0,0,1-8.21,7.05l-.46.3-.43-.33c-.68-.51-16.48-12.66-16.48-23.79a16.94,16.94,0,0,1,33.88,0C66.94,51.68,64.07,57.48,58.64,63.18Z"/></svg>
+						</button>
 						<nav class="chapter-menu__nav">
 							<ul>
 								${navItems}
@@ -450,7 +456,7 @@ import Lightbox from '../lightbox/main'
 		},
 
 		addListeners() {
-			this.addMenuListener()
+			this.addMenuListeners()
 			this.addRestartListener()
 			this.addResizeListener()
 
@@ -459,23 +465,26 @@ import Lightbox from '../lightbox/main'
 			}
 		},
 
-		addMenuListener() {
+		addMenuListeners() {
 			const menuBtns = document.querySelectorAll('.chapter-menu__button')
 			menuBtns.forEach(btn => {
 				btn.addEventListener('click', () => {
-					const menu = btn.nextElementSibling
+					const menu = btn.parentElement
+					menu.classList.toggle('open')
+				})
+			})
+			
+			const menuLinks = document.querySelectorAll('.chapter-menu a')
+			menuLinks.forEach(link => {
+				link.addEventListener('click', () => {
+					const menu = link.closest('.chapter-menu')
 					menu.classList.toggle('open')
 				})
 			})
 		},
 
 		addNextBtnColorListener() {
-			const nextHotspots = document.querySelectorAll('.list__hotspot--next')
-			const prevHotspots = document.querySelectorAll('.list__hotspot--prev');
-
-			[this.mobileNextBtn, ...nextHotspots, ...prevHotspots].forEach(btn => {
-				btn.addEventListener('click', () => this.setNextBtnColors())
-			})
+			window.addEventListener('hashchange', () => this.setNextBtnColors())
 		},
 
 		addRestartListener() {
