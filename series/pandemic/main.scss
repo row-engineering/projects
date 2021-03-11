@@ -1,0 +1,55 @@
+@import '../../symlinked-styles/production/variables';
+
+#content { padding-top: 0;}
+.masthead-state-2 .masthead .masthead-content { border-bottom: initial; }
+.archive .articles { margin-top: 2rem; }
+.articles .article:first-child { border-top: initial; }
+
+.archive-header {
+	position: relative;
+	height: 80vh;
+	width: 100vw;
+	transform: translateX(-2rem);
+	background: url('https://restofworld.org/wp-content/uploads/2021/03/RoW-Pandemic-Hed-Flat-640x640.jpg');
+	background-size: cover;
+
+	&__container {
+		position: relative;
+		top: 90%;
+		transform: translateY(-100%);
+		width: fit-content;
+		margin: auto;
+		background: var(--bright);
+		padding: 2rem;
+	}
+
+	&__title, &__dek {
+		color: white;
+	}
+
+	&__dek {
+		margin-top: 1rem;
+	}
+
+	@media (min-width: $tablet) {
+		height: 60vh;
+		background: url('https://restofworld.org/wp-content/uploads/2021/03/RoW-Pandemic-Hed-Flat-1536x864.jpg');
+	}
+
+	@media (min-width: $desktop) {
+		max-width: 100vw;
+		background: url('https://restofworld.org/wp-content/uploads/2021/03/RoW-Pandemic-Hed-Flat-1600x900.jpg');
+	}
+
+	@media (min-width: $maxwidth) {
+		background: url('https://restofworld.org/wp-content/uploads/2021/03/RoW-Pandemic-Hed-Flat-2048x1152.jpg');
+	}
+
+	@media (orientation: landscape) {
+		background-position: 50% 66%;
+	}
+
+	@media (orientation: portrait) {
+		background-position: center;
+	}
+}
