@@ -130,6 +130,11 @@
 		background-color: var(--background);
 		color: var(--text);
 		position: relative;
+		padding-bottom: 6rem;
+		&[data-slug='intro'] {
+			padding-top: initial;
+			div + p { padding-top: 8rem; }
+		}
 
 		h2,
 		h3,
@@ -452,11 +457,11 @@
 				.chapter-menu {
 					top: 10px;
 				}
+
+				div + p { padding-top: initial; }
 			}
 
 			&:not([data-slug='intro']) {
-				padding-bottom: 60px;
-
 				h2 {
 					padding-top: 95px;
 				}
@@ -954,7 +959,7 @@
 
 	.chapter-slide > * {
 		max-width: calc(100vw - 40px);
-		margin: 0 auto 20px;
+		margin: 0 auto 25px;
 	}
 
 	@media (min-width: $fullwell) {
@@ -968,6 +973,9 @@
 			max-width: calc(100vw - 540px);
 		}
 	}
+
+	// override default list template style
+	.list-item > *:nth-last-child(3) { padding-bottom: initial; }
 }
 
 /* stylelint-enable */
