@@ -595,6 +595,8 @@
 				&-wrapper {
 					display: flex;
 					flex-wrap: nowrap;
+					position: absolute;
+					top: 0;
 					height: 100%;
 					margin: 0;
 					transition: transform 300ms $outexpo;
