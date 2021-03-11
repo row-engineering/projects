@@ -148,7 +148,6 @@
 		h2 {
 			font-size: 4.2rem;
 			line-height: 1;
-			position: relative;
 			padding-top: 30px;
 			margin-bottom: 30px;
 
@@ -161,7 +160,7 @@
 				-webkit-text-stroke: 1px var(--headline);
 				display: block;
 				position: relative;
-				left: 120px;
+				left: 80px;
 
 				&::before {
 					content: '';
@@ -337,20 +336,6 @@
 			}
 		}
 	}
-
-	// @media (max-width: $fullwell) {
-	// 	.list-item {
-	// 		h2 {
-	// 			height: 120px;
-
-	// 			.chapter-country {
-	// 				position: absolute;
-	// 				top: 75px;
-	// 				right: 0;
-	// 			}
-	// 		}
-	// 	}
-	// }
 
 	@media (min-width: $tablet) {
 		.masthead {
@@ -588,7 +573,7 @@
 
 			.chapter {
 				&-menu {
-					left: 40px;
+					left: 30px;
 				}
 
 				&-wrapper {
@@ -608,6 +593,10 @@
 
 					--slide-height: calc(105vh - 165px);
 
+					@media (min-height: 1000px) {
+						--slide-height: 835px;
+					}
+
 					> * {
 						margin-left: 0;
 						margin-right: 0;
@@ -616,11 +605,19 @@
 					h2 {
 						font-size: 6rem;
 						padding-top: 0;
-						left: -70px;	// 90px - 30px
 
-						.chapter-country::before {
+						.chapter-city {
+							position: absolute;
+							left: 30px;
+						}
+
+						.chapter-country {
+							margin-top: 60px;	// clear the absolutely-positioned city
+
+							&::before {
 							left: -35px;
 						}
+					}
 					}
 
 					p {
@@ -687,6 +684,10 @@
 							"content 	image"
 							"content 	image";
 
+						h2#seoul-south-korea .chapter-city {
+							left: 110px;
+						}
+						
 						.image {
 							grid-area: image;
 						}
@@ -889,22 +890,21 @@
 	@media (min-width: $xlarge) {
 		.list-item {
 			.chapter {
-				&-menu {
-					left: 90px;
-				}
-
 				&-slide {
 					grid-gap: 0 60px;
 					padding-bottom: 80px;
 
 					--slide-height: calc(100vh - 160px);
 
+					@media (min-height: 1000px) {
+						--slide-height: 840px;
+					}
+
 					h2 {
 						font-size: 8rem;
-						left: -140px;	// 170px - 30px
 
 						.chapter-country {
-							left: 190px;
+							margin-top: 80px;
 
 							&::before {
 								height: 100px;
@@ -920,8 +920,14 @@
 					&[data-type='intro'],
 					&[data-type='mixed'] {
 						padding-left: 170px;
-
+						
 						--slide-width: calc(100vw - 170px - 30px);
+					}
+					
+					&[data-type='intro'] {
+						h2#seoul-south-korea .chapter-city {
+							left: 170px;
+						}
 					}
 				}
 

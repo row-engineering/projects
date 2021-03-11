@@ -323,7 +323,7 @@ import Lightbox from '../lightbox/main'
 			headers.forEach(h => {
 				const parts = h.innerText.split(', ')
 				if (parts.length > 1) {
-					h.innerHTML = `<span class="chapter-city">${parts[0]}</span>, <span class="chapter-country">${parts[1]}</span>`
+					h.innerHTML = `<span class="chapter-city">${parts[0]},</span><span class="chapter-country">${parts[1]}</span>`
 				}
 			})
 		},
