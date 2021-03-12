@@ -90,15 +90,24 @@
 		insertExplainer: function() {
 			const firstTextBlock = document.querySelector('.post-content p')
 			const div = document.createElement( 'div' )
+
+			let seriesName = 'Ideas'
+			let seriesURL = '/series/ideas/'
+			const seriesEl = document.querySelector('.post-header h5 a')
+			if (seriesEl) {
+				seriesName = seriesEl.innerText
+				seriesURL = seriesEl.href
+			}
+
 			div.className = 'image--right-rail'
 			div.id = 'opinion-explainer'
 			div.innerHTML = `
 				<div class="image__container ">
-					<a href="/series/ideas/">
+					<a href="${seriesURL}">
 						<svg id="opinion-explainer-arrow" width="26" height="15" viewBox="0 0 26 15" fill="none" xmlns="http://www.w3.org/2000/svg">
 							<path d="M1 1L13 13L25 1" stroke="var(--bright)" stroke-width="2"/>
 						</svg>
-						<h3><span>Ideas</span> Arguments, opinions and essays from a global perspective</h3>
+						<h3><span>${seriesName}</span> Arguments, opinions and essays from a global perspective</h3>
 					</a>
 				</div>`
 
