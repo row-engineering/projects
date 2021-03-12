@@ -444,11 +444,11 @@ import Lightbox from '../lightbox/main'
 			if (chapters) {
 				let navItems = ''
 
-				chapters.forEach(heading => {
+				chapters.forEach((heading, idx) => {
 					const title = heading.innerText
 					const slug 	= heading.id
-					const href 	= `#${heading.id}`
-					navItems += `<li data-slug="${slug}"><a href="${href}">${title}</a></li>`
+					const chapter = idx + 2	// start at 1, add 1 for the intro slide
+					navItems += `<li data-slug="${slug}"><a data-idx="${chapter}">${title}</a></li>`
 				})
 
 				const navHTML = `
@@ -472,6 +472,21 @@ import Lightbox from '../lightbox/main'
 				sections.forEach(s => {
 					const currentClassAdded = navHTML.replace(`data-slug="${s.dataset.slug}"`, `data-slug="${s.dataset.slug}" class="current"`)
 					s.insertAdjacentHTML('afterbegin', currentClassAdded)
+				})
+
+				const navLinks = document.querySelectorAll('.chapter-menu a')
+				navLinks.forEach(link => {
+					link.addEventListener('click', (e) => {
+						const link = e.currentTarget
+						const slug = link.parentElement.dataset.slug
+						const chapterIdx = link.dataset.idx
+						if (window.matchMedia('(min-width: 768px)').matches) {
+							window.location.hash = `chapter-${slug}`
+						} else {
+							document.body.setAttribute('style', `--n: ${sections.length}; --i: ${chapterIdx};`)
+							window.location.hash = slug
+						}
+					})
 				})
 			}
 		},
