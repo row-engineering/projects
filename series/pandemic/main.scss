@@ -1,7 +1,13 @@
 @import '../../symlinked-styles/production/variables';
 
-#content { padding-top: 0;}
 .masthead-state-2 .masthead .masthead-content { border-bottom: initial; }
+
+#content { padding-top: 0; }
+
+.articles .article:first-child {
+	border-top: initial;
+	padding-top: initial;
+}
 
 .archive-header {
 	position: relative;
@@ -64,6 +70,17 @@
 			text-align: center;
 			margin: auto;
 			max-width: 50ch;
+		}
+	}
+
+	&__desc + .articles .article:first-child {
+		border-top: 1px solid var(--bright);
+		padding-top: 2rem;
+	}
+
+	@media (min-width: $tablet) {
+		&__desc + .articles .article:first-child {
+			padding-top: 4rem;
 		}
 	}
 }
