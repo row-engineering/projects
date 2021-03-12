@@ -2,8 +2,6 @@
 
 #content { padding-top: 0;}
 .masthead-state-2 .masthead .masthead-content { border-bottom: initial; }
-.archive .articles { margin-top: 2rem; }
-.articles .article:first-child { border-top: initial; }
 
 .archive-header {
 	position: relative;
@@ -23,17 +21,23 @@
 		padding: 2rem;
 	}
 
-	&__title, &__dek {
+	&__title {
 		color: white;
-	}
-
-	&__dek {
-		margin-top: 1rem;
+		max-width: 60vw;
+		min-width: 60vw;
+		width: 60vw;
+		margin: auto;
 	}
 
 	@media (min-width: $tablet) {
 		height: 60vh;
 		background: url('https://restofworld.org/wp-content/uploads/2021/03/RoW-Pandemic-Hed-Flat-1536x864.jpg');
+
+		&__title {
+			max-width: initial;
+			min-width: initial;
+			width: initial;
+		}
 	}
 
 	@media (min-width: $desktop) {
@@ -51,5 +55,15 @@
 
 	@media (orientation: portrait) {
 		background-position: center;
+	}
+}
+
+.archive-content {
+	&__desc {
+		p {
+			text-align: center;
+			margin: auto;
+			max-width: 50ch;
+		}
 	}
 }
