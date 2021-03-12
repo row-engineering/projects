@@ -13,6 +13,7 @@ import Lightbox from '../lightbox/main'
 			this.container = this.wrapper.parentElement
 
 			this.formatSlidesByType()
+			this.checkMobileHeaders()
 			this.addShareTools()
 			this.createSlideNav()
 
@@ -69,6 +70,26 @@ import Lightbox from '../lightbox/main'
 			}
 
 			return type
+		}
+
+		checkMobileHeaders() {
+			if (window.matchMedia('(max-width: 475px')) {
+				const country = this.container.querySelector('.chapter-country span')
+				const countryWidth = country.clientWidth + 80	// width + left position
+				const contentWidth = window.innerWidth - 40
+				// is the country running up against the edge of the screen?
+				if (countryWidth > contentWidth) {
+					const distanceFromLeft = contentWidth - country.clientWidth
+					// can we bump it further to the left, while still keeping it 50px from the edge of the screen?
+					if (distanceFromLeft >= 50) {
+						country.parentElement.classList.add('position-adjusted')
+						country.parentElement.setAttribute('style', `--left: ${distanceFromLeft}px`)
+					// if not, reduce the font size, too
+					} else {
+						country.parentElement.parentElement.classList.add('save-space')
+					}
+				}
+			}
 		}
 
 		addShareTools() {
@@ -323,7 +344,7 @@ import Lightbox from '../lightbox/main'
 			headers.forEach(h => {
 				const parts = h.innerText.split(', ')
 				if (parts.length > 1) {
-					h.innerHTML = `<span class="chapter-city">${parts[0]},</span><span class="chapter-country">${parts[1]}</span>`
+					h.innerHTML = `<span class="chapter-city">${parts[0]},</span><span class="chapter-country"><span>${parts[1]}</span></span>`
 				}
 			})
 		},
@@ -473,7 +494,7 @@ import Lightbox from '../lightbox/main'
 					menu.classList.toggle('open')
 				})
 			})
-			
+
 			const menuLinks = document.querySelectorAll('.chapter-menu a')
 			menuLinks.forEach(link => {
 				link.addEventListener('click', () => {
