@@ -173,7 +173,7 @@
 					left: -30px;
 					top: 10%;
 					width: 10px;
-					height: 90px;
+					height: 80px;
 					background-image: radial-gradient(var(--headline) 1px, transparent 1px);
 					background-size: 10px 10px;
 				}
@@ -644,9 +644,17 @@
 							margin-top: 60px;	// clear the absolutely-positioned city
 
 							&::before {
-							left: -35px;
+								left: -35px;
+							}
 						}
-					}
+
+						&#san-jose-del-monte {
+							font-size: 5.5rem;
+
+							.chapter-country {
+								margin-top: 55px;
+							}
+						}
 					}
 
 					p {
@@ -689,11 +697,14 @@
 							&.image--portrait {
 								.image__container {
 									height: 100%;
+									width: 100%;
 								}
 
 								img {
 									height: 100%;
 									width: auto;
+    							max-width: 100%;
+									object-fit: contain;
 								}
 							}
 						}
@@ -704,6 +715,7 @@
 						grid-gap: 0 40px;
 						grid-auto-rows: min-content;
 						justify-content: center;
+						grid-template-columns: repeat(2, minmax(0, 1fr));
 						grid-template-areas:
 							"location image"
 							"name 		image"
@@ -918,6 +930,37 @@
 
 	@media (min-width: $xlarge) {
 		.list-item {
+			.chapter-slide {
+				h2 {
+					font-size: 7rem;
+
+					.chapter-country {
+						margin-top: 70px;
+
+						&::before {
+							height: 90px;
+							left: -40px;
+						}
+					}
+
+					&#san-jose-del-monte {
+						font-size: 6.5rem;
+
+						.chapter-country {
+							margin-top: 65px;
+						}
+					}
+				}
+
+				p {
+					font-size: 2.1rem;
+				}
+			}
+		}
+	}
+
+	@media (min-width: $maxwidth) {
+		.list-item {
 			.chapter {
 				&-slide {
 					grid-gap: 0 60px;
@@ -930,20 +973,18 @@
 					}
 
 					h2 {
-						font-size: 8rem;
+						&,
+						&#san-jose-del-monte {
+							font-size: 8rem;
 
-						.chapter-country {
-							margin-top: 80px;
-
-							&::before {
-								height: 100px;
-								left: -40px;
+							.chapter-country {
+								margin-top: 80px;
 							}
 						}
-					}
 
-					p {
-						font-size: 2.1rem;
+						.chapter-country::before {
+							height: 100px;
+						}
 					}
 
 					&[data-type='intro'],
