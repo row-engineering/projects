@@ -21,7 +21,7 @@
 			var target = this.el.querySelector('div.image__wrapper')
 			if (target) {
 				target.innerHTML = `
-					<video width="100%" height="100%" autoplay loop muted>
+					<video width="100%" height="100%" autoplay loop muted playsinline>
 						<source src="${this.videoUrl}" type="video/mp4" />
 					</video>
 				`
