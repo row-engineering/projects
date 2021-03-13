@@ -482,7 +482,7 @@
 			.chapter-menu {
 				width: auto;
 				left: calc(50vw - 300px);
-				top: 30px;
+				top: 50px;
 
 				&.open {
 					width: auto;
@@ -592,7 +592,7 @@
 
 			&:not([data-slug='intro']) {
 				width: 100vw;
-				height: 105vh;
+				height: calc(100vh + 40px);
 				min-height: 700px;
 				max-height: 1000px;
 				max-width: $maxwidth;
@@ -618,9 +618,9 @@
 				&-slide {
 					flex: 100vw 1 0;
 					max-width: $maxwidth;
-					padding: 90px 30px 75px;
+					padding: 110px 30px 95px;
 
-					--slide-height: calc(105vh - 165px);
+					--slide-height: calc(100vh - 165px);
 
 					@media (min-height: 1000px) {
 						--slide-height: 835px;
@@ -855,7 +855,7 @@
 
 				&-dots {
 					position: absolute;
-					bottom: 30px;
+					bottom: 50px;
 					left: 50%;
 					transform: translateX(-50%);
 					height: 15px;
@@ -965,7 +965,7 @@
 			.chapter {
 				&-slide {
 					grid-gap: 0 60px;
-					padding-bottom: 80px;
+					padding-bottom: 100px;
 
 					--slide-height: calc(100vh - 160px);
 
