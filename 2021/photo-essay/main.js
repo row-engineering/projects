@@ -267,7 +267,8 @@ import Lightbox from '../lightbox/main'
 		},
 
 		adjustMarkup() {
-			this.amendImage()
+			this.imageHeader()
+			// this.amendImage()
 			this.amendHed()
 			this.showPubDate()
 			this.chapterHeaders()
@@ -275,15 +276,76 @@ import Lightbox from '../lightbox/main'
 			this.insertMetaHeader()
 		},
 
-		amendHed() {
-			const hed = document.querySelector('.post-header__text__title')
-			if (hed) {
-				let words = hed.innerText.split(' ')
-				words = words.map((word, idx) => {
-					return word.length > 4 || idx === 0 || idx === words.length - 1 ? word : `<span class="text-stroke">${word}</span>`
-				})
-				hed.innerHTML = words.join(' ')
+		imageHeader() {
+			const headerImg = document.querySelector('.post-header__image')
+
+			if (headerImg) {
+				const chapters = document.querySelectorAll('.list-item:not([data-slug="intro"])')
+				if (chapters) {
+					let imagesHTML = ''
+
+					const total = chapters.length
+					for (let i = 1; i <= total; i++) {
+						let srcset = `
+						/wp-content/uploads/2021/03/Square-WFH-${i}-400x400.jpg 400w,
+						/wp-content/uploads/2021/03/Square-WFH-${i}-600x600.jpg 600w,
+						/wp-content/uploads/2021/03/Square-WFH-${i}-1000x1000.jpg 1000w
+						`
+						// img 6 is too small for 1600x1600
+						if (i !== 6) srcset += `, /wp-content/uploads/2021/03/Square-WFH-${i}-1600x1600.jpg 1600w`
+
+						imagesHTML += `
+							<img
+								data-srcset="${srcset}"
+								data-src="/wp-content/uploads/2021/03/Square-WFH-${i}-600x600.jpg"
+								src="/wp-content/uploads/2021/03/Square-WFH-${i}-40x40.jpg"
+							/>
+						`
+					}
+
+					headerImg.innerHTML = `
+						<div class="photo-essay__header-img">
+							<div class="photo-essay__header-img__wrapper">
+								${imagesHTML}
+							</div>
+						</div>
+					`
+
+					// site-wide lazy-loading will not work here, since we have switched out the original image being observed
+					this.lazyLoadHeaderImgs(headerImg)
+				}
+				headerImg.style.display = 'block'
 			}
+		},
+
+		lazyLoadHeaderImgs(headerImg) {
+			if (headerImg.classList.contains('loaded')) {
+				this.loadHeaderImages(headerImg)
+			} else {
+				// use the same options we use for site-wide lazy-loading
+				const options = { root: null, rootMargin: '34%', threshold: 0.01 }
+				const observer = new IntersectionObserver(entries => {
+					if (entries[0].intersectionRatio > 0) {
+						this.loadHeaderImages(headerImg)
+						observer.unobserve(headerImg)
+					}
+				}, options)
+				observer.observe(headerImg)
+			}
+		},
+
+		loadHeaderImages(headerImg) {
+			const imgs = headerImg.querySelectorAll('img')
+			imgs.forEach(i => {
+				i.srcset = i.dataset.srcset
+				i.src = i.dataset.src
+				i.removeAttribute('data-srcset')
+				i.removeAttribute('data-src')
+			})
+
+			headerImg.classList.remove('unloaded')
+			headerImg.classList.remove('preload')
+			headerImg.classList.add('loaded')
 		},
 
 		amendImage() {
@@ -328,6 +390,17 @@ import Lightbox from '../lightbox/main'
 				}
 			}
 			headerImg.style.display = 'block'
+		},
+
+		amendHed() {
+			const hed = document.querySelector('.post-header__text__title')
+			if (hed) {
+				let words = hed.innerText.split(' ')
+				words = words.map((word, idx) => {
+					return word.length > 4 || idx === 0 || idx === words.length - 1 ? word : `<span class="text-stroke">${word}</span>`
+				})
+				hed.innerHTML = words.join(' ')
+			}
 		},
 
 		showPubDate() {

@@ -1,6 +1,31 @@
 /* stylelint-disable declaration-no-important */
 @import '../lightbox/main';
 
+@mixin fade($num: 1, $fade: 1, $visible: 2) {
+	$keyframe_base: 100 / (($fade + $visible) * $num);
+	$step1: percentage($keyframe_base * $fade / 100);
+	$step2: percentage($keyframe_base * ($fade + $visible) / 100);
+	$step3: percentage($keyframe_base * ($fade + $visible + $fade) / 100);
+
+	@keyframes fade {
+		0%   			{ opacity: 0; }
+		#{$step1} { opacity: 1; }
+		#{$step2} { opacity: 1; }
+		#{$step3} { opacity: 0; }
+		100% 			{ opacity: 0; }
+	}
+
+	animation-name: fade;
+	animation-duration: #{($fade + $visible) * $num}s;
+	animation-iteration-count: infinite;
+
+	@for $i from 1 through $num {
+		&:nth-child(#{$i}) {
+			animation-delay: #{($fade + $visible) * ($i - 1)}s;
+		}
+	}
+}
+
 .article--list.photo-essay {
 	.masthead {
 		background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 0%, $transparent 100%);
@@ -110,8 +135,32 @@
 		}
 	}
 
-	.photo-essay__meta-header {
-		display: none;
+	.photo-essay {
+		&__header-img {
+			width: 100vw;
+			overflow: hidden;
+			height: 100%;
+
+			&__wrapper {
+				width: 100%;
+				height: 100%;
+
+				img {
+					width: 100%;
+					height: auto;
+					max-height: 100%;
+					object-fit: cover;
+					position: absolute;
+					left: 0;
+					opacity: 0;
+					@include fade($num: 9, $fade: 1, $visible: 1);
+				}
+			}
+		}
+
+		&__meta-header {
+			display: none;
+		}
 	}
 
 	.list-item {
@@ -458,6 +507,19 @@
 			}
 		}
 
+		.photo-essay__header-img {
+			width: 50vw;
+
+			&__wrapper {
+				img {
+					height: 100%;
+					width: auto;
+					max-width: 50vw;
+					max-height: none;
+				}
+			}
+		}
+
 		.list-item {
 			margin-bottom: 0;
 
@@ -754,7 +816,7 @@
 						--slide-width: calc(100vw - 110px - 30px);
 
 						> * {
-							width: calc(var(--slide-width)/2 - 20px);
+							width: calc(var(--slide-width) / 2 - 20px);
 							max-width: 600px;
 						}
 
