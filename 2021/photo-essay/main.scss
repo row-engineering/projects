@@ -160,6 +160,13 @@
 					}
 				}
 			}
+
+			&.unloaded {
+				img {
+					filter: blur(8px);
+					transform: translate3d(0, 0, 0);
+				}
+			}
 		}
 
 		&__meta-header {

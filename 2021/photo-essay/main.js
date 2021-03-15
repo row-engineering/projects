@@ -276,9 +276,9 @@ import Lightbox from '../lightbox/main'
 		},
 
 		headerSlideshow() {
-			this.headerImg = document.querySelector('.post-header__image')
+			this.headerImgContainer = document.querySelector('.post-header__image')
 
-			if (this.headerImg) {
+			if (this.headerImgContainer) {
 				const chapters = document.querySelectorAll('.list-item:not([data-slug="intro"])')
 				if (chapters) {
 					this.insertHeaderSlideshow(chapters.length)
@@ -313,13 +313,15 @@ import Lightbox from '../lightbox/main'
 				`
 			}
 
-			this.headerImg.innerHTML = `
-				<div class="photo-essay__header-img">
+			this.headerImgContainer.innerHTML = `
+				<div class="photo-essay__header-img unloaded">
 					<div class="photo-essay__header-img__wrapper">
 						${imagesHTML}
 					</div>
 				</div>
 			`
+
+			this.headerImg = this.headerImgContainer.firstElementChild
 		},
 
 		initHeaderSlideshow() {
@@ -329,12 +331,25 @@ import Lightbox from '../lightbox/main'
 			this.loadedImgIdxs = []
 			this.slideshowInitiated = false
 
+			// start loading the first image right away
+			this.loadImg()
+
 			// watch for the header being in view, using the same options we use for site-wide lazy-loading
 			const options = { root: null, rootMargin: '34%', threshold: 0.01 }
 			const observer = new IntersectionObserver(entries => {
 				const inView = entries[0].intersectionRatio > 0
 				if (inView && !this.headerAnimation) {
-					this.animateHeaderSlideshow()
+					// make sure the current image is loaded before starting the slideshow animation
+					if (!this.headerImgs[this.currentImgIdx - 1].complete) {
+						const waitForLoad = setInterval(() => {
+							if (this.headerImgs[this.currentImgIdx - 1].complete) {
+								this.animateHeaderSlideshow()
+								clearInterval(waitForLoad)
+							}
+						}, 200)
+					} else {
+						this.animateHeaderSlideshow()
+					}
 				} else {
 					if (this.headerAnimation) {
 						clearInterval(this.headerAnimation)
@@ -346,29 +361,33 @@ import Lightbox from '../lightbox/main'
 		},
 
 		animateHeaderSlideshow() {
-			this.headerAnimation = setInterval(() => {
-				// load & show the current image
-				this.loadImg()
-				this.showImg()
+			this.headerAnimation = setInterval(() => this.headerSlide(), 2500)
+			this.headerSlide()
 
-				// remove the unloaded class, if it's there
-				if (!this.slideshowInitiated) {
-					this.headerImg.classList.remove('unloaded')
-					this.headerImg.classList.remove('preload')
-					this.headerImg.classList.add('loaded')
+			// remove the unloaded class, if it's there
+			if (!this.slideshowInitiated) {
+				this.headerImg.classList.remove('unloaded')
 
-					this.slideshowInitiated = true
-				}
+				this.headerImgContainer.classList.remove('unloaded')
+				this.headerImgContainer.classList.remove('preload')
+				this.headerImgContainer.classList.add('loaded')
 
-				// load the next image
-				if (this.currentImgIdx < this.totalImgs) {
-					this.loadImg(this.currentImgIdx + 1)
-					this.currentImgIdx++
-				} else {
-					this.loadImg(1)
-					this.currentImgIdx = 1
-				}
-			}, 2500)
+				this.slideshowInitiated = true
+			}
+		},
+
+		headerSlide() {
+			// show the current image
+			this.showImg()
+
+			// load the next image
+			if (this.currentImgIdx < this.totalImgs) {
+				this.loadImg(this.currentImgIdx + 1)
+				this.currentImgIdx++
+			} else {
+				this.loadImg(1)
+				this.currentImgIdx = 1
+			}
 		},
 
 		loadImg(idx = this.currentImgIdx) {
