@@ -316,6 +316,7 @@
 					height: 50px;
 					width: 60px;
 					transform: translateX(calc(100vw - 60px));
+					cursor: pointer;
 
 					span {
 						display: none;
@@ -347,6 +348,7 @@
 						height: 50px;
 						margin: 0;
 						border-bottom: 1px solid var(--headline);
+						cursor: pointer;
 
 						&:first-child {
 							border-top: 1px solid var(--headline);
