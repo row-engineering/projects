@@ -754,7 +754,7 @@
 						--slide-width: calc(100vw - 110px - 30px);
 
 						> * {
-							width: calc(var(--slide-width)/2 - 20px);
+							width: calc(var(--slide-width) / 2 - 20px);
 							max-width: 600px;
 						}
 
