@@ -289,6 +289,7 @@ import Lightbox from '../lightbox/main'
 						let srcset = `
 						/wp-content/uploads/2021/03/Square-WFH-${i}-400x400.jpg 400w,
 						/wp-content/uploads/2021/03/Square-WFH-${i}-600x600.jpg 600w,
+						/wp-content/uploads/2021/03/Square-WFH-${i}-900x900.jpg 900w,
 						/wp-content/uploads/2021/03/Square-WFH-${i}-1000x1000.jpg 1000w
 						`
 						// img 6 is too small for 1600x1600
