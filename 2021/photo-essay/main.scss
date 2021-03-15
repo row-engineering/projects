@@ -71,10 +71,19 @@
 					color: black;
 				}
 
-				&__section span {
-					background: transparent;
-					color: var(--bright);
-					border: 2px solid var(--bright);
+				&__section {
+					margin-bottom: 0;
+
+					span,
+					a {
+						background: transparent;
+						color: var(--bright);
+						border: 1px solid var(--bright);
+						display: inline-block;
+						height: 30px;
+						line-height: 30px;
+						padding: 0 1em;
+					}
 				}
 
 				&__title {
@@ -613,8 +622,11 @@
 			max-height: none;
 
 			&__text {
-				&__section span {
+				&__section span,
+				&__section a {
 					font-size: 1.6rem;
+					height: 40px;
+    			line-height: 40px;
 				}
 
 				&__title {
