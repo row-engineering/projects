@@ -258,6 +258,7 @@ import Lightbox from '../lightbox/main'
 
 			this.chapters = []
 
+			this.headerSlideshow()
 			this.adjustMarkup()
 			this.createDesktopSlides()
 			this.createCountryNav()
@@ -267,8 +268,6 @@ import Lightbox from '../lightbox/main'
 		},
 
 		adjustMarkup() {
-			this.imageHeader()
-			// this.amendImage()
 			this.amendHed()
 			this.showPubDate()
 			this.chapterHeaders()
@@ -276,121 +275,120 @@ import Lightbox from '../lightbox/main'
 			this.insertMetaHeader()
 		},
 
-		imageHeader() {
-			const headerImg = document.querySelector('.post-header__image')
+		headerSlideshow() {
+			this.headerImg = document.querySelector('.post-header__image')
 
-			if (headerImg) {
+			if (this.headerImg) {
 				const chapters = document.querySelectorAll('.list-item:not([data-slug="intro"])')
 				if (chapters) {
-					let imagesHTML = ''
-
-					const total = chapters.length
-					for (let i = 1; i <= total; i++) {
-						let srcset = `
-						/wp-content/uploads/2021/03/Square-WFH-${i}-400x400.jpg 400w,
-						/wp-content/uploads/2021/03/Square-WFH-${i}-600x600.jpg 600w,
-						/wp-content/uploads/2021/03/Square-WFH-${i}-900x900.jpg 900w,
-						/wp-content/uploads/2021/03/Square-WFH-${i}-1000x1000.jpg 1000w
-						`
-						// img 6 is too small for 1600x1600
-						if (i !== 6) srcset += `, /wp-content/uploads/2021/03/Square-WFH-${i}-1600x1600.jpg 1600w`
-
-						imagesHTML += `
-							<img
-								data-srcset="${srcset}"
-								data-src="/wp-content/uploads/2021/03/Square-WFH-${i}-600x600.jpg"
-								src="/wp-content/uploads/2021/03/Square-WFH-${i}-40x40.jpg"
-							/>
-						`
-					}
-
-					headerImg.innerHTML = `
-						<div class="photo-essay__header-img">
-							<div class="photo-essay__header-img__wrapper">
-								${imagesHTML}
-							</div>
-						</div>
-					`
-
-					// site-wide lazy-loading will not work here, since we have switched out the original image being observed
-					this.lazyLoadHeaderImgs(headerImg)
-				}
-				headerImg.style.display = 'block'
-			}
-		},
-
-		lazyLoadHeaderImgs(headerImg) {
-			if (headerImg.classList.contains('loaded')) {
-				this.loadHeaderImages(headerImg)
-			} else {
-				// use the same options we use for site-wide lazy-loading
-				const options = { root: null, rootMargin: '34%', threshold: 0.01 }
-				const observer = new IntersectionObserver(entries => {
-					if (entries[0].intersectionRatio > 0) {
-						this.loadHeaderImages(headerImg)
-						observer.unobserve(headerImg)
-					}
-				}, options)
-				observer.observe(headerImg)
-			}
-		},
-
-		loadHeaderImages(headerImg) {
-			const imgs = headerImg.querySelectorAll('img')
-			imgs.forEach(i => {
-				i.srcset = i.dataset.srcset
-				i.src = i.dataset.src
-				i.removeAttribute('data-srcset')
-				i.removeAttribute('data-src')
-			})
-
-			headerImg.classList.remove('unloaded')
-			headerImg.classList.remove('preload')
-			headerImg.classList.add('loaded')
-		},
-
-		amendImage() {
-			const headerImg = document.querySelector('.post-header__image')
-			const imgContainer = headerImg.querySelector('.image__wrapper')
-			if (imgContainer) {
-				const img = imgContainer.querySelector('img')
-				const alt = img.alt
-				const src = img.getAttribute('src')
-				if (src) {
-					const imgUrl = src.match(/([\w\d\/-]*)-[\d]{1,4}x[\d]{1,4}.(jpg|jpeg|png)/)
-					if (imgUrl) {
-						const path = imgUrl[1]
-						const ext = imgUrl[2]
-						const mobileSrcset = `
-							${path}-900x900.${ext} 900w,
-							${path}-640x640.${ext} 640w,
-							${path}-320x320.${ext} 320w,
-							${path}-160x160.${ext} 160w
-						`
-						const desktopSrcset = `
-							${path}-1200x2133.${ext} 1200w,
-							${path}-600x1066.${ext} 600w
-						`
-						const newSrc = mobileSrcset.split(',')[1].split(' ')[0].trim()
-
-						const imgMarkup = `
-							<picture>
-								<source media="(max-width: 767px)" srcset="${mobileSrcset}" sizes="100vw">
-								<source media="(min-width: 768px)" srcset="${desktopSrcset}" sizes="50vw">
-								<img src="${newSrc}" alt="${alt}">
-							</picture>
-						`
-						imgContainer.innerHTML = imgMarkup
-
-						if (headerImg.classList.contains('unloaded')) {
-							headerImg.classList.remove('unloaded')
-							headerImg.classList.remove('preload')
-							headerImg.classList.add('loaded')
-						}
-					}
+					this.insertHeaderSlideshow(chapters.length)
+					this.initHeaderSlideshow()
 				}
 			}
-			headerImg.style.display = 'block'
+		},
+
+		insertHeaderSlideshow(total) {
+			let imagesHTML = ''
+
+			for (let i = 1; i <= total; i++) {
+				const activeClass = i === 1 ? 'active' : ''
+
+				let srcset = `
+				/wp-content/uploads/2021/03/Square-WFH-${i}-400x400.jpg 400w,
+				/wp-content/uploads/2021/03/Square-WFH-${i}-600x600.jpg 600w,
+				/wp-content/uploads/2021/03/Square-WFH-${i}-900x900.jpg 900w,
+				/wp-content/uploads/2021/03/Square-WFH-${i}-1000x1000.jpg 1000w
+				`
+				// img 6 is too small for 1600x1600
+				if (i !== 6) srcset += `, /wp-content/uploads/2021/03/Square-WFH-${i}-1600x1600.jpg 1600w`
+
+				imagesHTML += `
+					<img
+						class="${activeClass}"
+						data-idx="${i}"
+						data-srcset="${srcset}"
+						data-src="/wp-content/uploads/2021/03/Square-WFH-${i}-600x600.jpg"
+						src="/wp-content/uploads/2021/03/Square-WFH-${i}-40x40.jpg"
+					/>
+				`
+			}
+
+			this.headerImg.innerHTML = `
+				<div class="photo-essay__header-img">
+					<div class="photo-essay__header-img__wrapper">
+						${imagesHTML}
+					</div>
+				</div>
+			`
+		},
+
+		initHeaderSlideshow() {
+			this.headerImgs = this.headerImg.querySelectorAll('img')
+			this.totalImgs = this.headerImgs.length
+			this.currentImgIdx = 1
+			this.loadedImgIdxs = []
+			this.slideshowInitiated = false
+
+			// watch for the header being in view, using the same options we use for site-wide lazy-loading
+			const options = { root: null, rootMargin: '34%', threshold: 0.01 }
+			const observer = new IntersectionObserver(entries => {
+				const inView = entries[0].intersectionRatio > 0
+				if (inView && !this.headerAnimation) {
+					this.animateHeaderSlideshow()
+				} else {
+					if (this.headerAnimation) {
+						clearInterval(this.headerAnimation)
+						this.headerAnimation = false
+					}
+				}
+			}, options)
+			observer.observe(this.headerImg)
+		},
+
+		animateHeaderSlideshow() {
+			this.headerAnimation = setInterval(() => {
+				// load & show the current image
+				this.loadImg()
+				this.showImg()
+
+				// remove the unloaded class, if it's there
+				if (!this.slideshowInitiated) {
+					this.headerImg.classList.remove('unloaded')
+					this.headerImg.classList.remove('preload')
+					this.headerImg.classList.add('loaded')
+
+					this.slideshowInitiated = true
+				}
+
+				// load the next image
+				if (this.currentImgIdx < this.totalImgs) {
+					this.loadImg(this.currentImgIdx + 1)
+					this.currentImgIdx++
+				} else {
+					this.loadImg(1)
+					this.currentImgIdx = 1
+				}
+			}, 2500)
+		},
+
+		loadImg(idx = this.currentImgIdx) {
+			if (this.loadedImgIdxs.indexOf(idx) < 0) {
+				const img = this.headerImgs[idx - 1]
+				img.srcset = img.dataset.srcset
+				img.src = img.dataset.src
+				img.removeAttribute('data-srcset')
+				img.removeAttribute('data-src')
+				this.loadedImgIdxs.push(idx)
+			}
+		},
+
+		showImg() {
+			const idx 		= this.currentImgIdx
+			const lastIdx = idx === 1 ? this.totalImgs : idx - 1
+			const img 		= this.headerImgs[idx - 1]
+
+			this.headerImg.querySelector(`img[data-idx="${lastIdx}"]`).classList.remove('active')
+			img.classList.add('active')
 		},
 
 		amendHed() {
