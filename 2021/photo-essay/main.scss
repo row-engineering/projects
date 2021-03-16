@@ -619,7 +619,7 @@
 
 	@media (min-width: $desktop) {
 		.post-header {
-			max-height: none;
+			max-height: 1000px;
 
 			&__text {
 				&__section span,
@@ -1048,6 +1048,10 @@
 	}
 
 	@media (min-width: $maxwidth) {
+		.photo-essay__header-img {
+			width: 720px;
+		}
+
 		.list-item {
 			.chapter {
 				&-slide {
