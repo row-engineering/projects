@@ -6,11 +6,11 @@
 			// get all the phone-video elements
 			this.els = Array.from(document.querySelectorAll('figure.phone-video'))
 
-			// map each element to its video url
-			// 	- 1st el => phoneVideo.url
-			// 	- 2nd el => phoneVideo.url2
-			// 	- etc.
 			if (this.els && window.phoneVideo) {
+				// map each element to its video url
+				// 	- 1st el => phoneVideo.url
+				// 	- 2nd el => phoneVideo.url2
+				// 	- etc.
 				this.urls = {}
 				this.els.forEach((el, idx) => {
 					let url = false
@@ -26,6 +26,9 @@
 					// add an index in case we're tracking multiple videos
 					el.dataset.idx = idx
 				})
+
+				// check for option to show controls
+				this.controls = phoneVideo.controls || false
 
 				// add scroll listener to load video when element is in view
 				this.loadListener = () => this.throttle( this.monitor, 1000)
@@ -46,9 +49,10 @@
 		insert: function(el) {
 			var target = el.querySelector('div.image__wrapper')
 			var videoUrl = this.urls[parseInt(el.dataset.idx)]
+			var controls = this.controls ? 'controls' : ''
 			if (target && videoUrl) {
 				target.innerHTML = `
-					<video width="100%" height="100%" autoplay loop muted playsinline>
+					<video width="100%" height="100%" autoplay loop muted ${controls} playsinline>
 						<source src="${videoUrl}" type="video/mp4" />
 					</video>
 				`
