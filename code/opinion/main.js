@@ -13,7 +13,7 @@
 			this.editReadingHeader()
 		},
 
-		editMasthead: function switchMasthead() {
+		editMasthead: function() {
 			document.body.classList.remove('masthead-state-1');
 			document.body.classList.add('masthead-state-2');
 			document.body.classList.add('series-opinion');
@@ -40,15 +40,14 @@
 		},
 
 		insertHeader: function (){
-
 			if (!window.schema.NewsArticle) {
 				this.searchForSchema()
 			}
 
 			const author = window.schema.NewsArticle.author[0] || false;
 			if (author) {
-
 				const article = window.schema.NewsArticle
+
 				const d = new Date( article.datePublished )
 				const month = d.toLocaleString('default', { month: 'long' })
 				let day = '' + d.getDate()
@@ -67,7 +66,9 @@
 				}
 				html += `
 					<div class='opinion-header-group'>
-						<h2 class="opinion-author">By <span>${author.name}</span></h2>
+						<h2 class="opinion-author">
+							By <a href="${author.url}" title="Posts by ${author.name}">${author.name}</a>
+						</h2>
 						<p class="opinion-header__headline">${author.description}</p>
 						<div class="post-subheader__meta meta">
 							<div class="post-subheader__meta-date">${publishDate}</div>
@@ -135,7 +136,7 @@
 
 				const headlineEl = document.querySelector('.reading-header__headline') || false;
 				if (headlineEl) {
-					
+
 					const originalRubricEl = document.querySelector('.post-header h5') || false;
 					if (originalRubricEl) {
 						const rubricEl = document.createElement('h5')
@@ -150,7 +151,7 @@
 
 					const authorEl = document.createElement('h2')
 					authorEl.className = 'opinion-author'
-					authorEl.innerHTML = `By <span>${author.name}</span>`
+					authorEl.innerHTML = `By <a href="${author.url}" title="Posts by ${author.name}">${author.name}</a>`
 					headlineEl.parentNode.insertBefore( authorEl, headlineEl.nextSibling)
 				}
 
