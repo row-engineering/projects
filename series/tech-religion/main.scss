@@ -9,7 +9,7 @@
 	padding-top: initial;
 }
 
-//https://restofworld.org/wp-content/uploads/2021/04/wfh_bc-17549-scaled.jpg
+//https://restofworld.org/wp-content/uploads/2021/04/Osmanli-Dergah_024-scaled.jpg
 //@at-root
 .archive-header {
 	position: relative;
@@ -17,7 +17,7 @@
 	width: 100vw;
 	max-width: 100vw;
 	transform: translateX(-2rem);
-	background: url('https://restofworld.org/wp-content/uploads/2021/04/wfh_bc-17549-640x640.jpg');
+	background: url('https://restofworld.org/wp-content/uploads/2021/04/Osmanli-Dergah_024-640x640.jpg');
 	background-size: cover;
 
 	&__container {
@@ -40,7 +40,7 @@
 
 	@media (min-width: $tablet) {
 		height: 60vh;
-		background: url('https://restofworld.org/wp-content/uploads/2021/04/wfh_bc-17549-1536x864.jpg');
+		background: url('https://restofworld.org/wp-content/uploads/2021/04/Osmanli-Dergah_024-1536x1229.jpg');
 
 		&__title {
 			max-width: initial;
@@ -51,21 +51,19 @@
 
 	@media (min-width: $desktop) {
 		max-width: 100vw;
-		background: url('https://restofworld.org/wp-content/uploads/2021/04/wfh_bc-17549-1600x900.jpg');
+		background: url('https://restofworld.org/wp-content/uploads/2021/04/Osmanli-Dergah_024-1600x1280.jpg');
 	}
 
 	@media (min-width: $maxwidth) {
-		background: url('https://restofworld.org/wp-content/uploads/2021/04/wfh_bc-17549-2048x1152.jpg');
+		background: url('https://restofworld.org/wp-content/uploads/2021/04/Osmanli-Dergah_024-2048x1639.jpg');
 	}
 
 	@media (orientation: landscape) {
-		// background-position: 50% 66%;
-		background-position: 20%;
+		background-position: 50% 70%;
 	}
 
 	@media (orientation: portrait) {
-		// background-position: center;
-		background-position: 44% 25%;
+		background-position: 35% 50%;
 	}
 }
 
