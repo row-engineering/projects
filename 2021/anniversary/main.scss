@@ -174,5 +174,116 @@
 				}
 			}
 		}
+
+		/*** EDITOR'S NOTE ***/
+		&#editors-note {
+			--bright: #{$bright-60};
+			--bright2: #{$bright-50};
+			--body: #{$body-50};
+
+			p {
+				max-width: 600px;
+				margin-left: auto;
+				margin-right: auto;
+
+				&:last-child {
+					margin-bottom: 0;
+				}
+			}
+		}
+
+		/*** FROM THE COMMENTS ***/
+		&#comments {
+			--bright: #{$bright-20};
+			--bright2: #{$bright-10};
+			--body: #{$body-10};
+
+			background: var(--bright2);
+
+			.lp-comment {
+				background: white;
+				border: $default-border;
+				padding: 20px 20px 30px;
+				margin-bottom: 20px;
+
+				&__header {
+					&-source {
+						display: block;
+						width: 25px;
+						height: 25px;
+						margin: 0 0 15px auto;
+						background-repeat: no-repeat;
+						background-size: cover;
+
+						&[data-source="Facebook"] {
+							background-image: url(/wp-content/projects/2021/anniversary/assets/facebook.svg);
+						}
+						&[data-source="Twitter"] {
+							background-image: url(/wp-content/projects/2021/anniversary/assets/twitter.svg);
+						}
+						&[data-source="Hacker News"] {
+							background-image: url(/wp-content/projects/2021/anniversary/assets/hackernews.svg);
+						}
+					}
+
+					&-story {
+						a {
+							position: relative;
+							border-bottom: none;
+							background: linear-gradient(180deg, transparent 50%, var(--bright) 50%);
+
+							&:hover {
+								color: black;
+							}
+						}
+					}
+				}
+
+				&__comment {
+					margin: 10px 0 15px;
+
+					p {
+						display: inline;
+						font-size: 2.8rem;
+						line-height: 1.1;
+						margin-bottom: 0;
+
+						&::before { content: '“'; }
+						&::after { content: '”'; }
+					}
+				}
+
+				&__attribution {
+					text-align: right;
+
+					a {
+						display: block;
+						color: var(--bright);
+						text-transform: none;
+						border-bottom: none;
+
+						&::before {
+							content: '—';
+							margin-right: 5px;
+						}
+					}
+				}
+			}
+
+			@media (min-width: $tablet) {
+				.lp-comments {
+					display: flex;
+					flex-wrap: wrap;
+				}
+
+				.lp-comment {
+					width: calc(50% - 15px);
+
+					&:nth-child(odd) {
+						margin-right: 30px;
+					}
+				}
+			}
+		}
 	}
 }
