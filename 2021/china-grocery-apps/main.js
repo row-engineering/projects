@@ -1,3 +1,4 @@
+import throttle from  '../../shared/utils/throttle'
 
 (function() {
 
@@ -5,7 +6,7 @@
 		init: function() {
 			this.el = document.querySelector('figure.group-buying-app') ;
 			if (this.el) {
-				window.addEventListener('scroll', this.throttle( this.monitor, 1000) );
+				window.addEventListener('scroll', () => throttle( this.monitor, 1000) );
 			}
 		},
 		monitor: function() {
@@ -27,17 +28,6 @@
 						  '<source src="https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/01/group-buying-video-1k.mp4" type="video/mp4" />',
 					'</video>'
 				].join('');
-			}
-		},
-	
-		throttle: function (cb, limit) {
-			var wait = false;
-			return function () {
-				if (!wait) {
-					cb.call();
-					wait = true;
-					setTimeout(function () { wait = false; }, limit);
-				}
 			}
 		}
 	};
