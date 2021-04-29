@@ -116,6 +116,7 @@
 
 	/*** CONTENT ***/
 	.anniversary-section {
+		background: var(--body);
 		margin-bottom: 0;
 
 		&__header {
@@ -145,7 +146,6 @@
 		}
 
 		&__content {
-			background: var(--body);
 			padding: 0 20px;
 			margin-left: auto;
 			margin-right: auto;
