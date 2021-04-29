@@ -1,4 +1,4 @@
-import data from './content'
+import data from './data'
 
 import Templates from './templates'
 import '../../shared/utils/template'
@@ -8,10 +8,6 @@ import throttle from  '../../shared/utils/throttle'
 (function() {
 	const LandingPage = {
 		init() {
-			this.content = data.content
-			this.palettes = data.palettes
-			this.navItems = data.navigation
-
 			this.sections = []
 			this.sectionCount = 0
 			this.headerHeight = innerHeight
@@ -30,9 +26,9 @@ import throttle from  '../../shared/utils/throttle'
 		insertContent() {
 			this.container.innerHTML = '';
 
-			for (const section in this.content) {
+			for (const section in data) {
 				if (Templates[section]) {
-					this.container.innerHTML += template(Templates[section], this.content)
+					this.container.innerHTML += template(Templates[section], data[section])
 				}
 			}
 
@@ -42,9 +38,10 @@ import throttle from  '../../shared/utils/throttle'
 
 		addNavigation() {
 			let navHTML = '<nav class="anniversary-navigation meta">'
-			this.navItems.forEach(item => {
-				navHTML += `<li data-section="${item.hash}"><a href="#${item.hash}">${item.text}</a></li>`
-			})
+			for (const section in data) {
+				const navInfo = data[section].navigation
+				navHTML += `<li data-section="${navInfo.hash}"><a href="#${navInfo.hash}">${navInfo.text}</a></li>`
+			}
 			navHTML += '</nav>'
 
 			this.container.insertAdjacentHTML('beforebegin', navHTML)
@@ -94,7 +91,7 @@ import throttle from  '../../shared/utils/throttle'
 			if (activeItem) activeItem.classList.remove('active')
 
 			if (section) {
-				const palette = this.palettes[section.dataset.key]
+				const palette = data[section.dataset.key].palette
 				this.navigation.className = `anniversary-navigation meta ${palette}`
 				this.navigation.querySelector(`li[data-section="${section.id}"]`).classList.add('active')
 			} else {
