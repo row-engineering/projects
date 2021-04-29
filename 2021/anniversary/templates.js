@@ -3,7 +3,7 @@ window.Templates = {}
 /********************************* EDITOR'S NOTE *********************************/
 
 Templates.editorsNote = `
-  <section class="anniversary-section collapsed" id="editors-note" data-key="editorsNote">
+  <section class="anniversary-section collapsed <% this.palette %>" id="editors-note" data-key="editorsNote">
 		<div class="anniversary-section__header">
 			<h2>Letter from the editor</h2>
 			<button class="anniversary-section__toggle meta">
@@ -12,8 +12,8 @@ Templates.editorsNote = `
 			</button>
 		</div>
 		<div class="anniversary-section__content">
-			<%= for (var i = 0, l = this.editorsNote.length; i < l; i++) { %>
-				<p><% this.editorsNote[i] %></p>
+			<%= for (var i = 0, l = this.paragraphs.length; i < l; i++) { %>
+				<p><% this.paragraphs[i] %></p>
 			<%= } %>
 		</div>
   </section>
@@ -22,7 +22,7 @@ Templates.editorsNote = `
 /********************************* STORY FOLLOW-UPS *********************************/
 
 Templates.followUps = `
-  <section class="anniversary-section collapsed" id="follow-ups" data-key="followUps">
+  <section class="anniversary-section collapsed <% this.palette %>" id="follow-ups" data-key="followUps">
 		<div class="anniversary-section__header">
 			<h2>Story follow-ups</h2>
 			<button class="anniversary-section__toggle meta">
@@ -31,7 +31,7 @@ Templates.followUps = `
 			</button>
 		</div>
 		<div class="anniversary-section__content">
-			<% template(Templates.quoteCards, {items: this.followUps}) %>
+			<% template(Templates.quoteCards, {items: this.items}) %>
 		</div>
   </section>
 `
@@ -39,7 +39,7 @@ Templates.followUps = `
 /********************************* COMMENTS *********************************/
 
 Templates.comments = `
-  <section class="anniversary-section collapsed" id="comments" data-key="comments">
+  <section class="anniversary-section collapsed <% this.palette %>" id="comments" data-key="comments">
 		<div class="anniversary-section__header">
 			<h2>Never read the comments</h2>
 			<button class="anniversary-section__toggle meta">
@@ -48,7 +48,7 @@ Templates.comments = `
 			</button>
 		</div>
 		<div class="anniversary-section__content">
-			<% template(Templates.quoteCards, {items: this.comments}) %>
+			<% template(Templates.quoteCards, {items: this.items}) %>
 		</div>
   </section>
 `

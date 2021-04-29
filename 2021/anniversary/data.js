@@ -1,25 +1,11 @@
 const data = {
-	navigation: [
-		{
+	editorsNote: {
+		navigation: {
 			text: 'Editor\'s Note',
 			hash: 'editors-note'
 		},
-		{
-			text: 'Story follow-ups',
-			hash: 'follow-ups'
-		},
-		{
-			text: 'Never read the comments',
-			hash: 'comments'
-		},
-	],
-	palettes: {
-		editorsNote: 'palette-60',
-		followUps: 'palette-40',
-		comments: 'palette-20',
-	},
-	content: {
-		editorsNote: [
+		palette: 'palette-60',
+		paragraphs: [
 			'Growing up, my father allowed me to watch two 30-minute blocks of television per week, but only if I’d finished memorizing my multiplication tables first. I chose RoboCop, which helped me practice my English, and a weekly news show, which, in the mid-nineties, taught me about the war that was tearing apart a place called Bosnia and Herzegovina.',
 			'I was born in Nepal, a country often described to Western readers as “wedged between India and China” or “roughly the size of Arkansas.” My father worked 20-hour days to send me to an English school, praying I would become an engineer. Meanwhile, I was being drawn elsewhere: I sold my football to buy a used copy of Great Expectations and regularly disappeared to give Western tourists cheap tours of our city’s lakeside.',
 			'I came to the U.S. as a student in 2003. I told my father I’d get a degree in engineering, but a week in, I switched to journalism and began to learn how to tell and edit a good story. Unhappy, my father mostly ignored me for the next few years.',
@@ -36,7 +22,14 @@ const data = {
 			'None of what we’re doing is easy. If there’s one thing I’ve learned over the past year, it’s that building something that doesn’t exist, for an audience that doesn’t exist yet, is really hard. Add a pandemic (and a newborn!) to the mix, and you’ll quickly move right past going gray, all the way to officially going bald.',
 			'For a boy who used to haggle with tourists for comic book money and a chance to learn fluent English, building a publication like Rest of World is a dream come true. There are millions — maybe billions — of people who, like me, feel that their stories aren’t being heard. It’s my sincere hope that you tell us your stories — and trust us to tell them. Connect with us. I can’t wait to see what we build together.'
 		],
-		followUps: [
+	},
+	followUps: {
+		navigation: {
+			text: 'Story follow-ups',
+			hash: 'follow-ups'
+		},
+		palette: 'palette-10',
+		items: [
 			{
 				text: 'On April 13th, the founder of the Facebook group we profiled in this piece passed away from Covid-19. He was just 40 years old. One source we spoke to said countries like Brazil will face a ‘national grief debt’ after the pandemic if more public outlets for mourning aren\'t made available.',
 				source: 'Andrew Deck',
@@ -143,7 +136,14 @@ const data = {
 				storyLink: 'https://restofworld.org/2021/social-media-influencers-in-the-gulf-are-breaking-their-silence/',
 			},
 		],
-		comments: [
+	},
+	comments: {
+		navigation: {
+			text: 'Never read the comments',
+			hash: 'comments'
+		},
+		palette: 'palette-20',
+		items: [
 			{
 				text: 'Well that game was a stupid idea.',
 				source: 'Edwin Davies',

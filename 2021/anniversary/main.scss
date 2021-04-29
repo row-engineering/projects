@@ -145,6 +145,7 @@
 		}
 
 		&__content {
+			background: var(--body);
 			padding: 0 20px;
 			margin-left: auto;
 			margin-right: auto;
@@ -177,9 +178,7 @@
 
 		/*** EDITOR'S NOTE ***/
 		&#editors-note {
-			--bright: #{$bright-60};
 			--bright2: #{$bright-50};
-			--body: #{$body-50};
 
 			p {
 				max-width: 600px;
@@ -192,11 +191,40 @@
 			}
 		}
 
+		/*** STORY FOLLOW-UPS ***/
+		&#follow-ups {
+			--bright2: #{$bright-20};
+
+			.lp-quote {
+				padding-bottom: 20px;
+				border-bottom: 1px solid $pumice;
+
+				&__header-source {
+					display: none;
+				}
+			}
+
+			@media (min-width: $tablet) {
+				.lp-quote__comment p {
+					font-size: 2.4rem;
+				}
+			}
+
+			@media (min-width: $desktop) {
+				.lp-quote {
+					width: calc(33.33% - 20px);
+					margin-right: 30px;
+
+					&:nth-child(3n + 3) {
+						margin-right: 0;
+					}
+				}
+			}
+		}
+
 		/*** FROM THE COMMENTS ***/
 		&#comments {
-			--bright: #{$bright-20};
 			--bright2: #{$bright-10};
-			--body: #{$body-10};
 
 			background: var(--bright2);
 
@@ -221,39 +249,6 @@
 					}
 					&[data-source="Hacker News"] {
 						background-image: url(/wp-content/projects/2021/anniversary/assets/hackernews.svg);
-					}
-				}
-			}
-		}
-
-		/*** STORY FOLLOW-UPS ***/
-		&#follow-ups {
-			--bright: #{$bright-10};
-			--bright2: #{$bright-20};
-			--body: #{$body-20};
-
-			.lp-quote {
-				padding-bottom: 20px;
-				border-bottom: 1px solid $pumice;
-
-				&__header-source {
-					display: none;
-				}
-			}
-
-			@media (min-width: $tablet) {
-				.lp-quote__comment p {
-					font-size: 2.4rem;
-				}
-			}
-
-			@media (min-width: $desktop) {
-				.lp-quote {
-					width: calc(33.33% - 20px);
-					margin-right: 30px;
-
-					&:nth-child(3n + 3) {
-						margin-right: 0;
 					}
 				}
 			}
