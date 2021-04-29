@@ -1,3 +1,4 @@
+import throttle from  '../../shared/utils/throttle'
 
 (function() {
 
@@ -31,18 +32,18 @@
 				this.controls = phoneVideo.controls || false
 
 				// add scroll listener to load video when element is in view
-				this.loadListener = () => this.throttle( this.monitor, 1000)
+				this.loadListener = () => throttle( this.monitor, 1000)
 				window.addEventListener('scroll', this.loadListener)
 			}
 		},
 		monitor: function() {
-			this.els.forEach((el, idx) => {
+			Video.els.forEach((el, idx) => {
 				var rect = el.getBoundingClientRect()
 				if (rect.top <= (window.innerHeight || document.documentElement.clientHeight)) {
 					// remove from list of tracked elements
-					this.els = this.els.filter(c => c !== el)
+					Video.els = Video.els.filter(c => c !== el)
 					// insert the video
-					this.insert(el)
+					Video.insert(el)
 				}
 			})
 		},
@@ -59,14 +60,6 @@
 				if (!this.els.length) {
 					window.removeEventListener('scroll', this.loadListener)
 				}
-			}
-		},
-		throttle: function (cb, limit) {
-			var wait = false
-			if (!wait) {
-				cb.bind(this).call()
-				wait = true
-				setTimeout(function () { wait = false }, limit)
 			}
 		}
 	}

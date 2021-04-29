@@ -1,0 +1,289 @@
+@import '../../symlinked-styles/production/variables';
+
+%period::after {
+	content: '.';
+	color: var(--bright);
+}
+
+.page {
+	/*** COLOR PALETTE ***/
+	--bright: #{$bright-20};
+	--bright2: #{$bright-10};
+	--mast: #{$bright-20};
+
+	/*** DEFAULT PAGE STYLE OVERRIDES ***/
+	.masthead {
+		position: absolute;
+		background: transparent;
+	}
+
+	.main {
+		padding: 0 0 40px 0;
+		margin-top: 0;
+	}
+
+	.page--blue-sky {
+		padding-top: 0;
+	}
+
+	.page-content {
+		padding: 0;
+		margin: 0;
+
+		> * {
+			max-width: none;
+		}
+	}
+
+	/*** HEADER ***/
+	.page-heading {
+		color: white;
+		background: var(--bright2);
+		padding: 80px 20px 40px;
+		height: 100vh;
+		width: 100vw;
+		max-width: none;
+
+		&__title {
+			@extend %period;
+			display: inline-block;
+			font-size: 7rem;
+			max-width: 500px;
+			text-align: left;
+		}
+
+		@media (min-width: $tablet) {
+			padding: 140px 40px 80px;
+
+			&__title {
+				font-size: 10rem;
+				max-width: 700px;
+			}
+		}
+
+		@media (min-width: $desktop) {
+			padding-left: 80px;
+			padding-right: 80px;
+		}
+
+		@media (min-width: $xlarge) {
+			&__title {
+				font-size: 16rem;
+				max-width: 1200px;
+			}
+		}
+	}
+
+	/*** NAV ***/
+	.anniversary-navigation {
+		position: sticky;
+		top: 0;
+		background: var(--body);
+		height: 50px;
+		display: flex;
+		flex-wrap: nowrap;
+		border-bottom: 2px solid var(--bright);
+		overflow-x: scroll;
+		z-index: 1;
+
+		li {
+			font-family: $monospace;
+			font-size: 1.2rem;
+			line-height: 50px;
+			padding: 0 20px;
+			white-space: nowrap;
+			list-style: none;
+
+			&.active {
+				 a {
+					 color: var(--bright);
+				 }
+			}
+		}
+
+		a {
+			border-bottom: none;
+		}
+
+		@media (min-width: $tablet) {
+			height: 75px;
+
+			li {
+				line-height: 75px;
+			}
+		}
+	}
+
+	/*** CONTENT ***/
+	.anniversary-section {
+		margin-bottom: 0;
+
+		&__header {
+			color: white;
+			background: var(--bright2);
+			padding: 30px 20px 40px;
+
+			h2 {
+				@extend %period;
+				font-size: 6rem;
+			}
+		}
+
+		&__toggle {
+			color: var(--bright);
+			background: var(--body);
+			height: 40px;
+			padding: 5px 10px;
+			cursor: pointer;
+
+			svg {
+				fill: var(--bright);
+				margin-left: 10px;
+				position: relative;
+				top: 1px;
+			}
+		}
+
+		&__content {
+			padding: 0 20px;
+			margin-left: auto;
+			margin-right: auto;
+			max-width: 1200px;
+			max-height: 7000px;
+			overflow: hidden;
+			transition: max-height 500ms ease-in;
+
+			> *:first-child {
+				margin-top: 30px;
+			}
+
+			> *:last-child {
+				margin-bottom: 40px;
+			}
+		}
+
+		&.collapsed {
+			.anniversary-section {
+				&__toggle svg {
+					transform: rotateX(180deg);
+				}
+
+				&__content {
+					max-height: 0;
+					transition: max-height 500ms ease-out;
+				}
+			}
+		}
+
+		/*** EDITOR'S NOTE ***/
+		&#editors-note {
+			--bright: #{$bright-60};
+			--bright2: #{$bright-50};
+			--body: #{$body-50};
+
+			p {
+				max-width: 600px;
+				margin-left: auto;
+				margin-right: auto;
+
+				&:last-child {
+					margin-bottom: 0;
+				}
+			}
+		}
+
+		/*** FROM THE COMMENTS ***/
+		&#comments {
+			--bright: #{$bright-20};
+			--bright2: #{$bright-10};
+			--body: #{$body-10};
+
+			background: var(--bright2);
+
+			.lp-comment {
+				background: white;
+				border: $default-border;
+				padding: 20px 20px 30px;
+				margin-bottom: 20px;
+
+				&__header {
+					&-source {
+						display: block;
+						width: 25px;
+						height: 25px;
+						margin: 0 0 15px auto;
+						background-repeat: no-repeat;
+						background-size: cover;
+
+						&[data-source="Facebook"] {
+							background-image: url(/wp-content/projects/2021/anniversary/assets/facebook.svg);
+						}
+						&[data-source="Twitter"] {
+							background-image: url(/wp-content/projects/2021/anniversary/assets/twitter.svg);
+						}
+						&[data-source="Hacker News"] {
+							background-image: url(/wp-content/projects/2021/anniversary/assets/hackernews.svg);
+						}
+					}
+
+					&-story {
+						a {
+							position: relative;
+							border-bottom: none;
+							background: linear-gradient(180deg, transparent 50%, var(--bright) 50%);
+
+							&:hover {
+								color: black;
+							}
+						}
+					}
+				}
+
+				&__comment {
+					margin: 10px 0 15px;
+
+					p {
+						display: inline;
+						font-size: 2.8rem;
+						line-height: 1.1;
+						margin-bottom: 0;
+
+						&::before { content: '“'; }
+						&::after { content: '”'; }
+					}
+				}
+
+				&__attribution {
+					text-align: right;
+
+					a {
+						display: block;
+						color: var(--bright);
+						text-transform: none;
+						border-bottom: none;
+
+						&::before {
+							content: '—';
+							margin-right: 5px;
+						}
+					}
+				}
+			}
+
+			@media (min-width: $tablet) {
+				.lp-comments {
+					display: flex;
+					flex-wrap: wrap;
+				}
+
+				.lp-comment {
+					width: calc(50% - 15px);
+
+					&:nth-child(odd) {
+						margin-right: 30px;
+					}
+				}
+			}
+		}
+	}
+}
