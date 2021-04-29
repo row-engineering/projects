@@ -41,7 +41,7 @@ const data = {
 				storyLink: 'https://restofworld.org/2021/zanzibar-google-street-view-geoguessr/'
 			},
 			{
-				text: 'Can someone explain the language phenomenon of referring to a set of people as "uncles and aunties"? ',
+				text: 'Can someone explain the language phenomenon of referring to a set of people as "uncles and aunties"?',
 				source: 'Hacker News',
 				user: 'legerdemain',
 				hed: 'WhatsApp is at risk of losing its most loyal customers: Indian uncles and aunties',
