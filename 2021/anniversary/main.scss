@@ -6,6 +6,8 @@
 }
 
 .page {
+	--max-width: 1040px;
+
 	/*** COLOR PALETTE ***/
 	--bright: #{$bright-20};
 	--bright2: #{$bright-10};
@@ -84,7 +86,7 @@
 		flex-wrap: nowrap;
 		border-bottom: 2px solid var(--bright);
 		overflow-x: scroll;
-		z-index: 1;
+		z-index: 20;
 
 		li {
 			font-family: $monospace;
@@ -147,9 +149,6 @@
 
 		&__content {
 			padding: 0 20px;
-			margin-left: auto;
-			margin-right: auto;
-			max-width: 1200px;
 			max-height: 7000px;
 			overflow: hidden;
 			transition: max-height 500ms ease-in;
@@ -176,6 +175,28 @@
 			}
 		}
 
+		@media (min-width: $desktop) {
+			&__header {
+				&-wrapper {
+					max-width: var(--max-width);
+					margin-left: auto;
+					margin-right: auto;
+				}
+			}
+
+			&__content {
+				display: grid;
+				grid-template-columns: repeat(8, 1fr);
+
+				> * {
+					grid-column: 2 / span 6;
+					max-width: var(--max-width);
+					margin-left: auto;
+					margin-right: auto;
+				}
+			}
+		}
+
 		/*** EDITOR'S NOTE ***/
 		&#editors-note {
 			--bright2: #{$bright-50};
@@ -185,8 +206,53 @@
 				margin-left: auto;
 				margin-right: auto;
 
-				&:last-child {
-					margin-bottom: 0;
+				&:first-child {
+					font-size: 2rem;
+
+					span {
+						display: inline-block;
+						float: left;
+						font-size: 9rem;
+						line-height: 7.3rem;
+						min-width: 8.2rem;
+						font-weight: bold;
+						text-align: center;
+						margin: 4px 10px 0 0;
+						padding-top: 0.1em;
+						background: var(--bright);
+						color: var(--body);
+					}
+				}
+
+				&:not(:first-child) {
+					font-family: $gtsectra;
+				}
+			}
+
+			.pullquote {
+				margin-bottom: 20px;
+
+				p {
+					font-family: $gtsectra;
+					font-size: 2.8rem;
+				}
+			}
+
+			@media (min-width: $tablet) {
+				p:first-child {
+					font-size: 2.2rem;
+
+					span {
+						font-size: 9.7rem;
+						line-height: 8rem;
+						min-width: 9rem;
+					}
+				}
+			}
+
+			@media (min-width: $desktop) {
+				.pullquote p {
+					font-size: 4rem;
 				}
 			}
 		}
@@ -202,24 +268,33 @@
 				&__header-source {
 					display: none;
 				}
+
+				&__image {
+					margin-bottom: 20px;
+				}
 			}
 
 			@media (min-width: $tablet) {
-				.lp-quote__comment p {
-					font-size: 2.4rem;
-				}
-			}
-
-			@media (min-width: $desktop) {
 				.lp-quote {
-					width: calc(33.33% - 20px);
-					margin-right: 30px;
+					padding-bottom: 25px;
+					margin-bottom: 25px;
 
-					&:nth-child(3n + 3) {
-						margin-right: 0;
+					&__comment p {
+						font-size: 2.4rem;
 					}
 				}
 			}
+
+			// @media (min-width: $desktop) {
+			// 	.lp-quote {
+			// 		width: calc(33.33% - 20px);
+			// 		margin-right: 30px;
+
+			// 		&:nth-child(3n + 3) {
+			// 			margin-right: 0;
+			// 		}
+			// 	}
+			// }
 		}
 
 		/*** FROM THE COMMENTS ***/
@@ -316,10 +391,11 @@
 				flex-wrap: wrap;
 
 				.lp-quote {
-					width: calc(50% - 15px);
+					width: calc(50% - 13px);
+					margin-bottom: 25px;
 
 					&:nth-child(odd) {
-						margin-right: 30px;
+						margin-right: 25px;
 					}
 				}
 			}
