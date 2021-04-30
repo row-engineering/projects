@@ -4,13 +4,7 @@ window.Templates = {}
 
 Templates.editorsNote = `
   <section class="anniversary-section collapsed <% this.palette %>" id="editors-note" data-key="editorsNote">
-		<div class="anniversary-section__header">
-			<h2>Letter from the editor</h2>
-			<button class="anniversary-section__toggle meta">
-				<span>Expand</span>
-				<svg width="7" height="12" viewBox="0 0 7 12" xmlns="http://www.w3.org/2000/svg"><path d="M3.62164 0L0.734892 5L6.50839 5L3.62164 0ZM4.12164 12L4.12164 4.5L3.12164 4.5L3.12164 12L4.12164 12Z"/></svg>
-			</button>
-		</div>
+		<% template(Templates.sectionHeader, {title: 'Letter from the editor'}) %>
 		<div class="anniversary-section__content">
 			<%= for (var i = 0, l = this.paragraphs.length; i < l; i++) { %>
 				<p><% this.paragraphs[i] %></p>
@@ -23,13 +17,7 @@ Templates.editorsNote = `
 
 Templates.followUps = `
   <section class="anniversary-section collapsed <% this.palette %>" id="follow-ups" data-key="followUps">
-		<div class="anniversary-section__header">
-			<h2>Story follow-ups</h2>
-			<button class="anniversary-section__toggle meta">
-				<span>Expand</span>
-				<svg width="7" height="12" viewBox="0 0 7 12" xmlns="http://www.w3.org/2000/svg"><path d="M3.62164 0L0.734892 5L6.50839 5L3.62164 0ZM4.12164 12L4.12164 4.5L3.12164 4.5L3.12164 12L4.12164 12Z"/></svg>
-			</button>
-		</div>
+		<% template(Templates.sectionHeader, {title: 'Story follow-ups'}) %>
 		<div class="anniversary-section__content">
 			<% template(Templates.quoteCards, {items: this.items}) %>
 		</div>
@@ -40,13 +28,7 @@ Templates.followUps = `
 
 Templates.comments = `
   <section class="anniversary-section collapsed <% this.palette %>" id="comments" data-key="comments">
-		<div class="anniversary-section__header">
-			<h2>Never read the comments</h2>
-			<button class="anniversary-section__toggle meta">
-				<span>Expand</span>
-				<svg width="7" height="12" viewBox="0 0 7 12" xmlns="http://www.w3.org/2000/svg"><path d="M3.62164 0L0.734892 5L6.50839 5L3.62164 0ZM4.12164 12L4.12164 4.5L3.12164 4.5L3.12164 12L4.12164 12Z"/></svg>
-			</button>
-		</div>
+		<% template(Templates.sectionHeader, {title: 'Never read the comments'}) %>
 		<div class="anniversary-section__content">
 			<% template(Templates.quoteCards, {items: this.items}) %>
 		</div>
@@ -54,6 +36,18 @@ Templates.comments = `
 `
 
 /********************************* SHARED *********************************/
+
+Templates.sectionHeader = `
+<div class="anniversary-section__header">
+	<div class="anniversary-section__header-wrapper">
+		<h2><% this.title %></h2>
+		<button class="anniversary-section__toggle meta">
+			<span>Expand</span>
+			<svg width="7" height="12" viewBox="0 0 7 12" xmlns="http://www.w3.org/2000/svg"><path d="M3.62164 0L0.734892 5L6.50839 5L3.62164 0ZM4.12164 12L4.12164 4.5L3.12164 4.5L3.12164 12L4.12164 12Z"/></svg>
+		</button>
+	</div>
+</div>
+`
 
 Templates.quoteCards = `
 	<div class="lp-quotes">

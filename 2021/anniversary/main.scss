@@ -6,6 +6,8 @@
 }
 
 .page {
+	--max-width: 1040px;
+
 	/*** COLOR PALETTE ***/
 	--bright: #{$bright-20};
 	--bright2: #{$bright-10};
@@ -147,9 +149,6 @@
 
 		&__content {
 			padding: 0 20px;
-			margin-left: auto;
-			margin-right: auto;
-			max-width: 1200px;
 			max-height: 7000px;
 			overflow: hidden;
 			transition: max-height 500ms ease-in;
@@ -172,6 +171,28 @@
 				&__content {
 					max-height: 0;
 					transition: max-height 500ms ease-out;
+				}
+			}
+		}
+
+		@media (min-width: $desktop) {
+			&__header {
+				&-wrapper {
+					max-width: var(--max-width);
+					margin-left: auto;
+					margin-right: auto;
+				}
+			}
+
+			&__content {
+				display: grid;
+				grid-template-columns: repeat(8, 1fr);
+
+				> * {
+					grid-column: 2 / span 6;
+					max-width: var(--max-width);
+					margin-left: auto;
+					margin-right: auto;
 				}
 			}
 		}
@@ -210,16 +231,16 @@
 				}
 			}
 
-			@media (min-width: $desktop) {
-				.lp-quote {
-					width: calc(33.33% - 20px);
-					margin-right: 30px;
+			// @media (min-width: $desktop) {
+			// 	.lp-quote {
+			// 		width: calc(33.33% - 20px);
+			// 		margin-right: 30px;
 
-					&:nth-child(3n + 3) {
-						margin-right: 0;
-					}
-				}
-			}
+			// 		&:nth-child(3n + 3) {
+			// 			margin-right: 0;
+			// 		}
+			// 	}
+			// }
 		}
 
 		/*** FROM THE COMMENTS ***/
