@@ -6,8 +6,17 @@ Templates.editorsNote = `
   <section class="anniversary-section collapsed <% this.palette %>" id="editors-note" data-key="editorsNote">
 		<% template(Templates.sectionHeader, {title: 'Letter from the editor'}) %>
 		<div class="anniversary-section__content">
-			<%= for (var i = 0, l = this.paragraphs.length; i < l; i++) { %>
-				<p><% this.paragraphs[i] %></p>
+			<%= for (var i = 0, l = this.content.length; i < l; i++) { %>
+				<%= var block = this.content[i]; %>
+				<%= if (block.element === 'p') { %>
+					<p><% block.content %></p>
+				<%= } else if (block.element === 'pullquote') { %>
+					<figure class="pullquote">
+						<blockquote>
+							<p><% block.content %></p>
+						</blockquote>
+					</figure>
+				<%= } %>
 			<%= } %>
 		</div>
   </section>
@@ -54,6 +63,9 @@ Templates.quoteCards = `
 		<%= for (var i = 0, l = this.items.length; i < l; i++) { %>
 			<%= var item = this.items[i]; %>
 			<div class="lp-quote">
+				<%= if (item.image) { %>
+					<img class="lp-quote__image" src="<% item.image %>">
+				<%= } %>
 				<div class="lp-quote__header">
 					<span class="lp-quote__header-source" data-source="<% item.source2 %>"></span>
 					<span class="lp-quote__header-story">
