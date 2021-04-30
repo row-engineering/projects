@@ -116,7 +116,7 @@
 		}
 	}
 
-	/*** CONTENT ***/
+	/*** SECTIONS ***/
 	.anniversary-section {
 		background: var(--body);
 		margin-bottom: 0;
@@ -124,11 +124,17 @@
 		&__header {
 			color: white;
 			background: var(--bright2);
-			padding: 30px 20px 40px;
+			padding: 50px 20px 40px;
 
 			h2 {
 				@extend %period;
 				font-size: 6rem;
+				margin: 0;
+			}
+
+			h3 {
+				font-weight: normal;
+				margin: 25px 0 0;
 			}
 		}
 
@@ -137,6 +143,7 @@
 			background: var(--body);
 			height: 40px;
 			padding: 5px 10px;
+			margin-top: 20px;
 			cursor: pointer;
 
 			svg {
@@ -175,12 +182,25 @@
 			}
 		}
 
+		@media (min-width: $tablet) {
+			&__header {
+				h3 {
+					max-width: 70%;
+					margin-left: 0;
+				}
+			}
+		}
+
 		@media (min-width: $desktop) {
 			&__header {
 				&-wrapper {
 					max-width: var(--max-width);
 					margin-left: auto;
 					margin-right: auto;
+				}
+
+				h3 {
+					max-width: 50%;
 				}
 			}
 

@@ -4,7 +4,10 @@ window.Templates = {}
 
 Templates.editorsNote = `
   <section class="anniversary-section collapsed <% this.palette %>" id="editors-note" data-key="editorsNote">
-		<% template(Templates.sectionHeader, {title: 'Letter from the editor'}) %>
+		<% template(Templates.sectionHeader, {
+			title: 'Letter from the editor',
+			subtitle: 'Preserve and cherish that pale blue dot Sea of Tranquility hearts of the stars',
+		}) %>
 		<div class="anniversary-section__content">
 			<%= for (var i = 0, l = this.content.length; i < l; i++) { %>
 				<%= var block = this.content[i]; %>
@@ -26,7 +29,10 @@ Templates.editorsNote = `
 
 Templates.followUps = `
   <section class="anniversary-section collapsed <% this.palette %>" id="follow-ups" data-key="followUps">
-		<% template(Templates.sectionHeader, {title: 'Story follow-ups'}) %>
+		<% template(Templates.sectionHeader, {
+			title: 'Story follow-ups',
+			subtitle: 'Paroxysm of global death kindling the energy hidden in matter not a sunrise but a galaxyrise',
+		}) %>
 		<div class="anniversary-section__content">
 			<% template(Templates.quoteCards, {items: this.items}) %>
 		</div>
@@ -37,7 +43,10 @@ Templates.followUps = `
 
 Templates.comments = `
   <section class="anniversary-section collapsed <% this.palette %>" id="comments" data-key="comments">
-		<% template(Templates.sectionHeader, {title: 'Never read the comments'}) %>
+		<% template(Templates.sectionHeader, {
+			title: 'Never read the comments',
+			subtitle: 'Intelligent beings another world great turbulent clouds made in the interiors of collapsing stars the carbon in our apple pies',
+		}) %>
 		<div class="anniversary-section__content">
 			<% template(Templates.quoteCards, {items: this.items}) %>
 		</div>
@@ -50,6 +59,9 @@ Templates.sectionHeader = `
 <div class="anniversary-section__header">
 	<div class="anniversary-section__header-wrapper">
 		<h2><% this.title %></h2>
+		<%= if (this.subtitle) { %>
+			<h3><% this.subtitle %></h3>
+		<%= } %>
 		<button class="anniversary-section__toggle meta">
 			<span>Expand</span>
 			<svg width="7" height="12" viewBox="0 0 7 12" xmlns="http://www.w3.org/2000/svg"><path d="M3.62164 0L0.734892 5L6.50839 5L3.62164 0ZM4.12164 12L4.12164 4.5L3.12164 4.5L3.12164 12L4.12164 12Z"/></svg>
