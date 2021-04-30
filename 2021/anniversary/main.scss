@@ -1,3 +1,5 @@
+/* stylelint-disable declaration-no-important */
+
 @import '../../symlinked-styles/production/variables';
 
 %period::after {
@@ -472,3 +474,4 @@
 		}
 	}
 }
+/* stylelint-enable declaration-no-important */
