@@ -34,7 +34,7 @@ Templates.followUps = `
 			subtitle: 'Paroxysm of global death kindling the energy hidden in matter not a sunrise but a galaxyrise',
 		}) %>
 		<div class="anniversary-section__content">
-			<% template(Templates.quoteCards, {items: this.items}) %>
+			<% template(Templates.quoteCards, {items: this.items, elasticstack: false}) %>
 		</div>
   </section>
 `
@@ -48,7 +48,7 @@ Templates.comments = `
 			subtitle: 'Intelligent beings another world great turbulent clouds made in the interiors of collapsing stars the carbon in our apple pies',
 		}) %>
 		<div class="anniversary-section__content">
-			<% template(Templates.quoteCards, {items: this.items}) %>
+			<% template(Templates.quoteCards, {items: this.items, elasticstack: true}) %>
 		</div>
   </section>
 `
@@ -71,7 +71,8 @@ Templates.sectionHeader = `
 `
 
 Templates.quoteCards = `
-	<div class="lp-quotes">
+	<%= var elasticstack = this.elasticstack ? 'elasticstack' : ''; %>
+	<div class="lp-quotes <% elasticstack %>">
 		<%= for (var i = 0, l = this.items.length; i < l; i++) { %>
 			<%= var item = this.items[i]; %>
 			<div class="lp-quote">

@@ -3,6 +3,7 @@ import data from './data'
 import Templates from './templates'
 import '../../shared/utils/template'
 
+import ElastiStack from '../../vendor/elastistack/elastistack.row';
 import throttle from  '../../shared/utils/throttle'
 
 (function() {
@@ -19,6 +20,7 @@ import throttle from  '../../shared/utils/throttle'
 			// add subtitle to header
 
 			this.insertContent()
+			this.loadStackScripts()
 			this.addNavigation()
 			this.addListeners()
 		},
@@ -35,6 +37,27 @@ import throttle from  '../../shared/utils/throttle'
 			this.sections = document.querySelectorAll('.anniversary-section')
 			this.sectionCount = this.sections.length
 		},
+
+		loadStackScripts() {
+      ['draggabilly/draggabilly.pkgd.min.js', 'modernizr/modernizr.custom.js'].forEach(s => {
+        const script = document.createElement('script')
+        script.src = `/wp-content/projects/vendor/${s}`
+        script.onerror = () => console.log('A required script failed to load')
+        script.onload = () => LandingPage.initStacks()
+        document.body.insertAdjacentElement('beforeend', script)
+      })
+    },
+
+    initStacks() {
+      if (typeof Draggabilly !== 'undefined' && typeof Modernizr !== 'undefined') {
+        const opts = {
+          stackSize: 2,
+          itemsClassName: 'lp-quote'
+        }
+				const stacks = document.querySelectorAll('.elasticstack')
+				stacks.forEach(stack => new ElastiStack(stack, opts))
+      }
+    },
 
 		addNavigation() {
 			let navHTML = '<nav class="anniversary-navigation meta">'
