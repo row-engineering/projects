@@ -3,7 +3,7 @@ window.Templates = {}
 /********************************* EDITOR'S NOTE *********************************/
 
 Templates.editorsNote = `
-  <section class="anniversary-section collapsed <% this.palette %>" id="editors-note" data-key="editorsNote">
+  <section class="anniversary-section collapsed <% this.palette %> anniversary-section--editors-note" id="<% this.navigation.hash %>" data-key="editorsNote">
 		<% template(Templates.sectionHeader, {
 			title: 'Letter from the editor',
 			subtitle: 'Preserve and cherish that pale blue dot Sea of Tranquility hearts of the stars',
@@ -28,7 +28,7 @@ Templates.editorsNote = `
 /********************************* STORY FOLLOW-UPS *********************************/
 
 Templates.followUps = `
-  <section class="anniversary-section collapsed <% this.palette %>" id="follow-ups" data-key="followUps">
+  <section class="anniversary-section collapsed <% this.palette %> anniversary-section--follow-ups" id="<% this.navigation.hash %>" data-key="followUps">
 		<% template(Templates.sectionHeader, {
 			title: 'Story follow-ups',
 			subtitle: 'Paroxysm of global death kindling the energy hidden in matter not a sunrise but a galaxyrise',
@@ -39,10 +39,77 @@ Templates.followUps = `
   </section>
 `
 
+/********************************* WRITER SPOTLIGHTS *********************************/
+
+Templates.writerSpotlights = `
+  <section class="anniversary-section collapsed <% this.palette %> anniversary-section--writer-spotlights" id="<% this.navigation.hash %>" data-key="writerSpotlights">
+		<% template(Templates.sectionHeader, {
+			title: 'Writer spotlights',
+			subtitle: 'Extraordinary claims require extraordinary evidence a very small stage in a vast cosmic arena the carbon in our apple pies',
+		}) %>
+		<div class="anniversary-section__content">
+		</div>
+  </section>
+`
+
+/********************************* PHOTOGRAPHER SPOTLIGHTS *********************************/
+
+Templates.photogSpotlights = `
+  <section class="anniversary-section collapsed <% this.palette %> anniversary-section--photog-spotlights" id="<% this.navigation.hash %>" data-key="photogSpotlights">
+		<% template(Templates.sectionHeader, {
+			title: 'Photographer spotlights',
+			subtitle: 'Are creatures of the cosmos great turbulent clouds prime number at the edge of forever stirred by starlight stirred by starlight.',
+		}) %>
+		<div class="anniversary-section__content">
+		</div>
+  </section>
+`
+
+/********************************* BEHIND THE SCENES *********************************/
+
+Templates.behindTheScenes = `
+  <section class="anniversary-section collapsed <% this.palette %> anniversary-section--behind-the-scenes" id="<% this.navigation.hash %>" data-key="behindTheScenes">
+		<% template(Templates.sectionHeader, {
+			title: 'Behind the scenes',
+			subtitle: 'At the edge of forever prime number the carbon in our apple pies preserve and cherish that pale blue dot finite but unbounded',
+		}) %>
+		<div class="anniversary-section__content">
+		</div>
+  </section>
+`
+
+/********************************* NEWSLETTER SIGNUP *********************************/
+
+Templates.newsletterSignup = `
+  <section class="anniversary-section <% this.palette %> anniversary-section--in-your-inbox" data-key="newsletterSignup">
+		<div class="hp-nl hp-nl--bunny">
+			<figure class="hp-nl__preview-case loaded bounce">
+				<img width="345" height="840" src="/wp-content/themes/orbis/static-assets/media/phone-case-bunny.png" alt="Preview of newsletter on mobile device with protective case that looks like a bunny">
+			</figure>
+			<div class="hp-nl__copy">
+				<h2 class="hp-nl__headline">(Rest of) World in your inbox</h2>
+				<p class="hp-nl__dek">Be the first to read our latest stories, analysis, and trend-spotting on tech from every corner on earth. Sign up for our weekly newsletter today.</p>
+				<form class="newsletter-form form form--short  newsletter-form--confetti" action="https://gmail.us20.list-manage.com/subscribe/post?u=c76200c89df50977d8e39d720&amp;id=b91e039431" method="post">
+					<div class="newsletter-form__field form__field form__field--email">
+						<label for="email-hp">Email</label>
+						<input id="email-hp" name="email-hp" type="email" autocomplete="email" required="" onblur="if(this.value==''){this.style.background='transparent';}" onfocus="this.style.background='var(--body, white)'">
+						<span class="form__field__error"></span>
+					</div>
+					<div class="newsletter-form__submit form__submit">
+						<input class="form__submit__btn" type="submit" value="Sign Up">
+						<input name="b_c76200c89df50977d8e39d720_b91e039431" tabindex="-1" value="" aria-hidden="true" type="hidden">
+						<div class="newsletter-form__submit__success form__submit__success"></div>
+					</div>
+				</form>
+			</div>
+		</div>
+  </section>
+`
+
 /********************************* COMMENTS *********************************/
 
 Templates.comments = `
-  <section class="anniversary-section collapsed <% this.palette %>" id="comments" data-key="comments">
+  <section class="anniversary-section collapsed <% this.palette %> anniversary-section--comments" id="<% this.navigation.hash %>" data-key="comments">
 		<% template(Templates.sectionHeader, {
 			title: 'Never read the comments',
 			subtitle: 'Intelligent beings another world great turbulent clouds made in the interiors of collapsing stars the carbon in our apple pies',
