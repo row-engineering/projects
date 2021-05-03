@@ -22,6 +22,7 @@ import throttle from  '../../shared/utils/throttle'
 			this.insertContent()
 			this.loadStackScripts()
 			this.addNavigation()
+			this.initNewsletterSignup()
 			this.addListeners()
 		},
 
@@ -63,13 +64,31 @@ import throttle from  '../../shared/utils/throttle'
 			let navHTML = '<nav class="anniversary-navigation meta">'
 			for (const section in data) {
 				const navInfo = data[section].navigation
-				navHTML += `<li data-section="${navInfo.hash}"><a href="#${navInfo.hash}">${navInfo.text}</a></li>`
+				if (navInfo) {
+					navHTML += `<li data-section="${navInfo.hash}"><a href="#${navInfo.hash}">${navInfo.text}</a></li>`
+				}
 			}
 			navHTML += '</nav>'
 
 			this.container.insertAdjacentHTML('beforebegin', navHTML)
 
 			this.navigation = document.querySelector('.anniversary-navigation')
+		},
+
+		initNewsletterSignup() {
+			const signup = this.container.querySelector('.newsletter-form')
+			if (signup) {
+				if (NewsletterSignup) {
+					new NewsletterSignup(signup)
+				} else {
+					const interval = setInterval(() => {
+						if (NewsletterSignup) {
+							new NewsletterSignup(signup)
+							clearInterval(interval)
+						}
+					}, 300)
+				}
+			}
 		},
 
 		addListeners() {
@@ -115,8 +134,13 @@ import throttle from  '../../shared/utils/throttle'
 
 			if (section) {
 				const palette = data[section.dataset.key].palette
+				const currentNavItem = this.navigation.querySelector(`li[data-section="${section.id}"]`)
+				
 				this.navigation.className = `anniversary-navigation meta ${palette}`
-				this.navigation.querySelector(`li[data-section="${section.id}"]`).classList.add('active')
+
+				if (currentNavItem) {
+					currentNavItem.classList.add('active')
+				}
 			} else {
 				this.navigation.className = 'anniversary-navigation meta'
 			}

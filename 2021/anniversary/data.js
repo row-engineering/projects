@@ -4,7 +4,7 @@ const data = {
 			text: 'Editor\'s Note',
 			hash: 'editors-note'
 		},
-		palette: 'palette-60',
+		palette: 'palette-50',
 		content: [
 			{
 				element: 'p',
@@ -77,7 +77,7 @@ const data = {
 			text: 'Story follow-ups',
 			hash: 'follow-ups'
 		},
-		palette: 'palette-10',
+		palette: 'palette-60', 
 		items: [
 			{
 				text: 'On April 13th, the founder of the Facebook group we profiled in this piece passed away from Covid-19. He was just 40 years old. One source we spoke to said countries like Brazil will face a ‘national grief debt’ after the pandemic if more public outlets for mourning aren\'t made available.',
@@ -201,12 +201,26 @@ const data = {
 			},
 		],
 	},
+	writerSpotlights: {
+		navigation: {
+			text: 'Writer spotlights',
+			hash: 'writer-spotlights'
+		},
+		palette: 'palette-10',
+	},
+	photogSpotlights: {
+		navigation: {
+			text: 'Photographer spotlights',
+			hash: 'photog-spotlights'
+		},
+		palette: 'palette-20',
+	},
 	behindTheScenes: {
 		navigation: {
 			text: 'Behind the scenes',
 			hash: 'behind-the-scenes'
 		},
-		palette: 'palette-60',
+		palette: 'palette-50',
 		content: [
 			{
 				image: [],
@@ -244,6 +258,9 @@ const data = {
 				dive: []
 			},
 		]
+	},
+	newsletterSignup: {
+		palette: 'palette-60',
 	},
 	comments: {
 		navigation: {

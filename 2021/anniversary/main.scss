@@ -130,7 +130,7 @@
 
 			h2 {
 				@extend %period;
-				font-size: 6rem;
+				font-size: 5rem;
 				margin: 0;
 			}
 
@@ -220,8 +220,8 @@
 		}
 
 		/*** EDITOR'S NOTE ***/
-		&#editors-note {
-			--bright2: #{$bright-50};
+		&--editors-note {
+			--bright2: #{$bright-60};
 
 			p {
 				max-width: 600px;
@@ -280,8 +280,8 @@
 		}
 
 		/*** STORY FOLLOW-UPS ***/
-		&#follow-ups {
-			--bright2: #{$bright-20};
+		&--follow-ups {
+			--bright2: #{$bright-50};
 
 			.lp-quote {
 				padding-bottom: 20px;
@@ -319,8 +319,213 @@
 			// }
 		}
 
+		/*** WRITER SPOTLIGHTS ***/
+		&--writer-spotlights {
+			--bright2: #{$bright-20};
+		}
+
+		/*** PHOTOGRAPHER SPOTLIGHTS ***/
+		&--photog-spotlights {
+			--bright2: #{$bright-10};
+		}
+
+		/*** BEHIND THE SCENES ***/
+		&--behind-the-scenes {
+			--bright2: #{$bright-60};
+		}
+
+		/*** NEWSLETTER SIGNUP ***/
+		&--in-your-inbox {
+			--bright2: #{$bright-50};
+
+			background: var(--bright2);
+			padding: 0 20px;
+			margin: 0 auto;
+
+			.hp-nl {
+				width: 100%;
+				max-width: var(--max-width);
+				margin: 0 auto;
+
+				&__preview-case {
+					width: var(--max-width);
+					height: var(--max-width);
+					transform: translateY(-2rem);
+					margin: 0 auto;
+				}
+
+				&__headline {
+					font-size: 2.8rem;
+					text-align: left;
+					margin-bottom: 1.5rem;
+					line-height: 1.15;
+				}
+
+				&__dek {
+					font-family: $moderat;
+					font-weight: normal;
+					font-size: 1.8rem;
+					margin-bottom: 3rem;
+					line-height: 1.35;
+				}
+
+				&__copy {
+					margin: .5rem auto 0 auto;
+					padding-bottom: 4rem;
+					color: white;
+
+					.newsletter-form {
+						&__field {
+							.form__field__error {
+								color: white;
+							}
+						}
+
+						&__submit {
+							width: 144px;
+							height: 35px;
+
+							.form__submit__btn {
+								margin: 0;
+								width: 100%;
+								height: 100%;
+								background: white;
+								color: var(--bright);
+							}
+
+							.form__submit__success {
+								width: 300px;
+								color: white;
+							}
+						}
+					}
+				}
+
+				&--bunny {
+					.hp-nl__preview-case {
+						height: auto;
+						width: 45%;
+						margin: 0;
+					}
+				}
+			}
+
+			@media (min-width: $tablet) {
+				min-height: 410px;
+				position: relative;
+
+				.hp-nl {
+					display: flex;
+					position: absolute;
+					max-width: calc(100% - 2rem);
+					top: 50%;
+					left: calc(50% + 2rem);
+					overflow-x: hidden;
+					transform: translate(calc(-50% - 1rem), -50%);
+					flex-direction: row-reverse;
+					align-items: center;
+
+					&__preview-case {
+						position: relative;
+						left: 22.5%;
+						min-width: 480px;
+						height: 480px;
+						transform: translateY(0px);
+					}
+
+					&__headline {
+						font-size: 3.4rem;
+					}
+
+					&__dek {
+						font-size: 2rem;
+					}
+
+					&__copy {
+						position: relative;
+						width: 60vw;
+						min-width: 60vw;
+						transform: translateX(calc((60vw + 510px) - 100vw));
+						margin: 0 1rem 0 0;
+						padding: 0;
+						&__submit {
+							width: 237px;
+						}
+					}
+
+					&--bunny {
+						max-width: var(--max-width);
+						left: 50%;
+						overflow-x: initial;
+						transform: translate(-50%, -50%);
+						flex-direction: row;
+						justify-content: space-around;
+
+						.hp-nl__preview-case {
+							width: 26.5%;
+							min-width: initial;
+							max-width: 195px;
+							left: initial;
+							margin: 0;
+							height: auto;
+						}
+
+						.hp-nl__copy {
+							width: 60%;
+							min-width: initial;
+							transform: initial;
+							margin: 0;
+						}
+					}
+				}
+			}
+
+			@media (min-width: $desktop) {
+				min-height: 360px;
+				padding: 0 2rem;
+
+				.hp-nl {
+					left: 50%;
+					width: calc(100% - 4rem);
+					max-width: 1020px;
+					overflow-x: initial;
+					transform: translate(-50%, -50%);
+					justify-content: space-between;
+
+					&__preview-case {
+						left: initial;
+						min-width: initial;
+						width: 420px;
+						height: 420px;
+						margin: 0;
+					}
+
+					&__copy {
+						min-width: initial;
+						left: initial;
+						transform: translateX(0px);
+						width: calc((1020px - 25px) / 2);
+						margin-right: 1.25rem;
+					}
+
+					&--bunny {
+						width: 100%;
+						max-width: 1020px;
+						justify-content: center;
+
+						.hp-nl__preview-case {
+							width: 18%;
+							max-width: 185px;
+						}
+
+						.hp-nl__copy { margin-left: 8rem; }
+					}
+				}
+			}
+		}
+
 		/*** FROM THE COMMENTS ***/
-		&#comments {
+		&--comments {
 			--bright2: #{$bright-10};
 
 			background: var(--bright2);
