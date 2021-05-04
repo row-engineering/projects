@@ -8,7 +8,7 @@
  * Copyright 2014, Codrops
  * http://www.codrops.com
  */
-;( function( window ) {
+ ;( function( window ) {
 
 	'use strict';
 
@@ -122,16 +122,16 @@
 
 	Photostack.prototype._initEvents = function() {
 		var self = this,
-			beforeStep = classie.hasClass( this.el, 'photostack-start' ),
+			beforeStep = this.el.classList.contains( 'photostack-start' ),
 			open = function() {
 				var setTransition = function() { 
 					if( support.transitions ) {
-						classie.addClass( self.el, 'photostack-transition' ); 
+						self.el.classList.add( 'photostack-transition' ); 
 					}
 				}
 				if( beforeStep ) {
 					this.removeEventListener( 'click', open ); 
-					classie.removeClass( self.el, 'photostack-start' );
+					self.el.classList.remove( 'photostack-start' );
 					setTransition();
 				}
 				else {
@@ -202,23 +202,23 @@
 		this.isShuffling = true;
 
 		// if there is something behind..
-		if( classie.hasClass( this.currentItem, 'photostack-flip' ) ) {
+		if( this.currentItem.classList.contains( 'photostack-flip' ) ) {
 			this._removeItemPerspective();
-			classie.removeClass( this.navDots[ this.current ], 'flippable' );
+			this.navDots[ this.current ].classList.remove( 'flippable' );
 		}
 
-		classie.removeClass( this.navDots[ this.current ], 'current' );
-		classie.removeClass( this.currentItem, 'photostack-current' );
+		this.navDots[ this.current ].classList.remove( 'current' );
+		this.currentItem.classList.remove( 'photostack-current' );
 		
 		// change current
 		this.current = pos;
 		this.currentItem = this.items[ this.current ];
 		
-		classie.addClass( this.navDots[ this.current ], 'current' );
+		this.navDots[ this.current ].classList.add( 'current' );
 		// if there is something behind..
 		if( this.currentItem.querySelector( '.photostack-back' ) ) {
 			// nav dot gets class flippable
-			classie.addClass( this.navDots[ pos ], 'flippable' );
+			this.navDots[ pos ].classList.add( 'flippable' );
 		}
 
 		// shuffle a bit
@@ -232,7 +232,7 @@
 		// first item is open by default
 		if( this.openDefault ) {
 			// change transform-origin
-			classie.addClass( this.currentItem, 'photostack-flip' );
+			this.currentItem.classList.add( 'photostack-flip' );
 			this.openDefault = false;
 			this.isShuffling = false;
 		}
@@ -308,7 +308,7 @@
 								}
 								else {
 									// change transform-origin
-									classie.addClass( self.currentItem, 'photostack-flip' );
+									self.currentItem.classList.add( 'photostack-flip' );
 									// all done..
 									self.isShuffling = false;
 									if( typeof self.options.callback === 'function' ) {
@@ -326,7 +326,7 @@
 						if( self.currentItem.querySelector( '.photostack-back' ) ) {
 							self._addItemPerspective();
 						}
-						classie.addClass( self.currentItem, 'photostack-current' );
+						self.currentItem.classList.add( 'photostack-current' );
 					}
 					else {
 						item.style.WebkitTransform = 'translate(' + translation.x + 'px,' + translation.y + 'px) rotate(' + Math.floor( Math.random() * (maxrot - minrot + 1) + minrot ) + 'deg)';
@@ -388,16 +388,16 @@
 	}
 
 	Photostack.prototype._addItemPerspective = function() {
-		classie.addClass( this.el, 'photostack-perspective' );
+		this.el.classList.add( 'photostack-perspective' );
 	}
 
 	Photostack.prototype._removeItemPerspective = function() {
-		classie.removeClass( this.el, 'photostack-perspective' );
-		classie.removeClass( this.currentItem, 'photostack-flip' );
+		this.el.classList.remove( 'photostack-perspective' );
+		this.currentItem.classList.remove( 'photostack-flip' );
 	}
 
 	Photostack.prototype._rotateItem = function( callback ) {
-		if( classie.hasClass( this.el, 'photostack-perspective' ) && !this.isRotating && !this.isShuffling ) {
+		if( this.el.classList.contains( 'photostack-perspective' ) && !this.isRotating && !this.isShuffling ) {
 			this.isRotating = true;
 
 			var self = this, onEndTransitionFn = function() {
@@ -411,23 +411,23 @@
 				};
 
 			if( this.flipped ) {
-				classie.removeClass( this.navDots[ this.current ], 'flip' );
+				this.navDots[ this.current ].classList.remove( 'flip' );
 				if( support.preserve3d ) {
 					this.currentItem.style.WebkitTransform = 'translate(' + this.centerItem.x + 'px,' + this.centerItem.y + 'px) rotateY(0deg)';
 					this.currentItem.style.transform = 'translate(' + this.centerItem.x + 'px,' + this.centerItem.y + 'px) rotateY(0deg)';
 				}
 				else {
-					classie.removeClass( this.currentItem, 'photostack-showback' );
+					this.currentItem.classList.remove( 'photostack-showback' );
 				}
 			}
 			else {
-				classie.addClass( this.navDots[ this.current ], 'flip' );
+				this.navDots[ this.current ].classList.add( 'flip' );
 				if( support.preserve3d ) {
 					this.currentItem.style.WebkitTransform = 'translate(' + this.centerItem.x + 'px,' + this.centerItem.y + 'px) translate(' + this.sizes.item.width + 'px) rotateY(-179.9deg)';
 					this.currentItem.style.transform = 'translate(' + this.centerItem.x + 'px,' + this.centerItem.y + 'px) translate(' + this.sizes.item.width + 'px) rotateY(-179.9deg)';
 				}
 				else {
-					classie.addClass( this.currentItem, 'photostack-showback' );
+					this.currentItem.classList.add( 'photostack-showback' );
 				}
 			}
 
