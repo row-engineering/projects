@@ -5,6 +5,7 @@ window.Templates = {}
 Templates.editorsNote = `
   <section class="anniversary-section collapsed <% this.palette %> anniversary-section--editors-note" id="<% this.navigation.hash %>" data-key="editorsNote">
 		<% template(Templates.sectionHeader, {
+			expand: true,
 			title: 'Letter from the editor',
 			subtitle: 'Preserve and cherish that pale blue dot Sea of Tranquility hearts of the stars',
 		}) %>
@@ -30,6 +31,7 @@ Templates.editorsNote = `
 Templates.followUps = `
   <section class="anniversary-section collapsed <% this.palette %> anniversary-section--follow-ups" id="<% this.navigation.hash %>" data-key="followUps">
 		<% template(Templates.sectionHeader, {
+			expand: true,
 			title: 'Story follow-ups',
 			subtitle: 'Paroxysm of global death kindling the energy hidden in matter not a sunrise but a galaxyrise',
 		}) %>
@@ -44,6 +46,7 @@ Templates.followUps = `
 Templates.writerSpotlights = `
   <section class="anniversary-section collapsed <% this.palette %> anniversary-section--writer-spotlights" id="<% this.navigation.hash %>" data-key="writerSpotlights">
 		<% template(Templates.sectionHeader, {
+			exploreLink: 'https://restofworld.org/2020/meet-the-influencers-activists/',
 			title: 'Writer spotlights',
 			subtitle: 'Extraordinary claims require extraordinary evidence a very small stage in a vast cosmic arena the carbon in our apple pies',
 		}) %>
@@ -57,6 +60,7 @@ Templates.writerSpotlights = `
 Templates.photogSpotlights = `
   <section class="anniversary-section collapsed <% this.palette %> anniversary-section--photog-spotlights" id="<% this.navigation.hash %>" data-key="photogSpotlights">
 		<% template(Templates.sectionHeader, {
+			exploreLink: 'https://restofworld.org/2020/meet-the-influencers-activists/',
 			title: 'Photographer spotlights',
 			subtitle: 'Are creatures of the cosmos great turbulent clouds prime number at the edge of forever stirred by starlight stirred by starlight.',
 		}) %>
@@ -111,6 +115,7 @@ Templates.newsletterSignup = `
 Templates.comments = `
   <section class="anniversary-section collapsed <% this.palette %> anniversary-section--comments" id="<% this.navigation.hash %>" data-key="comments">
 		<% template(Templates.sectionHeader, {
+			expand: true,
 			title: 'Never read the comments',
 			subtitle: 'Intelligent beings another world great turbulent clouds made in the interiors of collapsing stars the carbon in our apple pies',
 		}) %>
@@ -129,12 +134,27 @@ Templates.sectionHeader = `
 		<%= if (this.subtitle) { %>
 			<h3><% this.subtitle %></h3>
 		<%= } %>
-		<button class="anniversary-section__toggle meta">
-			<span>Expand</span>
-			<svg width="7" height="12" viewBox="0 0 7 12" xmlns="http://www.w3.org/2000/svg"><path d="M3.62164 0L0.734892 5L6.50839 5L3.62164 0ZM4.12164 12L4.12164 4.5L3.12164 4.5L3.12164 12L4.12164 12Z"/></svg>
-		</button>
+		<%= if (this.expand) { %>
+			<% template(Templates.expandBtn) %>
+		<%= } else if (this.exploreLink) { %>
+			<% template(Templates.exploreBtn, {link: this.exploreLink}) %>
+		<%= } %>
 	</div>
 </div>
+`
+
+Templates.expandBtn = `
+<button class="anniversary-section__btn anniversary-section__btn--toggle meta">
+	<span>Expand</span>
+	<svg width="7" height="12" viewBox="0 0 7 12" xmlns="http://www.w3.org/2000/svg"><path d="M3.62164 0L0.734892 5L6.50839 5L3.62164 0ZM4.12164 12L4.12164 4.5L3.12164 4.5L3.12164 12L4.12164 12Z"/></svg>
+</button>
+`
+
+Templates.exploreBtn = `
+<a class="anniversary-section__btn anniversary-section__btn--explore meta" href="<% this.link %>">
+	<span>Explore</span>
+	<svg xmlns="http://www.w3.org/2000/svg" width="30" height="14" viewBox="0 0 30 14" fill="none"><path d="M29 0.999997L15.2154 13L0.999999 1"></path></svg>
+</a>
 `
 
 Templates.quoteCards = `

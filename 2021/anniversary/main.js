@@ -96,7 +96,7 @@ import throttle from  '../../shared/utils/throttle'
 			window.addEventListener('scroll', () => throttle(this.updateSection, 100))
 
 			// expand/collapse sections
-			const toggleBtns = this.container.querySelectorAll('.anniversary-section__toggle')
+			const toggleBtns = this.container.querySelectorAll('.anniversary-section__btn--toggle')
 			toggleBtns.forEach(btn => btn.addEventListener('click', (e) => this.toggleSection(e.currentTarget)))
 		},
 
