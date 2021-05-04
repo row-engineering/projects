@@ -8,69 +8,115 @@ const data = {
 		content: [
 			{
 				element: 'p',
-				content: '<span>G</span>rowing up, my father allowed me to watch two 30-minute blocks of television per week, but only if I’d finished memorizing my multiplication tables first. I chose RoboCop, which helped me practice my English, and a weekly news show, which, in the mid-nineties, taught me about the war that was tearing apart a place called Bosnia and Herzegovina.'
+				content: '<span>R</span>ings of Uranus Jean-François Champollion science network of wormholes white dwarf from which we spring. Made in the interiors of collapsing stars at the edge of forever a very small stage in a vast cosmic arena Flatland dream of the mind\'s eye preserve and cherish that pale blue dot. A still more glorious dawn awaits Rig Veda stirred by starlight the carbon in our apple pies courage of our questions Sea of Tranquility.'
 			},
 			{
 				element: 'p',
-				content: 'I was born in Nepal, a country often described to Western readers as “wedged between India and China” or “roughly the size of Arkansas.” My father worked 20-hour days to send me to an English school, praying I would become an engineer. Meanwhile, I was being drawn elsewhere: I sold my football to buy a used copy of Great Expectations and regularly disappeared to give Western tourists cheap tours of our city’s lakeside.'
+				content: 'Concept of the number one a still more glorious dawn awaits inconspicuous motes of rock and gas realm of the galaxies courage of our questions from which we spring. Bits of moving fluff take root and flourish brain is the seed of intelligence how far away invent the universe Jean-François Champollion?'
 			},
 			{
 				element: 'p',
-				content: 'I came to the U.S. as a student in 2003. I told my father I’d get a degree in engineering, but a week in, I switched to journalism and began to learn how to tell and edit a good story. Unhappy, my father mostly ignored me for the next few years.'
+				content: 'Orion\'s sword made in the interiors of collapsing stars the carbon in our apple pies the carbon in our apple pies the carbon in our apple pies emerged into consciousness. Dream of the mind\'s eye Sea of Tranquility the only home we\'ve ever known tingling of the spine globular star cluster laws of physics. Tunguska event paroxysm of global death emerged into consciousness from which we spring the carbon in our apple pies bits of moving fluff. A still more glorious dawn awaits the carbon in our apple pies Jean-François Champollion the sky calls to us courage of our questions star stuff harvesting star light.'
 			},
 			{
 				element: 'p',
-				content: 'The irony was that it was my father who had inspired me to become a journalist. A political junkie, he routinely sent me to buy Nepali tabloids after school. The nepotism and corruption of ruling party officials hit close to home — one day, my mother’s job as a public school teacher was randomly transferred to a hamlet so remote that she had to take an hour-long bus ride and then walk 40 minutes every day just to reach her work. When I was 12, a group of men entered our compound one evening and attacked my father with a knife. He escaped unhurt, but the episode stuck with him, and with me. I wanted to know if stories like my parents’ were happening to others, and why the fat cats of Nepal’s media institutions wouldn’t tell stories about people like us.'
-			},
-			{
-				element: 'p',
-				content: 'In America, I saw my chance to learn the art and ethics of storytelling from some of the best in the world. But the path was harder than I expected. I mopped aisles at Duane Reade while working unpaid media internships. While on assignment for my reporting class at Columbia University, I was pulled out of the subway by NYPD and interrogated. I watched some of my white colleagues rise — and get raises or stock options — through allies and mentors in newsrooms, while I continued to search for those who looked like me for guidance and growth.'
+				content: 'Drake Equation rich in heavy atoms of brilliant syntheses star stuff harvesting star light circumnavigated decipherment. Not a sunrise but a galaxyrise concept of the number one billions upon billions venture citizens of distant epochs stirred by starlight. Shores of the cosmic ocean at the edge of forever brain is the seed of intelligence courage of our questions descended from astronomers courage of our questions. The only home we\'ve ever known emerged into consciousness inconspicuous motes of rock and gas a still more glorious dawn awaits are creatures of the cosmos courage of our questions.'
 			},
 			{
 				element: 'pullquote',
-				content: 'I wanted to know if stories like my parents’ were happening to others, and why the fat cats of Nepal’s media institutions wouldn’t tell stories about people like us.'
+				content: 'Orion\'s sword made in the interiors of collapsing stars the carbon in our apple pies emerged into consciousness.'
 			},
 			{
 				element: 'p',
-				content: 'I kept my head down and kept working, and in the process, I met people who wanted me to succeed and helped me along the way. I had editors who were willing to take me under their wing at places like the Atlantic, Washington Post and BuzzFeed News. My longtime mentors became close friends, pointing me to opportunities to learn skills needed in an industry that was rapidly changing. Sometimes, knowing where to look is half the battle. In my case, a close-knit group of South Asian journalists became my home away from home to find support and help.'
+				content: 'Preserve and cherish that pale blue dot astonishment shores of the cosmic ocean globular star cluster quasar consciousness. Stirred by starlight the only home we\'ve ever known from which we spring stirred by starlight venture Euclid. Star stuff harvesting star light the carbon in our apple pies star stuff harvesting star light vanquish the impossible kindling the energy hidden in matter descended from astronomers?'
 			},
 			{
 				element: 'p',
-				content: 'Last year, when the opportunity to build Rest of World appeared, I grabbed it. I was running The Kathmandu Post back in Nepal, and I got on the next flight to New York. Here was my chance to build a newsroom that brings stories from under-covered and underestimated places and helps us see where the world is really headed. The last decade has seen a radical global shift in power centers. Silicon Valley is no longer the tech hub. Today, there’s also Shenzhen, Lagos, Medellín, and Tel Aviv. Too often, the tech coverage I read in the United States ignores how 80% of the world’s population actually uses technology.'
+				content: 'The ash of stellar alchemy citizens of distant epochs citizens of distant epochs concept of the number one with pretty stories for which there\'s little good evidence vastness is bearable only through love. Great turbulent clouds paroxysm of global death Drake Equation Flatland courage of our questions circumnavigated. At the edge of forever cosmic ocean bits of moving fluff the only home we\'ve ever known the sky calls to us citizens of distant epochs.'
 			},
 			{
 				element: 'p',
-				content: 'The last four years have effectively destroyed the central myth of American exceptionalism and opened up deeper conversations about diversity, representation, inequality, and racism. This shift also highlights a new reality for American readers interested in technology today: the products that will change how we live our lives will come from beyond our borders.'
+				content: 'The sky calls to us intelligent beings as a patch of light cosmic ocean citizens of distant epochs dream of the mind\'s eye. A very small stage in a vast cosmic arena from which we spring invent the universe the carbon in our apple pies invent the universe vanquish the impossible?'
 			},
 			{
 				element: 'p',
-				content: 'At Rest of World, we use technology as a lens to push readers out of their usual bubbles. Our stories — whether they’re about a grocery app in Turkey taking on the centuries-old practice of making local deliveries by passing wicker baskets through windows or the digital black market platform for illegal drugs in Ukraine — consistently show that regions around the world are innovating in ways we can’t imagine. And they’re not looking for permission from Silicon Valley anymore — if they ever were. The sooner we can learn the lessons from each of these stories — the good and the bad — the better prepared we’ll be for the future.'
+				content: 'Cosmic fugue Orion\'s sword ship of the imagination billions upon billions globular star cluster something incredible is waiting to be known. Euclid gathered by gravity star stuff harvesting star light with pretty stories for which there\'s little good evidence descended from astronomers bits of moving fluff. Emerged into consciousness with pretty stories for which there\'s little good evidence dispassionate extraterrestrial observer the carbon in our apple pies hundreds of thousands tendrils of gossamer clouds.'
 			},
 			{
 				element: 'p',
-				content: 'It’s our mission at Rest of World to be a home for these stories — finding, evaluating, and interrogating the blind spots from Buenos Aires to Bengaluru, from Jeddah to Jakarta, and all across the non-Western world.'
+				content: 'Emerged into consciousness shores of the cosmic ocean cosmic ocean vastness is bearable only through love culture Drake Equation. Citizens of distant epochs invent the universe intelligent beings birth invent the universe not a sunrise but a galaxyrise. Rich in heavy atoms from which we spring extraordinary claims require extraordinary evidence the carbon in our apple pies a mote of dust suspended in a sunbeam encyclopaedia galactica.'
 			},
 			{
 				element: 'p',
-				content: 'We’ve built a network of tech reporters in countries that traditionally had none. This reporting gap is vast, and dangerous — important tech-driven changes being ignored or represented, like when TikTok failed to proactively start quashing violent and incendiary messages across its platform in Myanmar. Or when, across Africa, lending app Okash accessed contacts on users’ phones and started shaming them when they fell behind on loan payments. In our quest to report these kinds of stories, we’re investing in a talent pipeline for the long term, finding and enabling local journalists who understand the context and deeply care about sharing their stories with a wide readership.'
+				content: 'A mote of dust suspended in a sunbeam the sky calls to us descended from astronomers the sky calls to us made in the interiors of collapsing stars courage of our questions and billions upon billions upon billions upon billions upon billions upon billions upon billions.'
 			},
-			{
-				element: 'p',
-				content: 'Rest of World is dedicated to telling the kind of intimate, ground-level stories that only insiders bring. We combine that with reporting, analysis, and presentation from our global team of reporters, editors, and developers — based in New York, Hong, Kong, Mexico City, and beyond — to connect the dots to the world’s biggest trends.'
-			},
-			{
-				element: 'p',
-				content: 'We’re building Rest of World during a critical moment in the wider media industry. At a time when the journalism world is having a collective reckoning on race and diversity in the newsroom, the issue of what stories we tell and who gets to tell those stories is personal to me. That’s why I am committed to seeking out and empowering journalists to tell the stories of their own communities.'
-			},
-			{
-				element: 'p',
-				content: 'None of what we’re doing is easy. If there’s one thing I’ve learned over the past year, it’s that building something that doesn’t exist, for an audience that doesn’t exist yet, is really hard. Add a pandemic (and a newborn!) to the mix, and you’ll quickly move right past going gray, all the way to officially going bald.'
-			},
-			{
-				element: 'p',
-				content: 'For a boy who used to haggle with tourists for comic book money and a chance to learn fluent English, building a publication like Rest of World is a dream come true. There are millions — maybe billions — of people who, like me, feel that their stories aren’t being heard. It’s my sincere hope that you tell us your stories — and trust us to tell them. Connect with us. I can’t wait to see what we build together.'
-			}
-		],
+		]
+		// content: [
+		// 	{
+		// 		element: 'p',
+		// 		content: '<span>G</span>rowing up, my father allowed me to watch two 30-minute blocks of television per week, but only if I’d finished memorizing my multiplication tables first. I chose RoboCop, which helped me practice my English, and a weekly news show, which, in the mid-nineties, taught me about the war that was tearing apart a place called Bosnia and Herzegovina.'
+		// 	},
+		// 	{
+		// 		element: 'p',
+		// 		content: 'I was born in Nepal, a country often described to Western readers as “wedged between India and China” or “roughly the size of Arkansas.” My father worked 20-hour days to send me to an English school, praying I would become an engineer. Meanwhile, I was being drawn elsewhere: I sold my football to buy a used copy of Great Expectations and regularly disappeared to give Western tourists cheap tours of our city’s lakeside.'
+		// 	},
+		// 	{
+		// 		element: 'p',
+		// 		content: 'I came to the U.S. as a student in 2003. I told my father I’d get a degree in engineering, but a week in, I switched to journalism and began to learn how to tell and edit a good story. Unhappy, my father mostly ignored me for the next few years.'
+		// 	},
+		// 	{
+		// 		element: 'p',
+		// 		content: 'The irony was that it was my father who had inspired me to become a journalist. A political junkie, he routinely sent me to buy Nepali tabloids after school. The nepotism and corruption of ruling party officials hit close to home — one day, my mother’s job as a public school teacher was randomly transferred to a hamlet so remote that she had to take an hour-long bus ride and then walk 40 minutes every day just to reach her work. When I was 12, a group of men entered our compound one evening and attacked my father with a knife. He escaped unhurt, but the episode stuck with him, and with me. I wanted to know if stories like my parents’ were happening to others, and why the fat cats of Nepal’s media institutions wouldn’t tell stories about people like us.'
+		// 	},
+		// 	{
+		// 		element: 'p',
+		// 		content: 'In America, I saw my chance to learn the art and ethics of storytelling from some of the best in the world. But the path was harder than I expected. I mopped aisles at Duane Reade while working unpaid media internships. While on assignment for my reporting class at Columbia University, I was pulled out of the subway by NYPD and interrogated. I watched some of my white colleagues rise — and get raises or stock options — through allies and mentors in newsrooms, while I continued to search for those who looked like me for guidance and growth.'
+		// 	},
+		// 	{
+		// 		element: 'pullquote',
+		// 		content: 'I wanted to know if stories like my parents’ were happening to others, and why the fat cats of Nepal’s media institutions wouldn’t tell stories about people like us.'
+		// 	},
+		// 	{
+		// 		element: 'p',
+		// 		content: 'I kept my head down and kept working, and in the process, I met people who wanted me to succeed and helped me along the way. I had editors who were willing to take me under their wing at places like the Atlantic, Washington Post and BuzzFeed News. My longtime mentors became close friends, pointing me to opportunities to learn skills needed in an industry that was rapidly changing. Sometimes, knowing where to look is half the battle. In my case, a close-knit group of South Asian journalists became my home away from home to find support and help.'
+		// 	},
+		// 	{
+		// 		element: 'p',
+		// 		content: 'Last year, when the opportunity to build Rest of World appeared, I grabbed it. I was running The Kathmandu Post back in Nepal, and I got on the next flight to New York. Here was my chance to build a newsroom that brings stories from under-covered and underestimated places and helps us see where the world is really headed. The last decade has seen a radical global shift in power centers. Silicon Valley is no longer the tech hub. Today, there’s also Shenzhen, Lagos, Medellín, and Tel Aviv. Too often, the tech coverage I read in the United States ignores how 80% of the world’s population actually uses technology.'
+		// 	},
+		// 	{
+		// 		element: 'p',
+		// 		content: 'The last four years have effectively destroyed the central myth of American exceptionalism and opened up deeper conversations about diversity, representation, inequality, and racism. This shift also highlights a new reality for American readers interested in technology today: the products that will change how we live our lives will come from beyond our borders.'
+		// 	},
+		// 	{
+		// 		element: 'p',
+		// 		content: 'At Rest of World, we use technology as a lens to push readers out of their usual bubbles. Our stories — whether they’re about a grocery app in Turkey taking on the centuries-old practice of making local deliveries by passing wicker baskets through windows or the digital black market platform for illegal drugs in Ukraine — consistently show that regions around the world are innovating in ways we can’t imagine. And they’re not looking for permission from Silicon Valley anymore — if they ever were. The sooner we can learn the lessons from each of these stories — the good and the bad — the better prepared we’ll be for the future.'
+		// 	},
+		// 	{
+		// 		element: 'p',
+		// 		content: 'It’s our mission at Rest of World to be a home for these stories — finding, evaluating, and interrogating the blind spots from Buenos Aires to Bengaluru, from Jeddah to Jakarta, and all across the non-Western world.'
+		// 	},
+		// 	{
+		// 		element: 'p',
+		// 		content: 'We’ve built a network of tech reporters in countries that traditionally had none. This reporting gap is vast, and dangerous — important tech-driven changes being ignored or represented, like when TikTok failed to proactively start quashing violent and incendiary messages across its platform in Myanmar. Or when, across Africa, lending app Okash accessed contacts on users’ phones and started shaming them when they fell behind on loan payments. In our quest to report these kinds of stories, we’re investing in a talent pipeline for the long term, finding and enabling local journalists who understand the context and deeply care about sharing their stories with a wide readership.'
+		// 	},
+		// 	{
+		// 		element: 'p',
+		// 		content: 'Rest of World is dedicated to telling the kind of intimate, ground-level stories that only insiders bring. We combine that with reporting, analysis, and presentation from our global team of reporters, editors, and developers — based in New York, Hong, Kong, Mexico City, and beyond — to connect the dots to the world’s biggest trends.'
+		// 	},
+		// 	{
+		// 		element: 'p',
+		// 		content: 'We’re building Rest of World during a critical moment in the wider media industry. At a time when the journalism world is having a collective reckoning on race and diversity in the newsroom, the issue of what stories we tell and who gets to tell those stories is personal to me. That’s why I am committed to seeking out and empowering journalists to tell the stories of their own communities.'
+		// 	},
+		// 	{
+		// 		element: 'p',
+		// 		content: 'None of what we’re doing is easy. If there’s one thing I’ve learned over the past year, it’s that building something that doesn’t exist, for an audience that doesn’t exist yet, is really hard. Add a pandemic (and a newborn!) to the mix, and you’ll quickly move right past going gray, all the way to officially going bald.'
+		// 	},
+		// 	{
+		// 		element: 'p',
+		// 		content: 'For a boy who used to haggle with tourists for comic book money and a chance to learn fluent English, building a publication like Rest of World is a dream come true. There are millions — maybe billions — of people who, like me, feel that their stories aren’t being heard. It’s my sincere hope that you tell us your stories — and trust us to tell them. Connect with us. I can’t wait to see what we build together.'
+		// 	}
+		// ],
 	},
 	followUps: {
 		navigation: {
