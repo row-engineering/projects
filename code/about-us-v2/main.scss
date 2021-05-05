@@ -1,0 +1,173 @@
+@import '../../symlinked-styles/production/variables';
+
+// https://css-tricks.com/inclusively-hidden/
+#page-556 {
+	margin-bottom: 0;
+
+	.page-heading:not(:focus):not(:active) {
+		clip: rect(0 0 0 0);
+		clip-path: inset(50%);
+		height: 1px;
+		overflow: hidden;
+		position: absolute;
+		white-space: nowrap;
+		width: 1px;
+	}
+
+	.page-content {
+
+		p {
+			margin: 0;
+			max-width: 680px;
+		}
+
+		* + p {
+			margin-top: 20px;
+		}
+
+		.team {
+			width: 100%;
+			max-width: 100%;
+			display: grid;
+    	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+			align-items: start;
+    	gap: 25px;
+		}
+
+		.person {
+			.name { margin: 0; }
+
+			.title,
+			.city,
+			.contact {
+				display: block;
+				margin-top: 5px;
+			}
+
+			.title {
+				line-height: 1.1;
+				margin-bottom: 2px;
+			}
+
+			.city {
+				font-size: 1.2rem;
+				line-height: 1.5;
+				letter-spacing: 0;
+			}
+
+			.contact {
+				margin-top: -3px;
+				&-btn svg { fill: $ash; }
+			}
+		}
+
+		@media (min-width: $tablet) {
+			.team {
+				grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+			}
+		}
+
+		@media (min-width: $desktop) {
+			margin-top: initial;
+			width: 100%;
+			max-width: 1320px;
+			margin-left: auto;
+			margin-right: auto;
+			display: grid;
+			grid-column-gap: 25px;
+			grid-template-columns: repeat(8, 1fr);
+			grid-template-rows: auto;
+			align-items: start;
+			grid-template-areas:
+				"nav nav . p1 p1 p1 p1 p1"
+				"nav nav . p2 p2 p2 p2 p2"
+				"nav nav . p3 p3 p3 p3 p3"
+				"hr hr hr hr hr hr hr hr"
+				"tContainer tContainer . team1 team1 team1 team1 team1"
+				". . . tHed tHed tHed tHed tHed"
+				". . . team2 team2 team2 team2 team2";
+
+			.about-nav {
+				grid-area: nav;
+				margin: 0;
+
+				.visible-hed {
+					font-size: 42px;
+					font-weight: 900;
+					line-height: 1;
+					margin: 0;
+					padding-bottom: 40px;
+					border-bottom: 2px solid var(--bright);
+				}
+
+				.about-links {
+					text-align: left;
+					font-weight: 900;
+					padding-top: 40px;
+
+					.menu__item {
+						font-size: 2rem;
+						line-height: 1;
+						margin: 15px 0 0 0;
+
+						a {
+							border-bottom: initial;
+						}
+					}
+				}
+			}
+
+			p:nth-of-type(1) {
+				margin: 0;
+				grid-area: p1;
+			}
+			p:nth-of-type(2) {
+				grid-area: p2;
+			}
+			p:nth-of-type(3) {
+				grid-area: p3;
+			}
+			p:nth-of-type(4) {
+				grid-area: p4;
+			}
+
+			hr {
+				grid-area: hr;
+				width: 100%;
+				max-width: 100%;
+				margin: 65px 0;
+			}
+
+			.team-container {
+				grid-area: tContainer;
+
+				h3 {
+					margin: 0;
+					font-size: 28px;
+				}
+
+				p {
+					margin-top: 10px;
+				}
+			}
+
+			.team-hed {
+				grid-area: tHed;
+				margin: 40px 0;
+				font-weight: normal;
+				text-transform: uppercase;
+				letter-spacing: .05em;
+			}
+
+			.team {
+				&:nth-of-type(2) {
+					grid-area: team1;
+				}
+
+				&:nth-of-type(3) {
+					grid-area: team2;
+				}
+			}
+		}
+	}
+}
