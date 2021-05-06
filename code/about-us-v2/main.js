@@ -106,11 +106,12 @@
 		createNav() {
 			if (this.content) {
 				this.content.insertAdjacentHTML('afterbegin', '<nav class="about-nav"></nav>')
+				const headingText = document.querySelector('h1').innerText
 				const menu = document.querySelector('#menu-about-pages')
 				const nav = document.querySelector('.about-nav')
 				nav && nav.insertAdjacentHTML(
 					'afterbegin',
-					'<h3 class="visible-hed" aria-hidden="true">About us</h3>'
+					`<h3 class="visible-hed" aria-hidden="true">${headingText}</h3>`
 				)
 				nav && menu && nav.insertAdjacentElement('beforeend', menu)
 			}

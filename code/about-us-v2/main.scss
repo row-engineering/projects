@@ -1,9 +1,9 @@
 @import '../../symlinked-styles/production/variables';
 
-// https://css-tricks.com/inclusively-hidden/
 #page-556 {
 	margin-bottom: 0;
 
+	// https://css-tricks.com/inclusively-hidden/
 	.page-heading:not(:focus):not(:active) {
 		clip: rect(0 0 0 0);
 		clip-path: inset(50%);
