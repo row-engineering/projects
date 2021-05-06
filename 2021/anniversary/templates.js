@@ -44,7 +44,7 @@ Templates.followUps = `
 /********************************* WRITER SPOTLIGHTS *********************************/
 
 Templates.writerSpotlights = `
-  <section class="anniversary-section collapsed <% this.palette %> anniversary-section--writer-spotlights" id="<% this.navigation.hash %>" data-key="writerSpotlights">
+  <section class="anniversary-section <% this.palette %> anniversary-section--writer-spotlights" id="<% this.navigation.hash %>" data-key="writerSpotlights">
 		<% template(Templates.sectionHeader, {
 			exploreLink: 'https://restofworld.org/2020/meet-the-influencers-activists/',
 			title: 'Writer spotlights',
@@ -58,7 +58,7 @@ Templates.writerSpotlights = `
 /********************************* PHOTOGRAPHER SPOTLIGHTS *********************************/
 
 Templates.photogSpotlights = `
-  <section class="anniversary-section collapsed <% this.palette %> anniversary-section--photog-spotlights" id="<% this.navigation.hash %>" data-key="photogSpotlights">
+  <section class="anniversary-section <% this.palette %> anniversary-section--photog-spotlights" id="<% this.navigation.hash %>" data-key="photogSpotlights">
 		<% template(Templates.sectionHeader, {
 			exploreLink: 'https://restofworld.org/2020/meet-the-influencers-activists/',
 			title: 'Photographer spotlights',
@@ -72,14 +72,37 @@ Templates.photogSpotlights = `
 /********************************* BEHIND THE SCENES *********************************/
 
 Templates.behindTheScenes = `
-  <section class="anniversary-section collapsed <% this.palette %> anniversary-section--behind-the-scenes" id="<% this.navigation.hash %>" data-key="behindTheScenes">
+  <section class="anniversary-section <% this.palette %> anniversary-section--behind-the-scenes" id="<% this.navigation.hash %>" data-key="behindTheScenes">
 		<% template(Templates.sectionHeader, {
 			title: 'Behind the scenes',
 			subtitle: 'At the edge of forever prime number the carbon in our apple pies preserve and cherish that pale blue dot finite but unbounded',
 		}) %>
 		<div class="anniversary-section__content">
+			<div id="photostack-1" class="photostack">
+				<div class="photostack-inner">
+					<%= for (var i = 0, l = this.images.length; i < l; i++) { %>
+						<% template(Templates.btsImage, this.images[i]) %>
+					<%= } %>
+				</div>
+			</div>
 		</div>
   </section>
+`
+
+Templates.btsImage = `
+<%= var dummy = !this.link; %>
+<figure <% dummy ? "data-dummy" : "" %>>
+	<a href="<% dummy ? "#" : this.link %>" class="photostack-img">
+		<img 
+			src="<% this.image.src %>"
+			srcset="<% this.image.srcset %>"
+			sizes="(min-width: 1440px) 700px, (min-width: 768px) 60vw, calc(100vw - 80px)"
+		/>
+	</a>
+	<figcaption>
+		<span class="photostack-title"><% dummy ? "" : this.caption %></span>
+	</figcaption>
+</figure>
 `
 
 /********************************* NEWSLETTER SIGNUP *********************************/
@@ -128,7 +151,7 @@ Templates.comments = `
 /********************************* SHARED *********************************/
 
 Templates.sectionHeader = `
-<div class="anniversary-section__header">
+<header class="anniversary-section__header">
 	<div class="anniversary-section__header-wrapper">
 		<h2><% this.title %></h2>
 		<%= if (this.subtitle) { %>
@@ -140,7 +163,7 @@ Templates.sectionHeader = `
 			<% template(Templates.exploreBtn, {link: this.exploreLink}) %>
 		<%= } %>
 	</div>
-</div>
+</header>
 `
 
 Templates.expandBtn = `

@@ -259,42 +259,202 @@ const data = {
 			hash: 'behind-the-scenes'
 		},
 		palette: 'palette-50',
-		content: [
+		images: [
 			{
-				image: [],
-				photog: 'Tomas Ayuso',
-				website: 'https://www.tomasayuso.com/',
-				storyLink: '',
-				dip: 'Capturing the moments of humanity in the migrant caravans',
-				dive: [
-					'I have been covering the immigration beat for a while now. Still, when I learned that around 8,000 Hondurans were forming a caravan earlier this year, it blew me away. When you have these movements, it’s easy to focus on the mass — the vast humanity in motion. But with my work, I try to find the moments that happened in between without losing the story: thousands of Hondurans walking, hitchhiking on the back of pickup trucks that look like they’re out of Mad Max, and doing anything they can to get to the United States.',
-					'Being Honduran myself, I’m culturally fluent. I know that they’re not leaving because they hate Honduras, but because Honduras has failed them. I want to capture this mixture of feelings in my photos: hope, anger, and camaraderie. Every single human emotion is on display. Through these expressions, you have a mosaic of what it feels like to be a Honduran right now.',
-					'For this story in particular, we were focusing on the technology that people use. I was at the starting point of the caravan in San Pedro Sula. A lot of people still had their phones and were live-streaming, video chatting, and communicating through their recruitment group chats. That’s something I had never seen before — the real time-ness of it all.',
-					'In truth, we were documenting the documentarians themselves. They were creating these artifacts of history, and they were often the only photographers on the scene. In my photos, I tried to reflect the value that cellphones have for migrants as a lifeline. Their phones end up being their most valuable asset — not just for planning, but also because it’s where they have pictures from the past. I would often be chatting with someone and they would pull up pictures of better times; when they didn’t have lacerations on their feet. Maybe it’s too romantic of a thing to say, but the technology is a physical manifestation of nostalgia in their hands.'
-				]
-			},
-			{
-				image: [],
+				image: {
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_Z6L_2562-768x432.jpg',
+					srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_Z6L_2562-400x266.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_Z6L_2562-600x399.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_Z6L_2562-1000x665.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_Z6L_2562-1600x1065.jpg 1600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_Z6L_2562-2800x1863.jpg 2800w'
+				},
 				photog: 'Tanya Habjouqa',
 				website: 'http://tanyahabjouqa.com/',
-				storyLink: 'https://restofworld.org/2021/inside-israels-lucrative-and-secretive-cybersurveillance-talent-pipeline/',
-				dip: 'Surveilling the surveillance state in Israel and Palestine',
-				dive: [
-					'I’m a dual national: half American, half Jordanian. I went to high school in Jordan during the Gulf War. Just from the geographic proximity, I started hearing competing narratives of what was actually happening. I was fascinated by how key elements of conflicts in the Middle East were being framed — especially in regard to Palestine.',
-					'I worked in traditional journalism for a while and was dissatisfied by the requests and depth of the assignments. I decided to take a more multidisciplinary, creative approach to telling stories: working collaboratively and having the people whose story I was telling actually have a voice within the narrative.',
-					'That’s what excited me so much about this story — getting to the heart of the issue of weaponry and surveillance technology, where the Israeli army and tech companies have a captive population to try their products on before selling them abroad.',
-					'It was intimidating as hell, because what needed to be visualized is not easily accessible. I ended up traveling down Route 443, a slash of road that goes right through the West Bank. There are cameras everywhere. As we drove, I would get out and photograph these giant robotic eyes that follow you as you move.',
-					'In the West Bank and the Old City of East Jerusalem, I experienced these weird wedges of Palestinian existence that I would never enter and witness otherwise. I almost acted as an extension of the surveillance system. I tried to capture this vastness of the occupation. It often is not human. It’s structural and bureaucratic — these forms of oppression through technology that you often cannot see or touch. There is a specific psychology to not knowing when you’re being watched. That inner fear almost regulates you more than the actual borders of your occupation.'
-				]
+				link: 'https://restofworld.org/2021/inside-israels-lucrative-and-secretive-cybersurveillance-talent-pipeline/',
+				caption: 'Surveilling the surveillance state in Israel and Palestine',
 			},
 			{
-				image: [],
+				image: {
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_25-768x432.jpg',
+					srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_25-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_25-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_25-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_25-1600x1067.jpg 1600w'
+				},
 				photog: 'Nicole Tung',
 				website: 'http://www.nicoletung.com/',
-				storyLink: '',
-				dip: '',
-				dive: []
+				link: 'https://restofworld.org/2020/turkey-getir-grocery-delivery/',
+				caption: 'Finding the images behind the screens in Istanbul',
 			},
+			{
+				image: {
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-25-768x432.jpg',
+					srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-25-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-25-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-25-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-25-1600x1067.jpg 1600w'
+				},
+				photog: 'Emile Ducke',
+				website: 'https://emileducke.de/',
+				link: 'https://restofworld.org/2021/fighting-brain-drain-and-creeping-authoritarianism-in-russia/',
+				caption: 'Inside a Russian tech-topia, one robot delivery at a time',
+			},
+			{
+				image: {
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_16-768x432.jpg',
+					srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_16-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_16-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_16-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_16-1600x1067.jpg 1600w'
+				},
+				photog: 'Saiyna Bashir',
+				website: 'http://www.saiynabashirphoto.com/',
+				link: 'https://restofworld.org/2020/the-hills-are-alive/',
+				caption: 'How to shoot a tech story about the lack of technology in remote Pakistan',
+			},
+			{
+				image: {
+					src: 'https://source.unsplash.com/random/1600x900',
+					srcset: ''
+				},
+				photog: 'Tomas Ayuso',
+				website: 'https://www.tomasayuso.com/',
+				link: 'https://restofworld.org/',
+				caption: 'Capturing the moments of humanity in the migrant caravans',
+			},
+			// TO DO: if using dummy images, adjust srcset and sizes for low-res images
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_6719-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_6719-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_6719-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_6719-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_6719-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_7774-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_7774-400x267.jpg 400w,https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_7774-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_7774-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_7774-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_39-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_39-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_39-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_39-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_38-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_38-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_38-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_38-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_09-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_09-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_09-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_09-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics17_-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics17_-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics17_-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics17_-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics17_-1600x1068.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics16_-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics16_-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics16_-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics16_-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics16_-1600x1068.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-41-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-41-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-41-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-41-scaled-1000x666-1.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-41-scaled-1600x1066-1.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-03-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-03-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-03-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-03-scaled-1000x666.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-03-scaled-1600x1066.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_07-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_07-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_07-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_07-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_07-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_338-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_338-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_338-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_338-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_338-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_91-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_91-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_91-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_91-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_91-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_6719-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_6719-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_6719-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_6719-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_6719-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_7774-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_7774-400x267.jpg 400w,https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_7774-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_7774-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_7774-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_39-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_39-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_39-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_39-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_38-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_38-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_38-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_38-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_09-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_09-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_09-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_09-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics17_-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics17_-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics17_-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics17_-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics17_-1600x1068.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics16_-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics16_-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics16_-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics16_-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics16_-1600x1068.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-41-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-41-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-41-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-41-scaled-1000x666-1.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-41-scaled-1600x1066-1.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-03-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-03-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-03-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-03-scaled-1000x666.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-03-scaled-1600x1066.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_07-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_07-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_07-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_07-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_07-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_338-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_338-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_338-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_338-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_338-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_91-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_91-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_91-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_91-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_91-1600x1067.jpg 1600w'
+			// 	},
+			// },
 		]
 	},
 	newsletterSignup: {
