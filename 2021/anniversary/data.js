@@ -1,8 +1,8 @@
 const data = {
 	editorsNote: {
 		navigation: {
-			text: 'Editor\'s Note',
-			hash: 'editors-note'
+			text: 'Letter from the editor',
+			hash: 'letter-from-the-editor'
 		},
 		palette: 'palette-50',
 		content: [
@@ -120,13 +120,13 @@ const data = {
 	},
 	followUps: {
 		navigation: {
-			text: 'Story follow-ups',
-			hash: 'follow-ups'
+			text: 'Then what?',
+			hash: 'what-happened-next'
 		},
-		palette: 'palette-60', 
+		palette: 'palette-60',
 		items: [
 			{
-				text: 'On April 13th, the founder of the Facebook group we profiled in this piece passed away from Covid-19. He was just 40 years old. One source we spoke to said countries like Brazil will face a ‘national grief debt’ after the pandemic if more public outlets for mourning aren\'t made available.',
+				text: 'On April 13, the founder of the Facebook group we profiled in this piece passed away from Covid-19. He was just 40 years old. One source we spoke to said countries like Brazil will face a ‘national grief debt’ after the pandemic, if more public outlets for mourning aren’t made available.',
 				source: 'Andrew Deck',
 				source2: 'Staff Reporter',
 				hed: 'Facebook’s underground obituary pages',
@@ -137,7 +137,7 @@ const data = {
 				}
 			},
 			{
-				text: 'Our reporting pushed Facebook to remove several pages in this Spanish health disinformation network, but others have since reemerged. The group\'s persistence shows the limits of Facebook\'s often reactive, whack-a-mole approach to combating disinformation.',
+				text: 'Our reporting pushed Facebook to remove several pages in this Spanish health disinformation network, but others have since reemerged. The group’s persistence shows the limits of Facebook’s often reactive, whack-a-mole approach to combating disinformation.',
 				source: 'Vittoria Elliott',
 				source2: 'Staff Reporter',
 				hed: 'How vaccine misinformation spreads on Facebook in Spanish',
@@ -148,7 +148,7 @@ const data = {
 				}
 			},
 			{
-				text: 'The food delivery industry in China has only continued growing since we worked on this story, and it\'s now running into trouble with the government. Last month, regulators announced they were opening an antitrust investigation into the delivery giant Meituan, one of companies we reported on.',
+				text: 'The food delivery industry in China has only continued growing since we worked on this story, and it’s now running into trouble with the government. Last month, regulators announced they were opening an antitrust investigation into the delivery giant Meituan, one of the companies we reported on.',
 				source: 'Louise Matsakis',
 				source2: 'Senior Editor',
 				hed: 'The cutthroat war to dominate China’s grocery delivery industry',
@@ -159,7 +159,7 @@ const data = {
 				}
 			},
 			{
-				text: '“I’ve wanted a tiny car ever since I read Lavender Au’s charming account of how these not-quite-golf carts are taking over China. Since her story ran, they have been having a moment, and have continued to outsell Tesla. Lavender was right: the future of electric is much bigger than Tesla.',
+				text: 'I’ve wanted a tiny car ever since I read Lavender Au’s charming account of how these not-quite-golf carts are taking over China. Since her story ran, they have been having a moment, and have continued to outsell Tesla. Lavender was right: the future of electric is much bigger than Tesla.',
 				source: 'Jessica Loudis',
 				source2: 'Features Editor',
 				hed: 'The road to electric is filled with tiny cars',
@@ -170,7 +170,7 @@ const data = {
 				}
 			},
 			{
-				text: 'In March, Coupang went public. Its $100 billion valuation reflects the company\'s stellar growth, but the cost of that success has been borne by its drivers and warehouse workers. Since our story, several other employees and contractors have died, allegedly from overwork.',
+				text: 'In March, Coupang went public. Its $100 billion valuation reflects the company’s stellar growth, but the cost of that success has been borne by its drivers and warehouse workers. Since our story, several other employees and contractors have died, allegedly from overwork.',
 				source: 'Peter Guest',
 				source2: 'Enterprise Editor',
 				hed: 'The cost of convenience',
@@ -181,7 +181,7 @@ const data = {
 				}
 			},
 			{
-				text: 'Facebook’s new strategy for handling misinformation in Myanmar represented a rare victory for the country\'s digital rights community. But what has happened since — a coup, killings, internet blackouts —  is a reminder that guns remain more powerful tools than hashtags.',
+				text: 'Facebook’s new strategy for handling misinformation in Myanmar represented a rare victory for the country’s digital rights community. But what has happened since — a coup, killings, internet blackouts — is a reminder that guns remain more powerful tools than hashtags.',
 				source: 'Peter Guest',
 				source2: 'Enterprise Editor',
 				hed: 'Facebook’s experimental hate-speech policy seems to be working',
@@ -192,7 +192,7 @@ const data = {
 				}
 			},
 			{
-				text: 'When I met Muharram Muhammad\'ali in Tokyo last summer, he was just coming to terms with being an activist. In Xinjiang, his relatives were disappearing into Chinese concentration camps, and he knew that silence wouldn\'t get them released. He and other Uyghurs have since become digital sleuths and activists, forcing a genocide into the public eye.',
+				text: 'When I met Muharram Muhammad\'ali in Tokyo last summer, he was just coming to terms with being an activist. In Xinjiang, his relatives were disappearing into Chinese concentration camps, and he knew that silence wouldn’t get them released. He and other Uyghurs have since become digital sleuths and prominent activists, forcing a genocide into the public eye.',
 				source: 'Peter Guest',
 				source2: 'Enterprise Editor',
 				hed: 'How Uyghurs in exile are fighting back against China',
@@ -203,7 +203,7 @@ const data = {
 				}
 			},
 			{
-				text: 'Despite early endorsements from nationalist politicians, the Indian Twitter alternative Koo has yet to find mainstream success. But it can\'t be written off yet, and the company is still in talks with investors to raise new funds to expand its reach.',
+				text: 'Despite early endorsements from nationalist politicians, the Indian Twitter alternative Koo has yet to find mainstream success. But it can’t be written off yet, and the company is still in talks with investors to raise new funds to expand its reach.',
 				source: 'Nilesh Christopher',
 				source2: 'Staff Reporter',
 				hed: 'How Koo became India’s Hindu nationalist-approved Twitter alternative',
@@ -214,7 +214,7 @@ const data = {
 				}
 			},
 			{
-				text: 'Just two months after this story was published, a Kuwaiti woman was killed by a man she had previously reported for attempted murder. Afterward, the influencers behind the Lan Asket campaign launched the hashtag ‘I am the next victim’ to raise awareness about gender-based violence in the country.',
+				text: 'Just two months after this story was published, a Kuwaiti woman was killed by a man she had previously reported for attempted murder. Afterward, the influencers behind the Lan Asket campaign launched the hashtag #انا_الضحية_القادمة ‘I am the next victim,’ to raise awareness about gender-based violence in the region.',
 				source: 'Meaghan Tobin',
 				source2: 'Staff Reporter',
 				hed: 'Social media influencers in the Gulf are breaking their silence',
@@ -225,7 +225,7 @@ const data = {
 				}
 			},
 			{
-				text: 'After a wave of anti-government protests in Iran in the fall, Instagram became particularly bleak and censorship was rampant. But many people began turning to a more compelling platform: Clubhouse. The audio-only app has become a place where ordinary Iranians can engage in open political discourse.',
+				text: 'After a wave of anti-government protests in Iran in the fall, Instagram became particularly bleak, and censorship was rampant. But many people began turning to a more compelling platform: Clubhouse. The audio-only app has become a place where ordinary Iranians can engage in open political discourse.',
 				source: 'Mehr Nadeem',
 				source2: 'Contributing Writer',
 				hed: 'Selfies and Sharia police',
@@ -247,7 +247,7 @@ const data = {
 				}
 			},
 			{
-				text: 'It was a joy to work with Meher and Chadni to highlight the diversity of women\'s experiences with ridesharing apps in India. Seeing the whole package come together with photos by Saumya was incredible. It was truly a team effort.',
+				text: 'It was a joy to work with Meher and Chadni to highlight the diversity of women’s experiences with ride-sharing apps in India. Seeing the whole package come together with photos by Saumya was incredible. It was truly a team effort.',
 				source: 'Devi Lockwood',
 				source2: 'Ideas Editor',
 				hed: 'For Indian women, rideshare apps are a lifeline',
@@ -258,7 +258,7 @@ const data = {
 				}
 			},
 			{
-				text: 'This interview with entrepreneur Kunal Shah’s kicked off a conversation about India’s \'missing middle class\' and how consumption is concentrated among the top 25 million families. Not many founders talk frankly about these limitations, and it was refreshing to speak with someone who would say that out loud.',
+				text: 'This interview with entrepreneur Kunal Shah kicked off a conversation about India’s ‘missing middle class’ and how consumption is concentrated among the top 25 million families. Not many founders talk frankly about these limitations, and it was refreshing to speak with someone who would say that out loud.',
 				source: 'Nilesh Christopher',
 				source2: 'Staff Reporter',
 				hed: 'India, according to Kunal Shah',
@@ -269,7 +269,7 @@ const data = {
 				}
 			},
 			{
-				text: 'No one in the actual house would talk to us for this story, so we spent months interviewing anyone we could. In the end, we uncovered a story about the revolutionary appeal of cryptocurrency, and why it often perpetuates the same power dynamics that its proponents hope to supplant.',
+				text: 'No one in the actual house would talk to us for this story, so we spent months interviewing anyone we could. In the end, we uncovered a story about the revolutionary appeal of cryptocurrency and why it often perpetuates the same power dynamics that its proponents hope to supplant.',
 				source: 'Leo Schwartz',
 				source2: 'Contributing Writer',
 				hed: 'Rise and fall of the house of Bitcoin',
@@ -281,26 +281,177 @@ const data = {
 			},
 		],
 	},
+	// newsletterSignup: {
+	// 	palette: 'palette-60',
+	// },
 	writerSpotlights: {
 		navigation: {
-			text: 'Writer spotlights',
+			text: 'We love writers',
 			hash: 'writer-spotlights'
 		},
 		palette: 'palette-10',
 	},
 	photogSpotlights: {
 		navigation: {
-			text: 'Photographer spotlights',
-			hash: 'photog-spotlights'
+			text: 'And photographers, too',
+			hash: 'photographer-spotlights'
 		},
 		palette: 'palette-20',
 	},
-	behindTheScenes: {
-		navigation: {
-			text: 'Behind the scenes',
-			hash: 'behind-the-scenes'
-		},
+	newsletterSignup2: {
 		palette: 'palette-50',
+	},
+	comments: {
+		navigation: {
+			text: 'Never read the comments',
+			hash: 'comments'
+		},
+		palette: 'palette-60',
+		items: [
+			{
+				text: 'Well that game was a stupid idea.',
+				source: 'Edwin Davies',
+				source2: 'Facebook',
+				hed: 'Zanzibar’s project to put itself on Google Street View has angered a legion of European video game streamers',
+				storyLink: 'https://restofworld.org/2021/zanzibar-google-street-view-geoguessr/',
+				commentLink: 'https://www.facebook.com/readrestofworld/posts/304947984375010',
+			},
+			{
+				text: 'Can someone explain the language phenomenon of referring to a set of people as "uncles and aunties"?',
+				source: 'legerdemain',
+				source2: 'Hacker News',
+				hed: 'WhatsApp is at risk of losing its most loyal customers: Indian uncles and aunties',
+				storyLink: 'https://restofworld.org/2021/whatsapp-risks-losing-its-loyal-customers/',
+				commentLink: 'https://news.ycombinator.com/item?id=25847251',
+			},
+			{
+				text: '8200-alumni, can confirm lol.',
+				source: 'high_byte',
+				source2: 'Hacker News',
+				hed: 'Inside Israel’s lucrative — and secretive —cybersurveillance industry',
+				storyLink: 'https://restofworld.org/2021/inside-israels-lucrative-and-secretive-cybersurveillance-talent-pipeline/',
+				commentLink: 'https://news.ycombinator.com/item?id=26398767',
+			},
+			{
+				text: 'What\'s the hack to get something like this in the US?',
+				source: 'xrd',
+				source2: 'Hacker News',
+				hed: 'The road to electric is filled with tiny cars',
+				storyLink: 'https://restofworld.org/2021/tesla-vs-tiny-cars/',
+				commentLink: 'https://news.ycombinator.com/item?id=26232760',
+			},
+			{
+				text: 'Just a text message? Psh. In China some microlenders will accept nude pictures as collateral – & release them publicly if you don\'t pay.',
+				source: 'gojomo',
+				source2: 'Hacker News',
+				hed: 'This lending app publicly shames you when you’re late on loan payment',
+				storyLink: 'https://restofworld.org/2020/okash-microlending-public-shaming/',
+				commentLink: 'https://news.ycombinator.com/item?id=24395363',
+			},
+			{
+				text: 'We still do this in Portugal, there is even a common expression for it "Dá-me/Dás-me um toque", which literally means touch me.',
+				source: 'pjmlp',
+				source2: 'Hacker News',
+				hed: 'Don’t pick up! The rise and fall of a massive industry based on missed calls',
+				storyLink: 'https://restofworld.org/2021/the-rise-and-fall-of-missed-calls-in-india/',
+				commentLink: 'https://news.ycombinator.com/item?id=26814748',
+			},
+			{
+				text: 'In Italy it’s a “squillino”, a little ring.',
+				source: 'oyg',
+				source2: 'Hacker News',
+				hed: 'Don’t pick up! The rise and fall of a massive industry based on missed calls',
+				storyLink: 'https://restofworld.org/2021/the-rise-and-fall-of-missed-calls-in-india/',
+				commentLink: 'https://news.ycombinator.com/item?id=26814748',
+			},
+			{
+				text: 'This was a thing in Nigeria in the early 2000s too. We called it flashing.',
+				source: 'jibolash',
+				source2: 'Hacker News',
+				hed: 'Don’t pick up! The rise and fall of a massive industry based on missed calls',
+				storyLink: 'https://restofworld.org/2021/the-rise-and-fall-of-missed-calls-in-india/',
+				commentLink: 'https://news.ycombinator.com/item?id=26814748',
+			},
+			{
+				text: 'Fellow bangladeshi here. [...] I will say, having operated these facebook based businesses, it is literally the worst and I can\'t wait for something else to take its place.',
+				source: 'fardeem',
+				source2: 'Hacker News',
+				hed: 'Want to buy a parrot? Please login via Facebook.',
+				storyLink: 'https://restofworld.org/2020/bangladesh-economy-runs-on-facebook/',
+				commentLink: 'https://news.ycombinator.com/item?id=23914982',
+			},
+			{
+				text: 'what am I supposed to do with this information?!',
+				source: 'behnamoh',
+				source2: 'Hacker News',
+				hed: 'Want to buy a parrot? Please login via Facebook.',
+				storyLink: 'https://restofworld.org/2020/bangladesh-economy-runs-on-facebook/',
+				commentLink: 'https://news.ycombinator.com/item?id=23914982',
+			},
+			{
+				text: 'This should be illegal. Now I’m in a bad mood',
+				source: 'hellbannedguy',
+				source2: 'Hacker News',
+				hed: 'Loans that hijack your phone are coming to India',
+				storyLink: 'https://restofworld.org/2021/loans-that-hijack-your-phone-are-coming-to-india/',
+				commentLink: 'https://news.ycombinator.com/item?id=26499862',
+			},
+			{
+				text: 'Foucault\'s nightmare, realized.',
+				source: 'nigbrowl',
+				source2: 'Hacker News',
+				hed: 'Loans that hijack your phone are coming to India',
+				storyLink: 'https://restofworld.org/2021/loans-that-hijack-your-phone-are-coming-to-india/',
+				commentLink: 'https://news.ycombinator.com/item?id=26499862',
+			},
+			{
+				text: 'Counterpoint: this is a brilliant way to reduce risks and offer honest customers lower rates.',
+				source: 'valuearb',
+				source2: 'Hacker News',
+				hed: 'Loans that hijack your phone are coming to India',
+				storyLink: 'https://restofworld.org/2021/loans-that-hijack-your-phone-are-coming-to-india/',
+				commentLink: 'https://news.ycombinator.com/item?id=26499862',
+			},
+			{
+				text: 'Does it really matter if your death sentence is read over a video call or a phone call or in a room?',
+				source: 'microcolonel',
+				source2: 'Hacker News',
+				hed: 'Death decreed over Zoom',
+				storyLink: 'https://restofworld.org/2020/death-decreed-over-zoom/',
+				commentLink: 'https://news.ycombinator.com/item?id=24565439',
+			},
+			{
+				text: 'Zoom this, zoom that. Is zoom paying journalists to name drop their product everywhere?',
+				source: 'ydnaclementine',
+				source2: 'Hacker News',
+				hed: 'Death decreed over Zoom',
+				storyLink: 'https://restofworld.org/2020/death-decreed-over-zoom/',
+				commentLink: 'https://news.ycombinator.com/item?id=24565439',
+			},
+			{
+				text: 'For once, something that \'kpop fans\' did wasn\'t being deemed negative or foolish.',
+				source: '@sakura_tuanct',
+				source2: 'Twitter',
+				hed: 'How K-pop fans mobilized globally to change Twitter’s policy',
+				storyLink: 'https://restofworld.org/2020/kpop-jonghyun-twitter-policy/',
+				commentLink: 'https://twitter.com/textfiles/status/1262775499576815617',
+			},
+			{
+				text: 'Leave Afrika alone.',
+				source: '@PitOshMkenya',
+				source2: 'Twitter',
+				hed: 'Tanzania’s president was a digital rights tyrant. His death offers a brief window for change',
+				storyLink: 'https://restofworld.org/2021/magufulis-death-offers-a-window-for-digital-change/',
+				commentLink: 'https://twitter.com/PitOshMkenya/status/1381937353846034440 ',
+			}
+		],
+	},
+	behindTheShot: {
+		navigation: {
+			text: 'Behind the shot',
+			hash: 'behind-the-shot'
+		},
+		palette: 'palette-10',
 		images: [
 			{
 				image: {
@@ -504,154 +655,6 @@ const data = {
 			// },
 		]
 	},
-	newsletterSignup: {
-		palette: 'palette-60',
-	},
-	comments: {
-		navigation: {
-			text: 'Never read the comments',
-			hash: 'comments'
-		},
-		palette: 'palette-20',
-		items: [
-			{
-				text: 'Well that game was a stupid idea.',
-				source: 'Edwin Davies',
-				source2: 'Facebook',
-				hed: 'Zanzibar’s project to put itself on Google Street View has angered a legion of European video game streamers',
-				storyLink: 'https://restofworld.org/2021/zanzibar-google-street-view-geoguessr/',
-				commentLink: 'https://www.facebook.com/readrestofworld/posts/304947984375010',
-			},
-			{
-				text: 'Can someone explain the language phenomenon of referring to a set of people as "uncles and aunties"?',
-				source: 'legerdemain',
-				source2: 'Hacker News',
-				hed: 'WhatsApp is at risk of losing its most loyal customers: Indian uncles and aunties',
-				storyLink: 'https://restofworld.org/2021/whatsapp-risks-losing-its-loyal-customers/',
-				commentLink: 'https://news.ycombinator.com/item?id=25847251',
-			},
-			{
-				text: '8200-alumni, can confirm lol.',
-				source: 'high_byte',
-				source2: 'Hacker News',
-				hed: 'Inside Israel’s lucrative — and secretive —cybersurveillance industry',
-				storyLink: 'https://restofworld.org/2021/inside-israels-lucrative-and-secretive-cybersurveillance-talent-pipeline/',
-				commentLink: 'https://news.ycombinator.com/item?id=26398767',
-			},
-			{
-				text: 'What\'s the hack to get something like this in the US?',
-				source: 'xrd',
-				source2: 'Hacker News',
-				hed: 'The road to electric is filled with tiny cars',
-				storyLink: 'https://restofworld.org/2021/tesla-vs-tiny-cars/',
-				commentLink: 'https://news.ycombinator.com/item?id=26232760',
-			},
-			{
-				text: 'Just a text message? Psh. In China some microlenders will accept nude pictures as collateral – & release them publicly if you don\'t pay.',
-				source: 'gojomo',
-				source2: 'Hacker News',
-				hed: 'This lending app publicly shames you when you’re late on loan payment',
-				storyLink: 'https://restofworld.org/2020/okash-microlending-public-shaming/',
-				commentLink: 'https://news.ycombinator.com/item?id=24395363',
-			},
-			{
-				text: 'We still do this in Portugal, there is even a common expression for it "Dá-me/Dás-me um toque", which literally means touch me.',
-				source: 'pjmlp',
-				source2: 'Hacker News',
-				hed: 'Don’t pick up! The rise and fall of a massive industry based on missed calls',
-				storyLink: 'https://restofworld.org/2021/the-rise-and-fall-of-missed-calls-in-india/',
-				commentLink: 'https://news.ycombinator.com/item?id=26814748',
-			},
-			{
-				text: 'In Italy it’s a “squillino”, a little ring.',
-				source: 'oyg',
-				source2: 'Hacker News',
-				hed: 'Don’t pick up! The rise and fall of a massive industry based on missed calls',
-				storyLink: 'https://restofworld.org/2021/the-rise-and-fall-of-missed-calls-in-india/',
-				commentLink: 'https://news.ycombinator.com/item?id=26814748',
-			},
-			{
-				text: 'This was a thing in Nigeria in the early 2000s too. We called it flashing.',
-				source: 'jibolash',
-				source2: 'Hacker News',
-				hed: 'Don’t pick up! The rise and fall of a massive industry based on missed calls',
-				storyLink: 'https://restofworld.org/2021/the-rise-and-fall-of-missed-calls-in-india/',
-				commentLink: 'https://news.ycombinator.com/item?id=26814748',
-			},
-			{
-				text: 'Fellow bangladeshi here. [...] I will say, having operated these facebook based businesses, it is literally the worst and I can\'t wait for something else to take its place.',
-				source: 'fardeem',
-				source2: 'Hacker News',
-				hed: 'Want to buy a parrot? Please login via Facebook.',
-				storyLink: 'https://restofworld.org/2020/bangladesh-economy-runs-on-facebook/',
-				commentLink: 'https://news.ycombinator.com/item?id=23914982',
-			},
-			{
-				text: 'what am I supposed to do with this information?!',
-				source: 'behnamoh',
-				source2: 'Hacker News',
-				hed: 'Want to buy a parrot? Please login via Facebook.',
-				storyLink: 'https://restofworld.org/2020/bangladesh-economy-runs-on-facebook/',
-				commentLink: 'https://news.ycombinator.com/item?id=23914982',
-			},
-			{
-				text: 'This should be illegal. Now I’m in a bad mood',
-				source: 'hellbannedguy',
-				source2: 'Hacker News',
-				hed: 'Loans that hijack your phone are coming to India',
-				storyLink: 'https://restofworld.org/2021/loans-that-hijack-your-phone-are-coming-to-india/',
-				commentLink: 'https://news.ycombinator.com/item?id=26499862',
-			},
-			{
-				text: 'Foucault\'s nightmare, realized.',
-				source: 'nigbrowl',
-				source2: 'Hacker News',
-				hed: 'Loans that hijack your phone are coming to India',
-				storyLink: 'https://restofworld.org/2021/loans-that-hijack-your-phone-are-coming-to-india/',
-				commentLink: 'https://news.ycombinator.com/item?id=26499862',
-			},
-			{
-				text: 'Counterpoint: this is a brilliant way to reduce risks and offer honest customers lower rates.',
-				source: 'valuearb',
-				source2: 'Hacker News',
-				hed: 'Loans that hijack your phone are coming to India',
-				storyLink: 'https://restofworld.org/2021/loans-that-hijack-your-phone-are-coming-to-india/',
-				commentLink: 'https://news.ycombinator.com/item?id=26499862',
-			},
-			{
-				text: 'Does it really matter if your death sentence is read over a video call or a phone call or in a room?',
-				source: 'microcolonel',
-				source2: 'Hacker News',
-				hed: 'Death decreed over Zoom',
-				storyLink: 'https://restofworld.org/2020/death-decreed-over-zoom/',
-				commentLink: 'https://news.ycombinator.com/item?id=24565439',
-			},
-			{
-				text: 'Zoom this, zoom that. Is zoom paying journalists to name drop their product everywhere?',
-				source: 'ydnaclementine',
-				source2: 'Hacker News',
-				hed: 'Death decreed over Zoom',
-				storyLink: 'https://restofworld.org/2020/death-decreed-over-zoom/',
-				commentLink: 'https://news.ycombinator.com/item?id=24565439',
-			},
-			{
-				text: 'For once, something that \'kpop fans\' did wasn\'t being deemed negative or foolish.',
-				source: '@sakura_tuanct',
-				source2: 'Twitter',
-				hed: 'How K-pop fans mobilized globally to change Twitter’s policy',
-				storyLink: 'https://restofworld.org/2020/kpop-jonghyun-twitter-policy/',
-				commentLink: 'https://twitter.com/textfiles/status/1262775499576815617',
-			},
-			{
-				text: 'Leave Afrika alone.',
-				source: '@PitOshMkenya',
-				source2: 'Twitter',
-				hed: 'Tanzania’s president was a digital rights tyrant. His death offers a brief window for change',
-				storyLink: 'https://restofworld.org/2021/magufulis-death-offers-a-window-for-digital-change/',
-				commentLink: 'https://twitter.com/PitOshMkenya/status/1381937353846034440 ',
-			}
-		],
-	}
 }
 
 export default data

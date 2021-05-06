@@ -3,9 +3,28 @@
 @import '../../symlinked-styles/production/variables';
 @import '../../vendor/scatteredpolaroids/scatteredpolaroids';
 
-%period::after {
-	content: '.';
-	color: var(--bright);
+%punctuate {
+	&::after {
+		color: var(--bright);
+	}
+}
+
+%period,
+.period {
+	@extend %punctuate;
+	&::after { content: '.'; }
+}
+
+%question,
+.question {
+	@extend %punctuate;
+	&::after { content: '?'; }
+}
+
+%ellipsis,
+.ellipsis {
+	@extend %punctuate;
+	&::after { content: '...'; }
 }
 
 .page {
@@ -23,12 +42,13 @@
 	}
 
 	.main {
-		padding: 0 0 40px 0;
+		padding: 0;
 		margin-top: 0;
 	}
 
 	.page--blue-sky {
 		padding-top: 0;
+		margin-bottom: 0;
 	}
 
 	.page-content {
@@ -38,6 +58,10 @@
 		> * {
 			max-width: none;
 		}
+	}
+
+	.footer {
+		background-color: var(--bright2);
 	}
 
 	/*** HEADER ***/
@@ -130,7 +154,6 @@
 			padding: 50px 20px 40px;
 
 			h2 {
-				@extend %period;
 				font-size: 5rem;
 				margin: 0;
 			}
@@ -350,202 +373,9 @@
 			--bright2: #{$bright-10};
 		}
 
-		/*** BEHIND THE SCENES ***/
-		&--behind-the-scenes {
-			--bright2: #{$bright-60};
-
-			background: var(--bright2);
-
-			.anniversary-section__content {
-				padding: 0 0 40px;
-			}
-
-			.photostack {
-				width: 100%;
-				height: auto;
-				padding: 0 20px;
-				margin: 0;
-
-				&-inner {
-					height: calc(75vw + 20px);
-				}
-
-				&-img {
-					position: relative;
-					width: 100%;
-					height: 0;
-					padding-bottom: 75%;
-
-					img {
-						position: absolute;
-						height: 100%;
-						object-fit: cover;
-					}
-				}
-
-				&-dots {
-					display: none;
-				}
-
-				&-arrow {
-					&--prev {
-						background: linear-gradient(to right, var(--bright2), transparent);
-					}
-
-					&--next {
-						background: linear-gradient(to left, var(--bright2), transparent);
-					}
-				}
-
-				figure {
-					background: transparent;
-					width: calc(100vw - 40px);
-					height: calc(75vw + 20px);
-					padding: 0;
-					opacity: 0;
-
-					&::after {
-						content: none;
-					}
-
-					figcaption {
-						display: none;
-						color: white;
-						font-family: $moderat;
-					}
-
-					&.photostack-current {
-						opacity: 1;
-
-						figcaption {
-							display: block;
-						}
-					}
-				}
-			}
-
-			@media (min-width: $tablet) {
-				.anniversary-section {
-					&__header {
-						&-wrapper {
-							width: 60vw;
-							margin-left: auto;
-							margin-right: auto;
-						}
-
-						h3 {
-							max-width: none;
-						}
-					}
-
-					&__content {
-						padding-bottom: 60px;
-					}
-				}
-
-				.photostack {
-					&-inner {
-						height: calc(45vw + 50px);
-					}
-
-					figure {
-						width: 60vw;
-						height: calc(45vw + 50px);
-					}
-				}
-			}
-
-			@media (min-width: $desktop) {
-				.anniversary-section__header-wrapper {
-					width: 50vw;
-					max-width: 700px;
-				}
-
-				.photostack {
-					&-inner {
-						height: calc(37.5vw + 50px);
-						max-height: 575px;
-					}
-
-					figure {
-						width: 50vw;
-						height: calc(37.5vw + 50px);
-						max-width: 700px;
-						max-height: 575px;
-					}
-				}
-			}
-			// @media (min-width: $tablet) {
-			// 	.anniversary-section {
-			// 		&__header {
-			// 			// position: absolute;
-			// 			width: 100%;
-
-			// 			&-wrapper {
-			// 				text-align: center;
-			// 				position: relative;
-			// 				z-index: 10;
-			// 			}
-
-			// 			h3 {
-			// 				margin-left: auto;
-			// 				margin-right: auto;
-			// 			}
-			// 		}
-
-			// 		&__content {
-			// 			padding-bottom: 0;
-			// 		}
-			// 	}
-
-			// 	.photostack {
-			// 		position: static;
-
-			// 		&-inner {
-			// 			// margin-top: 200px;
-			// 			padding-top: 0;
-			// 			// height: 800px;
-			// 		}
-
-			// 		figure {
-			// 			width: 300px;
-			// 			height: 225px;
-			// 			opacity: .5;
-			// 			position: absolute;
-
-			// 			&.photostack-current {
-			// 				width: 60vw;
-    	// 				height: 45vw;
-			// 			}
-			// 		}
-			// 	}
-			// }
-
-			// @media (min-width: $desktop) {
-			// 	.photostack {
-			// 		grid-column: 1 / span 8;
-			// 		max-width: none;
-
-			// 		&-inner {
-			// 			height: 600px;
-			// 		}
-
-			// 		figure {
-			// 			width: 400px;
-			// 			height: 300px;
-
-			// 			&.photostack-current {
-			// 				width: 50vw;
-			// 				height: 37.5vw;
-			// 			}
-			// 		}
-			// 	}
-			// }
-		}
-
 		/*** NEWSLETTER SIGNUP ***/
 		&--in-your-inbox {
-			--bright2: #{$bright-50};
+			--bright2: #{$bright-60};
 
 			background: var(--bright2);
 			padding: 0 20px;
@@ -735,7 +565,7 @@
 
 		/*** FROM THE COMMENTS ***/
 		&--comments {
-			--bright2: #{$bright-10};
+			--bright2: #{$bright-50};
 
 			background: var(--bright2);
 
@@ -763,6 +593,199 @@
 					}
 				}
 			}
+		}
+
+		/*** BEHIND THE SCENES ***/
+		&--behind-the-scenes {
+			--bright2: #{$bright-20};
+
+			background: var(--bright2);
+
+			.anniversary-section__content {
+				padding: 0 0 40px;
+			}
+
+			.photostack {
+				width: 100%;
+				height: auto;
+				padding: 0 20px;
+				margin: 0;
+
+				&-inner {
+					height: calc(75vw + 20px);
+				}
+
+				&-img {
+					position: relative;
+					width: 100%;
+					height: 0;
+					padding-bottom: 75%;
+
+					img {
+						position: absolute;
+						height: 100%;
+						object-fit: cover;
+					}
+				}
+
+				&-dots {
+					display: none;
+				}
+
+				&-arrow {
+					&--prev {
+						background: linear-gradient(to right, var(--bright2), transparent);
+					}
+
+					&--next {
+						background: linear-gradient(to left, var(--bright2), transparent);
+					}
+				}
+
+				figure {
+					background: transparent;
+					width: calc(100vw - 40px);
+					height: calc(75vw + 20px);
+					padding: 0;
+					opacity: 0;
+
+					&::after {
+						content: none;
+					}
+
+					figcaption {
+						display: none;
+						color: white;
+						font-family: $moderat;
+					}
+
+					&.photostack-current {
+						opacity: 1;
+
+						figcaption {
+							display: block;
+						}
+					}
+				}
+			}
+
+			@media (min-width: $tablet) {
+				.anniversary-section {
+					&__header {
+						&-wrapper {
+							width: 60vw;
+							margin-left: auto;
+							margin-right: auto;
+						}
+
+						h3 {
+							max-width: none;
+						}
+					}
+
+					&__content {
+						padding-bottom: 60px;
+					}
+				}
+
+				.photostack {
+					&-inner {
+						height: calc(45vw + 50px);
+					}
+
+					figure {
+						width: 60vw;
+						height: calc(45vw + 50px);
+					}
+				}
+			}
+
+			@media (min-width: $desktop) {
+				.anniversary-section__header-wrapper {
+					width: 50vw;
+					max-width: 700px;
+				}
+
+				.photostack {
+					&-inner {
+						height: calc(37.5vw + 50px);
+						max-height: 575px;
+					}
+
+					figure {
+						width: 50vw;
+						height: calc(37.5vw + 50px);
+						max-width: 700px;
+						max-height: 575px;
+					}
+				}
+			}
+			// @media (min-width: $tablet) {
+			// 	.anniversary-section {
+			// 		&__header {
+			// 			// position: absolute;
+			// 			width: 100%;
+
+			// 			&-wrapper {
+			// 				text-align: center;
+			// 				position: relative;
+			// 				z-index: 10;
+			// 			}
+
+			// 			h3 {
+			// 				margin-left: auto;
+			// 				margin-right: auto;
+			// 			}
+			// 		}
+
+			// 		&__content {
+			// 			padding-bottom: 0;
+			// 		}
+			// 	}
+
+			// 	.photostack {
+			// 		position: static;
+
+			// 		&-inner {
+			// 			// margin-top: 200px;
+			// 			padding-top: 0;
+			// 			// height: 800px;
+			// 		}
+
+			// 		figure {
+			// 			width: 300px;
+			// 			height: 225px;
+			// 			opacity: .5;
+			// 			position: absolute;
+
+			// 			&.photostack-current {
+			// 				width: 60vw;
+    	// 				height: 45vw;
+			// 			}
+			// 		}
+			// 	}
+			// }
+
+			// @media (min-width: $desktop) {
+			// 	.photostack {
+			// 		grid-column: 1 / span 8;
+			// 		max-width: none;
+
+			// 		&-inner {
+			// 			height: 600px;
+			// 		}
+
+			// 		figure {
+			// 			width: 400px;
+			// 			height: 300px;
+
+			// 			&.photostack-current {
+			// 				width: 50vw;
+			// 				height: 37.5vw;
+			// 			}
+			// 		}
+			// 	}
+			// }
 		}
 
 		/*** QUOTE CARD ***/
