@@ -92,10 +92,11 @@ Templates.behindTheScenes = `
 Templates.btsImage = `
 <%= var dummy = !this.link; %>
 <figure <% dummy ? "data-dummy" : "" %>>
-	<a href="<% dummy ? "#" : this.link %>" class="photostack-img">
+	<a href="<% dummy ? "#" : this.link %>" class="photostack-img unloaded preload">
 		<img 
-			src="<% this.image.src %>"
-			srcset="<% this.image.srcset %>"
+			src="<% this.image.preload %>"
+			data-src="<% this.image.src %>"
+			data-srcset="<% this.image.srcset %>"
 			sizes="(min-width: 1440px) 700px, (min-width: 768px) 60vw, calc(100vw - 80px)"
 		/>
 	</a>
@@ -185,9 +186,9 @@ Templates.quoteCards = `
 	<div class="lp-quotes <% elasticstack %>">
 		<%= for (var i = 0, l = this.items.length; i < l; i++) { %>
 			<%= var item = this.items[i]; %>
-			<div class="lp-quote">
+			<div class="lp-quote unloaded preload">
 				<%= if (item.image) { %>
-					<img class="lp-quote__image" src="<% item.image %>">
+					<img class="lp-quote__image" src="<% item.image.preload %>" data-src="<% item.image.src %>">
 				<%= } %>
 				<div class="lp-quote__header">
 					<span class="lp-quote__header-source" data-source="<% item.source2 %>"></span>

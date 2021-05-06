@@ -131,7 +131,10 @@ const data = {
 				source2: 'Staff Reporter',
 				hed: 'Facebook’s underground obituary pages',
 				storyLink: 'https://restofworld.org/2021/facebooks-underground-obituary-pages/',
-				image: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/RoW_Marcio_Pimenta-1-768x432.jpg'
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/RoW_Marcio_Pimenta-1-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/RoW_Marcio_Pimenta-1-768x432.jpg'
+				}
 			},
 			{
 				text: 'Our reporting pushed Facebook to remove several pages in this Spanish health disinformation network, but others have since reemerged. The group\'s persistence shows the limits of Facebook\'s often reactive, whack-a-mole approach to combating disinformation.',
@@ -139,7 +142,10 @@ const data = {
 				source2: 'Staff Reporter',
 				hed: 'How vaccine misinformation spreads on Facebook in Spanish',
 				storyLink: 'https://restofworld.org/2021/vaccine-misinformation-facebook-spanish/',
-				image: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/01/GettyImages-1230344872-768x432.jpg'
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/01/GettyImages-1230344872-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/01/GettyImages-1230344872-768x432.jpg'
+				}
 			},
 			{
 				text: 'The food delivery industry in China has only continued growing since we worked on this story, and it\'s now running into trouble with the government. Last month, regulators announced they were opening an antitrust investigation into the delivery giant Meituan, one of companies we reported on.',
@@ -147,7 +153,10 @@ const data = {
 				source2: 'Senior Editor',
 				hed: 'The cutthroat war to dominate China’s grocery delivery industry',
 				storyLink: 'https://restofworld.org/2021/chinas-grocery-delivery-war/',
-				image: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/01/GettyImages-1230610941-768x432.jpg'
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/01/GettyImages-1230610941-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/01/GettyImages-1230610941-768x432.jpg'
+				}
 			},
 			{
 				text: '“I’ve wanted a tiny car ever since I read Lavender Au’s charming account of how these not-quite-golf carts are taking over China. Since her story ran, they have been having a moment, and have continued to outsell Tesla. Lavender was right: the future of electric is much bigger than Tesla.',
@@ -155,7 +164,10 @@ const data = {
 				source2: 'Features Editor',
 				hed: 'The road to electric is filled with tiny cars',
 				storyLink: 'https://restofworld.org/2021/tesla-vs-tiny-cars/',
-				image: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/EVBeijing_01-768x432.jpg'
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/EVBeijing_01-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/EVBeijing_01-768x432.jpg'
+				}
 			},
 			{
 				text: 'In March, Coupang went public. Its $100 billion valuation reflects the company\'s stellar growth, but the cost of that success has been borne by its drivers and warehouse workers. Since our story, several other employees and contractors have died, allegedly from overwork.',
@@ -163,7 +175,10 @@ const data = {
 				source2: 'Enterprise Editor',
 				hed: 'The cost of convenience',
 				storyLink: 'https://restofworld.org/2020/the-cost-of-convenience/',
-				image: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/JC_COUPANG_046-768x432.jpg'
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/JC_COUPANG_046-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/JC_COUPANG_046-768x432.jpg'
+				}
 			},
 			{
 				text: 'Facebook’s new strategy for handling misinformation in Myanmar represented a rare victory for the country\'s digital rights community. But what has happened since — a coup, killings, internet blackouts —  is a reminder that guns remain more powerful tools than hashtags.',
@@ -171,7 +186,10 @@ const data = {
 				source2: 'Enterprise Editor',
 				hed: 'Facebook’s experimental hate-speech policy seems to be working',
 				storyLink: 'https://restofworld.org/2020/pressing-pause-on-fake-news-in-myanmar/',
-				image: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/GettyImages-1025453404-768x432.jpg'
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/GettyImages-1025453404-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/GettyImages-1025453404-768x432.jpg'
+				}
 			},
 			{
 				text: 'When I met Muharram Muhammad\'ali in Tokyo last summer, he was just coming to terms with being an activist. In Xinjiang, his relatives were disappearing into Chinese concentration camps, and he knew that silence wouldn\'t get them released. He and other Uyghurs have since become digital sleuths and activists, forcing a genocide into the public eye.',
@@ -179,7 +197,10 @@ const data = {
 				source2: 'Enterprise Editor',
 				hed: 'How Uyghurs in exile are fighting back against China',
 				storyLink: 'https://restofworld.org/2020/counter-surveillance-revolution/',
-				image: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/09/Lead_Illo_1_v2-768x432.jpg'
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/09/Lead_Illo_1_v2-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/09/Lead_Illo_1_v2-768x432.jpg'
+				}
 			},
 			{
 				text: 'Despite early endorsements from nationalist politicians, the Indian Twitter alternative Koo has yet to find mainstream success. But it can\'t be written off yet, and the company is still in talks with investors to raise new funds to expand its reach.',
@@ -187,7 +208,10 @@ const data = {
 				source2: 'Staff Reporter',
 				hed: 'How Koo became India’s Hindu nationalist-approved Twitter alternative',
 				storyLink: 'https://restofworld.org/2021/how-koo-became-a-right-wing-darling-in-india/',
-				image: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/Koo4-768x432.png'
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/Koo4-40x27.png',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/Koo4-768x432.png'
+				}
 			},
 			{
 				text: 'Just two months after this story was published, a Kuwaiti woman was killed by a man she had previously reported for attempted murder. Afterward, the influencers behind the Lan Asket campaign launched the hashtag ‘I am the next victim’ to raise awareness about gender-based violence in the country.',
@@ -195,7 +219,10 @@ const data = {
 				source2: 'Staff Reporter',
 				hed: 'Social media influencers in the Gulf are breaking their silence',
 				storyLink: 'https://restofworld.org/2021/social-media-influencers-in-the-gulf-are-breaking-their-silence/',
-				image: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/metoo2-768x432.png'
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/metoo2-40x27.png',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/metoo2-768x432.png'
+				}
 			},
 			{
 				text: 'After a wave of anti-government protests in Iran in the fall, Instagram became particularly bleak and censorship was rampant. But many people began turning to a more compelling platform: Clubhouse. The audio-only app has become a place where ordinary Iranians can engage in open political discourse.',
@@ -203,7 +230,10 @@ const data = {
 				source2: 'Contributing Writer',
 				hed: 'Selfies and Sharia police',
 				storyLink: 'https://restofworld.org/2020/selfies-and-sharia-police/',
-				image: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/h_15077311-768x432.jpg'
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/h_15077311-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/h_15077311-768x432.jpg'
+				}
 			},
 			{
 				text: 'In the days after we published our story on deceased K-pop star Jonghyun, his global Twitter fandom embraced the article. A fan club in Argentina even translated the piece into Spanish and posted it as screenshots so their followers could read along.',
@@ -211,7 +241,10 @@ const data = {
 				source2: 'Staff Reporter',
 				hed: 'How K-pop fans mobilized globally to change Twitter’s policy',
 				storyLink: 'https://restofworld.org/2020/kpop-jonghyun-twitter-policy/',
-				image: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/03/kpop-afterlives-scaled-2-768x432.jpg'
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/03/kpop-afterlives-scaled-2-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/03/kpop-afterlives-scaled-2-768x432.jpg'
+				}
 			},
 			{
 				text: 'It was a joy to work with Meher and Chadni to highlight the diversity of women\'s experiences with ridesharing apps in India. Seeing the whole package come together with photos by Saumya was incredible. It was truly a team effort.',
@@ -219,7 +252,10 @@ const data = {
 				source2: 'Ideas Editor',
 				hed: 'For Indian women, rideshare apps are a lifeline',
 				storyLink: 'https://restofworld.org/2021/how-rideshare-apps-have-changed-the-lives-of-indian-women/',
-				image: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/Menka_0025-768x432.jpg'
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/Menka_0025-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/Menka_0025-768x432.jpg'
+				}
 			},
 			{
 				text: 'This interview with entrepreneur Kunal Shah’s kicked off a conversation about India’s \'missing middle class\' and how consumption is concentrated among the top 25 million families. Not many founders talk frankly about these limitations, and it was refreshing to speak with someone who would say that out loud.',
@@ -227,7 +263,10 @@ const data = {
 				source2: 'Staff Reporter',
 				hed: 'India, according to Kunal Shah',
 				storyLink: 'https://restofworld.org/2021/india-according-to-kunal-shah/',
-				image: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/01/KUNAL-SHAH_CRED_0F9A0924-copy-768x432.jpg'
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/01/KUNAL-SHAH_CRED_0F9A0924-copy-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/01/KUNAL-SHAH_CRED_0F9A0924-copy-768x432.jpg'
+				}
 			},
 			{
 				text: 'No one in the actual house would talk to us for this story, so we spent months interviewing anyone we could. In the end, we uncovered a story about the revolutionary appeal of cryptocurrency, and why it often perpetuates the same power dynamics that its proponents hope to supplant.',
@@ -235,7 +274,10 @@ const data = {
 				source2: 'Contributing Writer',
 				hed: 'Rise and fall of the house of Bitcoin',
 				storyLink: 'https://restofworld.org/2021/rise-and-fall-of-the-house-of-bitcoin/',
-				image: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/Screen-Shot-2021-01-29-at-7.47.57-AM-768x432.png'
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/Screen-Shot-2021-01-29-at-7.47.57-AM-40x27.png',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/Screen-Shot-2021-01-29-at-7.47.57-AM-768x432.png'
+				}
 			},
 		],
 	},
@@ -262,6 +304,7 @@ const data = {
 		images: [
 			{
 				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_Z6L_2562-40x26.jpg',
 					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_Z6L_2562-768x432.jpg',
 					srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_Z6L_2562-400x266.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_Z6L_2562-600x399.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_Z6L_2562-1000x665.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_Z6L_2562-1600x1065.jpg 1600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_Z6L_2562-2800x1863.jpg 2800w'
 				},
@@ -272,6 +315,7 @@ const data = {
 			},
 			{
 				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_25-40x26.jpg',
 					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_25-768x432.jpg',
 					srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_25-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_25-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_25-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_25-1600x1067.jpg 1600w'
 				},
@@ -282,6 +326,7 @@ const data = {
 			},
 			{
 				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-25-40x26.jpg',
 					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-25-768x432.jpg',
 					srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-25-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-25-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-25-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-25-1600x1067.jpg 1600w'
 				},
@@ -292,6 +337,7 @@ const data = {
 			},
 			{
 				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_16-40x26.jpg',
 					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_16-768x432.jpg',
 					srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_16-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_16-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_16-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_16-1600x1067.jpg 1600w'
 				},
@@ -302,6 +348,7 @@ const data = {
 			},
 			{
 				image: {
+					preload: 'https://source.unsplash.com/random/40x30',
 					src: 'https://source.unsplash.com/random/1600x900',
 					srcset: ''
 				},

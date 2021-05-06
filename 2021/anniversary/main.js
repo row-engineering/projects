@@ -37,6 +37,8 @@ import throttle from  '../../shared/utils/throttle'
 				}
 			}
 
+			LazyLoad.observe()
+
 			this.sections = document.querySelectorAll('.anniversary-section')
 			this.sectionCount = this.sections.length
 		},
