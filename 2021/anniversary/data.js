@@ -1,8 +1,8 @@
 const data = {
 	editorsNote: {
 		navigation: {
-			text: 'Editor\'s Note',
-			hash: 'editors-note'
+			text: 'Letter from the editor',
+			hash: 'letter-from-the-editor'
 		},
 		palette: 'palette-50',
 		content: [
@@ -120,18 +120,21 @@ const data = {
 	},
 	followUps: {
 		navigation: {
-			text: 'Story follow-ups',
-			hash: 'follow-ups'
+			text: 'Then what?',
+			hash: 'what-happened-next'
 		},
-		palette: 'palette-60', 
+		palette: 'palette-60',
 		items: [
 			{
-				text: 'On April 13th, the founder of the Facebook group we profiled in this piece passed away from Covid-19. He was just 40 years old. One source we spoke to said countries like Brazil will face a ‘national grief debt’ after the pandemic if more public outlets for mourning aren\'t made available.',
+				text: 'On April 13, the founder of the Facebook group we profiled in this piece passed away from Covid-19. He was just 40 years old. One source we spoke to said countries like Brazil will face a ‘national grief debt’ after the pandemic, if more public outlets for mourning aren’t made available.',
 				source: 'Andrew Deck',
 				source2: 'Staff Reporter',
 				hed: 'Facebook’s underground obituary pages',
 				storyLink: 'https://restofworld.org/2021/facebooks-underground-obituary-pages/',
-				image: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/RoW_Marcio_Pimenta-1-768x432.jpg'
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/RoW_Marcio_Pimenta-1-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/RoW_Marcio_Pimenta-1-768x432.jpg'
+				}
 			},
 			{
 				text: 'Our reporting pushed Facebook to remove several pages in this Spanish health disinformation network, but others have since reemerged. The group’s persistence shows the limits of Facebook’s often reactive, whack-a-mole approach to combating disinformation.',
@@ -139,181 +142,171 @@ const data = {
 				source2: 'Staff Reporter',
 				hed: 'How vaccine misinformation spreads on Facebook in Spanish',
 				storyLink: 'https://restofworld.org/2021/vaccine-misinformation-facebook-spanish/',
-				image: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/01/GettyImages-1230344872-768x432.jpg'
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/01/GettyImages-1230344872-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/01/GettyImages-1230344872-768x432.jpg'
+				}
 			},
 			{
-				text: 'Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean.',
-				source: 'Vittoria Elliott',
-				source2: 'Staff Reporter',
+				text: 'The food delivery industry in China has only continued growing since we worked on this story, and it’s now running into trouble with the government. Last month, regulators announced they were opening an antitrust investigation into the delivery giant Meituan, one of the companies we reported on.',
+				source: 'Louise Matsakis',
+				source2: 'Senior Editor',
+				hed: 'The cutthroat war to dominate China’s grocery delivery industry',
+				storyLink: 'https://restofworld.org/2021/chinas-grocery-delivery-war/',
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/01/GettyImages-1230610941-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/01/GettyImages-1230610941-768x432.jpg'
+				}
+			},
+			{
+				text: 'I’ve wanted a tiny car ever since I read Lavender Au’s charming account of how these not-quite-golf carts are taking over China. Since her story ran, they have been having a moment, and have continued to outsell Tesla. Lavender was right: the future of electric is much bigger than Tesla.',
+				source: 'Jessica Loudis',
+				source2: 'Features Editor',
+				hed: 'The road to electric is filled with tiny cars',
+				storyLink: 'https://restofworld.org/2021/tesla-vs-tiny-cars/',
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/EVBeijing_01-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/EVBeijing_01-768x432.jpg'
+				}
+			},
+			{
+				text: 'In March, Coupang went public. Its $100 billion valuation reflects the company’s stellar growth, but the cost of that success has been borne by its drivers and warehouse workers. Since our story, several other employees and contractors have died, allegedly from overwork.',
+				source: 'Peter Guest',
+				source2: 'Enterprise Editor',
 				hed: 'The cost of convenience',
 				storyLink: 'https://restofworld.org/2020/the-cost-of-convenience/',
-				image: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/JC_COUPANG_046-768x432.jpg'
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/JC_COUPANG_046-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/JC_COUPANG_046-768x432.jpg'
+				}
 			},
 			{
-				text: 'A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth.',
-				source: 'Andrew Deck',
-				source2: 'Staff Reporter',
-				hed: 'Control, Alter, Delete',
-				storyLink: 'https://restofworld.org/2020/control-alter-delete/',
-				image: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/10/GettyImages-1147951530-768x432.jpg'
-			},
-			{
-				text: 'Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life. One day however a small line of blind text by the name of Lorem Ipsum decided to leave for the far World of Grammar.',
-				source: 'Pete Guest',
-				source2: 'Staff Editor',
+				text: 'Facebook’s new strategy for handling misinformation in Myanmar represented a rare victory for the country’s digital rights community. But what has happened since — a coup, killings, internet blackouts — is a reminder that guns remain more powerful tools than hashtags.',
+				source: 'Peter Guest',
+				source2: 'Enterprise Editor',
 				hed: 'Facebook’s experimental hate-speech policy seems to be working',
 				storyLink: 'https://restofworld.org/2020/pressing-pause-on-fake-news-in-myanmar/',
-				image: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/GettyImages-1025453404-768x432.jpg'
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/GettyImages-1025453404-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/GettyImages-1025453404-768x432.jpg'
+				}
 			},
 			{
-				text: 'The Big Oxmox advised her not to do so, because there were thousands of bad Commas, wild Question Marks and devious Semikoli, but the Little Blind Text didn’t listen.',
-				source: 'Pete Guest',
-				source2: 'Staff Editor',
-				hed: 'Returning the gaze',
+				text: 'When I met Muharram Muhammad\'ali in Tokyo last summer, he was just coming to terms with being an activist. In Xinjiang, his relatives were disappearing into Chinese concentration camps, and he knew that silence wouldn’t get them released. He and other Uyghurs have since become digital sleuths and prominent activists, forcing a genocide into the public eye.',
+				source: 'Peter Guest',
+				source2: 'Enterprise Editor',
+				hed: 'How Uyghurs in exile are fighting back against China',
 				storyLink: 'https://restofworld.org/2020/counter-surveillance-revolution/',
-				image: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/09/Lead_Illo_1_v2-768x432.jpg'
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/09/Lead_Illo_1_v2-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/09/Lead_Illo_1_v2-768x432.jpg'
+				}
 			},
 			{
-				text: 'She packed her seven versalia, put her initial into the belt and made herself on the way. When she reached the first hills of the Italic Mountains, she had a last view back on the skyline of her hometown Bookmarksgrove. Pityful a rethoric question ran over her cheek, then she continued her way.',
+				text: 'Despite early endorsements from nationalist politicians, the Indian Twitter alternative Koo has yet to find mainstream success. But it can’t be written off yet, and the company is still in talks with investors to raise new funds to expand its reach.',
 				source: 'Nilesh Christopher',
 				source2: 'Staff Reporter',
 				hed: 'How Koo became India’s Hindu nationalist-approved Twitter alternative',
 				storyLink: 'https://restofworld.org/2021/how-koo-became-a-right-wing-darling-in-india/',
-				image: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/Koo4-768x432.png'
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/Koo4-40x27.png',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/Koo4-768x432.png'
+				}
 			},
 			{
-				text: 'One morning, when Gregor Samsa woke from troubled dreams, he found himself transformed in his bed into a horrible vermin. He lay on his armour-like back, and if he lifted his head a little he could see his brown belly, slightly domed and divided by arches into stiff sections.',
-				source: 'Vittoria Elliott',
-				source2: 'Staff Reporter',
-				hed: 'Selfies and Sharia police',
-				storyLink: 'https://restofworld.org/2020/selfies-and-sharia-police/',
-				image: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/h_15077311-768x432.jpg'
-			},
-			{
-				text: 'The bedding was hardly able to cover it and seemed ready to slide off any moment. His many legs, pitifully thin compared with the size of the rest of him, waved about helplessly as he looked. "What\'s happened to me?" he thought.',
-				source: 'Andrew Deck',
-				source2: 'Staff Reporter',
-				hed: 'How K-pop fans mobilized globally to change Twitter’s policy',
-				storyLink: 'https://restofworld.org/2020/kpop-jonghyun-twitter-policy/',
-				image: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/03/kpop-afterlives-scaled-2-768x432.jpg'
-			},
-			{
-				text: 'It wasn\'t a dream. His room, a proper human room although a little too small, lay peacefully between its four familiar walls. A collection of textile samples lay spread out on the table - Samsa was a travelling salesman - and above it there hung a picture that he had recently cut out of an illustrated magazine and housed in a nice, gilded frame.',
-				source: 'Vittoria Elliott',
-				source2: 'Staff Reporter',
-				hed: 'Would you climb a mountain for internet access?',
-				storyLink: 'https://restofworld.org/2020/the-hills-are-alive/',
-				image: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_16-768x432.jpg'
-			},
-			{
-				text: 'It showed a lady fitted out with a fur hat and fur boa who sat upright, raising a heavy fur muff that covered the whole of her lower arm towards the viewer. Gregor then turned to look out the window at the dull weather.',
-				source: 'Vittoria Elliott',
-				source2: 'Staff Reporter',
-				hed: 'For Indian women, rideshare apps are a lifeline',
-				storyLink: 'https://restofworld.org/2021/how-rideshare-apps-have-changed-the-lives-of-indian-women/',
-				image: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/Menka_0025-768x432.jpg'
-			},
-			{
-				text: 'Drops of rain could be heard hitting the pane, which made him feel quite sad. "How about if I sleep a little bit longer and forget all this nonsense", he thought, but that was something he was unable to do because he was used to sleeping on his right, and in his present state couldn\'t get into that position.',
-				source: 'Nilesh Christopher',
-				source2: 'Staff Reporter',
-				hed: 'Loans that hijack your phone are coming to India',
-				storyLink: 'https://restofworld.org/2021/loans-that-hijack-your-phone-are-coming-to-india/',
-				image: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/GettyImages-1163006262-768x432.jpg'
-			},
-			{
-				text: 'A wonderful serenity has taken possession of my entire soul, like these sweet mornings of spring which I enjoy with my whole heart. I am alone, and feel the charm of existence in this spot, which was created for the bliss of souls like mine.',
-				source: 'Leo Schwartz',
-				source2: 'Staff Reporter',
-				hed: 'Rise and fall of the house of Bitcoin',
-				storyLink: 'https://restofworld.org/2021/rise-and-fall-of-the-house-of-bitcoin/',
-				image: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/Screen-Shot-2021-01-29-at-7.47.57-AM-768x432.png'
-			},
-			{
-				text: 'I am so happy, my dear friend, so absorbed in the exquisite sense of mere tranquil existence, that I neglect my talents. I should be incapable of drawing a single stroke at the present moment; and yet I feel that I never was a greater artist than now.',
-				source: 'Louise Matsakis',
-				source2: 'Staff Editor',
-				hed: 'The mysterious photo of a purple flower that receives 78 million hits each day',
-				storyLink: 'https://restofworld.org/2021/the-mysterious-photo-of-a-purple-flower-that-receives-78-million-hits-each-day/',
-				image: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/FlowerGrid-768x432.png'
-			},
-			{
-				text: 'When, while the lovely valley teems with vapour around me, and the meridian sun strikes the upper surface of the impenetrable foliage of my trees, and but a few stray gleams steal into the inner sanctuary, I throw myself down among the tall grass by the trickling stream.',
+				text: 'Just two months after this story was published, a Kuwaiti woman was killed by a man she had previously reported for attempted murder. Afterward, the influencers behind the Lan Asket campaign launched the hashtag #انا_الضحية_القادمة ‘I am the next victim,’ to raise awareness about gender-based violence in the region.',
 				source: 'Meaghan Tobin',
 				source2: 'Staff Reporter',
 				hed: 'Social media influencers in the Gulf are breaking their silence',
 				storyLink: 'https://restofworld.org/2021/social-media-influencers-in-the-gulf-are-breaking-their-silence/',
-				image: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/metoo2-768x432.png'
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/metoo2-40x27.png',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/metoo2-768x432.png'
+				}
+			},
+			{
+				text: 'After a wave of anti-government protests in Iran in the fall, Instagram became particularly bleak, and censorship was rampant. But many people began turning to a more compelling platform: Clubhouse. The audio-only app has become a place where ordinary Iranians can engage in open political discourse.',
+				source: 'Mehr Nadeem',
+				source2: 'Contributing Writer',
+				hed: 'Selfies and Sharia police',
+				storyLink: 'https://restofworld.org/2020/selfies-and-sharia-police/',
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/h_15077311-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/h_15077311-768x432.jpg'
+				}
+			},
+			{
+				text: 'In the days after we published our story on deceased K-pop star Jonghyun, his global Twitter fandom embraced the article. A fan club in Argentina even translated the piece into Spanish and posted it as screenshots so their followers could read along.',
+				source: 'Andrew Deck',
+				source2: 'Staff Reporter',
+				hed: 'How K-pop fans mobilized globally to change Twitter’s policy',
+				storyLink: 'https://restofworld.org/2020/kpop-jonghyun-twitter-policy/',
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/03/kpop-afterlives-scaled-2-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/03/kpop-afterlives-scaled-2-768x432.jpg'
+				}
+			},
+			{
+				text: 'It was a joy to work with Meher and Chadni to highlight the diversity of women’s experiences with ride-sharing apps in India. Seeing the whole package come together with photos by Saumya was incredible. It was truly a team effort.',
+				source: 'Devi Lockwood',
+				source2: 'Ideas Editor',
+				hed: 'For Indian women, rideshare apps are a lifeline',
+				storyLink: 'https://restofworld.org/2021/how-rideshare-apps-have-changed-the-lives-of-indian-women/',
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/Menka_0025-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/Menka_0025-768x432.jpg'
+				}
+			},
+			{
+				text: 'This interview with entrepreneur Kunal Shah kicked off a conversation about India’s ‘missing middle class’ and how consumption is concentrated among the top 25 million families. Not many founders talk frankly about these limitations, and it was refreshing to speak with someone who would say that out loud.',
+				source: 'Nilesh Christopher',
+				source2: 'Staff Reporter',
+				hed: 'India, according to Kunal Shah',
+				storyLink: 'https://restofworld.org/2021/india-according-to-kunal-shah/',
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/01/KUNAL-SHAH_CRED_0F9A0924-copy-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/01/KUNAL-SHAH_CRED_0F9A0924-copy-768x432.jpg'
+				}
+			},
+			{
+				text: 'No one in the actual house would talk to us for this story, so we spent months interviewing anyone we could. In the end, we uncovered a story about the revolutionary appeal of cryptocurrency and why it often perpetuates the same power dynamics that its proponents hope to supplant.',
+				source: 'Leo Schwartz',
+				source2: 'Contributing Writer',
+				hed: 'Rise and fall of the house of Bitcoin',
+				storyLink: 'https://restofworld.org/2021/rise-and-fall-of-the-house-of-bitcoin/',
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/Screen-Shot-2021-01-29-at-7.47.57-AM-40x27.png',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/Screen-Shot-2021-01-29-at-7.47.57-AM-768x432.png'
+				}
 			},
 		],
 	},
+	// newsletterSignup: {
+	// 	palette: 'palette-60',
+	// },
 	writerSpotlights: {
 		navigation: {
-			text: 'Writer spotlights',
+			text: 'We love writers',
 			hash: 'writer-spotlights'
 		},
 		palette: 'palette-10',
 	},
 	photogSpotlights: {
 		navigation: {
-			text: 'Photographer spotlights',
-			hash: 'photog-spotlights'
+			text: 'And photographers, too',
+			hash: 'photographer-spotlights'
 		},
 		palette: 'palette-20',
 	},
-	behindTheScenes: {
-		navigation: {
-			text: 'Behind the scenes',
-			hash: 'behind-the-scenes'
-		},
+	newsletterSignup2: {
 		palette: 'palette-50',
-		content: [
-			{
-				image: [],
-				photog: 'Tomas Ayuso',
-				website: 'https://www.tomasayuso.com/',
-				storyLink: '',
-				dip: 'Capturing the moments of humanity in the migrant caravans',
-				dive: [
-					'I have been covering the immigration beat for a while now. Still, when I learned that around 8,000 Hondurans were forming a caravan earlier this year, it blew me away. When you have these movements, it’s easy to focus on the mass — the vast humanity in motion. But with my work, I try to find the moments that happened in between without losing the story: thousands of Hondurans walking, hitchhiking on the back of pickup trucks that look like they’re out of Mad Max, and doing anything they can to get to the United States.',
-					'Being Honduran myself, I’m culturally fluent. I know that they’re not leaving because they hate Honduras, but because Honduras has failed them. I want to capture this mixture of feelings in my photos: hope, anger, and camaraderie. Every single human emotion is on display. Through these expressions, you have a mosaic of what it feels like to be a Honduran right now.',
-					'For this story in particular, we were focusing on the technology that people use. I was at the starting point of the caravan in San Pedro Sula. A lot of people still had their phones and were live-streaming, video chatting, and communicating through their recruitment group chats. That’s something I had never seen before — the real time-ness of it all.',
-					'In truth, we were documenting the documentarians themselves. They were creating these artifacts of history, and they were often the only photographers on the scene. In my photos, I tried to reflect the value that cellphones have for migrants as a lifeline. Their phones end up being their most valuable asset — not just for planning, but also because it’s where they have pictures from the past. I would often be chatting with someone and they would pull up pictures of better times; when they didn’t have lacerations on their feet. Maybe it’s too romantic of a thing to say, but the technology is a physical manifestation of nostalgia in their hands.'
-				]
-			},
-			{
-				image: [],
-				photog: 'Tanya Habjouqa',
-				website: 'http://tanyahabjouqa.com/',
-				storyLink: 'https://restofworld.org/2021/inside-israels-lucrative-and-secretive-cybersurveillance-talent-pipeline/',
-				dip: 'Surveilling the surveillance state in Israel and Palestine',
-				dive: [
-					'I’m a dual national: half American, half Jordanian. I went to high school in Jordan during the Gulf War. Just from the geographic proximity, I started hearing competing narratives of what was actually happening. I was fascinated by how key elements of conflicts in the Middle East were being framed — especially in regard to Palestine.',
-					'I worked in traditional journalism for a while and was dissatisfied by the requests and depth of the assignments. I decided to take a more multidisciplinary, creative approach to telling stories: working collaboratively and having the people whose story I was telling actually have a voice within the narrative.',
-					'That’s what excited me so much about this story — getting to the heart of the issue of weaponry and surveillance technology, where the Israeli army and tech companies have a captive population to try their products on before selling them abroad.',
-					'It was intimidating as hell, because what needed to be visualized is not easily accessible. I ended up traveling down Route 443, a slash of road that goes right through the West Bank. There are cameras everywhere. As we drove, I would get out and photograph these giant robotic eyes that follow you as you move.',
-					'In the West Bank and the Old City of East Jerusalem, I experienced these weird wedges of Palestinian existence that I would never enter and witness otherwise. I almost acted as an extension of the surveillance system. I tried to capture this vastness of the occupation. It often is not human. It’s structural and bureaucratic — these forms of oppression through technology that you often cannot see or touch. There is a specific psychology to not knowing when you’re being watched. That inner fear almost regulates you more than the actual borders of your occupation.'
-				]
-			},
-			{
-				image: [],
-				photog: 'Nicole Tung',
-				website: 'http://www.nicoletung.com/',
-				storyLink: '',
-				dip: '',
-				dive: []
-			},
-		]
-	},
-	newsletterSignup: {
-		palette: 'palette-60',
 	},
 	comments: {
 		navigation: {
 			text: 'Never read the comments',
 			hash: 'comments'
 		},
-		palette: 'palette-20',
+		palette: 'palette-60',
 		items: [
 			{
 				text: 'Well that game was a stupid idea.',
@@ -452,7 +445,216 @@ const data = {
 				commentLink: 'https://twitter.com/PitOshMkenya/status/1381937353846034440 ',
 			}
 		],
-	}
+	},
+	behindTheShot: {
+		navigation: {
+			text: 'Behind the shot',
+			hash: 'behind-the-shot'
+		},
+		palette: 'palette-10',
+		images: [
+			{
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_Z6L_2562-40x26.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_Z6L_2562-768x432.jpg',
+					srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_Z6L_2562-400x266.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_Z6L_2562-600x399.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_Z6L_2562-1000x665.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_Z6L_2562-1600x1065.jpg 1600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_Z6L_2562-2800x1863.jpg 2800w'
+				},
+				photog: 'Tanya Habjouqa',
+				website: 'http://tanyahabjouqa.com/',
+				link: 'https://restofworld.org/2021/inside-israels-lucrative-and-secretive-cybersurveillance-talent-pipeline/',
+				caption: 'Surveilling the surveillance state in Israel and Palestine',
+			},
+			{
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_25-40x26.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_25-768x432.jpg',
+					srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_25-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_25-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_25-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_25-1600x1067.jpg 1600w'
+				},
+				photog: 'Nicole Tung',
+				website: 'http://www.nicoletung.com/',
+				link: 'https://restofworld.org/2020/turkey-getir-grocery-delivery/',
+				caption: 'Finding the images behind the screens in Istanbul',
+			},
+			{
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-25-40x26.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-25-768x432.jpg',
+					srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-25-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-25-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-25-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-25-1600x1067.jpg 1600w'
+				},
+				photog: 'Emile Ducke',
+				website: 'https://emileducke.de/',
+				link: 'https://restofworld.org/2021/fighting-brain-drain-and-creeping-authoritarianism-in-russia/',
+				caption: 'Inside a Russian tech-topia, one robot delivery at a time',
+			},
+			{
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_16-40x26.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_16-768x432.jpg',
+					srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_16-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_16-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_16-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_16-1600x1067.jpg 1600w'
+				},
+				photog: 'Saiyna Bashir',
+				website: 'http://www.saiynabashirphoto.com/',
+				link: 'https://restofworld.org/2020/the-hills-are-alive/',
+				caption: 'How to shoot a tech story about the lack of technology in remote Pakistan',
+			},
+			{
+				image: {
+					preload: 'https://source.unsplash.com/random/40x30',
+					src: 'https://source.unsplash.com/random/1600x900',
+					srcset: ''
+				},
+				photog: 'Tomas Ayuso',
+				website: 'https://www.tomasayuso.com/',
+				link: 'https://restofworld.org/',
+				caption: 'Capturing the moments of humanity in the migrant caravans',
+			},
+			// TO DO: if using dummy images, adjust srcset and sizes for low-res images
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_6719-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_6719-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_6719-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_6719-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_6719-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_7774-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_7774-400x267.jpg 400w,https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_7774-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_7774-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_7774-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_39-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_39-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_39-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_39-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_38-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_38-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_38-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_38-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_09-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_09-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_09-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_09-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics17_-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics17_-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics17_-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics17_-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics17_-1600x1068.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics16_-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics16_-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics16_-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics16_-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics16_-1600x1068.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-41-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-41-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-41-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-41-scaled-1000x666-1.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-41-scaled-1600x1066-1.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-03-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-03-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-03-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-03-scaled-1000x666.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-03-scaled-1600x1066.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_07-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_07-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_07-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_07-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_07-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_338-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_338-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_338-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_338-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_338-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_91-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_91-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_91-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_91-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_91-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_6719-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_6719-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_6719-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_6719-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_6719-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_7774-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_7774-400x267.jpg 400w,https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_7774-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_7774-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_7774-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_39-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_39-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_39-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_39-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_38-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_38-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_38-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_38-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_09-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_09-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_09-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_09-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics17_-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics17_-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics17_-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics17_-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics17_-1600x1068.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics16_-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics16_-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics16_-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics16_-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/NT-TurkeyDigitalClerics16_-1600x1068.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-41-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-41-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-41-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-41-scaled-1000x666-1.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-41-scaled-1600x1066-1.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-03-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-03-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-03-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-03-scaled-1000x666.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-03-scaled-1600x1066.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_07-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_07-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_07-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_07-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_07-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_338-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_338-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_338-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_338-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_338-1600x1067.jpg 1600w'
+			// 	},
+			// },
+			// {
+			// 	image: {
+			// 		src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_91-768x432.jpg',
+			// 		srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_91-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_91-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_91-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_91-1600x1067.jpg 1600w'
+			// 	},
+			// },
+		]
+	},
 }
 
 export default data

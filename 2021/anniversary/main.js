@@ -3,6 +3,7 @@ import data from './data'
 import Templates from './templates'
 import '../../shared/utils/template'
 
+import ScatteredGallery from '../../vendor/scatteredpolaroids/scatteredpolaroids';
 import ElastiStack from '../../vendor/elastistack/elastistack.row';
 import throttle from  '../../shared/utils/throttle'
 
@@ -12,6 +13,7 @@ import throttle from  '../../shared/utils/throttle'
 			this.sections = []
 			this.sectionCount = 0
 			this.headerHeight = innerHeight
+			this.galleriesInitialized = false
 
 			this.container = document.querySelector('.page-content')
 			this.navigation = false
@@ -20,7 +22,7 @@ import throttle from  '../../shared/utils/throttle'
 			// add subtitle to header
 
 			this.insertContent()
-			this.loadStackScripts()
+			this.loadScripts()
 			this.addNavigation()
 			this.initNewsletterSignup()
 			this.addListeners()
@@ -35,16 +37,21 @@ import throttle from  '../../shared/utils/throttle'
 				}
 			}
 
+			LazyLoad.observe()
+
 			this.sections = document.querySelectorAll('.anniversary-section')
 			this.sectionCount = this.sections.length
 		},
 
-		loadStackScripts() {
+		loadScripts() {
       ['draggabilly/draggabilly.pkgd.min.js', 'modernizr/modernizr.custom.js'].forEach(s => {
         const script = document.createElement('script')
         script.src = `/wp-content/projects/vendor/${s}`
         script.onerror = () => console.log('A required script failed to load')
-        script.onload = () => LandingPage.initStacks()
+        script.onload = () => {
+					LandingPage.initStacks()
+					LandingPage.initGalleries()
+				}
         document.body.insertAdjacentElement('beforeend', script)
       })
     },
@@ -57,6 +64,15 @@ import throttle from  '../../shared/utils/throttle'
         }
 				const stacks = document.querySelectorAll('.elasticstack')
 				stacks.forEach(stack => new ElastiStack(stack, opts))
+      }
+    },
+
+    initGalleries() {
+      if (typeof Modernizr !== 'undefined' && !this.galleriesInitialized) {
+        const galleries = document.querySelectorAll('.photostack')
+				galleries.forEach(gallery => new ScatteredGallery(gallery, { navArrows: true }))
+
+				this.galleriesInitialized = true
       }
     },
 
@@ -96,7 +112,7 @@ import throttle from  '../../shared/utils/throttle'
 			window.addEventListener('scroll', () => throttle(this.updateSection, 100))
 
 			// expand/collapse sections
-			const toggleBtns = this.container.querySelectorAll('.anniversary-section__toggle')
+			const toggleBtns = this.container.querySelectorAll('.anniversary-section__btn--toggle')
 			toggleBtns.forEach(btn => btn.addEventListener('click', (e) => this.toggleSection(e.currentTarget)))
 		},
 

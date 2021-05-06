@@ -1,12 +1,13 @@
 window.Templates = {}
 
-/********************************* EDITOR'S NOTE *********************************/
+/********************************* LETTER FROM THE EDITOR *********************************/
 
 Templates.editorsNote = `
   <section class="anniversary-section collapsed <% this.palette %> anniversary-section--editors-note" id="<% this.navigation.hash %>" data-key="editorsNote">
 		<% template(Templates.sectionHeader, {
+			expand: true,
 			title: 'Letter from the editor',
-			subtitle: 'Preserve and cherish that pale blue dot Sea of Tranquility hearts of the stars',
+			punctuation: 'period',
 		}) %>
 		<div class="anniversary-section__content">
 			<%= for (var i = 0, l = this.content.length; i < l; i++) { %>
@@ -30,50 +31,13 @@ Templates.editorsNote = `
 Templates.followUps = `
   <section class="anniversary-section collapsed <% this.palette %> anniversary-section--follow-ups" id="<% this.navigation.hash %>" data-key="followUps">
 		<% template(Templates.sectionHeader, {
-			title: 'Story follow-ups',
-			subtitle: 'Paroxysm of global death kindling the energy hidden in matter not a sunrise but a galaxyrise',
+			expand: true,
+			title: 'Then what',
+			punctuation: 'question',
+			subtitle: 'Their stories don’t end when our stories do. So we followed up.',
 		}) %>
 		<div class="anniversary-section__content">
 			<% template(Templates.quoteCards, {items: this.items, elasticstack: false}) %>
-		</div>
-  </section>
-`
-
-/********************************* WRITER SPOTLIGHTS *********************************/
-
-Templates.writerSpotlights = `
-  <section class="anniversary-section collapsed <% this.palette %> anniversary-section--writer-spotlights" id="<% this.navigation.hash %>" data-key="writerSpotlights">
-		<% template(Templates.sectionHeader, {
-			title: 'Writer spotlights',
-			subtitle: 'Extraordinary claims require extraordinary evidence a very small stage in a vast cosmic arena the carbon in our apple pies',
-		}) %>
-		<div class="anniversary-section__content">
-		</div>
-  </section>
-`
-
-/********************************* PHOTOGRAPHER SPOTLIGHTS *********************************/
-
-Templates.photogSpotlights = `
-  <section class="anniversary-section collapsed <% this.palette %> anniversary-section--photog-spotlights" id="<% this.navigation.hash %>" data-key="photogSpotlights">
-		<% template(Templates.sectionHeader, {
-			title: 'Photographer spotlights',
-			subtitle: 'Are creatures of the cosmos great turbulent clouds prime number at the edge of forever stirred by starlight stirred by starlight.',
-		}) %>
-		<div class="anniversary-section__content">
-		</div>
-  </section>
-`
-
-/********************************* BEHIND THE SCENES *********************************/
-
-Templates.behindTheScenes = `
-  <section class="anniversary-section collapsed <% this.palette %> anniversary-section--behind-the-scenes" id="<% this.navigation.hash %>" data-key="behindTheScenes">
-		<% template(Templates.sectionHeader, {
-			title: 'Behind the scenes',
-			subtitle: 'At the edge of forever prime number the carbon in our apple pies preserve and cherish that pale blue dot finite but unbounded',
-		}) %>
-		<div class="anniversary-section__content">
 		</div>
   </section>
 `
@@ -105,14 +69,47 @@ Templates.newsletterSignup = `
 		</div>
   </section>
 `
+Templates.newsletterSignup2 = Templates.newsletterSignup
+
+/********************************* WRITER SPOTLIGHTS *********************************/
+
+Templates.writerSpotlights = `
+  <section class="anniversary-section <% this.palette %> anniversary-section--writer-spotlights" id="<% this.navigation.hash %>" data-key="writerSpotlights">
+		<% template(Templates.sectionHeader, {
+			exploreLink: 'https://restofworld.org/2020/meet-the-influencers-activists/',
+			title: 'We love writers',
+			punctuation: 'period',
+			subtitle: 'We’re proud to have commissioned stories from 180 writers across the world this year. Let’s meet some of them.',
+		}) %>
+		<div class="anniversary-section__content">
+		</div>
+  </section>
+`
+
+/********************************* PHOTOGRAPHER SPOTLIGHTS *********************************/
+
+Templates.photogSpotlights = `
+  <section class="anniversary-section <% this.palette %> anniversary-section--photog-spotlights" id="<% this.navigation.hash %>" data-key="photogSpotlights">
+		<% template(Templates.sectionHeader, {
+			exploreLink: 'https://restofworld.org/2020/meet-the-influencers-activists/',
+			title: 'And photographers, too',
+			punctuation: 'period',
+			subtitle: 'Photojournalism is intense and intimate — then a pandemic made it even harder. Here are three of our favorites.',
+		}) %>
+		<div class="anniversary-section__content">
+		</div>
+  </section>
+`
 
 /********************************* COMMENTS *********************************/
 
 Templates.comments = `
   <section class="anniversary-section collapsed <% this.palette %> anniversary-section--comments" id="<% this.navigation.hash %>" data-key="comments">
 		<% template(Templates.sectionHeader, {
+			expand: true,
 			title: 'Never read the comments',
-			subtitle: 'Intelligent beings another world great turbulent clouds made in the interiors of collapsing stars the carbon in our apple pies',
+			punctuation: 'ellipsis',
+			subtitle: '...but this time, you should. Turns out our readers have the same insightful, irreverent and truly global mindset we do.',
 		}) %>
 		<div class="anniversary-section__content">
 			<% template(Templates.quoteCards, {items: this.items, elasticstack: true}) %>
@@ -120,21 +117,74 @@ Templates.comments = `
   </section>
 `
 
+/********************************* BEHIND THE SHOT *********************************/
+
+Templates.behindTheShot = `
+  <section class="anniversary-section <% this.palette %> anniversary-section--behind-the-scenes" id="<% this.navigation.hash %>" data-key="behindTheScenes">
+		<% template(Templates.sectionHeader, {
+			title: 'Behind the shot',
+			punctuation: 'period',
+			subtitle: 'But seriously, how did they do that? Go behind the scenes with Rest of World photography.',
+		}) %>
+		<div class="anniversary-section__content">
+			<div id="photostack-1" class="photostack">
+				<div class="photostack-inner">
+					<%= for (var i = 0, l = this.images.length; i < l; i++) { %>
+						<% template(Templates.btsImage, this.images[i]) %>
+					<%= } %>
+				</div>
+			</div>
+		</div>
+  </section>
+`
+
+Templates.btsImage = `
+<%= var dummy = !this.link; %>
+<figure <% dummy ? "data-dummy" : "" %>>
+	<a href="<% dummy ? "#" : this.link %>" class="photostack-img unloaded preload">
+		<img 
+			src="<% this.image.preload %>"
+			data-src="<% this.image.src %>"
+			data-srcset="<% this.image.srcset %>"
+			sizes="(min-width: 1440px) 700px, (min-width: 768px) 60vw, calc(100vw - 80px)"
+		/>
+	</a>
+	<figcaption>
+		<span class="photostack-title"><% dummy ? "" : this.caption %></span>
+	</figcaption>
+</figure>
+`
+
 /********************************* SHARED *********************************/
 
 Templates.sectionHeader = `
-<div class="anniversary-section__header">
+<header class="anniversary-section__header">
 	<div class="anniversary-section__header-wrapper">
-		<h2><% this.title %></h2>
+		<h2 class="<% this.punctuation %>"><% this.title %></h2>
 		<%= if (this.subtitle) { %>
 			<h3><% this.subtitle %></h3>
 		<%= } %>
-		<button class="anniversary-section__toggle meta">
-			<span>Expand</span>
-			<svg width="7" height="12" viewBox="0 0 7 12" xmlns="http://www.w3.org/2000/svg"><path d="M3.62164 0L0.734892 5L6.50839 5L3.62164 0ZM4.12164 12L4.12164 4.5L3.12164 4.5L3.12164 12L4.12164 12Z"/></svg>
-		</button>
+		<%= if (this.expand) { %>
+			<% template(Templates.expandBtn) %>
+		<%= } else if (this.exploreLink) { %>
+			<% template(Templates.exploreBtn, {link: this.exploreLink}) %>
+		<%= } %>
 	</div>
-</div>
+</header>
+`
+
+Templates.expandBtn = `
+<button class="anniversary-section__btn anniversary-section__btn--toggle meta">
+	<span>Expand</span>
+	<svg width="7" height="12" viewBox="0 0 7 12" xmlns="http://www.w3.org/2000/svg"><path d="M3.62164 0L0.734892 5L6.50839 5L3.62164 0ZM4.12164 12L4.12164 4.5L3.12164 4.5L3.12164 12L4.12164 12Z"/></svg>
+</button>
+`
+
+Templates.exploreBtn = `
+<a class="anniversary-section__btn anniversary-section__btn--explore meta" href="<% this.link %>">
+	<span>Explore</span>
+	<svg xmlns="http://www.w3.org/2000/svg" width="30" height="14" viewBox="0 0 30 14" fill="none"><path d="M29 0.999997L15.2154 13L0.999999 1"></path></svg>
+</a>
 `
 
 Templates.quoteCards = `
@@ -142,9 +192,9 @@ Templates.quoteCards = `
 	<div class="lp-quotes <% elasticstack %>">
 		<%= for (var i = 0, l = this.items.length; i < l; i++) { %>
 			<%= var item = this.items[i]; %>
-			<div class="lp-quote">
+			<div class="lp-quote unloaded preload">
 				<%= if (item.image) { %>
-					<img class="lp-quote__image" src="<% item.image %>">
+					<img class="lp-quote__image" src="<% item.image.preload %>" data-src="<% item.image.src %>">
 				<%= } %>
 				<div class="lp-quote__header">
 					<span class="lp-quote__header-source" data-source="<% item.source2 %>"></span>
