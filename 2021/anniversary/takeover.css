@@ -1,0 +1,217 @@
+body.takeover {
+	color: #000;
+}
+
+/* Mastehad adjustments */
+
+body.takeover .masthead {
+    top: unset;
+    margin-top: 0;
+}
+
+body.takeover.mast-ahoy .masthead {
+    top: 0;
+	margin-top: 0;
+}
+
+body.takeover .masthead-messaging {
+	display: none !important;
+}
+
+/* Takeover */
+
+#anniversary-global {
+    -webkit-transition: height 300ms ease-in-out;
+    -moz-transition: height 300ms ease-in-out;
+    -ms-transition: height 300ms ease-in-out;
+    -o-transition: height 300ms ease-in-out;
+    height: 0px;
+	overflow: hidden;
+	background-color: #0043EF;
+	color: white;
+}
+
+.anniversary-wrapper p {
+	line-height: 60px;
+	text-align: center;
+	font-family: "Input Mono", "SFMono-Regular", "Roboto Mono", "Lucida Console", monaco, courier, monospace;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+	font-size: 0.76em;
+	margin-top: 0;
+}
+
+.anniversary-wrapper p,
+.anniversary-wrapper a {
+	color: white;
+}
+
+#anniversary-global:hover .anniversary-wrapper a {
+	color: var(--bright);
+}
+
+/* Hide Bar */
+
+.page--home .masthead--hp {
+	border-top: 0;
+}
+
+/* Button */
+
+#anniversary-button {
+	display: block !important;
+	z-index: 990;
+	margin: auto 0.68em;
+	text-align: right;
+}
+
+body.article #anniversary-button {
+	position: relative;
+	margin: 0;
+    top: -7px;
+    right: -15px;
+}
+
+#anniversary-button button {
+	font-size: 24px;
+	cursor: pointer;
+	width: 36px;
+	border-radius: 30px;
+}
+
+#anniversary-button button:hover {
+	background-color: #0043EF;
+}
+
+@media (min-width: 992px) {
+	.page--home .masthead--hp .masthead-content .masthead-navigation {
+		grid-column: 7 / span 2;
+	}
+}
+
+@media (max-width: 440px) {
+	.anniversary-wrapper p {
+		line-height: 20px;
+		display: inline-block;
+		margin: 10px auto;
+	}
+	.anniversary-wrapper p span {
+		display: inline-block;
+	}
+}
+
+/* Confetti related */
+
+.post-header__image {
+	z-index: -77;
+}
+
+#confetti {
+    -webkit-transition: opacity 3s ease-in-out;
+    -moz-transition: opacity 3s ease-in-out;
+    -ms-transition: opacity 3s ease-in-out;
+    -o-transition: opacity 3s ease-in-out;
+     opacity: 1;
+}
+
+.pauseConfetti #confetti {
+     opacity: 0;
+}
+
+/* Gift */
+
+body.gift h1,
+body.gift h2,
+body.gift h3,
+body.gift .post-content > p {
+	font-family: 'Papyrus', 'Comic Sans MS', 'Comic Sans', serif; 
+}
+
+
+/* Callout on Article pages */
+
+#anniversary-explainer {
+    float: none;
+    max-width: 600px;
+    margin: 5px auto 20px auto;
+    width: calc(100vw - 40px);
+    min-width: 320px;
+}
+
+#anniversary-explainer-arrow {
+	transform: rotate(270deg);
+	position: absolute;
+	right: 12px;
+	top: 0;
+	bottom: 0;
+	margin: auto;
+	height: 32px;
+	width: 34px; }
+
+#anniversary-explainer > div {
+	background-color: #0043EF;
+	border-radius: 15px;
+	margin: 0;
+	padding: 15px 20px;
+	position: relative;
+}
+
+#anniversary-explainer h3 {
+	font-family: "Moderat", sans-serif;
+	font-size: 1.6rem;
+	font-weight: normal;
+	line-height: 1.14em;
+	margin: 0;
+	margin-right: 34px; 
+	color: white;
+}
+
+#anniversary-explainer h3 span.lead {
+	font-family: "Input Mono", "SFMono-Regular", "Roboto Mono", "Lucida Console", Monaco, Courier, monospace;
+	font-size: 1.2rem;
+	font-weight: bold;
+	text-transform: uppercase;
+	color: var(--bright);
+	color: white;
+	line-height: 1.8em;
+}
+
+#anniversary-explainer h3 span {
+	display: inline-block;
+}
+
+#anniversary-explainer a {
+	display: inline-block;
+	text-decoration: none;
+	border-bottom: 0;
+	margin: 0.32em 0;
+}
+
+#anniversary-explainer a:hover h3 span {
+	color: var(--bright) !important;
+}
+
+#anniversary-explainer a::after {
+	content: '';
+	border: 0;
+	position: absolute;
+	right: 40px;
+	top: 0;
+	margin: 12px;
+	height: calc( 90% - 15px);
+}
+
+@media (min-width: 768px) {
+	#anniversary-explainer {
+		width: 100%;
+	}
+}
+
+@media (min-width: 992px) {
+	#anniversary-explainer {
+		float: right;
+		margin: 5px 20px 20px 20px;
+		min-width: 330px;
+		max-width: 340px;
+	}
+}
