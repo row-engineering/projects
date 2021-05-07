@@ -91,6 +91,16 @@
 			line-height: 1.45;
 			&:empty { display: none; }
 		}
+
+		input[data-optional="true"] {
+			margin-top: 2rem;
+		}
+
+		&__submit {
+			input {
+				max-width: 100px;
+			}
+		}
 	}
 
 	@media (min-width: $tablet) {

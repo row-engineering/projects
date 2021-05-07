@@ -92,6 +92,12 @@
 			margin-top: 2rem;
 		}
 
+		hr {
+			width: 100%;
+			max-width: 100%;
+			margin-top: 4rem;
+		}
+
 		.team {
 			width: 100%;
 			max-width: 100%;
@@ -99,6 +105,13 @@
     	grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
 			align-items: start;
     	gap: 2.5rem;
+		}
+
+		.team-container {
+			width: 100%;
+			max-width: 100%;
+			margin-left: 0;
+			margin-right: 0;
 		}
 
 		.person {
@@ -185,8 +198,6 @@
 
 			hr {
 				grid-column: 1 / -1;
-				width: 100%;
-				max-width: 100%;
 				margin: 6.5rem 0;
 			}
 
