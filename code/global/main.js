@@ -53,7 +53,7 @@ var Takeover = {
 	},
 
 	insertTakeover: function() {
-		var link = '/year-one/';
+		var link = '/one-year/';
 		var div = document.createElement( 'DIV' );
 		div.id = 'anniversary-global';
 		div.innerHTML = [
@@ -152,7 +152,7 @@ var Takeover = {
 				self.pauseEffect();
 			});
 
-			var link = '/year-one/';
+			var link = '/one-year/';
 			div.addEventListener("click", function(e) {
 				location.href = location.origin + link;
 			});
@@ -189,7 +189,7 @@ var Takeover = {
 		div.id = 'anniversary-explainer';
 		div.innerHTML = `
 			<div class="">
-				<a href="/year-one/">
+				<a href="/one-year/">
 					<svg id="anniversary-explainer-arrow" width="26" height="15" viewBox="0 0 26 15" fill="none" xmlns="http://www.w3.org/2000/svg">
 						<path d="M1 1L13 13L25 1" stroke="white" stroke-width="2"/>
 					</svg>
