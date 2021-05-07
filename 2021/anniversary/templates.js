@@ -6,7 +6,7 @@ Templates.editorsNote = `
   <section class="anniversary-section collapsed <% this.palette %> anniversary-section--editors-note" id="<% this.navigation.hash %>" data-key="editorsNote">
 		<div class="anniversary-section__art">
 			<img class="lp-art__headshot" src="<% this.content.headshot %>">
-			<div class="lp-art__comment">“If there’s one thing I’ve learned over the past year, it’s that building something that doesn’t exist, for an audience that doesn’t exist yet, is <em>really</em> hard.”</div>
+			<div class="lp-art__comment">“If there’s one thing I’ve learned over the past year, it’s that building something that doesn’t exist, for an audience that’s only emerging, is <em>really</em> hard.”</div>
 		</div>
 		<% template(Templates.sectionHeader, {
 			expand: true,
