@@ -72,6 +72,11 @@ body.article #anniversary-button {
     right: -15px;
 }
 
+body.article.mast-ahoy #anniversary-button {
+	top: 2px;
+	right: 2px;
+}
+
 #anniversary-button button {
 	font-size: 24px;
 	cursor: pointer;
@@ -154,6 +159,7 @@ body.gift .post-content > p {
 	margin: 0;
 	padding: 15px 20px;
 	position: relative;
+	margin: 12px;
 }
 
 #anniversary-explainer h3 {
@@ -171,9 +177,9 @@ body.gift .post-content > p {
 	font-size: 1.2rem;
 	font-weight: bold;
 	text-transform: uppercase;
-	color: var(--bright);
 	color: white;
 	line-height: 1.8em;
+	display: block;
 }
 
 #anniversary-explainer h3 span {
@@ -209,9 +215,9 @@ body.gift .post-content > p {
 
 @media (min-width: 992px) {
 	#anniversary-explainer {
-		float: right;
+		/* float: right;
 		margin: 5px 20px 20px 20px;
 		min-width: 330px;
-		max-width: 340px;
+		max-width: 340px; */
 	}
 }

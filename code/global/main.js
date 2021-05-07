@@ -182,22 +182,24 @@ var Takeover = {
 			}
 		}
 
-		var firstTextBlock = document.querySelector('.post-content p')
-		var div = document.createElement( 'div' )
+		var textBlocks = document.querySelectorAll('.post-content > p');
+		var div = document.createElement( 'div' );
 
-		div.className = 'image--right-rail'
-		div.id = 'anniversary-explainer'
+		div.className = '';
+		div.id = 'anniversary-explainer';
 		div.innerHTML = `
-			<div class="image__container ">
+			<div class="">
 				<a href="/year-one/">
 					<svg id="anniversary-explainer-arrow" width="26" height="15" viewBox="0 0 26 15" fill="none" xmlns="http://www.w3.org/2000/svg">
-						<path d="M1 1L13 13L25 1" stroke="var(--bright)" stroke-width="2"/>
+						<path d="M1 1L13 13L25 1" stroke="white" stroke-width="2"/>
 					</svg>
 					<h3><span class="lead">One Year at Rest of World</span> <span>Don't miss our anniversary special.<span></h3>
 				</a>
 			</div>`
 
-		firstTextBlock.parentNode.insertBefore( div, firstTextBlock );
+		if (textBlocks[1]) {
+			textBlocks[1].parentNode.insertBefore( div, textBlocks[1].nextSibling );
+		}
 	}
 
 };
