@@ -5,8 +5,8 @@ window.Templates = {}
 Templates.editorsNote = `
   <section class="anniversary-section collapsed <% this.palette %> anniversary-section--editors-note" id="<% this.navigation.hash %>" data-key="editorsNote">
 		<div class="anniversary-section__art">
-			<img class="lp-art__headshot" src="<% this.content.headshot %>">
-			<div class="lp-art__comment">“If there’s one thing I’ve learned over the past year, it’s that building something that doesn’t exist, for an audience that doesn’t exist yet, is <em>really</em> hard.”</div>
+			<% template(Templates.headshot, { headshots: [this.content.headshot] }) %>
+			<div class="lp-art__comment"><p>“If there’s one thing I’ve learned over the past year, it’s that building something that doesn’t exist, for an audience that’s only emerging, is <em>really</em> hard.”</p></div>
 		</div>
 		<% template(Templates.sectionHeader, {
 			expand: true,
@@ -15,7 +15,9 @@ Templates.editorsNote = `
 		}) %>
 		<div class="anniversary-section__content">
 			<div class="editors-note__editor">
-				<img src="<% this.content.headshot %>">
+				<div class="unloaded preload">
+					<img src="<% this.content.headshot.preload %>" data-src="<% this.content.headshot.src %>">
+				</div>
 				<span class="meta">Executive Editor</span>
 				<h4>Anup Kaphle</h4>
 			</div>
@@ -87,15 +89,7 @@ Templates.newsletterSignup2 = Templates.newsletterSignup
 Templates.writerSpotlights = `
   <section class="anniversary-section <% this.palette %> anniversary-section--writer-spotlights" id="<% this.navigation.hash %>" data-key="writerSpotlights">
 		<div class="anniversary-section__art">
-			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Snigda_Poonam-320x320.jpeg">
-			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Mariya-Karimjee-320x320.jpg">
-			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Kirsten-Han-1-scaled-320x320.jpg">
-			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Atul-Bhattarai-320x320.jpg">
-			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Danai-Nesta-Kupemba-1-scaled-320x320.jpg">
-			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Danielle-Mackey-scaled-320x320.jpg">
-			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Samanth-Subramanian-scaled-320x320.jpg">
-			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Nilesh-Christopher-scaled-320x320.jpg">
-			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Leonid-Ragozin-scaled-320x320.jpg">
+			<% template(Templates.headshot, { headshots: this.headshots }) %>
 		</div>
 		<% template(Templates.sectionHeader, {
 			exploreLink: 'https://restofworld.org/2020/meet-the-influencers-activists/',
@@ -113,9 +107,7 @@ Templates.writerSpotlights = `
 Templates.photogSpotlights = `
   <section class="anniversary-section <% this.palette %> anniversary-section--photog-spotlights" id="<% this.navigation.hash %>" data-key="photogSpotlights">
 		<div class="anniversary-section__art">
-			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/JEAN-CHUNG-PROFILE-2-320x320.jpg">
-			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Oksana-Parafeniuk-headshot-1-320x320.jpg">
-			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Saumya_Headshot-320x320.jpg">
+			<% template(Templates.headshot, { headshots: this.headshots }) %>
 		</div>
 		<% template(Templates.sectionHeader, {
 			exploreLink: 'https://restofworld.org/2020/meet-the-influencers-activists/',
@@ -132,6 +124,40 @@ Templates.photogSpotlights = `
 
 Templates.comments = `
   <section class="anniversary-section collapsed <% this.palette %> anniversary-section--comments" id="<% this.navigation.hash %>" data-key="comments">
+		<div class="anniversary-section__art">
+			<div class="lp-art__comment lp-quotes">
+				<div class="lp-quote__header">
+					<span class="lp-quote__header-source" data-source="Hacker News"></span>
+					<span class="lp-quote__header-story">
+						On our "Want to buy a parrot? Please login via Facebook." story:
+					</span>
+				</div>
+				<div class="lp-quote__comment">
+					<p>Fellow bangladeshi here. [...] I will say, having operated these facebook based businesses, it is literally the worst and I can\'t wait for something else to take its place.</p>
+				</div>
+				<div class="lp-quote__attribution">
+					<span class="meta">
+						fardeem, Hacker News
+					</span>
+				</div>
+			</div>
+			<div class="lp-art__comment lp-quotes">
+				<div class="lp-quote__header">
+					<span class="lp-quote__header-source" data-source="Hacker News"></span>
+					<span class="lp-quote__header-story">
+						On our "Don’t pick up! The rise and fall of a massive industry based on missed calls" story:
+					</span>
+				</div>
+				<div class="lp-quote__comment">
+					<p>We still do this in Portugal, there is even a common expression for it "Dá-me/Dás-me um toque", which literally means touch me.</p>
+				</div>
+				<div class="lp-quote__attribution">
+					<span class="meta">
+						pjmlp, Hacker News
+					</span>
+				</div>
+			</div>
+		</div>
 		<% template(Templates.sectionHeader, {
 			expand: true,
 			title: 'Never read the comments',
@@ -216,14 +242,24 @@ Templates.exploreBtn = `
 </a>
 `
 
+Templates.headshot = `
+<%= for (var i = 0, l = this.headshots.length; i < l; i++) { %>
+	<div class="lp-art__headshot unloaded preload">
+		<img src="<% this.headshots[i].preload %>" data-src="<% this.headshots[i].src %>">
+	</div>
+<%= } %>
+`
+
 Templates.quoteCards = `
 	<%= var elasticstack = this.elasticstack ? 'elasticstack' : ''; %>
 	<div class="lp-quotes <% elasticstack %>">
 		<%= for (var i = 0, l = this.items.length; i < l; i++) { %>
 			<%= var item = this.items[i]; %>
-			<div class="lp-quote unloaded preload">
+			<div class="lp-quote">
 				<%= if (item.image) { %>
-					<img class="lp-quote__image" src="<% item.image.preload %>" data-src="<% item.image.src %>">
+					<div class="unloaded preload">
+						<img class="lp-quote__image" src="<% item.image.preload %>" data-src="<% item.image.src %>">
+					</div>
 				<%= } %>
 				<div class="lp-quote__header">
 					<span class="lp-quote__header-source" data-source="<% item.source2 %>"></span>

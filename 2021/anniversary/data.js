@@ -6,7 +6,10 @@ const data = {
 		},
 		palette: 'palette-50',
 		content: {
-			headshot: 'https://www.restofworld.org/wp-content/uploads/2020/05/anup-kaphle-1-160x160-1589211048.jpg',
+			headshot: {
+				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/DSC_1777-anup-320x320.jpg',
+				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/DSC_1777-anup-40x40.jpg',
+			},
 			letter: [
 				{
 					element: 'p',
@@ -293,6 +296,44 @@ const data = {
 			hash: 'writer-spotlights'
 		},
 		palette: 'palette-10',
+		headshots: [
+			{
+				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Snigda_Poonam-320x320.jpeg',
+				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Snigda_Poonam-40x40.jpeg',
+			},
+			{
+				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Mariya-Karimjee-320x320.jpg',
+				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Mariya-Karimjee-40x40.jpg',
+			},
+			{
+				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Kirsten-Han-1-scaled-320x320.jpg',
+				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Kirsten-Han-1-scaled-40x40.jpg',
+			},
+			{
+				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Atul-Bhattarai-320x320.jpg',
+				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Atul-Bhattarai-40x40.jpg',
+			},
+			{
+				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Danai-Nesta-Kupemba-1-scaled-320x320.jpg',
+				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Danai-Nesta-Kupemba-1-scaled-40x40.jpg',
+			},
+			{
+				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Danielle-Mackey-scaled-320x320.jpg',
+				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Danielle-Mackey-scaled-40x40.jpg',
+			},
+			{
+				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Samanth-Subramanian-scaled-320x320.jpg',
+				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Samanth-Subramanian-scaled-40x40.jpg',
+			},
+			{
+				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/YiLing_02-scaled-320x320.jpg',
+				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/YiLing_02-scaled-40x40.jpg',
+			},
+			{
+				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Leonid-Ragozin-scaled-320x320.jpg',
+				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Leonid-Ragozin-scaled-40x40.jpg',
+			},
+		]
 	},
 	photogSpotlights: {
 		navigation: {
@@ -300,6 +341,20 @@ const data = {
 			hash: 'photographer-spotlights'
 		},
 		palette: 'palette-20',
+		headshots: [
+			{
+				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/JEAN-CHUNG-PROFILE-2-320x320.jpg',
+				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/JEAN-CHUNG-PROFILE-2-40x40.jpg',
+			},
+			{
+				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Oksana-Parafeniuk-headshot-1-320x320.jpg',
+				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Oksana-Parafeniuk-headshot-1-40x40.jpg',
+			},
+			{
+				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Saumya_Headshot-320x320.jpg',
+				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Saumya_Headshot-40x40.jpg',
+			},
+		]
 	},
 	newsletterSignup2: {
 		palette: 'palette-50',
@@ -312,20 +367,20 @@ const data = {
 		palette: 'palette-60',
 		items: [
 			{
-				text: 'Well that game was a stupid idea.',
-				source: 'Edwin Davies',
-				source2: 'Facebook',
-				hed: 'Zanzibar’s project to put itself on Google Street View has angered a legion of European video game streamers',
-				storyLink: 'https://restofworld.org/2021/zanzibar-google-street-view-geoguessr/',
-				commentLink: 'https://www.facebook.com/readrestofworld/posts/304947984375010',
+				text: 'Just a text message? Psh. In China some microlenders will accept nude pictures as collateral – & release them publicly if you don\'t pay.',
+				source: 'gojomo',
+				source2: 'Hacker News',
+				hed: 'This lending app publicly shames you when you’re late on loan payment',
+				storyLink: 'https://restofworld.org/2020/okash-microlending-public-shaming/',
+				commentLink: 'https://news.ycombinator.com/item?id=24395363',
 			},
 			{
-				text: 'Can someone explain the language phenomenon of referring to a set of people as "uncles and aunties"?',
-				source: 'legerdemain',
+				text: 'We still do this in Portugal, there is even a common expression for it "Dá-me/Dás-me um toque", which literally means touch me.',
+				source: 'pjmlp',
 				source2: 'Hacker News',
-				hed: 'WhatsApp is at risk of losing its most loyal customers: Indian uncles and aunties',
-				storyLink: 'https://restofworld.org/2021/whatsapp-risks-losing-its-loyal-customers/',
-				commentLink: 'https://news.ycombinator.com/item?id=25847251',
+				hed: 'Don’t pick up! The rise and fall of a massive industry based on missed calls',
+				storyLink: 'https://restofworld.org/2021/the-rise-and-fall-of-missed-calls-in-india/',
+				commentLink: 'https://news.ycombinator.com/item?id=26814748',
 			},
 			{
 				text: '8200-alumni, can confirm lol.',
@@ -344,38 +399,6 @@ const data = {
 				commentLink: 'https://news.ycombinator.com/item?id=26232760',
 			},
 			{
-				text: 'Just a text message? Psh. In China some microlenders will accept nude pictures as collateral – & release them publicly if you don\'t pay.',
-				source: 'gojomo',
-				source2: 'Hacker News',
-				hed: 'This lending app publicly shames you when you’re late on loan payment',
-				storyLink: 'https://restofworld.org/2020/okash-microlending-public-shaming/',
-				commentLink: 'https://news.ycombinator.com/item?id=24395363',
-			},
-			{
-				text: 'We still do this in Portugal, there is even a common expression for it "Dá-me/Dás-me um toque", which literally means touch me.',
-				source: 'pjmlp',
-				source2: 'Hacker News',
-				hed: 'Don’t pick up! The rise and fall of a massive industry based on missed calls',
-				storyLink: 'https://restofworld.org/2021/the-rise-and-fall-of-missed-calls-in-india/',
-				commentLink: 'https://news.ycombinator.com/item?id=26814748',
-			},
-			{
-				text: 'In Italy it’s a “squillino”, a little ring.',
-				source: 'oyg',
-				source2: 'Hacker News',
-				hed: 'Don’t pick up! The rise and fall of a massive industry based on missed calls',
-				storyLink: 'https://restofworld.org/2021/the-rise-and-fall-of-missed-calls-in-india/',
-				commentLink: 'https://news.ycombinator.com/item?id=26814748',
-			},
-			{
-				text: 'This was a thing in Nigeria in the early 2000s too. We called it flashing.',
-				source: 'jibolash',
-				source2: 'Hacker News',
-				hed: 'Don’t pick up! The rise and fall of a massive industry based on missed calls',
-				storyLink: 'https://restofworld.org/2021/the-rise-and-fall-of-missed-calls-in-india/',
-				commentLink: 'https://news.ycombinator.com/item?id=26814748',
-			},
-			{
 				text: 'Fellow bangladeshi here. [...] I will say, having operated these facebook based businesses, it is literally the worst and I can\'t wait for something else to take its place.',
 				source: 'fardeem',
 				source2: 'Hacker News',
@@ -390,6 +413,38 @@ const data = {
 				hed: 'Want to buy a parrot? Please login via Facebook.',
 				storyLink: 'https://restofworld.org/2020/bangladesh-economy-runs-on-facebook/',
 				commentLink: 'https://news.ycombinator.com/item?id=23914982',
+			},
+			{
+				text: 'Well that game was a stupid idea.',
+				source: 'Edwin Davies',
+				source2: 'Facebook',
+				hed: 'Zanzibar’s project to put itself on Google Street View has angered a legion of European video game streamers',
+				storyLink: 'https://restofworld.org/2021/zanzibar-google-street-view-geoguessr/',
+				commentLink: 'https://www.facebook.com/readrestofworld/posts/304947984375010',
+			},
+			{
+				text: 'Can someone explain the language phenomenon of referring to a set of people as "uncles and aunties"?',
+				source: 'legerdemain',
+				source2: 'Hacker News',
+				hed: 'WhatsApp is at risk of losing its most loyal customers: Indian uncles and aunties',
+				storyLink: 'https://restofworld.org/2021/whatsapp-risks-losing-its-loyal-customers/',
+				commentLink: 'https://news.ycombinator.com/item?id=25847251',
+			},
+			{
+				text: 'Zoom this, zoom that. Is zoom paying journalists to name drop their product everywhere?',
+				source: 'ydnaclementine',
+				source2: 'Hacker News',
+				hed: 'Death decreed over Zoom',
+				storyLink: 'https://restofworld.org/2020/death-decreed-over-zoom/',
+				commentLink: 'https://news.ycombinator.com/item?id=24565439',
+			},
+			{
+				text: 'For once, something that \'kpop fans\' did wasn\'t being deemed negative or foolish.',
+				source: '@sakura_tuanct',
+				source2: 'Twitter',
+				hed: 'How K-pop fans mobilized globally to change Twitter’s policy',
+				storyLink: 'https://restofworld.org/2020/kpop-jonghyun-twitter-policy/',
+				commentLink: 'https://twitter.com/textfiles/status/1262775499576815617',
 			},
 			{
 				text: 'This should be illegal. Now I’m in a bad mood',
@@ -424,29 +479,21 @@ const data = {
 				commentLink: 'https://news.ycombinator.com/item?id=24565439',
 			},
 			{
-				text: 'Zoom this, zoom that. Is zoom paying journalists to name drop their product everywhere?',
-				source: 'ydnaclementine',
+				text: 'In Italy it’s a “squillino”, a little ring.',
+				source: 'oyg',
 				source2: 'Hacker News',
-				hed: 'Death decreed over Zoom',
-				storyLink: 'https://restofworld.org/2020/death-decreed-over-zoom/',
-				commentLink: 'https://news.ycombinator.com/item?id=24565439',
+				hed: 'Don’t pick up! The rise and fall of a massive industry based on missed calls',
+				storyLink: 'https://restofworld.org/2021/the-rise-and-fall-of-missed-calls-in-india/',
+				commentLink: 'https://news.ycombinator.com/item?id=26814748',
 			},
 			{
-				text: 'For once, something that \'kpop fans\' did wasn\'t being deemed negative or foolish.',
-				source: '@sakura_tuanct',
-				source2: 'Twitter',
-				hed: 'How K-pop fans mobilized globally to change Twitter’s policy',
-				storyLink: 'https://restofworld.org/2020/kpop-jonghyun-twitter-policy/',
-				commentLink: 'https://twitter.com/textfiles/status/1262775499576815617',
+				text: 'This was a thing in Nigeria in the early 2000s too. We called it flashing.',
+				source: 'jibolash',
+				source2: 'Hacker News',
+				hed: 'Don’t pick up! The rise and fall of a massive industry based on missed calls',
+				storyLink: 'https://restofworld.org/2021/the-rise-and-fall-of-missed-calls-in-india/',
+				commentLink: 'https://news.ycombinator.com/item?id=26814748',
 			},
-			{
-				text: 'Leave Afrika alone.',
-				source: '@PitOshMkenya',
-				source2: 'Twitter',
-				hed: 'Tanzania’s president was a digital rights tyrant. His death offers a brief window for change',
-				storyLink: 'https://restofworld.org/2021/magufulis-death-offers-a-window-for-digital-change/',
-				commentLink: 'https://twitter.com/PitOshMkenya/status/1381937353846034440 ',
-			}
 		],
 	},
 	behindTheShot: {
