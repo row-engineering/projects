@@ -48,6 +48,7 @@
 			margin-bottom: 3.5rem;
 			transition: height 250ms ease-in-out;
 			height: 0;
+			overflow: hidden;
 
 			.menu__item {
 				display: block;
@@ -137,13 +138,35 @@
 			width: 100%;
 			max-width: 100%;
 
-			p, h2, h3, h4, h5, h6, ul, ol, li, .custom-html {
+			p, h2, h3, h4, h5, h6, ul, ol, li, figure, .custom-html {
 				width: 100%;
 				max-width: 680px;
 				margin-left: 0;
 				margin-right: 0;
 				padding-left: 0;
 				padding-right: 0;
+			}
+
+			.image {
+				&--wide, &--fulwidth, &--screenshot-browser {
+					max-width: 100%;
+				}
+
+				&--float, &--right-rail {
+					width: 50%;
+					float: right;
+					margin-left: 2.5rem;
+				}
+
+				&--screenshot-ios, &--screenshot-android {
+					width: 33%;
+					float: right;
+					margin-left: 2.5rem;
+				}
+
+				figcaption {
+					margin-top: 1rem;
+				}
 			}
 		}
 
