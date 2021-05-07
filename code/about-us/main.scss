@@ -1,6 +1,23 @@
 @import '../../symlinked-styles/production/variables';
 
 .page-content {
+
+	.team {
+		width: 100%;
+		max-width: 100%;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+		align-items: start;
+		gap: 2.5rem;
+	}
+
+	.team-container {
+		width: 100%;
+		max-width: 100%;
+		margin-left: 0;
+		margin-right: 0;
+	}
+
 	.person {
 		.name { margin: 0; }
 
@@ -28,66 +45,29 @@
 		}
 	}
 
-	.person-headshot {
-		position: relative;
-		padding-left: 112px;
-		margin-top: 50px;
-		margin-bottom: 23px;
-
-		&::before {
-			content: "";
-			display: block;
-			width: 92px;
-			height: 92px;
-			background-repeat: no-repeat;
-			background-size: cover;
-			background-position: top left;
-			border-radius: 50%;
-			position: absolute;
-			left: 0;
-			top: -8px;
-			// background-image url is set via the freeform code block on a dev vs staging vs prod basis
-		}
-
-		em {
-			display: block;
-			font-style: normal;
-			font-weight: normal;
-		}
-	}
-
-
-	.team {
-		margin: 40px auto;
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		border-bottom: 1px solid black;
-
-		&-header { text-align: center; }
-
-		.person {
-			flex-basis: calc(50% - 10px);
-			margin-bottom: 30px;
-		}
-	}
-
 	@media (min-width: $tablet) {
-		.team .person {
-			margin-bottom: 40px;
+
+		.team-container {
+			grid-column: 1 / 4;
+
+			h3 {
+				margin: 0 0 1rem 0;
+				font-size: 2.8rem;
+			}
+		}
+
+		.team {
+			grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+		}
+
+		.team {
+			grid-column: 4 / 9;
 		}
 	}
 
 	@media (min-width: $desktop) {
-		.team {
-			max-width: 790px;
-			justify-content: flex-start;
-
-			.person {
-				flex-basis: 250px;
-				margin-right: 20px;
-				&:nth-child(3n + 3) { margin-right: 0; }
-			}
+		.team-container {
+			grid-column: 1 / 3;
 		}
 	}
 }

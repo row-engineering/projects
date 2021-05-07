@@ -1,18 +1,11 @@
-(function() {
+(function () {
 	const AboutUs = {
 		init() {
-			this.people = window.people || this.peopleDefs
-			this.insertHeads()
+			this.content = document.querySelector('.page-content')
 			this.insertTeam()
 			this.addSocialListeners()
-		},
-
-		insertHeads() {
-			const people = document.querySelectorAll('ul.person-head')
-			people.forEach(list => {
-				const markup = this.getMarkup(list, 'person person-headshot')
-				list.parentElement.replaceChild(markup, list)
-			})
+			this.createNav()
+			this.createTeamContainer()
 		},
 
 		insertTeam() {
@@ -20,12 +13,12 @@
 			containers.forEach(c => {
 				const people = c.querySelectorAll('ul')
 				const div = document.createElement('div')
-				
+
 				people.forEach(list => {
 					const markup = this.getMarkup(list, 'person')
 					div.insertAdjacentElement('beforeend', markup)
 				})
-				
+
 				div.className = 'team'
 				c.parentElement.replaceChild(div, c)
 			})
@@ -35,10 +28,10 @@
 			const info = this.extractInfo(list)
 			let div = false
 			if (info.name) {
-				div 							= document.createElement('div')
-				div.className		 	= personClass
-				div.dataset.name 	= info.name.replace(' ', '-')
-				div.innerHTML 		= this.personMarkup(info)
+				div = document.createElement('div')
+				div.className = personClass
+				div.dataset.name = info.name.replace(' ', '-')
+				div.innerHTML = this.personMarkup(info)
 			}
 			return div
 		},
@@ -106,6 +99,23 @@
 				}
 				if (url) {
 					window.open(url, '_blank')
+				}
+			}
+		},
+
+		createNav() {
+			if (this.content) {
+				this.content.insertAdjacentElement('afterbegin', document.querySelector('.about-nav'))
+			}
+		},
+
+		createTeamContainer() {
+			if (this.content) {
+				const divider = document.querySelector('hr')
+				divider.insertAdjacentHTML('afterend', '<div class="team-container"></div>')
+				const container = document.querySelector('.team-container')
+				while (container.nextElementSibling && container.nextElementSibling.tagName !== 'DIV') {
+					container.insertAdjacentElement('beforeend', container.nextElementSibling)
 				}
 			}
 		}
