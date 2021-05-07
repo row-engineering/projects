@@ -47,7 +47,7 @@ body.takeover .masthead-messaging {
 }
 
 #anniversary-global:hover .anniversary-wrapper a {
-	color: var(--bright);
+	opacity: 0.7;
 }
 
 /* Hide Bar */
@@ -194,7 +194,7 @@ body.gift .post-content > p {
 }
 
 #anniversary-explainer a:hover h3 span {
-	color: var(--bright) !important;
+	opacity: 0.7;
 }
 
 #anniversary-explainer a::after {
