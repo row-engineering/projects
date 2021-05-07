@@ -71,28 +71,43 @@
 		padding: 80px 20px 40px;
 		height: 100vh;
 		width: 100vw;
-		max-width: none;
+		max-width: 1440px;
 
 		&__title {
 			@extend %period;
 			display: inline-block;
-			font-size: 7rem;
+			font-size: 10rem;
 			max-width: 500px;
 			text-align: left;
+		}
+
+		&__subtitle {
+			font-size: 2rem;
+    	font-weight: normal;
 		}
 
 		@media (min-width: $tablet) {
 			padding: 140px 40px 80px;
 
 			&__title {
-				font-size: 10rem;
+				font-size: 13rem;
 				max-width: 700px;
+			}
+
+			&__subtitle {
+				font-size: 2.4rem;
 			}
 		}
 
 		@media (min-width: $desktop) {
 			padding-left: 80px;
 			padding-right: 80px;
+
+			&__subtitle {
+				font-size: 2.8rem;
+				max-width: 700px;
+				margin: 60px 0 0 0;
+			}
 		}
 
 		@media (min-width: $xlarge) {
@@ -267,58 +282,117 @@
 		&--editors-note {
 			--bright2: #{$bright-60};
 
-			p {
-				max-width: 600px;
-				margin-left: auto;
-				margin-right: auto;
+			.editors-note {
+				&__editor {
+					float: right;
+    			margin: 30px 0 20px 30px;
 
-				&:first-child {
-					font-size: 2rem;
+					img {
+						width: 100px;
+						height: 100px;
+						border-radius: 50%;
+						border: 1px solid var(--bright);
+						margin: 0 auto 15px;
+					}
 
 					span {
-						display: inline-block;
-						float: left;
-						font-size: 9rem;
-						line-height: 7.3rem;
-						min-width: 8.2rem;
-						font-weight: bold;
-						text-align: center;
-						margin: 4px 10px 0 0;
-						padding-top: 0.1em;
-						background: var(--bright);
-						color: var(--body);
+    				display: block;
+						margin-bottom: 8px;
+					}
+
+					h4 {
+						font-size: 2.4rem;
+    				margin: 0;
 					}
 				}
 
-				&:not(:first-child) {
-					font-family: $gtsectra;
-				}
-			}
+				&__note {
+    			margin-top: 30px;
 
-			.pullquote {
-				margin-bottom: 20px;
+					p {
+						max-width: 600px;
+						margin-left: auto;
+						margin-right: auto;
 
-				p {
-					font-family: $gtsectra;
-					font-size: 2.8rem;
+						&:first-child {
+							font-size: 2rem;
+
+							span {
+								display: inline-block;
+								float: left;
+								font-size: 9rem;
+								line-height: 7.3rem;
+								min-width: 8.2rem;
+								font-weight: bold;
+								text-align: center;
+								margin: 4px 10px 0 0;
+								padding-top: 0.1em;
+								background: var(--bright);
+								color: var(--body);
+							}
+						}
+
+						&:not(:first-child) {
+							font-family: $gtsectra;
+						}
+					}
+
+					.pullquote {
+						margin-bottom: 20px;
+
+						p {
+							font-family: $gtsectra;
+							font-size: 2.8rem;
+						}
+					}
 				}
 			}
 
 			@media (min-width: $tablet) {
-				p:first-child {
-					font-size: 2.2rem;
+				.editors-note__note {
+					p:first-child {
+						font-size: 2.2rem;
 
-					span {
-						font-size: 9.7rem;
-						line-height: 8rem;
-						min-width: 9rem;
+						span {
+							font-size: 9.7rem;
+							line-height: 8rem;
+							min-width: 9rem;
+						}
 					}
 				}
 			}
 
 			@media (min-width: $desktop) {
-				.pullquote p {
-					font-size: 4rem;
+				.editors-note {
+					&__editor {
+						float: none;
+						grid-column: 1 / span 2;
+						margin: 30px 0;
+
+						img {
+							margin-left: 0;
+						}
+					}
+
+					&__note {
+						grid-column: 3 / span 5;
+
+						.pullquote p {
+							font-size: 4rem;
+						}
+					}
+				}
+			}
+
+			@media (min-width: $xlarge) {
+				.editors-note {
+					&__editor {
+						grid-column-end: 2;
+					}
+
+					&__note {
+						grid-column: 2 / span 6;
+					}
 				}
 			}
 		}
