@@ -32,6 +32,10 @@ Templates.editorsNote = `
 								<p><% block.content %></p>
 							</blockquote>
 						</figure>
+					<%= } else if (block.element === 'img') { %>
+						<div class="editors-note__note__img unloaded preload">
+							<img src="<% block.img.preload %>" data-src="<% block.img.src %>" data-srcset="<% block.img.srcset %>">
+						</div>
 					<%= } %>
 				<%= } %>
 			</div>
@@ -272,7 +276,7 @@ Templates.quoteCards = `
 				</div>
 				<div class="lp-quote__attribution">
 					<%= if (item.commentLink) { %>
-						<a class="meta" href="<% item.commentLink %> target="_blank">
+						<a class="meta" href="<% item.commentLink %>" target="_blank">
 							<% item.source %>, <% item.source2 %>
 						</a>
 					<%= } else { %>

@@ -71,6 +71,7 @@
 		padding: 80px 20px 40px;
 		height: 100vh;
 		width: 100vw;
+		max-height: 800px;
 		max-width: 1440px;
 
 		&__title {
@@ -163,6 +164,8 @@
     // position: relative;
 		background: var(--body);
     width: 100vw;
+		max-width: 1440px;
+		position: relative;
 		margin-bottom: 0;
 		// overflow-x: hidden;
 
@@ -207,6 +210,9 @@
 			color: white;
 			background: var(--bright2);
 			padding: 50px 20px 40px;
+			min-height: 350px;
+			display: flex;
+			align-items: center;
 
 			h2 {
 				font-size: 5rem;
@@ -300,6 +306,8 @@
 			}
 
 			&__header {
+				min-height: 400px;
+
 				h3 {
 					max-width: 70%;
 					margin-left: 0;
@@ -366,6 +374,10 @@
 
 				&__comment {
 					transform: rotate(-15deg) translate(20px, -15px);
+
+					p {
+						margin-bottom: 0;
+					}
 				}
 			}
 
@@ -428,9 +440,13 @@
 						}
 					}
 
-					.pullquote {
-						margin-bottom: 20px;
+					.pullquote,
+					&__img {
+						max-width: 600px;
+						margin: 0 auto 20px;
+					}
 
+					.pullquote {
 						p {
 							font-family: $gtsectra;
 							font-size: 2.8rem;
@@ -527,23 +543,18 @@
 				.lp-quote {
 					padding-bottom: 25px;
 					margin-bottom: 25px;
+					width: 50%;
+
+					&:nth-child(odd) {
+						margin-right: 0;
+						padding-right: 25px;
+					}
 
 					&__comment p {
 						font-size: 2.4rem;
 					}
 				}
 			}
-
-			// @media (min-width: $desktop) {
-			// 	.lp-quote {
-			// 		width: calc(33.33% - 20px);
-			// 		margin-right: 30px;
-
-			// 		&:nth-child(3n + 3) {
-			// 			margin-right: 0;
-			// 		}
-			// 	}
-			// }
 		}
 
 		/*** WRITER SPOTLIGHTS ***/
@@ -564,10 +575,6 @@
 				}
 			}
 
-			.anniversary-section__header-content {
-				max-width: 60%;
-			}
-
 			@media (min-width: $tablet) {
 				.lp-art__headshot {
 					&:nth-child(1) { transform: translate(-33vw, -20px); }
@@ -581,6 +588,10 @@
 				// .anniversary-section__header h3 {
 				// 	max-width: none;
 				// }
+
+				.anniversary-section__header-content {
+					max-width: 60%;
+				}
 			}
 
 			@media (min-width: $desktop) {
@@ -620,6 +631,12 @@
 
 			.anniversary-section__header {
 				--art-height: 300px;
+			}
+
+			@media (max-width: $tablet) {
+				.anniversary-section__header-content h2 {
+					font-size: 4.7rem;
+				}
 			}
 
 			@media (min-width: $tablet) {
@@ -978,16 +995,6 @@
 
 				&-dots {
 					display: none;
-				}
-
-				&-arrow {
-					&--prev {
-						background: linear-gradient(to right, var(--bright2), transparent);
-					}
-
-					&--next {
-						background: linear-gradient(to left, var(--bright2), transparent);
-					}
 				}
 
 				figure {
