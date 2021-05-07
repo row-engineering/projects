@@ -148,7 +148,7 @@
 
       &-location {
         display: block;
-        .city + .country:not(:empty)::before { content: ', '; }
+        .city:not(:empty)::after { content: ', '; }
       }
     }
 
