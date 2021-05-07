@@ -186,12 +186,15 @@
 				}
 
 				&__comment {
-					font-size: 2.2rem;
 					background: white;
 					width: calc(100vw - 60px);
 					padding: 30px 20px;
 					margin: 0 30px;
 					border: 1px solid var(--bright);
+
+					p {
+						font-size: 2.2rem;
+					}
 				}
 			}
 
@@ -632,7 +635,7 @@
 					&-content {
 						max-width: 900px;
 					}
-					
+
 					h3 {
 						max-width: 70%;
 					}
@@ -839,6 +842,7 @@
 		/*** FROM THE COMMENTS ***/
 		&--comments {
 			--bright2: #{$bright-50};
+			--art-height: 600px;
 
 			background: var(--bright2);
 
@@ -863,6 +867,77 @@
 					}
 					&[data-source="Hacker News"] {
 						background-image: url(/wp-content/projects/2021/anniversary/assets/hackernews.svg);
+					}
+				}
+			}
+
+			.anniversary-section__art {
+				width: 100%;
+
+				.lp-art__comment {
+					position: absolute;
+					top: 0;
+					padding: 15px 15px 15px 20px;
+
+					&:nth-child(1) { transform: rotate(-15deg) translate(-10px, 0); }
+					&:nth-child(2) { transform: rotate(15deg) translate(80px, 180px); }
+				}
+			}
+
+			@media (min-width: $tablet) {
+				.anniversary-section {
+					&__art {
+						.lp-art__comment {
+							right: 0;
+
+							&:nth-child(2) {
+								transform: rotate(15deg) translate(115px, 180px);
+							}
+
+							.lp-quote__comment > p {
+								font-size: 2.2rem;
+							}
+						}
+
+					}
+
+					&__header-content {
+						max-width: 600px;
+					}
+				}
+			}
+
+			@media (min-width: $desktop) {
+				.anniversary-section {
+					&__art {
+						.lp-art__comment {
+							width: 500px;
+
+							&:nth-child(1) { transform: rotate(-10deg) translate(-55px, 310px); }
+							&:nth-child(2) { transform: rotate(10deg) translate(0, 485px); }
+						}
+					}
+
+					&__header-content {
+						max-width: 700px;
+					}
+				}
+			}
+
+			@media (min-width: $xlarge) {
+				.anniversary-section {
+					&__art {
+						.lp-art__comment {
+							width: 600px;
+
+							.lp-quote__comment > p {
+								font-size: 2.8rem;
+							}
+						}
+					}
+
+					&__header-content {
+						max-width: 700px;
 					}
 				}
 			}

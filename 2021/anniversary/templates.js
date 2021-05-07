@@ -6,7 +6,7 @@ Templates.editorsNote = `
   <section class="anniversary-section collapsed <% this.palette %> anniversary-section--editors-note" id="<% this.navigation.hash %>" data-key="editorsNote">
 		<div class="anniversary-section__art">
 			<% template(Templates.headshot, { headshots: [this.content.headshot] }) %>
-			<div class="lp-art__comment">“If there’s one thing I’ve learned over the past year, it’s that building something that doesn’t exist, for an audience that’s only emerging, is <em>really</em> hard.”</div>
+			<div class="lp-art__comment"><p>“If there’s one thing I’ve learned over the past year, it’s that building something that doesn’t exist, for an audience that’s only emerging, is <em>really</em> hard.”</p></div>
 		</div>
 		<% template(Templates.sectionHeader, {
 			expand: true,
@@ -124,6 +124,40 @@ Templates.photogSpotlights = `
 
 Templates.comments = `
   <section class="anniversary-section collapsed <% this.palette %> anniversary-section--comments" id="<% this.navigation.hash %>" data-key="comments">
+		<div class="anniversary-section__art">
+			<div class="lp-art__comment lp-quotes">
+				<div class="lp-quote__header">
+					<span class="lp-quote__header-source" data-source="Hacker News"></span>
+					<span class="lp-quote__header-story">
+						On our "Want to buy a parrot? Please login via Facebook." story:
+					</span>
+				</div>
+				<div class="lp-quote__comment">
+					<p>Fellow bangladeshi here. [...] I will say, having operated these facebook based businesses, it is literally the worst and I can\'t wait for something else to take its place.</p>
+				</div>
+				<div class="lp-quote__attribution">
+					<span class="meta">
+						fardeem, Hacker News
+					</span>
+				</div>
+			</div>
+			<div class="lp-art__comment lp-quotes">
+				<div class="lp-quote__header">
+					<span class="lp-quote__header-source" data-source="Hacker News"></span>
+					<span class="lp-quote__header-story">
+						On our "Don’t pick up! The rise and fall of a massive industry based on missed calls" story:
+					</span>
+				</div>
+				<div class="lp-quote__comment">
+					<p>We still do this in Portugal, there is even a common expression for it "Dá-me/Dás-me um toque", which literally means touch me.</p>
+				</div>
+				<div class="lp-quote__attribution">
+					<span class="meta">
+						pjmlp, Hacker News
+					</span>
+				</div>
+			</div>
+		</div>
 		<% template(Templates.sectionHeader, {
 			expand: true,
 			title: 'Never read the comments',
@@ -221,9 +255,11 @@ Templates.quoteCards = `
 	<div class="lp-quotes <% elasticstack %>">
 		<%= for (var i = 0, l = this.items.length; i < l; i++) { %>
 			<%= var item = this.items[i]; %>
-			<div class="lp-quote unloaded preload">
+			<div class="lp-quote">
 				<%= if (item.image) { %>
-					<img class="lp-quote__image" src="<% item.image.preload %>" data-src="<% item.image.src %>">
+					<div class="unloaded preload">
+						<img class="lp-quote__image" src="<% item.image.preload %>" data-src="<% item.image.src %>">
+					</div>
 				<%= } %>
 				<div class="lp-quote__header">
 					<span class="lp-quote__header-source" data-source="<% item.source2 %>"></span>
