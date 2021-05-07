@@ -155,10 +155,13 @@ import throttle from  '../../shared/utils/throttle'
 			if (activeItem) activeItem.classList.remove('active')
 
 			if (section) {
-				const palette = data[section.dataset.key].palette
+
 				const currentNavItem = this.navigation.querySelector(`li[data-section="${section.id}"]`)
-				
-				this.navigation.className = `anniversary-navigation meta ${palette}`
+
+				if (data[section.dataset.key]) {
+					const palette = data[section.dataset.key].palette
+					this.navigation.className = `anniversary-navigation meta ${palette}`
+				}
 
 				if (currentNavItem) {
 					currentNavItem.classList.add('active')
