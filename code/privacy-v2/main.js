@@ -1,5 +1,5 @@
 (function () {
-	const Ethics = {
+	const Privacy = {
 		init() {
 			this.heading = document.querySelector('.page-heading')
 			this.createNav()
@@ -43,5 +43,5 @@
 		}
 	}
 
-	Ethics.init()
+	Privacy.init()
 }())
