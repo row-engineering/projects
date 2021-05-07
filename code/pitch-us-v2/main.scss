@@ -112,6 +112,8 @@
 
 			.visible-hed {
 				margin: 0;
+				max-width: 100%;
+				display: block;
 				padding-bottom: 4rem;
 				border-bottom: 2px solid var(--bright);
 			}
