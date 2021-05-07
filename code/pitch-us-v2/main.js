@@ -64,7 +64,7 @@
 			// validate on submit
 			this.form.addEventListener('submit', function(e) {
 				e.preventDefault();
-				PitchForm.validateForm();
+				PitchUs.validateForm();
 			});
 		},
 
@@ -72,8 +72,8 @@
 			let params = [];
 			let valid = true
 
-			for (let i = 0, l = PitchForm.fields.length; i < l; i++) {
-				const field = PitchForm.fields[i]
+			for (let i = 0, l = PitchUs.fields.length; i < l; i++) {
+				const field = PitchUs.fields[i]
 
 				if ( field.value === '' && field.name !== 'visual' && !field.getAttribute('data-optional') ) {
 					field.parentElement.classList.add('form__field--invalid')
@@ -85,11 +85,11 @@
 
 			if (valid) {
 				params = params.join('&') + '&submit=Submit';
-				PitchForm.send(params)
-				PitchForm.submitBtn.disabled = true
+				PitchUs.send(params)
+				PitchUs.submitBtn.disabled = true
 			} else {
-				PitchForm.missingFieldsMsg(true)
-				PitchForm.addInvalidListeners()
+				PitchUs.missingFieldsMsg(true)
+				PitchUs.addInvalidListeners()
 			}
 		},
 
@@ -114,9 +114,9 @@
 						// filled in? see if there are any other invalid fields remaining.
 						// if not, clear the error message at the bottom of the form
 						if (document.querySelectorAll('.form__field--invalid').length === 0) {
-							PitchForm.missingFieldsMsg(false)
+							PitchUs.missingFieldsMsg(false)
 						} else {
-							PitchForm.missingFieldsMsg(true)
+							PitchUs.missingFieldsMsg(true)
 						}
 					}
 				})
@@ -130,7 +130,7 @@
 			http.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
 			http.onreadystatechange = function() {
 				if (http.readyState === 4 && http.status === 200) {
-					PitchForm.afterSubmission( http.responseText );
+					PitchUs.afterSubmission( http.responseText );
 				}
 			}
 			http.send(params);
@@ -144,8 +144,8 @@
 			response = JSON.parse(response)
 			const message = response.message ? response.message : 'We tried to submit your pitch but something went wrong. Please contact us at <a href="mailto:hello@restofworld.org?subject=PITCH">hello@restofworld.org</a>.'
 			document.querySelector('.pitch-form__submit__success').innerText = message
-			PitchForm.submitBtn.value = 'Submitted'
-			setTimeout(() => PitchForm.submitBtn.disabled = false, 1000)
+			PitchUs.submitBtn.value = 'Submitted'
+			setTimeout(() => PitchUs.submitBtn.disabled = false, 1000)
 		}
 	}
 
