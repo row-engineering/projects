@@ -27,6 +27,12 @@
 	&::after { content: '...'; }
 }
 
+html, body {
+	position: relative;
+    overflow-x: hidden;
+    width: 100%;
+}
+
 .page {
 	--max-width: 1040px;
 
@@ -77,7 +83,7 @@
 		&__title {
 			@extend %period;
 			display: inline-block;
-			font-size: 10rem;
+			font-size: 9rem;
 			max-width: 500px;
 			text-align: left;
 		}
@@ -85,6 +91,13 @@
 		&__subtitle {
 			font-size: 2rem;
     	font-weight: normal;
+		}
+
+
+		@media (max-width: 320px) {
+			&__title {
+				font-size: 6.6rem;
+			}
 		}
 
 		@media (min-width: $tablet) {
@@ -163,7 +176,7 @@
 	.anniversary-section {
     // position: relative;
 		background: var(--body);
-    width: 100vw;
+    	width: 100vw;
 		max-width: 1440px;
 		position: relative;
 		margin-bottom: 0;
@@ -197,6 +210,12 @@
 
 					p {
 						font-size: 2.2rem;
+					}
+
+					@media (max-width: 320px) {
+						p {
+							font-size: 1.8rem;
+						}
 					}
 				}
 			}
@@ -664,6 +683,12 @@
 					&:nth-child(3) { transform: translate(-23vw, -25px); }
 				}
 			}
+
+			@media (max-width: 320px) {
+				.anniversary-section__header-content h2 {
+					font-size: 3.9rem;
+				}
+			}
 		}
 
 		/*** NEWSLETTER SIGNUP ***/
@@ -955,6 +980,14 @@
 
 					&__header-content {
 						max-width: 700px;
+					}
+				}
+			}
+
+			@media (max-width: 320px) {
+				.anniversary-section__art {
+					.lp-art__comment {
+						width: calc(100vw - 10px);
 					}
 				}
 			}
