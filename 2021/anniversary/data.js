@@ -6,7 +6,10 @@ const data = {
 		},
 		palette: 'palette-50',
 		content: {
-			headshot: 'https://www.restofworld.org/wp-content/uploads/2020/05/anup-kaphle-1-160x160-1589211048.jpg',
+			headshot: {
+				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/DSC_1777-anup-320x320.jpg',
+				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/DSC_1777-anup-40x40.jpg',
+			},
 			letter: [
 				{
 					element: 'p',
@@ -293,6 +296,44 @@ const data = {
 			hash: 'writer-spotlights'
 		},
 		palette: 'palette-10',
+		headshots: [
+			{
+				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Snigda_Poonam-320x320.jpeg',
+				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Snigda_Poonam-40x40.jpeg',
+			},
+			{
+				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Mariya-Karimjee-320x320.jpg',
+				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Mariya-Karimjee-40x40.jpg',
+			},
+			{
+				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Kirsten-Han-1-scaled-320x320.jpg',
+				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Kirsten-Han-1-scaled-40x40.jpg',
+			},
+			{
+				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Atul-Bhattarai-320x320.jpg',
+				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Atul-Bhattarai-40x40.jpg',
+			},
+			{
+				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Danai-Nesta-Kupemba-1-scaled-320x320.jpg',
+				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Danai-Nesta-Kupemba-1-scaled-40x40.jpg',
+			},
+			{
+				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Danielle-Mackey-scaled-320x320.jpg',
+				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Danielle-Mackey-scaled-40x40.jpg',
+			},
+			{
+				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Samanth-Subramanian-scaled-320x320.jpg',
+				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Samanth-Subramanian-scaled-40x40.jpg',
+			},
+			{
+				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/YiLing_02-scaled-320x320.jpg',
+				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/YiLing_02-scaled-40x40.jpg',
+			},
+			{
+				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Leonid-Ragozin-scaled-320x320.jpg',
+				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Leonid-Ragozin-scaled-40x40.jpg',
+			},
+		]
 	},
 	photogSpotlights: {
 		navigation: {
@@ -300,6 +341,20 @@ const data = {
 			hash: 'photographer-spotlights'
 		},
 		palette: 'palette-20',
+		headshots: [
+			{
+				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/JEAN-CHUNG-PROFILE-2-320x320.jpg',
+				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/JEAN-CHUNG-PROFILE-2-40x40.jpg',
+			},
+			{
+				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Oksana-Parafeniuk-headshot-1-320x320.jpg',
+				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Oksana-Parafeniuk-headshot-1-40x40.jpg',
+			},
+			{
+				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Saumya_Headshot-320x320.jpg',
+				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Saumya_Headshot-40x40.jpg',
+			},
+		]
 	},
 	newsletterSignup2: {
 		palette: 'palette-50',

@@ -5,7 +5,7 @@ window.Templates = {}
 Templates.editorsNote = `
   <section class="anniversary-section collapsed <% this.palette %> anniversary-section--editors-note" id="<% this.navigation.hash %>" data-key="editorsNote">
 		<div class="anniversary-section__art">
-			<img class="lp-art__headshot" src="<% this.content.headshot %>">
+			<% template(Templates.headshot, { headshots: [this.content.headshot] }) %>
 			<div class="lp-art__comment">“If there’s one thing I’ve learned over the past year, it’s that building something that doesn’t exist, for an audience that’s only emerging, is <em>really</em> hard.”</div>
 		</div>
 		<% template(Templates.sectionHeader, {
@@ -15,7 +15,9 @@ Templates.editorsNote = `
 		}) %>
 		<div class="anniversary-section__content">
 			<div class="editors-note__editor">
-				<img src="<% this.content.headshot %>">
+				<div class="unloaded preload">
+					<img src="<% this.content.headshot.preload %>" data-src="<% this.content.headshot.src %>">
+				</div>
 				<span class="meta">Executive Editor</span>
 				<h4>Anup Kaphle</h4>
 			</div>
@@ -87,15 +89,7 @@ Templates.newsletterSignup2 = Templates.newsletterSignup
 Templates.writerSpotlights = `
   <section class="anniversary-section <% this.palette %> anniversary-section--writer-spotlights" id="<% this.navigation.hash %>" data-key="writerSpotlights">
 		<div class="anniversary-section__art">
-			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Snigda_Poonam-320x320.jpeg">
-			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Mariya-Karimjee-320x320.jpg">
-			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Kirsten-Han-1-scaled-320x320.jpg">
-			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Atul-Bhattarai-320x320.jpg">
-			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Danai-Nesta-Kupemba-1-scaled-320x320.jpg">
-			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Danielle-Mackey-scaled-320x320.jpg">
-			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Samanth-Subramanian-scaled-320x320.jpg">
-			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Nilesh-Christopher-scaled-320x320.jpg">
-			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Leonid-Ragozin-scaled-320x320.jpg">
+			<% template(Templates.headshot, { headshots: this.headshots }) %>
 		</div>
 		<% template(Templates.sectionHeader, {
 			exploreLink: 'https://restofworld.org/2020/meet-the-influencers-activists/',
@@ -113,9 +107,7 @@ Templates.writerSpotlights = `
 Templates.photogSpotlights = `
   <section class="anniversary-section <% this.palette %> anniversary-section--photog-spotlights" id="<% this.navigation.hash %>" data-key="photogSpotlights">
 		<div class="anniversary-section__art">
-			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/JEAN-CHUNG-PROFILE-2-320x320.jpg">
-			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Oksana-Parafeniuk-headshot-1-320x320.jpg">
-			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Saumya_Headshot-320x320.jpg">
+			<% template(Templates.headshot, { headshots: this.headshots }) %>
 		</div>
 		<% template(Templates.sectionHeader, {
 			exploreLink: 'https://restofworld.org/2020/meet-the-influencers-activists/',
@@ -214,6 +206,14 @@ Templates.exploreBtn = `
 	<span>Explore</span>
 	<svg xmlns="http://www.w3.org/2000/svg" width="30" height="14" viewBox="0 0 30 14" fill="none"><path d="M29 0.999997L15.2154 13L0.999999 1"></path></svg>
 </a>
+`
+
+Templates.headshot = `
+<%= for (var i = 0, l = this.headshots.length; i < l; i++) { %>
+	<div class="lp-art__headshot unloaded preload">
+		<img src="<% this.headshots[i].preload %>" data-src="<% this.headshots[i].src %>">
+	</div>
+<%= } %>
 `
 
 Templates.quoteCards = `
