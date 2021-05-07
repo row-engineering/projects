@@ -4,24 +4,35 @@ window.Templates = {}
 
 Templates.editorsNote = `
   <section class="anniversary-section collapsed <% this.palette %> anniversary-section--editors-note" id="<% this.navigation.hash %>" data-key="editorsNote">
+		<div class="anniversary-section__art">
+			<img class="lp-art__headshot" src="<% this.content.headshot %>">
+			<div class="lp-art__comment">“If there’s one thing I’ve learned over the past year, it’s that building something that doesn’t exist, for an audience that doesn’t exist yet, is <em>really</em> hard.”</div>
+		</div>
 		<% template(Templates.sectionHeader, {
 			expand: true,
 			title: 'Letter from the editor',
-			punctuation: 'period',
+			punctuation: 'period'
 		}) %>
 		<div class="anniversary-section__content">
-			<%= for (var i = 0, l = this.content.length; i < l; i++) { %>
-				<%= var block = this.content[i]; %>
-				<%= if (block.element === 'p') { %>
-					<p><% block.content %></p>
-				<%= } else if (block.element === 'pullquote') { %>
-					<figure class="pullquote">
-						<blockquote>
-							<p><% block.content %></p>
-						</blockquote>
-					</figure>
+			<div class="editors-note__editor">
+				<img src="<% this.content.headshot %>">
+				<span class="meta">Executive Editor</span>
+				<h4>Anup Kaphle</h4>
+			</div>
+			<div class="editors-note__note">
+				<%= for (var i = 0, l = this.content.letter.length; i < l; i++) { %>
+					<%= var block = this.content.letter[i]; %>
+					<%= if (block.element === 'p') { %>
+						<p><% block.content %></p>
+					<%= } else if (block.element === 'pullquote') { %>
+						<figure class="pullquote">
+							<blockquote>
+								<p><% block.content %></p>
+							</blockquote>
+						</figure>
+					<%= } %>
 				<%= } %>
-			<%= } %>
+			</div>
 		</div>
   </section>
 `
@@ -75,6 +86,17 @@ Templates.newsletterSignup2 = Templates.newsletterSignup
 
 Templates.writerSpotlights = `
   <section class="anniversary-section <% this.palette %> anniversary-section--writer-spotlights" id="<% this.navigation.hash %>" data-key="writerSpotlights">
+		<div class="anniversary-section__art">
+			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Snigda_Poonam-320x320.jpeg">
+			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Mariya-Karimjee-320x320.jpg">
+			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Kirsten-Han-1-scaled-320x320.jpg">
+			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Atul-Bhattarai-320x320.jpg">
+			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Danai-Nesta-Kupemba-1-scaled-320x320.jpg">
+			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Danielle-Mackey-scaled-320x320.jpg">
+			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Samanth-Subramanian-scaled-320x320.jpg">
+			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Nilesh-Christopher-scaled-320x320.jpg">
+			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Leonid-Ragozin-scaled-320x320.jpg">
+		</div>
 		<% template(Templates.sectionHeader, {
 			exploreLink: 'https://restofworld.org/2020/meet-the-influencers-activists/',
 			title: 'We love writers',
@@ -90,6 +112,11 @@ Templates.writerSpotlights = `
 
 Templates.photogSpotlights = `
   <section class="anniversary-section <% this.palette %> anniversary-section--photog-spotlights" id="<% this.navigation.hash %>" data-key="photogSpotlights">
+		<div class="anniversary-section__art">
+			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/JEAN-CHUNG-PROFILE-2-320x320.jpg">
+			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Oksana-Parafeniuk-headshot-1-320x320.jpg">
+			<img class="lp-art__headshot" src="https://restofworld.org/wp-content/uploads/2021/05/Saumya_Headshot-320x320.jpg">
+		</div>
 		<% template(Templates.sectionHeader, {
 			exploreLink: 'https://restofworld.org/2020/meet-the-influencers-activists/',
 			title: 'And photographers, too',
@@ -160,15 +187,17 @@ Templates.btsImage = `
 Templates.sectionHeader = `
 <header class="anniversary-section__header">
 	<div class="anniversary-section__header-wrapper">
-		<h2 class="<% this.punctuation %>"><% this.title %></h2>
-		<%= if (this.subtitle) { %>
-			<h3><% this.subtitle %></h3>
-		<%= } %>
-		<%= if (this.expand) { %>
-			<% template(Templates.expandBtn) %>
-		<%= } else if (this.exploreLink) { %>
-			<% template(Templates.exploreBtn, {link: this.exploreLink}) %>
-		<%= } %>
+		<div class="anniversary-section__header-content">
+			<h2 class="<% this.punctuation %>"><% this.title %></h2>
+			<%= if (this.subtitle) { %>
+				<h3><% this.subtitle %></h3>
+			<%= } %>
+			<%= if (this.expand) { %>
+				<% template(Templates.expandBtn) %>
+			<%= } else if (this.exploreLink) { %>
+				<% template(Templates.exploreBtn, {link: this.exploreLink}) %>
+			<%= } %>
+		</div>
 	</div>
 </header>
 `

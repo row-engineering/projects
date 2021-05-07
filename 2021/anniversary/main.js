@@ -18,14 +18,20 @@ import throttle from  '../../shared/utils/throttle'
 			this.container = document.querySelector('.page-content')
 			this.navigation = false
 
-			// TO DO:
-			// add subtitle to header
-
+			this.insertSubtitle()
 			this.insertContent()
 			this.loadScripts()
 			this.addNavigation()
 			this.initNewsletterSignup()
 			this.addListeners()
+		},
+
+		insertSubtitle() {
+			const subtitle = 'Last May, we set out to explore technology and its impact outside the Western bubble. Here’s what happened.'
+			const heading = document.querySelector('.page-heading')
+			if (heading) {
+				heading.insertAdjacentHTML('beforeend', `<h3 class="page-heading__subtitle">${subtitle}</h3>`)
+			}
 		},
 
 		insertContent() {
