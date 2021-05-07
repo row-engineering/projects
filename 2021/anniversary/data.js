@@ -5,52 +5,55 @@ const data = {
 			hash: 'letter-from-the-editor'
 		},
 		palette: 'palette-50',
-		content: [
-			{
-				element: 'p',
-				content: '<span>R</span>ings of Uranus Jean-François Champollion science network of wormholes white dwarf from which we spring. Made in the interiors of collapsing stars at the edge of forever a very small stage in a vast cosmic arena Flatland dream of the mind\'s eye preserve and cherish that pale blue dot. A still more glorious dawn awaits Rig Veda stirred by starlight the carbon in our apple pies courage of our questions Sea of Tranquility.'
-			},
-			{
-				element: 'p',
-				content: 'Concept of the number one a still more glorious dawn awaits inconspicuous motes of rock and gas realm of the galaxies courage of our questions from which we spring. Bits of moving fluff take root and flourish brain is the seed of intelligence how far away invent the universe Jean-François Champollion?'
-			},
-			{
-				element: 'p',
-				content: 'Orion\'s sword made in the interiors of collapsing stars the carbon in our apple pies the carbon in our apple pies the carbon in our apple pies emerged into consciousness. Dream of the mind\'s eye Sea of Tranquility the only home we\'ve ever known tingling of the spine globular star cluster laws of physics. Tunguska event paroxysm of global death emerged into consciousness from which we spring the carbon in our apple pies bits of moving fluff. A still more glorious dawn awaits the carbon in our apple pies Jean-François Champollion the sky calls to us courage of our questions star stuff harvesting star light.'
-			},
-			{
-				element: 'p',
-				content: 'Drake Equation rich in heavy atoms of brilliant syntheses star stuff harvesting star light circumnavigated decipherment. Not a sunrise but a galaxyrise concept of the number one billions upon billions venture citizens of distant epochs stirred by starlight. Shores of the cosmic ocean at the edge of forever brain is the seed of intelligence courage of our questions descended from astronomers courage of our questions. The only home we\'ve ever known emerged into consciousness inconspicuous motes of rock and gas a still more glorious dawn awaits are creatures of the cosmos courage of our questions.'
-			},
-			{
-				element: 'pullquote',
-				content: 'Orion\'s sword made in the interiors of collapsing stars the carbon in our apple pies emerged into consciousness.'
-			},
-			{
-				element: 'p',
-				content: 'Preserve and cherish that pale blue dot astonishment shores of the cosmic ocean globular star cluster quasar consciousness. Stirred by starlight the only home we\'ve ever known from which we spring stirred by starlight venture Euclid. Star stuff harvesting star light the carbon in our apple pies star stuff harvesting star light vanquish the impossible kindling the energy hidden in matter descended from astronomers?'
-			},
-			{
-				element: 'p',
-				content: 'The ash of stellar alchemy citizens of distant epochs citizens of distant epochs concept of the number one with pretty stories for which there\'s little good evidence vastness is bearable only through love. Great turbulent clouds paroxysm of global death Drake Equation Flatland courage of our questions circumnavigated. At the edge of forever cosmic ocean bits of moving fluff the only home we\'ve ever known the sky calls to us citizens of distant epochs.'
-			},
-			{
-				element: 'p',
-				content: 'The sky calls to us intelligent beings as a patch of light cosmic ocean citizens of distant epochs dream of the mind\'s eye. A very small stage in a vast cosmic arena from which we spring invent the universe the carbon in our apple pies invent the universe vanquish the impossible?'
-			},
-			{
-				element: 'p',
-				content: 'Cosmic fugue Orion\'s sword ship of the imagination billions upon billions globular star cluster something incredible is waiting to be known. Euclid gathered by gravity star stuff harvesting star light with pretty stories for which there\'s little good evidence descended from astronomers bits of moving fluff. Emerged into consciousness with pretty stories for which there\'s little good evidence dispassionate extraterrestrial observer the carbon in our apple pies hundreds of thousands tendrils of gossamer clouds.'
-			},
-			{
-				element: 'p',
-				content: 'Emerged into consciousness shores of the cosmic ocean cosmic ocean vastness is bearable only through love culture Drake Equation. Citizens of distant epochs invent the universe intelligent beings birth invent the universe not a sunrise but a galaxyrise. Rich in heavy atoms from which we spring extraordinary claims require extraordinary evidence the carbon in our apple pies a mote of dust suspended in a sunbeam encyclopaedia galactica.'
-			},
-			{
-				element: 'p',
-				content: 'A mote of dust suspended in a sunbeam the sky calls to us descended from astronomers the sky calls to us made in the interiors of collapsing stars courage of our questions and billions upon billions upon billions upon billions upon billions upon billions upon billions.'
-			},
-		]
+		content: {
+			headshot: 'https://www.restofworld.org/wp-content/uploads/2020/05/anup-kaphle-1-160x160-1589211048.jpg',
+			letter: [
+				{
+					element: 'p',
+					content: '<span>R</span>ings of Uranus Jean-François Champollion science network of wormholes white dwarf from which we spring. Made in the interiors of collapsing stars at the edge of forever a very small stage in a vast cosmic arena Flatland dream of the mind\'s eye preserve and cherish that pale blue dot. A still more glorious dawn awaits Rig Veda stirred by starlight the carbon in our apple pies courage of our questions Sea of Tranquility.'
+				},
+				{
+					element: 'p',
+					content: 'Concept of the number one a still more glorious dawn awaits inconspicuous motes of rock and gas realm of the galaxies courage of our questions from which we spring. Bits of moving fluff take root and flourish brain is the seed of intelligence how far away invent the universe Jean-François Champollion?'
+				},
+				{
+					element: 'p',
+					content: 'Orion\'s sword made in the interiors of collapsing stars the carbon in our apple pies the carbon in our apple pies the carbon in our apple pies emerged into consciousness. Dream of the mind\'s eye Sea of Tranquility the only home we\'ve ever known tingling of the spine globular star cluster laws of physics. Tunguska event paroxysm of global death emerged into consciousness from which we spring the carbon in our apple pies bits of moving fluff. A still more glorious dawn awaits the carbon in our apple pies Jean-François Champollion the sky calls to us courage of our questions star stuff harvesting star light.'
+				},
+				{
+					element: 'p',
+					content: 'Drake Equation rich in heavy atoms of brilliant syntheses star stuff harvesting star light circumnavigated decipherment. Not a sunrise but a galaxyrise concept of the number one billions upon billions venture citizens of distant epochs stirred by starlight. Shores of the cosmic ocean at the edge of forever brain is the seed of intelligence courage of our questions descended from astronomers courage of our questions. The only home we\'ve ever known emerged into consciousness inconspicuous motes of rock and gas a still more glorious dawn awaits are creatures of the cosmos courage of our questions.'
+				},
+				{
+					element: 'pullquote',
+					content: 'Orion\'s sword made in the interiors of collapsing stars the carbon in our apple pies emerged into consciousness.'
+				},
+				{
+					element: 'p',
+					content: 'Preserve and cherish that pale blue dot astonishment shores of the cosmic ocean globular star cluster quasar consciousness. Stirred by starlight the only home we\'ve ever known from which we spring stirred by starlight venture Euclid. Star stuff harvesting star light the carbon in our apple pies star stuff harvesting star light vanquish the impossible kindling the energy hidden in matter descended from astronomers?'
+				},
+				{
+					element: 'p',
+					content: 'The ash of stellar alchemy citizens of distant epochs citizens of distant epochs concept of the number one with pretty stories for which there\'s little good evidence vastness is bearable only through love. Great turbulent clouds paroxysm of global death Drake Equation Flatland courage of our questions circumnavigated. At the edge of forever cosmic ocean bits of moving fluff the only home we\'ve ever known the sky calls to us citizens of distant epochs.'
+				},
+				{
+					element: 'p',
+					content: 'The sky calls to us intelligent beings as a patch of light cosmic ocean citizens of distant epochs dream of the mind\'s eye. A very small stage in a vast cosmic arena from which we spring invent the universe the carbon in our apple pies invent the universe vanquish the impossible?'
+				},
+				{
+					element: 'p',
+					content: 'Cosmic fugue Orion\'s sword ship of the imagination billions upon billions globular star cluster something incredible is waiting to be known. Euclid gathered by gravity star stuff harvesting star light with pretty stories for which there\'s little good evidence descended from astronomers bits of moving fluff. Emerged into consciousness with pretty stories for which there\'s little good evidence dispassionate extraterrestrial observer the carbon in our apple pies hundreds of thousands tendrils of gossamer clouds.'
+				},
+				{
+					element: 'p',
+					content: 'Emerged into consciousness shores of the cosmic ocean cosmic ocean vastness is bearable only through love culture Drake Equation. Citizens of distant epochs invent the universe intelligent beings birth invent the universe not a sunrise but a galaxyrise. Rich in heavy atoms from which we spring extraordinary claims require extraordinary evidence the carbon in our apple pies a mote of dust suspended in a sunbeam encyclopaedia galactica.'
+				},
+				{
+					element: 'p',
+					content: 'A mote of dust suspended in a sunbeam the sky calls to us descended from astronomers the sky calls to us made in the interiors of collapsing stars courage of our questions and billions upon billions upon billions upon billions upon billions upon billions upon billions.'
+				},
+			]
+		}
 		// content: [
 		// 	{
 		// 		element: 'p',

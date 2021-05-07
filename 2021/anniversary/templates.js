@@ -10,18 +10,25 @@ Templates.editorsNote = `
 			punctuation: 'period',
 		}) %>
 		<div class="anniversary-section__content">
-			<%= for (var i = 0, l = this.content.length; i < l; i++) { %>
-				<%= var block = this.content[i]; %>
-				<%= if (block.element === 'p') { %>
-					<p><% block.content %></p>
-				<%= } else if (block.element === 'pullquote') { %>
-					<figure class="pullquote">
-						<blockquote>
-							<p><% block.content %></p>
-						</blockquote>
-					</figure>
+			<div class="editors-note__editor">
+				<img src="<% this.content.headshot %>">
+				<span class="meta">Executive Editor</span>
+				<h4>Anup Kaphle</h4>
+			</div>
+			<div class="editors-note__note">
+				<%= for (var i = 0, l = this.content.letter.length; i < l; i++) { %>
+					<%= var block = this.content.letter[i]; %>
+					<%= if (block.element === 'p') { %>
+						<p><% block.content %></p>
+					<%= } else if (block.element === 'pullquote') { %>
+						<figure class="pullquote">
+							<blockquote>
+								<p><% block.content %></p>
+							</blockquote>
+						</figure>
+					<%= } %>
 				<%= } %>
-			<%= } %>
+			</div>
 		</div>
   </section>
 `
