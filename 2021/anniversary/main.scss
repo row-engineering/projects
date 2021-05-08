@@ -183,6 +183,7 @@
 		&:nth-child(4n + 3) { --bright2: #{$bright-20}; }
 		&:nth-child(4n + 4) { --bright2: #{$bright-10}; }
 
+		/*** HEADER ART ***/
 		&__art {
 			position: absolute;
 			right: 0;
@@ -213,20 +214,47 @@
 					p {
 						font-size: 2rem;
 					}
-
-					@media (max-width: 320px) {
-						p {
-							font-size: 1.8rem;
-						}
-					}
 				}
 			}
 
 			+ .anniversary-section__header {
 				padding-top: var(--art-height, 400px);
 			}
+
+			@media (min-width: $tablet) {
+				.lp-art {
+					&__comment {
+						width: 330px;
+
+						p {
+							font-size: 2.2rem;
+						}
+					}
+				}
+
+				+ .anniversary-section__header {
+					display: flex;
+					align-items: center;
+					min-height: calc(var(--art-height) + 60px);
+					padding-top: 50px;
+				}
+			}
+
+			@media (min-width: $desktop) {
+				.lp-art__headshot {
+					height: 120px;
+					width: 120px;
+				}
+			}
+
+			@media (max-width: 320px) {
+				.lp-art__comment p {
+					font-size: 1.8rem;
+				}
+			}
 		}
 
+		/*** HEADER ***/
 		&__header {
 			color: white;
 			background: var(--bright2);
@@ -244,6 +272,33 @@
 			h3 {
 				font-weight: normal;
 				margin: 25px 0 0;
+			}
+
+			@media (min-width: $tablet) {
+				min-height: 400px;
+
+				h3 {
+					max-width: 70%;
+					margin-left: 0;
+				}
+			}
+
+			@media (min-width: $desktop) {
+				&-wrapper {
+					width: 100%;
+					max-width: var(--max-width);
+					margin-left: auto;
+					margin-right: auto;
+				}
+
+				h2 {
+					font-size: 10rem;
+				}
+
+				h3 {
+					font-size: 2.8rem;
+					max-width: 50%;
+				}
 			}
 		}
 
@@ -281,8 +336,13 @@
     			transform: rotate(-90deg);
 				}
 			}
+
+			@media (min-width: $desktop) {
+				font-size: 1.6rem;
+			}
 		}
 
+		/*** CONTENT ***/
 		&__content {
 			padding: 0 20px;
 			max-height: 10000px;
@@ -295,6 +355,24 @@
 
 			> *:last-child {
 				margin-bottom: 40px;
+			}
+
+			@media (min-width: $tablet) {
+				.mobile-only {
+					display: none;
+				}
+			}
+
+			@media (min-width: $desktop) {
+				display: grid;
+				grid-template-columns: repeat(8, 1fr);
+
+				> * {
+					grid-column: 2 / span 6;
+					max-width: var(--max-width);
+					margin-left: auto;
+					margin-right: auto;
+				}
 			}
 		}
 
@@ -317,86 +395,12 @@
 			a {
 				display: inline-block;
 				font-size: 0.82em;
-				&:before {
+				&::before {
 					content: '' !important;
 					margin-right: 0;
 				}
-				&:after {
+				&::after {
 					content: " \00bb";
-				}
-			}
-		}
-
-		@media (min-width: $tablet) {
-
-			.mobile-only {
-				display: none;
-			}
-
-			&__art {
-				.lp-art {
-					&__comment {
-						width: 330px;
-					}
-				}
-
-				+ .anniversary-section__header {
-					display: flex;
-    			align-items: center;
-					min-height: calc(var(--art-height) + 60px);
-					padding-top: 50px;
-				}
-			}
-
-			&__header {
-				min-height: 400px;
-
-				h3 {
-					max-width: 70%;
-					margin-left: 0;
-				}
-			}
-		}
-
-		@media (min-width: $desktop) {
-			&__art {
-				.lp-art__headshot {
-					height: 120px;
-					width: 120px;
-				}
-			}
-
-			&__header {
-				&-wrapper {
-					width: 100%;
-					max-width: var(--max-width);
-					margin-left: auto;
-					margin-right: auto;
-				}
-
-				h2 {
-					font-size: 10rem;
-				}
-
-				h3 {
-					font-size: 2.8rem;
-					max-width: 50%;
-				}
-			}
-
-			&__btn {
-				font-size: 1.6rem;
-			}
-
-			&__content {
-				display: grid;
-				grid-template-columns: repeat(8, 1fr);
-
-				> * {
-					grid-column: 2 / span 6;
-					max-width: var(--max-width);
-					margin-left: auto;
-					margin-right: auto;
 				}
 			}
 		}
@@ -410,7 +414,7 @@
 					a {
 						position: relative;
 						border-bottom: none;
-						background: linear-gradient(180deg, $transparent 50%, var(--bright) 50%);
+						background: linear-gradient(180deg, $transparent 50%, var(--half-bright, var(--bright)) 50%);
 
 						&:hover {
 							color: black;
@@ -743,7 +747,7 @@
 				.lp-quote {
 					padding-bottom: 20px;
 					border-bottom: 1px solid $pumice;
-					
+
 					@media (min-width: $tablet) {
 						padding-bottom: 25px;
 						margin-bottom: 25px;
