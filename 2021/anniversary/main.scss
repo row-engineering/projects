@@ -347,8 +347,8 @@ html, body {
 		@media (min-width: $desktop) {
 			&__art {
 				.lp-art__headshot {
-					height: 150px;
-					width: 150px;
+					height: 120px;
+					width: 120px;
 				}
 			}
 
@@ -751,117 +751,6 @@ html, body {
 			}
 		}
 
-		/*** WRITER SPOTLIGHTS ***/
-		&--writer-spotlights {
-			.lp-art__headshot {
-				&:nth-child(1) { transform: translate(calc(-100vw + 130px), -20px); }
-				&:nth-child(2) { transform: translate(-10vw, -140px); }
-				&:nth-child(3) { transform: translate(-38vw, -110px); }
-				&:nth-child(4) { transform: translate(20px, -150px); }
-				&:nth-child(5) { transform: translate(-65vw, -185px); }
-				&:nth-child(6) { transform: translate(-18vw, -200px); }
-				&:nth-child(7),
-				&:nth-child(8),
-				&:nth-child(9) {
-					display: none;
-				}
-			}
-
-			@media (min-width: $tablet) {
-				.lp-art__headshot {
-					&:nth-child(1) { transform: translate(-33vw, -20px); }
-					&:nth-child(2) { transform: translate(-10vw, -170px); }
-					&:nth-child(3) { transform: translate(-40vw, -73px); }
-					&:nth-child(4) { transform: translate(10px, -215px); }
-					&:nth-child(5) { transform: translate(-29vw, -145px); }
-					&:nth-child(6) { transform: translate(-18vw, -390px); }
-				}
-
-				// .anniversary-section__header h3 {
-				// 	max-width: none;
-				// }
-
-				.anniversary-section__header-content {
-					max-width: 60%;
-				}
-			}
-
-			@media (min-width: $desktop) {
-				.lp-art__headshot {
-					&:nth-child(1) { transform: translate(-50vw, -86px); }
-					&:nth-child(2) { transform: translate(-17vw, -255px); }
-					&:nth-child(3) { transform: translate(-37vw, -130px); }
-					&:nth-child(4) { transform: translate(10px, -390px); }
-					&:nth-child(5) { transform: translate(-50vw, -245px); }
-					&:nth-child(6) { transform: translate(-17vw, -630px); }
-					&:nth-child(7) { transform: translate(0, -210px); }
-					&:nth-child(8) { transform: translate(-12vw, -245px); }
-					&:nth-child(9) { transform: translate(-33vw, -385px); }
-
-					&:nth-child(7),
-					&:nth-child(8),
-					&:nth-child(9) {
-						display: block;
-					}
-				}
-
-				.anniversary-section__header-content {
-					max-width: none;
-				}
-			}
-		}
-
-		/*** PHOTOGRAPHER SPOTLIGHTS ***/
-		&--photog-spotlights {
-			.lp-art__headshot {
-				&:nth-child(1) { transform: translate(-65vw, 50px); }
-				&:nth-child(2) { transform: translate(-10vw, -140px); }
-				&:nth-child(3) { transform: translate(-25vw, -10px); }
-			}
-
-			.anniversary-section__header {
-				--art-height: 300px;
-			}
-
-			@media (max-width: $tablet) {
-				.anniversary-section__header-content h2 {
-					font-size: 4.7rem;
-				}
-			}
-
-			@media (min-width: $tablet) {
-				.lp-art__headshot {
-					&:nth-child(1) { transform: translate(0, 125px); }
-					&:nth-child(2) { transform: translate(-10vw, -125px); }
-					&:nth-child(3) { transform: translate(-18vw, 35px); }
-				}
-			}
-
-			@media (min-width: $desktop) {
-				.anniversary-section__header {
-					&-content {
-						max-width: 900px;
-					}
-
-					h3 {
-						max-width: 70%;
-					}
-				}
-
-				.lp-art__headshot {
-					&:nth-child(1) { transform: translate(-10vw, 125px); }
-					&:nth-child(2) { transform: translate(-25vw, -180px); }
-					&:nth-child(3) { transform: translate(-23vw, -25px); }
-				}
-			}
-
-			@media (max-width: 320px) {
-				.anniversary-section__header-content h2 {
-					font-size: 3.9rem;
-				}
-			}
-		}
-
 		/*** NEWSLETTER SIGNUP ***/
 		&--in-your-inbox {
 			background: var(--bright2);
@@ -1050,6 +939,171 @@ html, body {
 			}
 		}
 
+		/*** WRITER SPOTLIGHTS ***/
+		&--writer-spotlights {
+			.lp-art__headshot {
+				&:nth-child(1) { transform: translate(calc(-100vw + 130px), -20px); }
+				&:nth-child(2) { transform: translate(-10vw, -140px); }
+				&:nth-child(3) { transform: translate(-38vw, -110px); }
+				&:nth-child(4) { transform: translate(20px, -150px); }
+				&:nth-child(5) { transform: translate(-65vw, -185px); }
+				&:nth-child(6) { transform: translate(-18vw, -200px); }
+				&:nth-child(7),
+				&:nth-child(8),
+				&:nth-child(9) {
+					display: none;
+				}
+			}
+
+			@media (min-width: $tablet) {
+				.lp-art__headshot {
+					&:nth-child(1) { transform: translate(60vw, -30px); }
+					&:nth-child(2) { transform: translate(82vw, -170px); }
+					&:nth-child(3) { transform: translate(68vw, -68px); }
+					&:nth-child(4) { transform: translate(88vw, -225px); }
+					&:nth-child(5) { transform: translate(79vw, -115px); }
+					&:nth-child(6) { transform: translate(49vw, -240px); }
+				}
+
+				.anniversary-section__header {
+					&-content {
+						max-width: 60%;
+					}
+
+					h3 {
+						max-width: 640px;
+					}
+				}
+			}
+
+			@media (min-width: $desktop) {
+				--art-height: 400px;
+
+				.lp-art__headshot {
+					&:nth-child(3) { transform: translate(68vw, -32px); }
+				}
+
+				.anniversary-section__header-content {
+					max-width: 775px;
+				}
+			}
+
+			@media (min-width: $xlarge) {
+				--art-height: 450px;
+
+				.lp-art__headshot {
+					&:nth-child(1) { transform: translate(750px, -36px); }
+					&:nth-child(2) { transform: translate(1037px, -199px); }
+					&:nth-child(3) { transform: translate(913px, -174px); }
+					&:nth-child(4) { transform: translate(1088px, -225px); }
+					&:nth-child(5) { transform: translate(816px, -257px); }
+					&:nth-child(6) { transform: translate(603px, -271px); }
+					&:nth-child(7) { transform: translate(994px, -423px); }
+					&:nth-child(8) { transform: translate(801px, -435px); }
+					&:nth-child(9) { transform: translate(1041px, -492px); }
+
+					&:nth-child(7),
+					&:nth-child(8),
+					&:nth-child(9) {
+						display: block;
+					}
+				}
+			}
+		}
+
+		/*** PHOTOGRAPHER SPOTLIGHTS ***/
+		&--photog-spotlights {
+			.lp-art__headshot {
+				&:nth-child(1) { transform: translate(-65vw, 50px); }
+				&:nth-child(2) { transform: translate(-10vw, -140px); }
+				&:nth-child(3) { transform: translate(-25vw, -70px); }
+			}
+
+			.anniversary-section__header {
+				--art-height: 200px;
+			}
+
+			@media (min-width: $tablet) {
+				.lp-art__headshot {
+					&:nth-child(1) { transform: translate(68vw, 95px); }
+					&:nth-child(2) { transform: translate(85vw, 60px); }
+					&:nth-child(3) { transform: translate(51vw, 11px); }
+				}
+
+				.anniversary-section__header-content h3 {
+					max-width: 60%;
+				}
+			}
+
+			@media (min-width: $desktop) {
+				.lp-art__headshot {
+					&:nth-child(1) { transform: translate(68vw, 145px); }
+					&:nth-child(2) { transform: translate(87vw, 135px); }
+					&:nth-child(3) { transform: translate(60vw, 105px); }
+				}
+
+				.anniversary-section__header {
+					&-content {
+						max-width: 900px;
+					}
+
+					h2 {
+						font-size: 9rem;
+					}
+
+					h3 {
+						max-width: 70%;
+					}
+				}
+			}
+
+			@media (min-width: $xlarge) {
+				--art-height: 200px;
+
+				.lp-art__headshot {
+					&:nth-child(1) { transform: translate(763px, 202px); }
+					&:nth-child(2) { transform: translate(960px, 34px); }
+					&:nth-child(3) { transform: translate(913px, 111px); }
+				}
+			}
+
+			@media (max-width: 320px) {
+				.anniversary-section__header-content h2 {
+					font-size: 3.9rem;
+				}
+			}
+
+			@media (max-width: $tablet) {
+				.anniversary-section__header-content h2 {
+					font-size: 4.7rem;
+				}
+			}
+		}
+
+
+		/*** FLOATING HEADSHOTS ***/
+		&--writer-spotlights,
+		&--photog-spotlights {
+			@media (min-width: $tablet) {
+				.anniversary-section__art {
+					right: auto;
+					left: 0;
+				}
+			}
+
+			@media (min-width: $xlarge) {
+				.anniversary-section__art {
+					transform: translateX(calc(100vw - 1200px));
+				}
+			}
+
+			@media (min-width: $maxwidth) {
+				.anniversary-section__art {
+					transform: translateX(175px);
+				}
+			}
+		}
+
 		/*** FROM THE COMMENTS ***/
 		&--comments {
 			--art-height: 600px;
@@ -1118,13 +1172,15 @@ html, body {
 			}
 
 			@media (min-width: $desktop) {
+				--art-height: 400px;
+
 				.anniversary-section {
 					&__art {
 						.lp-art__comment {
 							width: 500px;
 
-							&:nth-child(1) { transform: rotate(-10deg) translate(-55px, 310px); }
-							&:nth-child(2) { transform: rotate(10deg) translate(0, 485px); }
+							&:nth-child(1) { transform: rotate(-10deg) translate(-55px, 230px); }
+							&:nth-child(2) { transform: rotate(10deg) translate(0, 385px); }
 						}
 					}
 

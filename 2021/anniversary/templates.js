@@ -112,7 +112,7 @@ Templates.writerSpotlights = `
 			<% template(Templates.headshot, { headshots: this.headshots }) %>
 		</div>
 		<% template(Templates.sectionHeader, {
-			exploreLink: 'https://restofworld.org/2020/meet-the-influencers-activists/',
+			exploreLink: 'https://restofworld.org/2021/writer-spotlight/',
 			title: 'We love writers',
 			punctuation: 'period',
 			subtitle: 'We’re proud to have commissioned stories from 180 writers across the world this year. Let’s meet some of them.',
@@ -130,7 +130,7 @@ Templates.photogSpotlights = `
 			<% template(Templates.headshot, { headshots: this.headshots }) %>
 		</div>
 		<% template(Templates.sectionHeader, {
-			exploreLink: 'https://restofworld.org/2020/meet-the-influencers-activists/',
+			exploreLink: 'https://restofworld.org/collection/rest-of-world-photographers/',
 			title: 'And photographers, too',
 			punctuation: 'period',
 			subtitle: 'Photojournalism is intense and intimate — then a pandemic made it even harder. Here are three of our favorites.',
