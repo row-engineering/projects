@@ -90,16 +90,16 @@ var Takeover = {
 	insertJS: function( src ) {
 		var s = document.createElement( 'SCRIPT' );
 		s.src = src;
-		document.getElementsByTagName("head")[0].appendChild(s);
+		document.getElementsByTagName('head')[0].appendChild(s);
 	},
 
 	insertCSS: function( href ) {
-		var head = document.getElementsByTagName("head")[0];
-		var s = document.createElement("link");
+		var head = document.getElementsByTagName('head')[0];
+		var s = document.createElement('link');
 		s.type  = 'text/css';
 		s.href  = href;
-		s.media = "all";
-		s.rel   = "stylesheet";
+		s.media = 'all';
+		s.rel   = 'stylesheet';
 		head.appendChild(s);
 	},
 
@@ -133,27 +133,27 @@ var Takeover = {
 
 		var el = document.querySelector('div.masthead-navigation') || false;
 		if (el) {
-			var symbol = "🎉";
-			var div = document.createElement("DIV");
-			div.id = "anniversary-button";
+			var symbol = '🎉';
+			var div = document.createElement('DIV');
+			div.id = 'anniversary-button';
 			div.innerHTML = [
 				'<button>' + symbol + '</button>'
 			].join('');
-			div.id = "anniversary-button";
+			div.id = 'anniversary-button';
 
 			el.insertBefore( div, el.firstChild );
 
 			var self = this;
-			div.addEventListener("mouseover", function(e) {
+			div.addEventListener('mouseover', function(e) {
 				self.startEffect();
 			});
 	
-			div.addEventListener("mouseout", function(e) {
+			div.addEventListener('mouseout', function(e) {
 				self.pauseEffect();
 			});
 
 			var link = '/one-year/';
-			div.addEventListener("click", function(e) {
+			div.addEventListener('click', function(e) {
 				location.href = location.origin + link;
 			});
 		}
