@@ -135,7 +135,21 @@ import '../../shared/utils/template'
       if (pageType === 'landing') {
         // initiate newsletter signup form
         const newsletterForm = document.querySelector('.landing-footer__newsletter-form')
-        new NewsletterSignup(newsletterForm)
+        if (NewsletterSignup) {
+          new NewsletterSignup(newsletterForm)
+        } else {
+          let attempts = 0
+          const interval = setInterval(() => {
+            if (NewsletterSignup) {
+              new NewsletterSignup(newsletterForm)
+            } else {
+              attempts++
+            }
+            if (NewsletterSignup || attempts > 5) {
+              clearInterval(interval)
+            }
+          }, 300)
+        }
       } else if (pageType === 'influencer') {
         // add event listener for link back to landing page
         document.querySelector('.influencer__landing-link').addEventListener('click', () => this.showLanding(true))

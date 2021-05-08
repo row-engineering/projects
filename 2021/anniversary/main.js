@@ -18,7 +18,7 @@ import throttle from  '../../shared/utils/throttle'
 			this.container = document.querySelector('.page-content')
 			this.navigation = false
 
-			this.insertSubtitle()
+			this.updateHeaderContent()
 			this.insertContent()
 			this.loadScripts()
 			this.addNavigation()
@@ -26,11 +26,22 @@ import throttle from  '../../shared/utils/throttle'
 			this.addListeners()
 		},
 
-		insertSubtitle() {
-			const subtitle = 'Last May, we set out to explore technology and its impact outside the Western bubble. Here’s what happened.'
+		updateHeaderContent() {
 			const heading = document.querySelector('.page-heading')
 			if (heading) {
+				// insert subtitle
+				const subtitle = 'Last May, we set out to explore technology and its impact outside the Western bubble. Here’s what happened.'
 				heading.insertAdjacentHTML('beforeend', `<h3 class="page-heading__subtitle">${subtitle}</h3>`)
+
+				// insert sizzle video
+				const prefetchLinks = '<link rel="preconnect" href="https://player.vimeo.com"/><link rel="dns-prefetch" href="https://player.vimeo.com"/>'
+				const sizzleVideo = `
+					<figure class="unloaded page-heading__video">
+						<iframe frameborder="0" data-src="https://player.vimeo.com/video/546707175?controls=1"></iframe>
+					</figure>
+				`
+				document.head.insertAdjacentHTML('beforeend', prefetchLinks)
+				heading.insertAdjacentHTML('beforeend', sizzleVideo)
 			}
 		},
 
