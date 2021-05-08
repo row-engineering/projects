@@ -165,15 +165,15 @@ Templates.comments = `
 				<div class="lp-quote__header">
 					<span class="lp-quote__header-source" data-source="Hacker News"></span>
 					<span class="lp-quote__header-story">
-						On our "Don’t pick up! The rise and fall of a massive industry based on missed calls" story:
+						On our "Death decreed over Zoom" story:
 					</span>
 				</div>
 				<div class="lp-quote__comment">
-					<p>We still do this in Portugal, there is even a common expression for it "Dá-me/Dás-me um toque", which literally means touch me.</p>
+					<p>Does it really matter if your death sentence is read over a video call or a phone call or in a room?</p>
 				</div>
 				<div class="lp-quote__attribution">
 					<span class="meta">
-						pjmlp, Hacker News
+						microcolonel, Hacker News
 					</span>
 				</div>
 			</div>

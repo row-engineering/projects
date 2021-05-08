@@ -603,59 +603,54 @@ const data = {
 		images: [
 			{
 				image: {
-					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_Z6L_2562-40x26.jpg',
-					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_Z6L_2562-768x432.jpg',
-					srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_Z6L_2562-400x266.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_Z6L_2562-600x399.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_Z6L_2562-1000x665.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_Z6L_2562-1600x1065.jpg 1600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_Z6L_2562-2800x1863.jpg 2800w'
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/rest_HAT_8501-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/rest_HAT_8501-768x432.jpg',
+					srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/rest_HAT_8501-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/rest_HAT_8501-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/rest_HAT_8501-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/rest_HAT_8501-1600x1067.jpg 1600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/rest_HAT_8501-2800x1867.jpg 2800w'
 				},
 				photog: 'Tanya Habjouqa',
-				website: 'http://tanyahabjouqa.com/',
-				link: 'https://restofworld.org/2021/inside-israels-lucrative-and-secretive-cybersurveillance-talent-pipeline/',
+				link: 'https://restofworld.org/2021/behind-the-scenes-of-a-rest-of-world-photoshoot/#/tanya-habjouqa',
 				caption: 'Surveilling the surveillance state in Israel and Palestine',
 			},
 			{
 				image: {
-					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_25-40x26.jpg',
-					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_25-768x432.jpg',
-					srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_25-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_25-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_25-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_25-1600x1067.jpg 1600w'
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/NTung-IstanbulDelivery_06-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/NTung-IstanbulDelivery_06-768x432.jpg',
+					srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/NTung-IstanbulDelivery_06-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/NTung-IstanbulDelivery_06-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/NTung-IstanbulDelivery_06-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/NTung-IstanbulDelivery_06-1600x1067.jpg 1600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/NTung-IstanbulDelivery_06-2800x1867.jpg 2800w'
 				},
 				photog: 'Nicole Tung',
-				website: 'http://www.nicoletung.com/',
-				link: 'https://restofworld.org/2020/turkey-getir-grocery-delivery/',
+				link: 'https://restofworld.org/2021/behind-the-scenes-of-a-rest-of-world-photoshoot/#/nicole-tung',
 				caption: 'Finding the images behind the screens in Istanbul',
 			},
 			{
 				image: {
-					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-25-40x26.jpg',
-					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-25-768x432.jpg',
-					srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-25-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-25-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-25-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/04/ED_Russia-Innopolis-25-1600x1067.jpg 1600w'
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/ED_Russia-Innopolis-25-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/ED_Russia-Innopolis-25-768x432.jpg',
+					srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/ED_Russia-Innopolis-25-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/ED_Russia-Innopolis-25-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/ED_Russia-Innopolis-25-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/ED_Russia-Innopolis-25-1600x1067.jpg 1600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/ED_Russia-Innopolis-25-2800x1867.jpg 2800w'
 				},
 				photog: 'Emile Ducke',
-				website: 'https://emileducke.de/',
-				link: 'https://restofworld.org/2021/fighting-brain-drain-and-creeping-authoritarianism-in-russia/',
+				link: 'https://restofworld.org/2021/behind-the-scenes-of-a-rest-of-world-photoshoot/#/emile-ducke',
 				caption: 'Inside a Russian tech-topia, one robot delivery at a time',
 			},
 			{
 				image: {
-					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_16-40x26.jpg',
-					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_16-768x432.jpg',
-					srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_16-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_16-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_16-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_16-1600x1067.jpg 1600w'
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/INTERNET_ROW_PAKISTAN_91-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/INTERNET_ROW_PAKISTAN_91-768x432.jpg',
+					srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/INTERNET_ROW_PAKISTAN_91-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/INTERNET_ROW_PAKISTAN_91-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/INTERNET_ROW_PAKISTAN_91-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/INTERNET_ROW_PAKISTAN_91-1600x1067.jpg 1600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/INTERNET_ROW_PAKISTAN_91-2800x1867.jpg 2800w'
 				},
 				photog: 'Saiyna Bashir',
-				website: 'http://www.saiynabashirphoto.com/',
-				link: 'https://restofworld.org/2020/the-hills-are-alive/',
+				link: 'https://restofworld.org/2021/behind-the-scenes-of-a-rest-of-world-photoshoot/#/saiyna-bashir',
 				caption: 'How to shoot a tech story about the lack of technology in remote Pakistan',
 			},
-			// {
-			// 	image: {
-			// 		preload: 'https://source.unsplash.com/random/40x30',
-			// 		src: 'https://source.unsplash.com/random/1600x900',
-			// 		srcset: ''
-			// 	},
-			// 	photog: 'Tomas Ayuso',
-			// 	website: 'https://www.tomasayuso.com/',
-			// 	link: 'https://restofworld.org/',
-			// 	caption: 'Capturing the moments of humanity in the migrant caravans',
-			// },
+			{
+				image: {
+					preload: 'https://source.unsplash.com/random/40x30',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Day-03b_TA153-40x27.jpg',
+					srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Day-03b_TA153-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Day-03b_TA153-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Day-03b_TA153-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Day-03b_TA153-1600x1067.jpg 1600w'
+				},
+				photog: 'Tomas Ayuso',
+				link: 'https://restofworld.org/2021/behind-the-scenes-of-a-rest-of-world-photoshoot/#/tomas-ayuso',
+				caption: 'Capturing the moments of humanity in the migrant caravans',
+			},
 
 			// TO DO: if using dummy images, adjust srcset and sizes for low-res images
 			// {
