@@ -58,7 +58,7 @@ var Takeover = {
 		div.id = 'anniversary-global';
 		div.innerHTML = [
 			'<div class="anniversary-wrapper">',
-				'<p><a href="' + link + '">Happy Birthday to Us! <span>Don\'t miss our anniverary special</a>&nbsp;&raquo;</span></p>',
+				'<p><a href="' + link + '">Happy Birthday to Us! <span>Don\'t miss our anniversary special</a>&nbsp;&raquo;</span></p>',
 			'</div>',
 		].join('');
 
