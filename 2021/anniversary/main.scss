@@ -529,6 +529,8 @@
 
 		/*** OUR FAVES ***/
 		&--our-favorites {
+			--half-bright: rgb(210, 49, 160, .5);
+
 			.lp-quotes {
 				.lp-quote {
 					&__header-story {
@@ -721,6 +723,8 @@
 
 		/*** STORY FOLLOW-UPS ***/
 		&--follow-ups {
+			--half-bright: rgb(0, 67, 239, .5);
+
 			.lp-quote {
 				&__header-source {
 					display: none;
@@ -1088,7 +1092,6 @@
 			}
 		}
 
-
 		/*** FLOATING HEADSHOTS ***/
 		&--writer-spotlights,
 		&--photog-spotlights {
@@ -1115,6 +1118,7 @@
 		/*** FROM THE COMMENTS ***/
 		&--comments {
 			--art-height: 600px;
+			--half-bright: rgb(0, 67, 239, .5);
 
 			background: var(--bright2);
 
