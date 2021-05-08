@@ -180,7 +180,7 @@ const data = {
 				},
 				{
 					element: 'p',
-					content: 'Last year, when the opportunity to build Rest of World appeared, I grabbed it. I was running The Kathmandu Post back in Nepal, and I got on the next flight to New York. Here was my chance to build a newsroom that brings stories from under-covered and underestimated places and helps us see where the world is really headed. The last decade has seen a radical global shift in power centers. Silicon Valley is no longer the tech hub. Today, there’s also Shenzhen, Lagos, Medellín, and Tel Aviv. Too often, the tech coverage I read in the United States ignores how 80% of the world’s population actually uses technology.'
+					content: 'Last year, when the opportunity to build Rest of World appeared, I grabbed it. I was running <a href="https://kathmandupost.com/" target="_blank">The Kathmandu Post</a> back in Nepal, and I got on the next flight to New York. Here was my chance to build a newsroom that brings stories from under-covered and underestimated places and helps us see where the world is really headed. The last decade has seen a radical global shift in power centers. Silicon Valley is no longer the tech hub. Today, there’s also Shenzhen, Lagos, Medellín, and Tel Aviv. Too often, the tech coverage I read in the United States ignores how 80% of the world’s population actually uses technology.'
 				},
 				{
 					element: 'p',
@@ -188,7 +188,7 @@ const data = {
 				},
 				{
 					element: 'p',
-					content: 'At Rest of World, we use technology as a lens to push readers out of their usual bubbles. Our stories — whether they’re about a grocery app in Turkey taking on the centuries-old practice of making local deliveries by passing wicker baskets through windows or the digital black market platform for illegal drugs in Ukraine — consistently show that regions around the world are innovating in ways we can’t imagine. And they’re not looking for permission from Silicon Valley anymore — if they ever were. The sooner we can learn the lessons from each of these stories — the good and the bad — the better prepared we’ll be for the future.'
+					content: 'At Rest of World, we use technology as a lens to push readers out of their usual bubbles. Our stories — whether they’re about a <a href="https://restofworld.org/2020/turkey-getir-grocery-delivery/" target="_blank">grocery app in Turkey</a> taking on the centuries-old practice of making local deliveries by passing wicker baskets through windows or the <a href="https://restofworld.org/2020/silk-road-is-dead-long-live-silk-road/" target="_blank"> black market platform</a> for illegal drugs in Ukraine — consistently show that regions around the world are innovating in ways we can’t imagine. And they’re not looking for permission from Silicon Valley anymore — if they ever were. The sooner we can learn the lessons from each of these stories — <a href="https://restofworld.org/2021/bringing-urdu-into-the-digital-age/">the good</a> and <a href="https://restofworld.org/2021/terror-on-telegram/">the bad</a> — the better prepared we’ll be for the future.'
 				},
 				{
 					element: 'pullquote',
@@ -200,7 +200,7 @@ const data = {
 				},
 				{
 					element: 'p',
-					content: 'We’ve built a network of tech reporters in countries that traditionally had none. This reporting gap is vast, and dangerous — important tech-driven changes being ignored or represented, like when TikTok failed to proactively start quashing violent and incendiary messages across its platform in Myanmar. Or when, across Africa, lending app Okash accessed contacts on users’ phones and started shaming them when they fell behind on loan payments. In our quest to report these kinds of stories, we’re investing in a talent pipeline for the long term, finding and enabling local journalists who understand the context and deeply care about sharing their stories with a wide readership.'
+					content: 'We’ve built a network of tech reporters in countries that traditionally had none. This reporting gap is vast, and dangerous — important tech-driven changes being ignored or represented, like when <a href="https://restofworld.org/2021/tiktok-is-repeating-facebooks-mistakes-in-myanmar/">TikTok failed to proactively start quashing</a> violent and incendiary messages across its platform in Myanmar. Or when, across Africa, lending app Okash accessed <a href="https://restofworld.org/2020/okash-microlending-public-shaming/">contacts on users’ phones and started shaming them</a> when they fell behind on loan payments. In our quest to report these kinds of stories, we’re investing in a talent pipeline for the long term, finding and enabling local journalists who understand the context and deeply care about sharing their stories with a wide readership.'
 				},
 				{
 					element: 'p',
@@ -217,6 +217,10 @@ const data = {
 				{
 					element: 'p',
 					content: 'For a boy who used to haggle with tourists for comic book money and a chance to learn fluent English, building a publication like Rest of World is a dream come true. There are millions — maybe billions — of people who, like me, feel that their stories aren’t being heard. It’s my sincere hope that you tell us your stories — and trust us to tell them. Connect with us. I can’t wait to see what we build together.'
+				},
+				{
+					element: 'p',
+					content: 'Anup<br><a href="mailto:editor@restofworld.org?subject=Letter">editor@restofworld.org</a>'
 				}
 			]
 		}
