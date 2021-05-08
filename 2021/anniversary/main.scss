@@ -229,6 +229,7 @@
     background: var(--body);
     border: 1px solid var(--bright);
     border-radius: 50%;
+		z-index: 20;
 
 		svg {
 			stroke: var(--bright);
