@@ -43,7 +43,16 @@ import throttle from  '../../shared/utils/throttle'
 				}
 			}
 
-			LazyLoad.observe()
+			if (window.LazyLoad) {
+				LazyLoad.observe()
+			} else {
+				const interval = setInterval(() => {
+					if (window.LazyLoad) {
+						LazyLoad.observe()
+						clearInterval(interval)
+					}
+				}, 300)
+			}
 
 			this.sections = document.querySelectorAll('.anniversary-section')
 			this.sectionCount = this.sections.length
