@@ -17,6 +17,7 @@ import throttle from  '../../shared/utils/throttle'
 
 			this.container = document.querySelector('.page-content')
 			this.navigation = false
+			// this.backToTop = false
 
 			this.insertNewElements()
 			this.insertContent()
@@ -48,12 +49,20 @@ import throttle from  '../../shared/utils/throttle'
 			if (articleEl) {
 				// sign-off
 				const signOff = `
-				<div class="anniversary-signoff palette-10">
-					<div class="anniversary-signoff__text meta">
-						If you made it this far, you’re the kind of reader who made this year possible. Thank you!
+					<div class="anniversary-signoff palette-10">
+						<div class="anniversary-signoff__text meta">
+							If you made it this far, you’re the kind of reader who made this year possible. Thank you!
+						</div>
 					</div>
-				</div>`
+				`
 				articleEl.insertAdjacentHTML('beforeend', signOff)
+
+				// back-to-top btn
+				const backToTop = `
+					<a href="#" class="anniversary-zoomup" aria-label="back to top"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="14" viewBox="0 0 30 14" fill="none"><path d="M29 0.999997L15.2154 13L0.999999 1"></path></svg></a>
+				`
+				articleEl.insertAdjacentHTML('beforeend', backToTop)
+				// this.backToTop = document.querySelector('.anniversary-zoomup')
 			}
 		},
 
@@ -193,6 +202,7 @@ import throttle from  '../../shared/utils/throttle'
 				if (data[section.dataset.key]) {
 					const palette = data[section.dataset.key].palette
 					this.navigation.className = `anniversary-navigation meta ${palette}`
+					// this.backToTop.className = `anniversary-zoomup ${palette}`
 				}
 
 				if (currentNavItem) {
@@ -200,6 +210,7 @@ import throttle from  '../../shared/utils/throttle'
 				}
 			} else {
 				this.navigation.className = 'anniversary-navigation meta'
+				// this.backToTop.className = 'anniversary-zoomup'
 			}
 		},
 
