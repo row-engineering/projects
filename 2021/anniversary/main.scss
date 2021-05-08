@@ -27,12 +27,6 @@
 	&::after { content: '...'; }
 }
 
-html, body {
-	position: relative;
-    overflow-x: hidden;
-    width: 100%;
-}
-
 .page {
 	--max-width: 1040px;
 
@@ -179,12 +173,10 @@ html, body {
 
 	/*** SECTIONS ***/
 	.anniversary-section {
-    // position: relative;
 		background: var(--body);
-    	width: 100vw;
+		width: 100vw;
 		max-width: 1440px;
 		margin-bottom: 0;
-		// overflow-x: hidden;
 
 		&:nth-child(4n + 1) { --bright2: #{$bright-60}; }
 		&:nth-child(4n + 2) { --bright2: #{$bright-50}; }
@@ -194,6 +186,7 @@ html, body {
 		&__art {
 			position: absolute;
 			right: 0;
+			pointer-events: none;
 
 			.lp-art {
 				&__headshot {
@@ -218,7 +211,7 @@ html, body {
 					border: 1px solid var(--bright);
 
 					p {
-						font-size: 2.2rem;
+						font-size: 2rem;
 					}
 
 					@media (max-width: 320px) {
@@ -292,7 +285,7 @@ html, body {
 
 		&__content {
 			padding: 0 20px;
-			max-height: 7000px;
+			max-height: 10000px;
 			overflow: hidden;
 			transition: max-height 500ms ease-in;
 
@@ -534,9 +527,6 @@ html, body {
 		&--our-favorites {
 			.lp-quotes {
 				.lp-quote {
-					padding-bottom: 20px;
-					border-bottom: 1px solid $pumice;
-
 					&__header-story {
 						display: block;
 						font-size: 2.8rem;
@@ -558,29 +548,16 @@ html, body {
 					}
 				}
 			}
-
-			@media (min-width: $tablet) {
-				.lp-quotes {
-					.lp-quote {
-						padding-bottom: 25px;
-						margin-bottom: 25px;
-						width: 50%;
-
-						&:nth-child(odd) {
-							margin-right: 0;
-							padding-right: 25px;
-						}
-					}
-				}
-			}
 		}
 
 		/*** EDITOR'S NOTE ***/
 		&--editors-note {
+			--art-height: 390px;
+
 			.lp-art {
 				&__headshot {
-					width: 150px;
-					height: 150px;
+					width: 120px;
+					height: 120px;
 					position: relative;
 					top: 30px;
 					left: 40px;
@@ -594,10 +571,6 @@ html, body {
 						margin-bottom: 0;
 					}
 				}
-			}
-
-			.anniversary-section__header {
-				--art-height: 420px;
 			}
 
 			.editors-note {
@@ -671,6 +644,11 @@ html, body {
 			}
 
 			@media (min-width: $tablet) {
+				.lp-art__headshot {
+					width: 150px;
+					height: 150px;
+				}
+
 				.anniversary-section__header-content {
 					max-width: calc(100vw - 450px);
 				}
@@ -740,9 +718,6 @@ html, body {
 		/*** STORY FOLLOW-UPS ***/
 		&--follow-ups {
 			.lp-quote {
-				padding-bottom: 20px;
-				border-bottom: 1px solid $pumice;
-
 				&__header-source {
 					display: none;
 				}
@@ -754,18 +729,30 @@ html, body {
 
 			@media (min-width: $tablet) {
 				.lp-quotes {
-					.lp-quote {
+					.lp-quote__comment p {
+						font-size: 2.4rem;
+					}
+				}
+			}
+		}
+
+		/*** FAVES & FOLLOW-UPS STORY BLOCKS ***/
+		&--our-favorites,
+		&--follow-ups {
+			.lp-quotes {
+				.lp-quote {
+					padding-bottom: 20px;
+					border-bottom: 1px solid $pumice;
+					
+					@media (min-width: $tablet) {
 						padding-bottom: 25px;
 						margin-bottom: 25px;
-						width: 50%;
+						width: calc(50% - 13px);
+    				box-sizing: content-box;
 
 						&:nth-child(odd) {
 							margin-right: 0;
 							padding-right: 25px;
-						}
-
-						&__comment p {
-							font-size: 2.4rem;
 						}
 					}
 				}
@@ -1034,14 +1021,12 @@ html, body {
 
 		/*** PHOTOGRAPHER SPOTLIGHTS ***/
 		&--photog-spotlights {
+			--art-height: 200px;
+
 			.lp-art__headshot {
 				&:nth-child(1) { transform: translate(-65vw, 50px); }
 				&:nth-child(2) { transform: translate(-10vw, -140px); }
 				&:nth-child(3) { transform: translate(-25vw, -70px); }
-			}
-
-			.anniversary-section__header {
-				--art-height: 200px;
 			}
 
 			@media (min-width: $tablet) {
@@ -1079,8 +1064,6 @@ html, body {
 			}
 
 			@media (min-width: $xlarge) {
-				--art-height: 200px;
-
 				.lp-art__headshot {
 					&:nth-child(1) { transform: translate(763px, 202px); }
 					&:nth-child(2) { transform: translate(960px, 34px); }
@@ -1207,6 +1190,10 @@ html, body {
 
 					&__header-content {
 						max-width: 700px;
+					}
+
+					&__content {
+						padding-top: calc(var(--art-height) / 2);
 					}
 				}
 			}
