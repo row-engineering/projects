@@ -1,14 +1,133 @@
 const data = {
+	ourFaves: {
+		navigation: {
+			text: 'See our favorites',
+			hash: 'our-favorites'
+		},
+		palette: 'palette-50',
+		items: [
+			{
+				text: 'As a language nerd, this was by far my favorite RoW piece of the past year. From the personal appeal to Tim Cook to learning about the beautiful nuances of Urdu that make digitizing its script so challenging, I felt that this story perfectly captured the idea that technological progress benefits some and not others — the idea of language extinction is terrifying! — highlighting one of the many inherent risks of a Western-dominated lens.',
+				source: 'Eli Berger',
+				source2: 'Chief of Staff',
+				hed: 'How to bring a language to the future',
+				storyLink: 'https://restofworld.org/2021/bringing-urdu-into-the-digital-age/',
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/header-051-40x23.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/header-051-768x432.jpg'
+				}
+			},
+			{
+				text: 'Perfect example of a tech feature that looks like an extreme one-off to a Western reader (“That could never happen here!“) but in fact is part of an evolving global understanding of how nudges can drive human behavior. The history of tech tells us that successful ideas have no borders — don’t sleep on signals like these, because soon you’ll be faced with them too.',
+				source: 'Sophie Schmidt',
+				source2: 'Founder & CEO',
+				hed: 'Loans that hijack your phone are coming to India',
+				storyLink: 'https://restofworld.org/2021/loans-that-hijack-your-phone-are-coming-to-india/',
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/GettyImages-1163006262-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/GettyImages-1163006262-768x432.jpg'
+				}
+			},
+			{
+				text: 'Alizeh vividly captured how frustrating it can be to live in a place like Gilgit Baltistan. I couldn’t get over how ironic it was that a major internet cable project ran through the region, while the people there remained unconnected. I remember reading this feature while curled up in bed during the holidays and thinking how grateful I was that <em>Rest of World</em> existed and I had the opportunity to be a part of it.',
+				source: 'Louise Matsakis',
+				source2: 'Senior Editor',
+				hed: 'Would you climb a mountain for internet access?',
+				storyLink: 'https://restofworld.org/2020/the-hills-are-alive/',
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_16-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_16-768x432.jpg'
+				}
+			},
+			{
+				text: 'It is notoriously hard to report on North Korea, especially in a way that avoids all the pitfalls of the “Hermit Kingdom” tropes. I loved that we found a way to talk about this place through the experiences of defectors who are trying to offer texture to their own lives online.',
+				source: 'Vittoria Elliott',
+				source2: 'Reporter',
+				hed: 'Meet the most famous North Korean on YouTube',
+				storyLink: 'https://restofworld.org/2021/north-korea-pivot-to-video/',
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/01/dayone-heojun-seoul-8-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/01/dayone-heojun-seoul-8-768x432.jpg'
+				}
+			},
+			{
+				text: 'Kaya Genç’s ability to draw out the unique, beautiful details of place and history is highlighted in his second article for<em>Rest of World</em>. This piece explains the intricate ways delivery apps are changing the fabric of Istanbul’s neighborhoods. Plus quotes like “‘E-commerce will never work in Turkey! A Turk would never buy a tomato without smelling it first!”',
+				source: 'Cengiz Yar',
+				source2: 'Photo Editor',
+				hed: 'Delivery wars',
+				storyLink: 'https://restofworld.org/2020/turkey-getir-grocery-delivery/',
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_22-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/08/NTung-IstanbulDelivery_22-768x432.jpg'
+				}
+			},
+			{
+				text: 'I loved the way that this story looks at Facebook as a digital graveyard of sorts. The storytelling goes deep into the people who choose to remember their loved ones in this format online, and why. It’s a sticky subject that I can’t get out of my head, even months later.',
+				source: 'Devi Lockwood',
+				source2: 'Assistant Editor',
+				hed: 'Facebook’s underground obituary pages',
+				storyLink: 'https://restofworld.org/2021/facebooks-underground-obituary-pages/',
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/RoW_Marcio_Pimenta-1-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/RoW_Marcio_Pimenta-1-768x432.jpg'
+				}
+			},
+			{
+				text: 'A terrific piece of media archaeology and an insightful look at how unintended tech uses can end up shaping an economy — and by extension, a culture.',
+				source: 'Jessica Loudis',
+				source2: 'Features Editor',
+				hed: 'Don’t pick up! The rise and fall of a massive industry based on missed calls',
+				storyLink: 'https://restofworld.org/2021/the-rise-and-fall-of-missed-calls-in-india/',
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/MissedCall-40x23.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/MissedCall-768x432.jpg'
+				}
+			},
+			{
+				text: 'I remember hearing the news of Sarah Hegazi’s death on social media and feeling so much sadness. This piece documented a conflict on the Arabic-speaking internet over how the Egyptian LGBTQ+ activist’s story should be told or if it should be told at all. It was able to capture the complexity of that moment and the weight of her legacy for so many through the most unconventional of lenses — Wikipedia moderation.',
+				source: 'Andrew Deck',
+				source2: 'Reporter',
+				hed: '(Not so) free encyclopedia',
+				storyLink: 'https://restofworld.org/2020/sarah-hegazi-wikipedia-arabic/',
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/07/4480x20441-40x18.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/07/4480x20441-768x432.jpg'
+				}
+			},
+			{
+				text: 'This story really highlights the way timeless scams get updated and refracted through new technology and social trends. Feminist-tinged pyramid schemes gaining traction on Argentine WhatsApp groups? Plus ça change…',
+				source: 'Hanson O’Haver',
+				source2: 'Audience Editor',
+				hed: '"Feminist" Ponzi schemes are sweeping through Argentina',
+				storyLink: 'https://restofworld.org/2020/the-social-pyramid-scheme/',
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/12/GettyImages-1149090978-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/12/GettyImages-1149090978-768x432.jpg'
+				}
+			},
+			{
+				text: 'So much attention on Israel’s tech scene focuses on its unbridled dominance without examining the underlying factors — and the exaggerations. This article reads almost like a spy novel, delving into the country’s cybersecurity pipeline, the institutions that make it happen, and the people who don’t necessarily agree with the traditional narrative.',
+				source: 'Leo Schwartz',
+				source2: 'Reporter',
+				hed: 'Inside Israel’s lucrative — and secretive — cybersurveillance industry',
+				storyLink: 'https://restofworld.org/2021/inside-israels-lucrative-and-secretive-cybersurveillance-talent-pipeline/',
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_6719-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/03/rest_HAT_6719-768x432.jpg'
+				}
+			},
+		],
+	},
 	editorsNote: {
 		navigation: {
 			text: 'Letter from the editor',
 			hash: 'letter-from-the-editor'
 		},
-		palette: 'palette-50',
+		palette: 'palette-60',
 		content: {
 			headshot: {
-				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/DSC_1777-anup-320x320.jpg',
-				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/DSC_1777-anup-40x40.jpg',
+				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Anup-Kaphle_015-320x320.jpg',
+				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Anup-Kaphle_015-40x40.jpg',
 			},
 			letter: [
 				{
@@ -107,7 +226,7 @@ const data = {
 			text: 'Then what?',
 			hash: 'what-happened-next'
 		},
-		palette: 'palette-60',
+		palette: 'palette-10',
 		items: [
 			{
 				text: 'On April 13, the founder of the Facebook group we profiled in this piece passed away from Covid-19. He was just 40 years old. One source we spoke to said countries like Brazil will face a ‘national grief debt’ after the pandemic, if more public outlets for mourning aren’t made available.',
@@ -265,15 +384,15 @@ const data = {
 			},
 		],
 	},
-	// newsletterSignup: {
-	// 	palette: 'palette-60',
-	// },
+	newsletterSignup: {
+		palette: 'palette-20',
+	},
 	writerSpotlights: {
 		navigation: {
 			text: 'We love writers',
 			hash: 'writer-spotlights'
 		},
-		palette: 'palette-10',
+		palette: 'palette-50',
 		headshots: [
 			{
 				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Snigda_Poonam-320x320.jpeg',
@@ -318,7 +437,7 @@ const data = {
 			text: 'And photographers, too',
 			hash: 'photographer-spotlights'
 		},
-		palette: 'palette-20',
+		palette: 'palette-60',
 		headshots: [
 			{
 				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/JEAN-CHUNG-PROFILE-2-320x320.jpg',
@@ -334,15 +453,12 @@ const data = {
 			},
 		]
 	},
-	newsletterSignup2: {
-		palette: 'palette-50',
-	},
 	comments: {
 		navigation: {
 			text: 'Never read the comments',
 			hash: 'comments'
 		},
-		palette: 'palette-60',
+		palette: 'palette-10',
 		items: [
 			{
 				text: 'Just a text message? Psh. In China some microlenders will accept nude pictures as collateral – & release them publicly if you don\'t pay.',
@@ -479,7 +595,7 @@ const data = {
 			text: 'Behind the shot',
 			hash: 'behind-the-shot'
 		},
-		palette: 'palette-10',
+		palette: 'palette-20',
 		images: [
 			{
 				image: {

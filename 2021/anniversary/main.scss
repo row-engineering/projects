@@ -52,6 +52,7 @@
 	}
 
 	.page-content {
+		position: relative;
 		padding: 0;
 		margin: 0;
 
@@ -140,9 +141,9 @@
 			list-style: none;
 
 			&.active {
-				 a {
-					 color: var(--bright);
-				 }
+				a {
+					color: var(--bright);
+				}
 			}
 		}
 
@@ -157,6 +158,10 @@
 				line-height: 75px;
 			}
 		}
+
+		@media (min-width: 1165px) {
+			justify-content: center;
+		}
 	}
 
 	/*** SECTIONS ***/
@@ -165,9 +170,13 @@
 		background: var(--body);
     width: 100vw;
 		max-width: 1440px;
-		position: relative;
 		margin-bottom: 0;
 		// overflow-x: hidden;
+
+		&:nth-child(4n + 1) { --bright2: #{$bright-60}; }
+		&:nth-child(4n + 2) { --bright2: #{$bright-50}; }
+		&:nth-child(4n + 3) { --bright2: #{$bright-20}; }
+		&:nth-child(4n + 4) { --bright2: #{$bright-10}; }
 
 		&__art {
 			position: absolute;
@@ -216,6 +225,7 @@
 
 			h2 {
 				font-size: 5rem;
+				line-height: 1;
 				margin: 0;
 			}
 
@@ -358,10 +368,175 @@
 			}
 		}
 
+		/*** QUOTE CARD ***/
+		.lp-quotes {
+			.lp-quote {
+				margin-bottom: 20px;
+
+				&__header-story {
+					a {
+						position: relative;
+						border-bottom: none;
+						background: linear-gradient(180deg, $transparent 50%, var(--bright) 50%);
+
+						&:hover {
+							color: black;
+						}
+					}
+				}
+
+				&__comment {
+					margin: 10px 0 15px;
+
+					p {
+						position: relative;
+						display: inline;
+						font-size: 2.8rem;
+						line-height: 1.1;
+						margin-bottom: 0;
+
+						&::before {
+							content: '“';
+							position: absolute;
+							left: -10px;
+						}
+
+						&::after {
+							content: '”';
+						}
+					}
+				}
+
+				&__attribution {
+					text-align: right;
+
+					a,
+					span {
+						display: block;
+						color: var(--bright);
+						text-transform: none;
+						border-bottom: none;
+
+						&::before {
+							content: '—';
+							margin-right: 5px;
+						}
+					}
+				}
+			}
+
+			@media (max-width: 767px) {
+				&.elasticstack {
+					position: relative;
+					width: 100%;
+					height: calc(100vh - 150px);
+					max-height: 420px;
+					max-width: 420px;
+					margin: 0 auto 60px;
+					perspective: 1000px;
+					perspective-origin: 50% 150%;
+
+					.lp-quote {
+						position: absolute;
+						width: 100%;
+						min-height: 100%;
+						top: 0;
+						left: 0;
+						display: flex;
+						flex-direction: column;
+						justify-content: space-between;
+						cursor: pointer;
+
+						&.animate {
+							transition: all 0.3s ease-out;
+						}
+
+						/* http://matthewlein.com/ceaser/ */
+						&.move-back {
+							transition-timing-function: cubic-bezier(0.175, 0.885, 0.470, 1.515);
+						}
+
+						&.fling {
+							transition: transform .3s ease-in, opacity .1s ease-out;
+							pointer-events: none;
+						}
+
+						@for $i from 1 through 10 {
+							&:nth-child(#{$i}) {
+								z-index: -#{$i};
+							}
+						}
+
+						&:nth-child(4n - 3):not(.drag-along):not(.top-card) { transform: rotate(-1.5deg) !important; }
+						&:nth-child(4n - 2):not(.drag-along):not(.top-card) { transform: rotate(-3deg) !important; }
+						&:nth-child(4n - 1):not(.drag-along):not(.top-card) { transform: rotate(1.5deg) !important;  }
+						&:nth-child(4n):not(.drag-along):not(.top-card) 		{ transform: rotate(3deg) !important;  }
+					}
+				}
+			}
+
+			@media (min-width: $tablet) {
+				display: flex;
+				flex-wrap: wrap;
+
+				.lp-quote {
+					width: calc(50% - 13px);
+					margin-bottom: 25px;
+
+					&:nth-child(odd) {
+						margin-right: 25px;
+					}
+				}
+			}
+		}
+
+		/*** OUR FAVES ***/
+		&--our-favorites {
+			.lp-quotes {
+				.lp-quote {
+					padding-bottom: 20px;
+					border-bottom: 1px solid $pumice;
+
+					&__header-story {
+						display: block;
+						font-size: 2.8rem;
+						line-height: 1.1;
+						margin-top: 5px;
+					}
+
+					&__comment p {
+						font-size: 1.6rem;
+
+						&::before {
+							left: -6px;
+    					top: 0;
+						}
+					}
+
+					&__attribution .meta {
+						color: black;
+					}
+				}
+			}
+
+			@media (min-width: $tablet) {
+				.lp-quotes {
+					.lp-quote {
+						padding-bottom: 25px;
+						margin-bottom: 25px;
+						width: 50%;
+
+						&:nth-child(odd) {
+							margin-right: 0;
+							padding-right: 25px;
+						}
+					}
+				}
+			}
+		}
+
 		/*** EDITOR'S NOTE ***/
 		&--editors-note {
-			--bright2: #{$bright-60};
-
 			.lp-art {
 				&__headshot {
 					width: 150px;
@@ -524,8 +699,6 @@
 
 		/*** STORY FOLLOW-UPS ***/
 		&--follow-ups {
-			--bright2: #{$bright-50};
-
 			.lp-quote {
 				padding-bottom: 20px;
 				border-bottom: 1px solid $pumice;
@@ -540,18 +713,20 @@
 			}
 
 			@media (min-width: $tablet) {
-				.lp-quote {
-					padding-bottom: 25px;
-					margin-bottom: 25px;
-					width: 50%;
+				.lp-quotes {
+					.lp-quote {
+						padding-bottom: 25px;
+						margin-bottom: 25px;
+						width: 50%;
 
-					&:nth-child(odd) {
-						margin-right: 0;
-						padding-right: 25px;
-					}
+						&:nth-child(odd) {
+							margin-right: 0;
+							padding-right: 25px;
+						}
 
-					&__comment p {
-						font-size: 2.4rem;
+						&__comment p {
+							font-size: 2.4rem;
+						}
 					}
 				}
 			}
@@ -559,8 +734,6 @@
 
 		/*** WRITER SPOTLIGHTS ***/
 		&--writer-spotlights {
-			--bright2: #{$bright-20};
-
 			.lp-art__headshot {
 				&:nth-child(1) { transform: translate(calc(-100vw + 130px), -20px); }
 				&:nth-child(2) { transform: translate(-10vw, -140px); }
@@ -621,8 +794,6 @@
 
 		/*** PHOTOGRAPHER SPOTLIGHTS ***/
 		&--photog-spotlights {
-			--bright2: #{$bright-10};
-
 			.lp-art__headshot {
 				&:nth-child(1) { transform: translate(-65vw, 50px); }
 				&:nth-child(2) { transform: translate(-10vw, -140px); }
@@ -668,8 +839,6 @@
 
 		/*** NEWSLETTER SIGNUP ***/
 		&--in-your-inbox {
-			--bright2: #{$bright-60};
-
 			background: var(--bright2);
 			padding: 0 20px;
 			margin: 0 auto;
@@ -858,7 +1027,6 @@
 
 		/*** FROM THE COMMENTS ***/
 		&--comments {
-			--bright2: #{$bright-50};
 			--art-height: 600px;
 
 			background: var(--bright2);
@@ -962,8 +1130,6 @@
 
 		/*** BEHIND THE SCENES ***/
 		&--behind-the-scenes {
-			--bright2: #{$bright-20};
-
 			background: var(--bright2);
 
 			.anniversary-section__content {
@@ -1141,128 +1307,6 @@
 			// 		}
 			// 	}
 			// }
-		}
-
-		/*** QUOTE CARD ***/
-		.lp-quotes {
-			.lp-quote {
-				margin-bottom: 20px;
-
-				&__header-story {
-					a {
-						position: relative;
-						border-bottom: none;
-						background: linear-gradient(180deg, transparent 50%, var(--bright) 50%);
-
-						&:hover {
-							color: black;
-						}
-					}
-				}
-
-				&__comment {
-					margin: 10px 0 15px;
-
-					p {
-						position: relative;
-						display: inline;
-						font-size: 2.8rem;
-						line-height: 1.1;
-						margin-bottom: 0;
-
-						&::before {
-							content: '“';
-							position: absolute;
-							left: -10px;
-						}
-
-						&::after {
-							content: '”';
-						}
-					}
-				}
-
-				&__attribution {
-					text-align: right;
-
-					a,
-					span {
-						display: block;
-						color: var(--bright);
-						text-transform: none;
-						border-bottom: none;
-
-						&::before {
-							content: '—';
-							margin-right: 5px;
-						}
-					}
-				}
-			}
-
-			@media (max-width: 767px) {
-				&.elasticstack {
-					position: relative;
-					width: 100%;
-					height: calc(100vh - 150px);
-					max-height: 420px;
-					max-width: 420px;
-					margin: 0 auto 60px;
-					perspective: 1000px;
-					perspective-origin: 50% 150%;
-
-					.lp-quote {
-						position: absolute;
-						width: 100%;
-						min-height: 100%;
-						top: 0;
-						left: 0;
-						display: flex;
-						flex-direction: column;
-						justify-content: space-between;
-						cursor: pointer;
-
-						&.animate {
-							transition: all 0.3s ease-out;
-						}
-
-						/* http://matthewlein.com/ceaser/ */
-						&.move-back {
-							transition-timing-function: cubic-bezier(0.175, 0.885, 0.470, 1.515);
-						}
-
-						&.fling {
-							transition: transform .3s ease-in, opacity .1s ease-out;
-							pointer-events: none;
-						}
-
-						@for $i from 1 through 10 {
-							&:nth-child(#{$i}) {
-								z-index: -#{$i};
-							}
-						}
-
-						&:nth-child(4n - 3):not(.drag-along):not(.top-card) { transform: rotate(-1.5deg) !important; }
-						&:nth-child(4n - 2):not(.drag-along):not(.top-card) { transform: rotate(-3deg) !important; }
-						&:nth-child(4n - 1):not(.drag-along):not(.top-card) { transform: rotate(1.5deg) !important;  }
-						&:nth-child(4n):not(.drag-along):not(.top-card) 		{ transform: rotate(3deg) !important;  }
-					}
-				}
-			}
-
-			@media (min-width: $tablet) {
-				display: flex;
-				flex-wrap: wrap;
-
-				.lp-quote {
-					width: calc(50% - 13px);
-					margin-bottom: 25px;
-
-					&:nth-child(odd) {
-						margin-right: 25px;
-					}
-				}
-			}
 		}
 	}
 }
