@@ -195,7 +195,7 @@ Templates.comments = `
 Templates.behindTheShot = `
   <section class="anniversary-section <% this.palette %> anniversary-section--behind-the-scenes" id="<% this.navigation.hash %>" data-key="behindTheShot">
 		<% template(Templates.sectionHeader, {
-			exploreLink: 'https://restofworld.org/collection/rest-of-world-photographers/',
+			exploreLink: 'https://restofworld.org/2021/behind-the-scenes-of-a-rest-of-world-photoshoot/',
 			title: 'Behind the shot',
 			punctuation: 'period',
 			subtitle: 'But seriously, how did they do that? Go behind the scenes with Rest of World photography.',
