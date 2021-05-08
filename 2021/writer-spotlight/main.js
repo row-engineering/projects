@@ -7,10 +7,7 @@ import '../../shared/utils/template'
 (function() {
   const Influencers = {
     loadData() {
-      this.key = 'influencer'
-      if (window.mtiConfig && mtiConfig.key) {
-        this.key = mtiConfig.key
-      }
+      this.key = 'writer-spotlights'
       const indexData = `/wp-content/projects/data/${this.key}/index.json`
       ajax(indexData, this.init.bind(this), this.redirect404 )
     },
@@ -22,8 +19,7 @@ import '../../shared/utils/template'
         socialBtns: { social }
       }
       this.html = {}
-      this.hed = document.querySelector('.post-header__text__title').innerText || 'Meet the influencers'
-      this.mtiRecirc = this.setMTIRecirc()
+      this.hed = document.querySelector('.post-header__text__title').innerText || 'Meet our writers'
 
       try {
         this.tidyInfluencerData(JSON.parse(data))
@@ -180,27 +176,6 @@ import '../../shared/utils/template'
       })
 
       return social
-    },
-
-    setMTIRecirc() {
-      let recircs = []
-      const mtiRecirc = {
-        'influencer': {
-          text: 'Meet our first round of influencers',
-          link: '/2020/meet-the-influencers/'
-        },
-        'influencer-activists': {
-          text: 'Meet our second round of influencers - activists',
-          link: '/2020/meet-the-influencers-activists'
-        }
-      }
-      delete mtiRecirc[this.key]
-      for (const mti in mtiRecirc) {
-        if (mtiRecirc.hasOwnProperty(mti)) {
-          recircs.push(mtiRecirc[mti])
-        }
-      }
-      return recircs
     },
 
     getHashParam() {
