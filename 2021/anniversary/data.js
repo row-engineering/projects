@@ -188,7 +188,7 @@ const data = {
 				},
 				{
 					element: 'p',
-					content: 'At Rest of World, we use technology as a lens to push readers out of their usual bubbles. Our stories — whether they’re about a <a href="https://restofworld.org/2020/turkey-getir-grocery-delivery/" target="_blank">grocery app in Turkey</a> taking on the centuries-old practice of making local deliveries by passing wicker baskets through windows or the <a href="https://restofworld.org/2020/silk-road-is-dead-long-live-silk-road/" target="_blank"> black market platform</a> for illegal drugs in Ukraine — consistently show that regions around the world are innovating in ways we can’t imagine. And they’re not looking for permission from Silicon Valley anymore — if they ever were. The sooner we can learn the lessons from each of these stories — <a href="https://restofworld.org/2021/bringing-urdu-into-the-digital-age/">the good</a> and <a href="https://restofworld.org/2021/terror-on-telegram/">the bad</a> — the better prepared we’ll be for the future.'
+					content: 'At Rest of World, we use technology as a lens to push readers out of their usual bubbles. Our stories — whether they’re about a <a href="https://restofworld.org/2020/turkey-getir-grocery-delivery/" target="_blank">grocery app in Turkey</a> taking on the centuries-old practice of making local deliveries by passing wicker baskets through windows or the <a href="https://restofworld.org/2020/silk-road-is-dead-long-live-silk-road/" target="_blank"> black market platform</a> for illegal drugs in Ukraine — consistently show that regions around the world are innovating in ways we can’t imagine. And they’re not looking for permission from Silicon Valley anymore — if they ever were. The sooner we can learn the lessons from each of these stories — <a href="https://restofworld.org/2021/bringing-urdu-into-the-digital-age/" target="_blank">the good</a> and <a href="https://restofworld.org/2021/terror-on-telegram/" target="_blank">the bad</a> — the better prepared we’ll be for the future.'
 				},
 				{
 					element: 'pullquote',
@@ -200,7 +200,7 @@ const data = {
 				},
 				{
 					element: 'p',
-					content: 'We’ve built a network of tech reporters in countries that traditionally had none. This reporting gap is vast, and dangerous — important tech-driven changes being ignored or represented, like when <a href="https://restofworld.org/2021/tiktok-is-repeating-facebooks-mistakes-in-myanmar/">TikTok failed to proactively start quashing</a> violent and incendiary messages across its platform in Myanmar. Or when, across Africa, lending app Okash accessed <a href="https://restofworld.org/2020/okash-microlending-public-shaming/">contacts on users’ phones and started shaming them</a> when they fell behind on loan payments. In our quest to report these kinds of stories, we’re investing in a talent pipeline for the long term, finding and enabling local journalists who understand the context and deeply care about sharing their stories with a wide readership.'
+					content: 'We’ve built a network of tech reporters in countries that traditionally had none. This reporting gap is vast, and dangerous — important tech-driven changes being ignored or represented, like when <a href="https://restofworld.org/2021/tiktok-is-repeating-facebooks-mistakes-in-myanmar/">TikTok failed to proactively start quashing</a> violent and incendiary messages across its platform in Myanmar. Or when, across Africa, lending app Okash accessed <a href="https://restofworld.org/2020/okash-microlending-public-shaming/" target="_blank">contacts on users’ phones and started shaming them</a> when they fell behind on loan payments. In our quest to report these kinds of stories, we’re investing in a talent pipeline for the long term, finding and enabling local journalists who understand the context and deeply care about sharing their stories with a wide readership.'
 				},
 				{
 					element: 'p',
@@ -220,7 +220,7 @@ const data = {
 				},
 				{
 					element: 'p',
-					content: 'Anup<br><a href="mailto:editor@restofworld.org?subject=Letter">editor@restofworld.org</a>'
+					content: 'Anup<br><a href="mailto:editor@restofworld.org?subject=Letter">editor@restofworld.org</a><br>'
 				}
 			]
 		}
@@ -266,17 +266,6 @@ const data = {
 				}
 			},
 			{
-				text: 'I’ve wanted a tiny car ever since I read Lavender Au’s charming account of how these not-quite-golf carts are taking over China. Since her story ran, they have been having a moment, and have continued to outsell Tesla. Lavender was right: the future of electric is much bigger than Tesla.',
-				source: 'Jessica Loudis',
-				source2: 'Features Editor',
-				hed: 'The road to electric is filled with tiny cars',
-				storyLink: 'https://restofworld.org/2021/tesla-vs-tiny-cars/',
-				image: {
-					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/EVBeijing_01-40x27.jpg',
-					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/EVBeijing_01-768x432.jpg'
-				}
-			},
-			{
 				text: 'In March, Coupang went public. Its $100 billion valuation reflects the company’s stellar growth, but the cost of that success has been borne by its drivers and warehouse workers. Since our story, several other employees and contractors have died, allegedly from overwork.',
 				source: 'Peter Guest',
 				source2: 'Enterprise Editor',
@@ -288,25 +277,14 @@ const data = {
 				}
 			},
 			{
-				text: 'Facebook’s new strategy for handling misinformation in Myanmar represented a rare victory for the country’s digital rights community. But what has happened since — a coup, killings, internet blackouts — is a reminder that guns remain more powerful tools than hashtags.',
-				source: 'Peter Guest',
-				source2: 'Enterprise Editor',
-				hed: 'Facebook’s experimental hate-speech policy seems to be working',
-				storyLink: 'https://restofworld.org/2020/pressing-pause-on-fake-news-in-myanmar/',
+				text: 'I’ve wanted a tiny car ever since I read Lavender Au’s charming account of how these not-quite-golf carts are taking over China. Since her story ran, they have been having a moment, and have continued to outsell Tesla. Lavender was right: the future of electric is much bigger than Tesla.',
+				source: 'Jessica Loudis',
+				source2: 'Features Editor',
+				hed: 'The road to electric is filled with tiny cars',
+				storyLink: 'https://restofworld.org/2021/tesla-vs-tiny-cars/',
 				image: {
-					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/GettyImages-1025453404-40x27.jpg',
-					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/GettyImages-1025453404-768x432.jpg'
-				}
-			},
-			{
-				text: 'When I met Muharram Muhammad\'ali in Tokyo last summer, he was just coming to terms with being an activist. In Xinjiang, his relatives were disappearing into Chinese concentration camps, and he knew that silence wouldn’t get them released. He and other Uyghurs have since become digital sleuths and prominent activists, forcing a genocide into the public eye.',
-				source: 'Peter Guest',
-				source2: 'Enterprise Editor',
-				hed: 'How Uyghurs in exile are fighting back against China',
-				storyLink: 'https://restofworld.org/2020/counter-surveillance-revolution/',
-				image: {
-					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/09/Lead_Illo_1_v2-40x27.jpg',
-					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/09/Lead_Illo_1_v2-768x432.jpg'
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/EVBeijing_01-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/EVBeijing_01-768x432.jpg'
 				}
 			},
 			{
@@ -318,6 +296,17 @@ const data = {
 				image: {
 					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/Koo4-40x27.png',
 					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/Koo4-768x432.png'
+				}
+			},
+			{
+				text: 'Facebook’s new strategy for handling misinformation in Myanmar represented a rare victory for the country’s digital rights community. But what has happened since — a coup, killings, internet blackouts — is a reminder that guns remain more powerful tools than hashtags.',
+				source: 'Peter Guest',
+				source2: 'Enterprise Editor',
+				hed: 'Facebook’s experimental hate-speech policy seems to be working',
+				storyLink: 'https://restofworld.org/2020/pressing-pause-on-fake-news-in-myanmar/',
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/GettyImages-1025453404-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/11/GettyImages-1025453404-768x432.jpg'
 				}
 			},
 			{
@@ -362,6 +351,17 @@ const data = {
 				image: {
 					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/Menka_0025-40x27.jpg',
 					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/02/Menka_0025-768x432.jpg'
+				}
+			},
+			{
+				text: 'When I met Muharram Muhammad\'ali in Tokyo last summer, he was just coming to terms with being an activist. In Xinjiang, his relatives were disappearing into Chinese concentration camps, and he knew that silence wouldn’t get them released. He and other Uyghurs have since become digital sleuths and prominent activists, forcing a genocide into the public eye.',
+				source: 'Peter Guest',
+				source2: 'Enterprise Editor',
+				hed: 'How Uyghurs in exile are fighting back against China',
+				storyLink: 'https://restofworld.org/2020/counter-surveillance-revolution/',
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/09/Lead_Illo_1_v2-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2020/09/Lead_Illo_1_v2-768x432.jpg'
 				}
 			},
 			{
