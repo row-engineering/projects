@@ -172,14 +172,18 @@
 			font-family: $monospace;
 			font-size: 1.2rem;
 			line-height: 50px;
-			padding: 0 20px;
+			padding: 0 16px;
 			white-space: nowrap;
 			list-style: none;
+			letter-spacing: 0.3px;
 
 			&.active {
 				a {
 					color: var(--bright);
 				}
+			}
+			&:first-child {
+				margin-left: 12px;
 			}
 		}
 
