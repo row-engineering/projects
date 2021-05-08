@@ -1,5 +1,21 @@
 window.Templates = {}
 
+/********************************* SEE OUR FAVORITES *********************************/
+
+Templates.ourFaves = `
+  <section class="anniversary-section collapsed <% this.palette %> anniversary-section--our-favorites" id="<% this.navigation.hash %>" data-key="ourFaves">
+		<% template(Templates.sectionHeader, {
+			expand: true,
+			title: 'See our favorites',
+			punctuation: 'period',
+			subtitle: 'Ten stories, handpicked by our team, that show what Rest of World is all about. ',
+		}) %>
+		<div class="anniversary-section__content">
+			<% template(Templates.quoteCards, {items: this.items, onOurStory: false, elasticstack: false}) %>
+		</div>
+  </section>
+`
+
 /********************************* LETTER FROM THE EDITOR *********************************/
 
 Templates.editorsNote = `
@@ -54,7 +70,7 @@ Templates.followUps = `
 			subtitle: 'Their stories don’t end when our stories do. So we followed up.',
 		}) %>
 		<div class="anniversary-section__content">
-			<% template(Templates.quoteCards, {items: this.items, elasticstack: false}) %>
+			<% template(Templates.quoteCards, {items: this.items, onOurStory: true, elasticstack: false}) %>
 		</div>
   </section>
 `
@@ -169,7 +185,7 @@ Templates.comments = `
 			subtitle: '...but this time, you should. Turns out our readers have the same insightful, irreverent and truly global mindset we do.',
 		}) %>
 		<div class="anniversary-section__content">
-			<% template(Templates.quoteCards, {items: this.items, elasticstack: true}) %>
+			<% template(Templates.quoteCards, {items: this.items, onOurStory: true, elasticstack: true}) %>
 		</div>
   </section>
 `
@@ -177,7 +193,7 @@ Templates.comments = `
 /********************************* BEHIND THE SHOT *********************************/
 
 Templates.behindTheShot = `
-  <section class="anniversary-section <% this.palette %> anniversary-section--behind-the-scenes" id="<% this.navigation.hash %>" data-key="behindTheScenes">
+  <section class="anniversary-section <% this.palette %> anniversary-section--behind-the-scenes" id="<% this.navigation.hash %>" data-key="behindTheShot">
 		<% template(Templates.sectionHeader, {
 			title: 'Behind the shot',
 			punctuation: 'period',
@@ -268,7 +284,11 @@ Templates.quoteCards = `
 				<div class="lp-quote__header">
 					<span class="lp-quote__header-source" data-source="<% item.source2 %>"></span>
 					<span class="lp-quote__header-story">
-						On our "<a href="<% item.storyLink %>" target="_blank"><% item.hed %></a>" story:
+						<%= if (this.onOurStory) { %>
+							On our "<a href="<% item.storyLink %>" target="_blank"><% item.hed %></a>" story:
+						<%= } else { %>
+							<a href="<% item.storyLink %>" target="_blank"><% item.hed %></a>
+						<%= } %>
 					</span>
 				</div>
 				<div class="lp-quote__comment">

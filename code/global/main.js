@@ -139,7 +139,6 @@ var Takeover = {
 			div.innerHTML = [
 				'<button>' + symbol + '</button>'
 			].join('');
-
 			el.insertBefore( div, el.firstChild );
 
 			var self = this;
