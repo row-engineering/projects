@@ -66,10 +66,6 @@
 		}
 	}
 
-	.footer {
-		background-color: var(--bright2);
-	}
-
 	/*** HEADER ***/
 	.page-heading {
 		color: white;
@@ -201,6 +197,22 @@
 
 		@media (min-width: 1165px) {
 			justify-content: center;
+		}
+	}
+
+	/*** SIGN-OFF ***/
+	.anniversary-signoff {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+		min-height: 50px;
+    background: var(--body);
+
+		&__text {
+			color: var(--bright);
+			line-height: 1.5;
+    	text-align: center;
 		}
 	}
 

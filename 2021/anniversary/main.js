@@ -18,7 +18,7 @@ import throttle from  '../../shared/utils/throttle'
 			this.container = document.querySelector('.page-content')
 			this.navigation = false
 
-			this.updateHeaderContent()
+			this.insertNewElements()
 			this.insertContent()
 			this.loadScripts()
 			this.addNavigation()
@@ -26,14 +26,14 @@ import throttle from  '../../shared/utils/throttle'
 			this.addListeners()
 		},
 
-		updateHeaderContent() {
+		insertNewElements() {
 			const heading = document.querySelector('.page-heading')
 			if (heading) {
-				// insert subtitle
+				// subtitle
 				const subtitle = 'Last May, we set out to explore technology and its impact outside the Western bubble. Here’s what happened.'
 				heading.insertAdjacentHTML('beforeend', `<h3 class="page-heading__subtitle">${subtitle}</h3>`)
 
-				// insert sizzle video
+				// sizzle video
 				const prefetchLinks = '<link rel="preconnect" href="https://player.vimeo.com"/><link rel="dns-prefetch" href="https://player.vimeo.com"/>'
 				const sizzleVideo = `
 					<figure class="unloaded page-heading__video">
@@ -42,6 +42,18 @@ import throttle from  '../../shared/utils/throttle'
 				`
 				document.head.insertAdjacentHTML('beforeend', prefetchLinks)
 				heading.insertAdjacentHTML('beforeend', sizzleVideo)
+			}
+
+			const articleEl = document.querySelector('main > article')
+			if (articleEl) {
+				// sign-off
+				const signOff = `
+				<div class="anniversary-signoff palette-10">
+					<div class="anniversary-signoff__text meta">
+						If you made it this far, you’re the kind of reader who made this year possible. Thank you!
+					</div>
+				</div>`
+				articleEl.insertAdjacentHTML('beforeend', signOff)
 			}
 		},
 
