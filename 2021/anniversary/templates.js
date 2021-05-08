@@ -278,7 +278,7 @@ Templates.quoteCards = `
 			<div class="lp-quote">
 				<%= if (item.image) { %>
 					<div class="unloaded preload">
-						<img class="lp-quote__image" src="<% item.image.preload %>" data-src="<% item.image.src %>">
+					<a href="<% item.storyLink %>" target="_blank"><img class="lp-quote__image" src="<% item.image.preload %>" data-src="<% item.image.src %>"></a>
 					</div>
 				<%= } %>
 				<div class="lp-quote__header">
@@ -303,6 +303,9 @@ Templates.quoteCards = `
 						<span class="meta">
 							<% item.source %>, <% item.source2 %>
 						</span>
+						<div class="read-more mobile-only">
+							<a href="<% item.storyLink %>" target="_blank">Read more</a>
+						</div>
 					<%= } %>
 				</div>
 			</div>

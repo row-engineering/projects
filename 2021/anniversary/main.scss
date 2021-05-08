@@ -318,7 +318,28 @@ html, body {
 			}
 		}
 
+		.read-more {
+			color: var(--bright);
+			margin-top: 0.23em;
+			a {
+				display: inline-block;
+				font-size: 0.82em;
+				&:before {
+					content: '' !important;
+					margin-right: 0;
+				}
+				&:after {
+					content: " \00bb";
+				}
+			}
+		}
+
 		@media (min-width: $tablet) {
+
+			.mobile-only {
+				display: none;
+			}
+
 			&__art {
 				.lp-art {
 					&__comment {
