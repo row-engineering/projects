@@ -645,17 +645,18 @@ const data = {
 				link: 'https://restofworld.org/2020/the-hills-are-alive/',
 				caption: 'How to shoot a tech story about the lack of technology in remote Pakistan',
 			},
-			{
-				image: {
-					preload: 'https://source.unsplash.com/random/40x30',
-					src: 'https://source.unsplash.com/random/1600x900',
-					srcset: ''
-				},
-				photog: 'Tomas Ayuso',
-				website: 'https://www.tomasayuso.com/',
-				link: 'https://restofworld.org/',
-				caption: 'Capturing the moments of humanity in the migrant caravans',
-			},
+			// {
+			// 	image: {
+			// 		preload: 'https://source.unsplash.com/random/40x30',
+			// 		src: 'https://source.unsplash.com/random/1600x900',
+			// 		srcset: ''
+			// 	},
+			// 	photog: 'Tomas Ayuso',
+			// 	website: 'https://www.tomasayuso.com/',
+			// 	link: 'https://restofworld.org/',
+			// 	caption: 'Capturing the moments of humanity in the migrant caravans',
+			// },
+
 			// TO DO: if using dummy images, adjust srcset and sizes for low-res images
 			// {
 			// 	image: {
