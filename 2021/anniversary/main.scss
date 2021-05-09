@@ -342,7 +342,7 @@
 
 			h3 {
 				font-weight: normal;
-				margin: 25px 0 0;
+				margin: 10px 0 0;
 			}
 
 			@media (min-width: $tablet) {
@@ -368,7 +368,7 @@
 
 				h3 {
 					font-size: 2.8rem;
-					max-width: 50%;
+					max-width: 60%;
 				}
 			}
 		}
@@ -481,16 +481,24 @@
 			.lp-quote {
 				margin-bottom: 20px;
 
-				&__header-story {
-					a {
-						position: relative;
-						border-bottom: none;
-						background: linear-gradient(180deg, $transparent 50%, var(--half-bright, var(--bright)) 50%);
+				&__header {
+					width: 100%;
 
-						&:hover {
-							color: black;
+					&-story {
+						a {
+							position: relative;
+							border-bottom: none;
+							background: linear-gradient(180deg, $transparent 50%, var(--half-bright, var(--bright)) 50%);
+
+							&:hover {
+								color: black;
+							}
 						}
 					}
+				}
+
+				&__image {
+					margin-bottom: 20px;
 				}
 
 				&__comment {
@@ -608,7 +616,6 @@
 						display: block;
 						font-size: 2.8rem;
 						line-height: 1.1;
-						margin-top: 5px;
 					}
 
 					&__comment p {
@@ -796,14 +803,8 @@
 		&--follow-ups {
 			--half-bright: rgb(0, 67, 239, .5);
 
-			.lp-quote {
-				&__header-source {
-					display: none;
-				}
-
-				&__image {
-					margin-bottom: 20px;
-				}
+			.lp-quote__header-source {
+				display: none;
 			}
 
 			@media (min-width: $tablet) {
