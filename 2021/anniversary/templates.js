@@ -305,7 +305,7 @@ Templates.quoteCards = `
 							<% item.source %>, <% item.source2 %>
 						</span>
 						<div class="read-more mobile-only">
-							<a href="<% item.storyLink %>" target="_blank">Read more</a>
+							<a href="<% item.storyLink %>" target="_blank">Read More</a>
 						</div>
 					<%= } %>
 				</div>

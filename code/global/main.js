@@ -1,7 +1,7 @@
 var Takeover = {
 
 	init: function() {
-		console.log( 'Takeover' );
+		console.log( 'Takeover v1' );
 
 		if (!window._row ) {
 			return;
@@ -12,7 +12,11 @@ var Takeover = {
 			return;
 		}
 
-		if (location.pathname === '/one-year/') {
+		if (   window._row.pageType === 'static' 
+			|| window._row.pageType === '404'
+			|| window._row.pageType === 'search'
+			|| window._row.pageType === 'collection'
+			|| window._row.pageType === 'collection-index' ) {
 			return;
 		}
 
@@ -20,26 +24,28 @@ var Takeover = {
 			return;
 		}
 
-		/* already exists....? */
+		/* Already exists... */
 		if (document.getElementById('anniversary-global')) {
 			return false;
 		}
 
+		/* Perpetual confetti */
 		if (location.hash === '#first-time') {
 			localStorage.removeItem('_anniversary_first');
 		}
 
 		this.pauseEffect();
 
-		this.insertCSS( '/wp-content/projects/2021/anniversary/takeover.css' );
-		this.insertJS( '/wp-content/projects/2021/anniversary/confetti.js' );
-
-		this.insertTakeover( );
-
-		this.insertEmojiButton();
-		this.insertCalloutLink();
-
-		this.run();
+		var self = this;
+		this.insertCSS( '/wp-content/projects/2021/anniversary/takeover.css', function(){
+			self.insertJS( '/wp-content/projects/2021/anniversary/confetti.js' );
+			self.insertTakeover( );
+			self.insertEmojiButton();
+			setTimeout(function(){
+				self.insertCalloutLink();
+			}, 1234);
+			self.run();
+		} );
 	},
 
 	run: function() {
@@ -93,13 +99,16 @@ var Takeover = {
 		document.getElementsByTagName('head')[0].appendChild(s);
 	},
 
-	insertCSS: function( href ) {
+	insertCSS: function( href, callback ) {
 		var head = document.getElementsByTagName('head')[0];
 		var s = document.createElement('link');
 		s.type  = 'text/css';
 		s.href  = href;
 		s.media = 'all';
 		s.rel   = 'stylesheet';
+		if (callback) {
+			s.onload = callback();
+		};
 		head.appendChild(s);
 	},
 
@@ -175,9 +184,12 @@ var Takeover = {
 
 		if (window.schema && window.schema.NewsArticle) {
 			var keywords = window.schema.NewsArticle.keywords || '';
-			if (keywords.indexOf( 'one-year-anniversary' ) > -1) {
+			if (keywords.indexOf( 'one-year-anniversary' ) === -1 
+			 && keywords.indexOf( 'One Year Anniversary' ) === -1) {
 				return;
 			}
+		} else {
+			return;
 		}
 
 		var textBlocks = document.querySelectorAll('.post-content > p');

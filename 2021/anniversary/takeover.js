@@ -1,7 +1,7 @@
 var Takeover = {
 
 	init: function() {
-		console.log( 'Takeover' );
+		console.log( 'Takeover v1' );
 
 		if (!window._row ) {
 			return;
@@ -12,7 +12,11 @@ var Takeover = {
 			return;
 		}
 
-		if (location.pathname === '/one-year/') {
+		if (   window._row.pageType === 'static' 
+			|| window._row.pageType === '404'
+			|| window._row.pageType === 'search'
+			|| window._row.pageType === 'collection'
+			|| window._row.pageType === 'collection-index' ) {
 			return;
 		}
 
@@ -20,26 +24,28 @@ var Takeover = {
 			return;
 		}
 
-		/* already exists....? */
+		/* Already exists... */
 		if (document.getElementById('anniversary-global')) {
 			return false;
 		}
 
+		/* Perpetual confetti */
 		if (location.hash === '#first-time') {
 			localStorage.removeItem('_anniversary_first');
 		}
 
 		this.pauseEffect();
 
-		this.insertCSS( '/wp-content/projects/2021/anniversary/takeover.css' );
-		this.insertJS( '/wp-content/projects/2021/anniversary/confetti.js' );
-
-		this.insertTakeover( );
-
-		this.insertEmojiButton();
-		this.insertCalloutLink();
-
-		this.run();
+		var self = this;
+		this.insertCSS( '/wp-content/projects/2021/anniversary/takeover.css', function(){
+			self.insertJS( '/wp-content/projects/2021/anniversary/confetti.js' );
+			self.insertTakeover( );
+			self.insertEmojiButton();
+			setTimeout(function(){
+				self.insertCalloutLink();
+			}, 1234);
+			self.run();
+		} );
 	},
 
 	run: function() {
@@ -53,12 +59,12 @@ var Takeover = {
 	},
 
 	insertTakeover: function() {
-		var link = '/year-one/';
+		var link = '/one-year/';
 		var div = document.createElement( 'DIV' );
 		div.id = 'anniversary-global';
 		div.innerHTML = [
 			'<div class="anniversary-wrapper">',
-				'<p><a href="' + link + '">Happy Birthday to Us! <span>Don\'t miss our anniverary special</a>&nbsp;&raquo;</span></p>',
+				'<p><a href="' + link + '">Happy Birthday to Us! <span>Don\'t miss our anniversary special</a>&nbsp;&raquo;</span></p>',
 			'</div>',
 		].join('');
 
@@ -90,16 +96,19 @@ var Takeover = {
 	insertJS: function( src ) {
 		var s = document.createElement( 'SCRIPT' );
 		s.src = src;
-		document.getElementsByTagName("head")[0].appendChild(s);
+		document.getElementsByTagName('head')[0].appendChild(s);
 	},
 
-	insertCSS: function( href ) {
+	insertCSS: function( href, callback ) {
 		var head = document.getElementsByTagName('head')[0];
 		var s = document.createElement('link');
 		s.type  = 'text/css';
 		s.href  = href;
 		s.media = 'all';
 		s.rel   = 'stylesheet';
+		if (callback) {
+			s.onload = callback();
+		};
 		head.appendChild(s);
 	},
 
@@ -134,13 +143,11 @@ var Takeover = {
 		var el = document.querySelector('div.masthead-navigation') || false;
 		if (el) {
 			var symbol = '🎉';
-			var div = document.createElement("DIV");
-			div.id = "anniversary-button";
+			var div = document.createElement('DIV');
+			div.id = 'anniversary-button';
 			div.innerHTML = [
 				'<button>' + symbol + '</button>'
 			].join('');
-			div.id = 'anniversary-button';
-
 			el.insertBefore( div, el.firstChild );
 
 			var self = this;
@@ -152,7 +159,7 @@ var Takeover = {
 				self.pauseEffect();
 			});
 
-			var link = '/year-one/';
+			var link = '/one-year/';
 			div.addEventListener('click', function(e) {
 				location.href = location.origin + link;
 			});
@@ -177,9 +184,12 @@ var Takeover = {
 
 		if (window.schema && window.schema.NewsArticle) {
 			var keywords = window.schema.NewsArticle.keywords || '';
-			if (keywords.indexOf( 'one-year-anniversary' ) > -1) {
+			if (keywords.indexOf( 'one-year-anniversary' ) === -1 
+			 && keywords.indexOf( 'One Year Anniversary' ) === -1) {
 				return;
 			}
+		} else {
+			return;
 		}
 
 		var textBlocks = document.querySelectorAll('.post-content > p');
@@ -189,7 +199,7 @@ var Takeover = {
 		div.id = 'anniversary-explainer';
 		div.innerHTML = `
 			<div class="">
-				<a href="/year-one/">
+				<a href="/one-year/">
 					<svg id="anniversary-explainer-arrow" width="26" height="15" viewBox="0 0 26 15" fill="none" xmlns="http://www.w3.org/2000/svg">
 						<path d="M1 1L13 13L25 1" stroke="white" stroke-width="2"/>
 					</svg>
