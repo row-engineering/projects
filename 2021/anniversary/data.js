@@ -407,16 +407,8 @@ const data = {
 				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Atul-Bhattarai-40x40.jpg',
 			},
 			{
-				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Danai-Nesta-Kupemba-1-scaled-320x320.jpg',
-				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Danai-Nesta-Kupemba-1-scaled-40x40.jpg',
-			},
-			{
 				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Danielle-Mackey-scaled-320x320.jpg',
 				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Danielle-Mackey-scaled-40x40.jpg',
-			},
-			{
-				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Samanth-Subramanian-scaled-320x320.jpg',
-				preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Samanth-Subramanian-scaled-40x40.jpg',
 			},
 			{
 				src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/YiLing_02-scaled-320x320.jpg',

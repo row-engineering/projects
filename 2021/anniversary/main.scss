@@ -1035,11 +1035,7 @@
 				&:nth-child(4) { transform: translate(20px, -150px); }
 				&:nth-child(5) { transform: translate(-65vw, -185px); }
 				&:nth-child(6) { transform: translate(-18vw, -200px); }
-				&:nth-child(7),
-				&:nth-child(8),
-				&:nth-child(9) {
-					display: none;
-				}
+				&:nth-child(7) { display: none; }
 			}
 
 			@media (min-width: $tablet) {
@@ -1080,19 +1076,14 @@
 
 				.lp-art__headshot {
 					&:nth-child(1) { transform: translate(750px, -36px); }
-					&:nth-child(2) { transform: translate(1037px, -199px); }
-					&:nth-child(3) { transform: translate(913px, -174px); }
+					&:nth-child(2) { transform: translate(872px, 199px); }
+					&:nth-child(3) { transform: translate(1013px, -294px); }
 					&:nth-child(4) { transform: translate(1088px, -225px); }
-					&:nth-child(5) { transform: translate(816px, -257px); }
-					&:nth-child(6) { transform: translate(603px, -271px); }
-					&:nth-child(7) { transform: translate(994px, -423px); }
-					&:nth-child(8) { transform: translate(801px, -435px); }
-					&:nth-child(9) { transform: translate(1041px, -492px); }
-
-					&:nth-child(7),
-					&:nth-child(8),
-					&:nth-child(9) {
+					&:nth-child(5) { transform: translate(876px, -342px); }
+					&:nth-child(6) { transform: translate(703px, -171px); }
+					&:nth-child(7) {
 						display: block;
+						transform: translate(994px, -263px);
 					}
 				}
 			}
@@ -1144,9 +1135,9 @@
 
 			@media (min-width: $xlarge) {
 				.lp-art__headshot {
-					&:nth-child(1) { transform: translate(763px, 202px); }
-					&:nth-child(2) { transform: translate(960px, 34px); }
-					&:nth-child(3) { transform: translate(913px, 111px); }
+					&:nth-child(1) { transform: translate(833px, 202px); }
+					&:nth-child(2) { transform: translate(1060px, 34px); }
+					&:nth-child(3) { transform: translate(973px, 111px); }
 				}
 			}
 
