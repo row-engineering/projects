@@ -147,24 +147,20 @@ const data = {
 					content: 'The irony was that it was my father who had inspired me to become a journalist. A political junkie, he routinely sent me to buy Nepali tabloids after school. The nepotism and corruption of ruling party officials hit close to home — one day, my mother’s job as a public school teacher was randomly transferred to a hamlet so remote that she had to take an hour-long bus ride and then walk 40 minutes every day just to reach her work. When I was 12, a group of men entered our compound one evening and attacked my father with a knife. He escaped unhurt, but the episode stuck with him, and with me. I wanted to know if stories like my parents’ were happening to others, and why the fat cats of Nepal’s media institutions wouldn’t tell stories about people like us.'
 				},
 				{
+					element: 'img',
+					img: {
+						preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/anup-merge-scaled-1-40x27.png',
+						src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/anup-merge-scaled-1-600x400.png',
+						srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/anup-merge-scaled-1-400x267.png 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/anup-merge-scaled-1-600x400.png 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/anup-merge-scaled-1-1000x667.png 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/anup-merge-scaled-1-1600x1067.png 1600w'
+					}
+				},
+				{
 					element: 'p',
 					content: 'In America, I saw my chance to learn the art and ethics of storytelling from some of the best in the world. But the path was harder than I expected. I mopped aisles at Duane Reade while working unpaid media internships. While on assignment for my reporting class at Columbia University, I was pulled out of the subway by NYPD and interrogated. I watched some of my white colleagues rise — and get raises or stock options — through allies and mentors in newsrooms, while I continued to search for those who looked like me for guidance and growth.'
 				},
 				{
-					element: 'img',
-					img: {
-						preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Afghan-anup-2-40x30.jpg',
-						src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Afghan-anup-2-600x448.jpg',
-						srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Afghan-anup-2-400x299.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Afghan-anup-2-600x448.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Afghan-anup-2-1000x747.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Afghan-anup-2-1600x1195.jpg 1600w'
-					}
-				},
-				{
-					element: 'img',
-					img: {
-						preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Image-from-iOS-2-40x58.jpg',
-						src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Image-from-iOS-2-600x867.jpg',
-						srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Image-from-iOS-2-400x578.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Image-from-iOS-2-600x867.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Image-from-iOS-2.jpg 886w'
-					}
+					element: 'p',
+					content: 'I kept my head down and kept working, and in the process, I met people who wanted me to succeed and helped me along the way. I had editors who were willing to take me under their wing at places like the Atlantic, Washington Post and BuzzFeed News. My longtime mentors became close friends, pointing me to opportunities to learn skills needed in an industry that was rapidly changing. Sometimes, knowing where to look is half the battle. In my case, a close-knit group of South Asian journalists became my home away from home to find support and help.'
 				},
 				{
 					element: 'img',
@@ -173,10 +169,6 @@ const data = {
 						src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/DSC_2196-600x750.jpg',
 						srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/DSC_2196-400x500.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/DSC_2196-600x750.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/DSC_2196-1000x1250.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/DSC_2196-1600x2000.jpg 1600w'
 					}
-				},
-				{
-					element: 'p',
-					content: 'I kept my head down and kept working, and in the process, I met people who wanted me to succeed and helped me along the way. I had editors who were willing to take me under their wing at places like the Atlantic, Washington Post and BuzzFeed News. My longtime mentors became close friends, pointing me to opportunities to learn skills needed in an industry that was rapidly changing. Sometimes, knowing where to look is half the battle. In my case, a close-knit group of South Asian journalists became my home away from home to find support and help.'
 				},
 				{
 					element: 'p',
