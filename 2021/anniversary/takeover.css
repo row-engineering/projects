@@ -64,6 +64,11 @@ body.takeover .masthead-messaging {
 	margin: auto 0.68em;
 	text-align: right;
 }
+@media (max-width: 440px) {
+	#anniversary-button {
+		display: none !important;
+	}
+}
 
 body.article #anniversary-button {
 	position: relative;
@@ -159,6 +164,7 @@ body.gift .post-content > p {
 	margin: 0;
 	padding: 15px 20px;
 	position: relative;
+	width: 98%;
 }
 
 #anniversary-explainer h3 {
