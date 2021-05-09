@@ -26,7 +26,7 @@ var Takeover = {
 
 		/* Already exists... */
 		if (document.getElementById('anniversary-global')) {
-			return false;
+			// return false;
 		}
 
 		/* Perpetual confetti */
@@ -177,20 +177,20 @@ var Takeover = {
 	},
 
 	insertCalloutLink: function() {
-
+		console.log('insertCalloutLink');
 		if (window._row.pageType !== 'article') {
 			return;
 		}
 
-		if (window.schema && window.schema.NewsArticle) {
-			var keywords = window.schema.NewsArticle.keywords || '';
-			if (keywords.indexOf( 'one-year-anniversary' ) === -1 
-			 && keywords.indexOf( 'One Year Anniversary' ) === -1) {
-				return;
-			}
-		} else {
-			return;
-		}
+		// if (window.schema && window.schema.NewsArticle) {
+		// 	var keywords = window.schema.NewsArticle.keywords || '';
+		// 	if (keywords.indexOf( 'one-year-anniversary' ) === -1 
+		// 	 && keywords.indexOf( 'One Year Anniversary' ) === -1) {
+		// 		return;
+		// 	}
+		// } else {
+		// 	return;
+		// }
 
 		var textBlocks = document.querySelectorAll('.post-content > p');
 		var div = document.createElement( 'div' );
@@ -214,6 +214,8 @@ var Takeover = {
 
 };
 
-document.addEventListener('DOMContentLoaded', function(){
-	Takeover.init();
-});
+// document.addEventListener('DOMContentLoaded', function(){
+// 	Takeover.init();
+// });
+
+Takeover.init();
