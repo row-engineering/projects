@@ -210,6 +210,7 @@ Templates.behindTheShot = `
 					<button class="bts-gallery__arrow bts-gallery__arrow--prev hidden" data-dir="prev"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="14" viewBox="0 0 30 14" fill="none"><path d="M29 0.999997L15.2154 13L0.999999 1"></path></svg></button>
 					<button class="bts-gallery__arrow bts-gallery__arrow--next" data-dir="next"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="14" viewBox="0 0 30 14" fill="none"><path d="M29 0.999997L15.2154 13L0.999999 1"></path></svg></button>
 				</div>
+			</div>
 		</div>
 		<% template(Templates.exploreBtn, {link: 'https://restofworld.org/2021/behind-the-scenes-of-a-rest-of-world-photoshoot/'}) %>
   </section>

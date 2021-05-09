@@ -1315,7 +1315,10 @@
 
 				&__content {
 					position: relative;
-					margin-bottom: 40px;
+				}
+
+				&__btn {
+					margin: 20px 20px 40px;
 				}
 			}
 
@@ -1389,6 +1392,11 @@
 					&__content {
 						display: grid;
     				grid-template-columns: repeat(8, 1fr);
+					}
+
+					&__btn {
+						grid-column: 1 / span 2;
+						width: 101px;
 						margin-bottom: 60px;
 					}
 				}
@@ -1407,19 +1415,47 @@
 			}
 
 			@media (min-width: $desktop) {
+				.bts-gallery {
+					grid-column: 1 / span 5;
+				}
+
 				.anniversary-section__btn {
-					grid-column: 1;
-					margin-left: 0;
+					width: 119px;
+				}
+			}
+
+			@media (min-width: 1080px) {	// 1040px content max-width + 20px side margins
+				.anniversary-section {
+					&__content {
+						margin-left: calc((50vw - 540px));
+					}
+
+					&__btn {
+						margin-left: calc((50vw - 520px));
+					}
 				}
 			}
 
 			@media (min-width: $xlarge) {
-				.anniversary-section__content {
-					grid-column: 2 / span 7;
-				}
-
 				.bts-gallery figcaption {
 					font-size: 2.2rem;
+				}
+			}
+
+			@media (min-width: $maxwidth) {
+				.anniversary-section {
+					&__content,
+					&__btn {
+						grid-column: 2 / span 7;
+					}
+
+					&__content {
+						margin-left: 0;
+					}
+
+					&__btn {
+						margin-left: 20px;
+					}
 				}
 			}
 		}
