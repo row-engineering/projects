@@ -195,7 +195,6 @@ Templates.comments = `
 Templates.behindTheShot = `
   <section class="anniversary-section <% this.palette %> anniversary-section--behind-the-shot" id="<% this.navigation.hash %>" data-key="behindTheShot">
 		<% template(Templates.sectionHeader, {
-			exploreLink: 'https://restofworld.org/2021/behind-the-scenes-of-a-rest-of-world-photoshoot/',
 			title: 'Behind the shot',
 			punctuation: 'period',
 			subtitle: 'But seriously, how did they do that? Go behind the scenes with Rest of World photography.',
@@ -212,6 +211,7 @@ Templates.behindTheShot = `
 					<button class="bts-gallery__arrow bts-gallery__arrow--next" data-dir="next"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="14" viewBox="0 0 30 14" fill="none"><path d="M29 0.999997L15.2154 13L0.999999 1"></path></svg></button>
 				</div>
 		</div>
+		<% template(Templates.exploreBtn, {link: 'https://restofworld.org/2021/behind-the-scenes-of-a-rest-of-world-photoshoot/'}) %>
   </section>
 `
 
@@ -219,9 +219,9 @@ Templates.btsImage = `
 <figure class="bts-gallery__image unloaded preload">
 	<a href="<% this.link %>">
 		<img 
-			src="<% this.image.preload %>"
-			data-src="<% this.image.src %>"
-			data-srcset="<% this.image.srcset %>"
+			src="<% this.image.preload %>" 
+			data-src="<% this.image.src %>" 
+			data-srcset="<% this.image.srcset %>" 
 			sizes="(min-width: 1440px) 720px, (min-width: 1200px) 50vw, (min-width: 768px) 60vw, calc(100vw - 40px)"
 		/>
 	</a>

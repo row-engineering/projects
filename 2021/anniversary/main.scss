@@ -1399,12 +1399,27 @@
 					&__image {
 						margin: 0 12.5px;
 					}
+
+					figcaption {
+						font-size: 2rem;
+					}
+				}
+			}
+
+			@media (min-width: $desktop) {
+				.anniversary-section__btn {
+					grid-column: 1;
+					margin-left: 0;
 				}
 			}
 
 			@media (min-width: $xlarge) {
 				.anniversary-section__content {
 					grid-column: 2 / span 7;
+				}
+
+				.bts-gallery figcaption {
+					font-size: 2.2rem;
 				}
 			}
 		}
