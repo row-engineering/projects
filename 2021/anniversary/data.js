@@ -64,7 +64,7 @@ const data = {
 			{
 				text: 'I loved the way that this story looks at Facebook as a digital graveyard of sorts. The storytelling goes deep into the people who choose to remember their loved ones in this format online, and why. It’s a sticky subject that I can’t get out of my head, even months later.',
 				source: 'Devi Lockwood',
-				source2: 'Assistant Editor',
+				source2: 'Ideas Editor',
 				hed: 'Facebook’s underground obituary pages',
 				storyLink: 'https://restofworld.org/2021/facebooks-underground-obituary-pages/',
 				image: {
@@ -227,7 +227,7 @@ const data = {
 			{
 				text: 'On April 13, the founder of the Facebook group we profiled in this piece passed away from Covid-19. He was just 40 years old. One source we spoke to said countries like Brazil will face a ‘national grief debt’ after the pandemic, if more public outlets for mourning aren’t made available.',
 				source: 'Andrew Deck',
-				source2: 'Staff Reporter',
+				source2: 'Reporter',
 				hed: 'Facebook’s underground obituary pages',
 				storyLink: 'https://restofworld.org/2021/facebooks-underground-obituary-pages/',
 				image: {
@@ -238,7 +238,7 @@ const data = {
 			{
 				text: 'Our reporting pushed Facebook to remove several pages in this Spanish health disinformation network, but others have since reemerged. The group’s persistence shows the limits of Facebook’s often reactive, whack-a-mole approach to combating disinformation.',
 				source: 'Vittoria Elliott',
-				source2: 'Staff Reporter',
+				source2: 'Reporter',
 				hed: 'How vaccine misinformation spreads on Facebook in Spanish',
 				storyLink: 'https://restofworld.org/2021/vaccine-misinformation-facebook-spanish/',
 				image: {
@@ -282,7 +282,7 @@ const data = {
 			{
 				text: 'Despite early endorsements from nationalist politicians, the Indian Twitter alternative Koo has yet to find mainstream success. But it can’t be written off yet, and the company is still in talks with investors to raise new funds to expand its reach.',
 				source: 'Nilesh Christopher',
-				source2: 'Staff Reporter',
+				source2: 'Reporter',
 				hed: 'How Koo became India’s Hindu nationalist-approved Twitter alternative',
 				storyLink: 'https://restofworld.org/2021/how-koo-became-a-right-wing-darling-in-india/',
 				image: {
@@ -304,7 +304,7 @@ const data = {
 			{
 				text: 'Just two months after this story was published, a Kuwaiti woman was killed by a man she had previously reported for attempted murder. Afterward, the influencers behind the Lan Asket campaign launched the hashtag #انا_الضحية_القادمة ‘I am the next victim,’ to raise awareness about gender-based violence in the region.',
 				source: 'Meaghan Tobin',
-				source2: 'Staff Reporter',
+				source2: 'Reporter',
 				hed: 'Social media influencers in the Gulf are breaking their silence',
 				storyLink: 'https://restofworld.org/2021/social-media-influencers-in-the-gulf-are-breaking-their-silence/',
 				image: {
@@ -326,7 +326,7 @@ const data = {
 			{
 				text: 'In the days after we published our story on deceased K-pop star Jonghyun, his global Twitter fandom embraced the article. A fan club in Argentina even translated the piece into Spanish and posted it as screenshots so their followers could read along.',
 				source: 'Andrew Deck',
-				source2: 'Staff Reporter',
+				source2: 'Reporter',
 				hed: 'How K-pop fans mobilized globally to change Twitter’s policy',
 				storyLink: 'https://restofworld.org/2020/kpop-jonghyun-twitter-policy/',
 				image: {
@@ -359,7 +359,7 @@ const data = {
 			{
 				text: 'This interview with entrepreneur Kunal Shah kicked off a conversation about India’s ‘missing middle class’ and how consumption is concentrated among the top 25 million families. Not many founders talk frankly about these limitations, and it was refreshing to speak with someone who would say that out loud.',
 				source: 'Nilesh Christopher',
-				source2: 'Staff Reporter',
+				source2: 'Reporter',
 				hed: 'India, according to Kunal Shah',
 				storyLink: 'https://restofworld.org/2021/india-according-to-kunal-shah/',
 				image: {
