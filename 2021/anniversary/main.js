@@ -3,7 +3,6 @@ import data from './data'
 import Templates from './templates'
 import '../../shared/utils/template'
 
-import ScatteredGallery from '../../vendor/scatteredpolaroids/scatteredpolaroids';
 import ElastiStack from '../../vendor/elastistack/elastistack.row';
 import throttle from  '../../shared/utils/throttle'
 
@@ -13,7 +12,6 @@ import throttle from  '../../shared/utils/throttle'
 			this.sections = []
 			this.sectionCount = 0
 			this.headerHeight = innerHeight
-			this.galleriesInitialized = false
 
 			this.container = document.querySelector('.page-content')
 			this.navigation = false
@@ -23,6 +21,7 @@ import throttle from  '../../shared/utils/throttle'
 			this.insertContent()
 			this.loadScripts()
 			this.addNavigation()
+			this.initBTSGallery()
 			this.initNewsletterSignup()
 			this.addListeners()
 		},
@@ -97,7 +96,6 @@ import throttle from  '../../shared/utils/throttle'
         script.onerror = () => console.log('A required script failed to load')
         script.onload = () => {
 					LandingPage.initStacks()
-					LandingPage.initGalleries()
 				}
         document.body.insertAdjacentElement('beforeend', script)
       })
@@ -114,15 +112,6 @@ import throttle from  '../../shared/utils/throttle'
       }
     },
 
-    initGalleries() {
-      if (typeof Modernizr !== 'undefined' && !this.galleriesInitialized) {
-        const galleries = document.querySelectorAll('.photostack')
-				galleries.forEach(gallery => new ScatteredGallery(gallery, { navArrows: true }))
-
-				this.galleriesInitialized = true
-      }
-    },
-
 		addNavigation() {
 			let navHTML = '<nav class="anniversary-navigation meta">'
 			for (const section in data) {
@@ -136,6 +125,34 @@ import throttle from  '../../shared/utils/throttle'
 			this.container.insertAdjacentHTML('beforebegin', navHTML)
 
 			this.navigation = document.querySelector('.anniversary-navigation')
+		},
+
+		initBTSGallery() {
+			const gallery = document.querySelector('.bts-gallery__wrapper')
+			const prevBtn = document.querySelector('.bts-gallery__arrow--prev')
+			const nextBtn = document.querySelector('.bts-gallery__arrow--next')
+
+			let btsGalleryIdx = 0
+			let btsGalleryTotal = gallery.children.length
+
+			prevBtn.addEventListener('click', () => {
+				btsGalleryIdx--
+				this.transformGallery(gallery, btsGalleryIdx)
+				if (btsGalleryIdx === 0) prevBtn.classList.add('hidden')
+				nextBtn.classList.remove('hidden')
+			})
+
+			nextBtn.addEventListener('click', () => {
+				btsGalleryIdx++
+				this.transformGallery(gallery, btsGalleryIdx)
+				if (btsGalleryIdx === btsGalleryTotal - 1) nextBtn.classList.add('hidden')
+				prevBtn.classList.remove('hidden')
+			})
+		},
+
+		transformGallery(gallery, idx) {
+			const padding = window.matchMedia('(min-width: 768px').matches ? 25 : 20
+			gallery.style.transform = `translateX(calc(-${idx * 100}% - ${idx * padding}px)`
 		},
 
 		initNewsletterSignup() {

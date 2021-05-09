@@ -1,7 +1,6 @@
 /* stylelint-disable declaration-no-important */
 
 @import '../../symlinked-styles/production/variables';
-@import '../../vendor/scatteredpolaroids/scatteredpolaroids';
 
 %punctuate {
 	&::after {
@@ -1305,185 +1304,109 @@
 			}
 		}
 
-		/*** BEHIND THE SCENES ***/
-		&--behind-the-scenes {
+		/*** BEHIND THE SHOT ***/
+		&--behind-the-shot {
 			background: var(--bright2);
 
-			.anniversary-section__content {
-				padding: 0 0 40px;
+			.anniversary-section {
+				&__header {
+					min-height: 0px;
+				}
+
+				&__content {
+					position: relative;
+					margin-bottom: 40px;
+				}
 			}
 
-			.photostack {
-				width: 100%;
-				height: auto;
-				padding: 0 20px;
+			.bts-gallery {
 				margin: 0;
 
-				&-inner {
-					height: calc(75vw + 20px);
+				&__wrapper {
+					display: flex;
+					flex-wrap: nowrap;
+					transition: transform 300ms ease-in;
 				}
 
-				&-img {
-					position: relative;
-					width: 100%;
-					height: 0;
-					padding-bottom: 75%;
+				&__image {
+					flex: 100% 1 0;
+					margin: 0 10px;
 
-					img {
-						position: absolute;
-						height: 100%;
-						object-fit: cover;
+					&:first-child {
+						margin-left: 0;
 					}
 				}
 
-				&-dots {
-					display: none;
+				figcaption {
+					font-family: $moderat;
+					color: white;
+					font-size: 1.8rem;
+					line-height: 1.1;
+					margin-top: 10px;
 				}
 
-				figure {
-					background: transparent;
-					width: calc(100vw - 40px);
-					height: calc(75vw + 20px);
-					padding: 0;
-					opacity: 0;
+				&__arrow {
+					position: absolute;
+					top: 0;
+					height: 100%;
+					width: 50px;
 
-					&::after {
-						content: none;
+					svg {
+						stroke: white;
+						stroke-width: 2px;
+						width: 30px;
 					}
 
-					figcaption {
-						display: none;
-						color: white;
-						font-family: $moderat;
+					&--prev {
+						left: 0;
+						svg { transform: rotate(90deg) translate(-15px, 50%); }
 					}
 
-					&.photostack-current {
-						opacity: 1;
-
-						figcaption {
-							display: block;
-						}
+					&--next {
+						right: 0;
+						svg { transform: rotate(-90deg) translate(15px, 50%); }
 					}
 				}
 			}
 
 			@media (min-width: $tablet) {
-				.anniversary-section {
-					&__header {
-						&-wrapper {
-							// width: 60vw;
-							margin-left: auto;
-							margin-right: auto;
-						}
+				display: grid;
+				grid-template-columns: repeat(8, 1fr);
+				grid-column-gap: 25px;
 
+				.anniversary-section {
+					&__header,
+					&__content {
+						grid-column: 1 / span 8;
+					}
+
+					&__header {
 						h3 {
 							max-width: none;
 						}
 					}
 
 					&__content {
-						padding-bottom: 60px;
+						display: grid;
+    				grid-template-columns: repeat(8, 1fr);
+						margin-bottom: 60px;
 					}
 				}
 
-				.photostack {
-					&-inner {
-						height: calc(45vw + 50px);
-					}
+				.bts-gallery {
+					grid-column: 1 / span 6;
 
-					figure {
-						width: 60vw;
-						height: calc(45vw + 50px);
-					}
-				}
-			}
-
-			@media (min-width: $desktop) {
-				// .anniversary-section__header-wrapper {
-				// 	width: 50vw;
-				// 	max-width: 700px;
-				// }
-
-				.photostack {
-					&-inner {
-						height: calc(37.5vw + 50px);
-						max-height: 575px;
-					}
-
-					figure {
-						width: 50vw;
-						height: calc(37.5vw + 50px);
-						max-width: 700px;
-						max-height: 575px;
+					&__image {
+						margin: 0 12.5px;
 					}
 				}
 			}
-			// @media (min-width: $tablet) {
-			// 	.anniversary-section {
-			// 		&__header {
-			// 			// position: absolute;
-			// 			width: 100%;
 
-			// 			&-wrapper {
-			// 				text-align: center;
-			// 				position: relative;
-			// 				z-index: 10;
-			// 			}
-
-			// 			h3 {
-			// 				margin-left: auto;
-			// 				margin-right: auto;
-			// 			}
-			// 		}
-
-			// 		&__content {
-			// 			padding-bottom: 0;
-			// 		}
-			// 	}
-
-			// 	.photostack {
-			// 		position: static;
-
-			// 		&-inner {
-			// 			// margin-top: 200px;
-			// 			padding-top: 0;
-			// 			// height: 800px;
-			// 		}
-
-			// 		figure {
-			// 			width: 300px;
-			// 			height: 225px;
-			// 			opacity: .5;
-			// 			position: absolute;
-
-			// 			&.photostack-current {
-			// 				width: 60vw;
-    	// 				height: 45vw;
-			// 			}
-			// 		}
-			// 	}
-			// }
-
-			// @media (min-width: $desktop) {
-			// 	.photostack {
-			// 		grid-column: 1 / span 8;
-			// 		max-width: none;
-
-			// 		&-inner {
-			// 			height: 600px;
-			// 		}
-
-			// 		figure {
-			// 			width: 400px;
-			// 			height: 300px;
-
-			// 			&.photostack-current {
-			// 				width: 50vw;
-			// 				height: 37.5vw;
-			// 			}
-			// 		}
-			// 	}
-			// }
+			@media (min-width: $xlarge) {
+				.anniversary-section__content {
+					grid-column: 2 / span 7;
+				}
+			}
 		}
 	}
 }

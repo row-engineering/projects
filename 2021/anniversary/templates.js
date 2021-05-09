@@ -193,7 +193,7 @@ Templates.comments = `
 /********************************* BEHIND THE SHOT *********************************/
 
 Templates.behindTheShot = `
-  <section class="anniversary-section <% this.palette %> anniversary-section--behind-the-scenes" id="<% this.navigation.hash %>" data-key="behindTheShot">
+  <section class="anniversary-section <% this.palette %> anniversary-section--behind-the-shot" id="<% this.navigation.hash %>" data-key="behindTheShot">
 		<% template(Templates.sectionHeader, {
 			exploreLink: 'https://restofworld.org/2021/behind-the-scenes-of-a-rest-of-world-photoshoot/',
 			title: 'Behind the shot',
@@ -201,30 +201,32 @@ Templates.behindTheShot = `
 			subtitle: 'But seriously, how did they do that? Go behind the scenes with Rest of World photography.',
 		}) %>
 		<div class="anniversary-section__content">
-			<div id="photostack-1" class="photostack">
-				<div class="photostack-inner">
+			<div class="bts-gallery">
+				<div class="bts-gallery__wrapper">
 					<%= for (var i = 0, l = this.images.length; i < l; i++) { %>
 						<% template(Templates.btsImage, this.images[i]) %>
 					<%= } %>
 				</div>
-			</div>
+				<div class="bts-gallery__nav">
+					<button class="bts-gallery__arrow bts-gallery__arrow--prev hidden" data-dir="prev"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="14" viewBox="0 0 30 14" fill="none"><path d="M29 0.999997L15.2154 13L0.999999 1"></path></svg></button>
+					<button class="bts-gallery__arrow bts-gallery__arrow--next" data-dir="next"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="14" viewBox="0 0 30 14" fill="none"><path d="M29 0.999997L15.2154 13L0.999999 1"></path></svg></button>
+				</div>
 		</div>
   </section>
 `
 
 Templates.btsImage = `
-<%= var dummy = !this.link; %>
-<figure <% dummy ? "data-dummy" : "" %>>
-	<a href="<% dummy ? "#" : this.link %>" class="photostack-img unloaded preload">
+<figure class="bts-gallery__image unloaded preload">
+	<a href="<% this.link %>">
 		<img 
 			src="<% this.image.preload %>"
 			data-src="<% this.image.src %>"
 			data-srcset="<% this.image.srcset %>"
-			sizes="(min-width: 1440px) 700px, (min-width: 768px) 60vw, calc(100vw - 80px)"
+			sizes="(min-width: 1440px) 720px, (min-width: 1200px) 50vw, (min-width: 768px) 60vw, calc(100vw - 40px)"
 		/>
 	</a>
 	<figcaption>
-		<span class="photostack-title"><% dummy ? "" : this.caption %></span>
+		<% this.caption %>
 	</figcaption>
 </figure>
 `
