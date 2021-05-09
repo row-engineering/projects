@@ -1383,12 +1383,6 @@
 						grid-column: 1 / span 8;
 					}
 
-					&__header {
-						h3 {
-							max-width: none;
-						}
-					}
-
 					&__content {
 						display: grid;
     				grid-template-columns: repeat(8, 1fr);
@@ -1419,8 +1413,14 @@
 					grid-column: 1 / span 5;
 				}
 
-				.anniversary-section__btn {
-					width: 119px;
+				.anniversary-section {
+					&__header h3 {
+						max-width: 70%;
+					}
+
+					&__btn {
+						width: 119px;
+					}
 				}
 			}
 
