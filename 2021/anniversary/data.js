@@ -603,6 +603,16 @@ const data = {
 		images: [
 			{
 				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/INTERNET_ROW_PAKISTAN_91-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/INTERNET_ROW_PAKISTAN_91-768x432.jpg',
+					srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/INTERNET_ROW_PAKISTAN_91-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/INTERNET_ROW_PAKISTAN_91-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/INTERNET_ROW_PAKISTAN_91-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/INTERNET_ROW_PAKISTAN_91-1600x1067.jpg 1600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/INTERNET_ROW_PAKISTAN_91-2800x1867.jpg 2800w'
+				},
+				photog: 'Saiyna Bashir',
+				link: 'https://restofworld.org/2021/behind-the-scenes-of-a-rest-of-world-photoshoot/#/saiyna-bashir',
+				caption: 'How to shoot a tech story about the lack of technology in remote Pakistan',
+			},
+			{
+				image: {
 					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/rest_HAT_8501-40x27.jpg',
 					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/rest_HAT_8501-768x432.jpg',
 					srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/rest_HAT_8501-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/rest_HAT_8501-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/rest_HAT_8501-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/rest_HAT_8501-1600x1067.jpg 1600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/rest_HAT_8501-2800x1867.jpg 2800w'
@@ -610,16 +620,6 @@ const data = {
 				photog: 'Tanya Habjouqa',
 				link: 'https://restofworld.org/2021/behind-the-scenes-of-a-rest-of-world-photoshoot/#/tanya-habjouqa',
 				caption: 'Surveilling the surveillance state in Israel and Palestine',
-			},
-			{
-				image: {
-					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/NTung-IstanbulDelivery_06-40x27.jpg',
-					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/NTung-IstanbulDelivery_06-768x432.jpg',
-					srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/NTung-IstanbulDelivery_06-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/NTung-IstanbulDelivery_06-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/NTung-IstanbulDelivery_06-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/NTung-IstanbulDelivery_06-1600x1067.jpg 1600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/NTung-IstanbulDelivery_06-2800x1867.jpg 2800w'
-				},
-				photog: 'Nicole Tung',
-				link: 'https://restofworld.org/2021/behind-the-scenes-of-a-rest-of-world-photoshoot/#/nicole-tung',
-				caption: 'Finding the images behind the screens in Istanbul',
 			},
 			{
 				image: {
@@ -633,16 +633,6 @@ const data = {
 			},
 			{
 				image: {
-					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/INTERNET_ROW_PAKISTAN_91-40x27.jpg',
-					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/INTERNET_ROW_PAKISTAN_91-768x432.jpg',
-					srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/INTERNET_ROW_PAKISTAN_91-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/INTERNET_ROW_PAKISTAN_91-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/INTERNET_ROW_PAKISTAN_91-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/INTERNET_ROW_PAKISTAN_91-1600x1067.jpg 1600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/INTERNET_ROW_PAKISTAN_91-2800x1867.jpg 2800w'
-				},
-				photog: 'Saiyna Bashir',
-				link: 'https://restofworld.org/2021/behind-the-scenes-of-a-rest-of-world-photoshoot/#/saiyna-bashir',
-				caption: 'How to shoot a tech story about the lack of technology in remote Pakistan',
-			},
-			{
-				image: {
 					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Day-03b_TA153-40x27.jpg',
 					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Day-03b_TA153-768x432.jpg',
 					srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Day-03b_TA153-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Day-03b_TA153-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Day-03b_TA153-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/Day-03b_TA153-1600x1067.jpg 1600w'
@@ -650,6 +640,16 @@ const data = {
 				photog: 'Tomas Ayuso',
 				link: 'https://restofworld.org/2021/behind-the-scenes-of-a-rest-of-world-photoshoot/#/tomas-ayuso',
 				caption: 'Capturing the moments of humanity in the migrant caravans',
+			},
+			{
+				image: {
+					preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/NTung-IstanbulDelivery_06-40x27.jpg',
+					src: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/NTung-IstanbulDelivery_06-768x432.jpg',
+					srcset: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/NTung-IstanbulDelivery_06-400x267.jpg 400w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/NTung-IstanbulDelivery_06-600x400.jpg 600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/NTung-IstanbulDelivery_06-1000x667.jpg 1000w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/NTung-IstanbulDelivery_06-1600x1067.jpg 1600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/05/NTung-IstanbulDelivery_06-2800x1867.jpg 2800w'
+				},
+				photog: 'Nicole Tung',
+				link: 'https://restofworld.org/2021/behind-the-scenes-of-a-rest-of-world-photoshoot/#/nicole-tung',
+				caption: 'Finding the images behind the screens in Istanbul',
 			},
 		]
 	},
