@@ -26,7 +26,7 @@ var Takeover = {
 
 		/* Already exists... */
 		if (document.getElementById('anniversary-global')) {
-			// return false;
+			return false;
 		}
 
 		/* Perpetual confetti */
@@ -207,15 +207,14 @@ var Takeover = {
 				</a>
 			</div>`
 
-		if (textBlocks[1]) {
-			textBlocks[1].parentNode.insertBefore( div, textBlocks[1].nextSibling );
+		if (textBlocks[2]) {
+			textBlocks[2].parentNode.insertBefore( div, textBlocks[1].nextSibling );
 		}
 	}
 
 };
 
-// document.addEventListener('DOMContentLoaded', function(){
-// 	Takeover.init();
-// });
+document.addEventListener('DOMContentLoaded', function(){
+	Takeover.init();
+});
 
-Takeover.init();

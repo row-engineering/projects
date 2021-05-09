@@ -214,7 +214,7 @@ body.gift .post-content > p {
 
 @media (min-width: 768px) {
 	#anniversary-explainer {
-		width: 100%;
+		max-width: calc(100vw - 540px);
 	}
 }
 
