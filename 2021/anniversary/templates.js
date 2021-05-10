@@ -149,7 +149,7 @@ Templates.comments = `
 				<div class="lp-quote__header">
 					<span class="lp-quote__header-source" data-source="Hacker News"></span>
 					<span class="lp-quote__header-story">
-						On our "Want to buy a parrot? Please login via Facebook." story:
+						On our “Want to buy a parrot? Please login via Facebook.” story:
 					</span>
 				</div>
 				<div class="lp-quote__comment">
@@ -165,7 +165,7 @@ Templates.comments = `
 				<div class="lp-quote__header">
 					<span class="lp-quote__header-source" data-source="Hacker News"></span>
 					<span class="lp-quote__header-story">
-						On our "Death decreed over Zoom" story:
+						On our “Death decreed over Zoom” story:
 					</span>
 				</div>
 				<div class="lp-quote__comment">
@@ -289,7 +289,7 @@ Templates.quoteCards = `
 					<span class="lp-quote__header-source" data-source="<% item.source2 %>"></span>
 					<span class="lp-quote__header-story">
 						<%= if (this.onOurStory) { %>
-							On our "<a href="<% item.storyLink %>" target="_blank"><% item.hed %></a>" story:
+							On our “<a href="<% item.storyLink %>" target="_blank"><% item.hed %></a>” story:
 						<%= } else { %>
 							<a href="<% item.storyLink %>" target="_blank"><% item.hed %></a>
 						<%= } %>

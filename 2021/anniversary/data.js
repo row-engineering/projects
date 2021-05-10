@@ -179,12 +179,12 @@ const data = {
 					content: 'The last four years have effectively destroyed the central myth of American exceptionalism and opened up deeper conversations about diversity, representation, inequality, and racism. This shift also highlights a new reality for American readers interested in technology today: the products that will change how we live our lives will come from beyond our borders.'
 				},
 				{
-					element: 'p',
-					content: 'At Rest of World, we use technology as a lens to push readers out of their usual bubbles. Our stories — whether they’re about a <a href="https://restofworld.org/2020/turkey-getir-grocery-delivery/" target="_blank">grocery app in Turkey</a> taking on the centuries-old practice of making local deliveries by passing wicker baskets through windows or the <a href="https://restofworld.org/2020/silk-road-is-dead-long-live-silk-road/" target="_blank"> black market platform</a> for illegal drugs in Ukraine — consistently show that regions around the world are innovating in ways we can’t imagine. And they’re not looking for permission from Silicon Valley anymore — if they ever were. The sooner we can learn the lessons from each of these stories — <a href="https://restofworld.org/2021/bringing-urdu-into-the-digital-age/" target="_blank">the good</a> and <a href="https://restofworld.org/2021/terror-on-telegram/" target="_blank">the bad</a> — the better prepared we’ll be for the future.'
+					element: 'pullquote',
+					content: 'At a time when the journalism world is having a collective reckoning on race and diversity in the newsroom, the issue of what stories we tell and who gets to tell those stories is personal to me.'
 				},
 				{
-					element: 'pullquote',
-					content: 'I wanted to know if stories like my parents’ were happening to others, and why the fat cats of Nepal’s media institutions wouldn’t tell stories about people like us.'
+					element: 'p',
+					content: 'At Rest of World, we use technology as a lens to push readers out of their usual bubbles. Our stories — whether they’re about a <a href="https://restofworld.org/2020/turkey-getir-grocery-delivery/" target="_blank">grocery app in Turkey</a> taking on the centuries-old practice of making local deliveries by passing wicker baskets through windows or the <a href="https://restofworld.org/2020/silk-road-is-dead-long-live-silk-road/" target="_blank"> black market platform</a> for illegal drugs in Ukraine — consistently show that regions around the world are innovating in ways we can’t imagine. And they’re not looking for permission from Silicon Valley anymore — if they ever were. The sooner we can learn the lessons from each of these stories — <a href="https://restofworld.org/2021/bringing-urdu-into-the-digital-age/" target="_blank">the good</a> and <a href="https://restofworld.org/2021/terror-on-telegram/" target="_blank">the bad</a> — the better prepared we’ll be for the future.'
 				},
 				{
 					element: 'p',
