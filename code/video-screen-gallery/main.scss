@@ -6,6 +6,7 @@
 	background: var(--body);
 	border-top: 1px solid $pumice;
 	border-bottom: 1px solid $pumice;
+	z-index: 15;
 
 	&__wrapper {
 		margin: 0 -20px;
