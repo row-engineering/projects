@@ -15,10 +15,6 @@ var Takeover = {
 			return;
 		}
 
-		if (this.isSensitive()) {
-			return;
-		}
-
 		/* Already exists... */
 		if (document.getElementById('anniversary-global')) {
 			return false;
@@ -44,6 +40,11 @@ var Takeover = {
 	},
 
 	run: function() {
+
+		if (this.isSensitive()) {
+			return;
+		}
+
 		var isFirstTimer = this.checkIfFirstTimer();
 		if (isFirstTimer) {
 			this.startEffect();
