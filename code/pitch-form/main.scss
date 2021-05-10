@@ -12,6 +12,10 @@
 		&:empty { display: none; }
 	}
 
+	[data-optional="true"] {
+		margin-top: 1rem;
+	}
+
 	@media (min-width: $tablet) {
 		h4 { font-size: 2rem; }
 
@@ -25,6 +29,11 @@
 			}
 		}
 
+		.form__submit-wrapper {
+			input {
+				max-width: 150px;
+			}
+		}
 		&__submit__success { margin-top: 50px; }
 	}
 }
