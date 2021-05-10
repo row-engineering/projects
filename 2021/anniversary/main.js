@@ -13,7 +13,6 @@ import throttle from  '../../shared/utils/throttle'
 			this.sectionCount = 0
 			this.headerHeight = innerHeight
 
-			const originalHash = location.hash.replace('#/', '')
 
 			this.container = document.querySelector('.page-content')
 			this.navigation = false
@@ -23,16 +22,10 @@ import throttle from  '../../shared/utils/throttle'
 			this.insertContent()
 			this.loadScripts()
 			this.addNavigation()
+			this.scrollToSection()
 			this.initBTSGallery()
 			this.initNewsletterSignup()
 			this.addListeners()
-
-			var el = document.getElementById( originalHash )
-			if (el) {
-				setTimeout( function(){
-					el.scrollIntoView()
-				} , 500)
-			}
 		},
 
 		insertNewElements() {
@@ -134,6 +127,20 @@ import throttle from  '../../shared/utils/throttle'
 			this.container.insertAdjacentHTML('beforebegin', navHTML)
 
 			this.navigation = document.querySelector('.anniversary-navigation')
+		},
+
+		scrollToSection() {
+			const hash = location.hash.replace('#/', '')
+			const section = document.getElementById(hash)
+			if (section) {
+				section.scrollIntoView()
+				if (section.classList.contains('collapsed')) {
+					const toggleBtn = section.querySelector('.anniversary-section__btn--toggle')
+					if (toggleBtn) {
+						this.toggleSection(toggleBtn)
+					}
+				}
+			}
 		},
 
 		initBTSGallery() {
