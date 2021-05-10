@@ -49,7 +49,7 @@ var Takeover = {
 			this.startEffect();
 			setTimeout(function(){
 				document.body.className += ' pauseConfetti';
-			}, 3000);
+			}, 4000);
 		}
 	},
 
@@ -81,7 +81,7 @@ var Takeover = {
 	isSensitive: function() {
 		if (window.schema && window.schema.NewsArticle) {
 			var keywords = window.schema.NewsArticle.keywords || '';
-			if (keywords.indexOf( 'sensitive' ) > -1) {
+			if (keywords.toLowerCase().indexOf( 'sensitive' ) > -1) {
 				return true;
 			}
 		}
