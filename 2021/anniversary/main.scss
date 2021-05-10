@@ -26,13 +26,13 @@
 	&::after { content: '...'; }
 }
 
-html {
-	scroll-padding-top: 50px;
+// html {
+// 	scroll-padding-top: 50px;
 
-	@media (min-width: $tablet) {
-		scroll-padding-top: 70px;
-	}
-}
+// 	@media (min-width: $tablet) {
+// 		scroll-padding-top: 70px;
+// 	}
+// }
 
 .page {
 	--max-width: 1040px;
