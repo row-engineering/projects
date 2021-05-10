@@ -196,7 +196,7 @@ const data = {
 				},
 				{
 					element: 'p',
-					content: 'Rest of World is dedicated to telling the kind of intimate, ground-level stories that only insiders bring. We combine that with reporting, analysis, and presentation from our global team of reporters, editors, and developers — based in New York, Hong, Kong, Mexico City, and beyond — to connect the dots to the world’s biggest trends.'
+					content: 'Rest of World is dedicated to telling the kind of intimate, ground-level stories that only insiders bring. We combine that with reporting, analysis, and presentation from our global team of reporters, editors, and developers — based in New York, Hong Kong, Mexico City, and beyond — to connect the dots to the world’s biggest trends.'
 				},
 				{
 					element: 'p',
