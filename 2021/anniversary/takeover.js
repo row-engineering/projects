@@ -29,21 +29,23 @@ var Takeover = {
 
 		var self = this;
 		this.insertCSS( '/wp-content/projects/2021/anniversary/takeover.css', function(){
-			self.insertJS( '/wp-content/projects/2021/anniversary/confetti.js' );
-			self.insertTakeover( );
-			self.insertEmojiButton();
-			setTimeout(function(){
-				self.insertCalloutLink();
-			}, 567);
 			self.run();
 		} );
 	},
 
 	run: function() {
+		var self = this;
+		var t = setTimeout(function(){
+			self.insertCalloutLink();
+		}, 222);
 
 		if (this.isSensitive()) {
 			return;
 		}
+
+		this.insertJS( '/wp-content/projects/2021/anniversary/confetti.js' );
+		this.insertTakeover( );
+		this.insertEmojiButton();
 
 		var isFirstTimer = this.checkIfFirstTimer();
 		if (isFirstTimer) {
