@@ -7,11 +7,6 @@ var Takeover = {
 			return;
 		}
 
-		/* Do not run on production (yet) */
-		if (window._row.env === 'prod' || window._row.env === '') {
-			return;
-		}
-
 		if (   window._row.pageType === 'static' 
 			|| window._row.pageType === '404'
 			|| window._row.pageType === 'search'
@@ -43,7 +38,7 @@ var Takeover = {
 			self.insertEmojiButton();
 			setTimeout(function(){
 				self.insertCalloutLink();
-			}, 1234);
+			}, 567);
 			self.run();
 		} );
 	},
@@ -207,4 +202,3 @@ var Takeover = {
 document.addEventListener('DOMContentLoaded', function(){
 	Takeover.init();
 });
-

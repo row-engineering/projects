@@ -7,11 +7,6 @@ var Takeover = {
 			return;
 		}
 
-		/* Do not run on production (yet) */
-		if (window._row.env === 'prod' || window._row.env === '') {
-			return;
-		}
-
 		if (   window._row.pageType === 'static' 
 			|| window._row.pageType === '404'
 			|| window._row.pageType === 'search'
@@ -43,7 +38,7 @@ var Takeover = {
 			self.insertEmojiButton();
 			setTimeout(function(){
 				self.insertCalloutLink();
-			}, 1234);
+			}, 567);
 			self.run();
 		} );
 	},
@@ -182,21 +177,11 @@ var Takeover = {
 			return;
 		}
 
-		if (window.schema && window.schema.NewsArticle) {
-			var keywords = window.schema.NewsArticle.keywords || '';
-			if (keywords.indexOf( 'one-year-anniversary' ) === -1 
-			 && keywords.indexOf( 'One Year Anniversary' ) === -1) {
-				return;
-			}
-		} else {
-			return;
-		}
-
 		var textBlocks = document.querySelectorAll('.post-content > p');
 		var div = document.createElement( 'div' );
-
 		div.className = '';
 		div.id = 'anniversary-explainer';
+
 		div.innerHTML = `
 			<div class="">
 				<a href="/one-year/">
@@ -207,8 +192,8 @@ var Takeover = {
 				</a>
 			</div>`
 
-		if (textBlocks[1]) {
-			textBlocks[1].parentNode.insertBefore( div, textBlocks[1].nextSibling );
+		if (textBlocks[2]) {
+			textBlocks[2].parentNode.insertBefore( div, textBlocks[1].nextSibling );
 		}
 	}
 
