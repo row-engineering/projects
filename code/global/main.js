@@ -47,6 +47,8 @@ var Takeover = {
 			return;
 		}
 
+		this.insertJS( '/wp-content/projects/2021/anniversary/confetti.js', false );
+
 		this.insertTakeover( );
 		this.triggerEffect();
 		this.insertEmojiButton();
@@ -55,13 +57,10 @@ var Takeover = {
 	triggerEffect: function() {
 		var isFirstTimer = this.checkIfFirstTimer();
 		if (isFirstTimer) {
-			var self = this;
-			this.insertJS( '/wp-content/projects/2021/anniversary/confetti.js', function(){
-				self.startEffect();
-				setTimeout(function(){
-					document.body.className += ' pauseConfetti';
-				}, 4000);
-			});
+			this.startEffect();
+			setTimeout(function(){
+				document.body.className += ' pauseConfetti';
+			}, 4000);
 		}
 	},
 
@@ -100,9 +99,12 @@ var Takeover = {
 		return false;
 	},
 
-	insertJS: function( src ) {
+	insertJS: function( src, callback ) {
 		var s = document.createElement( 'SCRIPT' );
 		s.src = src;
+		if (callback) {
+			s.onload = callback();
+		};
 		document.getElementsByTagName('head')[0].appendChild(s);
 	},
 
