@@ -3,7 +3,8 @@ window.Templates = {}
 /********************************* SEE OUR FAVORITES *********************************/
 
 Templates.ourFaves = `
-  <section class="anniversary-section collapsed <% this.palette %> anniversary-section--our-favorites" id="<% this.navigation.hash %>" data-key="ourFaves">
+  <section class="anniversary-section collapsed <% this.palette %> anniversary-section--our-favorites" data-key="ourFaves">
+		<span class="anniversary-section__anchor" id="<% this.navigation.hash %>"></span>
 		<% template(Templates.sectionHeader, {
 			expand: true,
 			title: 'See our favorites',
@@ -19,7 +20,8 @@ Templates.ourFaves = `
 /********************************* LETTER FROM THE EDITOR *********************************/
 
 Templates.editorsNote = `
-  <section class="anniversary-section collapsed <% this.palette %> anniversary-section--editors-note" id="<% this.navigation.hash %>" data-key="editorsNote">
+  <section class="anniversary-section collapsed <% this.palette %> anniversary-section--editors-note" data-key="editorsNote">
+		<span class="anniversary-section__anchor" id="<% this.navigation.hash %>"></span>
 		<div class="anniversary-section__art">
 			<% template(Templates.headshot, { headshots: [this.content.headshot] }) %>
 			<div class="lp-art__comment"><p>“If there’s one thing I’ve learned over the past year, it’s that building something that doesn’t exist, for an audience that’s only emerging, is <em>really</em> hard.”</p></div>
@@ -62,7 +64,8 @@ Templates.editorsNote = `
 /********************************* STORY FOLLOW-UPS *********************************/
 
 Templates.followUps = `
-  <section class="anniversary-section collapsed <% this.palette %> anniversary-section--follow-ups" id="<% this.navigation.hash %>" data-key="followUps">
+  <section class="anniversary-section collapsed <% this.palette %> anniversary-section--follow-ups" data-key="followUps">
+		<span class="anniversary-section__anchor" id="<% this.navigation.hash %>"></span>
 		<% template(Templates.sectionHeader, {
 			expand: true,
 			title: 'Then what',
@@ -107,7 +110,8 @@ Templates.newsletterSignup2 = Templates.newsletterSignup
 /********************************* WRITER SPOTLIGHTS *********************************/
 
 Templates.writerSpotlights = `
-  <section class="anniversary-section <% this.palette %> anniversary-section--writer-spotlights" id="<% this.navigation.hash %>" data-key="writerSpotlights">
+  <section class="anniversary-section <% this.palette %> anniversary-section--writer-spotlights" data-key="writerSpotlights">
+		<span class="anniversary-section__anchor" id="<% this.navigation.hash %>"></span>
 		<div class="anniversary-section__art">
 			<% template(Templates.headshot, { headshots: this.headshots }) %>
 		</div>
@@ -125,7 +129,8 @@ Templates.writerSpotlights = `
 /********************************* PHOTOGRAPHER SPOTLIGHTS *********************************/
 
 Templates.photogSpotlights = `
-  <section class="anniversary-section <% this.palette %> anniversary-section--photog-spotlights" id="<% this.navigation.hash %>" data-key="photogSpotlights">
+  <section class="anniversary-section <% this.palette %> anniversary-section--photog-spotlights" data-key="photogSpotlights">
+		<span class="anniversary-section__anchor" id="<% this.navigation.hash %>"></span>
 		<div class="anniversary-section__art">
 			<% template(Templates.headshot, { headshots: this.headshots }) %>
 		</div>
@@ -143,7 +148,8 @@ Templates.photogSpotlights = `
 /********************************* COMMENTS *********************************/
 
 Templates.comments = `
-  <section class="anniversary-section collapsed <% this.palette %> anniversary-section--comments" id="<% this.navigation.hash %>" data-key="comments">
+  <section class="anniversary-section collapsed <% this.palette %> anniversary-section--comments" data-key="comments">
+		<span class="anniversary-section__anchor" id="<% this.navigation.hash %>"></span>
 		<div class="anniversary-section__art">
 			<div class="lp-art__comment lp-quotes">
 				<div class="lp-quote__header">
@@ -193,7 +199,8 @@ Templates.comments = `
 /********************************* BEHIND THE SHOT *********************************/
 
 Templates.behindTheShot = `
-  <section class="anniversary-section <% this.palette %> anniversary-section--behind-the-shot" id="<% this.navigation.hash %>" data-key="behindTheShot">
+  <section class="anniversary-section <% this.palette %> anniversary-section--behind-the-shot" data-key="behindTheShot">
+		<span class="anniversary-section__anchor" id="<% this.navigation.hash %>"></span>
 		<% template(Templates.sectionHeader, {
 			title: 'Behind the shot',
 			punctuation: 'period',

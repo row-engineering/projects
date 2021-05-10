@@ -254,6 +254,17 @@
 		&:nth-child(4n + 3) { --bright2: #{$bright-20}; }
 		&:nth-child(4n + 4) { --bright2: #{$bright-10}; }
 
+		/*** ANCHOR ***/
+		// move it up so the top of the section isn't blocked by the sticky nav
+		&__anchor {
+			display: block;
+			transform: translateY(-50px);
+
+			@media (min-width: $tablet) {
+				transform: translateY(-70px);
+			}
+		}
+
 		/*** HEADER ART ***/
 		&__art {
 			position: absolute;
