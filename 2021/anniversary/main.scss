@@ -26,13 +26,13 @@
 	&::after { content: '...'; }
 }
 
-// html {
-// 	scroll-padding-top: 50px;
+html {
+	scroll-padding-top: 50px;
 
-// 	@media (min-width: $tablet) {
-// 		scroll-padding-top: 70px;
-// 	}
-// }
+	@media (min-width: $tablet) {
+		scroll-padding-top: 70px;
+	}
+}
 
 .page {
 	--max-width: 1040px;
@@ -175,16 +175,24 @@
 			font-family: $monospace;
 			font-size: 1.2rem;
 			line-height: 50px;
-			padding: 0 16px;
 			white-space: nowrap;
 			list-style: none;
 			letter-spacing: 0.3px;
 
+			a {
+				color: black;
+				display: block;
+				height: 100%;
+				padding: 0 16px;
+			}
+
 			&.active {
 				a {
 					color: var(--bright);
+					pointer-events: none;
 				}
 			}
+
 			&:first-child {
 				margin-left: 12px;
 			}

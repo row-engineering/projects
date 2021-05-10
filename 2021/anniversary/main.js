@@ -133,13 +133,16 @@ import throttle from  '../../shared/utils/throttle'
 			const hash = location.hash.replace('#/', '')
 			const section = document.getElementById(hash)
 			if (section) {
-				section.scrollIntoView()
 				if (section.classList.contains('collapsed')) {
 					const toggleBtn = section.querySelector('.anniversary-section__btn--toggle')
 					if (toggleBtn) {
 						this.toggleSection(toggleBtn)
 					}
 				}
+
+				const navHeight = window.matchMedia('(min-width: 768px').matches ? 70 : 50
+				const top = section.getBoundingClientRect().top
+				scrollTo(0, pageYOffset + top - navHeight)
 			}
 		},
 
@@ -205,7 +208,7 @@ import throttle from  '../../shared/utils/throttle'
 				for (let i = 0; i < LandingPage.sectionCount; i++) {
 					const section = LandingPage.sections[i]
 					const bounds = section.getBoundingClientRect()
-					if (bounds.top <= 200 && bounds.bottom > 0) {
+					if (bounds.top <= 200 && bounds.bottom > 100) {
 						currentSection = section
 						hash = section.id
 						break
@@ -229,7 +232,6 @@ import throttle from  '../../shared/utils/throttle'
 			if (activeItem) activeItem.classList.remove('active')
 
 			if (section) {
-
 				const currentNavItem = this.navigation.querySelector(`li[data-section="${section.id}"]`)
 
 				if (data[section.dataset.key]) {
