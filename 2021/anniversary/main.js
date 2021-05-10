@@ -13,6 +13,8 @@ import throttle from  '../../shared/utils/throttle'
 			this.sectionCount = 0
 			this.headerHeight = innerHeight
 
+			const originalHash = location.hash.replace('#/', '')
+
 			this.container = document.querySelector('.page-content')
 			this.navigation = false
 			// this.backToTop = false
@@ -24,6 +26,13 @@ import throttle from  '../../shared/utils/throttle'
 			this.initBTSGallery()
 			this.initNewsletterSignup()
 			this.addListeners()
+
+			var el = document.getElementById( originalHash )
+			if (el) {
+				setTimeout( function(){
+					el.scrollIntoView()
+				} , 500)
+			}
 		},
 
 		insertNewElements() {

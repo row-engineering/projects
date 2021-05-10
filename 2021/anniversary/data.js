@@ -370,7 +370,7 @@ const data = {
 			{
 				text: 'No one in the actual house would talk to us for this story, so we spent months interviewing anyone we could. In the end, we uncovered a story about the revolutionary appeal of cryptocurrency and why it often perpetuates the same power dynamics that its proponents hope to supplant.',
 				source: 'Leo Schwartz',
-				source2: 'Contributing Writer',
+				source2: 'Reporter',
 				hed: 'Rise and fall of the house of Bitcoin',
 				storyLink: 'https://restofworld.org/2021/rise-and-fall-of-the-house-of-bitcoin/',
 				image: {
