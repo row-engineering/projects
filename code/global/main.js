@@ -15,6 +15,10 @@ var Takeover = {
 			return;
 		}
 
+		if ( window._row.template === 'blue-sky' ) {
+			return;
+		}
+
 		/* Already exists... */
 		if (document.getElementById('anniversary-global')) {
 			return false;
@@ -30,7 +34,7 @@ var Takeover = {
 		var self = this;
 		this.insertCSS( '/wp-content/projects/2021/anniversary/takeover.css', function(){
 			self.run();
-		} );
+		});
 	},
 
 	run: function() {
@@ -43,16 +47,21 @@ var Takeover = {
 			return;
 		}
 
-		this.insertJS( '/wp-content/projects/2021/anniversary/confetti.js' );
 		this.insertTakeover( );
+		this.triggerEffect();
 		this.insertEmojiButton();
+	},
 
+	triggerEffect: function() {
 		var isFirstTimer = this.checkIfFirstTimer();
 		if (isFirstTimer) {
-			this.startEffect();
-			setTimeout(function(){
-				document.body.className += ' pauseConfetti';
-			}, 4000);
+			var self = this;
+			this.insertJS( '/wp-content/projects/2021/anniversary/confetti.js', function(){
+				self.startEffect();
+				setTimeout(function(){
+					document.body.className += ' pauseConfetti';
+				}, 4000);
+			});
 		}
 	},
 
@@ -82,14 +91,12 @@ var Takeover = {
 	},
 
 	isSensitive: function() {
-
 		const el = document.querySelector('script.schema') || false
 		if (el && el.innerText.length > 0) {
 			if (el.innerText.toLowerCase().indexOf( 'sensitive' ) > -1) {
 				return true;
 			}
 		}
-
 		return false;
 	},
 
