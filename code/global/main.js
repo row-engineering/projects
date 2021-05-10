@@ -79,12 +79,14 @@ var Takeover = {
 	},
 
 	isSensitive: function() {
-		if (window.schema && window.schema.NewsArticle) {
-			var keywords = window.schema.NewsArticle.keywords || '';
-			if (keywords.toLowerCase().indexOf( 'sensitive' ) > -1) {
+
+		const el = document.querySelector('script.schema') || false
+		if (el && el.innerText.length > 0) {
+			if (el.innerText.toLowerCase().indexOf( 'sensitive' ) > -1) {
 				return true;
 			}
 		}
+
 		return false;
 	},
 
