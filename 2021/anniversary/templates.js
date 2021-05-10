@@ -138,7 +138,7 @@ Templates.photogSpotlights = `
 			exploreLink: 'https://restofworld.org/collection/rest-of-world-photographers/',
 			title: 'And photographers, too',
 			punctuation: 'period',
-			subtitle: 'Photojournalism is intense and intimate — then a pandemic made it even harder. Here are three of our favorites.',
+			subtitle: 'Photojournalism is intense and intimate — then a pandemic made it even harder. We profiled three of our favorites.',
 		}) %>
 		<div class="anniversary-section__content">
 		</div>
