@@ -143,6 +143,8 @@ import throttle from  '../../shared/utils/throttle'
 				const navHeight = window.matchMedia('(min-width: 768px').matches ? 70 : 50
 				const top = section.getBoundingClientRect().top
 				scrollTo(0, pageYOffset + top - navHeight)
+
+				this.updateNav(section)
 			}
 		},
 
