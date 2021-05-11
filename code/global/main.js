@@ -5,7 +5,7 @@ var Takeover = {
 			return;
 		}
 
-		if (   window._row.pageType === 'static'
+		if ( window._row.pageType === 'static'
 			|| window._row.pageType === '404'
 			|| window._row.pageType === 'search'
 			|| window._row.pageType === 'author'
@@ -77,7 +77,7 @@ var Takeover = {
 			location.href = location.origin + link;
 		});
 
-		if (document.body.classList.contains('.masthead-state-2')) {
+		if (document.body.classList.contains('masthead-state-2')) {
 			// if the masthead is fixed, then remove the takeover class when scrolling downpage so the masthead can resume its usual position
 			window.addEventListener( 'scroll' , function() { Takeover.throttle(Takeover.onScroll, 100) });
 		}
