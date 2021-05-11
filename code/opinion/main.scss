@@ -220,6 +220,7 @@
 				display: none;
 			}
 		}
+	}
 
 	@media (min-width: $desktop) {
 		.post-header__text {
@@ -260,7 +261,6 @@
 		#opinion-explainer {
 			width: 100%;
 		}
-	}
 
 		.opinion {
 			&-header {

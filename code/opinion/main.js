@@ -77,14 +77,8 @@
 
 				div.innerHTML = html
 
-				let targetEl = null;
-				if (this.isMobile) {
-					targetEl = document.querySelector('.post-header__text')
-					targetEl.parentNode.insertBefore( div, targetEl.nextSibling)
-				} else {
-					targetEl = document.querySelector('article.post')
-					targetEl.parentNode.insertBefore( div, targetEl )
-				}
+				let targetEl = document.querySelector('.post-header__text')
+				targetEl.parentNode.insertBefore( div, targetEl.nextSibling)
 			}
 		},
 
