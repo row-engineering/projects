@@ -241,15 +241,26 @@ html {
     right: 20px;
     height: 50px;
     width: 50px;
-    background: var(--body);
+    background-color: var(--body);
     border: 1px solid var(--bright);
     border-radius: 50%;
 		z-index: 20;
+		transition: background-color 300ms ease, border-color 300ms ease;
 
 		svg {
 			stroke: var(--bright);
 			stroke-width: 2;
 			transform: rotate(180deg);
+			transition: stroke 300ms ease;
+		}
+
+		&:hover {
+			background-color: var(--bright);
+			border-color: var(--body);
+
+			svg {
+				stroke: var(--body);
+			}
 		}
 
 		@media (min-width: $tablet) {
