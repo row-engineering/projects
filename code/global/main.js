@@ -10,6 +10,7 @@ var Takeover = {
 		if (   window._row.pageType === 'static' 
 			|| window._row.pageType === '404'
 			|| window._row.pageType === 'search'
+			|| window._row.pageType === 'author'
 			|| window._row.pageType === 'collection'
 			|| window._row.pageType === 'collection-index' ) {
 			return;
