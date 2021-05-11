@@ -5,16 +5,7 @@ var Takeover = {
 			return;
 		}
 
-		if ( window._row.pageType === 'static'
-			|| window._row.pageType === '404'
-			|| window._row.pageType === 'search'
-			|| window._row.pageType === 'author'
-			|| window._row.pageType === 'collection'
-			|| window._row.pageType === 'collection-index' ) {
-			return;
-		}
-
-		if ( window._row.template === 'blue-sky' ) {
+		if ( window._row.pageType === '404' || window._row.template === 'blue-sky' ) {
 			return;
 		}
 
