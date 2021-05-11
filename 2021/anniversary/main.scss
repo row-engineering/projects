@@ -165,13 +165,13 @@ html {
 		top: -1px;
 		background: var(--body);
 		height: 50px;
-		display: flex;
-		flex-wrap: nowrap;
 		border-bottom: 2px solid var(--bright);
+		white-space: nowrap;
 		overflow-x: scroll;
 		z-index: 20;
 
 		li {
+			display: inline-block;
 			font-family: $monospace;
 			font-size: 1.2rem;
 			line-height: 50px;
@@ -192,10 +192,6 @@ html {
 					pointer-events: none;
 				}
 			}
-
-			&:first-child {
-				margin-left: 12px;
-			}
 		}
 
 		a {
@@ -210,7 +206,8 @@ html {
 			}
 		}
 
-		@media (min-width: 1165px) {
+		@media (min-width: 1200px) {
+			display: flex;
 			justify-content: center;
 		}
 	}
