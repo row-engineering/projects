@@ -24,7 +24,6 @@ custom CSS:
 var Confetti = {
 
 	init: function() {
-		console.log('Confetti');
 		this.selector = '#anniversary-global';
 		this.active = true;
 		// Confetti.run();

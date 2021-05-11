@@ -1,13 +1,11 @@
 var Takeover = {
 
 	init: function() {
-		console.log( 'Takeover v1' );
-
 		if (!window._row ) {
 			return;
 		}
 
-		if (   window._row.pageType === 'static' 
+		if (   window._row.pageType === 'static'
 			|| window._row.pageType === '404'
 			|| window._row.pageType === 'search'
 			|| window._row.pageType === 'author'
@@ -79,6 +77,11 @@ var Takeover = {
 			location.href = location.origin + link;
 		});
 
+		if (document.body.classList.contains('.masthead-state-2')) {
+			// if the masthead is fixed, then remove the takeover class when scrolling downpage so the masthead can resume its usual position
+			window.addEventListener( 'scroll' , function() { Takeover.throttle(Takeover.onScroll, 100) });
+		}
+
 		document.body.className += ' takeover';
 		document.body.insertBefore( div, document.body.firstChild );
 
@@ -88,6 +91,10 @@ var Takeover = {
 				window.scrollTo(0, 0);
 			}
 		}, 123);
+	},
+
+	onScroll: function() {
+		window.scrollY >= 60 ? document.body.classList.remove('takeover'): document.body.classList.add('takeover')
 	},
 
 	isSensitive: function() {
@@ -120,6 +127,15 @@ var Takeover = {
 			s.onload = callback();
 		};
 		head.appendChild(s);
+	},
+
+	throttle: function(cb, limit) {
+		var wait = false
+		if (!wait) {
+			cb.bind(this).call()
+			wait = true
+			setTimeout(function () { wait = false }, limit)
+		}
 	},
 
 	checkIfFirstTimer: function() {
@@ -164,7 +180,7 @@ var Takeover = {
 			div.addEventListener('mouseover', function(e) {
 				self.startEffect();
 			});
-	
+
 			div.addEventListener('mouseout', function(e) {
 				self.pauseEffect();
 			});
