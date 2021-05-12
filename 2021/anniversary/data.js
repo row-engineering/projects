@@ -204,7 +204,7 @@ const data = {
 				},
 				{
 					element: 'p',
-					content: 'None of what we’re doing is easy. If there’s one thing I’ve learned over the past year, it’s that building something that doesn’t exist, for an audience that doesn’t exist yet, is really hard. Add a pandemic (and a newborn!) to the mix, and you’ll quickly move right past going gray, all the way to officially going bald.'
+					content: 'None of what we’re doing is easy. If there’s one thing I’ve learned over the past year, it’s that building something that doesn’t exist, for an audience that’s only emerging, is <em>really</em> hard. Add a pandemic (and a newborn!) to the mix, and you’ll quickly move right past going gray, all the way to officially going bald.'
 				},
 				{
 					element: 'p',
