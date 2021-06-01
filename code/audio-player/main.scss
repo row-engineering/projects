@@ -6,9 +6,17 @@
 
 	display: flex;
 	align-items: center;
+	position: relative;
+	padding-bottom: 40px;
 
 	button {
 		cursor: pointer;	// god only knows why this isn't the browser default
+	}
+
+	&__playback,
+	&__volume {
+		position: absolute;
+		top: 25px;
 	}
 
 	&__playback {
@@ -23,12 +31,11 @@
 		display: flex;
 		align-items: center;
 		width: 100%;
-		margin: 0 20px;
 
 		&__time {
 			flex-shrink: 0;
 			margin-right: 10px;
-			transform: translateY(1px);
+			transform: translateY(2px);
 		}
 
 		&__seek {
@@ -60,6 +67,10 @@
 		}
 	}
 
+	&__volume {
+		right: 0;
+	}
+
 	&__icon {
 		width: 20px;
 		height: 20px;
@@ -78,4 +89,47 @@
 	&[data-play="play"] svg#play-icon { display: none; }
 	&[data-volume="on"] svg#muted-icon { display: none; }
 	&[data-volume="off"] svg#unmuted-icon { display: none; }
+
+	@media (min-width: $tablet) {
+		.post-subheader & {
+			padding-bottom: 5px;
+	
+			&__playback,
+			&__volume {
+				position: relative;
+				top: 0;
+				right: auto;
+			}
+	
+			&__progress {
+				margin: 0 20px;
+			}
+		}
+	}
+
+	@media (min-width: $desktop) {
+		.reading-header & {
+			display: none;
+			position: fixed;
+			width: 220px;
+			bottom: 40px;
+			border: 1px solid $pumice;
+			padding: 15px 20px 45px;
+			border-radius: 5px;
+
+			&__playback,
+			&__volume {
+				top: 40px;
+			}
+
+			&__volume {
+				right: 20px;
+			}
+		}
+
+		body[data-audio="on"] .reading-header &,
+		body[data-audio="off"] .reading-header & {
+			display: block;
+		}
+	}
 }
