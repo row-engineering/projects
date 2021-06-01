@@ -64,6 +64,17 @@
 				if (author.image) {
 					html += `<div class='opinion-header-profile'><img class='opinion-profile-image' src="${author.image}"></div>`
 				}
+
+				let translation_html = ''
+				const hasTranslation = document.querySelector('.post-subheader__translations') || false
+				if (hasTranslation) {
+					translation_html = [
+						'<div class="post-subheader__translations meta">',
+							hasTranslation.innerHTML,
+						'</div>'
+					].join('')
+				}
+
 				html += `
 					<div class='opinion-header-group'>
 						<h2 class="opinion-author">
@@ -73,7 +84,10 @@
 						<div class="post-subheader__meta meta">
 							<div class="post-subheader__meta-date">${publishDate}</div>
 						</div>
+						${translation_html}
 					</div>`
+
+
 
 				div.innerHTML = html
 
