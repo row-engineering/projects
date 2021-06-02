@@ -58,12 +58,10 @@ import sprite from './assets/sprite.svg.js'
 			this.seek.forEach(seek => seek.max = Math.floor(this.audio.duration))
 			this.duration.forEach(duration => duration.textContent = this.calculateTime(this.audio.duration))
 			this.durDos.forEach(duration => duration.textContent = this.calculateMinutes(this.audio.duration))
-
-			// this.displayBuffered()
 		},
 
 		addEventListeners() {
-			// this.audio.addEventListener('progress', () => this.displayBuffered())
+			this.audio.addEventListener('progress', () => this.displayBuffered())
 			this.play.forEach(play => play.addEventListener('click', () => this.playing ? this.onPause() : this.onPlay()))
 			this.rewind.forEach(rewind => rewind.addEventListener('click', () => this.skipBack()))
 			this.forward.forEach(forward => forward.addEventListener('click', () => this.skipForward()))
@@ -75,6 +73,7 @@ import sprite from './assets/sprite.svg.js'
 			if (!this.active) {
 				this.active = true
 				this.player.forEach(player => player.dataset.active = 'true')
+				this.displayBuffered()
 			}
 
 			this.audio.play()
@@ -151,8 +150,10 @@ import sprite from './assets/sprite.svg.js'
 		},
 
 		displayBuffered() {
-			const bufferedAmount = Math.floor(this.audio.buffered.end(this.audio.buffered.length - 1))
-			this.player.forEach(player => player.style.setProperty('--buffered', `${bufferedAmount / this.seek.max * 100}%`))
+			if (this.audio.buffered.length > 0) {
+				const bufferedAmount = Math.floor(this.audio.buffered.end(this.audio.buffered.length - 1))
+				this.player.forEach(player => player.style.setProperty('--buffered', `${bufferedAmount / this.seek[0].max * 100}%`))
+			}
 		},
 
 		calculateTime(secs) {

@@ -59,7 +59,7 @@
 		padding: 0;
 		height: 5px;
 		margin-bottom: 10px;
-		background: $pumice;
+		background: linear-gradient(to right, #9E9E9E var(--buffered), $pumice var(--buffered));
 		border-radius: 2px;
 		outline: none;
 		-webkit-appearance: none;
