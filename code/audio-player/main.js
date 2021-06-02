@@ -39,9 +39,11 @@ import sprite from './assets/sprite.svg.js'
 			this.seek 			= document.querySelectorAll('.audio-player__seek')
 			this.played 		= document.querySelectorAll('.audio-player__time-played')
 			this.duration 	= document.querySelectorAll('.audio-player__time-duration')
+			this.durDos			= document.querySelectorAll('.audio-player__message__length')
 		},
 
 		setInitialState() {
+			this.active 	= false
 			this.playing 	= false
 			this.muted 		= false
 
@@ -55,6 +57,7 @@ import sprite from './assets/sprite.svg.js'
 		setInitialView() {
 			this.seek.forEach(seek => seek.max = Math.floor(this.audio.duration))
 			this.duration.forEach(duration => duration.textContent = this.calculateTime(this.audio.duration))
+			this.durDos.forEach(duration => duration.textContent = this.calculateMinutes(this.audio.duration))
 
 			// this.displayBuffered()
 		},
@@ -69,7 +72,11 @@ import sprite from './assets/sprite.svg.js'
 		},
 
 		onPlay() {
-			document.body.dataset.audio = 'on'
+			if (!this.active) {
+				this.active = true
+				this.player.forEach(player => player.dataset.active = 'true')
+			}
+
 			this.audio.play()
 			requestAnimationFrame(() => this.whilePlaying())
 			this.playing = true
@@ -77,7 +84,6 @@ import sprite from './assets/sprite.svg.js'
 		},
 
 		onPause() {
-			document.body.dataset.audio = 'off'
 			this.audio.pause()
 			cancelAnimationFrame(this.raf)
 			this.playing = false
@@ -122,11 +128,13 @@ import sprite from './assets/sprite.svg.js'
 		},
 
 		reset() {
+			this.active = false
+			this.player.forEach(player => player.dataset.active = 'false')
+
 			this.audio.currentTime = 0
 			this.seek.forEach(seek => seek.value = 0)
 			this.updateDisplay()
 			this.onPause()
-			document.body.dataset.audio = ''
 		},
 
 		updateDisplay() {
@@ -155,15 +163,28 @@ import sprite from './assets/sprite.svg.js'
 			return `${minutes}:${returnedSeconds}`
 		},
 
+		calculateMinutes(secs) {
+			let minutes = Math.floor(secs / 60)
+			let seconds = Math.floor(secs % 60)
+
+			if (seconds > 30 || minutes < 1) minutes++
+
+			return `${minutes} minute${minutes > 1 ? 's' : ''}`
+		},
+
 		playerMarkup(source, primaryPlayer) {
 			const audio = primaryPlayer ? `<audio id="audio-player" src="${source}" preload="metadata"></audio>` : ''
 			return `
-				<div class="audio-player" data-play="pause" data-volume="on">
+				<div class="audio-player" data-play="pause" data-volume="on" data-active="false">
 					${audio}
 					<button class="audio-player__play audio-player__icon audio-player__icon--large">
 						<svg id="play-icon"><use xlink:href="#play"></use></svg>
 						<svg id="pause-icon"><use xlink:href="#pause"></use></svg>
 					</button>
+					<div class="audio-player__message">
+						<h5>Listen to this article</h5>
+						<span class="audio-player__message__length meta"></span>
+					</div>
 					<div class="audio-player__controls">
 						<div class="audio-player__playback">
 							<div class="audio-player__skip">

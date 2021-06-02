@@ -16,11 +16,34 @@
 		margin-right: 15px;
 	}
 
+	&__message {
+		position: absolute;
+    left: 50px;
+    width: calc(100% - 50px);
+		background: var(--body);
+    z-index: 1;
+		opacity: 1;
+		transition: opacity 300ms ease-out;
+
+		h5 {
+			font-family: $moderat;
+			font-size: 1.6rem;
+			font-weight: bold;
+			margin-bottom: 5px;
+		}
+
+		span {
+			display: block;
+		}
+	}
+
 	&__controls {
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: space-between;
     width: 100%;
+		opacity: 1;
+		transition: opacity 300ms ease-out;
 	}
 
 	&__playback { order: 2; }
@@ -88,6 +111,12 @@
 		&:hover svg {
 			fill: var(--bright);
 		}
+	}
+
+	&[data-active="false"] .audio-player__controls { opacity: 0; }
+	&[data-active="true"] .audio-player__message {
+		opacity: 0;
+		pointer-events: none;
 	}
 
 	&[data-play="pause"] svg#pause-icon { display: none; }
