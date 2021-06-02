@@ -32,13 +32,13 @@ import sprite from './assets/sprite.svg.js'
 		saveSelectors() {
 			this.audio 			= document.getElementById('audio-player')
 			this.player 		= document.querySelectorAll('.audio-player')
-			this.play 			= document.querySelectorAll('.audio-player__playback-play')
-			this.rewind 		= document.querySelectorAll('.audio-player__playback-rewind')
-			this.forward 		= document.querySelectorAll('.audio-player__playback-forward')
+			this.play 			= document.querySelectorAll('.audio-player__play')
+			this.rewind 		= document.querySelectorAll('.audio-player__skip-backward')
+			this.forward 		= document.querySelectorAll('.audio-player__skip-forward')
 			this.volume			= document.querySelectorAll('.audio-player__volume')
-			this.seek 			= document.querySelectorAll('.audio-player__progress__seek')
-			this.played 		= document.querySelectorAll('.audio-player__progress__time-played')
-			this.duration 	= document.querySelectorAll('.audio-player__progress__time-duration')
+			this.seek 			= document.querySelectorAll('.audio-player__seek')
+			this.played 		= document.querySelectorAll('.audio-player__time-played')
+			this.duration 	= document.querySelectorAll('.audio-player__time-duration')
 		},
 
 		setInitialState() {
@@ -160,28 +160,30 @@ import sprite from './assets/sprite.svg.js'
 			return `
 				<div class="audio-player" data-play="pause" data-volume="on">
 					${audio}
-					<div class="audio-player__playback">
-						<button class="audio-player__playback-rewind audio-player__icon">
-							<svg><use xlink:href="#skip-backward"></use></svg>
-						</button>
-						<button class="audio-player__playback-play audio-player__icon">
-							<svg id="play-icon"><use xlink:href="#play"></use></svg>
-							<svg id="pause-icon"><use xlink:href="#pause"></use></svg>
-						</button>
-						<button class="audio-player__playback-forward audio-player__icon">
-							<svg><use xlink:href="#skip-forward"></use></svg>
-						</button>
-					</div>
-					<div class="audio-player__progress">
-						<div class="audio-player__progress__time meta">
-							<span class="audio-player__progress__time-played">0:00</span>/<span class="audio-player__progress__time-duration">0:00</span>
-						</div>
-						<input type="range" max="100" value="0" class="audio-player__progress__seek">
-					</div>
-					<button class="audio-player__volume audio-player__icon">
-						<svg id="unmuted-icon"><use xlink:href="#unmuted"></use></svg>
-						<svg id="muted-icon"><use xlink:href="#muted"></use></svg>
+					<button class="audio-player__play audio-player__icon audio-player__icon--large">
+						<svg id="play-icon"><use xlink:href="#play"></use></svg>
+						<svg id="pause-icon"><use xlink:href="#pause"></use></svg>
 					</button>
+					<div class="audio-player__controls">
+						<div class="audio-player__playback">
+							<div class="audio-player__skip">
+								<button class="audio-player__skip-backward audio-player__icon audio-player__icon--small">
+									<svg><use xlink:href="#skip-backward"></use></svg>
+								</button>
+								<button class="audio-player__skip-forward audio-player__icon audio-player__icon--small">
+									<svg><use xlink:href="#skip-forward"></use></svg>
+								</button>
+							</div>
+						</div>
+						<input class="audio-player__seek" type="range" max="100" value="0">
+						<div class="audio-player__time meta">
+							<span class="audio-player__time-played">0:00</span>/<span class="audio-player__time-duration">0:00</span>
+						</div>
+						<button class="audio-player__volume audio-player__icon audio-player__icon--small">
+							<svg id="unmuted-icon"><use xlink:href="#unmuted"></use></svg>
+							<svg id="muted-icon"><use xlink:href="#muted"></use></svg>
+						</button>
+					</div>
 				</div>
 			`
 		}

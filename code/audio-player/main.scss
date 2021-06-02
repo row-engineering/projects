@@ -6,82 +6,87 @@
 
 	display: flex;
 	align-items: center;
-	position: relative;
-	padding-bottom: 40px;
+	padding-bottom: 10px;
 
 	button {
-		cursor: pointer;	// god only knows why this isn't the browser default
+		cursor: pointer;
 	}
 
-	&__playback,
-	&__volume {
-		position: absolute;
-		top: 25px;
+	&__play {
+		margin-right: 15px;
 	}
 
-	&__playback {
+	&__controls {
 		display: flex;
-
-		&-play {
-			margin: 0 20px;
-		}
+		flex-wrap: wrap;
+		justify-content: space-between;
+    width: 100%;
 	}
 
-	&__progress {
-		display: flex;
-		align-items: center;
-		width: 100%;
+	&__playback { order: 2; }
+	&__seek 		{ order: 1; }
+	&__time 		{ order: 3; }
 
-		&__time {
-			flex-shrink: 0;
-			margin-right: 10px;
-			transform: translateY(2px);
-		}
+	&__skip {
+		height: 25px;
+	}
 
-		&__seek {
-			position: relative;
-			padding: 0;
-			height: 3px;
-			background: $pumice;
+	&__seek {
+		position: relative;
+		padding: 0;
+		height: 5px;
+		margin-bottom: 10px;
+		background: $pumice;
+		border-radius: 2px;
+		outline: none;
+		-webkit-appearance: none;
+		cursor: pointer;
+
+		&::before {
+			content: '';
+			position: absolute;
+			height: 5px;
+			left: 0;
+			top: 0;
+			width: var(--played);
+			background: var(--bright);
 			border-radius: 2px;
-			outline: none;
-			-webkit-appearance: none;
 			cursor: pointer;
-
-			&::before {
-				content: '';
-				position: absolute;
-				height: 3px;
-				left: 0;
-				top: 0;
-				width: var(--played);
-				background: var(--bright);
-				border-radius: 2px;
-				cursor: pointer;
-			}
-
-			// for some bizarre reason, combining these into a selector list makes it not work
-			&::-webkit-slider-thumb { opacity: 0; }
-			&::-moz-range-thumb { opacity: 0; }
-			&::-ms-thumb { opacity: 0; }
 		}
+
+		// for some bizarre reason, combining these into a selector list makes it not work
+		&::-webkit-slider-thumb { opacity: 0; }
+		&::-moz-range-thumb { opacity: 0; }
+		&::-ms-thumb { opacity: 0; }
+	}
+
+	&__time {
+		line-height: 25px;
+		transform: translateY(2px);
 	}
 
 	&__volume {
-		right: 0;
+		display: none;
 	}
 
 	&__icon {
-		width: 20px;
-		height: 20px;
+		&--small {
+			width: 25px;
+			height: 25px;
+		}
 
-		&:hover svg {
-			fill: var(--bright);
+		&--large {
+			width: 40px;
+			height: 40px;
 		}
 
 		svg {
 			width: 100%;
 			height: 100%;
+		}
+
+		&:hover svg {
+			fill: var(--bright);
 		}
 	}
 
@@ -91,45 +96,65 @@
 	&[data-volume="off"] svg#unmuted-icon { display: none; }
 
 	@media (min-width: $tablet) {
-		.post-subheader & {
-			padding-bottom: 5px;
-	
-			&__playback,
-			&__volume {
-				position: relative;
-				top: 0;
-				right: auto;
+		&__skip {
+			height: 20px;
+		}
+
+		&__time {
+			line-height: 20px;
+		}
+
+		&__icon {
+			&--small {
+				width: 20px;
+				height: 20px;
 			}
-	
-			&__progress {
-				margin: 0 20px;
+
+			&--large {
+				width: 35px;
+				height: 35px;
+			}
+		}
+
+		.post-subheader & {
+			&__controls {
+				justify-content: flex-start;
+				align-items: center;
+			}
+
+			&__playback { order: 1; }
+			&__seek 		{ order: 3; }
+			&__time 		{ order: 2; }
+			&__volume 	{ order: 4; }
+
+			&__seek {
+				width: auto;
+				flex-grow: 1;
+				margin: 7.5px 10px;
+			}
+
+			&__time {
+				margin-left: 10px;
+			}
+
+			&__volume {
+				display: block;
 			}
 		}
 	}
 
 	@media (min-width: $desktop) {
 		.reading-header & {
-			display: none;
 			position: fixed;
 			width: 220px;
 			bottom: 40px;
 			border: 1px solid $pumice;
-			padding: 15px 20px 45px;
+			padding: 20px 15px 25px;
 			border-radius: 5px;
 
-			&__playback,
-			&__volume {
-				top: 40px;
+			&__time {
+				font-size: 1rem;
 			}
-
-			&__volume {
-				right: 20px;
-			}
-		}
-
-		body[data-audio="on"] .reading-header &,
-		body[data-audio="off"] .reading-header & {
-			display: block;
 		}
 	}
 }
