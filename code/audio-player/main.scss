@@ -3,6 +3,7 @@
 .audio-player {
 	--played: 0%;
 	--buffered: 0%;
+	--volume: 100%;
 
 	display: flex;
 	align-items: center;
@@ -54,16 +55,25 @@
 		height: 25px;
 	}
 
-	&__seek {
-		position: relative;
+	&__seek,
+	&__volume__range-input {
 		padding: 0;
 		height: 5px;
-		margin-bottom: 10px;
-		background: linear-gradient(to right, #9E9E9E var(--buffered), $pumice var(--buffered));
 		border-radius: 2px;
 		outline: none;
 		-webkit-appearance: none;
 		cursor: pointer;
+
+		// for some bizarre reason, combining these into a selector list makes it not work
+		&::-webkit-slider-thumb { opacity: 0; }
+		&::-moz-range-thumb { opacity: 0; }
+		&::-ms-thumb { opacity: 0; }
+	}
+
+	&__seek {
+		position: relative;
+		margin-bottom: 10px;
+		background: linear-gradient(to right, #9E9E9E var(--buffered), $pumice var(--buffered));
 
 		&::before {
 			content: '';
@@ -76,11 +86,6 @@
 			border-radius: 2px;
 			cursor: pointer;
 		}
-
-		// for some bizarre reason, combining these into a selector list makes it not work
-		&::-webkit-slider-thumb { opacity: 0; }
-		&::-moz-range-thumb { opacity: 0; }
-		&::-ms-thumb { opacity: 0; }
 	}
 
 	&__time {
@@ -133,6 +138,34 @@
 			line-height: 20px;
 		}
 
+		&__volume {
+			display: block;
+			position: relative;
+			border-radius: 20px;
+			transition: width 150ms ease-out;
+
+			&__range {
+				position: absolute;
+				width: 0;
+				padding: 7.5px 0;
+				transition: width 150ms ease-out;
+				
+				&-input {
+					background: linear-gradient(to right, #9E9E9E var(--volume), $pumice var(--volume));
+				}
+			}
+
+			&__button {
+				display: block;
+
+				&:hover svg { fill: black; }
+			}
+
+			&:hover {
+				background: #E4E4E4;
+			}
+		}
+
 		&__icon {
 			&--small {
 				width: 20px;
@@ -159,7 +192,7 @@
 			&__seek {
 				width: auto;
 				flex-grow: 1;
-				margin: 7.5px 10px;
+				margin: 7.5px 0 7.5px 10px;
 			}
 
 			&__time {
@@ -167,7 +200,27 @@
 			}
 
 			&__volume {
-				display: block;
+				width: 40px;
+				height: 30px;
+				padding: 5px 10px;
+
+				&__range {
+					right: 35px;
+				}
+
+				&__button {
+					margin-left: auto;
+					margin-right: 0;
+				}
+
+				&:hover {
+					margin-left: 10px;
+					width: 110px;
+			
+					.audio-player__volume__range {
+						width: 65px;
+					}
+				}
 			}
 		}
 	}
@@ -178,11 +231,42 @@
 			width: 220px;
 			bottom: 40px;
 			border: 1px solid $pumice;
-			padding: 20px 15px 25px;
+			padding: 20px 12px 25px;
 			border-radius: 5px;
 
 			&__time {
 				font-size: 1rem;
+			}
+
+			&__volume {
+				position: absolute;
+				top: 35px;
+				left: 102px;
+				width: 25px;
+				height: 20px;
+				padding: 2.5px 4px;
+
+				&__range {
+					top: 0;
+					left: 25px;
+				}
+
+				&__button {
+					width: 15px;
+    			height: 15px;
+
+					svg {
+						display: block;
+					}
+				}
+
+				&:hover {
+					width: 105px;
+			
+					.audio-player__volume__range {
+						width: 72px;
+					}
+				}
 			}
 		}
 	}

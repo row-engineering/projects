@@ -35,7 +35,8 @@ import sprite from './assets/sprite.svg.js'
 			this.play 			= document.querySelectorAll('.audio-player__play')
 			this.rewind 		= document.querySelectorAll('.audio-player__skip-backward')
 			this.forward 		= document.querySelectorAll('.audio-player__skip-forward')
-			this.volume			= document.querySelectorAll('.audio-player__volume')
+			this.volumeRng	= document.querySelectorAll('.audio-player__volume__range-input')
+			this.volumeBtn	= document.querySelectorAll('.audio-player__volume__button')
 			this.seek 			= document.querySelectorAll('.audio-player__seek')
 			this.played 		= document.querySelectorAll('.audio-player__time-played')
 			this.duration 	= document.querySelectorAll('.audio-player__time-duration')
@@ -46,6 +47,7 @@ import sprite from './assets/sprite.svg.js'
 			this.active 	= false
 			this.playing 	= false
 			this.muted 		= false
+			this.volume		= 100
 
 			if (this.audio.readyState > 0) {
 				this.setInitialView()
@@ -65,7 +67,8 @@ import sprite from './assets/sprite.svg.js'
 			this.play.forEach(play => play.addEventListener('click', () => this.playing ? this.onPause() : this.onPlay()))
 			this.rewind.forEach(rewind => rewind.addEventListener('click', () => this.skipBack()))
 			this.forward.forEach(forward => forward.addEventListener('click', () => this.skipForward()))
-			this.volume.forEach(volume => volume.addEventListener('click', () => this.toggleMute()))
+			this.volumeRng.forEach(volumeRng => volumeRng.addEventListener('input', (e) => this.adjustVolume(e)))
+			this.volumeBtn.forEach(volumeBtn => volumeBtn.addEventListener('click', () => this.toggleMute()))
 			this.seek.forEach(seek => seek.addEventListener('input', (e) => this.onSliderInput(e)))
 		},
 
@@ -100,16 +103,38 @@ import sprite from './assets/sprite.svg.js'
 			}
 		},
 
+		adjustVolume(e) {
+			this.volume = parseInt(e.target.value)
+			this.audio.volume = this.volume / 100
+			this.player.forEach(player => player.style.setProperty('--volume', `${this.volume}%`))
+
+			if (this.volume === 0) {
+				this.mute()
+			} else if (this.muted) {
+				this.unmute()
+			}
+		},
+
 		toggleMute() {
 			if (this.muted === false) {
-				this.audio.muted = true
-				this.muted = true
-				this.player.forEach(player => player.dataset.volume = 'off')
+				this.mute()
+				this.player.forEach(player => player.style.setProperty('--volume', '0%'))
 			} else {
-				this.audio.muted = false
-				this.muted = false
-				this.player.forEach(player => player.dataset.volume = 'on')
+				this.unmute()
+				this.player.forEach(player => player.style.setProperty('--volume', `${this.volume}%`))
 			}
+		},
+
+		mute() {
+			this.audio.muted = true
+			this.muted = true
+			this.player.forEach(player => player.dataset.volume = 'off')
+		},
+
+		unmute() {
+			this.audio.muted = false
+			this.muted = false
+			this.player.forEach(player => player.dataset.volume = 'on')
 		},
 
 		onSliderInput(e) {
@@ -201,10 +226,15 @@ import sprite from './assets/sprite.svg.js'
 						<div class="audio-player__time meta">
 							<span class="audio-player__time-played">0:00</span>/<span class="audio-player__time-duration">0:00</span>
 						</div>
-						<button class="audio-player__volume audio-player__icon audio-player__icon--small">
-							<svg id="unmuted-icon"><use xlink:href="#unmuted"></use></svg>
-							<svg id="muted-icon"><use xlink:href="#muted"></use></svg>
-						</button>
+						<div class="audio-player__volume">
+							<div class="audio-player__volume__range">
+								<input class="audio-player__volume__range-input" type="range" max="100" value="0">
+							</div>
+							<button class="audio-player__volume__button audio-player__icon audio-player__icon--small">
+								<svg id="unmuted-icon"><use xlink:href="#unmuted"></use></svg>
+								<svg id="muted-icon"><use xlink:href="#muted"></use></svg>
+							</button>
+						</div>
 					</div>
 				</div>
 			`
