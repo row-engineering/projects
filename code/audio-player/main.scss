@@ -1,0 +1,273 @@
+@import '../../symlinked-styles/production/variables';
+
+.audio-player {
+	--played: 0%;
+	--buffered: 0%;
+	--volume: 100%;
+
+	display: flex;
+	align-items: center;
+	padding-bottom: 10px;
+
+	button {
+		cursor: pointer;
+	}
+
+	&__play {
+		margin-right: 15px;
+	}
+
+	&__message {
+		position: absolute;
+    left: 50px;
+    width: calc(100% - 50px);
+		background: var(--body);
+    z-index: 1;
+		opacity: 1;
+		transition: opacity 300ms ease-out;
+
+		h5 {
+			font-family: $moderat;
+			font-size: 1.6rem;
+			font-weight: bold;
+			margin-bottom: 5px;
+		}
+
+		span {
+			display: block;
+		}
+	}
+
+	&__controls {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+    width: 100%;
+		opacity: 1;
+		transition: opacity 300ms ease-out;
+	}
+
+	&__playback { order: 2; }
+	&__seek 		{ order: 1; }
+	&__time 		{ order: 3; }
+
+	&__skip {
+		height: 25px;
+	}
+
+	&__seek,
+	&__volume__range-input {
+		padding: 0;
+		height: 5px;
+		border-radius: 2px;
+		outline: none;
+		-webkit-appearance: none;
+		cursor: pointer;
+
+		// for some bizarre reason, combining these into a selector list makes it not work
+		&::-webkit-slider-thumb { opacity: 0; }
+		&::-moz-range-thumb { opacity: 0; }
+		&::-ms-thumb { opacity: 0; }
+	}
+
+	&__seek {
+		position: relative;
+		margin-bottom: 10px;
+		background: linear-gradient(to right, #9E9E9E var(--buffered), $pumice var(--buffered));
+
+		&::before {
+			content: '';
+			position: absolute;
+			height: 5px;
+			left: 0;
+			top: 0;
+			width: var(--played);
+			background: var(--bright);
+			border-radius: 2px;
+			cursor: pointer;
+		}
+	}
+
+	&__time {
+		line-height: 25px;
+		transform: translateY(2px);
+	}
+
+	&__volume {
+		display: none;
+	}
+
+	&__icon {
+		&--small {
+			width: 25px;
+			height: 25px;
+		}
+
+		&--large {
+			width: 40px;
+			height: 40px;
+		}
+
+		svg {
+			width: 100%;
+			height: 100%;
+		}
+
+		&:hover svg {
+			fill: var(--bright);
+		}
+	}
+
+	&[data-active="false"] .audio-player__controls { opacity: 0; }
+	&[data-active="true"] .audio-player__message {
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	&[data-play="pause"] svg#pause-icon { display: none; }
+	&[data-play="play"] svg#play-icon { display: none; }
+	&[data-volume="on"] svg#muted-icon { display: none; }
+	&[data-volume="off"] svg#unmuted-icon { display: none; }
+
+	@media (min-width: $tablet) {
+		&__skip {
+			height: 20px;
+		}
+
+		&__time {
+			line-height: 20px;
+		}
+
+		&__volume {
+			display: block;
+			position: relative;
+			border-radius: 20px;
+			transition: width 150ms ease-out;
+
+			&__range {
+				position: absolute;
+				width: 0;
+				padding: 7.5px 0;
+				transition: width 150ms ease-out;
+				
+				&-input {
+					background: linear-gradient(to right, #9E9E9E var(--volume), $pumice var(--volume));
+				}
+			}
+
+			&__button {
+				display: block;
+
+				&:hover svg { fill: black; }
+			}
+
+			&:hover {
+				background: #E4E4E4;
+			}
+		}
+
+		&__icon {
+			&--small {
+				width: 20px;
+				height: 20px;
+			}
+
+			&--large {
+				width: 35px;
+				height: 35px;
+			}
+		}
+
+		.post-subheader & {
+			&__controls {
+				justify-content: flex-start;
+				align-items: center;
+			}
+
+			&__playback { order: 1; }
+			&__seek 		{ order: 3; }
+			&__time 		{ order: 2; }
+			&__volume 	{ order: 4; }
+
+			&__seek {
+				width: auto;
+				flex-grow: 1;
+				margin: 7.5px 0 7.5px 10px;
+			}
+
+			&__time {
+				margin-left: 10px;
+			}
+
+			&__volume {
+				width: 40px;
+				height: 30px;
+				padding: 5px 10px;
+
+				&__range {
+					right: 35px;
+				}
+
+				&__button {
+					margin-left: auto;
+					margin-right: 0;
+				}
+
+				&:hover {
+					margin-left: 10px;
+					width: 110px;
+			
+					.audio-player__volume__range {
+						width: 65px;
+					}
+				}
+			}
+		}
+	}
+
+	@media (min-width: $desktop) {
+		.reading-header & {
+			position: fixed;
+			width: 220px;
+			bottom: 40px;
+			border: 1px solid $pumice;
+			padding: 20px 12px 25px;
+			border-radius: 5px;
+
+			&__time {
+				font-size: 1rem;
+			}
+
+			&__volume {
+				position: absolute;
+				top: 35px;
+				left: 102px;
+				width: 25px;
+				height: 20px;
+				padding: 2.5px 4px;
+
+				&__range {
+					top: 0;
+					left: 25px;
+				}
+
+				&__button {
+					width: 15px;
+    			height: 15px;
+
+					svg {
+						display: block;
+					}
+				}
+
+				&:hover {
+					width: 105px;
+			
+					.audio-player__volume__range {
+						width: 72px;
+					}
+				}
+			}
+		}
+	}
+}

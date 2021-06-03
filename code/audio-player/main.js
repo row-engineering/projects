@@ -1,0 +1,245 @@
+import sprite from './assets/sprite.svg.js'
+
+(function() {
+	const AudioPlayer = {
+		init() {
+			const source = window.audioConfig && audioConfig.src ? audioConfig.src : false
+			if (source) {
+				this.insertPlayer(source)
+				this.saveSelectors()
+				this.setInitialState()
+				this.addEventListeners()
+			}
+		},
+
+		insertPlayer(source) {
+			const subheader = document.querySelector('.post-subheader')
+			if (subheader) {
+				const iconSprite = sprite()
+				document.body.insertAdjacentHTML('beforeend', iconSprite)
+
+				let markup = this.playerMarkup(source, true)
+				subheader.insertAdjacentHTML('beforeend', markup)
+
+				const readingHeader = document.querySelector('.reading-header')
+				if (readingHeader) {
+					markup = this.playerMarkup(source, false)
+					readingHeader.insertAdjacentHTML('beforeend', markup)
+				}
+			}
+		},
+
+		saveSelectors() {
+			this.audio 			= document.getElementById('audio-player')
+			this.player 		= document.querySelectorAll('.audio-player')
+			this.play 			= document.querySelectorAll('.audio-player__play')
+			this.rewind 		= document.querySelectorAll('.audio-player__skip-backward')
+			this.forward 		= document.querySelectorAll('.audio-player__skip-forward')
+			this.volumeRng	= document.querySelectorAll('.audio-player__volume__range-input')
+			this.volumeBtn	= document.querySelectorAll('.audio-player__volume__button')
+			this.seek 			= document.querySelectorAll('.audio-player__seek')
+			this.played 		= document.querySelectorAll('.audio-player__time-played')
+			this.duration 	= document.querySelectorAll('.audio-player__time-duration')
+			this.durDos			= document.querySelectorAll('.audio-player__message__length')
+		},
+
+		setInitialState() {
+			this.active 	= false
+			this.playing 	= false
+			this.muted 		= false
+			this.volume		= 100
+
+			if (this.audio.readyState > 0) {
+				this.setInitialView()
+			} else {
+				this.audio.addEventListener('loadedmetadata', () => this.setInitialView())
+			}
+		},
+
+		setInitialView() {
+			this.seek.forEach(seek => seek.max = Math.floor(this.audio.duration))
+			this.duration.forEach(duration => duration.textContent = this.calculateTime(this.audio.duration))
+			this.durDos.forEach(duration => duration.textContent = this.calculateMinutes(this.audio.duration))
+		},
+
+		addEventListeners() {
+			this.audio.addEventListener('progress', () => this.displayBuffered())
+			this.play.forEach(play => play.addEventListener('click', () => this.playing ? this.onPause() : this.onPlay()))
+			this.rewind.forEach(rewind => rewind.addEventListener('click', () => this.skipBack()))
+			this.forward.forEach(forward => forward.addEventListener('click', () => this.skipForward()))
+			this.volumeRng.forEach(volumeRng => volumeRng.addEventListener('input', (e) => this.adjustVolume(e)))
+			this.volumeBtn.forEach(volumeBtn => volumeBtn.addEventListener('click', () => this.toggleMute()))
+			this.seek.forEach(seek => seek.addEventListener('input', (e) => this.onSliderInput(e)))
+		},
+
+		onPlay() {
+			if (!this.active) {
+				this.active = true
+				this.player.forEach(player => player.dataset.active = 'true')
+				this.displayBuffered()
+			}
+
+			this.audio.play()
+			requestAnimationFrame(() => this.whilePlaying())
+			this.playing = true
+			this.player.forEach(player => player.dataset.play = 'play')
+		},
+
+		onPause() {
+			this.audio.pause()
+			cancelAnimationFrame(this.raf)
+			this.playing = false
+			this.player.forEach(player => player.dataset.play = 'pause')
+		},
+
+		skipBack() {
+			this.audio.currentTime -= 15
+		},
+
+		skipForward() {
+			this.audio.currentTime += 15
+			if (this.audio.currentTime === this.audio.duration) {
+				this.reset()
+			}
+		},
+
+		adjustVolume(e) {
+			this.volume = parseInt(e.target.value)
+			this.audio.volume = this.volume / 100
+			this.player.forEach(player => player.style.setProperty('--volume', `${this.volume}%`))
+
+			if (this.volume === 0) {
+				this.mute()
+			} else if (this.muted) {
+				this.unmute()
+			}
+		},
+
+		toggleMute() {
+			if (this.muted === false) {
+				this.mute()
+				this.player.forEach(player => player.style.setProperty('--volume', '0%'))
+			} else {
+				this.unmute()
+				this.player.forEach(player => player.style.setProperty('--volume', `${this.volume}%`))
+			}
+		},
+
+		mute() {
+			this.audio.muted = true
+			this.muted = true
+			this.player.forEach(player => player.dataset.volume = 'off')
+		},
+
+		unmute() {
+			this.audio.muted = false
+			this.muted = false
+			this.player.forEach(player => player.dataset.volume = 'on')
+		},
+
+		onSliderInput(e) {
+			this.audio.currentTime = e.currentTarget.value
+			this.updateDisplay()
+			if (this.audio.currentTime === Math.floor(this.audio.duration)) {
+				this.reset()
+			}
+		},
+
+		whilePlaying() {
+			this.seek.forEach(seek => seek.value = Math.floor(this.audio.currentTime))
+			this.updateDisplay()
+			this.raf = requestAnimationFrame(() => this.whilePlaying())
+		},
+
+		reset() {
+			this.active = false
+			this.player.forEach(player => player.dataset.active = 'false')
+
+			this.audio.currentTime = 0
+			this.seek.forEach(seek => seek.value = 0)
+			this.updateDisplay()
+			this.onPause()
+		},
+
+		updateDisplay() {
+			this.displayTime()
+			this.displayProgress()
+		},
+
+		displayTime() {
+			this.played.forEach(played => played.textContent = this.calculateTime(this.audio.currentTime))
+		},
+
+		displayProgress() {
+			this.player.forEach(player => player.style.setProperty('--played', `${this.seek[0].value / this.seek[0].max * 100}%`))
+		},
+
+		displayBuffered() {
+			if (this.audio.buffered.length > 0) {
+				const bufferedAmount = Math.floor(this.audio.buffered.end(this.audio.buffered.length - 1))
+				this.player.forEach(player => player.style.setProperty('--buffered', `${bufferedAmount / this.seek[0].max * 100}%`))
+			}
+		},
+
+		calculateTime(secs) {
+			const minutes = Math.floor(secs / 60)
+			const seconds = Math.floor(secs % 60)
+			const returnedSeconds = seconds < 10 ? `0${seconds}` : `${seconds}`
+
+			return `${minutes}:${returnedSeconds}`
+		},
+
+		calculateMinutes(secs) {
+			let minutes = Math.floor(secs / 60)
+			let seconds = Math.floor(secs % 60)
+
+			if (seconds > 30 || minutes < 1) minutes++
+
+			return `${minutes} minute${minutes > 1 ? 's' : ''}`
+		},
+
+		playerMarkup(source, primaryPlayer) {
+			const audio = primaryPlayer ? `<audio id="audio-player" src="${source}" preload="metadata"></audio>` : ''
+			return `
+				<div class="audio-player" data-play="pause" data-volume="on" data-active="false">
+					${audio}
+					<button class="audio-player__play audio-player__icon audio-player__icon--large">
+						<svg id="play-icon"><use xlink:href="#play"></use></svg>
+						<svg id="pause-icon"><use xlink:href="#pause"></use></svg>
+					</button>
+					<div class="audio-player__message">
+						<h5>Listen to this article</h5>
+						<span class="audio-player__message__length meta"></span>
+					</div>
+					<div class="audio-player__controls">
+						<div class="audio-player__playback">
+							<div class="audio-player__skip">
+								<button class="audio-player__skip-backward audio-player__icon audio-player__icon--small">
+									<svg><use xlink:href="#skip-backward"></use></svg>
+								</button>
+								<button class="audio-player__skip-forward audio-player__icon audio-player__icon--small">
+									<svg><use xlink:href="#skip-forward"></use></svg>
+								</button>
+							</div>
+						</div>
+						<input class="audio-player__seek" type="range" max="100" value="0">
+						<div class="audio-player__time meta">
+							<span class="audio-player__time-played">0:00</span>/<span class="audio-player__time-duration">0:00</span>
+						</div>
+						<div class="audio-player__volume">
+							<div class="audio-player__volume__range">
+								<input class="audio-player__volume__range-input" type="range" max="100" value="0">
+							</div>
+							<button class="audio-player__volume__button audio-player__icon audio-player__icon--small">
+								<svg id="unmuted-icon"><use xlink:href="#unmuted"></use></svg>
+								<svg id="muted-icon"><use xlink:href="#muted"></use></svg>
+							</button>
+						</div>
+					</div>
+				</div>
+			`
+		}
+	}
+
+	AudioPlayer.init()
+}())
