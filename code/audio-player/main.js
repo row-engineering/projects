@@ -26,6 +26,12 @@ import sprite from './assets/sprite.svg.js'
 					markup = this.playerMarkup(source, false)
 					readingHeader.insertAdjacentHTML('beforeend', markup)
 				}
+
+				const article = document.querySelector('main > article')
+				if (article) {
+					markup = this.mobileStickyPlayerMarkup()
+					article.insertAdjacentHTML('beforeend', markup)
+				}
 			}
 		},
 
@@ -190,7 +196,17 @@ import sprite from './assets/sprite.svg.js'
 		},
 
 		displayProgress() {
-			this.player.forEach(player => player.style.setProperty('--played', `${this.seek[0].value / this.seek[0].max * 100}%`))
+			const percent = this.seek[0].value / this.seek[0].max * 100
+			this.player.forEach(player => {
+				player.style.setProperty('--played', `${percent}%`)
+				if (percent <= 50) {
+					player.style.setProperty('--progressLeft', `${percent * 2 / 100 * 180}deg`)
+					player.style.setProperty('--progressRight', '0deg')
+				} else {
+					player.style.setProperty('--progressLeft', '180deg')
+					player.style.setProperty('--progressRight', `${(percent - 50) * 2 / 100 * 180}deg`)
+				}
+			})
 		},
 
 		displayBuffered() {
@@ -258,6 +274,24 @@ import sprite from './assets/sprite.svg.js'
 					</div>
 				</div>
 			`
+		},
+
+		mobileStickyPlayerMarkup() {
+			return `
+				<div class="audio-player audio-player--mobile" data-play="play" data-active="false">
+					<div class="progress-circle__inner">
+						<button class="audio-player__play audio-player__icon audio-player__icon--large" aria-label="play/pause this article">
+							<svg id="play-icon"><use xlink:href="#play"></use></svg>
+							<svg id="pause-icon"><use xlink:href="#pause"></use></svg>
+						</button>
+					</div>
+					<div class="progress-circle__outer">
+						<div class="progress-circle__bar progress-circle__bar--left"><div class="progress-circle__progress"></div></div>
+						<div class="progress-circle__bar progress-circle__bar--right"><div class="progress-circle__progress"></div></div>
+					</div>
+				</div>
+			`
+			}
 		}
 	}
 

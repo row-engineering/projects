@@ -8,7 +8,6 @@
 	position: relative;
 	display: flex;
 	align-items: center;
-	border-bottom: 1px solid $pumice;
 
 	button {
 		cursor: pointer;
@@ -139,6 +138,87 @@
 	&[data-volume="on"] svg#muted-icon { display: none; }
 	&[data-volume="off"] svg#unmuted-icon { display: none; }
 
+	&--mobile {
+		--progressLeft: 0;
+		--progressRight: 0;
+
+		position: fixed;
+    top: 20px;
+    right: 20px;
+		height: 50px;
+		width: 50px;
+		transition: top 300ms ease-in;
+
+		.article:not(.show-progress) &,
+		&[data-active="false"] {
+			top: -100px;
+		}
+
+		.audio-player__play {
+			width: 100%;
+			height: 100%;
+
+			svg {
+				width: 20px;
+				height: 20px;
+				margin: 0 auto;
+
+				&#play-icon {
+					transform: translateX(2px);
+				}
+			}
+		}
+
+		.progress-circle {
+			&__inner {
+				background: var(--body);
+				position: absolute;
+				top: 50%;
+				left: 50%;
+				height: 45px;
+				width: 45px;
+				transform: translate(-50%, -50%);
+				border-radius: 50%;
+				z-index: 6;
+			}
+	
+			&__bar {
+				position: absolute;
+				top: 0;
+				height: 100%;
+				width: 100%;
+				background: $pumice;
+				-webkit-border-radius: 50%;
+				clip: rect(0px, 50px, 50px, 25px);
+
+				&--left {
+					.progress-circle__progress {
+						transform: rotate(var(--progressLeft));
+						z-index: 1;
+					}
+				}
+
+				&--right {
+					transform: rotate(180deg);
+					
+					.progress-circle__progress {
+						transform: rotate(var(--progressRight));
+						z-index: 3;
+					}
+				}
+			}
+	
+			&__progress {
+				position: absolute;
+				height: 100%;
+				width: 100%;
+				-webkit-border-radius: 50%;
+				clip: rect(0px, 25px, 50px, 0px);
+				background: var(--bright);
+			}
+		}
+	}
+
 	@media (min-width: $tablet) {
 		&__skip {
 			height: 20px;
@@ -159,7 +239,7 @@
 				width: 0;
 				padding: 7.5px 0;
 				transition: width 150ms ease-out;
-				
+
 				&-input {
 					background: linear-gradient(to right, #9E9E9E var(--volume), $pumice var(--volume));
 				}
@@ -232,7 +312,7 @@
 				&:focus {
 					margin-left: 10px;
 					width: 110px;
-			
+
 					.audio-player__volume__range {
 						width: 65px;
 					}
@@ -275,7 +355,7 @@
 				&:hover,
 				&:focus {
 					width: 100px;
-			
+
 					.audio-player__volume__range {
 						width: 67px;
 					}
@@ -298,12 +378,14 @@
 	.audio-player {
 		padding: 20px 0;
     border-top: 1px solid $pumice;
+		border-bottom: 1px solid $pumice;
 	}
 }
 
 .article.article--classic {
 	.post-subheader .audio-player {
 		padding: 30px 0;
+		border-bottom: 1px solid $pumice;
 	}
 
 	@media (min-width: $tablet) {
