@@ -35,6 +35,7 @@ import sprite from './assets/sprite.svg.js'
 			this.play 			= document.querySelectorAll('.audio-player__play')
 			this.rewind 		= document.querySelectorAll('.audio-player__skip-backward')
 			this.forward 		= document.querySelectorAll('.audio-player__skip-forward')
+			this.speedBtn		= document.querySelectorAll('.audio-player__speed')
 			this.volumeRng	= document.querySelectorAll('.audio-player__volume__range-input')
 			this.volumeBtn	= document.querySelectorAll('.audio-player__volume__button')
 			this.seek 			= document.querySelectorAll('.audio-player__seek')
@@ -47,6 +48,7 @@ import sprite from './assets/sprite.svg.js'
 			this.active 	= false
 			this.playing 	= false
 			this.muted 		= false
+			this.playRate	= 1
 			this.volume		= 100
 
 			if (this.audio.readyState > 0) {
@@ -67,6 +69,7 @@ import sprite from './assets/sprite.svg.js'
 			this.play.forEach(play => play.addEventListener('click', () => this.playing ? this.onPause() : this.onPlay()))
 			this.rewind.forEach(rewind => rewind.addEventListener('click', () => this.skipBack()))
 			this.forward.forEach(forward => forward.addEventListener('click', () => this.skipForward()))
+			this.speedBtn.forEach(speedBtn => speedBtn.addEventListener('click', () => this.togglePlaybackRate()))
 			this.volumeRng.forEach(volumeRng => volumeRng.addEventListener('input', (e) => this.adjustVolume(e)))
 			this.volumeBtn.forEach(volumeBtn => volumeBtn.addEventListener('click', () => this.toggleMute()))
 			this.seek.forEach(seek => seek.addEventListener('input', (e) => this.onSliderInput(e)))
@@ -101,6 +104,22 @@ import sprite from './assets/sprite.svg.js'
 			if (this.audio.currentTime === this.audio.duration) {
 				this.reset()
 			}
+		},
+
+		togglePlaybackRate() {
+			switch (this.playRate) {
+				case 1:
+					this.playRate = 1.5
+					break
+				case 1.5:
+					this.playRate = 2
+					break
+				case 2:
+					this.playRate = 1
+					break
+			}
+			this.audio.playbackRate = this.playRate
+			this.speedBtn.forEach(speedBtn => speedBtn.innerText = `${this.playRate}x`)
 		},
 
 		adjustVolume(e) {
@@ -203,7 +222,7 @@ import sprite from './assets/sprite.svg.js'
 			return `
 				<div class="audio-player" data-play="pause" data-volume="on" data-active="false">
 					${audio}
-					<button class="audio-player__play audio-player__icon audio-player__icon--large">
+					<button class="audio-player__play audio-player__icon audio-player__icon--large" aria-label="play/pause this article">
 						<svg id="play-icon"><use xlink:href="#play"></use></svg>
 						<svg id="pause-icon"><use xlink:href="#pause"></use></svg>
 					</button>
@@ -214,27 +233,28 @@ import sprite from './assets/sprite.svg.js'
 					<div class="audio-player__controls">
 						<div class="audio-player__playback">
 							<div class="audio-player__skip">
-								<button class="audio-player__skip-backward audio-player__icon audio-player__icon--small">
+								<button class="audio-player__skip-backward audio-player__icon audio-player__icon--small" aria-label="skip backward">
 									<svg><use xlink:href="#skip-backward"></use></svg>
 								</button>
-								<button class="audio-player__skip-forward audio-player__icon audio-player__icon--small">
+								<button class="audio-player__skip-forward audio-player__icon audio-player__icon--small" aria-label="skip forward">
 									<svg><use xlink:href="#skip-forward"></use></svg>
 								</button>
 							</div>
 						</div>
-						<input class="audio-player__seek" type="range" max="100" value="0">
+						<input class="audio-player__seek" type="range" max="100" value="0" aria-label="seek">
 						<div class="audio-player__time meta">
 							<span class="audio-player__time-played">0:00</span>/<span class="audio-player__time-duration">0:00</span>
 						</div>
 						<div class="audio-player__volume">
 							<div class="audio-player__volume__range">
-								<input class="audio-player__volume__range-input" type="range" max="100" value="0">
+								<input class="audio-player__volume__range-input" type="range" max="100" value="0" aria-label="adjust volume">
 							</div>
-							<button class="audio-player__volume__button audio-player__icon audio-player__icon--small">
+							<button class="audio-player__volume__button audio-player__icon audio-player__icon--small" aria-label="mute/unmute">
 								<svg id="unmuted-icon"><use xlink:href="#unmuted"></use></svg>
 								<svg id="muted-icon"><use xlink:href="#muted"></use></svg>
 							</button>
 						</div>
+						<button class="audio-player__speed meta" aria-label="toggle playback speed">1x</button>
 					</div>
 				</div>
 			`
