@@ -50,7 +50,8 @@
 
 	&__playback { order: 2; }
 	&__seek 		{ order: 1; }
-	&__time 		{ order: 3; }
+	&__time 		{ order: 4; }
+	&__speed 		{ order: 3; }
 
 	&__skip {
 		height: 25px;
@@ -92,6 +93,15 @@
 	&__time {
 		line-height: 25px;
 		transform: translateY(2px);
+	}
+
+	&__speed {
+    font-size: 1.2rem;
+    font-weight: bold;
+    line-height: 25px;
+		position: absolute;
+    top: 38px;
+    left: 125px;
 	}
 
 	&__volume {
@@ -166,6 +176,11 @@
 			}
 		}
 
+		&__speed {
+			position: static;
+    	order: 5;
+		}
+
 		&__icon {
 			&--small svg {
 				width: 20px;
@@ -213,7 +228,8 @@
 					margin-right: 0;
 				}
 
-				&:hover {
+				&:hover,
+				&:focus {
 					margin-left: 10px;
 					width: 110px;
 			
@@ -256,13 +272,18 @@
     			height: 15px;
 				}
 
-				&:hover {
+				&:hover,
+				&:focus {
 					width: 100px;
 			
 					.audio-player__volume__range {
 						width: 67px;
 					}
 				}
+			}
+
+			&__speed {
+				display: none;
 			}
 		}
 	}
