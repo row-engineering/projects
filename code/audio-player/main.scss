@@ -5,9 +5,10 @@
 	--buffered: 0%;
 	--volume: 100%;
 
+	position: relative;
 	display: flex;
 	align-items: center;
-	padding-bottom: 10px;
+	border-bottom: 1px solid $pumice;
 
 	button {
 		cursor: pointer;
@@ -98,19 +99,18 @@
 	}
 
 	&__icon {
-		&--small {
+		&--small svg {
 			width: 25px;
 			height: 25px;
 		}
 
-		&--large {
+		&--large svg {
 			width: 40px;
 			height: 40px;
 		}
 
 		svg {
-			width: 100%;
-			height: 100%;
+			display: block;
 		}
 
 		&:hover svg {
@@ -167,12 +167,12 @@
 		}
 
 		&__icon {
-			&--small {
+			&--small svg {
 				width: 20px;
 				height: 20px;
 			}
 
-			&--large {
+			&--large svg {
 				width: 35px;
 				height: 35px;
 			}
@@ -231,7 +231,7 @@
 			width: 220px;
 			bottom: 40px;
 			border: 1px solid $pumice;
-			padding: 20px 12px 25px;
+			padding: 15px 12px;
 			border-radius: 5px;
 
 			&__time {
@@ -240,8 +240,8 @@
 
 			&__volume {
 				position: absolute;
-				top: 35px;
-				left: 102px;
+				top: 30px;
+				left: 107px;
 				width: 25px;
 				height: 20px;
 				padding: 2.5px 4px;
@@ -251,23 +251,43 @@
 					left: 25px;
 				}
 
-				&__button {
+				&__button svg {
 					width: 15px;
     			height: 15px;
-
-					svg {
-						display: block;
-					}
 				}
 
 				&:hover {
-					width: 105px;
+					width: 100px;
 			
 					.audio-player__volume__range {
-						width: 72px;
+						width: 67px;
 					}
 				}
 			}
+		}
+	}
+}
+
+/* Template-Specific Styles */
+.article.article--featured .post-subheader {
+	&::before {
+		height: calc(100% - 95px);
+	}
+
+	.audio-player {
+		padding: 20px 0;
+    border-top: 1px solid $pumice;
+	}
+}
+
+.article.article--classic {
+	.post-subheader .audio-player {
+		padding: 30px 0;
+	}
+
+	@media (min-width: $tablet) {
+		.post-content {
+			margin-top: 40px;
 		}
 	}
 }
