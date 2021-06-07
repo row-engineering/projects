@@ -1,4 +1,5 @@
 import sprite from './assets/sprite.svg.js'
+import throttle from '../../shared/utils/throttle'
 
 (function() {
 	const AudioPlayer = {
@@ -9,6 +10,8 @@ import sprite from './assets/sprite.svg.js'
 				this.saveSelectors()
 				this.setInitialState()
 				this.addEventListeners()
+				this.recircObserver()
+				this.mediaSessionSetup()
 			}
 		},
 
@@ -101,12 +104,12 @@ import sprite from './assets/sprite.svg.js'
 			this.player.forEach(player => player.dataset.play = 'pause')
 		},
 
-		skipBack() {
-			this.audio.currentTime -= 15
+		skipBack(offset = 15) {
+			this.audio.currentTime -= offset
 		},
 
-		skipForward() {
-			this.audio.currentTime += 15
+		skipForward(offset = 15) {
+			this.audio.currentTime += offset
 			if (this.audio.currentTime === this.audio.duration) {
 				this.reset()
 			}
@@ -259,7 +262,7 @@ import sprite from './assets/sprite.svg.js'
 						</div>
 						<input class="audio-player__seek" type="range" max="100" value="0" aria-label="seek">
 						<div class="audio-player__time meta">
-							<span class="audio-player__time-played">0:00</span>/<span class="audio-player__time-duration">0:00</span>
+							<span class="audio-player__time-played">0:00</span><span class="audio-player__time-slash">/</span><span class="audio-player__time-duration">0:00</span>
 						</div>
 						<div class="audio-player__volume">
 							<div class="audio-player__volume__range">
@@ -291,6 +294,86 @@ import sprite from './assets/sprite.svg.js'
 					</div>
 				</div>
 			`
+		},
+
+		recircObserver() {
+			// TO DO: If/when this is formalized within the CMS, incorporate this within reading header logic
+			if (window.matchMedia('(min-width: 992px)').matches) {
+				const recirc = document.querySelector('.post-recirc')
+				if (recirc) {
+					const self = this
+					// hide the desktop downpage player when recirc comes into view
+					const setRecircClass = function() {
+						const recircInView = recirc.getBoundingClientRect().top <= window.innerHeight
+						if (recircInView) {
+							document.body.classList.add('recirc-in-view')
+							window.setTimeout(self.onPause.bind(self), 150)
+						} else {
+							document.body.classList.remove('recirc-in-view')
+						}
+					}
+					window.addEventListener('scroll', () => throttle(setRecircClass, 100), { capture: true, passive: true })
+				}
+			}
+		},
+
+		mediaSessionSetup() {
+			if ('mediaSession' in navigator) {
+				// metadata
+				let [title, authors, artwork] = this.mediaSessionMetadata()
+				navigator.mediaSession.metadata = new MediaMetadata({
+					title: title,
+					artist: authors,
+					album: 'Rest of World',
+					artwork: artwork
+				})
+
+				// event listeners
+				navigator.mediaSession.setActionHandler('play', () => this.onPlay())
+				navigator.mediaSession.setActionHandler('pause', () => this.onPause())
+				navigator.mediaSession.setActionHandler('stop', () => this.reset())
+				navigator.mediaSession.setActionHandler('seekbackward', (details) => this.skipBack(details.seekOffset))
+				navigator.mediaSession.setActionHandler('seekforward', (details) => this.skipForward(details.seekOffset))
+				navigator.mediaSession.setActionHandler('seekto', (details) => {
+					if (details.fastSeek && 'fastSeek' in audio) {
+						this.audio.fastSeek(details.seekTime)
+					} else {
+						audio.currentTime = details.seekTime
+					}
+				})
+			}
+		},
+
+		mediaSessionMetadata() {
+			let title = '', authors = '', artwork = []
+
+			const hed = document.querySelector('.post-header__text__title')
+			const byline = document.querySelector('.post-subheader__byline')
+			const image = document.querySelector('.post-header__image img')
+
+			if (hed) {
+				title = hed.innerText
+			}
+
+			if (byline) {
+				authors = byline.textContent.trim().replace('By ', '')
+			}
+
+			if (image) {
+				const src = image.src.match(/(\/wp-content\/uploads\/[\w\d\/-]*)-[\d]{1,4}x[\d]{1,4}.(jpg|jpeg|png)/)
+				if (src) {
+					const path = src[1]
+					const ext = src[2]
+					artwork = [
+						{ src: `${path}-160x160.${ext}`, sizes: '160x160', type: `image/${ext}` },
+						{ src: `${path}-320x320.${ext}`, sizes: '320x320', type: `image/${ext}` },
+						{ src: `${path}-640x640.${ext}`, sizes: '640x640', type: `image/${ext}` },
+						{ src: `${path}-900x900.${ext}`, sizes: '900x900', type: `image/${ext}` },
+					]
+				}
+			}
+
+			return [title, authors, artwork]
 		}
 	}
 
