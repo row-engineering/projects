@@ -143,15 +143,18 @@
 		--progressRight: 0;
 
 		position: fixed;
-    top: 20px;
+    top: -100px;
     right: 20px;
 		height: 50px;
 		width: 50px;
 		transition: top 300ms ease-in;
 
-		.article:not(.show-progress) &,
-		&[data-active="false"] {
-			top: -100px;
+		.article.show-progress &[data-active="true"] {
+			top: 20px;
+		}
+
+		.article.mast-ahoy &[data-active="true"] {
+			top: 80px;
 		}
 
 		.audio-player__play {
