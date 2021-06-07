@@ -291,7 +291,6 @@ import sprite from './assets/sprite.svg.js'
 					</div>
 				</div>
 			`
-			}
 		}
 	}
 
