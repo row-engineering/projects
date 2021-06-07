@@ -259,7 +259,7 @@ import sprite from './assets/sprite.svg.js'
 						</div>
 						<input class="audio-player__seek" type="range" max="100" value="0" aria-label="seek">
 						<div class="audio-player__time meta">
-							<span class="audio-player__time-played">0:00</span>/<span class="audio-player__time-duration">0:00</span>
+							<span class="audio-player__time-played">0:00</span><span class="audio-player__time-slash">/</span><span class="audio-player__time-duration">0:00</span>
 						</div>
 						<div class="audio-player__volume">
 							<div class="audio-player__volume__range">

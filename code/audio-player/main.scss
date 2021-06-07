@@ -330,17 +330,22 @@
 			width: 220px;
 			bottom: 40px;
 			border: 1px solid $pumice;
-			padding: 15px 12px;
+			padding: 15px;
 			border-radius: 5px;
 
 			&__time {
 				font-size: 1rem;
+
+				&-slash,
+				&-duration {
+					display: none;
+				}
 			}
 
 			&__volume {
 				position: absolute;
 				top: 30px;
-				left: 107px;
+				left: 110px;
 				width: 25px;
 				height: 20px;
 				padding: 2.5px 4px;
@@ -357,10 +362,10 @@
 
 				&:hover,
 				&:focus {
-					width: 100px;
+					width: 95px;
 
 					.audio-player__volume__range {
-						width: 67px;
+						width: 60px;
 					}
 				}
 			}
@@ -368,6 +373,10 @@
 			&__speed {
 				display: none;
 			}
+		}
+
+		&--mobile {
+			display: none;
 		}
 	}
 }
