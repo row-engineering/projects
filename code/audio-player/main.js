@@ -11,6 +11,7 @@ import throttle from '../../shared/utils/throttle'
 				this.setInitialState()
 				this.addEventListeners()
 				this.recircObserver()
+				this.mediaSessionSetup()
 			}
 		},
 
@@ -103,12 +104,12 @@ import throttle from '../../shared/utils/throttle'
 			this.player.forEach(player => player.dataset.play = 'pause')
 		},
 
-		skipBack() {
-			this.audio.currentTime -= 15
+		skipBack(offset = 15) {
+			this.audio.currentTime -= offset
 		},
 
-		skipForward() {
-			this.audio.currentTime += 15
+		skipForward(offset = 15) {
+			this.audio.currentTime += offset
 			if (this.audio.currentTime === this.audio.duration) {
 				this.reset()
 			}
@@ -314,6 +315,65 @@ import throttle from '../../shared/utils/throttle'
 					window.addEventListener('scroll', () => throttle(setRecircClass, 100), { capture: true, passive: true })
 				}
 			}
+		},
+
+		mediaSessionSetup() {
+			if ('mediaSession' in navigator) {
+				// metadata
+				let [title, authors, artwork] = this.mediaSessionMetadata()
+				navigator.mediaSession.metadata = new MediaMetadata({
+					title: title,
+					artist: authors,
+					album: 'Rest of World',
+					artwork: artwork
+				})
+
+				// event listeners
+				navigator.mediaSession.setActionHandler('play', () => this.onPlay())
+				navigator.mediaSession.setActionHandler('pause', () => this.onPause())
+				navigator.mediaSession.setActionHandler('stop', () => this.reset())
+				navigator.mediaSession.setActionHandler('seekbackward', (details) => this.skipBack(details.seekOffset))
+				navigator.mediaSession.setActionHandler('seekforward', (details) => this.skipForward(details.seekOffset))
+				navigator.mediaSession.setActionHandler('seekto', (details) => {
+					if (details.fastSeek && 'fastSeek' in audio) {
+						this.audio.fastSeek(details.seekTime)
+					} else {
+						audio.currentTime = details.seekTime
+					}
+				})
+			}
+		},
+
+		mediaSessionMetadata() {
+			let title = '', authors = '', artwork = []
+
+			const hed = document.querySelector('.post-header__text__title')
+			const byline = document.querySelector('.post-subheader__byline')
+			const image = document.querySelector('.post-header__image img')
+
+			if (hed) {
+				title = hed.innerText
+			}
+
+			if (byline) {
+				authors = byline.textContent.trim().replace('By ', '')
+			}
+
+			if (image) {
+				const src = image.src.match(/(\/wp-content\/uploads\/[\w\d\/-]*)-[\d]{1,4}x[\d]{1,4}.(jpg|jpeg|png)/)
+				if (src) {
+					const path = src[1]
+					const ext = src[2]
+					artwork = [
+						{ src: `${path}-160x160.${ext}`, sizes: '160x160', type: `image/${ext}` },
+						{ src: `${path}-320x320.${ext}`, sizes: '320x320', type: `image/${ext}` },
+						{ src: `${path}-640x640.${ext}`, sizes: '640x640', type: `image/${ext}` },
+						{ src: `${path}-900x900.${ext}`, sizes: '900x900', type: `image/${ext}` },
+					]
+				}
+			}
+
+			return [title, authors, artwork]
 		}
 	}
 
