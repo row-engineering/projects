@@ -237,7 +237,7 @@ import throttle from '../../shared/utils/throttle'
 		},
 
 		playerMarkup(source, primaryPlayer) {
-			const audio = primaryPlayer ? `<audio id="audio-player" src="${source}" preload="metadata"></audio>` : ''
+			const audio = primaryPlayer ? this.setAudioTag(source) : ''
 			return `
 				<div class="audio-player" data-play="pause" data-volume="on" data-active="false">
 					${audio}
@@ -294,6 +294,26 @@ import throttle from '../../shared/utils/throttle'
 					</div>
 				</div>
 			`
+		},
+
+		setAudioTag(source) {
+			let audioTag = ''
+			if (typeof source === 'string') {
+				audioTag = `
+					<audio id="audio-player" src="${source}" preload="metadata"></audio>
+				`
+			} else if (Array.isArray(source)) {
+				let srcs = ''
+				source.forEach(src => {
+					const extMatch = src.match(/\.([\w\d]{2,4}$)/)
+					if (extMatch) {
+						const ext = extMatch[1]
+						srcs += `<source src="${src}" type="audio/${ext}">`
+					}
+				})
+				audioTag =	`<audio id="audio-player" preload="metadata">${srcs}</audio>`
+			}
+			return audioTag
 		},
 
 		recircObserver() {
