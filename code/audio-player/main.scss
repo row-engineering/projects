@@ -152,6 +152,9 @@
     right: 20px;
 		height: 50px;
 		width: 50px;
+		border: 1px solid var(--body);
+    border-radius: 50%;
+    box-sizing: content-box;
 		transition: top 300ms ease-in;
 
 		.article.show-progress &[data-active="true"] {
