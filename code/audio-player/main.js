@@ -1,4 +1,5 @@
 import sprite from './assets/sprite.svg.js'
+import throttle from '../../shared/utils/throttle'
 
 (function() {
 	const AudioPlayer = {
@@ -9,6 +10,7 @@ import sprite from './assets/sprite.svg.js'
 				this.saveSelectors()
 				this.setInitialState()
 				this.addEventListeners()
+				this.recircObserver()
 			}
 		},
 
@@ -291,6 +293,27 @@ import sprite from './assets/sprite.svg.js'
 					</div>
 				</div>
 			`
+		},
+
+		recircObserver() {
+			// TO DO: If/when this is formalized within the CMS, incorporate this within reading header logic
+			if (window.matchMedia('(min-width: 992px)').matches) {
+				const recirc = document.querySelector('.post-recirc')
+				if (recirc) {
+					const self = this
+					// hide the desktop downpage player when recirc comes into view
+					const setRecircClass = function() {
+						const recircInView = recirc.getBoundingClientRect().top <= window.innerHeight
+						if (recircInView) {
+							document.body.classList.add('recirc-in-view')
+							window.setTimeout(self.onPause.bind(self), 150)
+						} else {
+							document.body.classList.remove('recirc-in-view')
+						}
+					}
+					window.addEventListener('scroll', () => throttle(setRecircClass, 100), { capture: true, passive: true })
+				}
+			}
 		}
 	}
 

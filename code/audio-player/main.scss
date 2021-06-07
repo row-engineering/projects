@@ -325,13 +325,20 @@
 	}
 
 	@media (min-width: $desktop) {
+		&--mobile {
+			display: none;
+		}
+
 		.reading-header & {
 			position: fixed;
 			width: 220px;
 			bottom: 40px;
+			background: var(--body);
 			border: 1px solid $pumice;
 			padding: 15px;
 			border-radius: 5px;
+			opacity: 1;
+			transition: opacity 150ms ease-in;
 
 			&__time {
 				font-size: 1rem;
@@ -373,10 +380,11 @@
 			&__speed {
 				display: none;
 			}
-		}
 
-		&--mobile {
-			display: none;
+			.recirc-in-view & {
+				opacity: 0;
+				pointer-events: none;
+			}
 		}
 	}
 }
