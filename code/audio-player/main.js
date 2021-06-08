@@ -4,9 +4,10 @@ import throttle from '../../shared/utils/throttle'
 (function() {
 	const AudioPlayer = {
 		init() {
-			const source = window.audioConfig && audioConfig.src ? audioConfig.src : false
-			if (source) {
-				this.insertPlayer(source)
+			this.setSource()
+			if (this.source) {
+				document.body.classList.add('article--audio-player')
+				this.insertPlayer()
 				this.saveSelectors()
 				this.setInitialState()
 				this.addEventListeners()
@@ -15,18 +16,37 @@ import throttle from '../../shared/utils/throttle'
 			}
 		},
 
-		insertPlayer(source) {
+		setSource() {
+			this.source = false
+			const lang = document.documentElement.lang
+			switch (lang) {
+				case 'ko':
+					this.source = [
+						'https://restofworld.org/wp-content/uploads/2021/06/Korea-Blind-Digital-Equality.m4a', 
+						'https://restofworld.org/wp-content/uploads/2021/06/Korea-Blind-Digital-Equality.mp3'
+					]
+					break
+				case 'en-US':
+					this.source = [
+						'https://restofworld.org/wp-content/uploads/2021/06/Korea-Blind-Digital-Equality.m4a', 
+						'https://restofworld.org/wp-content/uploads/2021/06/Korea-Blind-Digital-Equality.mp3'
+					]
+					break
+			}
+		},
+
+		insertPlayer() {
 			const subheader = document.querySelector('.post-subheader')
 			if (subheader) {
 				const iconSprite = sprite()
 				document.body.insertAdjacentHTML('beforeend', iconSprite)
 
-				let markup = this.playerMarkup(source, true)
+				let markup = this.playerMarkup(true)
 				subheader.insertAdjacentHTML('beforeend', markup)
 
 				const readingHeader = document.querySelector('.reading-header')
 				if (readingHeader) {
-					markup = this.playerMarkup(source, false)
+					markup = this.playerMarkup(false)
 					readingHeader.insertAdjacentHTML('beforeend', markup)
 				}
 
@@ -236,8 +256,8 @@ import throttle from '../../shared/utils/throttle'
 			return `${minutes} minute${minutes > 1 ? 's' : ''}`
 		},
 
-		playerMarkup(source, primaryPlayer) {
-			const audio = primaryPlayer ? this.setAudioTag(source) : ''
+		playerMarkup(primaryPlayer) {
+			const audio = primaryPlayer ? this.setAudioTag() : ''
 			return `
 				<div class="audio-player" data-play="pause" data-volume="on" data-active="false">
 					${audio}
@@ -296,15 +316,15 @@ import throttle from '../../shared/utils/throttle'
 			`
 		},
 
-		setAudioTag(source) {
+		setAudioTag() {
 			let audioTag = ''
-			if (typeof source === 'string') {
+			if (typeof this.source === 'string') {
 				audioTag = `
-					<audio id="audio-player" src="${source}" preload="metadata"></audio>
+					<audio id="audio-player" src="${this.source}" preload="metadata"></audio>
 				`
-			} else if (Array.isArray(source)) {
+			} else if (Array.isArray(this.source)) {
 				let srcs = ''
-				source.forEach(src => {
+				this.source.forEach(src => {
 					const extMatch = src.match(/\.([\w\d]{2,4}$)/)
 					if (extMatch) {
 						const ext = extMatch[1]
