@@ -1,5 +1,37 @@
 @import '../../symlinked-styles/production/variables';
 
+@mixin slider-thumb-styles($color) {
+	-webkit-appearance: none;
+	width: 7px;
+	height: 7px;
+	background: $color;
+	border-radius: 50%;
+	opacity: 0;
+	cursor: pointer;
+	transform: scale(1);
+	transition: all 150ms ease-in;
+}
+
+@mixin slider-thumb($color: 'black') {
+	// for some reason, combining these into a selector list makes it not work
+	&::-webkit-slider-thumb { @include slider-thumb-styles($color); }
+	&::-moz-range-thumb { @include slider-thumb-styles($color); }
+	&::-ms-thumb { @include slider-thumb-styles($color); }
+
+	&:hover::-webkit-slider-thumb {
+		opacity: 1;
+		transform: scale(1.2);
+	}
+	&:hover::-moz-range-thumb {
+		opacity: 1;
+		transform: scale(1.2);
+	}
+	&:hover::-ms-thumb {
+		opacity: 1;
+		transform: scale(1.2);
+	}
+}
+
 .audio-player {
 	--played: 0%;
 	--buffered: 0%;
@@ -11,6 +43,10 @@
 
 	button {
 		cursor: pointer;
+
+		&:focus {
+			outline-color: var(--bright);
+		}
 	}
 
 	&__icon {
@@ -86,17 +122,12 @@
 		padding: 0;
 		height: 5px;
 		border-radius: 2px;
-		outline: none;
 		-webkit-appearance: none;
 		cursor: pointer;
-
-		// for some bizarre reason, combining these into a selector list makes it not work
-		&::-webkit-slider-thumb { opacity: 0; }
-		&::-moz-range-thumb { opacity: 0; }
-		&::-ms-thumb { opacity: 0; }
 	}
 
 	&__seek {
+		@include slider-thumb(var(--bright));
 		position: relative;
 		margin-bottom: 10px;
 		background: linear-gradient(to right, #9E9E9E var(--buffered), $pumice var(--buffered));
@@ -264,6 +295,7 @@
 				transition: width 150ms ease-out;
 
 				&-input {
+					@include slider-thumb(black);
 					background: linear-gradient(to right, #9E9E9E var(--volume), $pumice var(--volume));
 				}
 			}

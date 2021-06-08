@@ -288,7 +288,7 @@ import throttle from '../../shared/utils/throttle'
 						</div>
 						<div class="audio-player__volume">
 							<div class="audio-player__volume__range">
-								<input class="audio-player__volume__range-input" type="range" max="100" value="0" aria-label="adjust volume">
+								<input class="audio-player__volume__range-input" type="range" max="100" value="100" aria-label="adjust volume">
 							</div>
 							<button class="audio-player__volume__button audio-player__icon audio-player__icon--small" aria-label="mute/unmute">
 								<svg id="unmuted-icon"><use xlink:href="#unmuted"></use></svg>
