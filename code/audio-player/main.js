@@ -22,14 +22,13 @@ import throttle from '../../shared/utils/throttle'
 			switch (lang) {
 				case 'ko':
 					this.source = [
-						'https://restofworld.org/wp-content/uploads/2021/06/Korea-Blind-Digital-Equality.m4a', 
-						'https://restofworld.org/wp-content/uploads/2021/06/Korea-Blind-Digital-Equality.mp3'
+						{ 'x-m4a': 'https://restofworld.org/wp-content/uploads/2021/06/South_Korea_Accessible_Tech_KR.m4a' }
 					]
 					break
 				case 'en-US':
 					this.source = [
-						'https://restofworld.org/wp-content/uploads/2021/06/Korea-Blind-Digital-Equality.m4a', 
-						'https://restofworld.org/wp-content/uploads/2021/06/Korea-Blind-Digital-Equality.mp3'
+						{ 'x-m4a': 'https://restofworld.org/wp-content/uploads/2021/06/Korea-Blind-Digital-Equality.m4a' }, 
+						{ 'mp3': 'https://restofworld.org/wp-content/uploads/2021/06/Korea-Blind-Digital-Equality.mp3' }
 					]
 					break
 			}
@@ -328,10 +327,8 @@ import throttle from '../../shared/utils/throttle'
 			} else if (Array.isArray(this.source)) {
 				let srcs = ''
 				this.source.forEach(src => {
-					const extMatch = src.match(/\.([\w\d]{2,4}$)/)
-					if (extMatch) {
-						const ext = extMatch[1]
-						srcs += `<source src="${src}" type="audio/${ext}">`
+					for (const type in src) {
+						srcs += `<source src="${src[type]}" type="audio/${type}">`
 					}
 				})
 				audioTag =	`<audio id="audio-player" preload="metadata">${srcs}</audio>`
