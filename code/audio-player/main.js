@@ -144,6 +144,9 @@ import throttle from '../../shared/utils/throttle'
 					this.playRate = 2
 					break
 				case 2:
+					this.playRate = .75
+					break
+				case .75:
 					this.playRate = 1
 					break
 			}

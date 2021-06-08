@@ -13,6 +13,26 @@
 		cursor: pointer;
 	}
 
+	&__icon {
+		&--small svg {
+			width: 25px;
+			height: 25px;
+		}
+
+		&--large svg {
+			width: 40px;
+			height: 40px;
+		}
+
+		svg {
+			display: block;
+		}
+
+		&:hover svg {
+			fill: var(--bright);
+		}
+	}
+
 	&__play {
 		margin-right: 15px;
 	}
@@ -112,26 +132,6 @@
 		display: none;
 	}
 
-	&__icon {
-		&--small svg {
-			width: 25px;
-			height: 25px;
-		}
-
-		&--large svg {
-			width: 40px;
-			height: 40px;
-		}
-
-		svg {
-			display: block;
-		}
-
-		&:hover svg {
-			fill: var(--bright);
-		}
-	}
-
 	&[data-active="false"] .audio-player__controls { opacity: 0; }
 	&[data-active="true"] .audio-player__message {
 		opacity: 0;
@@ -152,7 +152,7 @@
     right: 20px;
 		height: 50px;
 		width: 50px;
-		border: 1px solid var(--body);
+		border: 2px solid var(--body);
     border-radius: 50%;
     box-sizing: content-box;
 		transition: top 300ms ease-in;
@@ -192,7 +192,7 @@
 				border-radius: 50%;
 				z-index: 6;
 			}
-	
+
 			&__bar {
 				position: absolute;
 				top: 0;
@@ -211,14 +211,14 @@
 
 				&--right {
 					transform: rotate(180deg);
-					
+
 					.progress-circle__progress {
 						transform: rotate(var(--progressRight));
 						z-index: 3;
 					}
 				}
 			}
-	
+
 			&__progress {
 				position: absolute;
 				height: 100%;
@@ -231,6 +231,18 @@
 	}
 
 	@media (min-width: $tablet) {
+		&__icon {
+			&--small svg {
+				width: 20px;
+				height: 20px;
+			}
+
+			&--large svg {
+				width: 35px;
+				height: 35px;
+			}
+		}
+
 		&__skip {
 			height: 20px;
 		}
@@ -259,6 +271,11 @@
 			&__button {
 				display: block;
 
+				svg {
+					width: 18px;
+					height: 18px;
+				}
+
 				&:hover svg { fill: black; }
 			}
 
@@ -270,18 +287,6 @@
 		&__speed {
 			position: static;
     	order: 5;
-		}
-
-		&__icon {
-			&--small svg {
-				width: 20px;
-				height: 20px;
-			}
-
-			&--large svg {
-				width: 35px;
-				height: 35px;
-			}
 		}
 
 		.post-subheader & {
@@ -309,18 +314,19 @@
 			}
 
 			&__volume {
-				width: 40px;
+				width: 32px;
 				height: 30px;
 				padding: 5px 7px;
 				margin-right: 3px;
 
 				&__range {
-					right: 35px;
+					right: 32px;
 				}
 
 				&__button {
 					margin-left: auto;
 					margin-right: 0;
+					transform: translateY(1px);
 				}
 
 				&:hover,
@@ -377,7 +383,7 @@
 
 			&__volume {
 				position: absolute;
-				top: 27px;
+				top: 29px;
 				left: 110px;
 				padding: 3px 5px;
 
@@ -392,7 +398,7 @@
 					width: 95px;
 
 					.audio-player__volume__range {
-						width: 55px;
+						width: 57px;
 					}
 				}
 			}
@@ -415,20 +421,20 @@
 		&::before {
 			height: calc(100% - 95px);
 		}
-	
+
 		.audio-player {
 			padding: 20px 0;
 			border-top: 1px solid $pumice;
 			border-bottom: 1px solid $pumice;
 		}
 	}
-	
+
 	&.article--classic {
 		.post-subheader .audio-player {
 			padding: 30px 0;
 			border-bottom: 1px solid $pumice;
 		}
-	
+
 		@media (min-width: $tablet) {
 			.post-content {
 				margin-top: 40px;
