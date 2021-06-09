@@ -45,7 +45,7 @@ import throttle from '../../shared/utils/throttle'
 					'minutes': 'minutes'
 				},
 				'ko': {
-					'listen':  '이 기사 듣기',
+					'listen':  '듣기',
 					'minute':  '분',
 					'minutes': '분'
 				}
