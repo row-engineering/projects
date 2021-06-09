@@ -17,21 +17,40 @@ import throttle from '../../shared/utils/throttle'
 		},
 
 		setSource() {
-			this.source = false
 			const lang = document.documentElement.lang
+			this.text = this.setLanguageText( lang )
+			this.source = false
+
 			switch (lang) {
 				case 'ko':
 					this.source = [
 						{ 'x-m4a': 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/06/South_Korea_Accessible_Tech_KR.m4a' }
 					]
+					this.label = '이 기사 듣기'
 					break
-				case 'en-US':
+				default:
 					this.source = [
 						{ 'x-m4a': 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/06/Korea-Blind-Digital-Equality.m4a' }, 
 						{ 'mp3': 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/06/Korea-Blind-Digital-Equality.mp3' }
 					]
 					break
 			}
+		},
+
+		setLanguageText( lang ) {
+			const text = {
+				'en': {
+					'listen':  'Listen to this article',
+					'minute':  'minute',
+					'minutes': 'minutes'
+				},
+				'ko': {
+					'listen':  '이 기사 듣기',
+					'minute':  '분',
+					'minutes': '분'
+				}
+			}
+			return text[ lang ] || text['en']
 		},
 
 		insertPlayer() {
@@ -255,10 +274,11 @@ import throttle from '../../shared/utils/throttle'
 
 			if (seconds > 30 || minutes < 1) minutes++
 
-			return `${minutes} minute${minutes > 1 ? 's' : ''}`
+			return `${minutes} ${minutes > 1 ? this.text.minutes : this.text.minute}`
 		},
 
 		playerMarkup(primaryPlayer) {
+
 			const audio = primaryPlayer ? this.setAudioTag() : ''
 			return `
 				<div class="audio-player" data-play="pause" data-volume="on" data-active="false">
@@ -268,7 +288,7 @@ import throttle from '../../shared/utils/throttle'
 						<svg id="pause-icon"><use xlink:href="#pause"></use></svg>
 					</button>
 					<div class="audio-player__message">
-						<h5>Listen to this article</h5>
+						<h5>${this.text.listen}</h5>
 						<span class="audio-player__message__length meta"></span>
 					</div>
 					<div class="audio-player__controls">
