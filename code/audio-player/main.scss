@@ -40,6 +40,10 @@
 	position: relative;
 	display: flex;
 	align-items: center;
+	padding: 20px 0;
+	margin-top: 25px;
+	border-top: 1px solid $pumice;
+	border-bottom: 1px solid $pumice;
 
 	button {
 		cursor: pointer;
@@ -447,30 +451,35 @@
 	}
 }
 
-/* Template-Specific Styles */
+/* Header-Related Adjustments */
 .article--audio-player {
-	&.article--featured .post-subheader {
-		&::before {
-			height: calc(100% - 95px);
+	.post--featured {
+		.post-subheader::before {
+			height: calc(100% - 107px);
 		}
-
-		.audio-player {
-			padding: 20px 0;
-			border-top: 1px solid $pumice;
-			border-bottom: 1px solid $pumice;
-		}
-	}
-
-	&.article--classic {
-		.post-subheader .audio-player {
-			padding: 30px 0;
-			border-bottom: 1px solid $pumice;
-		}
-
+	
 		@media (min-width: $tablet) {
-			.post-content {
-				margin-top: 40px;
+			.post-subheader::before {
+				height: calc(100% - 102px);
 			}
 		}
 	}
+
+	// .post--classic {
+	// 	.post-subheader {
+	// 		.audio-player {
+	// 			padding: 30px 0;
+	// 		}
+
+	// 		.post-subheader__meta + .audio-player {
+	// 			border-top: none;
+	// 		}
+	// 	}
+
+	// 	@media (min-width: $tablet) {
+	// 		.post-content {
+	// 			margin-top: 40px;
+	// 		}
+	// 	}
+	// }
 }
