@@ -4,7 +4,7 @@ import throttle from '../../shared/utils/throttle'
 (function() {
 	const AudioPlayer = {
 		init() {
-			this.setSource()
+			this.setSourceAndText()
 			if (this.source) {
 				document.body.classList.add('article--audio-player')
 				this.insertPlayer()
@@ -16,17 +16,21 @@ import throttle from '../../shared/utils/throttle'
 			}
 		},
 
+		setSourceAndText() {
+			this.lang = document.documentElement.lang
+
+			this.setSource()
+			this.setLanguageText()
+		},
+
 		setSource() {
-			const lang = document.documentElement.lang
-			this.text = this.setLanguageText( lang )
 			this.source = false
 
-			switch (lang) {
+			switch (this.lang) {
 				case 'ko':
 					this.source = [
 						{ 'x-m4a': 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/06/South_Korea_Accessible_Tech_KR.m4a' }
 					]
-					this.label = '이 기사 듣기'
 					break
 				default:
 					this.source = [
@@ -37,7 +41,7 @@ import throttle from '../../shared/utils/throttle'
 			}
 		},
 
-		setLanguageText( lang ) {
+		setLanguageText() {
 			const text = {
 				'en': {
 					'listen':  'Listen to this article',
@@ -50,7 +54,7 @@ import throttle from '../../shared/utils/throttle'
 					'minutes': '분'
 				}
 			}
-			return text[ lang ] || text['en']
+			this.text = text[ this.lang ] || text['en']
 		},
 
 		insertPlayer() {
@@ -278,7 +282,6 @@ import throttle from '../../shared/utils/throttle'
 		},
 
 		playerMarkup(primaryPlayer) {
-
 			const audio = primaryPlayer ? this.setAudioTag() : ''
 			return `
 				<div class="audio-player" data-play="pause" data-volume="on" data-active="false">
