@@ -133,6 +133,7 @@ import throttle from '../../shared/utils/throttle'
 			requestAnimationFrame(() => this.whilePlaying())
 			this.playing = true
 			this.player.forEach(player => player.dataset.play = 'play')
+			this.eventLog( 'play' ) 
 		},
 
 		onPause() {
@@ -140,10 +141,12 @@ import throttle from '../../shared/utils/throttle'
 			cancelAnimationFrame(this.raf)
 			this.playing = false
 			this.player.forEach(player => player.dataset.play = 'pause')
+			this.eventLog( 'pause' ) 
 		},
 
 		skipBack(offset = 15) {
 			this.audio.currentTime -= offset
+			this.eventLog( 'skip-back' ) 
 		},
 
 		skipForward(offset = 15) {
@@ -151,6 +154,7 @@ import throttle from '../../shared/utils/throttle'
 			if (this.audio.currentTime === this.audio.duration) {
 				this.reset()
 			}
+			this.eventLog( 'skip-forward' ) 
 		},
 
 		togglePlaybackRate() {
@@ -170,6 +174,7 @@ import throttle from '../../shared/utils/throttle'
 			}
 			this.audio.playbackRate = this.playRate
 			this.speedBtn.forEach(speedBtn => speedBtn.innerText = `${this.playRate}x`)
+			this.eventLog( 'adjust-playback' ) 
 		},
 
 		adjustVolume(e) {
@@ -198,12 +203,14 @@ import throttle from '../../shared/utils/throttle'
 			this.audio.muted = true
 			this.muted = true
 			this.player.forEach(player => player.dataset.volume = 'off')
+			this.eventLog( 'mute' ) 
 		},
 
 		unmute() {
 			this.audio.muted = false
 			this.muted = false
 			this.player.forEach(player => player.dataset.volume = 'on')
+			this.eventLog( 'unmute' ) 
 		},
 
 		onSliderInput(e) {
@@ -434,6 +441,12 @@ import throttle from '../../shared/utils/throttle'
 			}
 
 			return [title, authors, artwork]
+		},
+
+		eventLog( eventAction ) {
+			if (window.ga) {
+				window.ga('send', 'event', 'List', eventAction, location.pathname )
+			}
 		}
 	}
 
