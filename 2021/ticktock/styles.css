@@ -1,8 +1,22 @@
+html, body {
+	--body: black;
+	color: white;
+}
+
+a, a:visited {
+    color: white;
+}
+
 .post-header {
+	height: 50vh;
+}
+
+.post-header .post-header__image {
 	display: none;
 }
 
 #ticktock-header {
+	position: absolute;
 	align-items: center;
 	display: flex;
 	height: 100vh;
@@ -22,3 +36,44 @@ div.rellax {
 	text-align: center;
 	width: 250px;
 }
+
+/* Headline */
+
+article h1,
+article h3 {
+    text-align: center;
+}
+
+article h5 {
+    display: none;
+}
+
+article h1 span {
+	position: relative;
+	color: #5FC9AF;
+	text-shadow: -1px 0 0 rgba(0, 0, 0, .2);
+	z-index: 100;
+	font-size: 7rem;
+}
+
+article h1 span::before {
+	content: attr(data-char);
+	position: absolute;
+	top: 0;
+	left: 0;
+	color: #fff;
+	transform: translate(4px, 1px);
+	z-index: 90;
+}
+
+article h1 span::after {
+	content: attr(data-char);
+	position: absolute;
+	top: 0;
+	left: 0;
+	color: #D231A0;
+	transform: translate(7px, 5px);
+	z-index: 80;
+}
+
+/* Fin */
