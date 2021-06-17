@@ -48,32 +48,15 @@ article h5 {
     display: none;
 }
 
-article h1 span {
-	position: relative;
-	color: #5FC9AF;
-	text-shadow: -1px 0 0 rgba(0, 0, 0, .2);
-	z-index: 100;
+
+
+article.post h1 {
 	font-size: 7rem;
-}
-
-article h1 span::before {
-	content: attr(data-char);
-	position: absolute;
-	top: 0;
-	left: 0;
-	color: #fff;
-	transform: translate(4px, 1px);
-	z-index: 90;
-}
-
-article h1 span::after {
-	content: attr(data-char);
-	position: absolute;
-	top: 0;
-	left: 0;
-	color: #D231A0;
-	transform: translate(7px, 5px);
-	z-index: 80;
+	text-align: left;
+	color: #ffffff;
+	font-weight: 700;
+	text-shadow: -3px -3px 0px #5fc9af, 
+		3px 3px 0px #d231a0;
 }
 
 /* Fin */

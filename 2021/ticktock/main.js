@@ -20,10 +20,7 @@ var TickTock = {
 		'speed': {
 			'min': 16,
 			'max': 40,			
-		},
-		'newline_trigger_words': [
-			'content', 'behind'
-		]
+		}
 	},
 
 	init: function() {
@@ -40,7 +37,8 @@ var TickTock = {
 
 	run: function() {
 		console.log('Run TickTock', this);
-		this.convertHeadline();
+		// this.convertHeadline();
+
 		if (this.isMobile) {
 			this.experienceForMobile();
 		} else {
@@ -112,33 +110,6 @@ var TickTock = {
 			array[r] = t;
 		}
 		return array;
-	},
-
-	convertHeadline: function(){
-		var el = document.querySelector('article h1') || false;
-		if (el) {
-
-			var text = el.innerText;
-			var html = '';
-
-			var l = this.config.newline_trigger_words.length;
-			for (var i=0; i<l; i++) {
-				var word = ' ' + this.config.newline_trigger_words[i];
-				console.log('word', word);
-				text = text.replace( word + ' ', word + '_' );
-			}
-
-			var l = text.length;
-			for (var i=0; i<l; i++) {
-				var c = text[i];
-				if (c == '_') {
-					html += '<br>';
-				} else {
-					html += '<span data-char="' + c + '">' + c + '</span>';
-				}
-			}
-			el.innerHTML = html;
-		}
 	}
 };
 TickTock.init();
