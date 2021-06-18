@@ -448,7 +448,7 @@ import throttle from '../../shared/utils/throttle'
 
 		eventLog( eventAction ) {
 			if (window.ga) {
-				window.ga('send', 'event', 'List', eventAction, location.pathname )
+				window.ga('send', 'event', 'Audio-Player', eventAction, location.pathname )
 			}
 		}
 	}
