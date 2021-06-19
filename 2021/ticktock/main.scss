@@ -1,42 +1,71 @@
-/* Color Palette */
+.article--classic {
+	/* Color Palette */
 
-html,
-body {
-	// --body: black;
-	// color: white;
 	--body: #111;
 	color: #EEE;
-}
 
-a,
-a:visited {
-	color: white;
-}
-
-/* Article Header */
-
-.post-header {
-	height: 100vh;
-
-	&__image {
-		display: none;
+	a,
+	a:visited {
+		color: #EEE;
 	}
 
-	&__text {
-		color: white;
-		
-		&__section {
+	.sharing-btns svg {
+		fill: #EEE;
+	}
+
+	/* Masthead */
+
+	.masthead {
+		--mast: white;
+		--bright: white;
+
+		&-content {
+			justify-content: space-between;
+		}
+
+		&-branding {
+			position: relative;
+			width: auto;
+
+			&__tagline {
+				display: none;
+			}
+		}
+
+		&-navigation {
+			&__search,
+			&__open {
+				top: 0;
+			}
+		}
+	}
+
+	/* Article Header */
+
+	.post-header {
+		height: 100vh;
+
+		&__image {
 			display: none;
 		}
 
-		h1 {
-			font-size: 7rem;
-			text-align: left;
-			font-weight: 700;
-			text-shadow: -3px -3px 0px #5fc9af, 3px 3px 0px #d231a0;
+		&__text {
+			color: white;
+
+			&__section {
+				display: none;
+			}
+
+			&__title {
+				font-size: 7rem;
+				text-align: left;
+				font-weight: 700;
+				text-shadow: -3px -3px 0px #5fc9af, 3px 3px 0px #d231a0;
+			}
 		}
 	}
 }
+
 
 /* Video Header */
 
