@@ -1,6 +1,7 @@
 import ElastiStack from '../../vendor/elastistack/elastistack.row';
 import Templates from './template'
 import social from '../../shared/social'
+import shuffle from  '../../shared/utils/shuffle'
 
 import '../../shared/utils/template'
 
@@ -17,7 +18,7 @@ import '../../shared/utils/template'
       this.adjustRecirc()
 
       this.socialBtns = social
-      this.palettes = this.shuffle(['palette-10', 'palette-20', 'palette-30', 'palette-40', 'palette-50', 'palette-60', 'palette-70'])
+      this.palettes = shuffle(['palette-10', 'palette-20', 'palette-30', 'palette-40', 'palette-50', 'palette-60', 'palette-70'])
       this.currentIdx = 0
 
       this.loadScripts()
@@ -79,7 +80,7 @@ import '../../shared/utils/template'
           delete window._items[theSlug]
 
           const restOfStats = Object.keys(window._items).map(key => { return window._items[key] });
-          stats = stats.concat(this.shuffle(restOfStats))
+          stats = stats.concat(shuffle(restOfStats))
         }
       }
       stats = this.tidyStats(stats)
@@ -285,7 +286,7 @@ import '../../shared/utils/template'
     // render initial markup for related section - called only on first load
     relatedHTML() {
       const relatedStats = this.getRelatedForCard()
-      const palettes = this.shuffle(this.palettes)
+      const palettes = shuffle(this.palettes)
       const relatedData = {
         selectedTag: this.tag,
         tags: this.tags,
@@ -303,7 +304,7 @@ import '../../shared/utils/template'
         if (!dropdownEvt) this.relatedSection.classList.remove('sotd-tagged--empty')
 
         const relatedStats = dropdownEvt ? this.getRelatedForTag() : this.getRelatedForCard()
-        const palettes = this.shuffle(this.palettes)
+        const palettes = shuffle(this.palettes)
 
         relatedStats.forEach((c, i) => {
           const statData = this.relatedStatData(c, palettes[i])
@@ -346,7 +347,7 @@ import '../../shared/utils/template'
 
       // provide fallback 'none found' message if there are no related stats for the tag
       if (related.length) {
-        related = this.shuffle(related).slice(0,5)
+        related = shuffle(related).slice(0,5)
       } else {
         related = [{
           statistic: '0',
@@ -378,16 +379,6 @@ import '../../shared/utils/template'
     },
 
     /********************************************************** utilities **********************************************************/
-    shuffle(array) {
-      for (let i = array.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * i)
-        const temp = array[i]
-        array[i] = array[j]
-        array[j] = temp
-      }
-      return array
-    },
-
     randomNumber(min, max) {
       return Math.random() * (max - min) + min
     },
