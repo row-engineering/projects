@@ -1,3 +1,5 @@
+@import '../../symlinked-styles/production/variables';
+
 .article--classic {
 	/* Color Palette */
 
@@ -57,42 +59,75 @@
 			}
 
 			&__title {
-				font-size: 7rem;
+				font-size: 5.5rem;
 				text-align: left;
 				font-weight: 700;
-				text-shadow: -3px -3px 0px #5fc9af, 3px 3px 0px #d231a0;
+				text-shadow: -3px -3px 0px $bright-30, 3px 3px 0px $bright-50;
+			}
+		}
+
+		@media (min-width: $tablet) {
+			&__text__title {
+				font-size: 7rem;
 			}
 		}
 	}
 }
 
 
+/* All Videos */
+
+.parallax-header__video,
+.embed--video {
+	position: relative;
+	border-radius: 10px;
+	overflow: hidden;
+	z-index: 10;
+
+	video {
+		width: 100%;
+	}
+}
+
 /* Video Header */
 
-#tiktok-header {
+.video-header {
+	position: relative;
+	width: 100vw;
+	height: 0;
+	padding-bottom: 56.25%;
+
+	iframe {
+		position: absolute;
+	}
+
+	@media (min-width: $tablet) {
+		display: none;
+	}
+}
+
+/* Parallax Header */
+
+.parallax-header {
 	position: absolute;
 	top: 65vh;
 	display: grid;
 	grid-template-columns: repeat(24, 1fr);
 	grid-row-gap: 100px;
 	height: 100vh;
-	width: 100vw;
+	width: calc(100vw - 40px);
 	margin: 0 20px;
 	z-index: 1;
 
-	.rellax {
-		position: relative;
+	&__video {
 		width: 100%;
 		height: 0;
 		padding-bottom: 177.78%;
-		border-radius: 10px;
-		overflow: hidden;
 
 		video {
 			position: absolute;
 			top: 0;
 			left: 0;
-			width: 100%;
 		}
 
 		&:nth-child(1) {
@@ -129,6 +164,35 @@
 			grid-column: 18 / span 6;
 			top: 20%;
 		}
+	}
+
+	@media (max-width: 767px) {
+		display: none;
+	}
+}
+
+/* Parallax Rails */
+
+#most-popular-article {
+	@media (min-width: $desktop) {
+		display: none !important;
+	}
+}
+
+.embed--video.rellax {
+	width: 220px;
+	margin: 0 20px;
+
+	&:nth-of-type(odd) {
+		float: right;
+	}
+	&:nth-of-type(even) {
+		float: left;
+	}
+
+	@media (min-width: 1140px) {
+		width: calc((100vw - 600px) / 2 - 60px);
+    max-width: 300px;
 	}
 }
 
