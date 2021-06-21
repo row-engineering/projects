@@ -86,7 +86,7 @@ Templates.newsletterSignup = `
 			<div class="hp-nl__copy">
 				<h2 class="hp-nl__headline">(Rest of) World in your inbox</h2>
 				<p class="hp-nl__dek">Be the first to read our latest stories, analysis, and trend-spotting on tech from every corner on earth. Sign up for our weekly newsletter today.</p>
-				<form class="newsletter-form form form--short  newsletter-form--confetti" action="https://gmail.us20.list-manage.com/subscribe/post?u=c76200c89df50977d8e39d720&amp;id=b91e039431" method="post">
+				<form class="newsletter-form form form--short  newsletter-form--confetti" action="https://gmail.us20.list-manage.com/subscribe/post?u=c76200c89df50977d8e39d720&amp;id=b91e039431" method="post" data-location="One Year at RoW">
 					<div class="newsletter-form__field form__field form__field--email">
 						<label for="email-hp">Email</label>
 						<input id="email-hp" name="email-hp" type="email" autocomplete="email" required="" onblur="if(this.value==''){this.style.background='transparent';}" onfocus="this.style.background='var(--body, white)'">

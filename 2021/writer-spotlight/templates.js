@@ -20,7 +20,7 @@ Templates.landingPage = `
       </div>
       <div class="landing-footer__newsletter">
         <% template(Templates.metaHeader, {text: 'Get the Newsletter'}) %>
-        <form class="landing-footer__newsletter-form newsletter-form form form--short">
+        <form class="landing-footer__newsletter-form newsletter-form form form--short" data-location="Writer Spotlights">
           <div class="landing-footer__newsletter-form__field form__field form__field--name">
             <label for="name">Name</label>
             <input id="name" name="name" type="text" onblur="if(this.value==''){this.style.background='transparent';}" onfocus="this.style.background='var(--body, white)'">
