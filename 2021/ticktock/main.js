@@ -8,36 +8,12 @@ TODO
 
 */
 
+import config from './config'
+
 import shuffle from  '../../shared/utils/shuffle'
 import throttle from  '../../shared/utils/throttle'
 
 const TickTock = {
-
-	config: {
-		'base' : '/wp-content/uploads/2021/06/',
-		'videos': {
-			'header': [
-				'aloe1-edit.mp4',
-				'basketball-edit.mp4',
-				'dollshair-edit.mp4',
-				'gloves2-edit.mp4',
-				'jeans1-edit.mp4',
-				'lighters-edit.mp4',
-				'mickeymouse-edit.mp4',
-				'tissues-edit.mp4',
-				'wig-edit.mp4',
-			],
-			'inline': [
-				'gloves.mp4',
-				'daipers.mp4',
-				'stuffedanimal.mp4',
-			]
-		},
-		'speed': {
-			'min': 16,
-			'max': 24,
-		}
-	},
 
 	init() {
 		this.isMobile = !window.matchMedia('(min-width: 768px)').matches
@@ -52,7 +28,8 @@ const TickTock = {
 	},
 
 	run() {
-		// this.convertHeadline()
+		this.articleHeader = document.querySelector('header.post-header') || false
+		if (!this.articleHeader) return
 
 		if (this.isMobile) {
 			this.experienceForMobile()
@@ -62,32 +39,37 @@ const TickTock = {
 	},
 
 	experienceForMobile() {
-		console.log('Mobile experience');
+		this.insertVideoHeader()
+	},
+
+	insertVideoHeader() {
+		const video = `
+			<div id="tiktok-header" class="video-header">
+				<iframe id="russia-innopolis-video" width="100%" height="100%" frameborder="0" src="https://player.vimeo.com/video/522575770?autoplay=1&amp;loop=1&amp;autopause=0&amp;background=1"></iframe>
+			</div>
+		`
+		this.articleHeader.insertAdjacentHTML('afterbegin', video)
 	},
 
 	experienceForDesktop() {
-		const header = document.querySelector('header.post-header') || false
-		if (!header) return
+		this.insertParallaxHeader()
+		this.initParallaxRails()
+		this.watchHeader()
 
-		this.insertTiktokHeader(header)
-
-		this.playing = true
-		this.tiktokHeader = document.getElementById('tiktok-header')
-		this.headerVideos = this.tiktokHeader.querySelectorAll('.tiktok-header__video video')
-
-		this.watchTiktokHeader()
+		new Rellax('.rellax')
 	},
 
-	insertTiktokHeader(header) {
-		let html = '<div id="tiktok-header" class="tiktok-header">'
+	insertParallaxHeader() {
+		let html = '<div id="tiktok-header" class="parallax-header">'
 
-		const videos = shuffle( this.config.videos.header )
+		const videos = shuffle( config.videos.header )
 		videos.forEach(video => {
-			const id = video.replace('.', '-');
-			const src = this.config.base + video;
+			const path = video.path
+			const id = path.replace('.', '-');
+			const src = config.base + path;
 
 			html += `
-				<div class="tiktok-header__video rellax" data-rellax-speed="${this.getSpeed()}">
+				<div class="parallax-header__video rellax" data-rellax-speed="${video.speed}">
 					<video id="${id}" autoplay disablepictureinpicture muted loop width="250">
 						<source src="${src}" type="video/mp4">
 					</video>
@@ -97,38 +79,51 @@ const TickTock = {
 
 		html += '</div>'
 
-		header.insertAdjacentHTML('afterend', html)
-
-		setTimeout(function(){ new Rellax('.rellax') }, 12)
+		this.articleHeader.insertAdjacentHTML('afterend', html)
 	},
 
-	getSpeed() {
-		const s = this.config.speed
-		return Math.floor(Math.random() * (s.max - s.min + 1)) + s.min
+	initParallaxRails() {
+		if (window.matchMedia('(min-width: 992px)').matches) {
+			const inlineVideos = document.querySelectorAll('.embed--video')
+			inlineVideos.forEach(video => {
+				video.dataset.parallaxSpeed = this.getSpeed()
+				video.classList.add('rellax')
+			})
+		}
 	},
 
-	watchTiktokHeader() {
-		window.addEventListener('scroll', () => throttle(() => this.pauseVideosOOV(), 100))
+	watchHeader() {
+		this.playing = true
+		this.parallaxHeader = document.querySelector('.parallax-header')
+		this.parallaxVideos = this.parallaxHeader.querySelectorAll('.parallax-header__video video')
+
+		window.addEventListener('scroll', () => throttle(() => this.pauseOOV(), 100))
 	},
 
-	pauseVideosOOV() {
-		const rect = this.tiktokHeader.getBoundingClientRect()
+	pauseOOV() {
+		const rect = this.parallaxHeader.getBoundingClientRect()
 		const inView = (rect.top >= 0 && rect.top < window.innerHeight) || (rect.bottom >= 0 && rect.bottom < window.innerHeight)
 		inView ? this.playVideos() : this.pauseVideos()
 	},
 
 	pauseVideos() {
 		if (this.playing) {
-			this.headerVideos.forEach(v => v.pause())
+			this.parallaxVideos.forEach(v => v.pause())
 			this.playing = false
 		}
 	},
 
 	playVideos() {
 		if (!this.playing) {
-			this.headerVideos.forEach(v => v.play())
+			this.parallaxVideos.forEach(v => v.play())
 			this.playing = true
 		}
+	},
+
+	getSpeed() {
+		const min = 17
+		const max = 42
+		return Math.floor(Math.random() * (max - min + 1)) + min
 	},
 
 	loadScript(script, callback) {
