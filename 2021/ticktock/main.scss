@@ -1,5 +1,6 @@
 @import '../../symlinked-styles/production/variables';
 
+/* stylelint-disable declaration-no-important */
 .article--classic {
 	/* Color Palette */
 
@@ -195,4 +196,5 @@
     max-width: 300px;
 	}
 }
+/* stylelint-enable */
 
