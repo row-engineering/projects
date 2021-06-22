@@ -46,7 +46,7 @@ const TickTock = {
 
 	insertVideoHeader() {
 		if (document.querySelector('.video-header')) return
-		
+
 		const video = `
 			<div id="tiktok-header" class="video-header">
 				<iframe id="russia-innopolis-video" width="100%" height="100%" frameborder="0" src="https://player.vimeo.com/video/566205362?autoplay=1&amp;loop=1&amp;autopause=0&amp;background=1"></iframe>
@@ -56,19 +56,42 @@ const TickTock = {
 	},
 
 	experienceForDesktop() {
-		this.insertParallaxHeader()
-		this.initParallaxRails()
+		this.parallaxHeader()
+		this.parallaxRails()
 		this.watchHeader()
 
 		this.rellax = new Rellax('.rellax')
 	},
 
-	insertParallaxHeader() {
+	parallaxHeader() {
 		if (document.querySelector('.parallax-header')) return
 
-		let topPosition = this.getHeaderPosition()
-		let html = `<div id="tiktok-header" class="parallax-header" style="top:${topPosition}">`
+		const headerText = document.querySelector('.post-header__text')
+		const [headerTop, headerBottom] = this.getHeaderPosition(headerText)
 
+		this.stickyHeader(headerText, headerTop)
+		this.insertParallaxHeader(headerBottom)
+	},
+
+	getHeaderPosition(headerText) {
+		let top = '159px'
+		let bottom = '65vw'
+
+		if (headerText) {
+			top = `${window.pageYOffset + headerText.getBoundingClientRect().top}px`
+			bottom = `${window.pageYOffset + headerText.getBoundingClientRect().bottom + 40}px`
+		}
+
+		return [top, bottom]
+	},
+
+	stickyHeader(headerText, pos) {
+		headerText.classList.add('sticky')
+		headerText.style.top = pos
+	},
+
+	insertParallaxHeader(pos) {
+		let html = `<div id="tiktok-header" class="parallax-header" style="top:${pos}">`
 		config.videos.header.forEach(video => {
 			const path = video.path
 			const id = path.replace('.', '-');
@@ -82,22 +105,12 @@ const TickTock = {
 				</div>
 			`
 		})
-
 		html += '</div>'
 
 		this.articleHeader.insertAdjacentHTML('afterend', html)
 	},
 
-	getHeaderPosition() {
-		let top = '65vw'
-		const headerText = document.querySelector('.post-header__text')
-		if (headerText) {
-			top = `${window.pageYOffset + headerText.getBoundingClientRect().bottom + 40}px`
-		}
-		return top
-	},
-
-	initParallaxRails() {
+	parallaxRails() {
 		if (window.matchMedia('(min-width: 992px)').matches) {
 			const inlineVideos = document.querySelectorAll('.embed--video')
 			inlineVideos.forEach(video => {

@@ -182,6 +182,12 @@
 	}
 }
 
+@media (min-width: $desktop) {
+	.post-header__text.sticky {
+		position: sticky;
+	}
+}
+
 /* Parallax Rails */
 
 @media (min-width: $desktop) {
