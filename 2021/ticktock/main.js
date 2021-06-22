@@ -2,7 +2,6 @@
 
 TODO
 
-- Fix parallax glitchiness when you first start scrolling
 - Update file base path to CDN
 - ...Rename this so it doesn't look like a tech pub can't spell TikTok?
 
@@ -48,7 +47,7 @@ const TickTock = {
 		
 		const video = `
 			<div id="tiktok-header" class="video-header">
-				<iframe id="russia-innopolis-video" width="100%" height="100%" frameborder="0" src="https://player.vimeo.com/video/522575770?autoplay=1&amp;loop=1&amp;autopause=0&amp;background=1"></iframe>
+				<iframe id="russia-innopolis-video" width="100%" height="100%" frameborder="0" src="https://player.vimeo.com/video/566205362?autoplay=1&amp;loop=1&amp;autopause=0&amp;background=1"></iframe>
 			</div>
 		`
 		this.articleHeader.insertAdjacentHTML('afterbegin', video)
