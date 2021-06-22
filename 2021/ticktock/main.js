@@ -36,6 +36,8 @@ const TickTock = {
 		} else {
 			this.loadScript( 'rellax/rellax.min.js', this.experienceForDesktop )
 		}
+
+		window.addEventListener('resize', () => throttle(() => this.checkRes(), 300))
 	},
 
 	experienceForMobile() {
@@ -43,6 +45,8 @@ const TickTock = {
 	},
 
 	insertVideoHeader() {
+		if (document.querySelector('.video-header')) return
+		
 		const video = `
 			<div id="tiktok-header" class="video-header">
 				<iframe id="russia-innopolis-video" width="100%" height="100%" frameborder="0" src="https://player.vimeo.com/video/522575770?autoplay=1&amp;loop=1&amp;autopause=0&amp;background=1"></iframe>
@@ -56,10 +60,12 @@ const TickTock = {
 		this.initParallaxRails()
 		this.watchHeader()
 
-		new Rellax('.rellax')
+		this.rellax = new Rellax('.rellax')
 	},
 
 	insertParallaxHeader() {
+		if (document.querySelector('.parallax-header')) return
+
 		let html = '<div id="tiktok-header" class="parallax-header">'
 
 		const videos = shuffle( config.videos.header )
@@ -97,7 +103,7 @@ const TickTock = {
 		this.parallaxHeader = document.querySelector('.parallax-header')
 		this.parallaxVideos = this.parallaxHeader.querySelectorAll('.parallax-header__video video')
 
-		window.addEventListener('scroll', () => throttle(() => this.pauseOOV(), 100))
+		window.addEventListener('scroll', () => throttle(() => this.pauseOOV(), 300))
 	},
 
 	pauseOOV() {
@@ -117,6 +123,17 @@ const TickTock = {
 		if (!this.playing) {
 			this.parallaxVideos.forEach(v => v.play())
 			this.playing = true
+		}
+	},
+
+	checkRes() {
+		if (this.isMobile && window.matchMedia('(min-width: 768px)').matches) {
+			this.isMobile = false
+			this.loadScript( 'rellax/rellax.min.js', this.experienceForDesktop )
+		} else if (!this.isMobile && window.matchMedia('(max-width: 767px)').matches) {
+			if (this.rellax) this.rellax.destroy()
+			this.isMobile = true
+			this.experienceForMobile()
 		}
 	},
 

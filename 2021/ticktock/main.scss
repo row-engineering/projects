@@ -4,7 +4,7 @@
 .article--classic {
 	/* Color Palette */
 
-	--body: #111;
+	--body: black;
 	color: #EEE;
 
 	a,
@@ -174,26 +174,28 @@
 
 /* Parallax Rails */
 
-#most-popular-article {
-	@media (min-width: $desktop) {
+@media (min-width: $desktop) {
+	#most-popular-article {
 		display: none !important;
+	}
+
+	.embed--video.rellax {
+		width: 220px;
+		margin: 0 20px;
+
+		&:nth-of-type(odd) {
+			float: right;
+		}
+		&:nth-of-type(even) {
+			float: left;
+		}
 	}
 }
 
-.embed--video.rellax {
-	width: 220px;
-	margin: 0 20px;
-
-	&:nth-of-type(odd) {
-		float: right;
-	}
-	&:nth-of-type(even) {
-		float: left;
-	}
-
-	@media (min-width: 1140px) {
+@media (min-width: 1140px) {
+	.embed--video.rellax {
 		width: calc((100vw - 600px) / 2 - 60px);
-    max-width: 300px;
+		max-width: 300px;
 	}
 }
 /* stylelint-enable */
