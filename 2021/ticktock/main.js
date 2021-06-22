@@ -2,6 +2,8 @@
 
 TODO
 
+- Desktop improvements
+	- make header text sticky until the byline comes up to meet it
 - Update file base path to CDN
 - ...Rename this so it doesn't look like a tech pub can't spell TikTok?
 
@@ -64,7 +66,8 @@ const TickTock = {
 	insertParallaxHeader() {
 		if (document.querySelector('.parallax-header')) return
 
-		let html = '<div id="tiktok-header" class="parallax-header">'
+		let topPosition = this.getHeaderPosition()
+		let html = `<div id="tiktok-header" class="parallax-header" style="top:${topPosition}">`
 
 		config.videos.header.forEach(video => {
 			const path = video.path
@@ -83,6 +86,15 @@ const TickTock = {
 		html += '</div>'
 
 		this.articleHeader.insertAdjacentHTML('afterend', html)
+	},
+
+	getHeaderPosition() {
+		let top = '65vw'
+		const headerText = document.querySelector('.post-header__text')
+		if (headerText) {
+			top = `${window.pageYOffset + headerText.getBoundingClientRect().bottom + 40}px`
+		}
+		return top
 	},
 
 	initParallaxRails() {
