@@ -10,7 +10,6 @@ TODO
 
 import config from './config'
 
-import shuffle from  '../../shared/utils/shuffle'
 import throttle from  '../../shared/utils/throttle'
 
 const TickTock = {
@@ -68,8 +67,7 @@ const TickTock = {
 
 		let html = '<div id="tiktok-header" class="parallax-header">'
 
-		const videos = shuffle( config.videos.header )
-		videos.forEach(video => {
+		config.videos.header.forEach(video => {
 			const path = video.path
 			const id = path.replace('.', '-');
 			const src = config.base + path;

@@ -12,14 +12,18 @@ const config = {
 			},
 			{
 				path: 'dollshair-edit.mp4',
-				speed: 16,
-			},
-			{
-				path: 'gloves2-edit.mp4',
 				speed: 20,
 			},
 			{
 				path: 'jeans1-edit.mp4',
+				speed: 19,
+			},
+			{
+				path: 'mickeymouse-edit.mp4',
+				speed: 20,
+			},
+			{
+				path: 'gloves2-edit.mp4',
 				speed: 20,
 			},
 			{
@@ -27,16 +31,12 @@ const config = {
 				speed: 23,
 			},
 			{
-				path: 'mickeymouse-edit.mp4',
-				speed: 19,
-			},
-			{
 				path: 'tissues-edit.mp4',
-				speed: 20,
+				speed: 25,
 			},
 			{
 				path: 'wig-edit.mp4',
-				speed: 20,
+				speed: 16,
 			},
 		]
 	}

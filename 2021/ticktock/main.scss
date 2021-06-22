@@ -12,6 +12,10 @@
 		color: #EEE;
 	}
 
+	.progress-bar {
+		background: #EEE;
+	}
+
 	.sharing-btns svg {
 		fill: #EEE;
 	}
@@ -64,6 +68,10 @@
 				text-align: left;
 				font-weight: 700;
 				text-shadow: -3px -3px 0px $bright-30, 3px 3px 0px $bright-50;
+			}
+
+			&__dek {
+				font-family: $moderat;
 			}
 		}
 
@@ -140,30 +148,32 @@
 			top: 40%;
 		}
 		&:nth-child(3) {
-			grid-column: 9 / span 4;
+			grid-column: 9 / span 5;
 		}
 		&:nth-child(4) {
-			grid-column: 15 / span 3;
-			top: 70%;
+			grid-column: 15 / span 4;
+			top: 40%;
 		}
 		&:nth-child(5) {
 			grid-column: 20 / span 4;
 			top: 13%;
 		}
 		&:nth-child(6) {
-			grid-column: 2 / span 4;
-			left: 15%;
+			grid-column: 2 / span 5;
+			top: -20%;
+			left: 5%;
 		}
 		&:nth-child(7) {
-			grid-column: 7 / span 6;
+			grid-column: 8 / span 4;
+			top: 15%;
 		}
 		&:nth-child(8) {
-			grid-column: 14 / span 3;
-			top: 60%;
+			grid-column: 13 / span 4;
+			top: 55%;
 		}
 		&:nth-child(9) {
 			grid-column: 18 / span 6;
-			top: 20%;
+			top: -10%;
 		}
 	}
 
