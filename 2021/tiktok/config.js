@@ -4,39 +4,39 @@ const config = {
 		header: [
 			{
 				path: 'aloe1-edit.mp4',
-				speed: 20,
+				speed: 12,
 			},
 			{
 				path: 'basketball-edit.mp4',
-				speed: 23,
+				speed: 15,
 			},
 			{
 				path: 'dollshair-edit.mp4',
-				speed: 20,
+				speed: 12,
 			},
 			{
 				path: 'jeans1-edit.mp4',
-				speed: 19,
+				speed: 11,
 			},
 			{
 				path: 'mickeymouse-edit.mp4',
-				speed: 20,
+				speed: 12,
 			},
 			{
 				path: 'gloves2-edit.mp4',
-				speed: 20,
+				speed: 12,
 			},
 			{
 				path: 'lighters-edit.mp4',
-				speed: 23,
+				speed: 15,
 			},
 			{
 				path: 'tissues-edit.mp4',
-				speed: 25,
+				speed: 17,
 			},
 			{
 				path: 'wig-edit.mp4',
-				speed: 21,
+				speed: 13,
 			},
 		]
 	}
