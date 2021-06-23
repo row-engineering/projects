@@ -92,8 +92,8 @@ const TickTock = {
 		let html = `<div id="tiktok-header" class="parallax-header" style="top:${pos}">`
 		config.videos.header.forEach(video => {
 			const path = video.path
-			const id = path.replace('.', '-');
-			const src = config.base + path;
+			const id = path.replace('.', '-')
+			const src = `https://149346090.v2.pressablecdn.com/${config.base}/${path}`
 
 			html += `
 				<div class="parallax-header__video rellax" data-rellax-speed="${video.speed}">
