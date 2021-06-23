@@ -70,6 +70,7 @@
 
 	.post-header {
 		min-height: 100vh;
+		max-height: 900px;
 
 		&__image {
 			display: none;
@@ -140,6 +141,8 @@
 	grid-row-gap: 100px;
 	height: 100vh;
 	width: calc(100vw - 40px);
+	max-height: 900px;
+	max-width: 1440px;
 	margin: 0 20px;
 	z-index: 1;
 
@@ -168,7 +171,7 @@
 		}
 		&:nth-child(4) {
 			grid-column: 15 / span 4;
-			top: 40%;
+			top: 30%;
 		}
 		&:nth-child(5) {
 			grid-column: 20 / span 4;
@@ -176,7 +179,7 @@
 		}
 		&:nth-child(6) {
 			grid-column: 2 / span 5;
-			top: -20%;
+			top: -13%;
 			left: 5%;
 		}
 		&:nth-child(7) {
@@ -189,7 +192,7 @@
 		}
 		&:nth-child(9) {
 			grid-column: 18 / span 6;
-			top: -10%;
+			top: -7%;
 		}
 	}
 
