@@ -147,6 +147,7 @@
 	max-width: 1440px;
 	margin: 0 20px;
 	z-index: 1;
+	pointer-events: none;
 
 	&__video {
 		width: 100%;
