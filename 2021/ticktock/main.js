@@ -2,8 +2,6 @@
 
 TODO
 
-- Desktop improvements
-	- make header text sticky until the byline comes up to meet it
 - Update file base path to CDN
 - ...Rename this so it doesn't look like a tech pub can't spell TikTok?
 
@@ -112,7 +110,7 @@ const TickTock = {
 
 	initParallaxRails() {
 		if (window.matchMedia('(min-width: 992px)').matches) {
-			const inlineVideos = document.querySelectorAll('.embed--video')
+			const inlineVideos = document.querySelectorAll('.video-candy')
 			inlineVideos.forEach(video => {
 				video.dataset.parallaxSpeed = this.getSpeed()
 				video.classList.add('rellax')

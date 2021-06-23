@@ -106,7 +106,7 @@
 /* All Videos */
 
 .parallax-header__video,
-.embed--video {
+.video-candy {
 	position: relative;
 	border-radius: 10px;
 	overflow: hidden;
@@ -201,11 +201,19 @@
 	}
 }
 
-@media (min-width: $desktop) {
+@media (min-width: $tablet) {
 	.post-header__text.sticky {
 		position: sticky;
+		// max-width: $content-width;
+		// margin: 0 auto;
 	}
 }
+
+// @media (min-width: $desktop) and (max-width: 1140px) {
+// 	.post-header__text.sticky {
+// 		max-width: $content-width--min-margin;
+// 	}
+// }
 
 /* Parallax Rails */
 
@@ -214,9 +222,18 @@
 		display: none !important;
 	}
 
-	.embed--video.rellax {
+	.video-candy.image--float.rellax {
 		width: 220px;
 		margin: 0 20px;
+
+		.image__container {
+			width: 100%;
+			margin: 0;
+		}
+
+		figcaption {
+			display: none;
+		}
 
 		&:nth-of-type(odd) {
 			float: right;
@@ -228,7 +245,7 @@
 }
 
 @media (min-width: 1140px) {
-	.embed--video.rellax {
+	.video-candy.image--float.rellax {
 		width: calc((100vw - 600px) / 2 - 60px);
 		max-width: 300px;
 	}
