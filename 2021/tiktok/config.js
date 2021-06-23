@@ -36,7 +36,7 @@ const config = {
 			},
 			{
 				path: 'wig-edit.mp4',
-				speed: 16,
+				speed: 21,
 			},
 		]
 	}
