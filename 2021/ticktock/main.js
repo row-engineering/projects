@@ -56,14 +56,14 @@ const TickTock = {
 	},
 
 	experienceForDesktop() {
-		this.parallaxHeader()
-		this.parallaxRails()
+		this.initParallaxHeader()
+		this.initParallaxRails()
 		this.watchHeader()
 
 		this.rellax = new Rellax('.rellax')
 	},
 
-	parallaxHeader() {
+	initParallaxHeader() {
 		if (document.querySelector('.parallax-header')) return
 
 		const headerText = document.querySelector('.post-header__text')
@@ -110,7 +110,7 @@ const TickTock = {
 		this.articleHeader.insertAdjacentHTML('afterend', html)
 	},
 
-	parallaxRails() {
+	initParallaxRails() {
 		if (window.matchMedia('(min-width: 992px)').matches) {
 			const inlineVideos = document.querySelectorAll('.embed--video')
 			inlineVideos.forEach(video => {

@@ -2,22 +2,41 @@
 
 /* stylelint-disable declaration-no-important */
 .article--classic {
+
 	/* Color Palette */
 
 	--body: black;
-	color: #EEE;
+	--white: #EEE;
+
+	color: var(--white);
 
 	a,
 	a:visited {
-		color: #EEE;
+		color: var(--white);
 	}
 
 	.progress-bar {
-		background: #EEE;
+		background: var(--white);
+	}
+
+	.masthead-navigation__open {
+		.icon-diacritic {
+			fill: var(--white);
+			filter: drop-shadow(-2px -2px 0px $bright-30) drop-shadow(2px 2px 0px $bright-50);
+			transition: fill 150ms ease;
+		}
+
+		&:hover .icon-diacritic {
+			fill: transparent;
+		}
 	}
 
 	.sharing-btns svg {
-		fill: #EEE;
+		fill: var(--white);
+	}
+
+	.post-footer__authors {
+		border-color: var(--white);
 	}
 
 	/* Masthead */
@@ -50,7 +69,7 @@
 	/* Article Header */
 
 	.post-header {
-		height: 100vh;
+		min-height: 100vh;
 
 		&__image {
 			display: none;
