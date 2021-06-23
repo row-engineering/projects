@@ -201,14 +201,6 @@
 @media (min-width: $tablet) {
 	.post-header__text.sticky {
 		position: sticky;
-		max-width: $content-width;
-		margin: 0 auto;
-	}
-}
-
-@media (min-width: $desktop) and (max-width: 1140px) {
-	.post-header__text.sticky {
-		max-width: $content-width--min-margin;
 	}
 }
 
