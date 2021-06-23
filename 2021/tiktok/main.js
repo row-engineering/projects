@@ -11,7 +11,7 @@ import config from './config'
 
 import throttle from  '../../shared/utils/throttle'
 
-const TickTock = {
+const TKTK = {
 
 	init() {
 		this.isMobile = !window.matchMedia('(min-width: 768px)').matches
@@ -173,4 +173,4 @@ const TickTock = {
 		document.body.insertAdjacentElement('beforeend', el)
 	}
 };
-TickTock.init();
+TKTK.init();
