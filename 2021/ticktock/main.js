@@ -110,7 +110,7 @@ const TickTock = {
 
 	initParallaxRails() {
 		if (window.matchMedia('(min-width: 992px)').matches) {
-			const inlineVideos = document.querySelectorAll('.video-candy')
+			const inlineVideos = document.querySelectorAll('.embed--video')
 			inlineVideos.forEach(video => {
 				video.dataset.parallaxSpeed = this.getSpeed()
 				video.classList.add('rellax')

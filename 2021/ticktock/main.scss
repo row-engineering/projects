@@ -106,7 +106,7 @@
 /* All Videos */
 
 .parallax-header__video,
-.video-candy {
+.embed--video {
 	position: relative;
 	border-radius: 10px;
 	overflow: hidden;
@@ -222,18 +222,9 @@
 		display: none !important;
 	}
 
-	.video-candy.image--float.rellax {
+	.embed--video.rellax {
 		width: 220px;
 		margin: 0 20px;
-
-		.image__container {
-			width: 100%;
-			margin: 0;
-		}
-
-		figcaption {
-			display: none;
-		}
 
 		&:nth-of-type(odd) {
 			float: right;
@@ -245,7 +236,7 @@
 }
 
 @media (min-width: 1140px) {
-	.video-candy.image--float.rellax {
+	.embed--video.rellax {
 		width: calc((100vw - 600px) / 2 - 60px);
 		max-width: 300px;
 	}
