@@ -105,7 +105,6 @@
 .parallax-header__video,
 .embed--video {
 	position: relative;
-	border-radius: 10px;
 	overflow: hidden;
 	z-index: 10;
 
@@ -148,6 +147,7 @@
 		width: 100%;
 		height: 0;
 		padding-bottom: 177.78%;
+		border-radius: 10px;
 
 		video {
 			position: absolute;
@@ -214,6 +214,14 @@
 
 /* Parallax Rails */
 
+.embed--video {
+	max-width: 300px;
+
+	video {
+		border-radius: 10px;
+	}
+}
+
 @media (min-width: $desktop) {
 	#most-popular-article {
 		display: none !important;
@@ -222,6 +230,14 @@
 	.embed--video.rellax {
 		width: 220px;
 		margin: 0 20px;
+
+		figcaption {
+			text-align: left;
+
+			a {
+				border: none;
+			}
+		}
 
 		&:nth-of-type(odd) {
 			float: right;
