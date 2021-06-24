@@ -1,5 +1,11 @@
 @import '../../symlinked-styles/production/variables';
 
+@mixin bright-text {
+	font-size: 1.4rem;
+	letter-spacing: 1px;
+	color: var(--bright);
+}
+
 .article {
 	.reading-list__item {
 		margin-top: 40px;
@@ -24,10 +30,8 @@
 				}
 
 				&:nth-child(1) {
-					font-size: 1.4rem;
+					@include bright-text();
 					text-transform: uppercase;
-					letter-spacing: 1px;
-					color: var(--bright);
 				}
 
 				&:nth-child(2) {
@@ -69,10 +73,8 @@
 		.image + p + p + p,
 		p:last-child {
 			a {
-				color: var(--bright);
+				@include bright-text();
 				font-family: $monospace;
-				font-size: 1.8rem;
-				letter-spacing: 1px;
 				border: none;
 			}
 		}
@@ -103,7 +105,11 @@
 				top: 260px;
 
 				> li:nth-child(2) {
-					font-size: 1.8rem;
+					font-size: 1.9rem;
+				}
+
+				> li:nth-child(3) {
+					font-size: 1.6rem;
 				}
 			}
 
@@ -115,6 +121,15 @@
 
 			p {
 				margin-left: 175px;
+			}
+			
+			.image + p {
+				font-size: 1.9rem;
+			}
+
+			.image + p + p,
+			p:nth-last-child(2) {
+				font-size: 1.6rem;
 			}
 		}
 	}
