@@ -72,6 +72,8 @@
 
 		.image + p + p + p,
 		p:last-child {
+			line-height: 1;
+
 			a {
 				@include bright-text();
 				font-family: $monospace;
@@ -122,7 +124,7 @@
 			p {
 				margin-left: 175px;
 			}
-			
+
 			.image + p {
 				font-size: 1.9rem;
 			}
