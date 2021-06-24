@@ -1,0 +1,158 @@
+@import '../../symlinked-styles/production/variables';
+
+.article {
+	.reading-list__item {
+		margin-top: 40px;
+		padding-bottom: 15px;
+		border-bottom: 1px solid $pumice;
+
+		&:last-child {
+			border-bottom: none;
+		}
+
+		> ul {
+			padding: 0;
+			margin-bottom: 20px;
+
+			> li {
+				font-family: $moderat;
+				line-height: 1.15;
+				margin-bottom: 8px;
+
+				&::before {
+					content: none;
+				}
+
+				&:nth-child(1) {
+					font-size: 1.4rem;
+					text-transform: uppercase;
+					letter-spacing: 1px;
+					color: var(--bright);
+				}
+
+				&:nth-child(2) {
+					font-weight: bold;
+					font-size: 2.4rem;
+				}
+
+				&:nth-child(3) {
+					font-size: 1.8rem;
+
+					&::before {
+						content: 'By ';
+						color: black;
+						position: static;
+						margin-right: 4px;
+					}
+				}
+			}
+		}
+
+		.image--inline {
+			float: right;
+			width: 150px;
+			margin: 0 20px 20px;
+		}
+
+		.image + p + p,
+		p:nth-last-child(2) {
+			color: $ash;
+			font-family: $moderat;
+			font-size: 1.8rem;
+
+			a {
+				color: black;
+				border: none;
+			}
+		}
+
+		.image + p + p + p,
+		p:last-child {
+			a {
+				color: var(--bright);
+				font-family: $monospace;
+				font-size: 1.8rem;
+				letter-spacing: 1px;
+				border: none;
+			}
+		}
+	}
+
+	.post-content > hr,
+	span.chapter_break {
+		display: none;
+	}
+
+	#most-popular,
+	.endmark__background {
+		display: none;
+	}
+
+	@media (min-width: $tablet) {
+		.reading-list__item {
+			position: relative;
+
+			ul,
+			.image--inline {
+				position: absolute;
+				left: 0;
+			}
+
+			ul {
+				width: 150px;
+				top: 260px;
+
+				> li:nth-child(2) {
+					font-size: 1.8rem;
+				}
+			}
+
+			.image--inline {
+				float: none;
+				top: 0;
+				margin: 0;
+			}
+
+			p {
+				margin-left: 175px;
+			}
+		}
+	}
+
+	@media (min-width: $xlarge) {
+		.post-content {
+			display: flex;
+			flex-wrap: wrap;
+			margin-left: 270px;
+			margin-right: 20px;
+		}
+
+		.reading-list__item {
+			flex-basis: 50%;
+
+			&:nth-child(odd) {
+				padding-right: 30px;
+
+				&::after {
+					content: '';
+					display: block;
+					position: absolute;
+					top: 0;
+					right: 0;
+					height: calc(100% - 40px);
+					border-left: 1px solid $pumice;
+				}
+			}
+
+			&:nth-child(even) {
+				padding-left: 30px;
+
+				ul,
+				.image--inline {
+					position: absolute;
+					left: 30px;
+				}
+			}
+		}
+	}
+}
