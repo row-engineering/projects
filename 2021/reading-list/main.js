@@ -2,6 +2,7 @@
 	const ReadingList = {
 		init() {
 			this.groupContent()
+			this.positionBookInfo()
 		},
 
 		groupContent() {
@@ -30,6 +31,28 @@
 
 			// move the first element into the container
 			container.insertAdjacentElement('afterbegin', startEl)
+		},
+
+		positionBookInfo() {
+			const items = document.querySelectorAll('.reading-list__item')
+			items.forEach(item => {
+				const cover = item.querySelector('.image img')
+				const bookInfo = item.querySelector('ul')
+				if (bookInfo) {
+					let top = 0
+					if (cover) {
+						if (cover.complete) {
+							top = cover.clientHeight + 20
+						} else {
+							cover.addEventListener('load', () => {
+								top = cover.clientHeight + 20
+								bookInfo.style.top = `${top}px`
+							})
+						}
+					}
+					bookInfo.style.top = `${top}px`
+				}
+			})
 		}
 	}
 

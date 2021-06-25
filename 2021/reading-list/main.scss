@@ -35,13 +35,6 @@
 
 				&:nth-child(3) {
 					font-size: 1.8rem;
-
-					&::before {
-						content: 'By ';
-						color: black;
-						position: static;
-						margin-right: 4px;
-					}
 				}
 			}
 		}
