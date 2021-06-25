@@ -182,6 +182,10 @@
 					left: 30px;
 				}
 			}
+
+			&:nth-last-child(2) {
+				border-bottom: none;
+			}
 		}
 	}
 }
