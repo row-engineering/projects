@@ -143,6 +143,15 @@
 	}
 
 	@media (min-width: $xlarge) {
+		.masthead-navigation__open .icon-diacritic {
+			fill: var(--bright);
+			transition: fill 150ms ease;
+
+			&:hover {
+				fill: transparent;
+			}
+		}
+
 		.post-subheader {
 			width: calc((100vw - 290px) / 2);
 			margin-left: 450px;
