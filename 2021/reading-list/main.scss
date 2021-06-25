@@ -1,11 +1,5 @@
 @import '../../symlinked-styles/production/variables';
 
-@mixin bright-text {
-	font-size: 1.4rem;
-	letter-spacing: 1px;
-	color: var(--bright);
-}
-
 .article {
 	.reading-list__item {
 		margin-top: 40px;
@@ -22,7 +16,7 @@
 
 			> li {
 				font-family: $moderat;
-				line-height: 1.15;
+				line-height: 1.25;
 				margin-bottom: 8px;
 
 				&::before {
@@ -30,7 +24,9 @@
 				}
 
 				&:nth-child(1) {
-					@include bright-text();
+					font-size: 1.4rem;
+					letter-spacing: 1px;
+					color: var(--bright);
 					text-transform: uppercase;
 				}
 
@@ -67,6 +63,10 @@
 			a {
 				color: black;
 				border: none;
+
+				&:hover {
+					border-bottom: $default-border;
+				}
 			}
 		}
 
@@ -75,9 +75,15 @@
 			line-height: 1;
 
 			a {
-				@include bright-text();
+				color: $ash;
 				font-family: $monospace;
+				font-size: 1.4rem;
+				letter-spacing: 1px;
 				border: none;
+
+				&:hover {
+					border-bottom: $default-border;
+				}
 			}
 		}
 	}
@@ -137,6 +143,11 @@
 	}
 
 	@media (min-width: $xlarge) {
+		.post-subheader {
+			width: calc((100vw - 290px) / 2);
+			margin-left: 450px;
+		}
+
 		.post-content {
 			display: flex;
 			flex-wrap: wrap;
