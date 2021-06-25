@@ -4,7 +4,7 @@
 	.reading-list__item {
 		margin-top: 40px;
 		padding-bottom: 15px;
-		border-bottom: 1px solid $pumice;
+		border-bottom: 2px solid var(--bright);
 
 		&:last-child {
 			border-bottom: none;
@@ -24,10 +24,8 @@
 				}
 
 				&:nth-child(1) {
-					font-size: 1.4rem;
-					letter-spacing: 1px;
-					color: var(--bright);
-					text-transform: uppercase;
+					font-size: 2.4rem;
+					letter-spacing: 3px;
 				}
 
 				&:nth-child(2) {
@@ -178,7 +176,7 @@
 					top: 0;
 					right: 0;
 					height: calc(100% - 40px);
-					border-left: 1px solid $pumice;
+					border-left: 2px solid var(--bright);
 				}
 			}
 
