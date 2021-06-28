@@ -189,5 +189,18 @@
 				margin-left: 0;
 			}
 		}
+
+		.post-footer {
+			margin-top: 10em;
+			margin-left: 270px;
+
+			&__contributors {
+				border-top: none;
+			}
+		}
+
+		.post-recirc {
+			border-top-color: $basalt;
+		}
 	}
 }
