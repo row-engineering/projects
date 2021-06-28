@@ -6,7 +6,7 @@
 		padding-bottom: 15px;
 		border-bottom: 2px solid var(--bright);
 
-		&:last-child {
+		&:last-of-type {
 			border-bottom: none;
 		}
 
@@ -46,7 +46,7 @@
 		}
 
 		.image + p + p,
-		p:nth-last-child(2) {
+		p:nth-last-of-type(2) {
 			color: $ash;
 			font-family: $moderat;
 			font-size: 1.8rem;
@@ -62,7 +62,7 @@
 		}
 
 		.image + p + p + p,
-		p:last-child {
+		p:last-of-type {
 			line-height: 1;
 
 			a {
@@ -85,7 +85,8 @@
 	}
 
 	#most-popular,
-	.endmark__background {
+	.endmark__background,
+	.post-footer__authors {
 		display: none;
 	}
 
@@ -127,7 +128,7 @@
 			}
 
 			.image + p + p,
-			p:nth-last-child(2) {
+			p:nth-last-of-type(2) {
 				font-size: 1.6rem;
 			}
 		}
@@ -184,8 +185,8 @@
 				}
 			}
 
-			&:nth-last-child(2) {
-				border-bottom: none;
+			&:last-of-type {
+				margin-left: 0;
 			}
 		}
 	}
