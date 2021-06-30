@@ -18,7 +18,7 @@
 
 			// move content into group
 			let nextEl = startEl.nextElementSibling
-			while (nextEl && !nextEl.classList.contains('chapter_break')) {
+			while (nextEl && (!nextEl.classList.contains('chapter_break') && nextEl.tagName.toLowerCase() !== 'hr')) {
 				const next = nextEl.nextElementSibling
 				container.insertAdjacentElement('beforeend', nextEl)
 				nextEl = next
