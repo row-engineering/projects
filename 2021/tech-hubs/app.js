@@ -13,7 +13,7 @@
 			var html = [
 				'<div id="dynamic-load">',
 					'<button ',
-						'data-path="/2021/lets-load-this-one/" ',
+						'data-path="/2020/faladdin-ai-app-coffee-fortune/" ',
 						'style="border: 1px solid red; padding: 4px 21px; margin: 5px; border-radius: 9px;">',
 						'Load',
 					'</button>',
