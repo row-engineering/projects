@@ -1,1 +1,150 @@
 @import '../tech-hubs--article/main';
+
+.tech-hubs {
+
+	/* Article Overrides */
+
+	.masthead {
+		visibility: hidden;
+	}
+
+	&:not(.mast-ahoy) {
+		.masthead {
+			--bright: white;
+
+			position: absolute;
+			background: transparent;
+		}
+	}
+
+	.endmark .endmark__background {
+		display: none;
+	}
+
+	/* Header */
+
+	.post-header {
+		background: #6FA1F7;
+
+		&__image {
+			margin-top: var(--header-height-2);
+			height: calc(100% - var(--header-height-2));
+
+			.image__container {
+				padding-bottom: calc((var(--vh, 1vh) * 100) - var(--header-height-2));
+			}
+		}
+	}
+
+	.post-header__text,
+	.post-image-credit,
+	.post-subheader {
+		&::before {
+			content: none;
+		}
+	}
+
+	/* Hubs */
+
+	.tech-hubs__hub {
+		&-btn {
+			display: block;
+			position: relative;
+			width: 100%;
+			margin-bottom: 50px;
+			border: none;
+			cursor: pointer;
+		}
+
+		&-wrapper {
+			position: relative;
+			width: 100%;
+			height: 0;
+			padding-bottom: 56.25%;
+			border-radius: 30px;
+			border: $default-border;
+			overflow: hidden;
+		}
+
+		&-text {
+			position: absolute;
+			top: 50%;
+			transform: translateY(-50%);
+			width: 100%;
+			z-index: 1;
+		}
+
+		&-city,
+		&-tagline {
+			width: 100%;
+			color: white;
+			text-align: center;
+			text-transform: uppercase;
+		}
+
+		&-city {
+			font-size: 3rem;
+			letter-spacing: 10px;
+		}
+
+		&-tagline {
+			font-size: 1.6rem;
+			margin-top: 30px;
+		}
+
+		&-image {
+			position: absolute;
+
+			&,
+			.image__container,
+			.image__wrapper,
+			img {
+				height: 100%;
+				width: 100%;
+			}
+
+			img {
+				object-fit: cover;
+			}
+		}
+
+		&-expand {
+			color: white;
+			font-family: $monospace;
+			font-size: 1.6rem;
+			line-height: 1;
+			text-transform: uppercase;
+			position: absolute;
+			bottom: -20px;
+			left: 50%;
+			transform: translateX(-50%);
+			background: var(--bright);
+			padding: 12px 40px 12px 20px;
+
+			&::after {
+				display: block;
+				content: '\2193';
+				position: absolute;
+				top: 12px;
+				right: 17px;
+			}
+		}
+
+		&-content {
+			max-height: 0;
+			overflow: hidden;
+			transition: max-height 300ms ease-out;
+
+			.post-content {
+				margin-top: 0;
+			}
+		}
+
+		&.expanded {
+			.tech-hubs__hub-content {
+				max-height: 6000px;
+				transition: max-height 500ms ease-in;
+			}
+		}
+	}
+}

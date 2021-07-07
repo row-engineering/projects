@@ -1,9 +1,9 @@
 @import '../../symlinked-styles/production/variables';
 
-
-/* Article Overrides */
-
-.page--article {
+.tech-hubs {
+	
+	/* Article Overrides */
+	
 	&.show-progress .progress-bar {
 		display: none;
 	}
@@ -27,11 +27,9 @@
 			transition: top 0s ease;
 		}
 	}
-}
-	
-/* Nav & Explainer */
 
-.tech-hubs {
+	/* Nav & Explainer */
+
 	&__nav {
 		position: fixed;
 		top: -60px;
@@ -48,7 +46,6 @@
 		ul {
 			display: flex;
 			flex-wrap: nowrap;
-			justify-content: space-evenly;
 			overflow-x: scroll;
 		}
 
@@ -144,6 +141,12 @@
 				margin: 12px;
 				height: calc(90% - 15px);
 			}
+		}
+	}
+
+	@media (min-width: $tablet) {
+		&__nav ul {
+			justify-content: space-evenly;
 		}
 	}
 

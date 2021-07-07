@@ -32,6 +32,8 @@
 		},
 
 		init() {
+			document.body.classList.add('tech-hubs')
+	
 			this.addNavigation()
 			this.addSeriesExplainer()
 		},
