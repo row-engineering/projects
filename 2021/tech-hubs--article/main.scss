@@ -28,7 +28,7 @@
 		}
 	}
 
-	/* Nav & Explainer */
+	/* Nav */
 
 	&__nav {
 		position: fixed;
@@ -55,21 +55,25 @@
 			line-height: 5rem;
 			white-space: nowrap;
 			padding: 0 20px;
+			border: none;
+			cursor: pointer;
 
 			&--landing {
 				font-weight: bold;
 			}
 
-			&.selected a {
+			&:hover {
+				color: var(--bright);
+			}
+
+			&.selected {
 				color: var(--bright);
 				pointer-events: none;
 			}
-
-			a {
-				border: none;
-			}
 		}
 	}
+
+	/* Explainer */
 
 	&__explainer {
 		.post-subheader & {

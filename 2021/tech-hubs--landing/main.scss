@@ -1,5 +1,9 @@
 @import '../tech-hubs--article/main';
 
+html {
+	scroll-behavior: smooth;
+}
+
 .tech-hubs {
 
 	/* Article Overrides */

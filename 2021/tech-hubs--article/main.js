@@ -41,15 +41,16 @@
 		addNavigation() {
 			const postContainer = document.querySelector('.post-container')
 			if (postContainer) {
-				let navHTML = '<nav class="tech-hubs__nav"><ul>'
-				navHTML += `
-					<li class="tech-hubs__nav-item tech-hubs__nav-item--landing mono"><a href="/2021/global-tech-hubs/">Tech Hubs</a></li>
+				let navHTML = `
+					<nav class="tech-hubs__nav">
+						<ul>
+							<li><a class="tech-hubs__nav-item tech-hubs__nav-item--landing mono" href="/2021/global-tech-hubs/">Tech Hubs</a></li>
 				`
 				this.config.seriesArticles.forEach(article => {
 					const link = `/2021/${article.link}/`
 					const selectedClass = location.pathname === link ? 'selected' : ''
 					
-					navHTML += `<li class="tech-hubs__nav-item ${selectedClass} mono"><a href="${link}">${article.city}</a></li>`
+					navHTML += `<li><a class="tech-hubs__nav-item ${selectedClass} mono" href="${link}">${article.city}</a></li>`
 				})
 				navHTML += '</ul></nav>'
 

@@ -1,40 +1,13 @@
 (function() {
-
 	const TechHubs = {
-		config: {
-			seriesArticles: [
-				{
-					city: 'Lagos',
-					link: 'tech-hubs-lagos'
-				},
-				{
-					city: 'Recife',
-					link: 'tech-hubs-recife'
-				},
-				{
-					city: 'Bengaluru',
-					link: 'tech-hubs-bengaluru'
-				},
-				{
-					city: 'Shenzen',
-					link: 'tech-hubs-shenzen'
-				},
-				{
-					city: 'Tel Aviv',
-					link: 'tech-hubs-tel-aviv'
-				},
-				{
-					city: 'Medellín',
-					link: 'tech-hubs-medellin'
-				}
-			]
-		},
-
 		init() {
 			document.body.classList.add('tech-hubs')
 
 			this.switchMasthead()
 			this.groupHubs()
+
+			this.hubs = document.querySelectorAll('.tech-hubs__hub')
+
 			this.addNavigation()
 			this.expandListeners()
 		},
@@ -46,18 +19,17 @@
 		},
 
 		groupHubs() {
-			const hubs = document.querySelectorAll('.post-content > h3')
-			hubs.forEach((hub, idx) => {
-				const city = hub
-				const tagline = hub.nextElementSibling
+			const cities = document.querySelectorAll('.post-content > h3')
+			cities.forEach(city => {
+				const tagline = city.nextElementSibling
 				const image = tagline.nextElementSibling
 				const link = city.querySelector('a')
 
 				if (this.formattingPasses(city, tagline, image, link)) {
 					const positionMarker = city.previousElementSibling
 					const markup = `
-						<div class="tech-hubs__hub" data-idx="${idx}">
-							<button class="tech-hubs__hub-btn" data-path="${link.href}" data-idx="${idx}">
+						<div class="tech-hubs__hub" data-city="${city.innerText}" data-path="${link.href}">
+							<button class="tech-hubs__hub-btn">
 								<div class="tech-hubs__hub-wrapper">
 									<div class="tech-hubs__hub-text">
 										<h3 class="tech-hubs__hub-city">${city.innerText}</h3>
@@ -76,7 +48,7 @@
 					tagline.parentElement.removeChild(tagline)
 
 					// move the image rather than recreating it, so we don't have to redo the lazy-loading
-					const wrapper = document.querySelector(`.tech-hubs__hub[data-idx="${idx}"] .tech-hubs__hub-wrapper`)
+					const wrapper = document.querySelector(`.tech-hubs__hub[data-city="${city.innerText}"] .tech-hubs__hub-wrapper`)
 					image.classList.add('tech-hubs__hub-image')
 					wrapper.insertAdjacentElement('beforeend', image)
 				}
@@ -94,9 +66,8 @@
 			const postContainer = document.querySelector('.post-container')
 			if (postContainer) {
 				let navHTML = '<nav class="tech-hubs__nav"><ul>'
-				this.config.seriesArticles.forEach(article => {
-					const link = `/2021/${article.link}/`
-					navHTML += `<li class="tech-hubs__nav-item mono"><a href="${link}">${article.city}</a></li>`
+				this.hubs.forEach(hub => {
+					navHTML += `<li><button class="tech-hubs__nav-item mono" data-city="${hub.dataset.city}">${hub.dataset.city}</button></li>`
 				})
 				navHTML += '</ul></nav>'
 
@@ -105,14 +76,25 @@
 		},
 
 		expandListeners() {
+			this.navBtns = document.querySelectorAll('.tech-hubs__nav-item')
+			this.navBtns.forEach(btn => btn.addEventListener('click', (e) => this.goToHub(e.currentTarget)))
+
 			const hubBtns = document.querySelectorAll('.tech-hubs__hub-btn')
-			hubBtns.forEach(btn => btn.addEventListener('click', (e) => this.toggleHub(e.currentTarget)))
+			hubBtns.forEach(btn => btn.addEventListener('click', (e) => this.toggleHub(e.currentTarget.parentElement)))
 		},
 
-		toggleHub(btn) {
-			const hub = btn.parentElement
+		goToHub(navBtn) {
+			const city = navBtn.dataset.city
+			const hub = document.querySelector(`.tech-hubs__hub[data-city="${city}"]`)
+			if (hub) {
+				this.toggleHub(hub, false)
+				this.scrollToHub(hub)
+			}
+		},
+
+		toggleHub(hub, potentialCollapse = true) {
 			// if expanded, then collapse
-			if (hub.classList.contains('expanded')) {
+			if (hub.classList.contains('expanded') && potentialCollapse) {
 				hub.classList.remove('expanded')
 			} else {
 				// if already loaded, then simply expand
@@ -120,34 +102,39 @@
 					hub.classList.add('expanded')
 				} else {
 					// if not yet loaded, first fetch article, then expand
-					this.openHub(btn)
+					this.openHub(hub)
 				}
 			}
 		},
 
-		openHub(btn) {
-			const idx = btn.dataset.idx
-			const path = btn.dataset.path
+		openHub(hub) {
+			const city = hub.dataset.city
+			const path = hub.dataset.path
 
 			if (path) {
-				this.loadArticle(path, idx)
+				this.loadArticle(path, city)
 			}
 		},
 
-		loadArticle(url, idx) {
+		scrollToHub(hub) {
+			const yOffset = hub.getBoundingClientRect().top + scrollY - 75 // adjust for sticky nav
+			scrollTo(0, yOffset)
+		},
+
+		loadArticle(url, city) {
 			const req = new XMLHttpRequest()
-			req.addEventListener('load', () => this.processArticle(req, idx))
+			req.addEventListener('load', () => this.processArticle(req, city))
 			req.open('GET', url)
 			req.send()
 		},
 
-		processArticle(req, idx) {
+		processArticle(req, city) {
 			const div = document.createElement('div')
 			div.innerHTML = req.responseText
 
 			const content = div.querySelector('.post-content')
 			if (content) {
-				const targetEl = document.querySelector(`.tech-hubs__hub[data-idx="${idx}"] .tech-hubs__hub-content`)
+				const targetEl = document.querySelector(`.tech-hubs__hub[data-city="${city}"] .tech-hubs__hub-content`)
 				if (targetEl) {
 					targetEl.appendChild(content)
 					LazyLoad.observe()
