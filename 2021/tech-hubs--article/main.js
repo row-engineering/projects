@@ -1,0 +1,91 @@
+(function() {
+
+	const TechHubs = {
+		config: {
+			// TO DO: update with actual slugs
+			seriesArticles: [
+				{
+					city: 'Lagos',
+					link: 'tech-hubs-lagos'
+				},
+				{
+					city: 'Recife',
+					link: 'tech-hubs-recife'
+				},
+				{
+					city: 'Bengaluru',
+					link: 'tech-hubs-bengaluru'
+				},
+				{
+					city: 'Shenzen',
+					link: 'tech-hubs-shenzen'
+				},
+				{
+					city: 'Tel Aviv',
+					link: 'tech-hubs-tel-aviv'
+				},
+				{
+					city: 'Medellín',
+					link: 'tech-hubs-medellin'
+				}
+			]
+		},
+
+		init() {
+			document.body.classList.add('tech-hubs')
+	
+			this.addNavigation()
+			this.addSeriesExplainer()
+		},
+
+		addNavigation() {
+			const postContainer = document.querySelector('.post-container')
+			if (postContainer) {
+				let navHTML = `
+					<nav class="tech-hubs__nav">
+						<ul>
+							<li><a class="tech-hubs__nav-item tech-hubs__nav-item--landing mono" href="/2021/global-tech-hubs/">Tech Hubs</a></li>
+				`
+				this.config.seriesArticles.forEach(article => {
+					const link = `/2021/${article.link}/`
+					const selectedClass = location.pathname === link ? 'selected' : ''
+					
+					navHTML += `<li><a class="tech-hubs__nav-item ${selectedClass} mono" href="${link}">${article.city}</a></li>`
+				})
+				navHTML += '</ul></nav>'
+
+				postContainer.insertAdjacentHTML('afterbegin', navHTML)
+			}
+		},
+
+		addSeriesExplainer() {
+			// TO DO: update with final link
+			const seriesExplainer = `
+				<div class="tech-hubs__explainer">
+					<div class="tech-hubs__explainer-wrapper">
+						<a href="/2021/global-tech-hubs">
+							<svg class="tech-hubs__explainer-arrow" width="26" height="15" viewBox="0 0 26 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L13 13L25 1" stroke="var(--bright)" stroke-width="2"></path></svg>
+							<h3>
+								<span>More from this series</span>
+								Six tech hubs around the world
+							</h3>
+						</a>
+					</div>
+				</div>
+			`
+			
+			const postSubheader = document.querySelector('.post-subheader')
+			if (postSubheader) {
+				postSubheader.insertAdjacentHTML('beforeend', seriesExplainer)
+			}
+			
+			const readingHeader = document.querySelector('.reading-header')
+			if (readingHeader) {
+				readingHeader.insertAdjacentHTML('beforeend', seriesExplainer)
+			}
+		}
+	}
+
+	TechHubs.init()
+
+}())
