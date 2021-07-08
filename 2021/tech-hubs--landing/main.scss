@@ -30,8 +30,38 @@ html {
 	.post-header {
 		background: #6FA1F7;
 
+		&__text {
+			text-align: center;
+			width: calc(100% - 40px);
+			height: calc(100% - var(--header-height-2) - 40px);
+			top: calc(var(--header-height-2) + 20px);
+			max-width: none;
+			margin: 0 20px;
+
+			&__section span,
+			&__section a {
+				background: white;
+				color: var(--bright);
+			}
+
+			&__title {
+				font-size: 5rem;
+				letter-spacing: .2em;
+				text-transform: uppercase;
+			}
+
+			&__dek {
+				width: 100%;
+				max-width: 600px;
+				position: absolute;
+				bottom: 0;
+				left: 50%;
+				transform: translateX(-50%);
+			}
+		}
+
 		&__image {
-			margin-top: var(--header-height-2);
+			margin-top: calc(var(--header-height-2));
 			height: calc(100% - var(--header-height-2));
 
 			.image__container {
@@ -45,6 +75,18 @@ html {
 	.post-subheader {
 		&::before {
 			content: none;
+		}
+	}
+
+	@media (min-width: $tablet) {
+		.post-header__text__title {
+			font-size: 7.5rem;
+		}
+	}
+
+	@media (min-width: $xlarge) {
+		.post-header__text__title {
+			font-size: 10rem;
 		}
 	}
 
@@ -81,7 +123,6 @@ html {
 		&-city,
 		&-tagline {
 			width: 100%;
-			color: white;
 			text-align: center;
 			text-transform: uppercase;
 		}
@@ -89,11 +130,13 @@ html {
 		&-city {
 			font-size: 3rem;
 			letter-spacing: 10px;
+			-webkit-text-stroke: 1.5px white;
 		}
 
 		&-tagline {
 			font-size: 1.6rem;
 			margin-top: 30px;
+			-webkit-text-stroke: 1px white;
 		}
 
 		&-image {
