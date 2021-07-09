@@ -44,7 +44,7 @@
 				let navHTML = `
 					<nav class="tech-hubs__nav">
 						<ul>
-							<li><a class="tech-hubs__nav-item tech-hubs__nav-item--landing mono" href="/2021/global-tech-hubs/">Tech Hubs</a></li>
+							<li><a class="tech-hubs__nav-item tech-hubs__nav-item--landing mono" href="/2021/global-tech-hubs/">Beyond the Valley</a></li>
 				`
 				this.config.seriesArticles.forEach(article => {
 					const link = `/2021/${article.link}/`

@@ -28,20 +28,21 @@ html {
 	/* Header */
 
 	.post-header {
-		background: #6FA1F7;
+		background: #69A4FE;
 
 		&__text {
 			text-align: center;
 			width: calc(100% - 40px);
-			height: calc(100% - var(--header-height-2) - 40px);
+			height: calc(100% - var(--header-height-2) - 30px);
 			top: calc(var(--header-height-2) + 20px);
 			max-width: none;
 			margin: 0 20px;
 
 			&__section span,
 			&__section a {
-				background: white;
 				color: var(--bright);
+				background: white;
+				border-bottom: none;
 			}
 
 			&__title {
@@ -51,8 +52,9 @@ html {
 			}
 
 			&__dek {
+				font-size: 2.4rem;
 				width: 100%;
-				max-width: 600px;
+				max-width: 400px;
 				position: absolute;
 				bottom: 0;
 				left: 50%;
@@ -61,11 +63,11 @@ html {
 		}
 
 		&__image {
-			margin-top: calc(var(--header-height-2));
-			height: calc(100% - var(--header-height-2));
+			margin-top: calc(var(--header-height-2) + 50px);
+			height: calc(100% - var(--header-height-2) - 50px);
 
 			.image__container {
-				padding-bottom: calc((var(--vh, 1vh) * 100) - var(--header-height-2));
+				padding-bottom: calc((var(--vh, 1vh) * 100) - var(--header-height-2) - 50px);
 			}
 		}
 	}

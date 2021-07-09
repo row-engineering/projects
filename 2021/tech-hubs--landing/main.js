@@ -6,6 +6,7 @@ import throttle from  '../../shared/utils/throttle'
 			document.body.classList.add('tech-hubs')
 
 			this.switchMasthead()
+			this.switchHeaderImg()
 			this.groupHubs()
 
 			this.hubs = document.querySelectorAll('.tech-hubs__hub')
@@ -23,6 +24,13 @@ import throttle from  '../../shared/utils/throttle'
 			document.body.classList.remove('masthead-state-1')
 			document.body.classList.add('masthead-state-2')
 			document.querySelector('.masthead').style.visibility = 'visible'
+		},
+
+		switchHeaderImg() {
+			const headerImg = document.querySelector('.post-header__image')
+			if (headerImg) {
+				headerImg.innerHTML = headerImg.innerHTML.replaceAll('.jpg', '.png')
+			}
 		},
 
 		groupHubs() {
