@@ -1,3 +1,5 @@
+import throttle from  '../../shared/utils/throttle'
+
 (function() {
 	const TechHubs = {
 		init() {
@@ -9,7 +11,12 @@
 			this.hubs = document.querySelectorAll('.tech-hubs__hub')
 
 			this.addNavigation()
+
+			this.nav = document.querySelector('.tech-hubs__nav ul')
+			this.activeNavItem = false
+
 			this.expandListeners()
+			this.activeHubListener()
 		},
 
 		switchMasthead() {
@@ -121,6 +128,47 @@
 			scrollTo(0, yOffset)
 		},
 
+		activeHubListener() {
+			window.addEventListener('scroll', () => throttle(() => {
+				this.setActiveNav(this.getActiveHub())
+			}, 300))
+		},
+
+		getActiveHub() {
+			let activeHub = false
+			this.hubs.forEach(hub => {
+				const rect = hub.getBoundingClientRect()
+				if (rect.top < innerHeight/2 && rect.bottom > 0) {
+					activeHub = hub.dataset.city
+				}
+			})
+			return activeHub
+		},
+
+		setActiveNav(activeHub) {
+			this.navBtns.forEach(btn => {
+				if (btn.dataset.city === activeHub) {
+					if (btn !== this.activeNavItem) {
+						btn.classList.add('selected')
+						if (this.nav.clientWidth > window.innerWidth) {
+							this.scrollNav(btn)
+						}
+						this.activeNavItem = btn
+					}
+				} else {
+					btn.classList.remove('selected')
+				}
+			})
+		},
+
+		scrollNav(item) {
+			const rect = item.getBoundingClientRect()
+			if (rect.left > innerWidth * .75 || rect.left < 0) {
+				const navScrollX = this.nav.scrollLeft + rect.left - (innerWidth * .5)
+				this.nav.scrollTo(navScrollX, 0)
+			}
+		},
+
 		loadArticle(url, city) {
 			this.insertPlaceholder(city)
 
@@ -135,7 +183,7 @@
 			if (targetEl) {
 				targetEl.innerHTML = `
 					<p>Monetization non-disclosure agreement crowdsource channels hypotheses agile development learning curve incubator A/B testing leverage social proof. Backing termsheet stealth. Ramen beta disruptive responsive web design scrum project series A financing android crowdsource long tail partnership technology hackathon infrastructure. Crowdfunding low hanging fruit A/B testing infographic buzz prototype value proposition twitter backing vesting period return on investment equity.</p>
-					<p>Direct mailing product management sales funding supply chain equity scrum project niche market entrepreneur social media iteration facebook pivot. First mover advantage virality marketing release iPad research & development stock business model canvas. Technology traction angel investor scrum project twitter buyer creative startup business plan customer non-disclosure agreement marketing. Growth hacking founders ramen non-disclosure agreement iteration technology learning curve marketing infrastructure success.</p>					
+					<p>Direct mailing product management sales funding supply chain equity scrum project niche market entrepreneur social media iteration facebook pivot. First mover advantage virality marketing release iPad research & development stock business model canvas. Technology traction angel investor scrum project twitter buyer creative startup business plan customer non-disclosure agreement marketing. Growth hacking founders ramen non-disclosure agreement iteration technology learning curve marketing infrastructure success.</p>
 					<p>Paradigm shift business-to-consumer crowdfunding conversion twitter A/B testing buyer sales research & development accelerator partnership branding non-disclosure agreement. Stock pitch sales lean startup paradigm shift beta product management buzz agile development virality channels ecosystem. Long tail return on investment churn rate seed round market user experience launch party virality leverage channels iPhone learning curve holy grail. Partnership investor startup android network effects iPad.</p>
 				`
 				targetEl.parentElement.classList.add('placeholder')

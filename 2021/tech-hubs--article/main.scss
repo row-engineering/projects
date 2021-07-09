@@ -1,28 +1,28 @@
 @import '../../symlinked-styles/production/variables';
 
 .tech-hubs {
-	
+
 	/* Article Overrides */
-	
+
 	&.show-progress .progress-bar {
 		display: none;
 	}
-	
+
 	.post-subheader__meta {
 		border-bottom: none;
 	}
-	
+
 	@media (min-width: $desktop) {
 		&.mast-ahoy:not(.mast-ahoy--recirc) {
 			.masthead {
 				top: 50px;
 			}
-	
+
 			.reading-header {
 				margin-top: 150px;
 			}
 		}
-	
+
 		&.mast-ahoy--recirc .masthead {
 			transition: top 0s ease;
 		}
@@ -47,6 +47,7 @@
 			display: flex;
 			flex-wrap: nowrap;
 			overflow-x: scroll;
+			scroll-behavior: smooth;
 		}
 
 		&-item.mono {
