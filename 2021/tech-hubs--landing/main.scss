@@ -194,6 +194,12 @@ html {
 			}
 		}
 
+		&.placeholder {
+			.tech-hubs__hub-content {
+				filter: blur(5px);
+			}
+		}
+
 		&.expanded {
 			.tech-hubs__hub-expand {
 				&::before {

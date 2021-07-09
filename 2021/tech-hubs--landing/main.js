@@ -122,10 +122,25 @@
 		},
 
 		loadArticle(url, city) {
+			this.insertPlaceholder(city)
+
 			const req = new XMLHttpRequest()
 			req.addEventListener('load', () => this.processArticle(req, city))
 			req.open('GET', url)
 			req.send()
+		},
+
+		insertPlaceholder(city) {
+			const targetEl = document.querySelector(`.tech-hubs__hub[data-city="${city}"] .tech-hubs__hub-content`)
+			if (targetEl) {
+				targetEl.innerHTML = `
+					<p>Monetization non-disclosure agreement crowdsource channels hypotheses agile development learning curve incubator A/B testing leverage social proof. Backing termsheet stealth. Ramen beta disruptive responsive web design scrum project series A financing android crowdsource long tail partnership technology hackathon infrastructure. Crowdfunding low hanging fruit A/B testing infographic buzz prototype value proposition twitter backing vesting period return on investment equity.</p>
+					<p>Direct mailing product management sales funding supply chain equity scrum project niche market entrepreneur social media iteration facebook pivot. First mover advantage virality marketing release iPad research & development stock business model canvas. Technology traction angel investor scrum project twitter buyer creative startup business plan customer non-disclosure agreement marketing. Growth hacking founders ramen non-disclosure agreement iteration technology learning curve marketing infrastructure success.</p>					
+					<p>Paradigm shift business-to-consumer crowdfunding conversion twitter A/B testing buyer sales research & development accelerator partnership branding non-disclosure agreement. Stock pitch sales lean startup paradigm shift beta product management buzz agile development virality channels ecosystem. Long tail return on investment churn rate seed round market user experience launch party virality leverage channels iPhone learning curve holy grail. Partnership investor startup android network effects iPad.</p>
+				`
+				targetEl.parentElement.classList.add('placeholder')
+				targetEl.parentElement.classList.add('expanded')
+			}
 		},
 
 		processArticle(req, city) {
@@ -136,10 +151,11 @@
 			if (content) {
 				const targetEl = document.querySelector(`.tech-hubs__hub[data-city="${city}"] .tech-hubs__hub-content`)
 				if (targetEl) {
+					targetEl.innerHTML = ''
 					targetEl.appendChild(content)
 					LazyLoad.observe()
+					targetEl.parentElement.classList.remove('placeholder')
 					targetEl.parentElement.classList.add('loaded')
-					targetEl.parentElement.classList.add('expanded')
 				}
 			}
 		}
