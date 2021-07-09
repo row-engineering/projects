@@ -36,7 +36,7 @@
 										<h4 class="tech-hubs__hub-tagline">${tagline.innerText}</h4>
 									</div>
 								</div>
-								<div class="tech-hubs__hub-expand">Expand</div>
+								<div class="tech-hubs__hub-expand"></div>
 							</button>
 							<div class="tech-hubs__hub-content"></div>
 						</div>

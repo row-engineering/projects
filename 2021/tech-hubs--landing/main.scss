@@ -158,7 +158,7 @@ html {
 		&-expand {
 			color: white;
 			font-family: $monospace;
-			font-size: 1.6rem;
+			font-size: 1.2rem;
 			line-height: 1;
 			text-transform: uppercase;
 			position: absolute;
@@ -166,7 +166,13 @@ html {
 			left: 50%;
 			transform: translateX(-50%);
 			background: var(--bright);
+			height: 35px;
+    	width: 120px;
 			padding: 12px 40px 12px 20px;
+
+			&::before {
+				content: 'Expand';
+			}
 
 			&::after {
 				display: block;
@@ -174,6 +180,7 @@ html {
 				position: absolute;
 				top: 12px;
 				right: 17px;
+				transition: transform 150ms ease;
 			}
 		}
 
@@ -188,6 +195,16 @@ html {
 		}
 
 		&.expanded {
+			.tech-hubs__hub-expand {
+				&::before {
+					content: 'Collapse';
+				}
+
+				&::after {
+    			transform: rotate(180deg) translateY(25%);
+				}
+			}
+
 			.tech-hubs__hub-content {
 				max-height: 6000px;
 				transition: max-height 500ms ease-in;
