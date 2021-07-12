@@ -12,6 +12,11 @@
 		border-bottom: none;
 	}
 
+	.post-content > h3 em {
+		color: var(--bright);
+		font-style: normal;
+	}
+
 	@media (min-width: $desktop) {
 		&.mast-ahoy:not(.mast-ahoy--recirc) {
 			.masthead {
@@ -145,6 +150,42 @@
 				top: 0;
 				margin: 12px;
 				height: calc(90% - 15px);
+			}
+		}
+	}
+
+	/* Stat */
+
+	&__stat {
+		background: white;
+    border: 2px solid var(--bright);
+    padding: 30px;
+
+		&-stat {
+			color: var(--bright);
+			text-transform: none;
+
+			&--sm { font-size: 4.5rem; }
+      &--md { font-size: 5rem; }
+      &--lg { font-size: 7rem; }
+		}
+
+		&-desc,
+		&-src {
+			margin-top: 20px;
+		}
+
+		&-desc {
+			font-size: 2rem;
+		}
+
+		&-src {
+			display: flex;
+			justify-content: flex-end;
+
+			a {
+				font-size: 1.2rem;
+				border: none;
 			}
 		}
 	}
