@@ -68,7 +68,7 @@
 							<svg class="tech-hubs__explainer-arrow" width="26" height="15" viewBox="0 0 26 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L13 13L25 1" stroke="var(--bright)" stroke-width="2"></path></svg>
 							<h3>
 								<span>More from this series</span>
-								Six tech hubs around the world
+								Six cities building the future of global tech
 							</h3>
 						</a>
 					</div>
