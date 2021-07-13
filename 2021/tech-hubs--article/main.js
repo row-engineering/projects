@@ -33,10 +33,20 @@
 
 		init() {
 			document.body.classList.add('tech-hubs')
-	
+
+			this.orderNav()
 			this.addNavigation()
 			this.addSeriesExplainer()
 			this.statStyling()
+		},
+
+		orderNav() {
+			const newOrder = []
+			this.config.seriesArticles.forEach(article => {
+				const link = `/2021/${article.link}/`
+				location.pathname === link ? newOrder.unshift(article) : newOrder.push(article)
+			})
+			this.config.seriesArticles = newOrder
 		},
 
 		addNavigation() {
@@ -45,12 +55,12 @@
 				let navHTML = `
 					<nav class="tech-hubs__nav">
 						<ul>
-							<li><a class="tech-hubs__nav-item tech-hubs__nav-item--landing mono" href="/2021/beyond-silicon-valley/">Tech Hubs</a></li>
+							<li><a class="tech-hubs__nav-item tech-hubs__nav-item--landing mono" href="/2021/beyond-silicon-valley/">Tech Hubs:</a></li>
 				`
 				this.config.seriesArticles.forEach(article => {
 					const link = `/2021/${article.link}/`
 					const selectedClass = location.pathname === link ? 'selected' : ''
-					
+
 					navHTML += `<li><a class="tech-hubs__nav-item ${selectedClass} mono" href="${link}">${article.city}</a></li>`
 				})
 				navHTML += '</ul></nav>'
@@ -74,12 +84,12 @@
 					</div>
 				</div>
 			`
-			
+
 			const postSubheader = document.querySelector('.post-subheader')
 			if (postSubheader) {
 				postSubheader.insertAdjacentHTML('beforeend', seriesExplainer)
 			}
-			
+
 			const readingHeader = document.querySelector('.reading-header')
 			if (readingHeader) {
 				readingHeader.insertAdjacentHTML('beforeend', seriesExplainer)
@@ -96,7 +106,7 @@
 					const description = bigStat.nextElementSibling
 					const sourceLink = description.querySelector('a')
 					const source = sourceLink ? `<div class="tech-hubs__stat-src"><a class="meta" href="${sourceLink}" target="_blank">source</a></div>` : ''
-					
+
 					const statMarkup = `
 						<div class="tech-hubs__stat">
 							<div class="tech-hubs__stat-stat tech-hubs__stat-stat--${fontSize} meta">${stat}</div>
