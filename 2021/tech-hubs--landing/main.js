@@ -34,7 +34,7 @@ import throttle from  '../../shared/utils/throttle'
 				newImg.onload = function() {
 					const header = headerImg.parentElement
 					const dek = header.querySelector('.post-header__text__dek')
-					header.insertAdjacentHTML('beforeend', dek)
+					header.insertAdjacentElement('beforeend', dek)
 					headerImg.innerHTML = headerImg.innerHTML.replaceAll('.jpg', '.png')
 					header.classList.add('tech-hubs__header')
 				}
