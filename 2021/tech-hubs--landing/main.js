@@ -6,7 +6,7 @@ import throttle from  '../../shared/utils/throttle'
 			document.body.classList.add('tech-hubs')
 
 			this.switchMasthead()
-			this.switchHeaderImg()
+			// this.switchHeaderImg()
 			this.groupHubs()
 
 			this.hubs = document.querySelectorAll('.tech-hubs__hub')
