@@ -1,5 +1,7 @@
 @import '../tech-hubs--article/main';
 
+/* stylelint-disable declaration-no-important */
+
 html {
 	scroll-behavior: smooth;
 }
@@ -64,16 +66,17 @@ html {
 		}
 
 		&__image {
-			margin-top: calc(var(--header-height-2) + 50px);
-			height: calc(100% - var(--header-height-2) - 50px);
+			// margin-top: calc(var(--header-height-2) + 50px);
+			// height: calc(100% - var(--header-height-2) - 50px);
 
-			.image__container {
-				padding-bottom: calc((var(--vh, 1vh) * 100) - var(--header-height-2) - 50px);
-			}
+			// .image__container {
+			// 	padding-bottom: calc((var(--vh, 1vh) * 100) - var(--header-height-2) - 50px);
+			// }
 
 			img {
 				top: auto;
 				bottom: 0;
+				transition: none;
 			}
 		}
 
@@ -97,13 +100,13 @@ html {
 
 	@media (orientation: portrait) {
 		.post-header__image img {
-			transform: translateY(calc(30% - 100px));
+			transform: translateY(calc(30% - 90px)) !important;
 		}
 	}
 
 	@media (orientation: landscape) {
 		.post-header__image img {
-			transform: translateY(calc(18% - 100px));
+			transform: translateY(calc(21% - 100px)) !important;
 		}
 	}
 
@@ -125,11 +128,11 @@ html {
 		}
 	}
 
-	@media (min-height: 900px) {
-		.post-header__image .image__container {
-			padding-bottom: calc(900px - var(--header-height-2) - 50px);
-		}
-	}
+	// @media (min-height: 900px) {
+	// 	.post-header__image .image__container {
+	// 		padding-bottom: calc(900px - var(--header-height-2) - 50px);
+	// 	}
+	// }
 
 	/* Hubs */
 
@@ -259,3 +262,5 @@ html {
 		}
 	}
 }
+
+/* stylelint-enable */
