@@ -237,6 +237,22 @@ html {
 			.post-content {
 				margin-top: 0;
 			}
+
+			&__byline {
+				font-family: $gtsectra;
+				font-style: italic;
+				font-size: 2rem;
+				text-align: right;
+				margin-bottom: 20px;
+
+				&::before {
+					content: '—';
+				}
+
+				a {
+					border-bottom: none;
+				}
+			}
 		}
 
 		&.placeholder {
@@ -259,6 +275,12 @@ html {
 			.tech-hubs__hub-content {
 				max-height: 6000px;
 				transition: max-height 500ms ease-in;
+			}
+		}
+
+		@media (min-width: $tablet) {
+			.tech-hubs__hub-content__byline {
+				font-size: 2.1rem;
 			}
 		}
 	}

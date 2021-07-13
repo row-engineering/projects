@@ -213,6 +213,7 @@ import throttle from  '../../shared/utils/throttle'
 			const div = document.createElement('div')
 			div.innerHTML = req.responseText
 
+			let byline = div.querySelector('.post-subheader__byline')
 			const content = div.querySelector('.post-content')
 			if (content) {
 				const targetEl = document.querySelector(`.tech-hubs__hub[data-city="${city}"] .tech-hubs__hub-content`)
@@ -220,7 +221,14 @@ import throttle from  '../../shared/utils/throttle'
 					targetEl.innerHTML = ''
 					targetEl.appendChild(content)
 					this.styleStat(content)
+
+					if (byline) {
+						byline = byline.innerHTML.replace('By ', '')
+						targetEl.insertAdjacentHTML('beforeend', `<div class="tech-hubs__hub-content__byline">${byline}</div>`)
+					}
+
 					LazyLoad.observe()
+
 					targetEl.parentElement.classList.remove('placeholder')
 					targetEl.parentElement.classList.add('loaded')
 				}
