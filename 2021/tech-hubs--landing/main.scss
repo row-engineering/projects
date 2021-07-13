@@ -76,6 +76,15 @@ html {
 				bottom: 0;
 			}
 		}
+
+		&.tech-hubs__header {
+			.post-header__image {
+				z-index: 110;
+			}
+			.post-header__text__dek {
+				z-index: 120;
+			}
+		}
 	}
 
 	.post-header__text,

@@ -29,7 +29,16 @@ import throttle from  '../../shared/utils/throttle'
 		switchHeaderImg() {
 			const headerImg = document.querySelector('.post-header__image')
 			if (headerImg) {
-				headerImg.innerHTML = headerImg.innerHTML.replaceAll('.jpg', '.png')
+				const img = headerImg.querySelector('img')
+				const newImg = document.createElement('img')
+				newImg.onload = function() {
+					const header = headerImg.parentElement
+					const dek = header.querySelector('.post-header__text__dek')
+					header.insertAdjacentHTML('beforeend', dek)
+					headerImg.innerHTML = headerImg.innerHTML.replaceAll('.jpg', '.png')
+					header.classList.add('tech-hubs__header')
+				}
+				newImg.src = img.src.replace('.jpg', '.png')
 			}
 		},
 
@@ -190,7 +199,8 @@ import throttle from  '../../shared/utils/throttle'
 			const targetEl = document.querySelector(`.tech-hubs__hub[data-city="${city}"] .tech-hubs__hub-content`)
 			if (targetEl) {
 				targetEl.innerHTML = `
-					<p>Monetization non-disclosure agreement crowdsource channels hypotheses agile development learning curve incubator A/B testing leverage social proof. Backing termsheet stealth. Ramen beta disruptive responsive web design scrum project series A financing android crowdsource long tail partnership technology hackathon infrastructure. Crowdfunding low hanging fruit A/B testing infographic buzz prototype value proposition twitter backing vesting period return on investment equity.</p>
+					<h3>The big picture</h3>
+					<p>Hypotheses agile development learning curve incubator A/B testing leverage social proof. Backing termsheet stealth. Ramen beta disruptive responsive web design scrum project series A financing android crowdsource long tail partnership technology hackathon infrastructure. Crowdfunding low hanging fruit A/B testing infographic buzz prototype value proposition twitter backing vesting period return on investment equity.</p>
 					<p>Direct mailing product management sales funding supply chain equity scrum project niche market entrepreneur social media iteration facebook pivot. First mover advantage virality marketing release iPad research & development stock business model canvas. Technology traction angel investor scrum project twitter buyer creative startup business plan customer non-disclosure agreement marketing. Growth hacking founders ramen non-disclosure agreement iteration technology learning curve marketing infrastructure success.</p>
 					<p>Paradigm shift business-to-consumer crowdfunding conversion twitter A/B testing buyer sales research & development accelerator partnership branding non-disclosure agreement. Stock pitch sales lean startup paradigm shift beta product management buzz agile development virality channels ecosystem. Long tail return on investment churn rate seed round market user experience launch party virality leverage channels iPhone learning curve holy grail. Partnership investor startup android network effects iPad.</p>
 				`
@@ -227,7 +237,7 @@ import throttle from  '../../shared/utils/throttle'
 					const description = bigStat.nextElementSibling
 					const sourceLink = description.querySelector('a')
 					const source = sourceLink ? `<div class="tech-hubs__stat-src"><a class="meta" href="${sourceLink}" target="_blank">source</a></div>` : ''
-					
+
 					const statMarkup = `
 						<div class="tech-hubs__stat">
 							<div class="tech-hubs__stat-stat tech-hubs__stat-stat--${fontSize} meta">${stat}</div>
