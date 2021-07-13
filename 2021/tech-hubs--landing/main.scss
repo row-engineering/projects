@@ -51,13 +51,14 @@ html {
 				font-size: 5rem;
 				letter-spacing: .2em;
 				text-transform: uppercase;
+				max-width: none !important;
 			}
 
 			&__dek {
 				font-size: 2.2rem;
 				text-align: center;
 				width: 100%;
-				max-width: 400px;
+				// max-width: 400px;
 				position: absolute;
 				bottom: 20px;
 				left: 50%;
@@ -106,7 +107,7 @@ html {
 
 	@media (orientation: landscape) {
 		.post-header__image img {
-			transform: translateY(calc(21% - 100px)) !important;
+			transform: translateY(calc(21% - 90px)) !important;
 		}
 	}
 
