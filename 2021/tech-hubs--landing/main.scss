@@ -33,7 +33,7 @@ html {
 		&__text {
 			text-align: center;
 			width: calc(100% - 40px);
-			height: calc(100% - var(--header-height-2) - 30px);
+			height: calc(100% - var(--header-height-2) - 20px);
 			top: calc(var(--header-height-2) + 20px);
 			max-width: none;
 			margin: 0 20px;
@@ -52,11 +52,12 @@ html {
 			}
 
 			&__dek {
-				font-size: 2.4rem;
+				font-size: 2.2rem;
+				text-align: center;
 				width: 100%;
 				max-width: 400px;
 				position: absolute;
-				bottom: 0;
+				bottom: 20px;
 				left: 50%;
 				transform: translateX(-50%);
 			}
@@ -69,6 +70,11 @@ html {
 			.image__container {
 				padding-bottom: calc((var(--vh, 1vh) * 100) - var(--header-height-2) - 50px);
 			}
+
+			img {
+				top: auto;
+				bottom: 0;
+			}
 		}
 	}
 
@@ -80,15 +86,39 @@ html {
 		}
 	}
 
+	@media (orientation: portrait) {
+		.post-header__image img {
+			transform: translateY(calc(30% - 90px));
+		}
+	}
+
+	@media (orientation: landscape) {
+		.post-header__image img {
+			transform: translateY(calc(18% - 100px));
+		}
+	}
+
 	@media (min-width: $tablet) {
-		.post-header__text__title {
-			font-size: 7.5rem;
+		.post-header__text {
+			&__title {
+				font-size: 7.5rem;
+			}
+
+			&__dek {
+				font-size: 2.4rem;
+			}
 		}
 	}
 
 	@media (min-width: $xlarge) {
 		.post-header__text__title {
 			font-size: 10rem;
+		}
+	}
+
+	@media (min-height: 900px) {
+		.post-header__image .image__container {
+			padding-bottom: calc(900px - var(--header-height-2) - 50px);
 		}
 	}
 
