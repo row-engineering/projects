@@ -2,7 +2,6 @@
 
 	const TechHubs = {
 		config: {
-			// TO DO: update with actual slugs
 			seriesArticles: [
 				{
 					city: 'Lagos',
@@ -32,6 +31,11 @@
 		},
 
 		init() {
+			if (location.pathname.indexOf('beyond-silicon-valley') > -1) {
+				// we're on the landing page, get aht
+				return
+			}
+
 			document.body.classList.add('tech-hubs')
 
 			this.orderNav()
@@ -70,11 +74,10 @@
 		},
 
 		addSeriesExplainer() {
-			// TO DO: update with final link
 			const seriesExplainer = `
 				<div class="tech-hubs__explainer">
 					<div class="tech-hubs__explainer-wrapper">
-						<a href="/2021/global-tech-hubs">
+						<a href="/2021/beyond-silicon-valley/">
 							<svg class="tech-hubs__explainer-arrow" width="26" height="15" viewBox="0 0 26 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L13 13L25 1" stroke="var(--bright)" stroke-width="2"></path></svg>
 							<h3>
 								<span>More from this series</span>
