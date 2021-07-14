@@ -51,6 +51,7 @@ html {
 				font-size: 5rem;
 				letter-spacing: .2em;
 				text-transform: uppercase;
+        margin-top: 20px;
 				max-width: none !important;
 			}
 
@@ -67,13 +68,6 @@ html {
 		}
 
 		&__image {
-			// margin-top: calc(var(--header-height-2) + 50px);
-			// height: calc(100% - var(--header-height-2) - 50px);
-
-			// .image__container {
-			// 	padding-bottom: calc((var(--vh, 1vh) * 100) - var(--header-height-2) - 50px);
-			// }
-
 			img {
 				top: auto;
 				bottom: 0;
@@ -114,7 +108,7 @@ html {
 	@media (min-width: $tablet) {
 		.post-header__text {
 			&__title {
-				font-size: 7.5rem;
+				font-size: 7rem;
 			}
 
 			&__dek {
@@ -123,17 +117,17 @@ html {
 		}
 	}
 
-	@media (min-width: $xlarge) {
+	@media (min-width: $desktop) and (max-width: $xlarge) {
 		.post-header__text__title {
-			font-size: 10rem;
+			font-size: 5.5rem;
 		}
 	}
 
-	// @media (min-height: 900px) {
-	// 	.post-header__image .image__container {
-	// 		padding-bottom: calc(900px - var(--header-height-2) - 50px);
-	// 	}
-	// }
+	@media (min-width: $desktop)  {
+		.post-header__text__title {
+      margin-top: 30px;
+    }
+  }
 
 	/* Hubs */
 
@@ -175,13 +169,30 @@ html {
 		&-city {
 			font-size: 3rem;
 			letter-spacing: 10px;
-			-webkit-text-stroke: 1.5px white;
+			text-shadow:
+				-1.5px 	-1.5px 	0 white,
+				0   		-1.5px 	0 white,
+				1.5px 	-1.5px 	0 white,
+				1.5px  	0   		0 white,
+				1.5px  	1.5px 	0 white,
+				0    		1.5px 	0 white,
+				-1.5px  1.5px 	0 white,
+				-1.5px  0   		0 white;
 		}
 
 		&-tagline {
 			font-size: 1.6rem;
-			margin-top: 30px;
-			-webkit-text-stroke: 1px white;
+      font-weight: normal;
+			margin-top: 10px;
+			text-shadow:
+				-1px 	-1px 	0 white,
+				0   	-1px 	0 white,
+				1px 	-1px 	0 white,
+				1px  	0   	0 white,
+				1px  	1px 	0 white,
+				0    	1px 	0 white,
+				-1px  1px 	0 white,
+				-1px  0   	0 white;
 		}
 
 		&-image {
@@ -212,8 +223,8 @@ html {
 			transform: translateX(-50%);
 			background: var(--bright);
 			height: 35px;
-    	width: 120px;
-			padding: 12px 40px 12px 20px;
+    	width: 115px;
+			padding: 12px 35px 12px 20px;
 
 			&::before {
 				content: 'Expand';
