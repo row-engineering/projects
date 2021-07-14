@@ -167,7 +167,7 @@ import throttle from  '../../shared/utils/throttle'
 				if (btn.dataset.city === activeHub) {
 					if (btn !== this.activeNavItem) {
 						btn.classList.add('selected')
-						if (this.nav.clientWidth > window.innerWidth) {
+						if (this.nav.scrollWidth > window.innerWidth) {
 							this.scrollNav(btn)
 						}
 						this.activeNavItem = btn
