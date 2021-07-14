@@ -176,6 +176,10 @@ import throttle from  '../../shared/utils/throttle'
 					btn.classList.remove('selected')
 				}
 			})
+			// hack to force Safari to repaint a fixed element 🙄
+			// https://newbedev.com/how-to-force-safari-to-repaint-position-fixed-elements-on-scroll
+			this.nav.style.display = 'inline-flex'
+			setTimeout(() => this.nav.style.display = 'flex', 0)
 		},
 
 		scrollNav(item) {
