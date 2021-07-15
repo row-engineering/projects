@@ -28,9 +28,6 @@ import throttle from  '../../shared/utils/throttle'
 		},
 
 		groupHubs() {
-			const shareBtns = document.querySelector('.sharing-btns')
-			const regex = new RegExp(`${window.location.pathname}|${encodeURIComponent(window.location.pathname)}`, 'g')
-		
 			const cities = document.querySelectorAll('.post-content > h3')
 			cities.forEach(city => {
 				const tagline = city.nextElementSibling
@@ -39,7 +36,6 @@ import throttle from  '../../shared/utils/throttle'
 
 				if (this.formattingPasses(city, tagline, image, link)) {
 					const id = city.innerText.toLowerCase().replace(' ', '-').replace('í', 'i')
-					const shareHTML = shareBtns.outerHTML.replace(regex, `${window.location.pathname}${encodeURIComponent('#')}${id}`)
 					const positionMarker = city.previousElementSibling
 					const markup = `
 						<div class="tech-hubs__hub" data-city="${city.innerText}" data-path="${link.href}" data-slug="${id}">
@@ -53,8 +49,7 @@ import throttle from  '../../shared/utils/throttle'
 								<div class="tech-hubs__hub-expand"></div>
 							</button>
 							<div class="tech-hubs__hub-content">
-							<div class="tech-hubs__hub-content__area"></div>
-							<div class="tech-hubs__hub-content__share">${shareHTML}</div>
+								<div class="tech-hubs__hub-content__area"></div>
 							</div>
 						</div>
 					`
@@ -211,6 +206,7 @@ import throttle from  '../../shared/utils/throttle'
 			div.innerHTML = req.responseText
 
 			let byline = div.querySelector('.post-subheader__byline')
+			let hed = div.querySelector('.post-header__text__title')
 			const content = div.querySelector('.post-content')
 			if (content) {
 				const targetEl = document.querySelector(`.tech-hubs__hub[data-city="${city}"] .tech-hubs__hub-content__area`)
@@ -222,6 +218,12 @@ import throttle from  '../../shared/utils/throttle'
 					if (byline) {
 						byline = byline.innerHTML.replace('By ', '')
 						targetEl.insertAdjacentHTML('beforeend', `<div class="tech-hubs__hub-content__byline">${byline}</div>`)
+					}
+
+					if (hed) {
+						hed = hed.innerHTML
+						const id = targetEl.parentElement.parentElement.dataset.slug
+						targetEl.insertAdjacentHTML('afterend', `<div class="tech-hubs__hub-content__share">${this.shareTools(id, hed)}</div>`)
 					}
 
 					LazyLoad.observe()
@@ -257,6 +259,18 @@ import throttle from  '../../shared/utils/throttle'
 					placeholder.insertAdjacentHTML('afterend', statMarkup)
 				}
 			}
+		},
+
+		shareTools(id, hed) {
+			const shareBtns = document.querySelector('.sharing-btns')
+			const regex = new RegExp(`${window.location.pathname}|${encodeURIComponent(window.location.pathname)}`, 'g')
+			const shareHed = encodeURIComponent(`${schema.NewsArticle.headline}: ${hed}`)
+		
+			let shareHTML = shareBtns.outerHTML
+			shareHTML = shareHTML.replace(regex, `${window.location.pathname}${encodeURIComponent('#')}${id}`)
+			shareHTML = shareHTML.replace(encodeURIComponent(schema.NewsArticle.headline), shareHed)
+			
+			return shareHTML
 		},
 
 		hashNavigate() {
