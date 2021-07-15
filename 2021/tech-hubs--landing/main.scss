@@ -132,6 +132,13 @@ html {
 	/* Hubs */
 
 	.tech-hubs__hub {
+    &-anchor {
+      width: 1px;
+      height: 1px;
+      position: absolute;
+      transform: translateY(-65px);
+    }
+
 		&-btn {
 			display: block;
 			position: relative;

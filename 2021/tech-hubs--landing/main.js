@@ -6,7 +6,6 @@ import throttle from  '../../shared/utils/throttle'
 			document.body.classList.add('tech-hubs')
 
 			this.switchMasthead()
-			// this.switchHeaderImg()
 			this.groupHubs()
 
 			this.hubs = document.querySelectorAll('.tech-hubs__hub')
@@ -18,28 +17,14 @@ import throttle from  '../../shared/utils/throttle'
 
 			this.expandListeners()
 			this.activeHubListener()
+
+			this.hashNavigate()
 		},
 
 		switchMasthead() {
 			document.body.classList.remove('masthead-state-1')
 			document.body.classList.add('masthead-state-2')
 			document.querySelector('.masthead').style.visibility = 'visible'
-		},
-
-		switchHeaderImg() {
-			const headerImg = document.querySelector('.post-header__image')
-			if (headerImg) {
-				const img = headerImg.querySelector('img')
-				const newImg = document.createElement('img')
-				newImg.onload = function() {
-					const header = headerImg.parentElement
-					const dek = header.querySelector('.post-header__text__dek')
-					header.insertAdjacentElement('beforeend', dek)
-					headerImg.innerHTML = headerImg.innerHTML.replaceAll('.jpg', '.png')
-					header.classList.add('tech-hubs__header')
-				}
-				newImg.src = img.src.replace('.jpg', '.png')
-			}
 		},
 
 		groupHubs() {
@@ -50,9 +35,10 @@ import throttle from  '../../shared/utils/throttle'
 				const link = city.querySelector('a')
 
 				if (this.formattingPasses(city, tagline, image, link)) {
+					const id = city.innerText.toLowerCase().replace(' ', '-')
 					const positionMarker = city.previousElementSibling
 					const markup = `
-						<div class="tech-hubs__hub" data-city="${city.innerText}" data-path="${link.href}">
+						<div class="tech-hubs__hub" data-city="${city.innerText}" data-path="${link.href}" data-slug="${id}">
 							<button class="tech-hubs__hub-btn">
 								<div class="tech-hubs__hub-wrapper">
 									<div class="tech-hubs__hub-text">
@@ -91,7 +77,7 @@ import throttle from  '../../shared/utils/throttle'
 			if (postContainer) {
 				let navHTML = '<nav class="tech-hubs__nav"><ul>'
 				this.hubs.forEach(hub => {
-					navHTML += `<li><button class="tech-hubs__nav-item mono" data-city="${hub.dataset.city}">${hub.dataset.city}</button></li>`
+					navHTML += `<li><button class="tech-hubs__nav-item mono" data-city="${hub.dataset.city}" data-slug="${hub.dataset.slug}">${hub.dataset.city}</button></li>`
 				})
 				navHTML += '</ul></nav>'
 
@@ -262,6 +248,16 @@ import throttle from  '../../shared/utils/throttle'
 					bigStat.parentElement.removeChild(bigStat)
 					description.parentElement.removeChild(description)
 					placeholder.insertAdjacentHTML('afterend', statMarkup)
+				}
+			}
+		},
+
+		hashNavigate() {
+			if (location.hash) {
+				const hash = location.hash.replace('#', '')
+				const hubBtn = document.querySelector(`.tech-hubs__nav-item[data-slug="${hash}"]`)
+				if (hubBtn) {
+					this.goToHub(hubBtn)
 				}
 			}
 		}
