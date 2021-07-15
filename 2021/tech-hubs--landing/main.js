@@ -28,6 +28,9 @@ import throttle from  '../../shared/utils/throttle'
 		},
 
 		groupHubs() {
+			const shareBtns = document.querySelector('.sharing-btns')
+			const regex = new RegExp(`${window.location.pathname}|${encodeURIComponent(window.location.pathname)}`, 'g')
+		
 			const cities = document.querySelectorAll('.post-content > h3')
 			cities.forEach(city => {
 				const tagline = city.nextElementSibling
@@ -35,7 +38,8 @@ import throttle from  '../../shared/utils/throttle'
 				const link = city.querySelector('a')
 
 				if (this.formattingPasses(city, tagline, image, link)) {
-					const id = city.innerText.toLowerCase().replace(' ', '-')
+					const id = city.innerText.toLowerCase().replace(' ', '-').replace('í', 'i')
+					const shareHTML = shareBtns.outerHTML.replace(regex, `${window.location.pathname}${encodeURIComponent('#')}${id}`)
 					const positionMarker = city.previousElementSibling
 					const markup = `
 						<div class="tech-hubs__hub" data-city="${city.innerText}" data-path="${link.href}" data-slug="${id}">
@@ -48,7 +52,10 @@ import throttle from  '../../shared/utils/throttle'
 								</div>
 								<div class="tech-hubs__hub-expand"></div>
 							</button>
-							<div class="tech-hubs__hub-content"></div>
+							<div class="tech-hubs__hub-content">
+							<div class="tech-hubs__hub-content__area"></div>
+							<div class="tech-hubs__hub-content__share">${shareHTML}</div>
+							</div>
 						</div>
 					`
 					positionMarker.insertAdjacentHTML('afterend', markup)
@@ -186,7 +193,7 @@ import throttle from  '../../shared/utils/throttle'
 		},
 
 		insertPlaceholder(city) {
-			const targetEl = document.querySelector(`.tech-hubs__hub[data-city="${city}"] .tech-hubs__hub-content`)
+			const targetEl = document.querySelector(`.tech-hubs__hub[data-city="${city}"] .tech-hubs__hub-content__area`)
 			if (targetEl) {
 				targetEl.innerHTML = `
 					<h3>The big picture</h3>
@@ -194,8 +201,8 @@ import throttle from  '../../shared/utils/throttle'
 					<p>Direct mailing product management sales funding supply chain equity scrum project niche market entrepreneur social media iteration facebook pivot. First mover advantage virality marketing release iPad research & development stock business model canvas. Technology traction angel investor scrum project twitter buyer creative startup business plan customer non-disclosure agreement marketing. Growth hacking founders ramen non-disclosure agreement iteration technology learning curve marketing infrastructure success.</p>
 					<p>Paradigm shift business-to-consumer crowdfunding conversion twitter A/B testing buyer sales research & development accelerator partnership branding non-disclosure agreement. Stock pitch sales lean startup paradigm shift beta product management buzz agile development virality channels ecosystem. Long tail return on investment churn rate seed round market user experience launch party virality leverage channels iPhone learning curve holy grail. Partnership investor startup android network effects iPad.</p>
 				`
-				targetEl.parentElement.classList.add('placeholder')
-				targetEl.parentElement.classList.add('expanded')
+				targetEl.parentElement.parentElement.classList.add('placeholder')
+				targetEl.parentElement.parentElement.classList.add('expanded')
 			}
 		},
 
@@ -206,7 +213,7 @@ import throttle from  '../../shared/utils/throttle'
 			let byline = div.querySelector('.post-subheader__byline')
 			const content = div.querySelector('.post-content')
 			if (content) {
-				const targetEl = document.querySelector(`.tech-hubs__hub[data-city="${city}"] .tech-hubs__hub-content`)
+				const targetEl = document.querySelector(`.tech-hubs__hub[data-city="${city}"] .tech-hubs__hub-content__area`)
 				if (targetEl) {
 					targetEl.innerHTML = ''
 					targetEl.appendChild(content)
@@ -219,8 +226,8 @@ import throttle from  '../../shared/utils/throttle'
 
 					LazyLoad.observe()
 
-					targetEl.parentElement.classList.remove('placeholder')
-					targetEl.parentElement.classList.add('loaded')
+					targetEl.parentElement.parentElement.classList.remove('placeholder')
+					targetEl.parentElement.parentElement.classList.add('loaded')
 				}
 			}
 		},

@@ -256,6 +256,18 @@ html {
 				margin-top: 0;
 			}
 
+      &__share {
+        display: flex;
+        margin-bottom: 40px;
+        
+        .sharing-btns {
+          margin: 0 auto;
+          padding: 10px 0;
+          border-top: 1px solid $pumice;
+          border-bottom: 1px solid $pumice;
+        }
+      }
+
 			&__byline {
 				font-family: $gtsectra;
 				font-style: italic;
@@ -299,6 +311,7 @@ html {
 		@media (min-width: $tablet) {
 			.tech-hubs__hub-content__byline {
 				font-size: 2.1rem;
+        margin-bottom: 10px;
 			}
 		}
 	}
