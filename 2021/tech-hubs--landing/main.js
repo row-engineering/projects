@@ -261,14 +261,19 @@ import throttle from  '../../shared/utils/throttle'
 			}
 		},
 
-		shareTools(id, hed) {
+		shareTools(hubId, hubHed) {
 			const shareBtns = document.querySelector('.sharing-btns')
-			const regex = new RegExp(`${window.location.pathname}|${encodeURIComponent(window.location.pathname)}`, 'g')
-			const shareHed = encodeURIComponent(`${schema.NewsArticle.headline}: ${hed}`)
-		
-			let shareHTML = shareBtns.outerHTML
-			shareHTML = shareHTML.replace(regex, `${window.location.pathname}${encodeURIComponent('#')}${id}`)
-			shareHTML = shareHTML.replace(encodeURIComponent(schema.NewsArticle.headline), shareHed)
+			const lpHed = document.querySelector('.post-header__text__title')
+
+			let shareHTML = ''
+			if (shareBtns && lpHed) {
+				const regex = new RegExp(`${window.location.pathname}|${encodeURIComponent(window.location.pathname)}`, 'g')
+				const shareHed = encodeURIComponent(`${lpHed.innerHTML}: ${hubHed}`)
+			
+				shareHTML = shareBtns.outerHTML
+				shareHTML = shareHTML.replace(regex, `${window.location.pathname}${encodeURIComponent('#')}${hubId}`)
+				shareHTML = shareHTML.replace(encodeURIComponent(lpHed.innerHTML), shareHed)
+			}
 			
 			return shareHTML
 		},
