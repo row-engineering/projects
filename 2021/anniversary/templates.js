@@ -207,8 +207,8 @@ Templates.behindTheShot = `
 					<%= } %>
 				</div>
 				<div class="bts-gallery__nav">
-					<button class="bts-gallery__arrow bts-gallery__arrow--prev hidden" data-dir="prev"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="14" viewBox="0 0 30 14" fill="none"><path d="M29 0.999997L15.2154 13L0.999999 1"></path></svg></button>
-					<button class="bts-gallery__arrow bts-gallery__arrow--next" data-dir="next"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="14" viewBox="0 0 30 14" fill="none"><path d="M29 0.999997L15.2154 13L0.999999 1"></path></svg></button>
+					<button class="bts-gallery__arrow bts-gallery__arrow--prev hidden" data-dir="prev"><svg><use xlink:href='#chevron'></use></svg></button>
+					<button class="bts-gallery__arrow bts-gallery__arrow--next" data-dir="next"><svg><use xlink:href='#chevron'></use></svg></button>
 				</div>
 			</div>
 		</div>
@@ -262,7 +262,7 @@ Templates.expandBtn = `
 Templates.exploreBtn = `
 <a class="anniversary-section__btn anniversary-section__btn--explore meta" href="<% this.link %>">
 	<span>Explore</span>
-	<svg xmlns="http://www.w3.org/2000/svg" width="30" height="14" viewBox="0 0 30 14" fill="none"><path d="M29 0.999997L15.2154 13L0.999999 1"></path></svg>
+	<svg><use xlink:href='#chevron'></use></svg>
 </a>
 `
 
