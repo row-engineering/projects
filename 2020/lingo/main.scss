@@ -182,13 +182,13 @@
 			}
 		}
 
-		.post-recirc,
+		.footer-recirc,
 		.footer {
 			z-index: 200;
 			position: relative;
 		}
 
-		.post-recirc { background: var(--body); }
+		.footer-recirc { background: var(--body); }
 	}
 
 	// recirc max-width is 1100px; let's limit the content to match that width

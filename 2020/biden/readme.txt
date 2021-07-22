@@ -72,7 +72,7 @@ div.contributors {
   text-transform: uppercase;
 }
 
-.post-recirc h2 {
+.footer-recirc h2 {
   margin-top: 2px;
 }
 
