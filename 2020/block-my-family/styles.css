@@ -85,12 +85,12 @@ h3.post-header__text__dek {
 }
 
 footer.footer,
-.post-recirc {
+.footer-recirc {
     z-index: 200;
     position: relative;
 }
 
-.post-recirc {
+.footer-recirc {
 	background-color: var(--body);
 }
 

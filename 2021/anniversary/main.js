@@ -60,7 +60,7 @@ import throttle from  '../../shared/utils/throttle'
 
 				// back-to-top btn
 				const backToTop = `
-					<a href="#" class="anniversary-zoomup" aria-label="back to top"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="14" viewBox="0 0 30 14" fill="none"><path d="M29 0.999997L15.2154 13L0.999999 1"></path></svg></a>
+					<a href="#" class="anniversary-zoomup" aria-label="back to top"><svg><use xlink:href='#chevron'></use></svg></a>
 				`
 				articleEl.insertAdjacentHTML('beforeend', backToTop)
 				// this.backToTop = document.querySelector('.anniversary-zoomup')

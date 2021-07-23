@@ -36,10 +36,10 @@ import '../../shared/utils/template'
     },
 
     adjustRecirc() {
-      const recirc = document.querySelector('.post-recirc__blocks.block--grid')
+      const recirc = document.querySelector('.footer-recirc')
       if (recirc) {
         recirc.classList.add('mobile-view')
-        const header = document.querySelector('.post-recirc__header')
+        const header = document.querySelector('.footer-recirc__header')
         if (header) header.innerHTML = 'Recent stories'
       }
     },

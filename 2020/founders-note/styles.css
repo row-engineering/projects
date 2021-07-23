@@ -68,6 +68,8 @@
   transform: translateX(-50%);
 }
 .founders-note__content-note__text-expand button svg {
+  width: 30px;
+  height: 14px;
   margin-top: 5px;
   stroke: var(--bright);
 }

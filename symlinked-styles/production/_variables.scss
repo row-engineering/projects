@@ -1,14 +1,14 @@
 /*--------------------------------------------------------------
 # Colors
 --------------------------------------------------------------*/
-$black:    	#000000;
-$charcoal:	#111111;
-$basalt:	 	#262626;
-$ash:  			#555555;
-$pumice: 		#CACACA;
+$black:     #000000;
+$charcoal:  #111111;
+$basalt:    #262626;
+$ash:       #555555;
+$pumice:    #CACACA;
 
 // Safari doesn't process 'transparent' correctly when used in a linear gradient
-$transparent:	rgba(255, 255, 255, 0);
+$transparent:	rgba(0, 0, 0, 0);
 
 
 /*--------------------------------------------------------------
