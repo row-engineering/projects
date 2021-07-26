@@ -71,8 +71,9 @@ html {
 				&__title,
 				&__dek,
 				&__byline,
-				&__byline a {
-					color: black;
+				&__byline a,
+				&__date {
+					color: var(--black, black);
 				}
 
 				&__section {
@@ -106,7 +107,6 @@ html {
 				}
 
 				&__date {
-					color: black;
 					margin-top: 8px;
 				}
 			}
@@ -191,7 +191,7 @@ html {
 		&:nth-child(odd) {
 			--background: var(--body);
 			--headline: var(--bright);
-			--text: black;
+			--text: var(--black, black);
 		}
 
 		&:nth-child(even) {
@@ -310,7 +310,6 @@ html {
 		.chapter {
 			&-menu {
 				position: absolute;
-				color: white;
 				width: 100vw;
 				max-width: none;
 				top: 0;
@@ -463,7 +462,7 @@ html {
 
 				&__tagline {
 					display: block;
-					color: black;
+					color: var(--black, black);
 				}
 			}
 

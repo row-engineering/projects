@@ -1,120 +1,118 @@
 /* Video Loading... */
 
 #row-connectivity figure {
-	display: inline-block;
-	float: none;
-    width: 48%;
-    margin-right: 0;
-	margin-left: 0;
-	padding: 0;
+  display: inline-block;
+  float: none;
+  width: 48%;
+  margin-right: 0;
+  margin-left: 0;
+  padding: 0;
 }
 
 #row-connectivity > figure:nth-child(2),
 #row-connectivity figure:last-child {
-	float: right;
-	margin-left: 2% !important;
+  float: right;
+  margin-left: 2% !important;
 }
 
 #row-connectivity figure:last-child .image__wrapper {
-	background-color: lightcoral;
-    border-color: #aaa;
+  background-color: lightcoral;
+  border-color: #aaa;
 }
 
 #row-connectivity .image__wrapper {
-	height: auto;
-	max-width: 250px !important;
-	min-height: 200px;
-    border-radius: 35px;
-    border-color: var(--bright)
+  height: auto;
+  max-width: 250px !important;
+  min-height: 200px;
+  border-radius: 35px;
+  border-color: var(--bright);
 }
 
 #row-connectivity > figure:nth-child(2) .image__wrapper {
-    background-color: white;
-    padding: 50px 8px;
+  background-color: white;
+  padding: 50px 8px;
 }
 
 #row-connectivity figcaption {
-	text-align: center;
-	font-size: 16px;
-    font-weight: bold;
-  font-family: Moderat,sans-serif;
+  text-align: center;
+  font-size: 16px;
+  font-weight: bold;
+  font-family: Moderat, sans-serif;
 }
 
 #row-connectivity-caption {
-	color: black;
-	position: relative;
-	text-align: left;
+  color: var(--black, black);
+  position: relative;
+  text-align: left;
 }
 
 #row-connectivity-caption span {
-	max-width: 90%;
-    width: calc( 100% - 40px);
-	display: inline-block;
+  max-width: 90%;
+  width: calc(100% - 40px);
+  display: inline-block;
 }
 
 #row-connectivity-caption button {
-	background-color: white;
-    color: white;
-    line-height: 1;
-	border: 0;
-	padding: 5px 8px;
-    float: right;
-    font-size: 11px;
-	position: absolute;
-	border-radius: 5px;
-    bottom: 0px;
-    right: 3px;
+  line-height: 1;
+  border: 0;
+  padding: 5px 8px;
+  float: right;
+  font-size: 11px;
+  position: absolute;
+  border-radius: 5px;
+  bottom: 0px;
+  right: 3px;
 }
-	
+
 #row-connectivity-caption svg {
-	height: 16px;
-    width: 14px;
+  height: 16px;
+  width: 14px;
 }
 
 @media screen and (max-width: 420px) {
-	#row-connectivity-caption {
-		margin-top: 18px;
-		text-align: left;
-	}
-	#row-connectivity-caption button {
-		bottom: 10px;
-	}
-	#row-connectivity .image__wrapper {
-		border-radius: 18px;
-		border-width: 1px;
-		padding-left: 3px;
-		padding-right: 3px;
-		padding-top: 25px;
-		padding-bottom: 25px;
-	}
-	#row-connectivity .image__wrapper::before {
-		top: 13px;
-		height: 3px;
-		width: 50px;
-	}
-	#row-connectivity .image__wrapper::after {
-		width: 50px;
-		height: 10px;
-		bottom: 3px;
-		border: 1px solid #666;
-	}
-	#row-connectivity  > figure:nth-child(2) .image__wrapper {
-		border-radius: 18px;
-		border-width: 1px;
-		padding-left: 3px;
-		padding-right: 3px;
-		padding-top: 25px;
-		padding-bottom: 25px;
-	}
-	#row-connectivity  > figure:nth-child(2) .image__wrapper::before {
-		top: 13px;
-		height: 3px;
-		width: 50px;
-	}
-	#row-connectivity  > figure:nth-child(2) .image__wrapper::after {
-		width: 50px;
-		height: 10px;
-		bottom: 3px;
-		border: 1px solid #666;
-	}
+  #row-connectivity-caption {
+    margin-top: 18px;
+    text-align: left;
+  }
+  #row-connectivity-caption button {
+    bottom: 10px;
+  }
+  #row-connectivity .image__wrapper {
+    border-radius: 18px;
+    border-width: 1px;
+    padding-left: 3px;
+    padding-right: 3px;
+    padding-top: 25px;
+    padding-bottom: 25px;
+  }
+  #row-connectivity .image__wrapper::before {
+    top: 13px;
+    height: 3px;
+    width: 50px;
+  }
+  #row-connectivity .image__wrapper::after {
+    width: 50px;
+    height: 10px;
+    bottom: 3px;
+    border: 1px solid #666;
+  }
+  #row-connectivity > figure:nth-child(2) .image__wrapper {
+    border-radius: 18px;
+    border-width: 1px;
+    padding-left: 3px;
+    padding-right: 3px;
+    padding-top: 25px;
+    padding-bottom: 25px;
+  }
+  #row-connectivity > figure:nth-child(2) .image__wrapper::before {
+    top: 13px;
+    height: 3px;
+    width: 50px;
+  }
+  #row-connectivity > figure:nth-child(2) .image__wrapper::after {
+    width: 50px;
+    height: 10px;
+    bottom: 3px;
+    border: 1px solid #666;
+  }
 }

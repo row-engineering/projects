@@ -1,8 +1,6 @@
 var DatingApps = {
 
 	init: function() {
-		console.log('DatingApps v1');
-
 		this.buildStage();
 
 		this.isMobile = (Math.max(document.documentElement.clientWidth, window.innerWidth || 0) < 768) ? true : false

@@ -42,7 +42,7 @@
 
 			.contact {
 				margin-top: -3px;
-				&-btn svg { fill: $ash; }
+				&-btn svg { fill: var(--ash, $ash); }
 			}
 		}
 
