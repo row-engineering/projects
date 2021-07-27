@@ -181,11 +181,11 @@ import throttle from  '../../shared/utils/throttle'
 		initNewsletterSignup() {
 			const signup = this.container.querySelector('.newsletter-form')
 			if (signup) {
-				if (NewsletterSignup) {
+				if (window.NewsletterSignup) {
 					new NewsletterSignup(signup)
 				} else {
 					const interval = setInterval(() => {
-						if (NewsletterSignup) {
+						if (window.NewsletterSignup) {
 							new NewsletterSignup(signup)
 							clearInterval(interval)
 						}

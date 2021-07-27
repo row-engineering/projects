@@ -136,17 +136,17 @@ import '../../shared/utils/template'
       if (pageType === 'landing') {
         // initiate newsletter signup form
         const newsletterForm = document.querySelector('.landing-footer__newsletter-form')
-        if (NewsletterSignup) {
+        if (window.NewsletterSignup) {
           new NewsletterSignup(newsletterForm)
         } else {
           let attempts = 0
           const interval = setInterval(() => {
-            if (NewsletterSignup) {
+            if (window.NewsletterSignup) {
               new NewsletterSignup(newsletterForm)
             } else {
               attempts++
             }
-            if (NewsletterSignup || attempts > 5) {
+            if (window.NewsletterSignup || attempts > 5) {
               clearInterval(interval)
             }
           }, 300)
