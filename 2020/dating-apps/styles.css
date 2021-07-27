@@ -40,7 +40,7 @@ header.masthead {
 	float: left;
 }
 
-.dating-apps-frame-wrapper:nth-child(2n+1) {
+.dating-apps-frame-wrapper:nth-child(2n + 1) {
 	margin-top: 0%;
 }
 
@@ -64,42 +64,41 @@ header.masthead {
 }
 
 .dating-apps-frame {
-	background-image: url( '/wp-content/projects/2020/dating-apps/frame-400.png' );
+	background-image: url("/wp-content/projects/2020/dating-apps/frame-400.png");
 	background-repeat: no-repeat;
-	width:  100%;
+	width: 100%;
 	background-size: cover;
 	padding-top: 176%;
 	position: relative;
 	z-index: 40;
 }
 .dating-apps-screen {
-	width:  100%;
+	width: 100%;
 	height: auto;
 	min-height: 100px;
 	background-color: white;
 	position: absolute;
 	top: 4%;
-    left: 12%;
-    bottom: 15%;
-    z-index: 30;
-    width: 78%;
+	left: 12%;
+	bottom: 15%;
+	z-index: 30;
+	width: 78%;
 	overflow: hidden;
-	
 }
 .dating-apps-screen-list {
 	/* background-image: url( '/wp-content/projects/2020/dating-apps/panels.jpg' ); */
-	background-image: url( '/wp-content/projects/2020/dating-apps/profiles-f.png' );
+	background-image: url("/wp-content/projects/2020/dating-apps/profiles-f.png");
 	background-repeat: repeat-x;
 	background-size: contain;
 	height: 98%;
 	animation: dating-apps-slide 8s ease infinite;
 	/* width: 1344%; */
 	width: 535%;
-    margin-left: -7%;
+	margin-left: -7%;
 }
 
 .odd.dating-apps-screen-list {
-	background-image: url( '/wp-content/projects/2020/dating-apps/profiles-m.png' );
+	background-image: url("/wp-content/projects/2020/dating-apps/profiles-m.png");
 }
 
 .dating-apps-screen-list.slow {
@@ -107,18 +106,18 @@ header.masthead {
 }
 
 .dating-apps-screen-list.speedy {
-	animation: dating-apps-slide 6s cubic-bezier(.84,.07,.22,.95) infinite;
+	animation: dating-apps-slide 6s cubic-bezier(0.84, 0.07, 0.22, 0.95) infinite;
 }
 
 .dating-apps-screen-list.speedier {
-	animation: dating-apps-slide 2s cubic-bezier(.84,.07,.22,.95) infinite;
+	animation: dating-apps-slide 2s cubic-bezier(0.84, 0.07, 0.22, 0.95) infinite;
 }
 
 @keyframes dating-apps-slide {
 	0% {
 		background-position: 0% 0%;
 	}
-	100%{
-		background-position: -100% 0%
+	100% {
+		background-position: -100% 0%;
 	}
 }

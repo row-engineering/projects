@@ -8,7 +8,7 @@
     z-index: 10;
     &--desktop { display: none; }
     &--mobile {
-      color: white;
+      color: var(--white, white);
       font-size: 28px;
     }
   }
@@ -270,7 +270,7 @@
       &--desktop {
         display: block;
         font-weight: bold;
-        color: white;
+        color: var(--white, white);
         &::before {
           content: '\2190';
           margin-right: 2px;

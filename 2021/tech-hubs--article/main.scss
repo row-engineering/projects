@@ -162,7 +162,7 @@
 	/* Stat */
 
 	&__stat {
-		background: white;
+		background: var(--white, white);
     border: 2px solid var(--bright);
     padding: 30px;
 		margin: 30px auto;

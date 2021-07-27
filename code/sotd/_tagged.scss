@@ -33,7 +33,7 @@
 		&-item {
 			display: block;
 			padding: 20px 0;
-			border-bottom: 1px solid $pumice;
+			border-bottom: 1px solid var(--pumice, $pumice);
 
 			&:last-child { border-bottom: none; }
 

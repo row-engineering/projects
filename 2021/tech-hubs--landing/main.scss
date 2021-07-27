@@ -43,7 +43,7 @@ html {
 			&__section span,
 			&__section a {
 				color: var(--bright);
-				background: white;
+				background: var(--white, white);
 				border-bottom: none;
 			}
 
@@ -159,6 +159,7 @@ html {
 		}
 
 		&-text {
+			color: black;
 			position: absolute;
 			top: 50%;
 			transform: translateY(-50%);
@@ -219,7 +220,7 @@ html {
 		}
 
 		&-expand {
-			color: white;
+			color: var(--white, white);
 			font-family: $monospace;
 			font-size: 1.2rem;
 			line-height: 1;

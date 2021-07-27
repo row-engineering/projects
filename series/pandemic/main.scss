@@ -29,7 +29,7 @@
 	}
 
 	&__title {
-		color: white;
+		color: var(--white, white);
 		max-width: 60vw;
 		min-width: 60vw;
 		width: 60vw;

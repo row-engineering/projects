@@ -147,7 +147,7 @@
 						display: block;
 						width: 100px;
 						height: 1px;
-						border-top: 1px solid $pumice;
+						border-top: 1px solid var(--pumice, $pumice);
 						position: absolute;
 						top: 0;
 					}

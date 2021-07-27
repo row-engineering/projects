@@ -13,6 +13,8 @@ import throttle from  '../../shared/utils/throttle'
 			this.sectionCount = 0
 			this.headerHeight = innerHeight
 
+			// disable dark mode
+			document.body.classList.add('shadow-ban')
 
 			this.container = document.querySelector('.page-content')
 			this.navigation = false
