@@ -46,7 +46,7 @@
 				&::after {
 					content: '';
 					position: absolute;
-					background-color: #CACACA;
+					background-color: var(--pumice, $pumice);
 					height: 1px;
 					bottom:0;
 					left: 0;
@@ -216,7 +216,7 @@
 			&::after {
 				content: '';
 				border: 0;
-				border-left: 1px solid #CACACA;
+				border-left: 1px solid $pumice;
 				position: absolute;
 				right: 40px;
 				top: 0;
