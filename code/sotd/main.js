@@ -152,11 +152,13 @@ import '../../shared/utils/template'
     },
 
     sendPageView() {
+      const pathname = window.location.pathname
       window.dataLayer.location = window.location.href.split('?')[0]
+      window.dataLayer.page = pathname
       window.dataLayer.title = this.currentStat.description
-	  document.title = window.dataLayer.title + ' - Rest of World';
-	  window.ga( 'set', 'page', window.location.pathname );
-      window.ga( 'send', 'pageview', window.dataLayer );
+      document.title = window.dataLayer.title + ' - Rest of World'
+      window.ga('set', 'page', pathname)
+      window.ga('send', 'pageview', window.dataLayer)
     },
 
     getTags() {
