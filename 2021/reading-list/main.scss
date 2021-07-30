@@ -48,12 +48,12 @@
 
 		.image + p + p,
 		p:nth-last-of-type(2) {
-			color: $ash;
+			color: var(--ash, ash);
 			font-family: $moderat;
 			font-size: 1.8rem;
 
 			a {
-				color: black;
+				color: var(--black, black);
 				border: none;
 
 				&:hover {
@@ -67,7 +67,7 @@
 			line-height: 1;
 
 			a {
-				color: $ash;
+				color: var(--ash, ash);
 				font-family: $monospace;
 				font-size: 1.2rem;
 				border: none;
@@ -170,7 +170,7 @@
 					top: 0;
 					right: 0;
 					height: calc(100% - 40px);
-					border-left: 1px solid $pumice;
+					border-left: 1px solid var(--pumice, $pumice);
 				}
 			}
 
@@ -198,8 +198,8 @@
 			}
 		}
 
-		.post-recirc {
-			border-top-color: $basalt;
+		.footer-recirc {
+			border-top-color: var(--basalt, $basalt);
 		}
 	}
 }

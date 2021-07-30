@@ -180,7 +180,7 @@ html {
 			letter-spacing: 0.3px;
 
 			a {
-				color: black;
+				color: var(--black, black);
 				display: block;
 				height: 100%;
 				padding: 0 16px;
@@ -247,6 +247,8 @@ html {
 		svg {
 			stroke: var(--bright);
 			stroke-width: 2;
+			width: 30px;
+			height: 14px;
 			transform: rotate(180deg);
 			transition: stroke 300ms ease;
 		}
@@ -440,6 +442,7 @@ html {
 					stroke: var(--bright);
 					stroke-width: 5px;
 					width: 10px;
+					height: 15px;
 					top: 2px;
     			transform: rotate(-90deg);
 				}
@@ -502,6 +505,8 @@ html {
 
 		/*** QUOTE CARD ***/
 		.lp-quotes {
+			color: black;
+
 			.lp-quote {
 				margin-bottom: 20px;
 
@@ -1374,6 +1379,7 @@ html {
 						stroke: white;
 						stroke-width: 2px;
 						width: 30px;
+						height: 15px;
 					}
 
 					&--prev {

@@ -41,7 +41,7 @@
 
   .masthead {
     --header-height-1: var(--header-height-2);
-    --mast: white;
+    --mast: var(--white,white);
 
     position: fixed;
     background: var(--bright);
@@ -49,7 +49,7 @@
     &-content { padding: 10px 0; }
 
     &-branding {
-      &__logo svg { fill: white; }
+      &__logo svg { fill: var(--white,white); }
       &__tagline { display: none; }
     }
 
@@ -58,18 +58,18 @@
         top: 0;
 
         .search-form__submit {
-          background-color: white;
+          background-color: var(--white,white);
           color: var(--bright);
         }
 
-        input[name="search"] { color: white; }
+        input[name="search"] { color: var(--white,white); }
       }
 
       &__open {
         top: 0;
 
         .icon-diacritic {
-          fill: white;
+          fill: var(--white,white);
           &--wide {
             height: 16px;
             right: -2px;
@@ -81,14 +81,14 @@
         }
 
         &:hover .icon-diacritic {
-          fill: white;
+          fill: var(--white,white);
           opacity: .6;
         }
       }
     }
   }
 
-  .post-recirc { display: none; }
+  .footer-recirc { display: none; }
 }
 
 /* stylelint-enable */

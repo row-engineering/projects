@@ -8,7 +8,7 @@
     z-index: 10;
     &--desktop { display: none; }
     &--mobile {
-      color: white;
+      color: var(--white,white);
       font-size: 28px;
     }
   }
@@ -80,7 +80,7 @@
         left: -15px;
         top: -3px;
         height: 85px;
-        border-left: 1px solid $gray;
+        border-left: 1px solid var(--pumice, $pumice);
       }
 
       .share-btns__btn:first-child { margin-left: 0; }
@@ -175,11 +175,11 @@
 
       &__credit {
         text-align: right;
-        color: #555;
+        color: var(--ash, $ash);
       }
 
       &__caption {
-        color: #555;
+        color: var(--ash, $ash);
         font-family: 'Moderat', sans-serif;
         font-size: 1.3rem;
         line-height: 1.5;
@@ -274,7 +274,7 @@
       &--desktop {
         display: block;
         font-weight: bold;
-        color: white;
+        color: var(--white,white);
         &::before {
           content: '\2190';
           margin-right: 2px;

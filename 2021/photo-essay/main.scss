@@ -26,6 +26,10 @@
 	}
 }
 
+html {
+	scroll-behavior: smooth;
+}
+
 .article--list.photo-essay {
 	.masthead {
 		background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 0%, $transparent 100%);
@@ -67,8 +71,9 @@
 				&__title,
 				&__dek,
 				&__byline,
-				&__byline a {
-					color: black;
+				&__byline a,
+				&__date {
+					color: var(--black, black);
 				}
 
 				&__section {
@@ -102,7 +107,6 @@
 				}
 
 				&__date {
-					color: black;
 					margin-top: 8px;
 				}
 			}
@@ -187,7 +191,7 @@
 		&:nth-child(odd) {
 			--background: var(--body);
 			--headline: var(--bright);
-			--text: black;
+			--text: var(--black, black);
 		}
 
 		&:nth-child(even) {
@@ -306,7 +310,6 @@
 		.chapter {
 			&-menu {
 				position: absolute;
-				color: white;
 				width: 100vw;
 				max-width: none;
 				top: 0;
@@ -459,7 +462,7 @@
 
 				&__tagline {
 					display: block;
-					color: black;
+					color: var(--black, black);
 				}
 			}
 

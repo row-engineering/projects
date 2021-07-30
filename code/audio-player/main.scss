@@ -42,8 +42,8 @@
 	align-items: center;
 	padding: 20px 0;
 	margin-top: 25px;
-	border-top: 1px solid $pumice;
-	border-bottom: 1px solid $pumice;
+	border-top: 1px solid var(--pumice, $pumice);
+	border-bottom: 1px solid var(--pumice, $pumice);
 
 	button {
 		cursor: pointer;
@@ -66,6 +66,7 @@
 
 		svg {
 			display: block;
+			fill: var(--black, black);
 		}
 
 		&:hover svg {
@@ -134,7 +135,7 @@
 		@include slider-thumb(var(--bright));
 		position: relative;
 		margin-bottom: 10px;
-		background: linear-gradient(to right, #9E9E9E var(--buffered), $pumice var(--buffered));
+		background: linear-gradient(to right, #9E9E9E var(--buffered), var(--pumice, $pumice) var(--buffered));
 
 		&::before {
 			content: '';
@@ -235,7 +236,7 @@
 				top: 0;
 				height: 100%;
 				width: 100%;
-				background: $pumice;
+				background: var(--pumice, $pumice);
 				-webkit-border-radius: 50%;
 				clip: rect(0px, 50px, 50px, 25px);
 
@@ -302,7 +303,7 @@
 
 				&-input {
 					@include slider-thumb(black);
-					background: linear-gradient(to right, #9E9E9E var(--volume), $pumice var(--volume));
+					background: linear-gradient(to right, #9E9E9E var(--volume), var(--pumice, $pumice) var(--volume));
 				}
 			}
 
@@ -391,7 +392,7 @@
 			width: 220px;
 			bottom: 40px;
 			background: var(--body);
-			border: 1px solid $pumice;
+			border: 1px solid var(--pumice, $pumice);
 			padding: 15px;
 			border-radius: 5px;
 			opacity: 1;

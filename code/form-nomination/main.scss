@@ -32,9 +32,9 @@
 		padding: 12px 17px 10px 12px;
 		clear: unset;
 		display: block;
-		color: #555555;
+		color: var(--ash, $ash);
 		font-size: 1.2rem;
-		border: 1px solid #CACACA;
+		border: 1px solid var(--pumice, $pumice);
 		min-width: 200px;
 	}
 
