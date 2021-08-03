@@ -1,12 +1,3 @@
-/*
-
-TODO
-
-- Update file base path to CDN
-- ...Rename this so it doesn't look like a tech pub can't spell TikTok?
-
-*/
-
 import config from './config'
 
 import throttle from  '../../shared/utils/throttle'

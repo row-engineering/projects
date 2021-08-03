@@ -1,39 +1,39 @@
 var labs = {
 	experiments: {
-		"dark-mode": {
-			"name": "Darkmode",
-			"description": "Light-on-dark color scheme",
-			"status": "active",
-			"id": "dm"
+		'dark-mode': {
+			'name': 'Darkmode',
+			'description': 'Light-on-dark color scheme',
+			'status': 'active',
+			'id': 'dm'
 		},
-		"article-recirc": {
-			"name": "'Featured Story' Recirculation",
-			"description": "New alternative recirculation treatment for bottom of Articles",
-			"status": "development",
-			"id": "recirc"
+		'article-recirc': {
+			'name': '\'Featured Story\' Recirculation',
+			'description': 'New alternative recirculation treatment for bottom of Articles',
+			'status': 'development',
+			'id': 'recirc'
 		},
-		"newsletter-signup": {
-			"name": "Newsletter Inline Module",
-			"description": "Preview inline version of the newsletter sign-up module for Articles",
-			"status": "development",
-			"id": "ns"
+		'newsletter-signup': {
+			'name': 'Newsletter Inline Module',
+			'description': 'Preview inline version of the newsletter sign-up module for Articles',
+			'status': 'development',
+			'id': 'ns'
 		},
-		"text-to-speech": {
-			"name": "Text to Speech",
-			"description": "Sandbox to use browsers text-to-speech API to allow articles to be read",
-			"status": "hold",
-			"id": "tts"
+		'text-to-speech': {
+			'name': 'Text to Speech',
+			'description': 'Sandbox to use browsers text-to-speech API to allow articles to be read',
+			'status': 'hold',
+			'id': 'tts'
 		},
 	},
 
-    labels: {
-        "most-popular-articles": "Snapshot of most popular story data to display faster as you go from page to page",
-        "_palette": "When a palette color is assigned, it is stored so we can use it consistently",
-        "most-popular-cachetime": "Notes the last time Most Popular story data was requested. If older than 10 minutes we make a new request",
-        "nl": "We don't want to ask you to sign-up for our newsletter of we happen to know that you already did or declined to do so",
-        "darkmode": "Dark mode setting",
-        "list-hotspot-pulse": "Article experience setting",
-    },
+	labels: {
+		'most-popular-articles': 'Snapshot of most popular story data to display faster as you go from page to page',
+		'_palette': 'When a palette color is assigned, it is stored so we can use it consistently',
+		'most-popular-cachetime': 'Notes the last time Most Popular story data was requested. If older than 10 minutes we make a new request',
+		'nl': 'We don\'t want to ask you to sign-up for our newsletter of we happen to know that you already did or declined to do so',
+		'darkmode': 'Dark mode setting',
+		'list-hotspot-pulse': 'Article experience setting',
+	},
  
 	init: function(){
 		console.log('Labs');
@@ -71,20 +71,20 @@ var labs = {
 			c = ' checked';
 		}
 
-        if (item.status === 'active' || item.status === 'development' ) {
-            html = [
-                '<div class="lab-item" id="lab-' + key + '">',
-                    '<div class="lab-item-text">',
-                        '<label for="' + item.name + '">' + item.name + '</label>',
-                        '<p>' + item.description + '</p>',
-                        '<span>' + item.status + '</span>',
-                    '</div>',
-                    '<div class="lab-item-switch">',
-                        '<input type="checkbox" name="' + key + '"' + c + '>',
-                    '</div>',
-                '</div>'
-            ].join('');
-        }
+		if (item.status === 'active' || item.status === 'development' ) {
+			html = [
+				'<div class="lab-item" id="lab-' + key + '">',
+					'<div class="lab-item-text">',
+						'<label for="' + item.name + '">' + item.name + '</label>',
+						'<p>' + item.description + '</p>',
+						'<span>' + item.status + '</span>',
+					'</div>',
+					'<div class="lab-item-switch">',
+						'<input type="checkbox" name="' + key + '"' + c + '>',
+					'</div>',
+				'</div>'
+			].join('');
+		}
 
 		return html;
 	},
@@ -101,7 +101,7 @@ var labs = {
 					continue;
 				}
 
-                var label = this.labels[k] || false
+				var label = this.labels[k] || false
 
 				var desc = (label) ? [
 					'<tr>',
@@ -116,7 +116,7 @@ var labs = {
 					v = '<span contenteditable="true" data-key="' + k + '">' + v + '</span>' + deleteBtnHTML;
 				}
 
-				var cleanKey = k.replace(/[\W_]+/g,"");
+				var cleanKey = k.replace(/[\W_]+/g,'');
 
 				tables += [
 					'<table id="key-' + cleanKey + '">',
@@ -136,7 +136,7 @@ var labs = {
 
 		var html = [
 			'<hr>',
-            '<h3>Device Settings</h3>',
+			'<h3>Device Settings</h3>',
 			'<p>We save <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" target="_blank" title="Learn more about localStorage">state</a> information on your device to provide a better site experience. None of this information is collected or shared.</p><p>You can delete or modify it. Nothing terrible will happen.</p>',
 			tables,
 		].join('');
@@ -222,7 +222,7 @@ var labs = {
 			return;
 		}
 		var key = el.getAttribute( 'data-key' ) || false;
-		var cleanKey = key.replace(/[\W_]+/g,"");
+		var cleanKey = key.replace(/[\W_]+/g,'');
 		console.log('key', cleanKey, key);
 		if (key) {
 			localStorage.removeItem( key );
@@ -232,7 +232,7 @@ var labs = {
 					'<tr>',
 					'<td>&nbsp;</td>',
 					'<td>Deleted</td>',
-				'</tr>',
+					'</tr>',
 				].join('');
 			}
 		}
