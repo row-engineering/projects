@@ -16,6 +16,15 @@ h1 {
 .lab-item-text {
 	width: 80%;
 }
+
+.lab-item-text span {
+    font-size: 11px;
+    background-color: var(--bright);
+    color: white;
+    padding: 4px 6px;
+    border-radius: 3px;
+}
+
 .lab-item-switch {
 	width: 10%;
 	float: right;
@@ -66,6 +75,8 @@ tr:nth-child(3) td:nth-child(2) {
 	font-family: "Moderat", sans-serif;;
     font-size: inherit;
 	font-size: 14px;
+    padding-right: 26px;
+    word-break: break-word;
 }
 
 td.lab-ls-key {

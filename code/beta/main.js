@@ -3,19 +3,19 @@ var labs = {
 		"dark-mode": {
 			"name": "Darkmode",
 			"description": "Light-on-dark color scheme",
-			"status": "early",
+			"status": "active",
 			"id": "dm"
 		},
 		"article-recirc": {
 			"name": "Featured Recirc",
-			"description": "New experimental recirculation treatment in the Articles",
+			"description": "New alternative recirculation treatment for bottom of Articles",
 			"status": "development",
 			"id": "recirc"
 		},
 		"newsletter-signup": {
-			"name": "Newsletter Sign-up",
-			"description": "Version 2 of the newsletter sign-up module",
-			"status": "active",
+			"name": "Newsletter Inline Module",
+			"description": "Preview inline version of the newsletter sign-up module for Articles",
+			"status": "development",
 			"id": "ns"
 		},
 		"text-to-speech": {
@@ -25,6 +25,16 @@ var labs = {
 			"id": "tts"
 		},
 	},
+
+    labels: {
+        "most-popular-articles": "Snapshot of most popular story data to display faster as you go from page to page",
+        "_palette": "When a palette color is assigned, it is stored so we can use it consistently",
+        "most-popular-cachetime": "Notes the last time Most Popular story data was requested. If older than 10 minutes we make a new request",
+        "nl": "We don't want to ask you to sign-up for our newsletter of we happen to know that you already did or declined to do so",
+        "darkmode": "Dark mode setting",
+        "list-hotspot-pulse": "Article experience setting",
+    },
+ 
 	init: function(){
 		console.log('Labs');
 		this.render();
@@ -60,20 +70,22 @@ var labs = {
 		if (status) {
 			c = ' checked';
 		}
-console.log('status');
 
-		html = [
-			'<div class="lab-item" id="lab-' + key + '">',
-				'<div class="lab-item-text">',
-					'<label for="' + item.name + '">' + item.name + '</label>',
-					'<p>' + item.description + '</p>',
-					// '<span>' + item.status + '</span>',
-				'</div>',
-				'<div class="lab-item-switch">',
-					'<input type="checkbox" name="' + key + '"' + c + '>',
-				'</div>',
-			'</div>'
-		].join('');
+        if (item.status === 'active' || item.status === 'development' ) {
+            html = [
+                '<div class="lab-item" id="lab-' + key + '">',
+                    '<div class="lab-item-text">',
+                        '<label for="' + item.name + '">' + item.name + '</label>',
+                        '<p>' + item.description + '</p>',
+                        '<span>' + item.status + '</span>',
+                    '</div>',
+                    '<div class="lab-item-switch">',
+                        '<input type="checkbox" name="' + key + '"' + c + '>',
+                    '</div>',
+                '</div>'
+            ].join('');
+        }
+
 		return html;
 	},
 
@@ -89,12 +101,14 @@ console.log('status');
 					continue;
 				}
 
-				var desc = (true) ? [
+                var label = this.labels[k] || false
+
+				var desc = (label) ? [
 					'<tr>',
 						'<td>Explanation</td>',
-						'<td class="lab-ls-desc">Blah</td>',
+						'<td class="lab-ls-desc">' + label + '</td>',
 					'</tr>',
-				].join('') : '';
+				].join('') : '' 
 
 				if (v.length > 199 ) {
 					v = '<span class="truncate" contenteditable="true" data-key="' + k + '">' + v + '</span>' + deleteBtnHTML + '<button class="ls-toggle down">&raquo;</button>';
@@ -121,7 +135,9 @@ console.log('status');
 		}
 
 		var html = [
-			'<h4>Saved values in localStorage</h4>',
+			'<hr>',
+            '<h3>Device Settings</h3>',
+			'<p>We save <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" target="_blank" title="Learn more about localStorage">state</a> information on your device to provide a better site experience. None of this information is collected or shared.</p><p>You can delete or modify it. Nothing terrible will happen.</p>',
 			tables,
 		].join('');
 
