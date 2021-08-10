@@ -31,7 +31,7 @@ var labs = {
 		'_palette': 'When a palette color is assigned, it is stored so we can use it consistently',
 		'most-popular-cachetime': 'Notes the last time Most Popular story data was requested. If older than 10 minutes we make a new request',
 		'nl': 'We don\'t want to ask you to sign-up for our newsletter of we happen to know that you already did or declined to do so',
-		'darkmode': 'Dark mode setting',
+		'dark-mode': 'Dark mode setting',
 		'list-hotspot-pulse': 'Article experience setting',
 	},
  

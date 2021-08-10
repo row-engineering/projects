@@ -4,8 +4,8 @@ h1 {
 
 .lab-item {
 	border-top: 1px solid #ccc;
-    margin-top: 20px;
-    padding-top: 20px;
+	margin-top: 20px;
+	padding-top: 20px;
 }
 
 .lab-item-text,
@@ -18,11 +18,11 @@ h1 {
 }
 
 .lab-item-text span {
-    font-size: 11px;
-    background-color: var(--bright);
-    color: white;
-    padding: 4px 6px;
-    border-radius: 3px;
+	font-size: 11px;
+	background-color: var(--bright);
+	color: var(--white, white);
+	padding: 4px 6px;
+	border-radius: 3px;
 }
 
 .lab-item-switch {
@@ -68,49 +68,45 @@ td:first-child {
 
 td:nth-child(2) {
 	font-family: monospace;
-    font-size: 12px;
+	font-size: 12px;
 }
 
 tr:nth-child(3) td:nth-child(2) {
-	font-family: "Moderat", sans-serif;;
-    font-size: inherit;
+	font-family: "Moderat", sans-serif;
+	font-size: inherit;
 	font-size: 14px;
-    padding-right: 26px;
-    word-break: break-word;
-}
-
-td.lab-ls-key {
-
+	padding-right: 26px;
+	word-break: break-word;
 }
 
 td.lab-ls-val span {
-    background-color: white;
-    padding: 1px 6px;
-    border: 1px solid #ccc;
-    display: inline-block;
+	color: black;
+	background-color: white;
+	padding: 1px 6px;
+	border: 1px solid #ccc;
+	display: inline-block;
 	width: calc(100% - 25px);
 	float: left;
-
 }
 
 .truncate {
 	display: -webkit-box !important;
 	-webkit-line-clamp: 3;
-	-webkit-box-orient: vertical;  
+	-webkit-box-orient: vertical;
 	overflow: hidden;
 }
 
 article button {
 	border: 1px solid transparent;
-    padding: 1px 6px;
-    margin: 3px 0;
-    font-size: 10px;
-    background-color: transparent;
+	padding: 1px 6px;
+	margin: 3px 0;
+	font-size: 10px;
+	background-color: transparent;
 	float: right;
 }
 
 .ls-toggle {
-	transform: rotate( 90deg );
+	transform: rotate(90deg);
 	font-size: 14px;
 	font-weight: 600;
 	font-family: sans-serif;
@@ -120,16 +116,16 @@ article button {
 }
 
 .ls-toggle.up {
-	transform: rotate( -90deg );
+	transform: rotate(-90deg);
 }
 
 .ls-delete {
-    font-size: 14px;
-    font-family: sans-serif;
-    line-height: 18px;
-    margin: 0;
-    padding: 1px 6px 2px 6px;
-    text-align: center;
+	font-size: 14px;
+	font-family: sans-serif;
+	line-height: 18px;
+	margin: 0;
+	padding: 1px 6px 2px 6px;
+	text-align: center;
 	float: right;
 	opacity: 0.3;
 }
@@ -138,11 +134,8 @@ table:hover .ls-delete,
 table:hover .ls-toggle {
 	opacity: 1;
 }
+
 .ls-delete:hover,
 .ls-toggle:hover {
 	border: 1px solid var(--bright);
-}
-
-.dark-mode td.lab-ls-val span {
-    color: black;
 }
