@@ -140,7 +140,11 @@ table:hover .ls-toggle {
 	border: 1px solid var(--bright);
 }
 
-.dark-mode .lab-item-text span,
-.dark-mode td.lab-ls-val span {
+.dark-mode .lab-item-text span {
     color: var(--body);
 }
+
+.dark-mode td.lab-ls-val span {
+    color: black;
+}
+
