@@ -139,3 +139,8 @@ table:hover .ls-toggle {
 .ls-toggle:hover {
 	border: 1px solid var(--bright);
 }
+
+.dark-mode .lab-item-text span,
+.dark-mode td.lab-ls-val span {
+    color: var(--body);
+}
