@@ -7,7 +7,7 @@ var labs = {
 			"id": "dm"
 		},
 		"article-recirc": {
-			"name": "Featured Recirc",
+			"name": "'Featured Story' Recirculation",
 			"description": "New alternative recirculation treatment for bottom of Articles",
 			"status": "development",
 			"id": "recirc"
