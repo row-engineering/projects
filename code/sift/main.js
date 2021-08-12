@@ -1,14 +1,14 @@
-import throttle from  '../../shared/utils/throttle'
-
 (function() {
 
 	const PhotoEssay = {
 
 		init() {
 			this.groupContent()
+
+			LazyLoad.observe()
+
 			this.saveEls()
 			this.scrollListener()
-			// this.loadScript( 'rellax/rellax.min.js', this.initParallax )
 		},
 
 		groupContent() {
@@ -18,6 +18,10 @@ import throttle from  '../../shared/utils/throttle'
 
 				const screens = gallery.querySelectorAll('.gallery__image')
 				screens.forEach(screen => {
+					// override size styles set by gallery JS
+					const img = screen.querySelector('img')
+					img.style = ''
+					
 					const imageHTML = screen.querySelector('.image').outerHTML
 					const caption = screen.querySelector('.blocks-gallery-item__caption')
 					const captionHTML = caption ? `<div class="sift-screen__text-container">${caption.innerHTML}</div>` : ''
@@ -68,22 +72,6 @@ import throttle from  '../../shared/utils/throttle'
 					}
 				})
 			})
-
-
-		},
-
-		initParallax() {
-			this.rellax = new('.rellax')
-		},
-
-		loadScript(script, callback) {
-			const el = document.createElement('script')
-			const self = this
-			el.src = '/wp-content/projects/vendor/' + script
-			el.onload = function(){
-				callback.bind(self).call()
-			}
-			document.body.insertAdjacentElement('beforeend', el)
 		}
 	}
 
