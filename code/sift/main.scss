@@ -18,6 +18,8 @@
 		}
 
 		&__asset {
+			background: $basalt;
+	
 			.image {
 				width: 100vw;
 				max-width: none;
@@ -54,6 +56,12 @@
 				left: 30px;
 			}
 		}
+
+		// &:last-child {
+		// 	.sift-screen__text-container {
+		// 		bottom: 60vh;
+		// 	}
+		// }
 	}
 
 	&--fixed {
@@ -69,11 +77,19 @@
 				top: 0;
 			}
 
+			// &__text {
+			// 	position: static;
+			// }
+
 			&--active {
 				opacity: 1;
 				transition: opacity 150ms ease;
 				z-index: 1;
 			}
+
+			// &:last-child .sift-screen__text-container {
+			// 	transform: translateY(50vh);
+			// }
 		}
 	}
 
@@ -89,5 +105,18 @@
 
 	@media (min-width: $maxwidth) {
 		margin: 0 calc((50vw - 720px) * -1);
+	}
+
+	@media (orientation: landscape) {
+		&-screen__asset .image {
+			&--portrait,
+			&--portrait img {
+				width: 50vw;
+			}
+	
+			&--portrait {
+				margin-right: 0;
+			}
+		}
 	}
 }

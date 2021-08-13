@@ -4,9 +4,7 @@
 
 		init() {
 			this.groupContent()
-
-			LazyLoad.observe()
-
+			this.initLazyLoad()
 			this.saveEls()
 			this.scrollListener()
 		},
@@ -37,6 +35,19 @@
 			})
 		},
 
+		initLazyLoad() {
+			if (window.LazyLoad) {
+				LazyLoad.observe()
+			} else {
+				const interval = setInterval(() => {
+					if (window.LazyLoad) {
+						LazyLoad.observe()
+						clearInterval(interval)
+					}
+				}, 300)
+			}
+		},
+
 		saveEls() {
 			this.els = []
 
@@ -56,7 +67,7 @@
 					const container = sift.container
 					const rect = container.getBoundingClientRect()
 
-					if (rect.top < 10 && rect.bottom >= (windowHeight / 5)) {
+					if (rect.top < 10 && rect.bottom >= windowHeight) {
 						container.classList.add('sift--fixed')
 						const screens = sift.screens
 						screens.forEach(screen => {
