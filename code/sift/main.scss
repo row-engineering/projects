@@ -8,6 +8,7 @@
 
 	&-screen {
 		position: relative;
+		width: 100vw;
 		height: 100vh;
 		margin-bottom: 40px;
 
@@ -19,11 +20,10 @@
 
 		&__asset {
 			background: $basalt;
-	
+
 			.image {
-				width: 100vw;
 				max-width: none;
-		
+
 				img {
 					height: 100vh;
 					width: 100vw;
@@ -38,14 +38,10 @@
 		}
 
 		&__text {
-			position: absolute;
-			top: 0;
-			z-index: 1;
-
 			&-container {
 				position: absolute;
 				color: white;
-				text-shadow: 0px 0px 2px rgba(0, 0, 0, 50%);
+				text-shadow: 0px 0px 4px rgba(0, 0, 0, 50%);
 				// background: $basalt;
 				font-family: $gtsectra;
 				font-size: 1.8rem;
@@ -57,17 +53,20 @@
 			}
 		}
 
-		// &:last-child {
-		// 	.sift-screen__text-container {
-		// 		bottom: 60vh;
-		// 	}
-		// }
+		&:last-child {
+			height: 150vh;
+			padding-top: 50vh;
+
+			.sift-screen__text {
+				&-container {
+					bottom: auto;
+					top: 60vh;
+				}
+			}
+		}
 	}
 
 	&--fixed {
-		position: relative;
-		z-index: 10;
-
 		.sift-screen {
 			opacity: 0;
 			transition: opacity 150ms ease 150ms;
@@ -77,19 +76,11 @@
 				top: 0;
 			}
 
-			// &__text {
-			// 	position: static;
-			// }
-
 			&--active {
 				opacity: 1;
 				transition: opacity 150ms ease;
 				z-index: 1;
 			}
-
-			// &:last-child .sift-screen__text-container {
-			// 	transform: translateY(50vh);
-			// }
 		}
 	}
 
@@ -98,7 +89,7 @@
 			margin-bottom: 60px;
 
 			&__text-container {
-				left: 10%;
+				left: 5%;
 			}
 		}
 	}
@@ -113,7 +104,7 @@
 			&--portrait img {
 				width: 50vw;
 			}
-	
+
 			&--portrait {
 				margin-right: 0;
 			}
