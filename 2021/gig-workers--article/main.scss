@@ -1,3 +1,5 @@
+/* stylelint-disable declaration-no-important */
+
 @import '../../symlinked-styles/production/variables';
 
 .gig-workers {
@@ -17,6 +19,10 @@
 		&-subheader__meta {
 			border-bottom: none;
 		}
+	}
+
+	#most-popular-article {
+		display: none !important;
 	}
 
 	@media (min-width: $desktop) {
@@ -39,6 +45,12 @@
 		a {
 			border: none;
 		}
+	}
+
+	/* Inline ToC */
+
+	&__inline-nav {
+		display: none;
 	}
 
 	/* Nav */
@@ -132,7 +144,7 @@
 			pointer-events: all;
 			transform: scaleX(1);
 			transition: transform 300ms $outexpo;
-			
+
 			.gig-workers__toc {
 				opacity: 1;
 				transition: opacity 300ms ease-in 250ms;
@@ -219,6 +231,16 @@
 		&__nav-menu {
 			width: 320px;
 		}
+
+		&__inline-nav {
+			display: block;
+			float: right;
+			width: 360px;
+			margin: 0 20px 30px;
+			padding: 15px 0;
+			border-top: 1px solid var(--bright);
+			border-bottom: 3px solid var(--bright);
+		}
 	}
 
 	@media (min-width: $desktop) {
@@ -248,3 +270,5 @@
 		}
 	}
 }
+
+/* stylelint-enable */

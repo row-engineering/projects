@@ -56,6 +56,7 @@
 			document.body.className += ` gig-workers gig-workers--${this.group}`
 
 			this.addNavigation()
+			this.addTableOfContents()
 			this.addSeriesExplainer()
 			this.addCustomStyles()
 			this.addEventListeners()
@@ -86,6 +87,36 @@
 			}
 		},
 
+		addTableOfContents() {
+			const placement = document.querySelector('.placement[data-position="1"]')
+			if (placement) {
+				if (placement.querySelector('#most-popular')) {
+					this.insertInlineTOC()
+				} else {
+					let count = 0
+					const interval = setInterval(() => {
+						if (placement.querySelector('#most-popular') || count > 5) {
+							this.insertInlineTOC()
+							clearInterval(interval)
+						} else {
+							count++
+						}
+					}, 150)
+				}
+			}
+		},
+
+		insertInlineTOC() {
+			const placement = document.querySelector('.placement[data-position="1"]')
+			placement.innerHTML = `
+				<div class="gig-workers__inline-nav">
+					${this.getTableOfContents()}
+				</div>
+			`
+			placement.id = 'gig-workers-toc'
+			placement.style.display = 'block'
+		},
+
 		getTableOfContents() {
 			let tocHTML = ''
 			let tocSections = {}
@@ -113,10 +144,13 @@
 			}
 
 			return `
-				<ul class="gig-workers__toc">
-					<li><a class="gig-workers__toc-item mono" href="/2021/beyond-silicon-valley/">Landing Page</a></li>
-					${tocHTML}
-				</ul>
+				<div class="gig-workers__toc">
+					<div class="gig-workers__toc-header">Table of Contents</div>
+					<ul>
+						<li><a class="gig-workers__toc-item mono" href="/2021/beyond-silicon-valley/">Landing Page</a></li>
+						${tocHTML}
+					</ul>
+				</div>
 			`
 		},
 
