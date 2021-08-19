@@ -68,7 +68,7 @@
 					const container = sift.container
 					const rect = container.getBoundingClientRect()
 
-					if (rect.top < 10 && rect.bottom >= windowHeight) {
+					if (rect.top < 0 && rect.bottom >= windowHeight) {
 						container.classList.add('sift--fixed')
 						const screens = sift.screens
 						screens.forEach(screen => {
