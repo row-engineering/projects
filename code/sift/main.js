@@ -19,7 +19,7 @@
 					// override size styles set by gallery JS
 					const img = screen.querySelector('img')
 					img.style = ''
-					img.sizes = img.closest('.image').classList.contains('image--landscape') ? '100vw' : '(orientation: portrait) 100vw, 50vw'
+					img.sizes = img.closest('.image').classList.contains('image--landscape') ? '(orientation: portrait) 300vw, 100vw' : '(orientation: portrait) 100vw, 50vw'
 					
 					const imageHTML = screen.querySelector('.image').outerHTML
 					const caption = screen.querySelector('.blocks-gallery-item__caption')
