@@ -44,16 +44,18 @@
 			}
 			this.config.collections[groupName].fetched = true
 
-			this.checkIfDone()
+			this.proceedIfDone()
 		},
 
-		checkIfDone() {
+		proceedIfDone() {
 			let allDone = true
 			for (const group in this.config.collections) {
 				if (!this.config.collections[group].fetched) allDone = false
 			}
 
-			return allDone
+			if (allDone) {
+				this.init()
+			}
 		},
 
 		init() {
