@@ -20,6 +20,69 @@
 		}
 	}
 
+	/* Header Overrides */
+
+	&.article.gig-workers--landing {
+		.post-header {
+			background: $basalt;
+			height: auto;
+
+			&__text {
+				position: relative;
+				left: auto;
+				bottom: auto;
+				padding: calc(var(--header-height-1) + 30px) 20px 40px;
+			}
+
+			&__image {
+				position: absolute;
+				top: 0;
+
+				#featured-video-player {
+					position: absolute;
+					top: auto;
+					bottom: 0;
+
+					iframe {
+						bottom: 0;
+						top: auto;
+						left: 50%;
+						transform: translate(-50%, 0);
+					}
+				}
+
+				&.active #featured-video-player {
+					position: fixed;
+					top: 0;
+				}
+			}
+
+			&::after {
+				top: 0;
+				height: 100%;
+				background: rgba(0, 0, 0, .4);
+				z-index: 1;
+			}
+		}
+
+		.post-subheader {
+			max-width: none;
+			margin: 0 0 30px;
+
+			a {
+				color: white;
+			}
+		}
+
+		.post-header__text::before,
+		.post-image-credit::before,
+		.post-subheader::before {
+			content: none;
+		}
+	}
+
+	/* Case Studies */
+
 	@mixin small-font {
 		&-stat { font-size: 2rem; }
 		&-desc { font-size: 1.4rem }

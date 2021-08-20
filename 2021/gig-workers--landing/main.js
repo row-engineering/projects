@@ -29,8 +29,51 @@
 			this.buildDataGraf(dataGraf)
 		},
 
+		/******** INTRO ********/
+
 		buildIntro(els) {
+			const headerText = document.querySelector('.post-header__text')
+			if (headerText) {
+				// subheader
+				const subheader = document.querySelector('.post-subheader')
+				if (subheader) {
+					headerText.insertAdjacentElement('beforeend', subheader)
+				}
+
+				// intro
+				const introHTML = `
+					<div class="gig-workers__intro">
+						<div class="gig-workers__intro-text">
+							${els.map(el => { return el.outerHTML }).join('')}
+						</div>
+					</div>
+				`
+				headerText.insertAdjacentHTML('beforeend', introHTML)
+
+				// table of contents
+
+				// background listener
+				this.headerListener()
+			}
 		},
+
+		headerListener() {
+			const header = document.querySelector('.post-header__text')
+			const background = document.querySelector('.post-header__image')
+
+			if (header && background) {
+				this.setHeaderBackground(header, background)
+				window.addEventListener('scroll', () => this.setHeaderBackground(header, background))
+			}
+		},
+
+		setHeaderBackground(header, background) {
+			const rect = header.getBoundingClientRect()
+			const inView = rect.top <= window.innerHeight && rect.bottom > window.innerHeight
+			inView ? background.classList.add('active') : background.classList.remove('active')
+		},
+
+		/******** CASE STUDIES ********/
 
 		buildCaseStudies(els) {
 			const postContent = document.querySelector('.post-content')
@@ -161,6 +204,8 @@
 
 			return figure
 		},
+
+		/******** DATA GRAF ********/
 
 		buildDataGraf(els) {
 		}
