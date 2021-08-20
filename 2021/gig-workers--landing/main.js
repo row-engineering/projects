@@ -12,7 +12,7 @@
 
 			const els = document.querySelectorAll('.post-content > *')
 			els.forEach(el => {
-				if (el.tagName.toLowerCase() !== 'hr' && !el.classList.contains('chapter-break')) {
+				if (el.tagName.toLowerCase() !== 'hr' && !el.classList.contains('chapter_break')) {
 					group.push(el)
 				} else {
 					groups.push(group)
