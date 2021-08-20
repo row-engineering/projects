@@ -10,13 +10,13 @@
 		z-index: 215;	// sit over gig workers nav
 	}
 
-	.post {
-		&-header__text::before,
-		&-subheader::before {
+	&.article .post {
+		.post-header__text::before,
+		.post-subheader::before {
 			display: none;
 		}
 
-		&-subheader__meta {
+		.post-subheader__meta {
 			border-bottom: none;
 		}
 	}

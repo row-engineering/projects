@@ -33,7 +33,7 @@
 			if (stories) {
 				stories.forEach(story => {
 					if (story.id) {
-						if (story.link === location.pathname) {
+						if (story.link.indexOf(location.pathname) > -1) {
 							this.config.group = groupName
 						}
 						this.config.collections[groupName].stories.push(story)
@@ -129,7 +129,7 @@
 						<ul class="gig-workers__toc-group ${currentClass}">
 					`
 				this.config.collections[group].stories.forEach(story => {
-					const selectedClass = location.pathname === story.link ? 'selected' : ''
+					const selectedClass = story.link.indexOf(location.pathname) > -1 ? 'selected' : ''
 
 					tocSections[group] += `<li class="gig-workers__toc-item ${selectedClass}"><a href="${story.link}">${story.title}</a></li>`
 				})
@@ -143,14 +143,14 @@
 			}
 
 			// TO DO: update URLs & copy
-			const isLeadArticle = location.pathname === '/2021/beyond-silicon-valley/'
+			const isLeadArticle = location.pathname === '/2021/gig-worker-lead-article/'
 			return `
 				<div class="gig-workers__toc">
 					<ul>
-						<li class="gig-workers__toc-item"><a href="/2021/beyond-silicon-valley/">
+						<li class="gig-workers__toc-item"><a href="/2021/gig-workers/">
 							<span>Landing Page:</span> Text about the landing page goes here
 						</a></li>
-						<li class="gig-workers__toc-item ${isLeadArticle ? 'selected' : ''}"><a href="/2021/beyond-silicon-valley/">
+						<li class="gig-workers__toc-item ${isLeadArticle ? 'selected' : ''}"><a href="/2021/gig-worker-lead-article/">
 							<span>Lead Article:</span> Lorem ipsum etc etc etc
 						</a></li>
 						${tocHTML}
@@ -164,7 +164,7 @@
 			const seriesExplainer = `
 				<div class="gig-workers__explainer">
 					<div class="gig-workers__explainer-wrapper">
-						<a href="/2021/beyond-silicon-valley/">
+						<a href="/2021/gig-workers/">
 							<svg class="gig-workers__explainer-arrow" width="26" height="15" viewBox="0 0 26 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L13 13L25 1" stroke="var(--bright)" stroke-width="2"></path></svg>
 							<h3>
 								<span>More from this series</span>
