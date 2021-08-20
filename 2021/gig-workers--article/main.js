@@ -7,12 +7,14 @@
 				'case-studies': {
 					'key': 'gig-worker-case-studies',
 					'title': 'Case Studies',
-					'stories': []
+					'stories': [],
+					'fetched': false
 				},
 				'data-viz': {
 					'key': 'gig-worker-data-viz',
 					'title': 'Data Viz',
-					'stories': []
+					'stories': [],
+					'fetched': false
 				}
 			},
 		},
@@ -30,7 +32,6 @@
 		getStoryGroup(req, groupName) {
 			const response = JSON.parse(req.responseText)
 			const stories = response.items
-			console.log('getStoryGroup', groupName)
 			if (stories) {
 				stories.forEach(story => {
 					if (story.id) {
@@ -40,18 +41,19 @@
 						this.config.collections[groupName].stories.push(story)
 					}
 				})
-				console.log('getStoryGroup', this.config.collections[groupName].stories)
 			}
+			this.config.collections[groupName].fetched = true
 
-			this.checkIfDone(groupName)
+			this.checkIfDone()
 		},
 
-		checkIfDone(groupName) {
-			// if this is the last group, then we can go ahead with building the rest of the page elements
-			const groups = Object.keys(this.config.collections)
-			if (groupName === groups[groups.length - 1]) {
-				this.init()
+		checkIfDone() {
+			let allDone = true
+			for (const group in this.config.collections) {
+				if (!this.config.collections[group].fetched) allDone = false
 			}
+
+			return allDone
 		},
 
 		init() {
