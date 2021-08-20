@@ -218,6 +218,10 @@
 				background: var(--body);
 				border: $default-border;
 
+				&:visited {
+					color: var(--bright);
+				}
+
 				svg {
 					fill: var(--bright);
 				}

@@ -30,6 +30,7 @@
 		getStoryGroup(req, groupName) {
 			const response = JSON.parse(req.responseText)
 			const stories = response.items
+			console.log('getStoryGroup', groupName)
 			if (stories) {
 				stories.forEach(story => {
 					if (story.id) {
@@ -39,6 +40,7 @@
 						this.config.collections[groupName].stories.push(story)
 					}
 				})
+				console.log('getStoryGroup', this.config.collections[groupName].stories)
 			}
 
 			this.checkIfDone(groupName)
