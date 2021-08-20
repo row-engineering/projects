@@ -1,0 +1,216 @@
+(function() {
+
+	const GWLanding = {
+		init() {
+			document.body.className += ' gig-workers gig-workers--landing'
+
+			this.groupContent()
+		},
+
+		groupContent() {
+			let groups = [], group = []
+
+			const els = document.querySelectorAll('.post-content > *')
+			els.forEach(el => {
+				if (el.tagName.toLowerCase() !== 'hr' && !el.classList.contains('chapter-break')) {
+					group.push(el)
+				} else {
+					groups.push(group)
+					group = []
+				}
+				el.parentElement.removeChild(el)
+			})
+			groups.push(group)
+
+			const [intro, caseStudies, dataGraf] = groups
+
+			this.buildIntro(intro)
+			this.buildCaseStudies(caseStudies)
+			this.buildDataGraf(dataGraf)
+		},
+
+		/******** INTRO ********/
+
+		buildIntro(els) {
+			const headerText = document.querySelector('.post-header__text')
+			if (headerText) {
+				// subheader
+				const subheader = document.querySelector('.post-subheader')
+				if (subheader) {
+					headerText.insertAdjacentElement('beforeend', subheader)
+				}
+
+				// intro
+				const introHTML = `
+					<div class="gig-workers__intro">
+						<div class="gig-workers__intro-text">
+							${els.map(el => { return el.outerHTML }).join('')}
+						</div>
+					</div>
+				`
+				headerText.insertAdjacentHTML('beforeend', introHTML)
+
+				// table of contents
+
+				// background listener
+				this.headerListener()
+			}
+		},
+
+		headerListener() {
+			const header = document.querySelector('.post-header__text')
+			const background = document.querySelector('.post-header__image')
+
+			if (header && background) {
+				this.setHeaderBackground(header, background)
+				window.addEventListener('scroll', () => this.setHeaderBackground(header, background))
+			}
+		},
+
+		setHeaderBackground(header, background) {
+			const rect = header.getBoundingClientRect()
+			const inView = rect.top <= window.innerHeight && rect.bottom > window.innerHeight
+			inView ? background.classList.add('active') : background.classList.remove('active')
+		},
+
+		/******** CASE STUDIES ********/
+
+		buildCaseStudies(els) {
+			const postContent = document.querySelector('.post-content')
+			if (postContent) {
+
+				const header = els[0].tagName.toLowerCase() === 'h2' ? els.shift() : false
+
+				// separate elements into groups
+				let caseStudies = this.groupCaseStudies(els)
+
+				// generate proper markup
+				caseStudies = this.generateCaseStudyMarkup(caseStudies)
+
+				// insert HTML
+				const caseStudiesHTML = `
+					<div class="gig-workers__cases">
+						${header.outerHTML}
+						<div class="gig-workers__cases-wrapper">
+							${caseStudies.join('')}
+						</div>
+					</div>
+				`
+				postContent.insertAdjacentHTML('beforeend', caseStudiesHTML)
+
+				// set stat info height
+				let maxHeight = 0
+				const stats = document.querySelectorAll('.gig-workers__case-info')
+				stats.forEach(stat => { if (stat.clientHeight > maxHeight) maxHeight = stat.clientHeight })
+				document.documentElement.style.setProperty('--info-height', `${maxHeight}px`)
+			}
+		},
+
+		groupCaseStudies(els) {
+			let caseStudies = []
+			let caseStudy = document.createElement('div')
+			els.forEach(el => {
+				if (el.tagName.toLowerCase() === 'h3' && caseStudy.childElementCount !== 0) {
+					caseStudies.push(caseStudy)
+					caseStudy = document.createElement('div')
+				}
+				caseStudy.insertAdjacentElement('beforeend', el)
+			})
+			caseStudies.push(caseStudy)
+
+			return caseStudies
+		},
+
+		generateCaseStudyMarkup(caseStudies) {
+			return caseStudies.map(container => {
+				let country = '', stat = '', desc = '', headshot = '', link = ''
+
+				const h3 = container.querySelector('h3')
+				const p = container.querySelector('p:first-of-type')
+				const figure = container.querySelector('figure')
+				const a = container.querySelector('p:last-of-type a')
+
+				// country
+				if (h3) {
+					country = `<div class="gig-workers__case-country meta">${h3.innerText}</div>`
+				}
+
+				// stat & description
+				if (p) {
+					const parts = p.innerHTML.split('|')
+					if (parts.length === 2) {
+						stat = `<div class="gig-workers__case-stat mono">${parts[0].trim()}</div>`
+						desc = `<div class="gig-workers__case-desc">${parts[1].trim()}</div>`
+					}
+				}
+
+				// image
+				if (figure) {
+					figure.classList.add('gig-workers__case-img')
+					headshot = this.updateImgSize(figure)
+					headshot = headshot.outerHTML
+				}
+
+				// explore link
+				if (a) {
+					const icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15 16"><path fill-rule="evenodd" clip-rule="evenodd" d="M5 6.00006H1H0V7.00006V15.0001V16.0001H1H9H10V15.0001V10.0001H9V15.0001H1V7.00006H5V6.00006Z"/><path d="M12.4853 3.00001L6.90851 4.4943L10.991 8.57678L12.4853 3.00001ZM4.35355 11.8388L9.65685 6.53554L8.94975 5.82844L3.64645 11.1317L4.35355 11.8388Z"/></svg>'
+					link = `<a class="gig-workers__case-link meta" href="${a.href}">Explore${icon}</a>`
+				}
+
+				return `
+					<div class="gig-workers__case">
+						<div class="gig-workers__case-info">
+							${country}
+							${stat}
+							${desc}
+						</div>
+						${headshot}
+						${link}
+					</div>
+				`
+			})
+		},
+
+		updateImgSize: function(figure) {
+			const img = figure.querySelector('img')
+
+			if (img) {
+				const loaded = !!img.srcset
+
+				// srcset
+				const srcset = loaded ? img.srcset : img.dataset.srcset
+				const imgUrl = srcset.match(/([\w\d\/-]*)-[\d]{1,4}x[\d]{1,4}.(jpg|jpeg|png)\s[\d]+w/)
+				let newSrcset = srcset
+				if (imgUrl) {
+					const path = imgUrl[1]
+					const ext = imgUrl[2]
+					newSrcset = `
+						${path}-1200x1200.${ext} 1200w,
+						${path}-900x900.${ext} 900w,
+						${path}-640x640.${ext} 640w,
+						${path}-320x320.${ext} 320w,
+						${path}-160x160.${ext} 160w
+					`
+				}
+				if (loaded) {
+					img.srcset = newSrcset
+				} else {
+					img.dataset.srcset = newSrcset
+				}
+
+				// sizes
+				img.sizes = '(min-width: 1440px) 300px, (min-width: 768px) 25vw, 50vw'
+			}
+
+			return figure
+		},
+
+		/******** DATA GRAF ********/
+
+		buildDataGraf(els) {
+		}
+	}
+
+	GWLanding.init()
+
+}())

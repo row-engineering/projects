@@ -1,0 +1,212 @@
+(function() {
+
+	const GWArticle = {
+		config: {
+			group: '',
+			collections: {
+				'case-studies': {
+					'key': 'gig-worker-case-studies',
+					'title': 'Case Studies',
+					'stories': []
+				},
+				'data-viz': {
+					'key': 'gig-worker-data-viz',
+					'title': 'Data Viz',
+					'stories': []
+				}
+			},
+		},
+
+		getStoryGroups() {
+			for (const group in this.config.collections) {
+				const feed = `/feed/collection/${this.config.collections[group].key}/json`
+				const req = new XMLHttpRequest()
+				req.addEventListener('load', () => this.getStoryGroup(req, group))
+				req.open('GET', feed)
+				req.send()
+			}
+		},
+
+		getStoryGroup(req, groupName) {
+			const response = JSON.parse(req.responseText)
+			const stories = response.items
+			if (stories) {
+				stories.forEach(story => {
+					if (story.id) {
+						if (story.link === location.pathname) {
+							this.config.group = groupName
+						}
+						this.config.collections[groupName].stories.push(story)
+					}
+				})
+			}
+
+			this.checkIfDone(groupName)
+		},
+
+		checkIfDone(groupName) {
+			// if this is the last group, then we can go ahead with building the rest of the page elements
+			const groups = Object.keys(this.config.collections)
+			if (groupName === groups[groups.length - 1]) {
+				this.init()
+			}
+		},
+
+		init() {
+			document.body.className += ` gig-workers gig-workers--${this.group}`
+
+			this.addNavigation()
+			this.addTableOfContents()
+			this.addSeriesExplainer()
+			this.addCustomStyles()
+			this.addEventListeners()
+		},
+
+		addNavigation() {
+			const siteMenu = document.getElementById('hamburger-menu')
+			if (siteMenu) {
+				const nav = `
+					<div class="gig-workers__nav">
+						<div class="gig-workers__nav-header">
+							<div class="gig-workers__nav-header__wrapper">
+								<button class="gig-workers__nav-toggle meta" aria-label="Toggle Table of Contents">
+									Gig Workers Title Here
+									<svg><use xlink:href='#chevron'></use></svg>
+								</button>
+								<button class="gig-workers__nav-close" aria-label="Close Gig Workers Table of Contents">
+									<svg><use xlink:href="#X"></use></svg>
+								</button>
+							</div>
+						</div>
+						<div class="gig-workers__nav-menu">
+							${this.getTableOfContents()}
+						</div>
+					</div>
+				`
+				siteMenu.insertAdjacentHTML('afterend', nav)
+			}
+		},
+
+		addTableOfContents() {
+			const placement = document.querySelector('.placement[data-position="1"]')
+			if (placement) {
+				if (placement.querySelector('#most-popular')) {
+					this.insertInlineTOC()
+				} else {
+					let count = 0
+					const interval = setInterval(() => {
+						if (placement.querySelector('#most-popular') || count > 5) {
+							this.insertInlineTOC()
+							clearInterval(interval)
+						} else {
+							count++
+						}
+					}, 150)
+				}
+			}
+		},
+
+		insertInlineTOC() {
+			const placement = document.querySelector('.placement[data-position="1"]')
+			placement.innerHTML = `
+				<div class="gig-workers__inline-nav">
+					${this.getTableOfContents()}
+				</div>
+			`
+			placement.id = 'gig-workers-toc'
+			placement.style.display = 'block'
+		},
+
+		getTableOfContents() {
+			let tocHTML = ''
+			let tocSections = {}
+			for (const group in this.config.collections) {
+				const currentClass = group === this.config.group ? 'current' : ''
+
+				tocSections[group] = `
+					<li>
+						<div class="gig-workers__toc-title meta">${this.config.collections[group].title}</div>
+						<ul class="gig-workers__toc-group ${currentClass}">
+					`
+				this.config.collections[group].stories.forEach(story => {
+					const selectedClass = location.pathname === story.link ? 'selected' : ''
+
+					tocSections[group] += `<li class="gig-workers__toc-item ${selectedClass}"><a href="${story.link}">${story.title}</a></li>`
+				})
+				tocSections[group] += '</ul></li>'
+
+				if (group === this.config.group) {
+					tocHTML = tocSections[group] + tocHTML
+				} else {
+					tocHTML = tocHTML + tocSections[group]
+				}
+			}
+
+			// TO DO: update URLs & copy
+			const isLeadArticle = location.pathname === '/2021/beyond-silicon-valley/'
+			return `
+				<div class="gig-workers__toc">
+					<ul>
+						<li class="gig-workers__toc-item"><a href="/2021/beyond-silicon-valley/">
+							<span>Landing Page:</span> Text about the landing page goes here
+						</a></li>
+						<li class="gig-workers__toc-item ${isLeadArticle ? 'selected' : ''}"><a href="/2021/beyond-silicon-valley/">
+							<span>Lead Article:</span> Lorem ipsum etc etc etc
+						</a></li>
+						${tocHTML}
+					</ul>
+				</div>
+			`
+		},
+
+		addSeriesExplainer() {
+			// TO DO: update URL & copy
+			const seriesExplainer = `
+				<div class="gig-workers__explainer">
+					<div class="gig-workers__explainer-wrapper">
+						<a href="/2021/beyond-silicon-valley/">
+							<svg class="gig-workers__explainer-arrow" width="26" height="15" viewBox="0 0 26 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L13 13L25 1" stroke="var(--bright)" stroke-width="2"></path></svg>
+							<h3>
+								<span>More from this series</span>
+								This series covers gig workers lorem ipsum dolor etc etc etc consecteur
+							</h3>
+						</a>
+					</div>
+				</div>
+			`
+
+			const postSubheader = document.querySelector('.post-subheader')
+			if (postSubheader) {
+				postSubheader.insertAdjacentHTML('beforeend', seriesExplainer)
+			}
+
+			const readingHeader = document.querySelector('.reading-header')
+			if (readingHeader) {
+				readingHeader.insertAdjacentHTML('beforeend', seriesExplainer)
+			}
+		},
+
+		addCustomStyles() {
+		},
+
+		addEventListeners() {
+			const navToggle = document.querySelector('.gig-workers__nav-toggle')
+			if (navToggle) {
+				navToggle.addEventListener('click', () => document.body.classList.toggle('gig-nav-open'))
+			}
+			
+			const navClose = document.querySelector('.gig-workers__nav-close')
+			if (navClose) {
+				navClose.addEventListener('click', () => document.body.classList.remove('gig-nav-open'))
+			}
+
+			const navBG = document.querySelector('.nav__background')
+			if (navBG) {
+				navBG.addEventListener('click', () => document.body.classList.remove('gig-nav-open'))
+			}
+		}
+	}
+
+	GWArticle.getStoryGroups()
+
+}())

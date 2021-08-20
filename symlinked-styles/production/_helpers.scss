@@ -100,13 +100,13 @@
   body:not(.list-js) & {
     margin-left: 20px;
     margin-right: 20px;
-  
+
     @media (min-width: $fullwell) {
       float: right;
       margin: 0 20px 20px 40px;
       width: 370px;
     }
-  
+
     @media (min-width: $desktop) {
       width: calc(50% - 340px);
       min-width: 370px;

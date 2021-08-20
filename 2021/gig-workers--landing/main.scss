@@ -1,0 +1,290 @@
+@import '../../symlinked-styles/production/variables';
+
+.gig-workers {
+
+	/* Masthead Overrides */
+
+	.progress-bar,
+	.reading-header {
+		display: none;
+	}
+
+	@media (min-width: $desktop) {
+		&.mast-ahoy:not(.mast-ahoy--recirc) .masthead {
+			background: var(--body);
+
+			&-content {
+				padding-top: 20px;
+				border-bottom: $default-border;
+			}
+		}
+	}
+
+	/* Header Overrides */
+
+	&.article.gig-workers--landing {
+		.post-header {
+			background: $basalt;
+			height: auto;
+
+			&__text {
+				position: relative;
+				left: auto;
+				bottom: auto;
+				padding: calc(var(--header-height-1) + 30px) 20px 40px;
+			}
+
+			&__image {
+				position: absolute;
+				top: 0;
+
+				#featured-video-player {
+					position: absolute;
+					top: auto;
+					bottom: 0;
+
+					iframe {
+						bottom: 0;
+						top: auto;
+						left: 50%;
+						transform: translate(-50%, 0);
+					}
+				}
+
+				&.active #featured-video-player {
+					position: fixed;
+					top: 0;
+				}
+			}
+
+			&::after {
+				top: 0;
+				height: 100%;
+				background: rgba(0, 0, 0, .4);
+				z-index: 1;
+			}
+		}
+
+		.post-subheader {
+			max-width: none;
+			margin: 0 0 30px;
+
+			a {
+				color: white;
+			}
+		}
+
+		.post-header__text::before,
+		.post-image-credit::before,
+		.post-subheader::before {
+			content: none;
+		}
+	}
+
+	/* Case Studies */
+
+	@mixin small-font {
+		&-stat { font-size: 2rem; }
+		&-desc { font-size: 1.4rem }
+	}
+
+	@mixin medium-font {
+		&-stat { font-size: 2.2rem }
+		&-desc { font-size: 1.5rem }
+	}
+
+	@mixin large-font {
+		&-stat { font-size: 2.4rem }
+		&-desc { font-size: 1.6rem }
+	}
+
+	@mixin largest-font {
+		&-stat { font-size: 3rem; }
+	}
+
+	&__cases {
+		max-width: calc(100vw - 40px);
+		overflow-x: hidden;	// hide side overflow of case study bottom borders
+
+		&-wrapper {
+			display: flex;
+			flex-wrap: wrap;
+			margin: 0 -10px;
+		}
+	}
+
+	&__case {
+		@include small-font();
+		position: relative;
+		width: 50%;
+		padding: 30px 10px 60px;	// extra bottom padding to make space for explore btn
+		border-bottom: 1px solid var(--black, black);
+
+		&::before {
+			content: '';
+			display: block;
+			position: absolute;
+			top: 30px;
+			left: 0;
+			height: calc(100% - 55px); 	// subtract padding height
+			width: 1px;
+			border-left: 1px solid var(--pumice, $pumice);
+		}
+
+		&:nth-child(2n + 1)::before { content: none; }
+		&:last-child { border-bottom: none; }
+
+		&-info {
+			min-height: var(--info-height, 0px);
+		}
+
+		&-country,
+		&-stat {
+			margin-bottom: 10px;
+		}
+
+		&-country {
+			font-size: 1.4rem;
+		}
+
+		&-stat {
+			color: var(--bright);
+			line-height: 1.16;
+			text-transform: none;
+
+			em {
+				font-style: normal;
+			}
+		}
+
+		&-desc {
+			line-height: 1.2;
+
+			strong {
+				color: var(--bright);
+			}
+		}
+
+		&-img {
+			margin: 10px 0 15px;
+
+			.figcaption {
+				display: none;
+			}
+		}
+
+		&-link {
+			position: absolute;
+			display: inline-block;
+			background-color: var(--bright);
+			font-size: 1.2rem;
+			line-height: 15px;
+			padding: 7px 10px;
+			bottom: 25px;
+			border-radius: 5px;
+			border: none;
+			transition: color 150ms ease, background-color 150ms ease;
+
+			&,
+			&:visited {
+				color: var(--white, white);
+			}
+
+			svg {
+				width: 15px;
+				height: 15px;
+				fill: white;
+				margin-left: 10px;
+				transition: fill 150ms ease;
+			}
+
+			&:hover {
+				background: var(--body);
+				border: $default-border;
+
+				svg {
+					fill: var(--bright);
+				}
+			}
+		}
+	}
+
+	@media (min-width: 375px) {
+		&__case {
+			@include medium-font();
+		}
+	}
+
+	@media (min-width: 400px) {
+		&__case {
+			@include large-font();
+		}
+	}
+
+	@media (min-width: 550px) {
+		&__case {
+			@include largest-font();
+		}
+	}
+
+	@media (min-width: $tablet) {
+		&__cases {
+			&-wrapper {
+				display: flex;
+    		flex-wrap: wrap;
+			}
+		}
+
+		&__case {
+			@include small-font();
+			width: 25%;
+
+			&:nth-child(2n + 1)::before { content: ''; }
+			&:nth-child(4n + 1)::before { content: none; }
+			&:nth-last-child(2),
+			&:nth-last-child(3) {
+				border-bottom: none;
+			}
+		}
+	}
+
+	@media (min-width: 900px) {
+		&__case {
+			@include large-font();
+			padding-left: 20px;
+			padding-right: 20px;
+		}
+	}
+
+	@media (min-width: $desktop) {
+		&__cases-wrapper {
+			margin: 0 -30px;
+		}
+
+		&__case {
+			@include largest-font();
+			padding: 30px 30px 75px;	// extra bottom padding to make space for explore btn
+
+			&::before {
+				top: 30px;
+				height: calc(100% - 60px); 	// subtract padding height
+			}
+
+			&-link {
+				bottom: 40px;
+			}
+		}
+	}
+
+	@media (min-width: 1080px) {
+		&__cases {
+			max-width: 1040px;
+		}
+	}
+
+	@media (min-width: $mw-plus) {
+		&__case-studies {
+			max-width: $maxwidth;
+		}
+	}
+}
