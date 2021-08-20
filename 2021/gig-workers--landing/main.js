@@ -98,6 +98,18 @@
 				`
 				postContent.insertAdjacentHTML('beforeend', caseStudiesHTML)
 
+				// init lazy load
+				if (window.LazyLoad) {
+					LazyLoad.observe()
+				} else {
+					const interval = setInterval(() => {
+						if (window.LazyLoad) {
+							LazyLoad.observe()
+							clearInterval(interval)
+						}
+					}, 300)
+				}
+
 				// set stat info height
 				let maxHeight = 0
 				const stats = document.querySelectorAll('.gig-workers__case-info')
