@@ -62,7 +62,7 @@
 					<div class="gig-workers__toc">
 						<div class="gig-workers__toc-title meta">Table of Contents</div>
 						<nav class="gig-workers__toc-items">
-							<a class="gig-workers__toc-item" href="/2021/gig-workers-lead-article/">
+							<a class="gig-workers__toc-item" href="/2021/gig-worker-lead-article/">
 								<span>Feature story:</span> Lorem ipsum sdlfkjw sldfkjw weo dnscla askwk sdkfw
 							</a>
 							<a class="gig-workers__toc-item" href="#case-studies">
@@ -166,44 +166,43 @@
 				const figure = container.querySelector('figure')
 				const a = container.querySelector('p:last-of-type a')
 
-				// country
-				if (h3) {
-					country = `<div class="gig-workers__case-country meta">${h3.innerText}</div>`
-				}
-
-				// stat & description
-				if (p) {
-					const parts = p.innerHTML.split('|')
-					if (parts.length === 2) {
-						stat = `<div class="gig-workers__case-stat mono">${parts[0].trim()}</div>`
-						desc = `<div class="gig-workers__case-desc">${parts[1].trim()}</div>`
-					}
-				}
-
-				// image
-				if (figure) {
-					figure.classList.add('gig-workers__case-img')
-					headshot = this.updateImgSize(figure)
-					headshot = headshot.outerHTML
-				}
-
-				// explore link
 				if (a) {
+					// country
+					if (h3) {
+						country = `<div class="gig-workers__case-country meta">${h3.innerText}</div>`
+					}
+	
+					// stat & description
+					if (p) {
+						const parts = p.innerHTML.split('|')
+						if (parts.length === 2) {
+							stat = `<a class="gig-workers__case-stat mono" href="${a.href}">${parts[0].trim()}</a>`
+							desc = `<div class="gig-workers__case-desc">${parts[1].trim()}</div>`
+						}
+					}
+	
+					// image
+					if (figure) {
+						headshot = this.updateImgSize(figure)
+						headshot = `<a class="gig-workers__case-img" href="${a.href}">${headshot.outerHTML}</a>`
+					}
+	
+					// explore link
 					const icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15 16"><path fill-rule="evenodd" clip-rule="evenodd" d="M5 6.00006H1H0V7.00006V15.0001V16.0001H1H9H10V15.0001V10.0001H9V15.0001H1V7.00006H5V6.00006Z"/><path d="M12.4853 3.00001L6.90851 4.4943L10.991 8.57678L12.4853 3.00001ZM4.35355 11.8388L9.65685 6.53554L8.94975 5.82844L3.64645 11.1317L4.35355 11.8388Z"/></svg>'
 					link = `<a class="gig-workers__case-link meta" href="${a.href}">Explore${icon}</a>`
-				}
-
-				return `
-					<div class="gig-workers__case">
-						<div class="gig-workers__case-info">
-							${country}
-							${stat}
-							${desc}
+	
+					return `
+						<div class="gig-workers__case">
+							<div class="gig-workers__case-info">
+								${country}
+								${stat}
+								${desc}
+							</div>
+							${headshot}
+							${link}
 						</div>
-						${headshot}
-						${link}
-					</div>
-				`
+					`
+				}
 			})
 		},
 
