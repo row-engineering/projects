@@ -137,7 +137,7 @@
 					`
 				this.config.collections[group].stories.forEach(story => {
 					const selectedClass = story.link.indexOf(location.pathname) > -1 ? 'selected' : ''
-					const title = (group === 'case-studies' ? `<span>${story.metadata.country[0]}: </span>` : '') + story.title
+					const title = (group === 'case-studies' ? `<span>${story.metadata.country.label}: </span>` : '') + story.title
 
 					tocSections[group] += `<li class="gig-workers__toc-item ${selectedClass}"><a href="${story.link}">${title}</a></li>`
 				})
