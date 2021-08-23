@@ -21,7 +21,8 @@
 		}
 	}
 
-	#most-popular-article {
+	#most-popular-article,
+	#bottom-article-recirc > * {	// can't hide the recirc container itself b/c that breaks the reading state
 		display: none !important;
 	}
 
@@ -97,6 +98,16 @@
 
 	&__inline-nav {
 		display: none;
+	
+		@media (min-width: $tablet) {
+			display: block;
+			float: right;
+			width: 330px;
+			margin: 0 20px 30px 40px;
+			padding: 15px 0;
+			border-top: 1px solid var(--bright);
+			border-bottom: 3px solid var(--bright);
+		}
 	}
 
 	/* Nav */
@@ -216,6 +227,51 @@
 		}
 	}
 
+	@media (min-width: $desktop) {
+		&__nav {
+			&-header,
+			&-menu {
+				width: 320px;
+			}
+
+			&-header {
+				right: 0;
+				height: var(--header-height-2);
+    		background: transparent;
+				transition: background-color 150ms ease 300ms, top 1s $outexpo;
+
+				&__wrapper {
+					border: none;
+				}
+			}
+
+			&-toggle {
+				text-align: right;
+				padding-top: 10px;
+				padding-right: 60px;
+			}
+
+			&-close {
+				top: 20px;
+			}
+
+			&-menu {
+				top: var(--header-height-2);
+			}
+		}
+
+		&.gig-nav-open {
+			.nav__background {
+				opacity: .1;
+				pointer-events: all;
+			}
+
+			.gig-workers__nav-header__wrapper {
+				border-bottom: $default-border;
+			}
+		}
+	}
+
 	/* Explainer */
 
 	&__explainer {
@@ -289,68 +345,49 @@
 				height: calc(90% - 15px);
 			}
 		}
-	}
-
-	@media (min-width: $tablet) {
-		&__inline-nav {
-			display: block;
-			float: right;
-			width: 330px;
-			margin: 0 20px 30px 40px;
-			padding: 15px 0;
-			border-top: 1px solid var(--bright);
-			border-bottom: 3px solid var(--bright);
-		}
-	}
-
-	@media (min-width: $desktop) {
-		&__nav {
-			&-header,
-			&-menu {
-				width: 320px;
-			}
-
-			&-header {
-				right: 0;
-				height: var(--header-height-2);
-    		background: transparent;
-				transition: background-color 150ms ease 300ms, top 1s $outexpo;
-
-				&__wrapper {
-					border: none;
-				}
-			}
-
-			&-toggle {
-				text-align: right;
-				padding-top: 10px;
-				padding-right: 60px;
-			}
-
-			&-close {
-				top: 20px;
-			}
-
-			&-menu {
-				top: var(--header-height-2);
-			}
-		}
-
-		&.gig-nav-open {
-			.nav__background {
-				opacity: .1;
-				pointer-events: all;
-			}
-
-			.gig-workers__nav-header__wrapper {
-				border-bottom: $default-border;
+	
+		@media (min-width: 1300px) {
+			.reading-header & {
+				width: calc(100% + 53px);
 			}
 		}
 	}
 
-	@media (min-width: 1300px) {
-		.reading-header &__explainer {
-			width: calc(100% + 53px);
+	/* Footer Recirc */
+
+	&__recirc {
+		padding: 0 20px;
+		margin-bottom: 60px;
+
+		&-header {
+			color: var(--bright);
+			font-size: 1.4rem;
+			text-align: center;
+			margin-bottom: 5px;
+		}
+
+		&-stories {
+			max-width: 600px;
+			margin: 0 auto;
+		}
+
+		&-story {
+			padding: 25px 0 20px;
+			border-bottom: 1px solid $pumice;
+
+			&:last-child {
+				border-bottom: none;
+			}
+
+			a {
+				border: none;
+			}
+		}
+	
+		@media (min-width: $tablet) {
+			&-story {
+				font-size: 1.8rem;
+			}
 		}
 	}
 }

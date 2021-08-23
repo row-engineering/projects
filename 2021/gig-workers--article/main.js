@@ -65,6 +65,7 @@
 			this.addTableOfContents()
 			this.addSeriesExplainer()
 			this.addCustomStyles()
+			this.addFooterRecirc()
 			this.addEventListeners()
 		},
 
@@ -193,6 +194,32 @@
 		},
 
 		addCustomStyles() {
+		},
+
+		addFooterRecirc() {
+			const footer = document.getElementById('bottom-article-recirc')
+			if (footer) {
+				let storiesHTML = ''
+				const group = this.config.collections[this.config.group] ? this.config.group : 'data-viz'
+				const stories = this.config.collections[group].stories
+				stories.forEach(story => {
+					if (story.link.indexOf(location.pathname) < 0) {
+						storiesHTML += `<li class="gig-workers__recirc-story"><a href="${story.link}">${story.title}</a></li>`
+					}
+				})
+
+				const recircHTML = `
+					<section class="gig-workers__recirc">
+						<div class="gig-workers__recirc-header mono">
+							More from Gig Workers title here
+						</div>
+						<ul class="gig-workers__recirc-stories">
+							${storiesHTML}
+						</ul>
+					</section>
+				`
+				footer.insertAdjacentHTML('afterend', recircHTML)
+			}
 		},
 
 		addEventListeners() {
