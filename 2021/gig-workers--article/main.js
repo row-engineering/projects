@@ -137,8 +137,9 @@
 					`
 				this.config.collections[group].stories.forEach(story => {
 					const selectedClass = story.link.indexOf(location.pathname) > -1 ? 'selected' : ''
+					const title = (group === 'case-studies' ? `<span>${story.metadata.country[0]}: </span>` : '') + story.title
 
-					tocSections[group] += `<li class="gig-workers__toc-item ${selectedClass}"><a href="${story.link}">${story.title}</a></li>`
+					tocSections[group] += `<li class="gig-workers__toc-item ${selectedClass}"><a href="${story.link}">${title}</a></li>`
 				})
 				tocSections[group] += '</ul></li>'
 
@@ -154,11 +155,8 @@
 			return `
 				<div class="gig-workers__toc">
 					<ul>
-						<li class="gig-workers__toc-item"><a href="/2021/gig-workers/">
-							<span>Landing Page:</span> Text about the landing page goes here
-						</a></li>
 						<li class="gig-workers__toc-item ${isLeadArticle ? 'selected' : ''}"><a href="/2021/gig-worker-lead-article/">
-							<span>Lead Article:</span> Lorem ipsum etc etc etc
+							The global revolt against gig work
 						</a></li>
 						${tocHTML}
 					</ul>
