@@ -34,13 +34,16 @@
 		buildIntro(els) {
 			const headerText = document.querySelector('.post-header__text')
 			if (headerText) {
-				// subheader
+				// move subheader
 				const subheader = document.querySelector('.post-subheader')
 				if (subheader) {
 					headerText.insertAdjacentElement('beforeend', subheader)
 				}
 
-				// intro
+				// group metadata
+				headerText.innerHTML = `<div class="gig-workers__meta">${headerText.innerHTML}</div>`
+
+				// add intro
 				const introHTML = `
 					<div class="gig-workers__intro">
 						<div class="gig-workers__intro-text">
@@ -50,7 +53,28 @@
 				`
 				headerText.insertAdjacentHTML('beforeend', introHTML)
 
-				// table of contents
+				// group header content
+				headerText.innerHTML = `<div class="gig-workers__header">${headerText.innerHTML}</div>`
+
+				// add table of contents
+				// TO DO: update lead article link
+				const tocHTML = `
+					<div class="gig-workers__toc">
+						<div class="gig-workers__toc-title meta">Table of Contents</div>
+						<nav class="gig-workers__toc-items">
+							<a class="gig-workers__toc-item" href="/2021/gig-workers-lead-article/">
+								<span>Feature story:</span> Lorem ipsum sdlfkjw sldfkjw weo dnscla askwk sdkfw
+							</a>
+							<a class="gig-workers__toc-item" href="#case-studies">
+								<span>Case studies:</span> Lorem ipsum qweoiv qwpoei dioucvwh weiu weoica pod apoidnasw qwmncbq
+							</a>
+							<a class="gig-workers__toc-item" href="#data-stories">
+								<span>Data stories:</span> Lorem ipsum wepo pdoviqe svlj sejhvhka sdjvnxmz
+							</a>
+						</nav>
+					</div>
+				`
+				headerText.insertAdjacentHTML('beforeend', tocHTML)
 
 				// background listener
 				this.headerListener()
@@ -89,7 +113,7 @@
 
 				// insert HTML
 				const caseStudiesHTML = `
-					<div class="gig-workers__cases">
+					<div class="gig-workers__cases" id="case-studies">
 						${header.outerHTML}
 						<div class="gig-workers__cases-wrapper">
 							${caseStudies.join('')}
