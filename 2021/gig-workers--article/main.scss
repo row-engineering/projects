@@ -83,12 +83,8 @@
 				}
 
 				&.selected a {
-					background: var(--bright);
-					color: var(--white, white);
-
-					span {
-						color: var(--accent);
-					}
+					opacity: .4;
+					pointer-events: none;
 				}
 			}
 		}

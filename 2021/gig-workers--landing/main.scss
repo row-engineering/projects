@@ -213,6 +213,14 @@ html {
 			line-height: 1.16;
 			text-transform: none;
 
+			&:visited {
+				color: var(--bright);
+			}
+
+			&:hover {
+				opacity: .6;
+			}
+
 			em {
 				font-style: normal;
 			}
@@ -287,6 +295,11 @@ html {
 					fill: var(--bright);
 				}
 			}
+		}
+
+		a {
+			display: block;
+			border: none;
 		}
 	}
 
