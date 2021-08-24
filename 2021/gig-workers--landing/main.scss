@@ -12,7 +12,7 @@ html {
 	.progress-bar,
 	.reading-header,
 	.post-footer__authors,
-	.footer-recirc {
+	.footer-recirc > * {
 		display: none;
 	}
 
@@ -379,6 +379,25 @@ html {
 	@media (min-width: $mw-plus) {
 		&__case-studies {
 			max-width: $maxwidth;
+		}
+	}
+
+	/* Popup */
+
+	&__popup {
+    position: fixed;
+    top: 0;
+		height: 100vh;
+    width: 100vw;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+
+		#featured-video-player {
+			top: 10vh;
+			left: 10vw;
+			width: 80%;
+			height: 80%;
+			pointer-events: all;
 		}
 	}
 }
