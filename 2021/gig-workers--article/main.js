@@ -202,15 +202,16 @@
 				const stories = this.config.collections[group].stories
 				stories.forEach(story => {
 					if (story.link.indexOf(location.pathname) < 0) {
-						storiesHTML += `<li class="gig-workers__recirc-story"><a href="${story.link}">${story.title}</a></li>`
+						const title = (group === 'case-studies' ? `<span>${story.metadata.country.label}: </span>` : '') + story.title
+						storiesHTML += `<li class="gig-workers__recirc-story"><a href="${story.link}">${title}</a></li>`
 					}
 				})
 
 				const recircHTML = `
 					<section class="gig-workers__recirc">
-						<div class="gig-workers__recirc-header mono">
-							More from Gig Workers title here
-						</div>
+						<h3 class="gig-workers__recirc-header">
+							More from this series
+						</h3>
 						<ul class="gig-workers__recirc-stories">
 							${storiesHTML}
 						</ul>
