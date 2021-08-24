@@ -132,7 +132,7 @@
 
 				tocSections[group] = `
 					<li>
-						<div class="gig-workers__toc-title meta">${this.config.collections[group].title}</div>
+						<div class="gig-workers__toc-heading meta">${this.config.collections[group].title}</div>
 						<ul class="gig-workers__toc-group ${currentClass}">
 					`
 				this.config.collections[group].stories.forEach(story => {
@@ -154,6 +154,7 @@
 			const isLeadArticle = location.pathname === '/2021/gig-worker-lead-article/'
 			return `
 				<div class="gig-workers__toc">
+					<h5 class="gig-workers__toc-title meta">In this project</h5>
 					<ul>
 						<li class="gig-workers__toc-item ${isLeadArticle ? 'selected' : ''}"><a href="/2021/gig-worker-lead-article/">
 							The global revolt against gig work

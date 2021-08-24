@@ -49,6 +49,10 @@
 
 	&__toc {
 		&-title {
+			display: none;
+		}
+
+		&-heading {
 			color: var(--bright);
 			font-size: 1.2rem;
 			padding: 25px 0 15px;
@@ -94,15 +98,22 @@
 
 	&__inline-nav {
 		display: none;
-	
+
 		@media (min-width: $tablet) {
+			position: relative;
 			display: block;
 			float: right;
 			width: 330px;
 			margin: 0 20px 30px 40px;
-			padding: 15px 0;
-			border-top: 1px solid var(--bright);
+			padding-bottom: 15px;
 			border-bottom: 3px solid var(--bright);
+
+			.gig-workers__toc-title {
+				display: block;
+				padding-bottom: 15px;
+				margin-bottom: 15px;
+				border-bottom: $default-border;
+			}
 		}
 	}
 
