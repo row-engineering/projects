@@ -172,6 +172,16 @@ html {
 			flex-wrap: wrap;
 			margin: 0 -10px;
 		}
+
+		@media (min-width: $desktop) {
+			&-wrapper {
+				margin: 0 -30px;
+			}
+		}
+
+		@media (min-width: 1080px) {
+			max-width: 1040px;
+		}
 	}
 
 	&__case {
@@ -301,35 +311,20 @@ html {
 			display: block;
 			border: none;
 		}
-	}
 
-	@media (min-width: 375px) {
-		&__case {
+		@media (min-width: 375px) {
 			@include medium-font();
 		}
-	}
 
-	@media (min-width: 400px) {
-		&__case {
+		@media (min-width: 400px) {
 			@include large-font();
 		}
-	}
 
-	@media (min-width: 550px) {
-		&__case {
+		@media (min-width: 550px) {
 			@include largest-font();
 		}
-	}
 
-	@media (min-width: $tablet) {
-		&__cases {
-			&-wrapper {
-				display: flex;
-    		flex-wrap: wrap;
-			}
-		}
-
-		&__case {
+		@media (min-width: $tablet) {
 			@include small-font();
 			width: 25%;
 
@@ -340,22 +335,14 @@ html {
 				border-bottom: none;
 			}
 		}
-	}
 
-	@media (min-width: 900px) {
-		&__case {
+		@media (min-width: 900px) {
 			@include large-font();
 			padding-left: 20px;
 			padding-right: 20px;
 		}
-	}
 
-	@media (min-width: $desktop) {
-		&__cases-wrapper {
-			margin: 0 -30px;
-		}
-
-		&__case {
+		@media (min-width: $desktop) {
 			@include largest-font();
 			padding: 30px 30px 75px;	// extra bottom padding to make space for explore btn
 
@@ -367,18 +354,6 @@ html {
 			&-link {
 				bottom: 40px;
 			}
-		}
-	}
-
-	@media (min-width: 1080px) {
-		&__cases {
-			max-width: 1040px;
-		}
-	}
-
-	@media (min-width: $mw-plus) {
-		&__case-studies {
-			max-width: $maxwidth;
 		}
 	}
 
