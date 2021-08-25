@@ -132,7 +132,7 @@
 
 				tocSections[group] = `
 					<li>
-						<div class="gig-workers__toc-title meta">${this.config.collections[group].title}</div>
+						<div class="gig-workers__toc-heading meta">${this.config.collections[group].title}</div>
 						<ul class="gig-workers__toc-group ${currentClass}">
 					`
 				this.config.collections[group].stories.forEach(story => {
@@ -154,6 +154,7 @@
 			const isLeadArticle = location.pathname === '/2021/gig-worker-lead-article/'
 			return `
 				<div class="gig-workers__toc">
+					<h5 class="gig-workers__toc-title meta">In this project</h5>
 					<ul>
 						<li class="gig-workers__toc-item ${isLeadArticle ? 'selected' : ''}"><a href="/2021/gig-worker-lead-article/">
 							The global revolt against gig work
@@ -202,15 +203,16 @@
 				const stories = this.config.collections[group].stories
 				stories.forEach(story => {
 					if (story.link.indexOf(location.pathname) < 0) {
-						storiesHTML += `<li class="gig-workers__recirc-story"><a href="${story.link}">${story.title}</a></li>`
+						const title = (group === 'case-studies' ? `<span>${story.metadata.country.label}: </span>` : '') + story.title
+						storiesHTML += `<li class="gig-workers__recirc-story"><a href="${story.link}">${title}</a></li>`
 					}
 				})
 
 				const recircHTML = `
 					<section class="gig-workers__recirc">
-						<div class="gig-workers__recirc-header mono">
-							More from Gig Workers title here
-						</div>
+						<h3 class="gig-workers__recirc-header">
+							More from this series
+						</h3>
 						<ul class="gig-workers__recirc-stories">
 							${storiesHTML}
 						</ul>

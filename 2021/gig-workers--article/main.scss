@@ -49,6 +49,10 @@
 
 	&__toc {
 		&-title {
+			display: none;
+		}
+
+		&-heading {
 			color: var(--bright);
 			font-size: 1.2rem;
 			padding: 25px 0 15px;
@@ -94,15 +98,22 @@
 
 	&__inline-nav {
 		display: none;
-	
+
 		@media (min-width: $tablet) {
+			position: relative;
 			display: block;
 			float: right;
 			width: 330px;
 			margin: 0 20px 30px 40px;
-			padding: 15px 0;
-			border-top: 1px solid var(--bright);
+			padding-bottom: 15px;
 			border-bottom: 3px solid var(--bright);
+
+			.gig-workers__toc-title {
+				display: block;
+				padding-bottom: 15px;
+				margin-bottom: 15px;
+				border-bottom: $default-border;
+			}
 		}
 	}
 
@@ -341,7 +352,7 @@
 				height: calc(90% - 15px);
 			}
 		}
-	
+
 		@media (min-width: 1300px) {
 			.reading-header & {
 				width: calc(100% + 53px);
@@ -352,37 +363,54 @@
 	/* Footer Recirc */
 
 	&__recirc {
-		padding: 0 20px;
-		margin-bottom: 60px;
+    padding-top: 25px;
+		margin: 0 20px 60px;
+    border-top: $default-border;
 
 		&-header {
 			color: var(--bright);
-			font-size: 1.4rem;
 			text-align: center;
-			margin-bottom: 5px;
-		}
-
-		&-stories {
-			max-width: 600px;
-			margin: 0 auto;
+			margin-bottom: 30px;
 		}
 
 		&-story {
-			padding: 25px 0 20px;
-			border-bottom: 1px solid $pumice;
+			font-weight: bold;
+			margin-bottom: 20px;
 
 			&:last-child {
-				border-bottom: none;
+				margin-bottom: 0;
+			}
+
+			span {
+				color: var(--bright);
 			}
 
 			a {
 				border: none;
 			}
 		}
-	
+
+		@media (min-width: $fullwell) {
+			max-width: 600px;
+			margin-left: auto;
+			margin-right: auto;
+		}
+
 		@media (min-width: $tablet) {
+			padding-top: 40px;
+
+			&-header {
+				font-size: 3rem;
+			}
+
 			&-story {
 				font-size: 1.8rem;
+			}
+		}
+
+		@media (min-width: $desktop) {
+			&-header {
+				font-size: 3.6rem;
 			}
 		}
 	}
