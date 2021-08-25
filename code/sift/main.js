@@ -12,15 +12,19 @@
 		groupContent() {
 			const galleries = document.querySelectorAll('.gallery')
 			galleries.forEach(gallery => {
-				let screensHTML = ''
+				const customClasses = [...gallery.classList].filter(c => {
+					return !['gallery', 'gallery--single', 'gallery--double', 'gallery--small', 'gallery--large'].includes(c)
+				})
+				const customClasslist = customClasses.join(' ')
 
+				let screensHTML = ''
 				const screens = gallery.querySelectorAll('.gallery__image')
 				screens.forEach(screen => {
 					// override size styles set by gallery JS
 					const img = screen.querySelector('img')
 					img.style = ''
 					img.sizes = img.closest('.image').classList.contains('image--landscape') ? '(orientation: portrait) 300vw, 100vw' : '(orientation: portrait) 100vw, 50vw'
-					
+
 					const imageHTML = screen.querySelector('.image').outerHTML
 					const caption = screen.querySelector('.blocks-gallery-item__caption')
 					const captionHTML = caption ? `<div class="sift-screen__text-container">${caption.innerHTML}</div>` : ''
@@ -32,7 +36,7 @@
 					`
 				})
 
-				gallery.outerHTML = `<div class="sift">${screensHTML}</div>`
+				gallery.outerHTML = `<div class="sift ${customClasslist}">${screensHTML}</div>`
 			})
 		},
 
