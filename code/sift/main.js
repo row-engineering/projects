@@ -12,9 +12,7 @@
 		groupContent() {
 			const galleries = document.querySelectorAll('.gallery')
 			galleries.forEach(gallery => {
-				const customClasses = [...gallery.classList].filter(c => {
-					return !['gallery', 'gallery--single', 'gallery--double', 'gallery--small', 'gallery--large'].includes(c)
-				})
+				const customClasses = [...gallery.classList].filter(c => c.indexOf('sift') === 0)
 				const customClasslist = customClasses.join(' ')
 
 				let screensHTML = ''
