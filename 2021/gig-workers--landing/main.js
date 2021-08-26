@@ -5,6 +5,8 @@
 			document.body.className += ' gig-workers gig-workers--landing'
 
 			this.groupContent()
+			this.addShareTools()
+			this.setBGVideoListener()
 			this.initLazyLoad()
 		},
 
@@ -28,7 +30,24 @@
 			this.buildIntro(intro)
 			this.buildCaseStudies(caseStudies)
 			this.buildDataGraf(dataGraf)
-			this.setBGVideoListener()
+		},
+
+		addShareTools() {
+			const shareTools = document.querySelector('.sharing-btns')
+			if (shareTools) {
+				const postMeta = document.querySelector('.gig-workers__meta')
+				if (postMeta) {
+					postMeta.insertAdjacentHTML('beforeend', shareTools.outerHTML)
+				}
+				const mastheadBtns = document.querySelector('.masthead-navigation')
+				if (mastheadBtns) {
+					mastheadBtns.insertAdjacentHTML('afterbegin', shareTools.outerHTML)
+				}
+				const postFooter = document.querySelector('.post-footer')
+				if (postFooter) {
+					postFooter.insertAdjacentHTML('beforeend', shareTools.outerHTML)
+				}
+			}
 		},
 
 		setBGVideoListener() {
