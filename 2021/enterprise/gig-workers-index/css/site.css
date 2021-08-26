@@ -1,0 +1,360 @@
+/* normalize.css v3.0.0 | MIT License | git.io/normalize */
+html {
+  font-family: sans-serif;
+  -ms-text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+}
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+main,
+nav,
+section,
+summary {
+  display: block;
+}
+audio,
+canvas,
+progress,
+video {
+  display: inline-block;
+  vertical-align: baseline;
+}
+audio:not([controls]) {
+  display: none;
+  height: 0;
+}
+[hidden],
+template {
+  display: none;
+}
+a {
+  background: transparent;
+}
+a:active,
+a:hover {
+  outline: 0;
+}
+abbr[title] {
+  border-bottom: 1px dotted;
+}
+b,
+strong {
+  font-weight: bold;
+}
+dfn {
+  font-style: italic;
+}
+h1 {
+  font-size: 2em;
+  margin: 0.67em 0;
+}
+mark {
+  background: #ff0;
+  color: #000;
+}
+small {
+  font-size: 80%;
+}
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+sup {
+  top: -0.5em;
+}
+sub {
+  bottom: -0.25em;
+}
+img {
+  border: 0;
+}
+svg:not(:root) {
+  overflow: hidden;
+}
+figure {
+  margin: 1em 40px;
+}
+hr {
+  -moz-box-sizing: content-box;
+  box-sizing: content-box;
+  height: 0;
+}
+pre {
+  overflow: auto;
+}
+code,
+kbd,
+pre,
+samp {
+  font-family: monospace, monospace;
+  font-size: 1em;
+}
+button,
+input,
+optgroup,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+  margin: 0;
+}
+button {
+  overflow: visible;
+}
+button,
+select {
+  text-transform: none;
+}
+button,
+html input[type="button"],
+input[type="reset"],
+input[type="submit"] {
+  -webkit-appearance: button;
+  cursor: pointer;
+}
+button[disabled],
+html input[disabled] {
+  cursor: default;
+}
+button::-moz-focus-inner,
+input::-moz-focus-inner {
+  border: 0;
+  padding: 0;
+}
+input {
+  line-height: normal;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  box-sizing: border-box;
+  padding: 0;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  height: auto;
+}
+input[type="search"] {
+  -webkit-appearance: textfield;
+  -moz-box-sizing: content-box;
+  -webkit-box-sizing: content-box;
+  box-sizing: content-box;
+}
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+fieldset {
+  border: 1px solid #c0c0c0;
+  margin: 0 2px;
+  padding: 0.35em 0.625em 0.75em;
+}
+legend {
+  border: 0;
+  padding: 0;
+}
+textarea {
+  overflow: auto;
+}
+optgroup {
+  font-weight: bold;
+}
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+td,
+th {
+  padding: 0;
+}
+@font-face {
+  font-family: 'Moderat';
+  src: url("/fonts/Moderat-Regular.woff2") format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Moderat-Bold';
+  src: url("/fonts/Moderat-Bold.woff2") format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Moderat-Black';
+  src: url("/fonts/Moderat-Black.woff2") format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'InputMono';
+  src: url("/fonts/InputMono-Regular.woff2") format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'GT Sectra';
+  src: url("/fonts/GT-Sectra-Book.woff2") format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'GT Sectra Italic';
+  src: url("/fonts/GT-Sectra-Book-Italic.woff2") format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+body {
+  font-family: "Moderat", 'Helvetica Neue', 'HelveticaNeue', Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+p {
+  font-family: "GT Sectra", Georgia, serif;
+  line-height: 1.55;
+  font-weight: 400;
+  font-size: 2.1rem;
+  margin: 0 0 1em;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Moderat-Bold", sans-serif;
+  margin: 0.25em 0;
+  line-height: 1.45;
+  color: #000;
+}
+h1 {
+  font-size: 4.8rem;
+}
+h2 {
+  font-size: 3.2rem;
+}
+h3 {
+  font-size: 2.8rem;
+}
+.country {
+  display: inline-block;
+}
+#content h3 span {
+  font-family: 'Moderat-Black';
+}
+#selectors {
+  text-align: left;
+  margin: 0 auto;
+}
+#selectors button {
+  border: 1px solid #444;
+  background-color: #fff;
+  font-family: InputMono, sans-serif;
+  border-radius: 3px;
+  margin: 2px 4px 2px 0;
+  vertical-align: middle;
+  padding: 0px 14px;
+  line-height: 2em;
+  display: inline-block;
+}
+#selectors button.active {
+  background-color: #444;
+  transition: background-color 0.2s linear;
+}
+#selectors button:focus {
+  outline: 0;
+}
+#selectors button:active,
+#selectors button:hover {
+  color: #fff;
+  background-color: #444;
+}
+svg {
+  fill: transparent;
+}
+svg line {
+  stroke: #444;
+}
+svg text {
+  text-anchor: middle;
+  fill: #444;
+}
+svg .arc {
+  opacity: 0.5;
+}
+svg .arc path {
+  stroke: #fff;
+  stroke-width: 0.5px;
+}
+svg .gridline {
+  stroke: #eee;
+  stroke-opacity: 0.1;
+  mix-blend-mode: multiply;
+}
+svg .occupation {
+  pointer-events: none;
+}
+svg .occupation line.line {
+  stroke-opacity: 0.1;
+}
+svg .occupation circle {
+  fill: #eee;
+  stroke: #eee;
+  mix-blend-mode: multiply;
+}
+svg .occupation.all line.line,
+svg .occupation.selected line.line {
+  stroke-opacity: 1;
+}
+svg .occupation.all.hidden line.line {
+  stroke-opacity: 0.1;
+}
+svg .occupation text {
+  font-size: 0.6em;
+  opacity: 0;
+  fill: #999;
+}
+svg .occupation.all text.emo-label {
+  opacity: 1;
+  font-family: InputMono, sans-serif;
+  text-transform: uppercase;
+}
+svg .occupation.all circle,
+svg .occupation.selected circle {
+  stroke: #444;
+  fill: #444;
+}
+svg .occupation.all.hidden circle {
+  stroke: #eee;
+  fill: #eee;
+}
+svg .worry .emo-label {
+  fill: #0072ff;
+}
+svg .angry .emo-label {
+  fill: #d74e45;
+}
+svg .unsafe .emo-label {
+  fill: #ae00ff;
+}
+svg .sad .emo-label {
+  fill: #0dcc6c;
+}
+svg .happy .emo-label {
+  fill: #ffc200;
+}
+svg .tired .emo-label {
+  fill: #f99300;
+}
+.source {
+  color: #999;
+  font-size: 0.8em;
+  margin: 1em auto;
+}
