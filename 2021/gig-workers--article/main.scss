@@ -493,6 +493,7 @@
 		@media (min-width: $fullwell) {
 			.post-header__text {
 				max-width: none;
+				min-height: 50vw;
 			}
 		}
 
@@ -589,6 +590,12 @@
 						width: 80px;
 					}
 				}
+			}
+		}
+
+		@media (min-width: $max-width) {
+			.post-header__text {
+				min-height: 720px;
 			}
 		}
 	}
