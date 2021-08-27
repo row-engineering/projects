@@ -46,7 +46,15 @@
 				}
 				const postFooter = document.querySelector('.post-footer')
 				if (postFooter) {
-					postFooter.insertAdjacentHTML('beforeend', shareTools.outerHTML)
+					const footerShare = `
+						<div class="post-footer__share">
+							<div class="post-footer__share-wrapper">
+								<span class="post-footer__share-title">Share this story:</span>
+								${shareTools.outerHTML}
+							</div>
+						</div>
+					`
+					postFooter.insertAdjacentHTML('afterbegin', footerShare)
 				}
 			}
 		},
@@ -123,9 +131,17 @@
 				// add intro
 				const introHTML = `
 					<div class="gig-workers__intro">
-						<div class="gig-workers__intro-text">
-							${els.map(el => { return el.outerHTML }).join('')}
-						</div>
+						${els.map((el, idx) => {
+							// add explore icon to the lead article link
+							if (idx === els.length - 1) {
+								const exploreIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15 16"><path fill-rule="evenodd" clip-rule="evenodd" d="M5 6.00006H1H0V7.00006V15.0001V16.0001H1H9H10V15.0001V10.0001H9V15.0001H1V7.00006H5V6.00006Z"/><path d="M12.4853 3.00001L6.90851 4.4943L10.991 8.57678L12.4853 3.00001ZM4.35355 11.8388L9.65685 6.53554L8.94975 5.82844L3.64645 11.1317L4.35355 11.8388Z"/></svg>'
+								const links = el.getElementsByTagName('a')
+								const leadArticleLink = links[links.length - 1]
+								leadArticleLink.insertAdjacentHTML('beforeend', exploreIcon)
+								leadArticleLink.classList.add('gig-workers__intro-link')
+							}
+							return el.outerHTML
+						}).join('')}
 					</div>
 				`
 				headerText.insertAdjacentHTML('beforeend', introHTML)
