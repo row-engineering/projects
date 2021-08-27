@@ -196,16 +196,31 @@
 
 		addCustomStyles() {
 			if (this.config.group === 'case-studies') {
-				const headerImg = document.querySelector('.post-header__image')
-				if (headerImg) {
-					const modifiedImg = this.updateHeaderImg(headerImg)
-					headerImg.outerHTML = modifiedImg
-				}
-				const hed = document.querySelector('.post-header__text__title')
-				if (hed) {
-					hed.classList.add(`post-header__text__title--${hed.innerText.length < 5 ? 'lg' : hed.innerText.length < 12 ? 'md' : 'sm'}`)
-					hed.innerHTML = `<span>${hed.innerHTML}</span>`
-				}
+				this.modifyHeader()
+				this.modifyByline()
+			}
+		},
+
+		modifyHeader() {
+			// use square crops in header image
+			const headerImg = document.querySelector('.post-header__image')
+			if (headerImg) {
+				const modifiedImg = this.updateHeaderImg(headerImg)
+				headerImg.outerHTML = modifiedImg
+			}
+
+			// adjust hed
+			const hed = document.querySelector('.post-header__text__title')
+			if (hed) {
+				hed.classList.add(`post-header__text__title--${hed.innerText.length < 5 ? 'lg' : hed.innerText.length < 12 ? 'md' : 'sm'}`)
+				hed.innerHTML = `<span>${hed.innerHTML}</span>`
+			}
+		},
+
+		modifyByline: function(){
+			const el = document.querySelector('div.post-subheader__byline') || false
+			if (el) {
+				el.innerHTML = el.innerHTML.replace('By ', 'As told to ')
 			}
 		},
 
