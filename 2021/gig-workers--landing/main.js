@@ -30,7 +30,6 @@
 			this.buildIntro(intro)
 			this.buildCaseStudies(caseStudies)
 			this.buildDataGraf(dataGraf)
-			this.fixWeirdBTags()
 		},
 
 		addShareTools() {
@@ -103,14 +102,6 @@
 						clearInterval(interval)
 					}
 				}, 300)
-			}
-		},
-
-		fixWeirdBTags() {
-			// for some reason these cause a huge empty gap beneath the site footer
-			const bTags = document.querySelectorAll('.post-content > b')
-			if (bTags) {
-				bTags.forEach(b => b.parentElement.parentElement.insertAdjacentElement('beforeend', b))
 			}
 		},
 

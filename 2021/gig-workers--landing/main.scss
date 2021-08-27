@@ -1,3 +1,5 @@
+/* stylelint-disable declaration-no-important */
+
 @import '../../symlinked-styles/production/variables';
 
 html {
@@ -23,6 +25,11 @@ html {
 
 		&-content {
 			margin-top: 50px;
+
+			// the b tags added to track page depth are miscalculating page height and adding blank space beneath footer
+			b {
+				top: 0 !important;
+			}
 		}
 	}
 
@@ -629,3 +636,5 @@ html {
 		}
 	}
 }
+
+/* stylelint-enable */
