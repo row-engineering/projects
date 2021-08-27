@@ -20,6 +20,8 @@
 		},
 
 		getStoryGroups() {
+			window._skip_balance_text = true
+
 			for (const group in this.config.collections) {
 				const feed = `/feed/collection/${this.config.collections[group].key}/json`
 				const req = new XMLHttpRequest()
@@ -59,12 +61,12 @@
 		},
 
 		init() {
-			document.body.className += ` gig-workers gig-workers--${this.group}`
+			document.body.className += ` gig-workers gig-workers--${this.config.group}`
 
+			this.addCustomStyles()
 			this.addNavigation()
 			this.addTableOfContents()
 			this.addSeriesExplainer()
-			this.addCustomStyles()
 			this.addFooterRecirc()
 			this.addEventListeners()
 		},
@@ -193,6 +195,82 @@
 		},
 
 		addCustomStyles() {
+			if (this.config.group === 'case-studies') {
+				this.modifyHeader()
+				this.modifyByline()
+			}
+		},
+
+		modifyHeader() {
+			// use square crops in header image
+			const headerImg = document.querySelector('.post-header__image')
+			if (headerImg) {
+				const modifiedImg = this.updateHeaderImg(headerImg)
+				headerImg.outerHTML = modifiedImg
+			}
+
+			// adjust hed
+			const hed = document.querySelector('.post-header__text__title')
+			if (hed) {
+				hed.classList.add(`post-header__text__title--${hed.innerText.length < 5 ? 'lg' : hed.innerText.length < 12 ? 'md' : 'sm'}`)
+				hed.innerHTML = `<span>${hed.innerHTML}</span>`
+			}
+		},
+
+		modifyByline: function(){
+			const el = document.querySelector('div.post-subheader__byline') || false
+			if (el) {
+				el.innerHTML = el.innerHTML.replace('By ', 'As told to ')
+			}
+		},
+
+		updateHeaderImg: function(figure) {
+			const img = figure.querySelector('img')
+			const source = figure.querySelector('source')
+
+			if (img && source) {
+				const loaded = !!source.srcset
+
+				// srcset
+				const srcset = loaded ? source.srcset : source.dataset.srcset
+				const imgUrl = srcset.match(/([\w\d\/-]*)-[\d]{1,4}x[\d]{1,4}.(jpg|jpeg|png)\s[\d]+w/)
+				let newSrcset = srcset
+				if (imgUrl) {
+					const path = imgUrl[1]
+					const ext = imgUrl[2]
+					newSrcset = `
+						${path}-900x900.${ext} 900w,
+						${path}-640x640.${ext} 640w,
+						${path}-320x320.${ext} 320w,
+						${path}-160x160.${ext} 160w
+					`
+				}
+				if (loaded) {
+					figure.classList.remove('unloaded')
+					figure.classList.remove('preload')
+					img.srcset = newSrcset
+				} else {
+					img.dataset.srcset = newSrcset
+				}
+
+				// sizes
+				img.sizes = '(min-width: 1440px) 720px, (min-width: 768px) 50vw, 100vw'
+
+				// remove the <picture> element
+				figure = `
+					<figure class="${figure.className}" style="display: block;">
+						<div class="image__container">
+							<div class="image__wrapper">
+								${img.outerHTML}
+							</div>
+						</div>
+					</figure>
+				`
+			} else {
+				figure = figure.outerHTML
+			}
+
+			return figure
 		},
 
 		addFooterRecirc() {
@@ -227,7 +305,7 @@
 			if (navToggle) {
 				navToggle.addEventListener('click', () => document.body.classList.toggle('gig-nav-open'))
 			}
-			
+
 			const navClose = document.querySelector('.gig-workers__nav-close')
 			if (navClose) {
 				navClose.addEventListener('click', () => document.body.classList.remove('gig-nav-open'))
