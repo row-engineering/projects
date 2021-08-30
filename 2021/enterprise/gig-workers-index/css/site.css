@@ -178,42 +178,6 @@ td,
 th {
   padding: 0;
 }
-@font-face {
-  font-family: 'Moderat';
-  src: url("/fonts/Moderat-Regular.woff2") format('woff2');
-  font-weight: normal;
-  font-style: normal;
-}
-@font-face {
-  font-family: 'Moderat-Bold';
-  src: url("/fonts/Moderat-Bold.woff2") format('woff2');
-  font-weight: normal;
-  font-style: normal;
-}
-@font-face {
-  font-family: 'Moderat-Black';
-  src: url("/fonts/Moderat-Black.woff2") format('woff2');
-  font-weight: normal;
-  font-style: normal;
-}
-@font-face {
-  font-family: 'InputMono';
-  src: url("/fonts/InputMono-Regular.woff2") format('woff2');
-  font-weight: normal;
-  font-style: normal;
-}
-@font-face {
-  font-family: 'GT Sectra';
-  src: url("/fonts/GT-Sectra-Book.woff2") format('woff2');
-  font-weight: normal;
-  font-style: normal;
-}
-@font-face {
-  font-family: 'GT Sectra Italic';
-  src: url("/fonts/GT-Sectra-Book-Italic.woff2") format('woff2');
-  font-weight: normal;
-  font-style: normal;
-}
 body {
   font-family: "Moderat", 'Helvetica Neue', 'HelveticaNeue', Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -229,7 +193,8 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: "Moderat-Bold", sans-serif;
+  font-family: "Moderat", sans-serif;
+  font-weight: bold;
   margin: 0.25em 0;
   line-height: 1.45;
   color: #000;
@@ -245,9 +210,6 @@ h3 {
 }
 .country {
   display: inline-block;
-}
-#content h3 span {
-  font-family: 'Moderat-Black';
 }
 #selectors {
   text-align: left;
@@ -288,6 +250,9 @@ svg text {
 }
 svg .arc {
   opacity: 0.5;
+}
+svg .arc.highlighted {
+  opacity: 1;
 }
 svg .arc path {
   stroke: #fff;
