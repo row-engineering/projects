@@ -247,9 +247,11 @@ svg line {
 svg text {
   text-anchor: middle;
   fill: #444;
+  pointer-events: none;
 }
 svg .arc {
   opacity: 0.5;
+  cursor: pointer;
 }
 svg .arc.highlighted {
   opacity: 1;
@@ -285,6 +287,7 @@ svg .occupation text {
   font-size: 0.6em;
   opacity: 0;
   fill: #999;
+  pointer-events: none;
 }
 svg .occupation.all text.emo-label {
   opacity: 1;
