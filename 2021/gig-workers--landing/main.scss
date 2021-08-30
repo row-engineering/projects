@@ -13,7 +13,7 @@ html {
 	.post-subheader__byline,
 	.progress-bar,
 	.reading-header,
-	#most-popular-article,
+	#most-popular,
 	.endmark__background,
 	.post-footer__authors,
 	.footer-recirc > * {
@@ -163,11 +163,14 @@ html {
 			}
 
 			&-link {
+				position: relative;
+
 				svg {
 					position: absolute;
+					top: 0;
 					width: 15px;
 					height: 15px;
-					margin-left: 5px;
+					margin-left: 8px;
 					fill: var(--bright);
 					transition: fill 150ms ease;
 				}
