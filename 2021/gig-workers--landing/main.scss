@@ -33,6 +33,10 @@ html {
 		}
 	}
 
+	.footer-recirc--featured {
+		margin-top: 0;
+	}
+
 	@media (min-width: $desktop) {
 		&.mast-ahoy:not(.mast-ahoy--recirc) .masthead {
 			background: var(--body);
