@@ -22,15 +22,20 @@
 		init() {
 			window._skip_balance_text = true
 
-			window.addEventListener('DOMContentLoaded', () => {
-				if (window.gwGroup) {
-					this.config.group = window.gwGroup
-					document.body.classList.add(`gig-workers--${this.config.group}`)
-					this.addCustomStyles()
-				}
-			})
+			if (document.readyState === 'complete' || document.readyState === 'loaded' || document.readyState === 'interactive') {
+				this.setCurrentGroup()
+	 		}
+			window.addEventListener('DOMContentLoaded', () => this.setCurrentGroup())
 
 			this.getStoryGroups()
+		},
+
+		setCurrentGroup() {
+			if (window.gwGroup) {
+				this.config.group = window.gwGroup
+				document.body.classList.add(`gig-workers--${this.config.group}`)
+				this.addCustomStyles()
+			}
 		},
 
 		getStoryGroups() {
