@@ -19,9 +19,21 @@
 			},
 		},
 
-		getStoryGroups() {
+		init() {
 			window._skip_balance_text = true
 
+			window.addEventListener('DOMContentLoaded', () => {
+				if (window.gwGroup) {
+					this.config.group = window.gwGroup
+					document.body.classList.add(`gig-workers--${this.config.group}`)
+					this.addCustomStyles()
+				}
+			})
+
+			this.getStoryGroups()
+		},
+
+		getStoryGroups() {
 			for (const group in this.config.collections) {
 				const feed = `/feed/collection/${this.config.collections[group].key}/json`
 				const req = new XMLHttpRequest()
@@ -52,18 +64,19 @@
 		proceedIfDone() {
 			let allDone = true
 			for (const group in this.config.collections) {
-				if (!this.config.collections[group].fetched) allDone = false
+				if (!this.config.collections[group].fetched) {
+					allDone = false
+				}
 			}
 
 			if (allDone) {
-				this.init()
+				this.proceed()
 			}
 		},
 
-		init() {
-			document.body.className += ` gig-workers gig-workers--${this.config.group}`
+		proceed() {
+			document.body.classList.add('gig-workers')
 
-			this.addCustomStyles()
 			this.addNavigation()
 			this.addTableOfContents()
 			this.addSeriesExplainer()
@@ -318,6 +331,6 @@
 		}
 	}
 
-	GWArticle.getStoryGroups()
+	GWArticle.init()
 
 }())
