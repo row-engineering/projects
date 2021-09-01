@@ -255,6 +255,7 @@
 				height: var(--header-height-2);
     		background: transparent;
 				transition: background-color 150ms ease 300ms, top 1s $outexpo;
+				pointer-events: none;
 
 				&__wrapper {
 					border: none;
@@ -263,8 +264,9 @@
 
 			&-toggle {
 				text-align: right;
-				padding-top: 10px;
-				padding-right: 60px;
+				padding: 10px 10px 0 0;
+				width: calc(100% - 50px);
+				pointer-events: all;
 			}
 
 			&-close {
@@ -273,6 +275,8 @@
 
 			&-menu {
 				top: var(--header-height-2);
+				height: auto;
+    		max-height: calc(100vh - var(--header-height-2));
 			}
 		}
 
@@ -284,6 +288,15 @@
 
 			.gig-workers__nav-header__wrapper {
 				border-bottom: $default-border;
+			}
+		}
+	}
+
+	@media (min-width: $maxwidth) {
+		&__nav {
+			&-header,
+			&-menu {
+				right: calc(50vw - 720px);
 			}
 		}
 	}

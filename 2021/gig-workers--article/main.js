@@ -22,10 +22,13 @@
 		init() {
 			window._skip_balance_text = true
 
+			document.body.classList.add('gig-workers')
+
 			if (document.readyState === 'complete' || document.readyState === 'loaded' || document.readyState === 'interactive') {
 				this.setCurrentGroup()
-	 		}
-			window.addEventListener('DOMContentLoaded', () => this.setCurrentGroup())
+	 		} else {
+				window.addEventListener('DOMContentLoaded', () => this.setCurrentGroup())
+			}
 
 			this.getStoryGroups()
 		},
@@ -80,8 +83,6 @@
 		},
 
 		proceed() {
-			document.body.classList.add('gig-workers')
-
 			this.addNavigation()
 			this.addTableOfContents()
 			this.addSeriesExplainer()
