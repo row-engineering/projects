@@ -8,6 +8,7 @@
 			this.initBGVideos()
 			this.addShareTools()
 			this.initLazyLoad()
+			this.videoListener()
 		},
 
 		groupContent() {
@@ -130,7 +131,7 @@
 				this.saveVimeoPlayer(player)
 			}
 			if (player.obj) {
-				playing ? player.obj.play() : player.obj.pause()
+				playing ? player.obj.play().catch(e => {}) : player.obj.pause().catch(e => {})
 			}
 		},
 
@@ -347,12 +348,62 @@
 							${els.map(el => { return el.outerHTML }).join('')}
 						</div>
 						<div class="gig-workers__data-background unloaded">
-							<iframe frameborder="0" allow="autoplay; fullscreen" data-src="https://player.vimeo.com/video/591130318?autoplay=1&loop=1&autopause=0&background=1"></iframe>
+							<iframe frameborder="0" allow="autoplay; fullscreen" data-src="https://player.vimeo.com/video/596017635?autoplay=1&loop=1&autopause=0&background=1"></iframe>
 						</div>
 					</div>
 				`
 				postContent.insertAdjacentHTML('beforeend', dataGrafHTML)
 			}
+		},
+
+		/******** FULL VIDEO ********/
+
+		videoListener() {
+			const footer = document.querySelector('.post-footer')
+			if (footer) {
+				const html = '<button class="post-footer__video"><span>&#127949;</span></button>'
+				footer.insertAdjacentHTML('beforeend', html)
+				const icon = document.querySelector('.post-footer__video span')
+				icon.addEventListener('click', () => this.openVideo())
+			}
+		},
+
+		insertVideo() {
+			const html = `
+				<div class="gig-workers__popup" aria-label="open full delivery drive video">
+					<button class="gig-workers__popup-close" aria-label="close full delivery drive video">
+						<svg><use xlink:href="#X"></use></svg>
+					</button>
+					<div class="gig-workers__popup-video">
+						<iframe frameborder="0" allow="autoplay; fullscreen" src="https://player.vimeo.com/video/589045546?autoplay=1&amp;muted=1&amp;controls=1"></iframe>
+					</div>
+				</div>
+			`
+			const main = document.querySelector('main#content')
+			if (main) {
+				main.insertAdjacentHTML('beforebegin', html)
+
+				if (window.Vimeo && Vimeo.Player) {
+					const iframe = document.querySelector('.gig-workers__popup-video iframe')
+					this.fsVideo = new Vimeo.Player(iframe)
+				}
+
+				const closeBtn = document.querySelector('.gig-workers__popup-close')
+				closeBtn.addEventListener('click', () => this.closeVideo())
+			}
+		},
+
+		openVideo() {
+			if (!document.querySelector('.gig-workers__popup')) {
+				this.insertVideo()
+			}
+			document.body.classList.add('gig-workers--fs-video')
+			this.fsVideo.play().catch(e => {})
+		},
+
+		closeVideo() {
+			this.fsVideo.pause().catch(e => {})
+			document.body.classList.remove('gig-workers--fs-video')
 		}
 	}
 
