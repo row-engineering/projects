@@ -29,26 +29,28 @@
 
 		editImage: function() {
 			const imgContainer = document.querySelector('.post-header__image')
-			const img = imgContainer.querySelector('img') || false
-			if (imgContainer && img) {
-				let wideClassName = 'image--wide image image--landscape'
-				if (imgContainer.className.indexOf('preload') > -1) {
-					wideClassName += ' preload unloaded'
-				}
-				imgContainer.className = wideClassName
-				img.sizes = '(max-width: 640px) 100vw, (max-width: 992px) calc(100vw - 40px), (max-width: 1140px) calc(100vw - 290px), calc(100vw - ((100vw - 640px)/2))'
-				if (window.LazyLoad) {
-					LazyLoad.observe()
-				}
-				let t = setTimeout(function() {
-					if (img.src.indexOf('-40x') > -1) {
-						let dataSrc = img.getAttribute( 'data-src' ) || false
-						if (dataSrc) {
-							img.src = dataSrc
-							imgContainer.className = imgContainer.className.replace('preload', '')
-						}
+			if (imgContainer) {
+				const img = imgContainer.querySelector('img')
+				if (img) {
+					let wideClassName = 'image--wide image image--landscape'
+					if (imgContainer.className.indexOf('preload') > -1) {
+						wideClassName += ' preload unloaded'
 					}
-				}, 200)
+					imgContainer.className = wideClassName
+					img.sizes = '(max-width: 640px) 100vw, (max-width: 992px) calc(100vw - 40px), (max-width: 1140px) calc(100vw - 290px), calc(100vw - ((100vw - 640px)/2))'
+					if (window.LazyLoad) {
+						LazyLoad.observe()
+					}
+					setTimeout(function() {
+						if (img.src.indexOf('-40x') > -1) {
+							let dataSrc = img.getAttribute( 'data-src' )
+							if (dataSrc) {
+								img.src = dataSrc
+								imgContainer.className = imgContainer.className.replace('preload', '')
+							}
+						}
+					}, 200)
+				}
 			}
 		},
 
