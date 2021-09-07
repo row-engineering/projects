@@ -211,14 +211,61 @@ h3 {
 .country {
   display: inline-block;
 }
+h3 span.occ {
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: #f99300;
+  text-decoration-thickness: from-font;
+}
+.control-area {
+  display: flex;
+  justify-content: space-between;
+}
+@media screen and (max-width: 500px) {
+  .control-area {
+    display: block;
+  }
+}
+.legend {
+  display: inline-block;
+  width: 280px;
+  margin-left: 15px;
+  padding-left: 15px;
+  border-left: 1px solid #eee;
+}
+@media screen and (max-width: 500px) {
+  .legend {
+    display: block;
+    border: 1px solid #ccc;
+    padding: 2%;
+    text-align: center;
+    margin: 0 auto;
+    width: 90%;
+  }
+}
+.legend .des {
+  margin-bottom: 10px;
+}
+.legend img {
+  width: 200px;
+  height: 200px;
+  margin-left: 10px;
+}
 #selectors {
   text-align: left;
-  margin: 0 auto;
+  display: inline-block;
+  vertical-align: top;
+}
+#selectors .des {
+  margin-bottom: 10px;
+}
+#selectors .des.bottom {
+  margin-top: 20px;
 }
 #selectors button {
   border: 1px solid #444;
   background-color: #fff;
-  font-family: InputMono, sans-serif;
+  font-family: "Input Mono", sans-serif;
   border-radius: 3px;
   margin: 2px 4px 2px 0;
   vertical-align: middle;
@@ -234,9 +281,21 @@ h3 {
   outline: 0;
 }
 #selectors button:active,
-#selectors button:hover {
+#selectors button:hover,
+#selectors button.selected {
   color: #fff;
   background-color: #444;
+}
+#selectors .reset {
+  display: inline-block;
+  text-decoration: underline;
+  font-size: 0.85em;
+  padding-left: 10px;
+  cursor: pointer;
+  visibility: hidden;
+}
+#selectors .reset.visible {
+  visibility: visible;
 }
 svg {
   fill: transparent;
@@ -247,6 +306,9 @@ svg line {
 svg text {
   text-anchor: middle;
   fill: #444;
+  pointer-events: none;
+}
+svg text.country-label {
   pointer-events: none;
 }
 svg .arc {
