@@ -5,6 +5,10 @@
 			document.body.className += ' gig-workers gig-workers--landing'
 
 			this.groupContent()
+			this.initBGVideos()
+			this.addShareTools()
+			this.initLazyLoad()
+			this.videoListener()
 		},
 
 		groupContent() {
@@ -29,6 +33,120 @@
 			this.buildDataGraf(dataGraf)
 		},
 
+		addShareTools() {
+			const shareTools = document.querySelector('.sharing-btns')
+			if (shareTools) {
+				const postMeta = document.querySelector('.gig-workers__meta')
+				if (postMeta) {
+					postMeta.insertAdjacentHTML('beforeend', shareTools.outerHTML)
+				}
+				const mastheadBtns = document.querySelector('.masthead-navigation')
+				if (mastheadBtns) {
+					mastheadBtns.insertAdjacentHTML('afterbegin', shareTools.outerHTML)
+				}
+				const postFooter = document.querySelector('.post-footer')
+				if (postFooter) {
+					const footerShare = `
+						<div class="post-footer__share">
+							<div class="post-footer__share-wrapper">
+								<span class="post-footer__share-title">Share this story:</span>
+								${shareTools.outerHTML}
+							</div>
+						</div>
+					`
+					postFooter.insertAdjacentHTML('afterbegin', footerShare)
+				}
+			}
+		},
+
+		initLazyLoad() {
+			if (window.LazyLoad) {
+				LazyLoad.observe()
+			} else {
+				const interval = setInterval(() => {
+					if (window.LazyLoad) {
+						LazyLoad.observe()
+						clearInterval(interval)
+					}
+				}, 300)
+			}
+		},
+
+		/******** BACKGROUND VIDEOS ********/
+
+		initBGVideos() {
+			this.vimeoSDK = false
+			this.players = {
+				header: {
+					background: document.querySelector('.post-header__image') || false,
+					text: document.querySelector('.post-header__text') || false,
+					iframe: document.querySelector('#featured-video-player iframe') || false,
+					obj: false,
+					visible: null,
+					inFullView: null
+				},
+				dataGraf: {
+					background: document.querySelector('.gig-workers__data') || false,
+					text: document.querySelector('.gig-workers__data-text') || false,
+					iframe: document.querySelector('.gig-workers__data-background iframe') || false,
+					obj: false,
+					visible: null,
+					inFullView: null
+				}
+			};
+			window.players = this.players;
+
+			this.setActiveVideos()
+			window.addEventListener('scroll', () => this.setActiveVideos())
+		},
+
+		setActiveVideos() {
+			Object.values(this.players).forEach(player => {
+				if (player.background && player.text) {
+					this.setVideoState(player)
+				}
+			})
+		},
+
+		setVideoState(player) {
+			const rect = player.text.getBoundingClientRect()
+			const inFullView = rect.top <= 0 && rect.bottom > window.innerHeight
+			const visible = inFullView || (rect.top < innerHeight && rect.bottom > 0)
+
+			if (inFullView !== player.inFullView) {
+				inFullView ? player.background.classList.add('active') : player.background.classList.remove('active')
+				player.inFullView = inFullView
+			}
+
+			if (visible !== player.visible) {
+				visible ? this.togglePlayState(player, true) : this.togglePlayState(player, false)
+				player.visible = visible
+			}
+
+			rect.top > 0 ? player.background.classList.add('anchor-top') : player.background.classList.remove('anchor-top')
+		},
+
+		togglePlayState(player, playing) {
+			if (!player.obj) {
+				this.saveVimeoPlayer(player)
+			}
+			if (player.obj) {
+				playing ? player.obj.play().catch(e => {}) : player.obj.pause().catch(e => {})
+			}
+		},
+
+		saveVimeoPlayer(player) {
+			if (window.Vimeo && Vimeo.Player) {
+				this.vimeoSDK = true
+				if (!player.iframe) {
+					player.iframe = player.background.querySelector('iframe') || false
+				}
+				if (player.iframe && player.iframe.src) {
+					player.obj = new Vimeo.Player(player.iframe)
+				}
+			}
+		},
+
 		/******** INTRO ********/
 
 		buildIntro(els) {
@@ -46,9 +164,17 @@
 				// add intro
 				const introHTML = `
 					<div class="gig-workers__intro">
-						<div class="gig-workers__intro-text">
-							${els.map(el => { return el.outerHTML }).join('')}
-						</div>
+						${els.map((el, idx) => {
+							// add explore icon to the lead article link
+							if (idx === els.length - 1) {
+								const exploreIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15 16"><path fill-rule="evenodd" clip-rule="evenodd" d="M5 6.00006H1H0V7.00006V15.0001V16.0001H1H9H10V15.0001V10.0001H9V15.0001H1V7.00006H5V6.00006Z"/><path d="M12.4853 3.00001L6.90851 4.4943L10.991 8.57678L12.4853 3.00001ZM4.35355 11.8388L9.65685 6.53554L8.94975 5.82844L3.64645 11.1317L4.35355 11.8388Z"/></svg>'
+								const links = el.getElementsByTagName('a')
+								const leadArticleLink = links[links.length - 1]
+								leadArticleLink.insertAdjacentHTML('beforeend', exploreIcon)
+								leadArticleLink.classList.add('gig-workers__intro-link')
+							}
+							return el.outerHTML
+						}).join('')}
 					</div>
 				`
 				headerText.insertAdjacentHTML('beforeend', introHTML)
@@ -75,26 +201,7 @@
 					</div>
 				`
 				headerText.insertAdjacentHTML('beforeend', tocHTML)
-
-				// background listener
-				this.headerListener()
 			}
-		},
-
-		headerListener() {
-			const header = document.querySelector('.post-header__text')
-			const background = document.querySelector('.post-header__image')
-
-			if (header && background) {
-				this.setHeaderBackground(header, background)
-				window.addEventListener('scroll', () => this.setHeaderBackground(header, background))
-			}
-		},
-
-		setHeaderBackground(header, background) {
-			const rect = header.getBoundingClientRect()
-			const inView = rect.top <= window.innerHeight && rect.bottom > window.innerHeight
-			inView ? background.classList.add('active') : background.classList.remove('active')
 		},
 
 		/******** CASE STUDIES ********/
@@ -121,18 +228,6 @@
 					</div>
 				`
 				postContent.insertAdjacentHTML('beforeend', caseStudiesHTML)
-
-				// init lazy load
-				if (window.LazyLoad) {
-					LazyLoad.observe()
-				} else {
-					const interval = setInterval(() => {
-						if (window.LazyLoad) {
-							LazyLoad.observe()
-							clearInterval(interval)
-						}
-					}, 300)
-				}
 
 				// set stat info height
 				let maxHeight = 0
@@ -171,7 +266,7 @@
 					if (h3) {
 						country = `<div class="gig-workers__case-country meta">${h3.innerText}</div>`
 					}
-	
+
 					// stat & description
 					if (p) {
 						const parts = p.innerHTML.split('|')
@@ -180,17 +275,17 @@
 							desc = `<div class="gig-workers__case-desc">${parts[1].trim()}</div>`
 						}
 					}
-	
+
 					// image
 					if (figure) {
 						headshot = this.updateImgSize(figure)
 						headshot = `<a class="gig-workers__case-img" href="${a.href}">${headshot.outerHTML}</a>`
 					}
-	
+
 					// explore link
 					const icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15 16"><path fill-rule="evenodd" clip-rule="evenodd" d="M5 6.00006H1H0V7.00006V15.0001V16.0001H1H9H10V15.0001V10.0001H9V15.0001H1V7.00006H5V6.00006Z"/><path d="M12.4853 3.00001L6.90851 4.4943L10.991 8.57678L12.4853 3.00001ZM4.35355 11.8388L9.65685 6.53554L8.94975 5.82844L3.64645 11.1317L4.35355 11.8388Z"/></svg>'
 					link = `<a class="gig-workers__case-link meta" href="${a.href}">Explore${icon}</a>`
-	
+
 					return `
 						<div class="gig-workers__case">
 							<div class="gig-workers__case-info">
@@ -245,6 +340,70 @@
 		/******** DATA GRAF ********/
 
 		buildDataGraf(els) {
+			const postContent = document.querySelector('.post-content')
+			if (postContent) {
+				const dataGrafHTML = `
+					<div class="gig-workers__data" id="data-stories">
+						<div class="gig-workers__data-text">
+							${els.map(el => { return el.outerHTML }).join('')}
+						</div>
+						<div class="gig-workers__data-background unloaded">
+							<iframe frameborder="0" allow="autoplay; fullscreen" data-src="https://player.vimeo.com/video/596017635?autoplay=1&loop=1&autopause=0&background=1"></iframe>
+						</div>
+					</div>
+				`
+				postContent.insertAdjacentHTML('beforeend', dataGrafHTML)
+			}
+		},
+
+		/******** FULL VIDEO ********/
+
+		videoListener() {
+			const footer = document.querySelector('.post-footer')
+			if (footer) {
+				const html = '<button class="post-footer__video"><span>&#127949;</span></button>'
+				footer.insertAdjacentHTML('beforeend', html)
+				const icon = document.querySelector('.post-footer__video span')
+				icon.addEventListener('click', () => this.openVideo())
+			}
+		},
+
+		insertVideo() {
+			const html = `
+				<div class="gig-workers__popup" aria-label="open full delivery drive video">
+					<button class="gig-workers__popup-close" aria-label="close full delivery drive video">
+						<svg><use xlink:href="#X"></use></svg>
+					</button>
+					<div class="gig-workers__popup-video">
+						<iframe frameborder="0" allow="autoplay; fullscreen" src="https://player.vimeo.com/video/589045546?autoplay=1&amp;muted=1&amp;controls=1"></iframe>
+					</div>
+				</div>
+			`
+			const main = document.querySelector('main#content')
+			if (main) {
+				main.insertAdjacentHTML('beforebegin', html)
+
+				if (window.Vimeo && Vimeo.Player) {
+					const iframe = document.querySelector('.gig-workers__popup-video iframe')
+					this.fsVideo = new Vimeo.Player(iframe)
+				}
+
+				const closeBtn = document.querySelector('.gig-workers__popup-close')
+				closeBtn.addEventListener('click', () => this.closeVideo())
+			}
+		},
+
+		openVideo() {
+			if (!document.querySelector('.gig-workers__popup')) {
+				this.insertVideo()
+			}
+			document.body.classList.add('gig-workers--fs-video')
+			this.fsVideo.play().catch(e => {})
+		},
+
+		closeVideo() {
+			this.fsVideo.pause().catch(e => {})
+			document.body.classList.remove('gig-workers--fs-video')
 		}
 	}
 

@@ -19,6 +19,28 @@
 			},
 		},
 
+		init() {
+			window._skip_balance_text = true
+
+			document.body.classList.add('gig-workers')
+
+			if (document.readyState === 'complete' || document.readyState === 'loaded' || document.readyState === 'interactive') {
+				this.setCurrentGroup()
+	 		} else {
+				window.addEventListener('DOMContentLoaded', () => this.setCurrentGroup())
+			}
+
+			this.getStoryGroups()
+		},
+
+		setCurrentGroup() {
+			if (window.gwGroup) {
+				this.config.group = window.gwGroup
+				document.body.classList.add(`gig-workers--${this.config.group}`)
+				this.addCustomStyles()
+			}
+		},
+
 		getStoryGroups() {
 			for (const group in this.config.collections) {
 				const feed = `/feed/collection/${this.config.collections[group].key}/json`
@@ -50,21 +72,20 @@
 		proceedIfDone() {
 			let allDone = true
 			for (const group in this.config.collections) {
-				if (!this.config.collections[group].fetched) allDone = false
+				if (!this.config.collections[group].fetched) {
+					allDone = false
+				}
 			}
 
 			if (allDone) {
-				this.init()
+				this.proceed()
 			}
 		},
 
-		init() {
-			document.body.className += ` gig-workers gig-workers--${this.group}`
-
+		proceed() {
 			this.addNavigation()
 			this.addTableOfContents()
 			this.addSeriesExplainer()
-			this.addCustomStyles()
 			this.addFooterRecirc()
 			this.addEventListeners()
 		},
@@ -132,7 +153,7 @@
 
 				tocSections[group] = `
 					<li>
-						<div class="gig-workers__toc-title meta">${this.config.collections[group].title}</div>
+						<div class="gig-workers__toc-heading meta">${this.config.collections[group].title}</div>
 						<ul class="gig-workers__toc-group ${currentClass}">
 					`
 				this.config.collections[group].stories.forEach(story => {
@@ -154,6 +175,7 @@
 			const isLeadArticle = location.pathname === '/2021/gig-worker-lead-article/'
 			return `
 				<div class="gig-workers__toc">
+					<h5 class="gig-workers__toc-title meta">In this project</h5>
 					<ul>
 						<li class="gig-workers__toc-item ${isLeadArticle ? 'selected' : ''}"><a href="/2021/gig-worker-lead-article/">
 							The global revolt against gig work
@@ -192,6 +214,82 @@
 		},
 
 		addCustomStyles() {
+			if (this.config.group === 'case-studies') {
+				this.modifyHeader()
+				this.modifyByline()
+			}
+		},
+
+		modifyHeader() {
+			// use square crops in header image
+			const headerImg = document.querySelector('.post-header__image')
+			if (headerImg) {
+				const modifiedImg = this.updateHeaderImg(headerImg)
+				headerImg.outerHTML = modifiedImg
+			}
+
+			// adjust hed
+			const hed = document.querySelector('.post-header__text__title')
+			if (hed) {
+				hed.classList.add(`post-header__text__title--${hed.innerText.length < 5 ? 'lg' : hed.innerText.length < 12 ? 'md' : 'sm'}`)
+				hed.innerHTML = `<span>${hed.innerHTML}</span>`
+			}
+		},
+
+		modifyByline: function(){
+			const el = document.querySelector('div.post-subheader__byline') || false
+			if (el) {
+				el.innerHTML = el.innerHTML.replace('By ', 'As told to ')
+			}
+		},
+
+		updateHeaderImg: function(figure) {
+			const img = figure.querySelector('img')
+			const source = figure.querySelector('source')
+
+			if (img && source) {
+				const loaded = !!source.srcset
+
+				// srcset
+				const srcset = loaded ? source.srcset : source.dataset.srcset
+				const imgUrl = srcset.match(/([\w\d\/-]*)-[\d]{1,4}x[\d]{1,4}.(jpg|jpeg|png)\s[\d]+w/)
+				let newSrcset = srcset
+				if (imgUrl) {
+					const path = imgUrl[1]
+					const ext = imgUrl[2]
+					newSrcset = `
+						${path}-900x900.${ext} 900w,
+						${path}-640x640.${ext} 640w,
+						${path}-320x320.${ext} 320w,
+						${path}-160x160.${ext} 160w
+					`
+				}
+				if (loaded) {
+					figure.classList.remove('unloaded')
+					figure.classList.remove('preload')
+					img.srcset = newSrcset
+				} else {
+					img.dataset.srcset = newSrcset
+				}
+
+				// sizes
+				img.sizes = '(min-width: 1440px) 720px, (min-width: 768px) 50vw, 100vw'
+
+				// remove the <picture> element
+				figure = `
+					<figure class="${figure.className}" style="display: block;">
+						<div class="image__container">
+							<div class="image__wrapper">
+								${img.outerHTML}
+							</div>
+						</div>
+					</figure>
+				`
+			} else {
+				figure = figure.outerHTML
+			}
+
+			return figure
 		},
 
 		addFooterRecirc() {
@@ -202,15 +300,16 @@
 				const stories = this.config.collections[group].stories
 				stories.forEach(story => {
 					if (story.link.indexOf(location.pathname) < 0) {
-						storiesHTML += `<li class="gig-workers__recirc-story"><a href="${story.link}">${story.title}</a></li>`
+						const title = (group === 'case-studies' ? `<span>${story.metadata.country.label}: </span>` : '') + story.title
+						storiesHTML += `<li class="gig-workers__recirc-story"><a href="${story.link}">${title}</a></li>`
 					}
 				})
 
 				const recircHTML = `
 					<section class="gig-workers__recirc">
-						<div class="gig-workers__recirc-header mono">
-							More from Gig Workers title here
-						</div>
+						<h3 class="gig-workers__recirc-header">
+							More from this series
+						</h3>
 						<ul class="gig-workers__recirc-stories">
 							${storiesHTML}
 						</ul>
@@ -225,7 +324,7 @@
 			if (navToggle) {
 				navToggle.addEventListener('click', () => document.body.classList.toggle('gig-nav-open'))
 			}
-			
+
 			const navClose = document.querySelector('.gig-workers__nav-close')
 			if (navClose) {
 				navClose.addEventListener('click', () => document.body.classList.remove('gig-nav-open'))
@@ -238,6 +337,6 @@
 		}
 	}
 
-	GWArticle.getStoryGroups()
+	GWArticle.init()
 
 }())

@@ -199,6 +199,12 @@ h4 {
   line-height: 1.45;
   color: #000;
 }
+h1:first-child,
+h2:first-child,
+h3:first-child,
+h4:first-child {
+  margin-top: 0;
+}
 h1 {
   font-size: 4.8rem;
 }
@@ -386,5 +392,5 @@ svg .tired .emo-label {
 .source {
   color: #999;
   font-size: 0.8em;
-  margin: 1em auto;
+  margin: 1em auto 0;
 }
