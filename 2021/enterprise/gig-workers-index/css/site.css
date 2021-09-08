@@ -227,11 +227,13 @@ h3 span.occ {
   }
 }
 .legend {
+  position: relative;
   display: inline-block;
   width: 280px;
   margin-left: 15px;
   padding-left: 15px;
   border-left: 1px solid #eee;
+  z-index: -1;
 }
 @media screen and (max-width: 500px) {
   .legend {
@@ -320,6 +322,11 @@ svg text {
 svg text.country-label {
   pointer-events: none;
 }
+@media screen and (max-width: 450px) {
+  svg text.country-label {
+    font-size: 0.9em;
+  }
+}
 svg .arc {
   opacity: 0.5;
   cursor: pointer;
@@ -364,6 +371,11 @@ svg .occupation.all text.emo-label {
   opacity: 1;
   font-family: InputMono, sans-serif;
   text-transform: uppercase;
+}
+@media screen and (max-width: 450px) {
+  svg .occupation.all text.emo-label {
+    font-size: 0.5em;
+  }
 }
 svg .occupation.all circle,
 svg .occupation.selected circle {
