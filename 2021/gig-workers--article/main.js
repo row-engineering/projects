@@ -98,10 +98,10 @@
 						<div class="gig-workers__nav-header">
 							<div class="gig-workers__nav-header__wrapper">
 								<button class="gig-workers__nav-toggle meta" aria-label="Toggle Table of Contents">
-									Gig Workers Title Here
+									The Global Gig Workers
 									<svg><use xlink:href='#chevron'></use></svg>
 								</button>
-								<button class="gig-workers__nav-close" aria-label="Close Gig Workers Table of Contents">
+								<button class="gig-workers__nav-close" aria-label="Close Table of Contents">
 									<svg><use xlink:href="#X"></use></svg>
 								</button>
 							</div>
@@ -195,7 +195,7 @@
 							<svg class="gig-workers__explainer-arrow" width="26" height="15" viewBox="0 0 26 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L13 13L25 1" stroke="var(--bright)" stroke-width="2"></path></svg>
 							<h3>
 								<span>More from this series</span>
-								This series covers gig workers lorem ipsum dolor etc etc etc consecteur
+								The Global Gig Workers project examines, through the experience of gig workers, how digitization is reshaping working patterns, lifestyles and livelihoods.
 							</h3>
 						</a>
 					</div>

@@ -191,13 +191,13 @@
 						<div class="gig-workers__toc-title meta">Table of Contents</div>
 						<nav class="gig-workers__toc-items">
 							<a class="gig-workers__toc-item" href="/2021/gig-worker-lead-article/">
-								<span>Feature story:</span> Lorem ipsum sdlfkjw sldfkjw weo dnscla askwk sdkfw
+								<span>Feature:</span> Platform workers worldwide are finally organizing
 							</a>
 							<a class="gig-workers__toc-item" href="#case-studies">
-								<span>Case studies:</span> Lorem ipsum qweoiv qwpoei dioucvwh weiu weoica pod apoidnasw qwmncbq
+								<span>Case studies:</span> What it’s like to be a gig worker
 							</a>
 							<a class="gig-workers__toc-item" href="#data-stories">
-								<span>Data stories:</span> Lorem ipsum wepo pdoviqe svlj sejhvhka sdjvnxmz
+								<span>Data:</span> Quantifying the platform economy
 							</a>
 						</nav>
 					</div>
