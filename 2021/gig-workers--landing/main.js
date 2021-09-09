@@ -1,5 +1,6 @@
-(function() {
+import throttle from  '../../shared/utils/throttle'
 
+(function() {
 	const GWLanding = {
 		init() {
 			document.body.className += ' gig-workers gig-workers--landing'
@@ -342,17 +343,18 @@
 		/******** DATA GRAF ********/
 
 		buildDataGraf(els) {
+			this.orientation = innerWidth >= innerHeight ? 'landscape' : 'portrait'
+			this.videoIDs = { landscape: '596017635', portrait: '600317902' }
+
 			const postContent = document.querySelector('.post-content')
 			if (postContent) {
-				const videoIDs = { landscape: '596017635', portrait: '600317902' }
-				const orientation = innerWidth >= innerHeight ? 'landscape' : 'portrait'
 				const dataGrafHTML = `
 					<div class="gig-workers__data" id="data-stories">
 						<div class="gig-workers__data-text">
 							${els.map(el => { return el.outerHTML }).join('')}
 						</div>
-						<div class="gig-workers__data-background gig-workers__data-background--${orientation} unloaded">
-							<figure class="image image--${orientation} unloaded">
+						<div class="gig-workers__data-background gig-workers__data-background--${this.orientation} unloaded">
+							<figure class="image image--${this.orientation} unloaded">
 								<div class="image__container">
 									<div class="image__wrapper">
 										<picture>
@@ -363,12 +365,39 @@
 									</div>
 								</div>
 							</figure>
-							<iframe frameborder="0" allow="autoplay; fullscreen" data-src="https://player.vimeo.com/video/${videoIDs[orientation]}?autoplay=1&loop=1&autopause=0&background=1"></iframe>
+							<iframe frameborder="0" allow="autoplay; fullscreen" data-src="https://player.vimeo.com/video/${this.videoIDs[this.orientation]}?autoplay=1&loop=1&autopause=0&background=1"></iframe>
 						</div>
 					</div>
 				`
 				postContent.insertAdjacentHTML('beforeend', dataGrafHTML)
+
+				this.addOrientationListener()
 			}
+		},
+
+		addOrientationListener() {
+			window.addEventListener('scroll', () => throttle(() => {
+				const orientation = innerWidth >= innerHeight ? 'landscape' : 'portrait'
+				if (orientation !== this.orientation) {
+					const dataGrafBG = document.querySelector('.gig-workers__data-background')
+					const dataGrafImg = document.querySelector('.gig-workers__data-background .image')
+					const dataGrafIframe = document.querySelector('.gig-workers__data-background iframe')
+
+					dataGrafBG.classList.remove(`gig-workers__data-background--${this.orientation}`)
+					dataGrafBG.classList.add(`gig-workers__data-background--${orientation}`)
+					dataGrafImg.classList.remove(`image--${this.orientation}`)
+					dataGrafImg.classList.add(`image--${orientation}`)
+
+					if (dataGrafIframe.src) {
+						dataGrafIframe.src = dataGrafIframe.src.replace(this.videoIDs[this.orientation], this.videoIDs[orientation])
+					}
+					if (dataGrafIframe.dataset.src) {
+						dataGrafIframe.dataset.src = dataGrafIframe.dataset.src.replace(this.videoIDs[this.orientation], this.videoIDs[orientation])
+					}
+
+					this.orientation = orientation
+				}
+			}, 300))
 		},
 
 		/******** FULL VIDEO ********/
