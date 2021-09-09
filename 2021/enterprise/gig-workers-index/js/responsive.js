@@ -10,7 +10,6 @@
 		resizeIframe(sourceFrame, frameHeight) {
 			this.iframes.forEach(iframe => {
 				if (iframe.contentWindow === sourceFrame) {
-					console.log(frameHeight)
 					if (typeof frameHeight === 'number') {
 						iframe.height = `${frameHeight}px`
 					}
