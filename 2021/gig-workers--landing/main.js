@@ -356,9 +356,9 @@
 								<div class="image__container">
 									<div class="image__wrapper">
 										<picture>
-											<source media="(orientation: landscape)" data-srcset="/wp-content/uploads/2021/08/Homepage-Video-2-FallbackImage-2800x1575.jpg 2800w, /wp-content/uploads/2021/08/Homepage-Video-2-FallbackImage-1600x900.jpg 1600w, /wp-content/uploads/2021/08/Homepage-Video-2-FallbackImage-768x432.jpg 768w">
-											<source media="(orientation: portrait) and (max-height: 900px)" data-srcset="/wp-content/uploads/2021/08/Homepage-Video-2-FallbackImage-1200x2133.jpg 1200w, /wp-content/uploads/2021/08/Homepage-Video-2-FallbackImage-600x1066.jpg 600w">
-											<img data-src="/wp-content/uploads/2021/08/Homepage-Video-2-FallbackImage-768x432.jpg">
+											<source media="(orientation: landscape)" srcset="https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/09/Homepage-Video-2-FallbackImage-2800x1575.jpg 2800w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/09/Homepage-Video-2-FallbackImage-1600x900.jpg 1600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/09/Homepage-Video-2-FallbackImage-768x432.jpg 768w">
+											<source media="(orientation: portrait) and (max-height: 900px)" srcset="https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/09/Homepage-Video-2-FallbackImage-1200x2133.jpg 1200w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/09/Homepage-Video-2-FallbackImage-600x1066.jpg 600w">
+											<img src="https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/09/Homepage-Video-2-FallbackImage-768x432.jpg" sizes="100vw">
 										</picture>
 									</div>
 								</div>
