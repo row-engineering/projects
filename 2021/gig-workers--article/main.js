@@ -178,7 +178,7 @@
 					<h5 class="gig-workers__toc-title meta">In this project</h5>
 					<ul>
 						<li class="gig-workers__toc-item ${isLeadArticle ? 'selected' : ''}"><a href="/2021/gig-worker-lead-article/">
-							The global revolt against gig work
+							<span>Lead feature:</span> Platform workers worldwide are finally organizing
 						</a></li>
 						${tocHTML}
 					</ul>

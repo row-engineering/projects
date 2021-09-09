@@ -344,13 +344,26 @@
 		buildDataGraf(els) {
 			const postContent = document.querySelector('.post-content')
 			if (postContent) {
+				const videoIDs = { landscape: '596017635', portrait: '600317902' }
+				const orientation = innerWidth >= innerHeight ? 'landscape' : 'portrait'
 				const dataGrafHTML = `
 					<div class="gig-workers__data" id="data-stories">
 						<div class="gig-workers__data-text">
 							${els.map(el => { return el.outerHTML }).join('')}
 						</div>
-						<div class="gig-workers__data-background unloaded">
-							<iframe frameborder="0" allow="autoplay; fullscreen" data-src="https://player.vimeo.com/video/596017635?autoplay=1&loop=1&autopause=0&background=1"></iframe>
+						<div class="gig-workers__data-background gig-workers__data-background--${orientation} unloaded">
+							<figure class="image image--${orientation} unloaded">
+								<div class="image__container">
+									<div class="image__wrapper">
+										<picture>
+											<source media="(orientation: landscape)" data-srcset="/wp-content/uploads/2021/08/Homepage-Video-2-FallbackImage-2800x1575.jpg 2800w, /wp-content/uploads/2021/08/Homepage-Video-2-FallbackImage-1600x900.jpg 1600w, /wp-content/uploads/2021/08/Homepage-Video-2-FallbackImage-768x432.jpg 768w">
+											<source media="(orientation: portrait) and (max-height: 900px)" data-srcset="/wp-content/uploads/2021/08/Homepage-Video-2-FallbackImage-1200x2133.jpg 1200w, /wp-content/uploads/2021/08/Homepage-Video-2-FallbackImage-600x1066.jpg 600w">
+											<img data-src="/wp-content/uploads/2021/08/Homepage-Video-2-FallbackImage-768x432.jpg">
+										</picture>
+									</div>
+								</div>
+							</figure>
+							<iframe frameborder="0" allow="autoplay; fullscreen" data-src="https://player.vimeo.com/video/${videoIDs[orientation]}?autoplay=1&loop=1&autopause=0&background=1"></iframe>
 						</div>
 					</div>
 				`
