@@ -87,7 +87,7 @@ import throttle from  '../../shared/utils/throttle'
 					inFullView: null
 				},
 				dataGraf: {
-					background: document.querySelector('.gig-workers__data') || false,
+					background: document.querySelector('.gig-workers__data-background') || false,
 					text: document.querySelector('.gig-workers__data-text') || false,
 					iframe: document.querySelector('.gig-workers__data-background iframe') || false,
 					obj: false,
@@ -353,8 +353,8 @@ import throttle from  '../../shared/utils/throttle'
 						<div class="gig-workers__data-text">
 							${els.map(el => { return el.outerHTML }).join('')}
 						</div>
-						<div class="gig-workers__data-background gig-workers__data-background--${this.orientation} unloaded">
-							<figure class="image image--${this.orientation} unloaded">
+						<div class="gig-workers__data-background gig-workers__data-background--${this.orientation}">
+							<figure class="gig-workers__data-background__image image image--${this.orientation} unloaded">
 								<div class="image__container">
 									<div class="image__wrapper">
 										<picture>
@@ -364,8 +364,10 @@ import throttle from  '../../shared/utils/throttle'
 										</picture>
 									</div>
 								</div>
-							</figure>
-							<iframe frameborder="0" allow="autoplay; fullscreen" data-src="https://player.vimeo.com/video/${this.videoIDs[this.orientation]}?autoplay=1&loop=1&autopause=0&background=1"></iframe>
+								<div class="gig-workers__data-background__video">
+									<iframe frameborder="0" allow="autoplay; fullscreen" data-src="https://player.vimeo.com/video/${this.videoIDs[this.orientation]}?autoplay=1&loop=1&autopause=0&background=1"></iframe>
+								</div>
+								</figure>
 						</div>
 					</div>
 				`
