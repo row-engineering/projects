@@ -186,7 +186,7 @@ p {
   font-family: "GT Sectra", Georgia, serif;
   line-height: 1.55;
   font-weight: 400;
-  font-size: 2.1rem;
+  font-size: 20px;
   margin: 0 0 1em;
 }
 h1,
@@ -221,7 +221,6 @@ h3 {
   text-align: center;
 }
 #content.overall p {
-  font-size: 1em;
   max-width: 600px;
   margin: 0 auto 1em auto;
   text-align: left;
@@ -232,7 +231,7 @@ h3 {
   max-width: 600px;
   margin: 0 auto;
   margin-bottom: 20px;
-  line-height: 1.2;
+  line-height: 1.1;
 }
 #content.overall .des {
   width: 100%;
@@ -290,6 +289,11 @@ h3 {
   width: 100%;
   text-align: left;
 }
+@media screen and (min-width: 1200px) {
+  #content.overall .graphic.countries {
+    max-width: 1200px;
+  }
+}
 #content.overall .graphic.countries .country {
   position: relative;
   width: 19%;
@@ -297,7 +301,7 @@ h3 {
   margin-top: 20px;
 }
 @media screen and (max-width: 350px) {
-  #content.overall .graphic.countries .country max-width 300px {
+  #content.overall .graphic.countries .country {
     min-width: 150px;
   }
 }
@@ -352,6 +356,10 @@ h3 {
 .country {
   display: inline-block;
 }
+h3 {
+  font-size: 2.8rem;
+  line-height: 1.1;
+}
 h3 span.occ {
   text-decoration: underline;
   text-decoration-style: wavy;
@@ -390,12 +398,19 @@ h3 span.occ {
   }
 }
 .legend .des {
-  margin-bottom: 10px;
+  margin-bottom: 1em;
 }
 .legend img {
   width: 200px;
   height: 200px;
   margin-left: 10px;
+}
+@media screen and (max-width: 500px) {
+  .legend img {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+  }
 }
 #selectors {
   text-align: left;
@@ -403,7 +418,6 @@ h3 span.occ {
   vertical-align: top;
 }
 #selectors p.occupation-text {
-  font-size: 1em;
   max-width: 600px;
 }
 #selectors .des {
