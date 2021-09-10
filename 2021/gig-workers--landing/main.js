@@ -1,5 +1,6 @@
-(function() {
+import throttle from  '../../shared/utils/throttle'
 
+(function() {
 	const GWLanding = {
 		init() {
 			document.body.className += ' gig-workers gig-workers--landing'
@@ -86,7 +87,7 @@
 					inFullView: null
 				},
 				dataGraf: {
-					background: document.querySelector('.gig-workers__data') || false,
+					background: document.querySelector('.gig-workers__data-background') || false,
 					text: document.querySelector('.gig-workers__data-text') || false,
 					iframe: document.querySelector('.gig-workers__data-background iframe') || false,
 					obj: false,
@@ -169,9 +170,11 @@
 							if (idx === els.length - 1) {
 								const exploreIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15 16"><path fill-rule="evenodd" clip-rule="evenodd" d="M5 6.00006H1H0V7.00006V15.0001V16.0001H1H9H10V15.0001V10.0001H9V15.0001H1V7.00006H5V6.00006Z"/><path d="M12.4853 3.00001L6.90851 4.4943L10.991 8.57678L12.4853 3.00001ZM4.35355 11.8388L9.65685 6.53554L8.94975 5.82844L3.64645 11.1317L4.35355 11.8388Z"/></svg>'
 								const links = el.getElementsByTagName('a')
-								const leadArticleLink = links[links.length - 1]
-								leadArticleLink.insertAdjacentHTML('beforeend', exploreIcon)
-								leadArticleLink.classList.add('gig-workers__intro-link')
+								if (links.length) {
+									const leadArticleLink = links[links.length - 1]
+									leadArticleLink.insertAdjacentHTML('beforeend', exploreIcon)
+									leadArticleLink.classList.add('gig-workers__intro-link')
+								}
 							}
 							return el.outerHTML
 						}).join('')}
@@ -189,13 +192,13 @@
 						<div class="gig-workers__toc-title meta">Table of Contents</div>
 						<nav class="gig-workers__toc-items">
 							<a class="gig-workers__toc-item" href="/2021/gig-worker-lead-article/">
-								<span>Feature story:</span> Lorem ipsum sdlfkjw sldfkjw weo dnscla askwk sdkfw
+								<span>Feature:</span> Platform workers worldwide are finally organizing
 							</a>
 							<a class="gig-workers__toc-item" href="#case-studies">
-								<span>Case studies:</span> Lorem ipsum qweoiv qwpoei dioucvwh weiu weoica pod apoidnasw qwmncbq
+								<span>Case studies:</span> What it’s like to be a gig worker
 							</a>
 							<a class="gig-workers__toc-item" href="#data-stories">
-								<span>Data stories:</span> Lorem ipsum wepo pdoviqe svlj sejhvhka sdjvnxmz
+								<span>Data:</span> Quantifying the platform economy
 							</a>
 						</nav>
 					</div>
@@ -340,6 +343,9 @@
 		/******** DATA GRAF ********/
 
 		buildDataGraf(els) {
+			this.orientation = innerWidth >= innerHeight ? 'landscape' : 'portrait'
+			this.videoIDs = { landscape: '596017635', portrait: '600317902' }
+
 			const postContent = document.querySelector('.post-content')
 			if (postContent) {
 				const dataGrafHTML = `
@@ -347,13 +353,53 @@
 						<div class="gig-workers__data-text">
 							${els.map(el => { return el.outerHTML }).join('')}
 						</div>
-						<div class="gig-workers__data-background unloaded">
-							<iframe frameborder="0" allow="autoplay; fullscreen" data-src="https://player.vimeo.com/video/596017635?autoplay=1&loop=1&autopause=0&background=1"></iframe>
+						<div class="gig-workers__data-background gig-workers__data-background--${this.orientation}">
+							<figure class="gig-workers__data-background__image image image--${this.orientation} unloaded">
+								<div class="image__container">
+									<div class="image__wrapper">
+										<picture>
+											<source media="(orientation: landscape)" srcset="https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/09/Homepage-Video-2-FallbackImage-2800x1575.jpg 2800w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/09/Homepage-Video-2-FallbackImage-1600x900.jpg 1600w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/09/Homepage-Video-2-FallbackImage-768x432.jpg 768w">
+											<source media="(orientation: portrait) and (max-height: 900px)" srcset="https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/09/Homepage-Video-2-FallbackImage-1200x2133.jpg 1200w, https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/09/Homepage-Video-2-FallbackImage-600x1066.jpg 600w">
+											<img src="https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/09/Homepage-Video-2-FallbackImage-768x432.jpg" sizes="100vw">
+										</picture>
+									</div>
+								</div>
+								<div class="gig-workers__data-background__video">
+									<iframe frameborder="0" allow="autoplay; fullscreen" data-src="https://player.vimeo.com/video/${this.videoIDs[this.orientation]}?autoplay=1&loop=1&autopause=0&background=1"></iframe>
+								</div>
+								</figure>
 						</div>
 					</div>
 				`
 				postContent.insertAdjacentHTML('beforeend', dataGrafHTML)
+
+				this.addOrientationListener()
 			}
+		},
+
+		addOrientationListener() {
+			window.addEventListener('scroll', () => throttle(() => {
+				const orientation = innerWidth >= innerHeight ? 'landscape' : 'portrait'
+				if (orientation !== this.orientation) {
+					const dataGrafBG = document.querySelector('.gig-workers__data-background')
+					const dataGrafImg = document.querySelector('.gig-workers__data-background .image')
+					const dataGrafIframe = document.querySelector('.gig-workers__data-background iframe')
+
+					dataGrafBG.classList.remove(`gig-workers__data-background--${this.orientation}`)
+					dataGrafBG.classList.add(`gig-workers__data-background--${orientation}`)
+					dataGrafImg.classList.remove(`image--${this.orientation}`)
+					dataGrafImg.classList.add(`image--${orientation}`)
+
+					if (dataGrafIframe.src) {
+						dataGrafIframe.src = dataGrafIframe.src.replace(this.videoIDs[this.orientation], this.videoIDs[orientation])
+					}
+					if (dataGrafIframe.dataset.src) {
+						dataGrafIframe.dataset.src = dataGrafIframe.dataset.src.replace(this.videoIDs[this.orientation], this.videoIDs[orientation])
+					}
+
+					this.orientation = orientation
+				}
+			}, 300))
 		},
 
 		/******** FULL VIDEO ********/

@@ -1,12 +1,14 @@
 /* stylelint-disable declaration-no-important */
 
 @import '../../symlinked-styles/production/variables';
+@import '../../symlinked-styles/production/helpers';
 
 .gig-workers {
 
 	/* Article Overrides */
 
-	.progress-bar {
+	.progress-bar,
+	.nav {
 		z-index: 215;	// sit over gig workers nav
 	}
 
@@ -305,10 +307,8 @@
 
 	&__explainer {
 		.post-subheader & {
-			width: calc(100vw - 40px);
-			max-width: 600px;
+			@include article-width;
 			padding-bottom: 35px;
-			margin: 0 auto;
 			border-bottom: 2px solid var(--bright);
 
 			a {
@@ -639,6 +639,26 @@
 		@media (min-width: $maxwidth) {
 			.post-header__text {
 				min-height: 720px;
+			}
+		}
+	}
+
+	/* Data Viz Specific */
+
+	&--data-viz {
+		.post-header__image,
+		.post-image-credit {
+			display: none;
+		}
+
+		.post-header__text {
+			@include article-width;
+			padding-bottom: 0;
+		}
+
+		@media (min-width: $tablet) {
+			.post-subheader__byline {
+				padding-top: 1em;
 			}
 		}
 	}
