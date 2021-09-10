@@ -1,0 +1,99 @@
+"use strict";
+
+module.exports = [{
+  "cty": "Russia",
+  "emo": 3.144,
+  "fi_sa": 3.270,
+  "prospect": 2.742,
+  "avg": 3.052
+}, {
+  "cty": "Mexico",
+  "emo": 2.783,
+  "fi_sa": 3.826,
+  "prospect": 2.357,
+  "avg": 2.989
+}, {
+  "cty": "Argentina",
+  "emo": 2.799,
+  "fi_sa": 3.813,
+  "prospect": 2.331,
+  "avg": 2.981
+}, {
+  "cty": "Kenya",
+  "emo": 2.708,
+  "fi_sa": 3.765,
+  "prospect": 2.323,
+  "avg": 2.932
+}, {
+  "cty": "Brazil",
+  "emo": 2.636,
+  "fi_sa": 3.769,
+  "prospect": 2.371,
+  "avg": 2.925
+}, {
+  "cty": "South Africa",
+  "emo": 2.897,
+  "fi_sa": 3.342,
+  "prospect": 2.487,
+  "avg": 2.909
+}, {
+  "cty": "Colombia",
+  "emo": 2.645,
+  "fi_sa": 3.720,
+  "prospect": 2.357,
+  "avg": 2.908
+}, {
+  "cty": "Ukraine",
+  "emo": 2.918,
+  "fi_sa": 3.182,
+  "prospect": 2.613,
+  "avg": 2.905
+}, {
+  "cty": "Nigeria",
+  "emo": 2.632,
+  "fi_sa": 3.862,
+  "prospect": 2.172,
+  "avg": 2.889
+}, {
+  "cty": "overall",
+  "emo": 2.722,
+  "fi_sa": 3.698,
+  "prospect": 2.202,
+  "avg": 2.874
+}, {
+  "cty": "Turkey",
+  "emo": 2.620,
+  "fi_sa": 3.477,
+  "prospect": 2.419,
+  "avg": 2.839
+}, {
+  "cty": "Ghana",
+  "emo": 2.491,
+  "fi_sa": 3.933,
+  "prospect": 2.051,
+  "avg": 2.825
+}, {
+  "cty": "Ethiopia",
+  "emo": 2.517,
+  "fi_sa": 3.637,
+  "prospect": 2.247,
+  "avg": 2.800
+}, {
+  "cty": "Pakistan",
+  "emo": 2.511,
+  "fi_sa": 3.889,
+  "prospect": 2.000,
+  "avg": 2.800
+}, {
+  "cty": "Indonesia",
+  "emo": 2.612,
+  "fi_sa": 3.818,
+  "prospect": 1.968,
+  "avg": 2.799
+}, {
+  "cty": "India",
+  "emo": 2.347,
+  "fi_sa": 4.040,
+  "prospect": 1.932,
+  "avg": 2.773
+}];
