@@ -199,6 +199,12 @@ h4 {
   line-height: 1.45;
   color: #000;
 }
+h1:first-child,
+h2:first-child,
+h3:first-child,
+h4:first-child {
+  margin-top: 0;
+}
 h1 {
   font-size: 4.8rem;
 }
@@ -207,6 +213,141 @@ h2 {
 }
 h3 {
   font-size: 2.8rem;
+}
+#content.overall {
+  margin: 10px auto;
+  position: relative;
+  background-color: #f3fff9;
+  text-align: center;
+}
+#content.overall p {
+  font-size: 1em;
+  max-width: 600px;
+  margin: 0 auto 1em auto;
+  text-align: left;
+}
+#content.overall h3 {
+  width: 100%;
+  text-align: left;
+  max-width: 600px;
+  margin: 0 auto;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+#content.overall .des {
+  width: 100%;
+  text-align: left;
+  max-width: 600px;
+  margin: 0 auto;
+  color: #999;
+}
+#content.overall .graphic {
+  display: flex;
+  flex-flow: row wrap;
+  position: relative;
+  margin: 0 auto 10px auto;
+  text-align: center;
+}
+#content.overall .graphic .country-label {
+  font-family: "Input Mono", sans-serif;
+  font-weight: normal;
+  font-size: 0.925em;
+  text-align: center;
+}
+#content.overall .graphic.main {
+  width: 480px;
+  text-align: center;
+}
+@media screen and (max-width: 410px) {
+  #content.overall .graphic.main {
+    max-width: 280px;
+  }
+}
+#content.overall .graphic.main .label-text {
+  font-family: "Input Mono", sans-serif;
+  font-size: 0.8em;
+  fill: #ef7f31;
+  font-weight: bold;
+}
+@media screen and (max-width: 410px) {
+  #content.overall .graphic.main .label-text {
+    font-weight: normal;
+  }
+}
+#content.overall .graphic.main .annotations text.annotation {
+  font-family: "GT Sectra", Georgia, serif;
+  text-anchor: middle;
+  font-size: 0.9em;
+  fill: #000;
+}
+#content.overall .graphic.main .annotations path {
+  stroke: #444;
+  stroke-linejoin: round;
+  fill: transparent;
+}
+#content.overall .graphic.countries {
+  position: relative;
+  width: 100%;
+  text-align: left;
+}
+#content.overall .graphic.countries .country {
+  position: relative;
+  width: 19%;
+  min-width: 160px;
+  margin-top: 20px;
+}
+@media screen and (max-width: 350px) {
+  #content.overall .graphic.countries .country max-width 300px {
+    min-width: 150px;
+  }
+}
+#content.overall .graphic.countries .country .annotation-text.country {
+  font-size: 0.55em;
+  font-family: "Input Mono", sans-serif;
+  fill: #ef7f31;
+  fill-opacity: 0;
+}
+@media screen and (min-width: 1128px) {
+  #content.overall .graphic.countries .country .annotation-text.country {
+    font-size: 0.7em;
+  }
+}
+@media screen and (max-width: 350px) {
+  #content.overall .graphic.countries .country .annotation-text.country {
+    font-size: 0.5em;
+  }
+}
+#content.overall .graphic.countries .country .annotation-text.country.visible {
+  fill-opacity: 1;
+}
+#content.overall .graphic.countries .country .annotations circle {
+  fill: #f3fff9;
+  stroke: #444;
+  visibility: hidden;
+}
+#content.overall .graphic.countries .country .annotations circle.visible {
+  visibility: visible;
+}
+#content.overall .graphic polygon {
+  stroke-width: 1px;
+}
+#content.overall .graphic polygon.base {
+  stroke: rgba(0,0,0,0.1);
+}
+#content.overall .graphic polygon.overall {
+  stroke-dasharray: 2;
+  stroke: #444;
+}
+#content.overall .graphic polygon.country {
+  stroke: #444;
+  fill: #e3fff0;
+  mix-blend-mode: multiply;
+}
+#content.overall .graphic .arrow-line {
+  stroke: #ef7f31;
+}
+#content.overall .graphic .arrowhead {
+  fill: #ef7f31;
 }
 .country {
   display: inline-block;
@@ -369,7 +510,7 @@ svg .occupation text {
 }
 svg .occupation.all text.emo-label {
   opacity: 1;
-  font-family: InputMono, sans-serif;
+  font-family: "Input Mono", sans-serif;
   text-transform: uppercase;
 }
 @media screen and (max-width: 450px) {
@@ -470,5 +611,7 @@ svg .tired .emo-label {
 .source {
   color: #999;
   font-size: 0.8em;
-  margin: 1em auto;
+  margin: 1em auto 0;
+  text-align: left;
+  max-width: 600px;
 }
