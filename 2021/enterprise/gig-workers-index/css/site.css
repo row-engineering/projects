@@ -214,8 +214,135 @@ h2 {
 h3 {
   font-size: 2.8rem;
 }
+#content.finance {
+  background-color: #f3fff9;
+}
+#content.finance h3 {
+  font-size: 20px;
+}
+#content.finance ul.legend {
+  display: block;
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: 0;
+  padding: 10px 0;
+  width: 100%;
+  border: 0;
+  text-align: left;
+}
+#content.finance ul.legend li {
+  display: inline-block;
+  list-style: none;
+  position: relative;
+  height: 20px;
+  padding-left: 15px;
+  margin-right: 10px;
+}
+#content.finance ul.legend li:before {
+  position: absolute;
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #000;
+  left: 0;
+  top: 4px;
+}
+#content.finance ul.legend li.Driver:before {
+  background-color: #366fff;
+}
+#content.finance ul.legend li.Delivery_worker:before {
+  background-color: #ff67c3;
+}
+#content.finance ul.legend li.Care_provider:before {
+  background-color: #0dcc6c;
+}
+#content.finance ul.legend li.Dometic_worker:before {
+  background-color: #d74e45;
+}
+#content.finance .graphic {
+  width: 100%;
+}
+#content.finance .graphic svg .grid-label {
+  fill: #999;
+  font-family: "Input Mono", sans-serif;
+  font-weight: normal;
+  font-size: 0.8em;
+}
+@media screen and (max-width: 450px) {
+  #content.finance .graphic svg .grid-label {
+    font-size: 0.7em;
+  }
+}
+#content.finance .graphic .country {
+  display: flex;
+}
+#content.finance .graphic .country .country-label {
+  width: 100px;
+  vertical-align: middle;
+  padding-top: 5px;
+}
+#content.finance .graphic .country svg .gridline {
+  stroke: #eee;
+  stroke-width: 1px;
+  stroke-opacity: 1;
+}
+#content.finance .graphic .country svg .gridline.zero {
+  stroke: #999;
+}
+#content.finance .graphic .country svg .grid-label {
+  fill: #999;
+  font-family: "Input Mono", sans-serif;
+  font-weight: normal;
+  font-size: 0.75em;
+}
+@media screen and (max-width: 450px) {
+  #content.finance .graphic .country svg .grid-label {
+    font-size: 0.65em;
+  }
+}
+#content.finance .graphic .country svg .occupation {
+  pointer-events: all;
+  cursor: pointer;
+}
+#content.finance .graphic .country svg .occupation circle {
+  fill-opacity: 1;
+  stroke: #f3fff9;
+  fill: transparent;
+  mix-blend-mode: normal;
+}
+#content.finance .graphic .country svg .occupation.Driver circle {
+  fill: #366fff;
+}
+#content.finance .graphic .country svg .occupation.Delivery_worker circle {
+  fill: #ff67c3;
+}
+#content.finance .graphic .country svg .occupation.Care_provider circle {
+  fill: #0dcc6c;
+}
+#content.finance .graphic .country svg .occupation.Domestic_worker circle {
+  fill: #d74e45;
+}
+#content.finance .graphic .country svg .occupation text {
+  visibility: hidden;
+  opacity: 1;
+  fill: #444;
+  text-anchor: start;
+  font-family: "Input Mono", sans-serif;
+}
+#content.finance .graphic .country svg .occupation text.background {
+  stroke: #f3fff9;
+  stroke-width: 4px;
+}
+#content.finance .graphic .country svg .occupation.visible text {
+  visibility: visible;
+}
+#content.finance .graphic .country svg .occupation.visible circle {
+  stroke: #000;
+}
 #content.overall {
-  margin: 10px auto;
+  margin: 0 auto;
   position: relative;
   background-color: #f3fff9;
   text-align: center;
@@ -231,6 +358,7 @@ h3 {
   max-width: 600px;
   margin: 0 auto;
   margin-bottom: 20px;
+  font-size: 2rem;
   line-height: 1.1;
 }
 #content.overall .des {
@@ -357,7 +485,7 @@ h3 {
   display: inline-block;
 }
 h3 {
-  font-size: 2.8rem;
+  font-size: 2rem;
   line-height: 1.1;
 }
 h3 span.occ {
@@ -627,5 +755,4 @@ svg .tired .emo-label {
   font-size: 0.8em;
   margin: 1em auto 0;
   text-align: left;
-  max-width: 600px;
 }
