@@ -297,12 +297,9 @@
 		},
 
 		addBackToTopBtns() {
-			const ids = ['gig-workers-index-emotions']
-			ids.forEach(id => {
-				const embed = document.getElementById(id)
-				if (embed) {
-					embed.insertAdjacentHTML('beforeend', '<button class="embed__scrollup" aria-label="scroll to top of embed">↑</button>')
-				}
+			const embeds = document.querySelectorAll('.embed.back-to-top')
+			embeds.forEach(embed => {
+				embed.insertAdjacentHTML('beforeend', '<button class="embed__scrollup" aria-label="scroll to top of embed">↑</button>')
 			})
 		},
 
