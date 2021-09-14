@@ -218,6 +218,9 @@
 			if (this.config.group === 'case-studies') {
 				this.modifyHeader()
 				this.modifyByline()
+			} else if (this.config.group === 'data-viz') {
+				this.addBackToTopBtns()
+				this.addBackToTopListeners()
 			}
 		},
 
@@ -291,6 +294,25 @@
 			}
 
 			return figure
+		},
+
+		addBackToTopBtns() {
+			const ids = ['gig-workers-index-emotions']
+			ids.forEach(id => {
+				const embed = document.getElementById(id)
+				if (embed) {
+					embed.insertAdjacentHTML('beforeend', '<button class="embed__scrollup" aria-label="scroll to top of embed">↑</button>')
+				}
+			})
+		},
+
+		addBackToTopListeners() {
+			const backToTopBtns = document.querySelectorAll('.embed__scrollup')
+			backToTopBtns.forEach(btn => btn.addEventListener('click', (e) => {
+				const embed = e.currentTarget.parentElement
+				const offset = embed.getBoundingClientRect().top
+				window.scrollTo(0, scrollY + offset - 80)
+			}))
 		},
 
 		addFooterRecirc() {

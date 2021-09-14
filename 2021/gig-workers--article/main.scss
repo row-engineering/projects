@@ -3,6 +3,10 @@
 @import '../../symlinked-styles/production/variables';
 @import '../../symlinked-styles/production/helpers';
 
+html {
+	scroll-behavior: smooth;
+}
+
 .gig-workers {
 
 	/* Article Overrides */
@@ -660,6 +664,20 @@
 			.post-subheader__byline {
 				padding-top: 1em;
 			}
+		}
+	}
+
+	/* Back to Top button */
+
+	#gig-workers-index-emotions {
+		.embed__scrollup {
+			width: 40px;
+			height: 40px;
+			color: var(--white, white);
+			background: var(--bright);
+			border-radius: 50%;
+			transform: translateX(calc(100vw - 80px));
+			cursor: pointer;
 		}
 	}
 }
