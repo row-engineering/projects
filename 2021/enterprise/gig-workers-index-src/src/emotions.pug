@@ -1,0 +1,33 @@
+include includes/head.pug
+#content
+    //- h3 How gig workers feel at work
+    h3 
+        span.occ Gig workers 
+        |  experience a mix of emotions
+        //- span(style='color:#0072FF;') e
+        //- span(style='color:#D74E45;') mo
+        //- span(style='color:#F99300;') tion
+        //- span(style='color:#AE00FF;') s 
+    .control-area
+        #selectors
+            p.occupation-text How workers feel at work depend largely on the occupation and the country they live in. While delivery workers in India reported feeling unsafe at work most frequently, drivers in Argentina reported experiencing high levels of worry and happiness at the same time.
+            div.des Select an occupation:
+            button.Driver Driver
+            button.Delivery_worker Delivery worker
+            button.Care_provider Care provider
+            button.Domestic_worker Domestic worker
+            div.reset View all
+            div.des.bottom Hover/tap each country to see details
+        .legend
+            div.des How often do workers feel about the following emotions at work?
+            img(src="assets/legend.svg", alt="Legend for the graphic")
+        
+    #graphic
+        .emotion-box
+            p 
+            .des How countries rank:
+            .graph
+
+    .source Source: Rest of World/Premise
+
+include includes/footer-emotions.pug
