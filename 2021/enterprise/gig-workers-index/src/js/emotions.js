@@ -59,7 +59,7 @@ function init() {
   }
 
   const countryContainers = d3.select("#content #graphic").selectAll('div.country')
-    .data(dt).enter().append('div')
+    .data(dt).enter().append('figure')
     .attr('class',d=> 'country '+d.key)
     .append('svg')
     .attr('viewBox', `0 0 ${graphWidth} ${graphWidth}`)

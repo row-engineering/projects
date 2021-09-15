@@ -484,22 +484,58 @@ h3 {
 }
 #content.emotions .country {
   width: 50%;
-  padding: 0 5px;
+  margin: 0;
   box-sizing: border-box;
+}
+#content.emotions .country:nth-of-type(odd) {
+  padding: 0 5px 0 0;
+}
+#content.emotions .country:nth-of-type(even) {
+  padding: 0 0 0 5px;
 }
 @media (min-width: 700px) {
   #content.emotions .country {
     width: 33%;
+  }
+  #content.emotions .country:nth-of-type(3n + 1) {
+    padding: 0 5px 0 0;
+  }
+  #content.emotions .country:nth-of-type(3n + 2) {
+    padding: 0 5px;
+  }
+  #content.emotions .country:nth-of-type(3n) {
+    padding: 0 0 0 5px;
   }
 }
 @media (min-width: 900px) {
   #content.emotions .country {
     width: 25%;
   }
+  #content.emotions .country:nth-of-type(4n + 1) {
+    padding: 0 5px 0 0;
+  }
+  #content.emotions .country:nth-of-type(4n + 2),
+  #content.emotions .country:nth-of-type(4n + 3) {
+    padding: 0 5px;
+  }
+  #content.emotions .country:nth-of-type(4n) {
+    padding: 0 0 0 5px;
+  }
 }
 @media (min-width: 1100px) {
   #content.emotions .country {
     width: 20%;
+  }
+  #content.emotions .country:nth-of-type(5n + 1) {
+    padding: 0 5px 0 0;
+  }
+  #content.emotions .country:nth-of-type(5n + 2),
+  #content.emotions .country:nth-of-type(5n + 3),
+  #content.emotions .country:nth-of-type(5n + 4) {
+    padding: 0 5px;
+  }
+  #content.emotions .country:nth-of-type(5n) {
+    padding: 0 0 0 5px;
   }
 }
 #content.emotions .country svg {
