@@ -667,43 +667,64 @@ html {
 			padding-bottom: 0;
 		}
 
+		// Full-Width Embeds
+		.embed--restofworld.embed--fullwidth.loaded {
+			margin-top: 30px;
+			margin-bottom: 40px;
+			border-top: $default-border;
+			border-bottom: 3px solid var(--bright);
+		}
+
+		// Back-to-Top Button
+		.embed.back-to-top {
+			position: relative;
+			padding-bottom: 20px;
+	
+			.embed__scrollup {
+				display: none;
+				position: absolute;
+				right: 0;
+				bottom: 0;
+				width: 20px;
+				height: 20px;
+				font-size: 1.2rem;
+				color: var(--white, white);
+				background: var(--bright);
+				border-radius: 50%;
+				cursor: pointer;
+				transition: background-color ease-out 150ms, color ease-out 150ms;
+	
+				&:hover {
+					color: var(--bright);
+					background: var(--body);
+					border: $default-border;
+				}
+			}
+	
+			&.loaded {
+				.embed__scrollup {
+					display: block;
+				}
+			}
+		}
+
+		// Full-Width Embed + Back-to-Top Btn
+		.embed--restofworld.embed--fullwidth.back-to-top.loaded {
+			padding-bottom: 0;
+			margin-bottom: 50px;
+
+			.embed__scrollup {
+				bottom: -30px;
+			}
+		}
+
 		@media (min-width: $tablet) {
 			.post-subheader__byline {
 				padding-top: 1em;
 			}
-		}
-	}
 
-	/* Back to Top button */
-
-	.embed.back-to-top {
-		position: relative;
-		padding-bottom: 20px;
-
-		.embed__scrollup {
-			display: none;
-			position: absolute;
-			right: 0;
-			bottom: 0;
-			width: 20px;
-			height: 20px;
-			font-size: 1.2rem;
-			color: var(--white, white);
-			background: var(--bright);
-			border-radius: 50%;
-			cursor: pointer;
-			transition: background-color ease-out 150ms, color ease-out 150ms;
-
-			&:hover {
-				color: var(--bright);
-				background: var(--body);
-				border: $default-border;
-			}
-		}
-
-		&.loaded {
-			.embed__scrollup {
-				display: block;
+			.embed--restofworld.embed--fullwidth.loaded {
+				margin-top: 40px;
 			}
 		}
 	}
