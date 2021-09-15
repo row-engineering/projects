@@ -127,8 +127,8 @@ function init() {
 
 
   emoContainers.append('text')
-    .attr('x', (d,i)=> Math.cos(Math.PI/3*i) * (xScale(d.frequency)+25))
-    .attr('y', (d,i)=> Math.sin(Math.PI/3*i) * (xScale(d.frequency)+25))
+    .attr('x', (d,i)=> Math.cos(Math.PI/3*i) * (graphWidth/3+10))
+    .attr('y', (d,i)=> Math.sin(Math.PI/3*i) * (graphWidth/3+10))
     .text(d=> d.emo == 'worry'? 'worried' : d.emo)
     .attr('dy',4)
     .attr('class','emo-label')
