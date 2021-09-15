@@ -14,6 +14,8 @@
         margin-top 5px
         max-width 600px
         margin-bottom 5px
+        @media (min-width: 952px) and (max-width: 1100px)
+            max-width calc(100vw - 500px)
 
     ul.legend
         display block
@@ -137,27 +139,13 @@
     background-color #F3FFF9
     text-align center
 
-    p
-        max-width 600px
-        margin 0 auto 1em auto
-        text-align left
-
-    h3
-        width 100%
-        text-align left
-        max-width 600px
-        margin 0 auto
-        margin-bottom 20px
-        font-size 2rem
-        line-height 1.1
-
     .des.bottom
         width 100%
         text-align left
         max-width 600px
         margin 20px auto
         pointer-events none
-        padding-left 36px
+        padding-left 22px
         box-sizing border-box
         position relative
         font-size 0.8em
@@ -172,7 +160,7 @@
             width 25px
             height 25px
             position absolute
-            left 10px
+            left -5px
             top -6px
             background-image url('../assets/pointer.svg')
 
@@ -182,6 +170,8 @@
         text-align left
         max-width 600px
         margin 0 auto 1em
+        @media (min-width: 952px) and (max-width: 1100px)
+            max-width calc(100vw - 500px)
 
     .graphic
         display flex
@@ -459,6 +449,8 @@ h3
     display block
     max-width 600px
     margin 0 auto
+    @media (min-width: 952px) and (max-width: 1100px)
+        max-width calc(100vw - 500px)
 
 .legend
     position relative
