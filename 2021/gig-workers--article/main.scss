@@ -681,6 +681,7 @@ html {
 		padding-bottom: 20px;
 
 		.embed__scrollup {
+			display: none;
 			position: absolute;
 			right: 0;
 			bottom: 0;
@@ -691,6 +692,19 @@ html {
 			background: var(--bright);
 			border-radius: 50%;
 			cursor: pointer;
+			transition: background-color ease-out 150ms, color ease-out 150ms;
+
+			&:hover {
+				color: var(--bright);
+				background: var(--body);
+				border: $default-border;
+			}
+		}
+
+		&.loaded {
+			.embed__scrollup {
+				display: block;
+			}
 		}
 	}
 }
