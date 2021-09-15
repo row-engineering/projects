@@ -367,12 +367,37 @@ h3 {
   font-size: 2rem;
   line-height: 1.1;
 }
+#content.overall .des.bottom {
+  width: 100%;
+  text-align: left;
+  max-width: 600px;
+  margin: 20px auto;
+  pointer-events: none;
+  padding-left: 36px;
+  position: relative;
+  font-size: 0.8em;
+  font-family: "Input Mono", sans-serif;
+  display: none;
+}
+@media screen and (max-width: 499px) {
+  #content.overall .des.bottom {
+    display: block;
+  }
+}
+#content.overall .des.bottom:before {
+  content: "";
+  width: 25px;
+  height: 25px;
+  position: absolute;
+  left: 10px;
+  top: -6px;
+  background-image: url("../assets/pointer.svg");
+}
 #content.overall .dek {
   width: 100%;
   text-align: left;
   max-width: 600px;
-  margin: 0 auto;
-  color: #999;
+  margin: 0 auto 1em;
 }
 #content.overall .graphic {
   display: flex;
@@ -778,15 +803,16 @@ svg .occupation.all.hidden line.line {
 }
 svg .occupation text {
   font-size: 0.6em;
-  opacity: 0;
+  display: none;
   fill: #999;
   pointer-events: none;
 }
 svg .occupation.all text.emo-label {
-  opacity: 1;
+  display: block;
   font-family: "Input Mono", sans-serif;
   text-transform: uppercase;
   font-weight: bold;
+  pointer-events: none;
 }
 @media screen and (max-width: 450px) {
   svg .occupation.all text.emo-label {
