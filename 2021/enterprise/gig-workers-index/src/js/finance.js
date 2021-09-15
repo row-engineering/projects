@@ -8,10 +8,8 @@ let chartContainer = d3.select('.finance .graphic');
 function init() {
 
     data = d3.nest().key(d=> d.cty).entries(data);
-    drawCharts()
-
-    window.parent.postMessage(document.body.clientHeight, "*")
-    window.addEventListener("resize", resize, true);
+    onResize()
+    window.addEventListener("resize", onResize, true);
 }
 
 function drawCharts(){
@@ -142,12 +140,15 @@ function wrap(text, width) {
     });
   }
 
-function resize(){
+function onResize(){
     chartContainer.html('');
     drawCharts();
     
-    isMobile = window.innerWidth < 500 ? true : false;
-    window.parent.postMessage(document.body.clientHeight, "*") 
+    const message = {
+        type: 'height',
+        content: document.body.clientHeight
+    }
+    window.parent.postMessage(JSON.stringify(message), location.origin)
   }
 
   
