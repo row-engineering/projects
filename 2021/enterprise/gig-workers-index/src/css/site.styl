@@ -308,50 +308,57 @@
             max-width 600px
 
 
-
         .des
             margin-bottom 10px
-
+            font-size 0.8em
+            font-family "Input Mono", sans-serif
+            position relative
 
             &.bottom
                 margin-top 20px
-                font-size 0.9em
-                font-weight bold
+                pointer-events none
+                padding-left 22px
+                &:before
+                    content ""
+                    width 25px
+                    height 25px
+                    position absolute
+                    left -5px 
+                    top -6px
+                    background-image url('../assets/pointer.svg')
 
         button
-            border 1px solid #444
-            background-color white
+            border 1px solid #F99300
+            color #F99300
+            background-color transparent
             font-family "Input Mono", sans-serif
+            font-size 0.85em
+            text-transform uppercase
             border-radius 3px
-            margin 2px 4px 2px 0
+            margin 4px 8px 4px 0
             vertical-align middle
-            padding 4px 14px 0
+            padding 4px 14px 2px
             line-height 1.8em
             display inline-block
-            // transition 0.1s linear
             &.active
-                background-color #444
+                background-color #F99300
                 transition background-color 0.2s linear
             &:focus
                 outline 0
             &:active, &:hover, &.selected
                 color white
-                background-color #444
+                background-color #F99300
 
-        .reset
-            display inline-block
-            text-decoration underline
-            font-size 0.85em
-            padding-left 10px
-            cursor pointer
-            visibility hidden
-            &.visible
-                visibility visible
 
     #graphic
         position relative
         display flex
         flex-flow row wrap
+        margin 0 auto
+        @media screen and (min-width 1200px)
+            max-width 1200px
+            justify-content space-between
+
 
         .emotion-box
             position absolute
@@ -420,17 +427,11 @@
 h3
     font-size 2rem
     line-height 1.1
-    span.occ
-        text-decoration underline
-        text-decoration-style wavy
-        text-decoration-color #F99300
-        text-decoration-thickness from-font
 
 .control-area
-    display flex
-    justify-content flex-start
-    @media screen and (max-width 500px)
-        display block
+    display block
+    max-width 600px
+    margin 0 auto
 
 .legend
     position relative
@@ -526,6 +527,7 @@ svg
             opacity 1
             font-family "Input Mono", sans-serif
             text-transform uppercase
+            font-weight bold
             @media screen and (max-width 450px)
                 font-size 0.5em
 
@@ -547,11 +549,14 @@ svg
     .unsafe .emo-label
         fill #AE00FF
     .sad .emo-label
-        fill #0DCC6C
+        // fill #0DCC6C
+        fill #179c52
     .happy .emo-label
-        fill #FFC200
+        // fill #FFC200
+        fill #ea9c1a
     .tired .emo-label
-        fill #F99300
+        // fill #F99300
+        fill #da8303
 
 
 .source
