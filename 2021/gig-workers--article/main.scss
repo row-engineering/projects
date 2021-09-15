@@ -671,14 +671,15 @@ html {
 
 	.embed.back-to-top {
 		position: relative;
-		padding-bottom: 40px;
+		padding-bottom: 20px;
 
 		.embed__scrollup {
 			position: absolute;
 			right: 0;
 			bottom: 0;
-			width: 40px;
-			height: 40px;
+			width: 20px;
+			height: 20px;
+			font-size: 1.2rem;
 			color: var(--white, white);
 			background: var(--bright);
 			border-radius: 50%;
