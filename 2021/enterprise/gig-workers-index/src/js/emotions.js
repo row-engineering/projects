@@ -22,11 +22,11 @@ const colorData = {
 }
 
 const occText = {
-  'all':'How workers feel at work depend largely on the occupation and the country they live in. While delivery workers in India reported feeling unsafe at work most frequently, drivers in Argentina reported experiencing high levels of worry and happiness at the same time.',
-  'Driver': "Being a driver in India and Pakistan is a highly stressful job. It also causes much anger in Mexico and worry in Argentina.",
-  'Delivery worker': "Being a delivery worker is the most emotionally draining job in almost all countries. Workers were most likely to feel unsafe, tired, worried, and angry at work.",
-  'Care provider': "Being a care provider is a sad job in Turkey and Ghana, but a happy one in Kenya.",
-  'Domestic worker': "Domestic workers in most countries experience happiness more freuqently than other emotions, but they worries a lot in Turkey."
+  'all': 'How workers feel at work depend on the occupation and the country they live in. Many gig workers say they are often happy at work, but that is tempered by frequent feelings of insecurity and anger.',
+  'Driver': "Driving is a relatively stressful job in most countries, but particularly in South Asia. Drivers in India and Pakistan felt more unsafe and more tired than in most other countries.",
+  'Delivery worker': "Delivery work is the most stressful type of platform work covered by our survey.  Workers were most likely to report feeling unsafe, tired, worried, and angry at work.",
+  'Care provider': "Care workers on platforms generally felt safer and less worried than those on delivery and ride-hailing services. In most countries, except Turkey, they reported a reasonable degree of happiness.",
+  'Domestic worker': "Domestic workers worldwide reported feeling happy more frequently than any other emotion. Relatively few said they felt worried frequently at work, except in Brazil."
 }
 
 let pymChild;
@@ -44,7 +44,6 @@ function init() {
     .key(d=>d.occ)
     .sortValues((a,b)=> b.frequency - a.frequency)
     .map(data);
-    console.log(emotionDt)
 
   addGraphicForEmotions();
   
@@ -239,9 +238,6 @@ function addEvents(){
     .on('click', (d,i, x) => {
       showOccupation(x[i].innerHTML);
     })
-
-  d3.selectAll('.reset')
-    .on('click', resetOccupation)
 }
 
 function showEmoInfo(emotion, cty) {
@@ -259,17 +255,20 @@ function showEmoInfo(emotion, cty) {
 }
 
 function showOccupation(cls){
+
   const id = cls.split(' ').join('_');
+  if (id == 'all') {
+    resetOccupation();
+  } else {
+    d3.selectAll('.occupation.selected').classed('selected', false);
+    d3.selectAll('.occupation.all').classed('hidden', true);
+    d3.selectAll('.occupation.'+ id)
+    .classed('selected',true);
+  
+  }
 
-  d3.selectAll('.occupation.selected').classed('selected', false);
-  d3.selectAll('.occupation.all').classed('hidden', true);
-  d3.selectAll('.occupation.'+ id)
-  .classed('selected',true);
-
-  d3.select('h3 span.occ').html(cls + 's');
   d3.select('#selectors .selected').classed('selected',false);
   d3.select('#selectors .'+id).classed('selected',true);
-  d3.select('#content .reset').classed('visible',true);
   currentOcc = cls;
 
   d3.select('p.occupation-text').html(occText[cls])
@@ -279,9 +278,6 @@ function showOccupation(cls){
 function resetOccupation(){
   d3.selectAll('.occupation.selected').classed('selected', false);
   d3.selectAll('.occupation.all').classed('hidden', false);
-  d3.select('h3 span.occ').html('Gig workers');
-  d3.select('#selectors .selected').classed('selected',false);
-  d3.select('#content .reset').classed('visible',false);
   currentOcc= 'all';
   d3.select('p.occupation-text').html(occText[currentOcc])
 }
