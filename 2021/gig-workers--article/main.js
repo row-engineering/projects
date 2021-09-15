@@ -22,24 +22,15 @@
 		init() {
 			window._skip_balance_text = true
 
-			document.body.classList.add('gig-workers')
-
-			if (document.readyState === 'complete' || document.readyState === 'loaded' || document.readyState === 'interactive') {
-				this.setCurrentGroup()
-	 		} else {
-				window.addEventListener('DOMContentLoaded', () => this.setCurrentGroup())
-			}
+			window.addEventListener('DOMContentLoaded', () => {
+				if (window.gwGroup) {
+					this.config.group = window.gwGroup
+					document.body.classList.add(`gig-workers--${this.config.group}`)
+					this.addCustomStyles()
+				}
+			})
 
 			this.getStoryGroups()
-		},
-
-		setCurrentGroup() {
-			console.log(window.gwGroup)
-			if (window.gwGroup) {
-				this.config.group = window.gwGroup
-				document.body.classList.add(`gig-workers--${this.config.group}`)
-				this.addCustomStyles()
-			}
 		},
 
 		getStoryGroups() {
@@ -84,6 +75,8 @@
 		},
 
 		proceed() {
+			document.body.classList.add('gig-workers')
+
 			this.addNavigation()
 			this.addTableOfContents()
 			this.addSeriesExplainer()
@@ -99,10 +92,10 @@
 						<div class="gig-workers__nav-header">
 							<div class="gig-workers__nav-header__wrapper">
 								<button class="gig-workers__nav-toggle meta" aria-label="Toggle Table of Contents">
-									The Global Gig Workers
+									Gig Workers Title Here
 									<svg><use xlink:href='#chevron'></use></svg>
 								</button>
-								<button class="gig-workers__nav-close" aria-label="Close Table of Contents">
+								<button class="gig-workers__nav-close" aria-label="Close Gig Workers Table of Contents">
 									<svg><use xlink:href="#X"></use></svg>
 								</button>
 							</div>
@@ -179,7 +172,7 @@
 					<h5 class="gig-workers__toc-title meta">In this project</h5>
 					<ul>
 						<li class="gig-workers__toc-item ${isLeadArticle ? 'selected' : ''}"><a href="/2021/gig-worker-lead-article/">
-							<span>Lead feature:</span> Platform workers worldwide are finally organizing
+							The global revolt against gig work
 						</a></li>
 						${tocHTML}
 					</ul>
@@ -196,7 +189,7 @@
 							<svg class="gig-workers__explainer-arrow" width="26" height="15" viewBox="0 0 26 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L13 13L25 1" stroke="var(--bright)" stroke-width="2"></path></svg>
 							<h3>
 								<span>More from this series</span>
-								The Global Gig Workers project examines, through the experience of gig workers, how digitization is reshaping working patterns, lifestyles and livelihoods.
+								This series covers gig workers lorem ipsum dolor etc etc etc consecteur
 							</h3>
 						</a>
 					</div>
@@ -217,9 +210,7 @@
 		addCustomStyles() {
 			if (this.config.group === 'case-studies') {
 				this.modifyHeader()
-			} else if (this.config.group === 'data-viz') {
-				this.addBackToTopBtns()
-				this.addBackToTopListeners()
+				this.modifyByline()
 			}
 		},
 
@@ -236,6 +227,13 @@
 			if (hed) {
 				hed.classList.add(`post-header__text__title--${hed.innerText.length < 5 ? 'lg' : hed.innerText.length < 12 ? 'md' : 'sm'}`)
 				hed.innerHTML = `<span>${hed.innerHTML}</span>`
+			}
+		},
+
+		modifyByline: function(){
+			const el = document.querySelector('div.post-subheader__byline') || false
+			if (el) {
+				el.innerHTML = el.innerHTML.replace('By ', 'As told to ')
 			}
 		},
 
@@ -286,22 +284,6 @@
 			}
 
 			return figure
-		},
-
-		addBackToTopBtns() {
-			const embeds = document.querySelectorAll('.embed.back-to-top')
-			embeds.forEach(embed => {
-				embed.insertAdjacentHTML('beforeend', '<button class="embed__scrollup" aria-label="scroll to top of embed">↑</button>')
-			})
-		},
-
-		addBackToTopListeners() {
-			const backToTopBtns = document.querySelectorAll('.embed__scrollup')
-			backToTopBtns.forEach(btn => btn.addEventListener('click', (e) => {
-				const embed = e.currentTarget.parentElement
-				const offset = embed.getBoundingClientRect().top
-				window.scrollTo(0, scrollY + offset - 80)
-			}))
 		},
 
 		addFooterRecirc() {
