@@ -374,6 +374,7 @@ h3 {
   margin: 20px auto;
   pointer-events: none;
   padding-left: 36px;
+  box-sizing: border-box;
   position: relative;
   font-size: 0.8em;
   font-family: "Input Mono", sans-serif;
