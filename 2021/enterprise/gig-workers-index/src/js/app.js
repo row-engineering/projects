@@ -18,9 +18,7 @@ let scales = {
 
 function init() {
 
-  drawOverallChart();
-  drawCountryCharts();
- 
+  drawCountryCharts(); 
 
   addEvents();
   window.parent.postMessage(document.body.clientHeight, "*")
@@ -28,20 +26,6 @@ function init() {
 }
 
 function addEvents(){}
-
-function drawOverallChart(){
-
-  const firstChart = d3.select('.graphic.main');
-  let w = firstChart.node().getBoundingClientRect().width;
-
-  scales.fi_sa.range([0,w/3]);
-  scales.emo.range([0,w/3]);
-  scales.prospect.range([0,w/3]);
-
-  drawBaseChart(firstChart, w);
-  
-
-}
 
 function drawBaseChart(container, w){
   let svg = container.append('svg')
