@@ -62,8 +62,7 @@ function init() {
     .data(dt).enter().append('div')
     .attr('class',d=> 'country '+d.key)
     .append('svg')
-    .attr('width', graphWidth)
-    .attr('height', graphWidth)
+    .attr('viewBox', `0 0 ${graphWidth} ${graphWidth}`)
     .append('g')
     .attr('transform','translate(' + graphWidth/2 + ',' + graphWidth/2 + ')')
 

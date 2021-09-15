@@ -16,7 +16,7 @@
         margin 0
         padding 10px 0
         width 100%
-        border 0 
+        border 0
         text-align left
 
         li
@@ -67,8 +67,8 @@
                 vertical-align middle
                 padding-top 5px
 
-            svg 
-                .gridline 
+            svg
+                .gridline
                     stroke #eee
                     stroke-width 1px
                     stroke-opacity 1
@@ -82,9 +82,9 @@
                     font-size 0.75em
                     @media screen and (max-width 450px)
                         font-size 0.65em
-                        
 
-                .occupation 
+
+                .occupation
                     pointer-events all
                     cursor pointer
                     circle
@@ -108,12 +108,12 @@
                         fill #444
                         text-anchor start
                         font-family "Input Mono", sans-serif
-                        
+
                         &.background
                             stroke #F3FFF9
                             stroke-width 4px
-                    
-                    &.visible text 
+
+                    &.visible text
                         visibility visible
 
                     &.visible circle
@@ -121,7 +121,7 @@
 
 
 
-    
+
 
 
 #content.overall
@@ -144,8 +144,8 @@
         font-size 2rem
         line-height 1.1
 
-        
-    .des 
+
+    .des
         width 100%
         text-align left
         max-width 600px
@@ -155,12 +155,13 @@
     .graphic
         display flex
         flex-flow row wrap
+        justify-content space-between
         position relative
         margin 0 auto 10px auto
         text-align center
 
 
-        .country-label 
+        .country-label
             font-family "Input Mono", sans-serif
             font-weight normal
             font-size 0.925em
@@ -173,7 +174,7 @@
             @media screen and (max-width 410px)
                 max-width 280px
 
-            .label-text 
+            .label-text
                 font-family "Input Mono", sans-serif
                 font-size 0.8em
                 fill #EF7F31
@@ -224,14 +225,14 @@
                         fill-opacity 1
 
                 .annotations
-                    circle 
+                    circle
                         fill #F3FFF9
                         stroke #444
                         visibility hidden
                         &.visible
                             visibility visible
 
-                    
+
 
 
         polygon
@@ -255,11 +256,143 @@
         .arrowhead
             fill #EF7F31
 
-        
+
+
+#content.emotions
+
+   .country
+        width 50%
+        padding 0 5px
+        box-sizing border-box
+        @media (min-width: 700px)
+            width 33%
+        @media (min-width: 900px)
+            width 25%
+        @media (min-width: 1100px)
+            width 20%
+
+
+        svg
+            width 100%
+            height 100%
+
+    #selectors
+        text-align left
+        // margin 0 auto
+        display inline-block
+        vertical-align top
+
+        p.occupation-text
+            max-width 600px
 
 
 
-.country 
+        .des
+            margin-bottom 10px
+
+
+            &.bottom
+                margin-top 20px
+                font-size 0.9em
+                font-weight bold
+
+        button
+            border 1px solid #444
+            background-color white
+            font-family "Input Mono", sans-serif
+            border-radius 3px
+            margin 2px 4px 2px 0
+            vertical-align middle
+            padding 0px 14px
+            line-height 2em
+            display inline-block
+            // transition 0.1s linear
+            &.active
+                background-color #444
+                transition background-color 0.2s linear
+            &:focus
+                outline 0
+            &:active, &:hover, &.selected
+                color white
+                background-color #444
+
+        .reset
+            display inline-block
+            text-decoration underline
+            font-size 0.85em
+            padding-left 10px
+            cursor pointer
+            visibility hidden
+            &.visible
+                visibility visible
+
+    #graphic
+        position relative
+        display flex
+        flex-flow row wrap
+
+        .emotion-box
+            position absolute
+            left 0
+            top 0
+            width 220px
+            padding 10px 15px
+            min-height 120px
+            height auto
+            z-index 99
+            background white
+            border 1px solid #444
+            display none
+            &.visible
+                display block
+
+            p
+                font-size 0.9em
+                font-family "Moderat", Helvetica, Arial, sans-serif
+
+                span
+                    font-weight bold
+                    &.cty
+                        color #F99300
+
+                    &.name
+                        font-weight normal
+                        // text-decoration underline
+                        // text-decoration-style wavy
+                        // text-decoration-color #F99300
+
+
+            .des
+                margin-top 10px
+                font-family 'Input Mono', sans-serif
+                text-transform uppercase
+                font-size 0.7em
+                color #444
+                margin-bottom 10px
+
+            .graph
+                margin-bottom 5px
+                line
+                    stroke #999
+                circle
+                    fill white
+                    stroke #999
+                    stroke-width 0.3%
+
+                    &.selected
+                        fill #F99300
+                        stroke black
+
+                text
+                    font-family 'Input Mono', sans-serif
+                    text-transform uppercase
+                    font-size 0.65em
+                    fill #999
+                    text-anchor middle
+
+
+
+.country
     display inline-block
 
 h3
@@ -276,7 +409,7 @@ h3
     justify-content flex-start
     @media screen and (max-width 500px)
         display block
-    
+
 .legend
     position relative
     display inline-block
@@ -311,59 +444,9 @@ h3
             height 150px
             margin 0 auto
 
-#selectors
-    text-align left
-    // margin 0 auto
-    display inline-block
-    vertical-align top
-
-    p.occupation-text
-        max-width 600px
-
-
-
-    .des
-        margin-bottom 10px
-
-
-        &.bottom
-            margin-top 20px
-            font-size 0.9em
-            font-weight bold
-
-    button
-        border 1px solid #444
-        background-color white
-        font-family "Input Mono", sans-serif
-        border-radius 3px
-        margin 2px 4px 2px 0
-        vertical-align middle
-        padding 0px 14px
-        line-height 2em
-        display inline-block
-        // transition 0.1s linear
-        &.active
-            background-color #444
-            transition background-color 0.2s linear
-        &:focus
-            outline 0
-        &:active, &:hover, &.selected
-            color white
-            background-color #444
-
-    .reset
-        display inline-block
-        text-decoration underline
-        font-size 0.85em
-        padding-left 10px
-        cursor pointer
-        visibility hidden
-        &.visible
-            visibility visible
-
 svg
     fill transparent
-    
+
     line
         stroke #444
 
@@ -372,7 +455,7 @@ svg
         fill #444
         pointer-events none
 
-        &.country-label 
+        &.country-label
             pointer-events none
 
             @media screen and (max-width 450px)
@@ -417,7 +500,7 @@ svg
             opacity 0
             fill #999
             pointer-events none
-        &.all text.emo-label 
+        &.all text.emo-label
             opacity 1
             font-family "Input Mono", sans-serif
             text-transform uppercase
@@ -428,14 +511,14 @@ svg
             stroke #444
             fill #444
 
-        &.all.hidden circle 
+        &.all.hidden circle
             stroke #eee
             fill #eee
 
 
 
 
-    .worry .emo-label  
+    .worry .emo-label
         fill #0072FF
     .angry .emo-label
         fill #D74E45
@@ -447,71 +530,6 @@ svg
         fill #FFC200
     .tired .emo-label
         fill #F99300
-
-
-#graphic
-    position relative
-    display block
-
-    .emotion-box
-        position absolute
-        left 0 
-        top 0
-        width 220px
-        padding 10px 15px
-        min-height 120px
-        height auto
-        z-index 99
-        background white
-        border 1px solid #444
-        display none
-        &.visible
-            display block
-
-        p
-            font-size 0.9em
-            font-family "Moderat", Helvetica, Arial, sans-serif
-
-            span
-                font-weight bold
-                &.cty
-                    color #F99300
-
-                &.name
-                    font-weight normal
-                    // text-decoration underline
-                    // text-decoration-style wavy
-                    // text-decoration-color #F99300
-
-
-        .des
-            margin-top 10px
-            font-family 'Input Mono', sans-serif
-            text-transform uppercase
-            font-size 0.7em
-            color #444
-            margin-bottom 10px
-
-        .graph
-            margin-bottom 5px
-            line
-                stroke #999
-            circle 
-                fill white
-                stroke #999
-                stroke-width 0.3%
-
-                &.selected
-                    fill #F99300
-                    stroke black
-
-            text
-                font-family 'Input Mono', sans-serif
-                text-transform uppercase
-                font-size 0.65em
-                fill #999
-                text-anchor middle
-
 
 
 .source
