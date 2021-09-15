@@ -46,14 +46,14 @@ function init() {
     .map(data);
 
   addGraphicForEmotions();
-  
+
 
   let graphWidth = Math.min(250,Math.max(window.innerWidth/4.1,200)),
       margin = 35,
       xScale = d3.scaleLinear().domain([2.5,5]).range([margin, graphWidth/2-margin/2]);
 
   if (isMobile) {
-    graphWidth = Math.min(250,Math.max(window.innerWidth/4.1,180));
+    graphWidth = Math.min(250,Math.max(window.innerWidth/4.1,170));
     xScale = d3.scaleLinear().domain([2.5,5]).range([margin, graphWidth/2-margin/3*2]);
   }
 
@@ -91,7 +91,7 @@ function init() {
                 emotionInfoBox.style('left','10px').style('top', yPos + 'px');
               } else {
                 emotionInfoBox.style('left', xPos + 'px').style('top', yPos + 'px');
-  
+
               }
 
         })
@@ -100,8 +100,8 @@ function init() {
           d3.selectAll('.arc.highlighted').classed('highlighted',false);
         })
     })
-    
-    
+
+
 
   arcContainer.selectAll('.subarc')
     .data(d=> colorData[d]).enter().append('path')
@@ -173,8 +173,8 @@ function init() {
 
 
   addEvents();
-  window.parent.postMessage(document.body.clientHeight, "*")
-  window.addEventListener("resize", resize, true);
+  onResize();
+  window.addEventListener("resize", onResize, true);
 }
 
 function rearrangeEmoGraph(emotion, cty) {
@@ -187,13 +187,13 @@ function rearrangeEmoGraph(emotion, cty) {
 
   let circles = emotionInfoBox.selectAll('circle')
     .data(emotionDt.get(emotion).get(currentOcc))
-  
+
   circles
   .attr('cx', d=> scale(d.frequency))
-  
+
   circles.filter(d=>d.cty == cty).classed('selected',true).raise();
 
-  
+
 }
 
 function addGraphicForEmotions(){
@@ -205,7 +205,7 @@ function addGraphicForEmotions(){
     .domain([2,4.3])
     .range([0,200]);
 
-  
+
   container.append('line').attr('x2', 200);
   container.selectAll('.label')
     .data([2,3,4]).enter().append('text')
@@ -248,7 +248,7 @@ function showEmoInfo(emotion, cty) {
   let em  = emotion == 'worry'? 'worried' : emotion;
   let cmp = rank > 6 ? 'less' : 'more';
   emotionInfoBox.select('p')
-    .html('<span class="name">' + name + "</span> in <span class='cty'>" + cty 
+    .html('<span class="name">' + name + "</span> in <span class='cty'>" + cty
       + '</span> feel <span>'  + em + '</span> at work <span>' + cmp + ' frequently </span>'
       + 'than those in other countries.');
 
@@ -264,29 +264,39 @@ function showOccupation(cls){
     d3.selectAll('.occupation.all').classed('hidden', true);
     d3.selectAll('.occupation.'+ id)
     .classed('selected',true);
-  
+
   }
 
   d3.select('#selectors .selected').classed('selected',false);
   d3.select('#selectors .'+id).classed('selected',true);
   currentOcc = cls;
 
-  d3.select('p.occupation-text').html(occText[cls])
-
+  updateOccupationText(occText[currentOcc]);
 }
 
 function resetOccupation(){
   d3.selectAll('.occupation.selected').classed('selected', false);
   d3.selectAll('.occupation.all').classed('hidden', false);
   currentOcc= 'all';
-  d3.select('p.occupation-text').html(occText[currentOcc])
+  updateOccupationText(occText[currentOcc]);
+}
+
+function updateOccupationText(){
+  const message = {
+    type: 'text',
+    selector: '.occupation-emotion-text',
+    content: occText[currentOcc]
+  }
+  window.parent.postMessage(JSON.stringify(message), location.origin)
 }
 
 
-function resize(){
-  isMobile = window.innerWidth < 500 ? true : false;
-  window.parent.postMessage(document.body.clientHeight, "*") 
-
+function onResize(){
+  const message = {
+    type: 'height',
+    content: document.body.clientHeight
+  }
+  window.parent.postMessage(JSON.stringify(message), location.origin)
 }
 
 // Bind on-load handler
