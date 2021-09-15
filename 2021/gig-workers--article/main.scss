@@ -16,6 +16,13 @@ html {
 		z-index: 215;	// sit over gig workers nav
 	}
 
+	&--case-studies,
+	&--data-viz {
+		.inline-newsletter {
+			display: none;
+		}
+	}
+
 	&.article .post {
 		.post-header__text::before,
 		.post-subheader::before {
