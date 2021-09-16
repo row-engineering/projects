@@ -217,6 +217,7 @@
 				this.modifyHeader()
 				this.modifyByline()
 			} else if (this.config.group === 'data-viz') {
+				this.responsiveSVGs()
 				this.addBackToTopBtns()
 				this.addBackToTopListeners()
 			}
@@ -292,6 +293,21 @@
 			}
 
 			return figure
+		},
+
+		responsiveSVGs() {
+			const responsiveSVGs = document.querySelectorAll('.svg--responsive')
+			responsiveSVGs.forEach(container => {
+				const svg = container.querySelector('img')
+				if (svg && window.matchMedia('(min-width: 992px)').matches) {
+					if (svg.src) {
+						svg.src = svg.src.replace('.svg', '-desktop.svg')
+					}
+					if (svg.dataset.src) {
+						svg.dataset.src = svg.dataset.src.replace('.svg', '-desktop.svg')
+					}
+				}
+			})
 		},
 
 		addBackToTopBtns() {
