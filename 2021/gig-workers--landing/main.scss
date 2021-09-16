@@ -17,7 +17,7 @@ html {
 	.endmark__background,
 	.post-footer__authors,
 	.footer-recirc > * {
-		display: none;
+		display: none !important;
 	}
 
 	.post {
@@ -25,16 +25,12 @@ html {
 
 		&-content {
 			margin-top: 50px;
-
-			// the b tags added to track page depth are miscalculating page height and adding blank space beneath footer
-			b {
-				top: 0 !important;
-			}
 		}
 	}
 
-	.footer-recirc--featured {
-		margin-top: 0;
+	.footer-recirc {
+		padding: 0;
+		margin: 0;
 	}
 
 	@media (min-width: $desktop) {

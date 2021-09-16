@@ -16,11 +16,8 @@ html {
 		z-index: 215;	// sit over gig workers nav
 	}
 
-	&--case-studies,
-	&--data-viz {
-		.inline-newsletter {
-			display: none;
-		}
+	.inline-newsletter {
+		display: none;
 	}
 
 	&.article .post {
@@ -143,7 +140,8 @@ html {
 
 	&__nav {
 		position: relative;
-		z-index: 210;
+		z-index: 15;
+		transition: z-index 0s ease 450ms;
 
 		&-header {
 			position: fixed;
@@ -228,6 +226,9 @@ html {
 		overflow: hidden;
 
 		.gig-workers__nav {
+			z-index: 210;
+			transition: z-index 0s ease 0s;
+
 			&-header {
 				background: var(--accent);
 				transition: background-color 150ms ease;
@@ -657,16 +658,6 @@ html {
 	/* Data Viz Specific */
 
 	&--data-viz {
-		.post-header__image,
-		.post-image-credit {
-			display: none;
-		}
-
-		.post-header__text {
-			@include article-width;
-			padding-bottom: 0;
-		}
-
 		// Full-Width Embeds
 		.embed--restofworld.embed--fullwidth.loaded {
 			margin-top: 30px;
@@ -679,7 +670,7 @@ html {
 		.embed.back-to-top {
 			position: relative;
 			padding-bottom: 20px;
-	
+
 			.embed__scrollup {
 				display: none;
 				position: absolute;
@@ -693,14 +684,14 @@ html {
 				border-radius: 50%;
 				cursor: pointer;
 				transition: background-color ease-out 150ms, color ease-out 150ms;
-	
+
 				&:hover {
 					color: var(--bright);
 					background: var(--body);
 					border: $default-border;
 				}
 			}
-	
+
 			&.loaded {
 				.embed__scrollup {
 					display: block;
@@ -719,10 +710,6 @@ html {
 		}
 
 		@media (min-width: $tablet) {
-			.post-subheader__byline {
-				padding-top: 1em;
-			}
-
 			.embed--restofworld.embed--fullwidth.loaded {
 				margin-top: 40px;
 			}

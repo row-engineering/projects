@@ -6,13 +6,13 @@
 			collections: {
 				'case-studies': {
 					'key': 'sri-lanka-to-south-korea-what-its-like-to-be-a-gig-worker',
-					'title': 'Case Studies',
+					'title': 'Profiles',
 					'stories': [],
 					'fetched': false
 				},
 				'data-viz': {
 					'key': 'global-gig-work-a-deep-data-dive',
-					'title': 'Data Viz',
+					'title': 'In Numbers',
 					'stories': [],
 					'fetched': false
 				}
@@ -190,7 +190,7 @@
 			const seriesExplainer = `
 				<div class="gig-workers__explainer">
 					<div class="gig-workers__explainer-wrapper">
-						<a href="/2021/gig-workers/">
+						<a href="/2021/the-global-gig-workers/">
 							<svg class="gig-workers__explainer-arrow" width="26" height="15" viewBox="0 0 26 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L13 13L25 1" stroke="var(--bright)" stroke-width="2"></path></svg>
 							<h3>
 								<span>The Global Gig Workers</span>
