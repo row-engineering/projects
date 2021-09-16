@@ -518,6 +518,18 @@ html {
 			}
 		}
 
+		.reading-header {
+			&__headline {
+				display: none;
+			}
+
+			&__sharing-header {
+				border-top: none;
+				padding-top: 0;
+				margin-top: 0;
+			}
+		}
+
 		@media (max-width: 370px) {
 			.post-header__text {
 				&__title {
