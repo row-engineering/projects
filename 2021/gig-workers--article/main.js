@@ -297,14 +297,30 @@
 
 		responsiveSVGs() {
 			const responsiveSVGs = document.querySelectorAll('.svg--responsive')
-			responsiveSVGs.forEach(container => {
+			if (responsiveSVGs) {
+				let isDesktop = window.matchMedia('(min-width: 992px)').matches
+
+				this.showResponsiveSVGs(responsiveSVGs, isDesktop)
+
+				window.addEventListener('resize', () => {
+					const isDesktopNow = window.matchMedia('(min-width: 992px)').matches
+					if (!isDesktop && isDesktopNow || isDesktop && !isDesktopNow) {
+						isDesktop = isDesktopNow
+						this.showResponsiveSVGs(responsiveSVGs, isDesktop)
+					}
+				})
+			}
+		},
+
+		showResponsiveSVGs(containers, isDesktop) {
+			containers.forEach(container => {
 				const svg = container.querySelector('img')
-				if (svg && window.matchMedia('(min-width: 992px)').matches) {
+				if (svg) {
 					if (svg.src) {
-						svg.src = svg.src.replace('.svg', '-desktop.svg')
+						svg.src = isDesktop ? svg.src.replace('.svg', '-desktop.svg') : svg.src.replace('-desktop.svg', '.svg')
 					}
 					if (svg.dataset.src) {
-						svg.dataset.src = svg.dataset.src.replace('.svg', '-desktop.svg')
+						svg.dataset.src = isDesktop ? svg.dataset.src.replace('.svg', '-desktop.svg') : svg.dataset.src.replace('-desktop.svg', '.svg')
 					}
 				}
 			})
