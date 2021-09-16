@@ -191,14 +191,14 @@ import throttle from  '../../shared/utils/throttle'
 					<div class="gig-workers__toc">
 						<div class="gig-workers__toc-title meta">Table of Contents</div>
 						<nav class="gig-workers__toc-items">
-							<a class="gig-workers__toc-item" href="/2021/gig-worker-lead-article/">
-								<span>Feature:</span> Platform workers worldwide are finally organizing
+							<a class="gig-workers__toc-item" href="/2021/gig-workers-around-the-world-are-finally-organizing/">
+								<span>Feature:</span> How gig workers are fighting back
 							</a>
 							<a class="gig-workers__toc-item" href="#case-studies">
-								<span>Case studies:</span> What it’s like to be a gig worker
+								<span>Profiles:</span> From Sri Lanka to South Korea: What it’s like to be a gig worker
 							</a>
 							<a class="gig-workers__toc-item" href="#data-stories">
-								<span>Data:</span> Quantifying the platform economy
+								<span>In numbers:</span> The platform economy, quantified
 							</a>
 						</nav>
 					</div>

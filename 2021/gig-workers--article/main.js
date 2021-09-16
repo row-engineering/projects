@@ -172,14 +172,13 @@
 				}
 			}
 
-			// TO DO: update URLs & copy
-			const isLeadArticle = location.pathname === '/2021/gig-worker-lead-article/'
+			const isLeadArticle = location.pathname === '/2021/gig-workers-around-the-world-are-finally-organizing/'
 			return `
 				<div class="gig-workers__toc">
 					<h5 class="gig-workers__toc-title meta">In this project</h5>
 					<ul>
-						<li class="gig-workers__toc-item ${isLeadArticle ? 'selected' : ''}"><a href="/2021/gig-worker-lead-article/">
-							<span>Lead feature:</span> Platform workers worldwide are finally organizing
+						<li class="gig-workers__toc-item ${isLeadArticle ? 'selected' : ''}"><a href="/2021/gig-workers-around-the-world-are-finally-organizing/">
+							<span>Feature:</span> How gig workers are fighting back
 						</a></li>
 						${tocHTML}
 					</ul>
@@ -188,15 +187,14 @@
 		},
 
 		addSeriesExplainer() {
-			// TO DO: update URL & copy
 			const seriesExplainer = `
 				<div class="gig-workers__explainer">
 					<div class="gig-workers__explainer-wrapper">
 						<a href="/2021/gig-workers/">
 							<svg class="gig-workers__explainer-arrow" width="26" height="15" viewBox="0 0 26 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L13 13L25 1" stroke="var(--bright)" stroke-width="2"></path></svg>
 							<h3>
-								<span>More from this series</span>
-								The Global Gig Workers project examines, through the experience of gig workers, how digitization is reshaping working patterns, lifestyles and livelihoods.
+								<span>The Global Gig Workers</span>
+								This project examines, through the experience of gig workers, how digitization is reshaping working patterns, lifestyles and livelihoods.
 							</h3>
 						</a>
 					</div>
