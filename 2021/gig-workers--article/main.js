@@ -5,13 +5,13 @@
 			group: '',
 			collections: {
 				'case-studies': {
-					'key': 'gig-worker-case-studies',
+					'key': 'sri-lanka-to-south-korea-what-its-like-to-be-a-gig-worker',
 					'title': 'Case Studies',
 					'stories': [],
 					'fetched': false
 				},
 				'data-viz': {
-					'key': 'gig-worker-data-viz',
+					'key': 'global-gig-work-a-deep-data-dive',
 					'title': 'Data Viz',
 					'stories': [],
 					'fetched': false
