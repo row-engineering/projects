@@ -699,6 +699,12 @@ html {
 			}
 		}
 
+		// SVG Captions
+		.svg__caption {
+			font-family: $moderat;
+			font-size: 1.6rem;
+		}
+
 		// Full-Width Embed + Back-to-Top Btn
 		.embed--restofworld.embed--fullwidth.back-to-top.loaded {
 			padding-bottom: 0;
