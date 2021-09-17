@@ -135,7 +135,7 @@
 			const blocks = document.querySelectorAll('.post-content > *')
 			for (let i = 0, l = blocks.length; i < l; i++) {
 				const block = blocks[i]
-				if (block.tagName === 'P' || block.tagName === 'HR' || block.className === 'chapter_break' || block.classList.includes('placement') || block.className.indexOf('--inline') > -1) {
+				if (block.tagName === 'P' || block.tagName === 'HR' || block.className === 'chapter_break' || block.classList.contains('placement') || block.className.indexOf('--inline') > -1) {
 					consecInlineEls.push(block)
 					if (consecInlineEls.length >= 5) {
 						placement = consecInlineEls[0]
