@@ -11,6 +11,12 @@ html {
 
 	/* Article Overrides */
 
+	.masthead,
+	.gig-workers__nav,
+	.sift {
+		z-index: 16;	// sift > nav > pullquotes
+	}
+
 	.progress-bar,
 	.nav {
 		z-index: 215;	// sit over gig workers nav
@@ -22,7 +28,8 @@ html {
 
 	&.article .post {
 		.post-header__text::before,
-		.post-subheader::before {
+		.post-subheader::before,
+		.post-image-credit::before {
 			display: none;
 		}
 
@@ -439,8 +446,7 @@ html {
 	/* Case Studies Specific */
 
 	&--case-studies {
-		.post-header__text::after,
-		.post-image-credit::before {
+		.post-header__text::after {
 			display: none;
 		}
 
