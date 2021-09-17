@@ -8,6 +8,9 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
   }
 }
 
@@ -100,13 +103,13 @@
   body:not(.list-js) & {
     margin-left: 20px;
     margin-right: 20px;
-  
+
     @media (min-width: $fullwell) {
       float: right;
       margin: 0 20px 20px 40px;
       width: 370px;
     }
-  
+
     @media (min-width: $desktop) {
       width: calc(50% - 340px);
       min-width: 370px;
@@ -220,7 +223,7 @@
     .icon-diacritic {
       position: relative;
       display: block;
-      fill: none;
+      fill: transparent;
       stroke: var(--bright);
 
       &--square {

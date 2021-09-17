@@ -8,7 +8,6 @@
 			this.srcset = this.getImgSrcset()
 
 			this.amendImage()
-			this.amendByline()
 			this.amendReadingHeader()
 		},
 
@@ -47,13 +46,6 @@
 			}
 			this.img.sizes = '(max-width: 480px) 100vw, 450px'
 			imgContainer.style.display = 'block'
-		},
-
-		amendByline: function(){
-			const el = document.querySelector('div.post-subheader__byline') || false
-			if (el) {
-				el.innerHTML = el.innerHTML.replace('By ', 'As told to ')
-			}
 		},
 
 		amendReadingHeader: function(){

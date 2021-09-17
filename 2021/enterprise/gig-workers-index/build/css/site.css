@@ -1,0 +1,853 @@
+/* normalize.css v3.0.0 | MIT License | git.io/normalize */
+html {
+  font-family: sans-serif;
+  -ms-text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+}
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+main,
+nav,
+section,
+summary {
+  display: block;
+}
+audio,
+canvas,
+progress,
+video {
+  display: inline-block;
+  vertical-align: baseline;
+}
+audio:not([controls]) {
+  display: none;
+  height: 0;
+}
+[hidden],
+template {
+  display: none;
+}
+a {
+  background: transparent;
+}
+a:active,
+a:hover {
+  outline: 0;
+}
+abbr[title] {
+  border-bottom: 1px dotted;
+}
+b,
+strong {
+  font-weight: bold;
+}
+dfn {
+  font-style: italic;
+}
+h1 {
+  font-size: 2em;
+  margin: 0.67em 0;
+}
+mark {
+  background: #ff0;
+  color: #000;
+}
+small {
+  font-size: 80%;
+}
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+sup {
+  top: -0.5em;
+}
+sub {
+  bottom: -0.25em;
+}
+img {
+  border: 0;
+}
+svg:not(:root) {
+  overflow: hidden;
+}
+figure {
+  margin: 1em 40px;
+}
+hr {
+  -moz-box-sizing: content-box;
+  box-sizing: content-box;
+  height: 0;
+}
+pre {
+  overflow: auto;
+}
+code,
+kbd,
+pre,
+samp {
+  font-family: monospace, monospace;
+  font-size: 1em;
+}
+button,
+input,
+optgroup,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+  margin: 0;
+}
+button {
+  overflow: visible;
+}
+button,
+select {
+  text-transform: none;
+}
+button,
+html input[type="button"],
+input[type="reset"],
+input[type="submit"] {
+  -webkit-appearance: button;
+  cursor: pointer;
+}
+button[disabled],
+html input[disabled] {
+  cursor: default;
+}
+button::-moz-focus-inner,
+input::-moz-focus-inner {
+  border: 0;
+  padding: 0;
+}
+input {
+  line-height: normal;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  box-sizing: border-box;
+  padding: 0;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  height: auto;
+}
+input[type="search"] {
+  -webkit-appearance: textfield;
+  -moz-box-sizing: content-box;
+  -webkit-box-sizing: content-box;
+  box-sizing: content-box;
+}
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+fieldset {
+  border: 1px solid #c0c0c0;
+  margin: 0 2px;
+  padding: 0.35em 0.625em 0.75em;
+}
+legend {
+  border: 0;
+  padding: 0;
+}
+textarea {
+  overflow: auto;
+}
+optgroup {
+  font-weight: bold;
+}
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+td,
+th {
+  padding: 0;
+}
+body {
+  font-family: "Moderat", 'Helvetica Neue', 'HelveticaNeue', Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+p {
+  font-family: "GT Sectra", Georgia, serif;
+  line-height: 1.55;
+  font-weight: 400;
+  font-size: 20px;
+  margin: 0 0 1em;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Moderat", sans-serif;
+  font-weight: bold;
+  margin: 0.25em 0;
+  line-height: 1.45;
+  color: #000;
+}
+h1:first-child,
+h2:first-child,
+h3:first-child,
+h4:first-child {
+  margin-top: 0;
+}
+h1 {
+  font-size: 4.8rem;
+}
+h2 {
+  font-size: 3.2rem;
+}
+h3 {
+  font-size: 2.8rem;
+}
+#content.finance {
+  background-color: #f3fff9;
+}
+#content.finance h3 {
+  font-size: 20px;
+}
+#content.finance div.dek {
+  font-size: 14px;
+  margin-top: 5px;
+  max-width: 600px;
+  margin-bottom: 5px;
+}
+@media (min-width: 952px) and (max-width: 1100px) {
+  #content.finance div.dek {
+    max-width: calc(100vw - 500px);
+  }
+}
+#content.finance ul.legend {
+  display: block;
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: 0;
+  padding: 10px 0;
+  width: 100%;
+  border: 0;
+  text-align: left;
+}
+#content.finance ul.legend li {
+  display: inline-block;
+  list-style: none;
+  position: relative;
+  height: 20px;
+  padding-left: 15px;
+  margin-right: 10px;
+}
+#content.finance ul.legend li:before {
+  position: absolute;
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #000;
+  left: 0;
+  top: 4px;
+}
+#content.finance ul.legend li.Driver:before {
+  background-color: #366fff;
+}
+#content.finance ul.legend li.Delivery_worker:before {
+  background-color: #ff67c3;
+}
+#content.finance ul.legend li.Care_provider:before {
+  background-color: #0dcc6c;
+}
+#content.finance ul.legend li.Dometic_worker:before {
+  background-color: #d74e45;
+}
+#content.finance .graphic {
+  width: 100%;
+}
+#content.finance .graphic svg .grid-label {
+  fill: #999;
+  font-family: "Input Mono", sans-serif;
+  font-weight: normal;
+  font-size: 0.8em;
+}
+@media screen and (max-width: 450px) {
+  #content.finance .graphic svg .grid-label {
+    font-size: 0.7em;
+  }
+}
+#content.finance .graphic .country {
+  display: flex;
+}
+#content.finance .graphic .country .country-label {
+  width: 100px;
+  vertical-align: middle;
+  padding-top: 5px;
+}
+#content.finance .graphic .country svg .gridline {
+  stroke: #eee;
+  stroke-width: 1px;
+  stroke-opacity: 1;
+}
+#content.finance .graphic .country svg .gridline.zero {
+  stroke: #999;
+}
+#content.finance .graphic .country svg .grid-label {
+  fill: #999;
+  font-family: "Input Mono", sans-serif;
+  font-weight: normal;
+  font-size: 0.75em;
+}
+@media screen and (max-width: 450px) {
+  #content.finance .graphic .country svg .grid-label {
+    font-size: 0.65em;
+  }
+}
+#content.finance .graphic .country svg .occupation {
+  pointer-events: all;
+  cursor: pointer;
+}
+#content.finance .graphic .country svg .occupation circle {
+  fill-opacity: 1;
+  stroke: #f3fff9;
+  fill: transparent;
+  mix-blend-mode: normal;
+}
+#content.finance .graphic .country svg .occupation.Driver circle {
+  fill: #366fff;
+}
+#content.finance .graphic .country svg .occupation.Delivery_worker circle {
+  fill: #ff67c3;
+}
+#content.finance .graphic .country svg .occupation.Care_provider circle {
+  fill: #0dcc6c;
+}
+#content.finance .graphic .country svg .occupation.Domestic_worker circle {
+  fill: #d74e45;
+}
+#content.finance .graphic .country svg .occupation text {
+  visibility: hidden;
+  opacity: 1;
+  fill: #444;
+  text-anchor: start;
+  font-family: "Input Mono", sans-serif;
+}
+#content.finance .graphic .country svg .occupation text.background {
+  stroke: #f3fff9;
+  stroke-width: 4px;
+}
+#content.finance .graphic .country svg .occupation.visible text {
+  visibility: visible;
+}
+#content.finance .graphic .country svg .occupation.visible circle {
+  stroke: #000;
+}
+#content.overall {
+  margin: 0 auto;
+  position: relative;
+  background-color: #f3fff9;
+  text-align: center;
+}
+#content.overall .des.bottom {
+  width: 100%;
+  text-align: left;
+  max-width: 600px;
+  margin: 20px auto;
+  pointer-events: none;
+  padding-left: 22px;
+  box-sizing: border-box;
+  position: relative;
+  font-size: 0.8em;
+  font-family: "Input Mono", sans-serif;
+  display: none;
+}
+@media screen and (max-width: 499px) {
+  #content.overall .des.bottom {
+    display: block;
+  }
+}
+#content.overall .des.bottom:before {
+  content: "";
+  width: 25px;
+  height: 25px;
+  position: absolute;
+  left: -5px;
+  top: -6px;
+  background-image: url("../assets/pointer.svg");
+}
+#content.overall .dek {
+  width: 100%;
+  text-align: left;
+  max-width: 600px;
+  margin: 0 auto 1em;
+}
+@media (min-width: 952px) and (max-width: 1100px) {
+  #content.overall .dek {
+    max-width: calc(100vw - 500px);
+  }
+}
+#content.overall .graphic {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: space-between;
+  position: relative;
+  margin: 0 auto 10px auto;
+  text-align: center;
+}
+#content.overall .graphic .country-label {
+  font-family: "Input Mono", sans-serif;
+  font-weight: normal;
+  font-size: 0.925em;
+  text-align: center;
+}
+#content.overall .graphic.main {
+  width: 480px;
+  text-align: center;
+}
+@media screen and (max-width: 410px) {
+  #content.overall .graphic.main {
+    max-width: 280px;
+  }
+}
+#content.overall .graphic.main .label-text {
+  font-family: "Input Mono", sans-serif;
+  font-size: 0.8em;
+  fill: #ef7f31;
+  font-weight: bold;
+}
+@media screen and (max-width: 410px) {
+  #content.overall .graphic.main .label-text {
+    font-weight: normal;
+  }
+}
+#content.overall .graphic.main .annotations text.annotation {
+  font-family: "GT Sectra", Georgia, serif;
+  text-anchor: middle;
+  font-size: 0.9em;
+  fill: #000;
+}
+#content.overall .graphic.main .annotations path {
+  stroke: #444;
+  stroke-linejoin: round;
+  fill: transparent;
+}
+#content.overall .graphic.countries {
+  position: relative;
+  width: 100%;
+  text-align: left;
+}
+@media screen and (min-width: 1200px) {
+  #content.overall .graphic.countries {
+    max-width: 1200px;
+  }
+}
+#content.overall .graphic.countries .country {
+  position: relative;
+  width: 19%;
+  min-width: 160px;
+  margin-top: 20px;
+}
+@media screen and (max-width: 350px) {
+  #content.overall .graphic.countries .country {
+    min-width: 150px;
+  }
+}
+#content.overall .graphic.countries .country .annotation-text.country {
+  font-size: 0.55em;
+  font-family: "Input Mono", sans-serif;
+  fill: #ef7f31;
+  fill-opacity: 0;
+}
+@media screen and (min-width: 1128px) {
+  #content.overall .graphic.countries .country .annotation-text.country {
+    font-size: 0.7em;
+  }
+}
+@media screen and (max-width: 350px) {
+  #content.overall .graphic.countries .country .annotation-text.country {
+    font-size: 0.5em;
+  }
+}
+#content.overall .graphic.countries .country .annotation-text.country.visible {
+  fill-opacity: 1;
+}
+#content.overall .graphic.countries .country .annotations circle {
+  fill: #f3fff9;
+  stroke: #444;
+  visibility: hidden;
+}
+#content.overall .graphic.countries .country .annotations circle.visible {
+  visibility: visible;
+}
+#content.overall .graphic polygon {
+  stroke-width: 1px;
+}
+#content.overall .graphic polygon.base {
+  stroke: rgba(0,0,0,0.1);
+}
+#content.overall .graphic polygon.overall {
+  stroke-dasharray: 2;
+  stroke: #444;
+}
+#content.overall .graphic polygon.country {
+  stroke: #444;
+  fill: #e3fff0;
+  mix-blend-mode: multiply;
+}
+#content.overall .graphic .arrow-line {
+  stroke: #ef7f31;
+}
+#content.overall .graphic .arrowhead {
+  fill: #ef7f31;
+}
+#content.emotions .country {
+  width: 50%;
+  margin: 0;
+  box-sizing: border-box;
+}
+#content.emotions .country:nth-of-type(odd) {
+  padding: 0 5px 0 0;
+}
+#content.emotions .country:nth-of-type(even) {
+  padding: 0 0 0 5px;
+}
+@media (min-width: 700px) {
+  #content.emotions .country {
+    width: 33%;
+  }
+  #content.emotions .country:nth-of-type(3n + 1) {
+    padding: 0 5px 0 0;
+  }
+  #content.emotions .country:nth-of-type(3n + 2) {
+    padding: 0 5px;
+  }
+  #content.emotions .country:nth-of-type(3n) {
+    padding: 0 0 0 5px;
+  }
+}
+@media (min-width: 900px) {
+  #content.emotions .country {
+    width: 25%;
+  }
+  #content.emotions .country:nth-of-type(4n + 1) {
+    padding: 0 5px 0 0;
+  }
+  #content.emotions .country:nth-of-type(4n + 2),
+  #content.emotions .country:nth-of-type(4n + 3) {
+    padding: 0 5px;
+  }
+  #content.emotions .country:nth-of-type(4n) {
+    padding: 0 0 0 5px;
+  }
+}
+@media (min-width: 1100px) {
+  #content.emotions .country {
+    width: 20%;
+  }
+  #content.emotions .country:nth-of-type(5n + 1) {
+    padding: 0 5px 0 0;
+  }
+  #content.emotions .country:nth-of-type(5n + 2),
+  #content.emotions .country:nth-of-type(5n + 3),
+  #content.emotions .country:nth-of-type(5n + 4) {
+    padding: 0 5px;
+  }
+  #content.emotions .country:nth-of-type(5n) {
+    padding: 0 0 0 5px;
+  }
+}
+#content.emotions .country svg {
+  width: 100%;
+  height: 100%;
+}
+#content.emotions #selectors {
+  text-align: left;
+  display: inline-block;
+  vertical-align: top;
+}
+#content.emotions #selectors .des {
+  margin-bottom: 10px;
+  font-size: 0.8em;
+  font-family: "Input Mono", sans-serif;
+  position: relative;
+}
+#content.emotions #selectors .des.bottom {
+  margin-top: 20px;
+  pointer-events: none;
+  padding-left: 22px;
+}
+#content.emotions #selectors .des.bottom:before {
+  content: "";
+  width: 25px;
+  height: 25px;
+  position: absolute;
+  left: -5px;
+  top: -6px;
+  background-image: url("../assets/pointer.svg");
+}
+#content.emotions #selectors button {
+  border: 1px solid #f99300;
+  color: #f99300;
+  background-color: transparent;
+  font-family: "Input Mono", sans-serif;
+  font-size: 0.85em;
+  text-transform: uppercase;
+  border-radius: 3px;
+  margin: 4px 8px 4px 0;
+  vertical-align: middle;
+  padding: 4px 14px 2px;
+  line-height: 1.8em;
+  display: inline-block;
+}
+#content.emotions #selectors button.active {
+  background-color: #f99300;
+  transition: background-color 0.2s linear;
+}
+#content.emotions #selectors button:focus {
+  outline: 0;
+}
+#content.emotions #selectors button:active,
+#content.emotions #selectors button:hover,
+#content.emotions #selectors button.selected {
+  color: #fff;
+  background-color: #f99300;
+}
+#content.emotions #graphic {
+  position: relative;
+  display: flex;
+  flex-flow: row wrap;
+  margin: 0 auto;
+}
+@media screen and (min-width: 1200px) {
+  #content.emotions #graphic {
+    max-width: 1200px;
+    justify-content: space-between;
+  }
+}
+#content.emotions #graphic .emotion-box {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 220px;
+  padding: 10px 15px;
+  min-height: 120px;
+  height: auto;
+  z-index: 99;
+  background: #fff;
+  border: 1px solid #444;
+  display: none;
+}
+#content.emotions #graphic .emotion-box.visible {
+  display: block;
+}
+#content.emotions #graphic .emotion-box p {
+  font-size: 0.9em;
+  font-family: "Moderat", Helvetica, Arial, sans-serif;
+}
+#content.emotions #graphic .emotion-box p span {
+  font-weight: bold;
+}
+#content.emotions #graphic .emotion-box p span.cty {
+  color: #f99300;
+}
+#content.emotions #graphic .emotion-box p span.name {
+  font-weight: normal;
+}
+#content.emotions #graphic .emotion-box .des {
+  margin-top: 10px;
+  font-family: 'Input Mono', sans-serif;
+  text-transform: uppercase;
+  font-size: 0.7em;
+  color: #444;
+  margin-bottom: 10px;
+}
+#content.emotions #graphic .emotion-box .graph {
+  margin-bottom: 5px;
+}
+#content.emotions #graphic .emotion-box .graph line {
+  stroke: #999;
+}
+#content.emotions #graphic .emotion-box .graph circle {
+  fill: #fff;
+  stroke: #999;
+  stroke-width: 0.3%;
+}
+#content.emotions #graphic .emotion-box .graph circle.selected {
+  fill: #f99300;
+  stroke: #000;
+}
+#content.emotions #graphic .emotion-box .graph text {
+  font-family: 'Input Mono', sans-serif;
+  text-transform: uppercase;
+  font-size: 0.65em;
+  fill: #999;
+  text-anchor: middle;
+}
+.country {
+  display: inline-block;
+}
+h3 {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+.control-area {
+  display: block;
+  max-width: 600px;
+  margin: 0 auto;
+}
+@media (min-width: 952px) and (max-width: 1100px) {
+  .control-area {
+    max-width: calc(100vw - 500px);
+  }
+}
+.legend {
+  position: relative;
+  display: inline-block;
+  width: 280px;
+  margin-left: 15px;
+  padding-left: 15px;
+  border-left: 1px solid #eee;
+  z-index: -1;
+}
+@media screen and (max-width: 500px) {
+  .legend {
+    display: block;
+    border-top: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+    border-left: 0;
+    padding: 2% 0;
+    text-align: center;
+    margin: 0 auto;
+    margin-left: 0;
+    width: 90%;
+  }
+}
+.legend .des {
+  margin-bottom: 1em;
+}
+.legend img {
+  width: 200px;
+  height: 200px;
+  margin-left: 10px;
+}
+@media screen and (max-width: 500px) {
+  .legend img {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+  }
+}
+svg {
+  fill: transparent;
+}
+svg line {
+  stroke: #444;
+}
+svg text {
+  text-anchor: middle;
+  fill: #444;
+  pointer-events: none;
+}
+svg text.country-label {
+  pointer-events: none;
+}
+@media screen and (max-width: 450px) {
+  svg text.country-label {
+    font-size: 0.9em;
+  }
+}
+svg .arc {
+  opacity: 0.5;
+  cursor: pointer;
+}
+svg .arc.highlighted {
+  opacity: 1;
+}
+svg .arc path {
+  stroke: #fff;
+  stroke-width: 0.5px;
+}
+svg .gridline {
+  stroke: #eee;
+  stroke-opacity: 0.1;
+  mix-blend-mode: multiply;
+}
+svg .occupation {
+  pointer-events: none;
+}
+svg .occupation line.line {
+  stroke-opacity: 0.1;
+}
+svg .occupation circle {
+  fill: #eee;
+  stroke: #eee;
+  mix-blend-mode: multiply;
+}
+svg .occupation.all line.line,
+svg .occupation.selected line.line {
+  stroke-opacity: 1;
+}
+svg .occupation.all.hidden line.line {
+  stroke-opacity: 0.1;
+}
+svg .occupation text {
+  font-size: 0.6em;
+  display: none;
+  fill: #999;
+  pointer-events: none;
+}
+svg .occupation.all text.emo-label {
+  display: block;
+  font-family: "Input Mono", sans-serif;
+  text-transform: uppercase;
+  font-weight: bold;
+  pointer-events: none;
+}
+@media screen and (max-width: 450px) {
+  svg .occupation.all text.emo-label {
+    font-size: 0.5em;
+  }
+}
+svg .occupation.all circle,
+svg .occupation.selected circle {
+  stroke: #444;
+  fill: #444;
+}
+svg .occupation.all.hidden circle {
+  stroke: #eee;
+  fill: #eee;
+}
+svg .worry .emo-label {
+  fill: #0072ff;
+}
+svg .angry .emo-label {
+  fill: #d74e45;
+}
+svg .unsafe .emo-label {
+  fill: #ae00ff;
+}
+svg .sad .emo-label {
+  fill: #179c52;
+}
+svg .happy .emo-label {
+  fill: #ea9c1a;
+}
+svg .tired .emo-label {
+  fill: #da8303;
+}
+.source {
+  color: #999;
+  font-size: 0.8em;
+  margin: 1em auto 0;
+  text-align: left;
+}

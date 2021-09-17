@@ -1,0 +1,586 @@
+// Stylus Modules
+@import '/import/normalize'
+@import '/import/type'
+
+
+#content.finance
+    background-color #F3FFF9
+
+    h3
+        font-size 20px
+
+    div.dek
+        font-size 14px
+        margin-top 5px
+        max-width 600px
+        margin-bottom 5px
+        @media (min-width: 952px) and (max-width: 1100px)
+            max-width calc(100vw - 500px)
+
+    ul.legend
+        display block
+        position relative
+        z-index 1
+        list-style none
+        margin 0
+        padding 10px 0
+        width 100%
+        border 0
+        text-align left
+
+        li
+            display inline-block
+            list-style none
+            position relative
+            height 20px
+            padding-left 15px
+            margin-right 10px
+
+            &:before
+                position absolute
+                content ''
+                width 10px
+                height 10px
+                border-radius 50%
+                background-color black
+                left 0
+                top 4px
+
+            &.Driver:before
+                background-color #366fff
+            &.Delivery_worker:before
+                background-color #ff67c3
+            &.Care_provider:before
+                background-color #0DCC6C
+            &.Dometic_worker:before
+                background-color #D74E45
+
+
+
+
+    .graphic
+        width 100%
+
+        svg .grid-label
+            fill #999
+            font-family "Input Mono", sans-serif
+            font-weight normal
+            font-size 0.8em
+            @media screen and (max-width 450px)
+                font-size 0.7em
+
+        .country
+            display flex
+            .country-label
+                width 100px
+                vertical-align middle
+                padding-top 5px
+
+            svg
+                .gridline
+                    stroke #eee
+                    stroke-width 1px
+                    stroke-opacity 1
+                    &.zero
+                        stroke #999
+
+                .grid-label
+                    fill #999
+                    font-family "Input Mono", sans-serif
+                    font-weight normal
+                    font-size 0.75em
+                    @media screen and (max-width 450px)
+                        font-size 0.65em
+
+
+                .occupation
+                    pointer-events all
+                    cursor pointer
+                    circle
+                        fill-opacity 1
+                        stroke #F3FFF9
+                        fill transparent
+                        mix-blend-mode normal
+                    &.Driver circle
+                        fill #366fff
+                    &.Delivery_worker circle
+                        fill #ff67c3
+                    &.Care_provider circle
+                        fill #0DCC6C
+                    &.Domestic_worker circle
+                        fill #D74E45
+
+
+                    text
+                        visibility hidden
+                        opacity 1
+                        fill #444
+                        text-anchor start
+                        font-family "Input Mono", sans-serif
+
+                        &.background
+                            stroke #F3FFF9
+                            stroke-width 4px
+
+                    &.visible text
+                        visibility visible
+
+                    &.visible circle
+                        stroke black
+
+
+
+
+
+
+#content.overall
+    margin 0 auto
+    position relative
+    background-color #F3FFF9
+    text-align center
+
+    .des.bottom
+        width 100%
+        text-align left
+        max-width 600px
+        margin 20px auto
+        pointer-events none
+        padding-left 22px
+        box-sizing border-box
+        position relative
+        font-size 0.8em
+        font-family "Input Mono", sans-serif
+        display none
+
+        @media screen and (max-width 499px)
+            display block
+
+        &:before
+            content ""
+            width 25px
+            height 25px
+            position absolute
+            left -5px
+            top -6px
+            background-image url('../assets/pointer.svg')
+
+
+    .dek
+        width 100%
+        text-align left
+        max-width 600px
+        margin 0 auto 1em
+        @media (min-width: 952px) and (max-width: 1100px)
+            max-width calc(100vw - 500px)
+
+    .graphic
+        display flex
+        flex-flow row wrap
+        justify-content space-between
+        position relative
+        margin 0 auto 10px auto
+        text-align center
+
+
+        .country-label
+            font-family "Input Mono", sans-serif
+            font-weight normal
+            font-size 0.925em
+            text-align center
+
+        &.main
+            width 480px
+            text-align center
+
+            @media screen and (max-width 410px)
+                max-width 280px
+
+            .label-text
+                font-family "Input Mono", sans-serif
+                font-size 0.8em
+                fill #EF7F31
+                font-weight bold
+                @media screen and (max-width 410px)
+                    font-weight normal
+
+
+            .annotations
+                text.annotation
+                    font-family $row-serif
+                    text-anchor middle
+                    font-size 0.9em
+                    fill black
+                path
+                    stroke #444
+                    stroke-linejoin round
+                    fill transparent
+
+
+        &.countries
+            position relative
+            width 100%
+            text-align left
+            @media screen and (min-width 1200px)
+                max-width 1200px
+
+            .country
+                position relative
+                width 19%
+                min-width 160px
+                margin-top 20px
+                @media screen and (max-width 350px)
+                    min-width 150px
+
+
+                .annotation-text.country
+                    font-size 0.55em
+                    // text-transform uppercase
+                    font-family "Input Mono", sans-serif
+                    fill #EF7F31
+                    fill-opacity 0
+                    @media screen and (min-width 1128px)
+                        font-size 0.7em
+                    @media screen and (max-width 350px)
+                        font-size 0.5em
+                    &.visible
+                        fill-opacity 1
+
+                .annotations
+                    circle
+                        fill #F3FFF9
+                        stroke #444
+                        visibility hidden
+                        &.visible
+                            visibility visible
+
+
+
+
+        polygon
+            stroke-width 1px
+
+            &.base
+                stroke rgba(0,0,0,0.1)
+                // mix-blend-mode multiply
+
+            &.overall
+                stroke-dasharray 2
+                stroke #444
+
+            &.country
+                stroke #444
+                fill #E3FFF0
+                mix-blend-mode multiply
+        .arrow-line
+            stroke #EF7F31
+            // stroke-width 1.5px
+        .arrowhead
+            fill #EF7F31
+
+
+
+#content.emotions
+
+   .country
+        width 50%
+        margin 0
+        box-sizing border-box
+        &:nth-of-type(odd)
+            padding 0 5px 0 0
+        &:nth-of-type(even)
+            padding 0 0 0 5px
+        @media (min-width: 700px)
+            width 33%
+            &:nth-of-type(3n + 1)
+                padding 0 5px 0 0
+            &:nth-of-type(3n + 2)
+                padding 0 5px
+            &:nth-of-type(3n)
+                padding 0 0 0 5px
+        @media (min-width: 900px)
+            width 25%
+            &:nth-of-type(4n + 1)
+                padding 0 5px 0 0
+            &:nth-of-type(4n + 2), &:nth-of-type(4n + 3)
+                padding 0 5px
+            &:nth-of-type(4n)
+                padding 0 0 0 5px
+        @media (min-width: 1100px)
+            width 20%
+            &:nth-of-type(5n + 1)
+                padding 0 5px 0 0
+            &:nth-of-type(5n + 2), &:nth-of-type(5n + 3), &:nth-of-type(5n + 4)
+                padding 0 5px
+            &:nth-of-type(5n)
+                padding 0 0 0 5px
+
+
+        svg
+            width 100%
+            height 100%
+
+    #selectors
+        text-align left
+        // margin 0 auto
+        display inline-block
+        vertical-align top
+
+        .des
+            margin-bottom 10px
+            font-size 0.8em
+            font-family "Input Mono", sans-serif
+            position relative
+
+            &.bottom
+                margin-top 20px
+                pointer-events none
+                padding-left 22px
+                &:before
+                    content ""
+                    width 25px
+                    height 25px
+                    position absolute
+                    left -5px 
+                    top -6px
+                    background-image url('../assets/pointer.svg')
+
+        button
+            border 1px solid #F99300
+            color #F99300
+            background-color transparent
+            font-family "Input Mono", sans-serif
+            font-size 0.85em
+            text-transform uppercase
+            border-radius 3px
+            margin 4px 8px 4px 0
+            vertical-align middle
+            padding 4px 14px 2px
+            line-height 1.8em
+            display inline-block
+            &.active
+                background-color #F99300
+                transition background-color 0.2s linear
+            &:focus
+                outline 0
+            &:active, &:hover, &.selected
+                color white
+                background-color #F99300
+
+
+    #graphic
+        position relative
+        display flex
+        flex-flow row wrap
+        margin 0 auto
+        @media screen and (min-width 1200px)
+            max-width 1200px
+            justify-content space-between
+
+
+        .emotion-box
+            position absolute
+            left 0
+            top 0
+            width 220px
+            padding 10px 15px
+            min-height 120px
+            height auto
+            z-index 99
+            background white
+            border 1px solid #444
+            display none
+            &.visible
+                display block
+
+            p
+                font-size 0.9em
+                font-family "Moderat", Helvetica, Arial, sans-serif
+
+                span
+                    font-weight bold
+                    &.cty
+                        color #F99300
+
+                    &.name
+                        font-weight normal
+                        // text-decoration underline
+                        // text-decoration-style wavy
+                        // text-decoration-color #F99300
+
+
+            .des
+                margin-top 10px
+                font-family 'Input Mono', sans-serif
+                text-transform uppercase
+                font-size 0.7em
+                color #444
+                margin-bottom 10px
+
+            .graph
+                margin-bottom 5px
+                line
+                    stroke #999
+                circle
+                    fill white
+                    stroke #999
+                    stroke-width 0.3%
+
+                    &.selected
+                        fill #F99300
+                        stroke black
+
+                text
+                    font-family 'Input Mono', sans-serif
+                    text-transform uppercase
+                    font-size 0.65em
+                    fill #999
+                    text-anchor middle
+
+
+
+.country
+    display inline-block
+
+h3
+    font-size 2rem
+    line-height 1.1
+
+.control-area
+    display block
+    max-width 600px
+    margin 0 auto
+    @media (min-width: 952px) and (max-width: 1100px)
+        max-width calc(100vw - 500px)
+
+.legend
+    position relative
+    display inline-block
+    width 280px
+    margin-left 15px
+    padding-left 15px
+    border-left 1px solid #eee
+    z-index -1
+    @media screen and (max-width 500px)
+        display block
+        border-top 1px solid #ccc
+        border-bottom 1px solid #ccc
+        border-left 0
+        padding 2% 0
+        text-align center
+        margin 0 auto
+        margin-left 0
+        width 90%
+
+
+    .des
+        margin-bottom 1em
+        // font-family "Input Mono", sans-serif
+        // font-size 0.9em
+
+    img
+        width 200px
+        height 200px
+        margin-left 10px
+        @media screen and (max-width 500px)
+            width 150px
+            height 150px
+            margin 0 auto
+
+svg
+    fill transparent
+
+    line
+        stroke #444
+
+    text
+        text-anchor middle
+        fill #444
+        pointer-events none
+
+        &.country-label
+            pointer-events none
+
+            @media screen and (max-width 450px)
+                font-size 0.9em
+        //     font-family 'Moderat-Bold'
+
+    .arc
+        opacity 0.5
+        cursor pointer
+
+
+        &.highlighted
+            opacity 1
+
+        path
+            stroke #fff
+            stroke-width 0.5px
+
+
+    .gridline
+        stroke #eee
+        stroke-opacity 0.1
+        mix-blend-mode multiply
+
+    .occupation
+        pointer-events none
+
+        line.line
+            stroke-opacity 0.1
+        circle
+            fill #eee
+            stroke #eee
+            mix-blend-mode multiply
+        &.all line.line, &.selected line.line
+            stroke-opacity 1
+
+        &.all.hidden line.line
+            stroke-opacity 0.1
+
+        text
+            font-size 0.6em
+            display none
+            fill #999
+            pointer-events none
+        &.all text.emo-label
+            display block
+            font-family "Input Mono", sans-serif
+            text-transform uppercase
+            font-weight bold
+            pointer-events none
+            @media screen and (max-width 450px)
+                font-size 0.5em
+
+        &.all circle, &.selected circle
+            stroke #444
+            fill #444
+
+        &.all.hidden circle
+            stroke #eee
+            fill #eee
+
+
+
+
+    .worry .emo-label
+        fill #0072FF
+    .angry .emo-label
+        fill #D74E45
+    .unsafe .emo-label
+        fill #AE00FF
+    .sad .emo-label
+        // fill #0DCC6C
+        fill #179c52
+    .happy .emo-label
+        // fill #FFC200
+        fill #ea9c1a
+    .tired .emo-label
+        // fill #F99300
+        fill #da8303
+
+
+.source
+    color #999;
+    font-size:0.8em;
+    margin: 1em auto 0;
+    text-align left

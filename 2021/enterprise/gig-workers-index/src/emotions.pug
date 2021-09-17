@@ -1,0 +1,24 @@
+include includes/head.pug
+#content.emotions
+    .control-area
+        #selectors
+            div.des Select an occupation:
+            button.all.reset.selected all
+            button.Driver Driver
+            button.Delivery_worker Delivery worker
+            button.Care_provider Care provider
+            button.Domestic_worker Domestic worker
+            div.des.bottom Interact to see details
+        //- .legend
+            div.des How often do workers feel about the following emotions at work?
+            img(src="assets/legend.svg", alt="Legend for the graphic")
+        
+    #graphic
+        .emotion-box
+            p 
+            .des How countries rank:
+            .graph
+
+    .source Source: Rest of World / Premise
+
+include includes/footer-emotions.pug
