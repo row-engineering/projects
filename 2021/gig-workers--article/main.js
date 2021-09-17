@@ -298,29 +298,29 @@
 		responsiveSVGs() {
 			const responsiveSVGs = document.querySelectorAll('.svg--responsive')
 			if (responsiveSVGs) {
-				let isDesktop = window.matchMedia('(min-width: 992px)').matches
+				let isMobile = window.matchMedia('(max-width: 500px)').matches
 
-				this.showResponsiveSVGs(responsiveSVGs, isDesktop)
+				this.showResponsiveSVGs(responsiveSVGs, isMobile)
 
 				window.addEventListener('resize', () => {
-					const isDesktopNow = window.matchMedia('(min-width: 992px)').matches
-					if (!isDesktop && isDesktopNow || isDesktop && !isDesktopNow) {
-						isDesktop = isDesktopNow
-						this.showResponsiveSVGs(responsiveSVGs, isDesktop)
+					const isMobileNow = window.matchMedia('(max-width: 500px)').matches
+					if (!isMobile && isMobileNow || isMobile && !isMobileNow) {
+						isMobile = isMobileNow
+						this.showResponsiveSVGs(responsiveSVGs, isMobile)
 					}
 				})
 			}
 		},
 
-		showResponsiveSVGs(containers, isDesktop) {
+		showResponsiveSVGs(containers, isMobile) {
 			containers.forEach(container => {
 				const svg = container.querySelector('img')
 				if (svg) {
 					if (svg.src) {
-						svg.src = isDesktop ? svg.src.replace('.svg', '-desktop.svg') : svg.src.replace('-desktop.svg', '.svg')
+						svg.src = isMobile ? svg.src.replace('.svg', '-mobile.svg') : svg.src.replace('-mobile.svg', '.svg')
 					}
 					if (svg.dataset.src) {
-						svg.dataset.src = isDesktop ? svg.dataset.src.replace('.svg', '-desktop.svg') : svg.dataset.src.replace('-desktop.svg', '.svg')
+						svg.dataset.src = isMobile ? svg.dataset.src.replace('.svg', '-mobile.svg') : svg.dataset.src.replace('-mobile.svg', '.svg')
 					}
 				}
 			})
