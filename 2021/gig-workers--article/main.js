@@ -117,33 +117,36 @@
 		},
 
 		addTableOfContents() {
-			const placement = document.querySelector('.placement[data-position="1"]')
+			const placement = this.findTOCPlacement()
 			if (placement) {
-				if (placement.querySelector('#most-popular')) {
-					this.insertInlineTOC()
-				} else {
-					let count = 0
-					const interval = setInterval(() => {
-						if (placement.querySelector('#most-popular') || count > 5) {
-							this.insertInlineTOC()
-							clearInterval(interval)
-						} else {
-							count++
-						}
-					}, 150)
-				}
+				const inlineTOC = `
+					<div class="gig-workers__inline-nav">
+						${this.getTableOfContents()}
+					</div>
+				`
+				placement.insertAdjacentHTML('afterend', inlineTOC)
 			}
 		},
 
-		insertInlineTOC() {
-			const placement = document.querySelector('.placement[data-position="1"]')
-			placement.innerHTML = `
-				<div class="gig-workers__inline-nav">
-					${this.getTableOfContents()}
-				</div>
-			`
-			placement.id = 'gig-workers-toc'
-			placement.style.display = 'block'
+		findTOCPlacement() {
+			let consecInlineEls = []
+			let placement = false
+
+			const blocks = document.querySelectorAll('.post-content > *')
+			for (let i = 0, l = blocks.length; i < l; i++) {
+				const block = blocks[i]
+				if (block.tagName === 'P' || block.tagName === 'HR' || block.className === 'chapter_break' || block.classList.includes('placement') || block.className.indexOf('--inline') > -1) {
+					consecInlineEls.push(block)
+					if (consecInlineEls.length >= 5) {
+						placement = consecInlineEls[0]
+						break;
+					}
+				} else {
+					consecInlineEls = []
+				}
+			}
+			
+			return placement
 		},
 
 		getTableOfContents() {
