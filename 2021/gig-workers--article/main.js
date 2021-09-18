@@ -220,7 +220,7 @@
 				this.modifyHeader()
 				this.modifyByline()
 			} else if (this.config.group === 'data-viz') {
-				this.responsiveSVGs()
+				this.responsiveImgs()
 				this.addBackToTopBtns()
 				this.addBackToTopListeners()
 			}
@@ -298,35 +298,40 @@
 			return figure
 		},
 
-		responsiveSVGs() {
-			const responsiveSVGs = document.querySelectorAll('.svg--responsive')
-			if (responsiveSVGs) {
+		responsiveImgs() {
+			const responsiveImg = document.querySelector('.investors-mobile img') || false
+			if (responsiveImg) {
 				let isMobile = window.matchMedia('(max-width: 500px)').matches
-
-				this.showResponsiveSVGs(responsiveSVGs, isMobile)
+				this.switchInvestorsImg(responsiveImg, isMobile)
 
 				window.addEventListener('resize', () => {
 					const isMobileNow = window.matchMedia('(max-width: 500px)').matches
 					if (!isMobile && isMobileNow || isMobile && !isMobileNow) {
 						isMobile = isMobileNow
-						this.showResponsiveSVGs(responsiveSVGs, isMobile)
+						this.switchInvestorsImg(responsiveImg, isMobile)
 					}
 				})
+
 			}
 		},
 
-		showResponsiveSVGs(containers, isMobile) {
-			containers.forEach(container => {
-				const svg = container.querySelector('img')
-				if (svg) {
-					if (svg.src) {
-						svg.src = isMobile ? svg.src.replace('.svg', '-mobile.svg') : svg.src.replace('-mobile.svg', '.svg')
-					}
-					if (svg.dataset.src) {
-						svg.dataset.src = isMobile ? svg.dataset.src.replace('.svg', '-mobile.svg') : svg.dataset.src.replace('-mobile.svg', '.svg')
+		switchInvestorsImg( img, isMobile ) {
+			if (img.src) {
+				img.removeAttribute('size')
+				img.removeAttribute('srcset')
+				if (isMobile) {
+					img.src = 'https://restofworld.org/wp-content/uploads/2021/09/mithani-gig-workers-investors-mobile-746x1024.jpg'
+				} else {
+					img.src = 'https://restofworld.org/wp-content/uploads/2021/09/mithani-gig-workers-investors-1600x859.jpg'
+				}
+				if (img.dataset.src) {
+					if (isMobile) {
+						img.dataset.src = 'https://restofworld.org/wp-content/uploads/2021/09/mithani-gig-workers-investors-mobile-746x1024.jpg'
+					} else {
+						img.dataset.src = 'https://restofworld.org/wp-content/uploads/2021/09/mithani-gig-workers-investors-1600x859.jpg'
 					}
 				}
-			})
+			}
 		},
 
 		addBackToTopBtns() {
