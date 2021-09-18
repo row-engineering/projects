@@ -318,9 +318,11 @@
 		switchInvestorsImg( img, isMobile ) {
 			const wideImg = 'https://restofworld.org/wp-content/uploads/2021/09/mithani-gig-workers-investors-1600x859.jpg'
 			const tallImg = 'https://restofworld.org/wp-content/uploads/2021/09/mithani-gig-workers-investors-mobile-746x1024.jpg'
-			img.removeAttribute('sizes')
+			img.removeAttribute('data-src')
+			img.removeAttribute('data-srcset')
 			img.removeAttribute('srcset')
-			img.src = (isMobile) ? tallImg : wideImg;
+			img.removeAttribute('sizes')
+			img.setAttribute( 'data-src', (isMobile) ? tallImg : wideImg )
 			if (img.dataset.src) {
 				img.dataset.src = (isMobile) ? tallImg : wideImg
 			}
