@@ -316,21 +316,13 @@
 		},
 
 		switchInvestorsImg( img, isMobile ) {
-			if (img.src) {
-				img.removeAttribute('size')
-				img.removeAttribute('srcset')
-				if (isMobile) {
-					img.src = 'https://restofworld.org/wp-content/uploads/2021/09/mithani-gig-workers-investors-mobile-746x1024.jpg'
-				} else {
-					img.src = 'https://restofworld.org/wp-content/uploads/2021/09/mithani-gig-workers-investors-1600x859.jpg'
-				}
-				if (img.dataset.src) {
-					if (isMobile) {
-						img.dataset.src = 'https://restofworld.org/wp-content/uploads/2021/09/mithani-gig-workers-investors-mobile-746x1024.jpg'
-					} else {
-						img.dataset.src = 'https://restofworld.org/wp-content/uploads/2021/09/mithani-gig-workers-investors-1600x859.jpg'
-					}
-				}
+			const wideImg = 'https://restofworld.org/wp-content/uploads/2021/09/mithani-gig-workers-investors-1600x859.jpg'
+			const tallImg = 'https://restofworld.org/wp-content/uploads/2021/09/mithani-gig-workers-investors-mobile-746x1024.jpg'
+			img.removeAttribute('sizes')
+			img.removeAttribute('srcset')
+			img.src = (isMobile) ? tallImg : wideImg;
+			if (img.dataset.src) {
+				img.dataset.src = (isMobile) ? tallImg : wideImg
 			}
 		},
 
