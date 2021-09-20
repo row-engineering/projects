@@ -125,11 +125,11 @@ html {
 	&__inline-nav {
 		display: none;
 
-		@media (min-width: $tablet) {
+		@media (min-width: $desktop) {
 			position: relative;
 			display: block;
 			float: right;
-			width: 330px;
+			width: 210px;
 			margin: 0 20px 30px 40px;
 			padding-bottom: 15px;
 			border-bottom: 3px solid var(--bright);
@@ -140,6 +140,11 @@ html {
 				margin-bottom: 15px;
 				border-bottom: $default-border;
 			}
+		}
+
+		@media (min-width: 1140px) {
+			width: calc(((100vw - 600px) / 2) - 60px);
+			max-width: 330px;
 		}
 	}
 
