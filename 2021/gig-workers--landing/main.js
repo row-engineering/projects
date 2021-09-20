@@ -6,6 +6,7 @@ import throttle from  '../../shared/utils/throttle'
 			document.body.className += ' gig-workers gig-workers--landing'
 
 			this.groupContent()
+			this.scrollToSection()
 			this.initBGVideos()
 			this.addShareTools()
 			this.initLazyLoad()
@@ -32,6 +33,14 @@ import throttle from  '../../shared/utils/throttle'
 			this.buildIntro(intro)
 			this.buildCaseStudies(caseStudies)
 			this.buildDataGraf(dataGraf)
+		},
+
+		scrollToSection() {
+			const hash = location.hash.replace('#', '')
+			const section = document.getElementById(hash)
+			if (section) {
+				scrollTo(0, section.getBoundingClientRect().top)
+			}
 		},
 
 		addShareTools() {
@@ -186,7 +195,6 @@ import throttle from  '../../shared/utils/throttle'
 				headerText.innerHTML = `<div class="gig-workers__header">${headerText.innerHTML}</div>`
 
 				// add table of contents
-				// TO DO: update lead article link
 				const tocHTML = `
 					<div class="gig-workers__toc">
 						<div class="gig-workers__toc-title meta">Table of Contents</div>
