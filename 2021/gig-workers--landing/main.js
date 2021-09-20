@@ -445,6 +445,8 @@ import throttle from  '../../shared/utils/throttle'
 				const closeBtn = document.querySelector('.gig-workers__popup-close')
 				closeBtn.addEventListener('click', () => this.closeVideo())
 			}
+
+			window.ga('send', 'event', 'Gig Workers', 'click', 'easter egg')
 		},
 
 		openVideo() {
