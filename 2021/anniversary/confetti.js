@@ -31,18 +31,7 @@ var Confetti = {
 	},
 
 	addEvents ( el ) {
-		var self = Confetti;
-		[ 'mousedown', 'scroll' ].forEach(function (e) {
-			window.addEventListener(e, self.onFirstInteraction, false);
-		});
-	},
-
-	onFirstInteraction: function () {
-		var self = Confetti;
-		[ 'mousedown', 'scroll' ].forEach(function (e) {
-			window.removeEventListener(e, self.onFirstInteraction, false);
-		});
-		self.run();
+		window.addEventListener('firstinteraction', () => this.run())
 	},
 
 	run: function() {
