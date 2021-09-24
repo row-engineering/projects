@@ -1,12 +1,10 @@
-import throttle from  '../../shared/utils/throttle'
-
 (function() {
 
 	var Video = {
 		init: function() {
-			this.el = document.querySelector('figure.group-buying-app') ;
+			this.el = document.querySelector('figure.group-buying-app');
 			if (this.el) {
-				window.addEventListener('scroll', () => throttle( this.monitor, 1000) );
+				window.addEventListener('throttledscroll', this.monitor);
 			}
 		},
 		monitor: function() {

@@ -4,7 +4,6 @@ import Templates from './templates'
 import '../../shared/utils/template'
 
 import ElastiStack from '../../vendor/elastistack/elastistack.row';
-import throttle from  '../../shared/utils/throttle'
 
 (function() {
 	const LandingPage = {
@@ -196,7 +195,7 @@ import throttle from  '../../shared/utils/throttle'
 
 		addListeners() {
 			// update hash on scroll
-			window.addEventListener('scroll', () => throttle(this.updateSection, 100))
+			window.addEventListener('throttledscroll', this.updateSection)
 
 			// expand/collapse sections
 			const toggleBtns = this.container.querySelectorAll('.anniversary-section__btn--toggle')

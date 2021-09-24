@@ -1,5 +1,3 @@
-import throttle from  '../../shared/utils/throttle'
-
 (function() {
 
 	var Video = {
@@ -32,8 +30,7 @@ import throttle from  '../../shared/utils/throttle'
 				this.controls = phoneVideo.controls || false
 
 				// add scroll listener to load video when element is in view
-				this.loadListener = () => throttle( this.monitor, 1000)
-				window.addEventListener('scroll', this.loadListener)
+				window.addEventListener('throttledscroll', this.monitor)
 			}
 		},
 		monitor: function() {
@@ -58,7 +55,7 @@ import throttle from  '../../shared/utils/throttle'
 					</video>
 				`
 				if (!this.els.length) {
-					window.removeEventListener('scroll', this.loadListener)
+					window.removeEventListener('throttledscroll', this.monitor)
 				}
 			}
 		}

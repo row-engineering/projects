@@ -42,8 +42,8 @@ import ajax from '../../shared/utils/ajax'
 
     init() {
       this.output()
-	  this.addListeners()
-	  this.checkForQuizAnswer()
+      this.addListeners()
+      this.checkForQuizAnswer()
       this.idx = 0
       this.total = this.stats.length
       this.statCaro = document.querySelector('.sotd-stats')
