@@ -3,7 +3,6 @@ var DatingApps = {
 	init: function() {
 		this.buildStage();
 
-		this.isMobile = (Math.max(document.documentElement.clientWidth, window.innerWidth || 0) < 768) ? true : false
 		this.is2G = false;
 		var connection = navigator.connection || false;
 		if (connection) {
@@ -24,11 +23,9 @@ var DatingApps = {
 			var limit = 18;
 			var perRow = 6;
 
-			var screenWidth = Math.max(document.documentElement.clientWidth, window.innerWidth);
-			var isMobile = ((screenWidth || 0) > 768) ? 0 : 1;
-			if (isMobile) {
+			if (uwu.isMobile()) {
 				perRow = 3;
-				if (screenWidth >= 420) {
+				if (uwu.breakpoint('min', 420)) {
 					perRow = 4;
 					limit = 16;
 				}

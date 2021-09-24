@@ -367,7 +367,7 @@ import sprite from './assets/sprite.svg.js'
 
 		recircObserver() {
 			// TO DO: If/when this is formalized within the CMS, incorporate this within reading header logic
-			if (window.matchMedia('(min-width: 992px)').matches) {
+			if (uwu.isDesktop()) {
 				const recirc = document.querySelector('.footer-recirc')
 				if (recirc) {
 					const self = this

@@ -9,7 +9,7 @@
 				this.searchForSchema()
 			}
 
-			this.isMobile = ((Math.max(document.documentElement.clientWidth, window.innerWidth || 0) >= 992) ? false : true)
+			this.isMobile = !uwu.isDesktop()
 			this.authors = window.schema.NewsArticle.author || false
 
 			if (this.authors) {

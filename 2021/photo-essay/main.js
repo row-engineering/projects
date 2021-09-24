@@ -73,7 +73,7 @@ import Lightbox from '../lightbox/main'
 		}
 
 		checkMobileHeaders() {
-			if (window.matchMedia('(max-width: 475px')) {
+			if (uwu.breakpoint('max', 475)) {
 				const country = this.container.querySelector('.chapter-country span')
 				const countryWidth = country.clientWidth + 80	// width + left position
 				const contentWidth = window.innerWidth - 40
@@ -571,7 +571,7 @@ import Lightbox from '../lightbox/main'
 						const link = e.currentTarget
 						const slug = link.parentElement.dataset.slug
 						const chapterIdx = link.dataset.idx
-						if (window.matchMedia('(min-width: 768px)').matches) {
+						if (!uwu.isMobile()) {
 							window.location.hash = `chapter-${slug}`
 						} else {
 							document.body.setAttribute('style', `--n: ${sections.length}; --i: ${chapterIdx};`)
@@ -625,7 +625,7 @@ import Lightbox from '../lightbox/main'
 
 		addResizeListener() {
 			window.addEventListener('resize', () => {
-				if (window.matchMedia('(max-width: 992px)').matches) {
+				if (!uwu.isDesktop()) {
 					this.chapters.forEach(c => c.restart())
 				}
 			})

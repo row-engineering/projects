@@ -141,7 +141,7 @@ import ElastiStack from '../../vendor/elastistack/elastistack.row';
 					}
 				}
 
-				const navHeight = window.matchMedia('(min-width: 768px').matches ? 70 : 50
+				const navHeight = uwu.isMobile() ? 50 : 70
 				const top = section.getBoundingClientRect().top
 				scrollTo(0, pageYOffset + top - navHeight)
 
@@ -173,7 +173,7 @@ import ElastiStack from '../../vendor/elastistack/elastistack.row';
 		},
 
 		transformGallery(gallery, idx) {
-			const padding = window.matchMedia('(min-width: 768px').matches ? 25 : 20
+			const padding = uwu.isMobile() ? 20 : 25
 			gallery.style.transform = `translateX(calc(-${idx * 100}% - ${idx * padding}px)`
 		},
 
