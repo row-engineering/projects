@@ -413,11 +413,11 @@ import throttle from  '../../shared/utils/throttle'
 		/******** FULL VIDEO ********/
 
 		videoListener() {
-			const footer = document.querySelector('.post-footer')
-			if (footer) {
-				const html = '<button class="post-footer__video"><span>&#127949;</span></button>'
-				footer.insertAdjacentHTML('beforeend', html)
-				const icon = document.querySelector('.post-footer__video span')
+			const tocTitle = document.querySelector('.gig-workers__toc-title')
+			if (tocTitle) {
+				const html = '<button class="gig-workers__full-vid"><span>&#127949;</span></button>'
+				tocTitle.insertAdjacentHTML('beforeend', html)
+				const icon = document.querySelector('.gig-workers__full-vid span')
 				icon.addEventListener('click', () => this.openVideo())
 			}
 		},
