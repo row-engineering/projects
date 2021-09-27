@@ -107,7 +107,7 @@
 		},
 
 		addResizeListener() {
-			window.addEventListener('resize', () => {
+			window.addEventListener('debouncedresize', () => {
 				const isDesktop = r.isDesktop()
 				if (isDesktop) {
 					this.entries ? this.addObserver() : this.initStickyImage()

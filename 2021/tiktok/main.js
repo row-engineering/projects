@@ -1,7 +1,5 @@
 import config from './config'
 
-import throttle from  '../../shared/utils/throttle'
-
 (function() {
 
 	const TKTK = {
@@ -28,7 +26,7 @@ import throttle from  '../../shared/utils/throttle'
 				this.loadScript( 'rellax/rellax.min.js', this.experienceForDesktop )
 			}
 	
-			window.addEventListener('resize', () => throttle(() => this.checkRes(), 300))
+			window.addEventListener('debouncedresize', () => this.checkRes())
 		},
 	
 		experienceForMobile() {
@@ -116,7 +114,7 @@ import throttle from  '../../shared/utils/throttle'
 			this.parallaxHeader = document.querySelector('.parallax-header')
 			this.parallaxVideos = this.parallaxHeader.querySelectorAll('.parallax-header__video video')
 	
-			window.addEventListener('scroll', () => throttle(() => this.pauseOOV(), 300))
+			window.addEventListener('throttledscroll', () => this.pauseOOV())
 		},
 	
 		pauseOOV() {

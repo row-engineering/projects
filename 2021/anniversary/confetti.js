@@ -131,14 +131,13 @@ var Confetti = {
 		}
 	
 		window.addEventListener(
-			'resize',
+			'debouncedresize',
 			function() {
 				W = window.innerWidth;
 				H = window.innerHeight;
 				canvas.width = window.innerWidth;
 				canvas.height = window.innerHeight;
-			},
-			false
+			}
 		);
 		for (var i = 0; i < maxConfettis; i++) {
 			particles.push(new confettiParticle());

@@ -624,7 +624,7 @@ import Lightbox from '../lightbox/main'
 		},
 
 		addResizeListener() {
-			window.addEventListener('resize', () => {
+			window.addEventListener('debouncedresize', () => {
 				if (!r.isDesktop()) {
 					this.chapters.forEach(c => c.restart())
 				}

@@ -309,7 +309,7 @@
 				let isMobile = r.breakpoint('max', 500)
 				this.switchInvestorsImg(img, isMobile)
 
-				window.addEventListener('resize', () => {
+				window.addEventListener('debouncedresize', () => {
 					const isMobileNow = r.breakpoint('max', 500)
 					if (!isMobile && isMobileNow || isMobile && !isMobileNow) {
 						isMobile = isMobileNow

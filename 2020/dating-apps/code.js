@@ -73,7 +73,7 @@ var DatingApps = {
 		var delay = 250;
 		var timeout;
 		var self = this;
-		window.addEventListener('resize', function() {
+		window.addEventListener('debouncedresize', function() {
 			clearTimeout(timeout);
 			timeout = setTimeout( function() {
 				self.run();
