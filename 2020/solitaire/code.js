@@ -5,7 +5,7 @@ var Solitaire = {
 		this.buildStage();
 		this.addEvents(this.canvas );
 
-		this.isMobile = uwu.isMobile()
+		this.isMobile = r.isMobile()
 		this.is2G = false;
 		var connection = navigator.connection || false;
 		if (connection) {

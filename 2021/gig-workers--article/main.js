@@ -306,11 +306,11 @@
 				img.removeAttribute('data-srcset')
 				img.removeAttribute('srcset')
 				img.removeAttribute('sizes')
-				let isMobile = uwu.breakpoint('max', 500)
+				let isMobile = r.breakpoint('max', 500)
 				this.switchInvestorsImg(img, isMobile)
 
 				window.addEventListener('resize', () => {
-					const isMobileNow = uwu.breakpoint('max', 500)
+					const isMobileNow = r.breakpoint('max', 500)
 					if (!isMobile && isMobileNow || isMobile && !isMobileNow) {
 						isMobile = isMobileNow
 						this.switchInvestorsImg(img, isMobile)

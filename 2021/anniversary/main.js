@@ -141,7 +141,7 @@ import ElastiStack from '../../vendor/elastistack/elastistack.row';
 					}
 				}
 
-				const navHeight = uwu.isMobile() ? 50 : 70
+				const navHeight = r.isMobile() ? 50 : 70
 				const top = section.getBoundingClientRect().top
 				scrollTo(0, pageYOffset + top - navHeight)
 
@@ -173,7 +173,7 @@ import ElastiStack from '../../vendor/elastistack/elastistack.row';
 		},
 
 		transformGallery(gallery, idx) {
-			const padding = uwu.isMobile() ? 20 : 25
+			const padding = r.isMobile() ? 20 : 25
 			gallery.style.transform = `translateX(calc(-${idx * 100}% - ${idx * padding}px)`
 		},
 

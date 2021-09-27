@@ -7,7 +7,7 @@ import throttle from  '../../shared/utils/throttle'
 	const TKTK = {
 	
 		init() {
-			this.isMobile = uwu.isMobile()
+			this.isMobile = r.isMobile()
 			this.is2G = false
 			var connection = navigator.connection || false
 			if (connection) {
@@ -102,7 +102,7 @@ import throttle from  '../../shared/utils/throttle'
 		},
 	
 		initParallaxRails() {
-			if (uwu.isDesktop()) {
+			if (r.isDesktop()) {
 				const inlineVideos = document.querySelectorAll('.embed--video')
 				inlineVideos.forEach(video => {
 					video.dataset.parallaxSpeed = this.getSpeed()
@@ -140,10 +140,10 @@ import throttle from  '../../shared/utils/throttle'
 		},
 	
 		checkRes() {
-			if (this.isMobile && !uwu.isMobile()) {
+			if (this.isMobile && !r.isMobile()) {
 				this.isMobile = false
 				this.loadScript( 'rellax/rellax.min.js', this.experienceForDesktop )
-			} else if (!this.isMobile && uwu.isMobile()) {
+			} else if (!this.isMobile && r.isMobile()) {
 				if (this.rellax) this.rellax.destroy()
 				this.isMobile = true
 				this.experienceForMobile()

@@ -13,7 +13,7 @@
 			this.moveMeta()
 
 			// init intersection listeners for desktop scroll
-			const isDesktop = uwu.isDesktop()
+			const isDesktop = r.isDesktop()
 			if (isDesktop) this.initStickyImage()
 			this.addResizeListener()
 
@@ -108,7 +108,7 @@
 
 		addResizeListener() {
 			window.addEventListener('resize', () => {
-				const isDesktop = uwu.isDesktop()
+				const isDesktop = r.isDesktop()
 				if (isDesktop) {
 					this.entries ? this.addObserver() : this.initStickyImage()
 				} else {

@@ -9,7 +9,7 @@ var BlockMyFamily = {
 			'profile-4.png'
 		].sort(function() { return .5 - Math.random(); });
 
-		this.isMobile = uwu.isMobile()
+		this.isMobile = r.isMobile()
 		this.is2G = false;
 		var connection = navigator.connection || false;
 		if (connection) {

@@ -9,7 +9,7 @@
 				this.searchForSchema()
 			}
 
-			this.isMobile = !uwu.isDesktop()
+			this.isMobile = !r.isDesktop()
 			this.authors = window.schema.NewsArticle.author || false
 
 			if (this.authors) {

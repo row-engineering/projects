@@ -23,9 +23,9 @@ var DatingApps = {
 			var limit = 18;
 			var perRow = 6;
 
-			if (uwu.isMobile()) {
+			if (r.isMobile()) {
 				perRow = 3;
-				if (uwu.breakpoint('min', 420)) {
+				if (r.breakpoint('min', 420)) {
 					perRow = 4;
 					limit = 16;
 				}
