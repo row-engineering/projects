@@ -361,7 +361,7 @@ import throttle from  '../../shared/utils/throttle'
 						<div class="gig-workers__data-text">
 							${els.map(el => { return el.outerHTML }).join('')}
 						</div>
-						<div class="gig-workers__data-background gig-workers__data-background--${this.orientation}">
+						<div class="gig-workers__data-background">
 							<figure class="gig-workers__data-background__image image image--${this.orientation} unloaded">
 								<div class="image__container">
 									<div class="image__wrapper">
