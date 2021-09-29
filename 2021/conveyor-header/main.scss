@@ -1,0 +1,18 @@
+.conveyor-header.article--classic {
+	.main {
+		padding-top: 0;
+		margin-top: 0;
+	}
+
+	.masthead {
+		--mast: white;
+    --bright: var(--dma);
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 100%);
+		z-index: 16;
+	}
+
+	.post-header__image,
+	.post-image-credit {
+		display: none;
+	}
+}
