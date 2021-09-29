@@ -3,7 +3,6 @@ var DatingApps = {
 	init: function() {
 		this.buildStage();
 
-		this.isMobile = (Math.max(document.documentElement.clientWidth, window.innerWidth || 0) < 768) ? true : false
 		this.is2G = false;
 		var connection = navigator.connection || false;
 		if (connection) {
@@ -24,11 +23,9 @@ var DatingApps = {
 			var limit = 18;
 			var perRow = 6;
 
-			var screenWidth = Math.max(document.documentElement.clientWidth, window.innerWidth);
-			var isMobile = ((screenWidth || 0) > 768) ? 0 : 1;
-			if (isMobile) {
+			if (r.isMobile()) {
 				perRow = 3;
-				if (screenWidth >= 420) {
+				if (r.breakpoint('min', 420)) {
 					perRow = 4;
 					limit = 16;
 				}
@@ -76,7 +73,7 @@ var DatingApps = {
 		var delay = 250;
 		var timeout;
 		var self = this;
-		window.addEventListener('resize', function() {
+		window.addEventListener('debouncedresize', function() {
 			clearTimeout(timeout);
 			timeout = setTimeout( function() {
 				self.run();

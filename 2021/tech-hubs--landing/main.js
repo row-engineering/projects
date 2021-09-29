@@ -1,5 +1,3 @@
-import throttle from  '../../shared/utils/throttle'
-
 (function() {
 	const TechHubs = {
 		init() {
@@ -134,9 +132,7 @@ import throttle from  '../../shared/utils/throttle'
 		},
 
 		activeHubListener() {
-			window.addEventListener('scroll', () => throttle(() => {
-				this.setActiveNav(this.getActiveHub())
-			}, 300))
+			window.addEventListener('throttledscroll', () => this.setActiveNav(this.getActiveHub()))
 		},
 
 		getActiveHub() {

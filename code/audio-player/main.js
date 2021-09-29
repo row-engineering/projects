@@ -1,5 +1,4 @@
 import sprite from './assets/sprite.svg.js'
-import throttle from '../../shared/utils/throttle'
 
 (function() {
 	const AudioPlayer = {
@@ -368,7 +367,7 @@ import throttle from '../../shared/utils/throttle'
 
 		recircObserver() {
 			// TO DO: If/when this is formalized within the CMS, incorporate this within reading header logic
-			if (window.matchMedia('(min-width: 992px)').matches) {
+			if (r.isDesktop()) {
 				const recirc = document.querySelector('.footer-recirc')
 				if (recirc) {
 					const self = this
@@ -382,7 +381,7 @@ import throttle from '../../shared/utils/throttle'
 							document.body.classList.remove('recirc-in-view')
 						}
 					}
-					window.addEventListener('scroll', () => throttle(setRecircClass, 100), { capture: true, passive: true })
+					window.addEventListener('throttledscroll', setRecircClass)
 				}
 			}
 		},

@@ -1,13 +1,11 @@
 import config from './config'
 
-import throttle from  '../../shared/utils/throttle'
-
 (function() {
 
 	const TKTK = {
 	
 		init() {
-			this.isMobile = !window.matchMedia('(min-width: 768px)').matches
+			this.isMobile = r.isMobile()
 			this.is2G = false
 			var connection = navigator.connection || false
 			if (connection) {
@@ -28,7 +26,7 @@ import throttle from  '../../shared/utils/throttle'
 				this.loadScript( 'rellax/rellax.min.js', this.experienceForDesktop )
 			}
 	
-			window.addEventListener('resize', () => throttle(() => this.checkRes(), 300))
+			window.addEventListener('debouncedresize', () => this.checkRes())
 		},
 	
 		experienceForMobile() {
@@ -102,7 +100,7 @@ import throttle from  '../../shared/utils/throttle'
 		},
 	
 		initParallaxRails() {
-			if (window.matchMedia('(min-width: 992px)').matches) {
+			if (r.isDesktop()) {
 				const inlineVideos = document.querySelectorAll('.embed--video')
 				inlineVideos.forEach(video => {
 					video.dataset.parallaxSpeed = this.getSpeed()
@@ -116,7 +114,7 @@ import throttle from  '../../shared/utils/throttle'
 			this.parallaxHeader = document.querySelector('.parallax-header')
 			this.parallaxVideos = this.parallaxHeader.querySelectorAll('.parallax-header__video video')
 	
-			window.addEventListener('scroll', () => throttle(() => this.pauseOOV(), 300))
+			window.addEventListener('throttledscroll', () => this.pauseOOV())
 		},
 	
 		pauseOOV() {
@@ -140,10 +138,10 @@ import throttle from  '../../shared/utils/throttle'
 		},
 	
 		checkRes() {
-			if (this.isMobile && window.matchMedia('(min-width: 768px)').matches) {
+			if (this.isMobile && !r.isMobile()) {
 				this.isMobile = false
 				this.loadScript( 'rellax/rellax.min.js', this.experienceForDesktop )
-			} else if (!this.isMobile && window.matchMedia('(max-width: 767px)').matches) {
+			} else if (!this.isMobile && r.isMobile()) {
 				if (this.rellax) this.rellax.destroy()
 				this.isMobile = true
 				this.experienceForMobile()

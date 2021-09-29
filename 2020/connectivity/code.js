@@ -5,18 +5,7 @@
 (function() {
 	var app = {
 		init: function() {
-			console.log('Connectivity');
-			var self = this;
-			[ 'mousedown', 'scroll' ].forEach(function (e) {
-				window.addEventListener(e, self.onFirstInteraction, false);
-			});
-		},
-		onFirstInteraction: function () {
-			var self = app;
-			[ 'mousedown', 'scroll' ].forEach(function (e) {
-				window.removeEventListener(e, self.onFirstInteraction, false);
-			});
-			self.run();
+			window.addEventListener('firstinteraction', () => this.run())
 		},
 		run: function(){
 			var paragraphs = document.querySelectorAll('.post-content p');

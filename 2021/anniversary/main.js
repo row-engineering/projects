@@ -4,7 +4,6 @@ import Templates from './templates'
 import '../../shared/utils/template'
 
 import ElastiStack from '../../vendor/elastistack/elastistack.row';
-import throttle from  '../../shared/utils/throttle'
 
 (function() {
 	const LandingPage = {
@@ -142,7 +141,7 @@ import throttle from  '../../shared/utils/throttle'
 					}
 				}
 
-				const navHeight = window.matchMedia('(min-width: 768px').matches ? 70 : 50
+				const navHeight = r.isMobile() ? 50 : 70
 				const top = section.getBoundingClientRect().top
 				scrollTo(0, pageYOffset + top - navHeight)
 
@@ -174,7 +173,7 @@ import throttle from  '../../shared/utils/throttle'
 		},
 
 		transformGallery(gallery, idx) {
-			const padding = window.matchMedia('(min-width: 768px').matches ? 25 : 20
+			const padding = r.isMobile() ? 20 : 25
 			gallery.style.transform = `translateX(calc(-${idx * 100}% - ${idx * padding}px)`
 		},
 
@@ -196,7 +195,7 @@ import throttle from  '../../shared/utils/throttle'
 
 		addListeners() {
 			// update hash on scroll
-			window.addEventListener('scroll', () => throttle(this.updateSection, 100))
+			window.addEventListener('throttledscroll', this.updateSection)
 
 			// expand/collapse sections
 			const toggleBtns = this.container.querySelectorAll('.anniversary-section__btn--toggle')

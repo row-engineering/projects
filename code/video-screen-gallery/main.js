@@ -57,9 +57,9 @@
 			}
 
 			let transVal
-			if (window.innerWidth < 768) {
+			if (r.isMobile()) {
 				transVal = `calc((33vh + 8px) * -${this.activeIdx})`
-			} else if (window.innerWidth < 1224) {
+			} else if (r.breakpoint('max', 1224)) {
 				transVal = this.activeIdx === 0 ? '0' : `calc((300px * -${this.activeIdx}) + 50px)`
 			} else {
 				transVal = this.activeIdx === 0 ? '0' : `calc((300px * -${this.activeIdx}) + 50vw - 550px)`

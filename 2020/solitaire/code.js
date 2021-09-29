@@ -1,12 +1,11 @@
 var Solitaire = {
 
 	init: function() {
-		console.log('Solitaire');
 		this.cards = [];
 		this.buildStage();
 		this.addEvents(this.canvas );
 
-		this.isMobile = (Math.max(document.documentElement.clientWidth, window.innerWidth || 0) < 768) ? true : false
+		this.isMobile = r.isMobile()
 		this.is2G = false;
 		var connection = navigator.connection || false;
 		if (connection) {

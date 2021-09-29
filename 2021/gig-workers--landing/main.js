@@ -386,7 +386,7 @@ import throttle from  '../../shared/utils/throttle'
 		},
 
 		addOrientationListener() {
-			window.addEventListener('scroll', () => throttle(() => {
+			window.addEventListener('resize', () => throttle(() => {
 				const orientation = innerWidth >= innerHeight ? 'landscape' : 'portrait'
 				if (orientation !== this.orientation) {
 					const dataGrafBG = document.querySelector('.gig-workers__data-background')
