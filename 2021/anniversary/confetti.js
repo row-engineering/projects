@@ -34,7 +34,7 @@ var Confetti = {
 		if (r.interaction) {
 			this.run()
 		} else {
-			window.addEventListener('firstinteraction', () => this.run())
+			window.addEventListener('firstinteraction', this.run.bind(this))
 		}
 	},
 

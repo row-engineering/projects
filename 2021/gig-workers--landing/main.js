@@ -386,7 +386,7 @@ import throttle from  '../../shared/utils/throttle'
 		},
 
 		addOrientationListener() {
-			window.addEventListener('resize', () => throttle(() => {
+			window.addEventListener('debouncedresize', () => {
 				const orientation = innerWidth >= innerHeight ? 'landscape' : 'portrait'
 				if (orientation !== this.orientation) {
 					const dataGrafBG = document.querySelector('.gig-workers__data-background')
@@ -407,7 +407,7 @@ import throttle from  '../../shared/utils/throttle'
 
 					this.orientation = orientation
 				}
-			}, 300))
+			})
 		},
 
 		/******** FULL VIDEO ********/
