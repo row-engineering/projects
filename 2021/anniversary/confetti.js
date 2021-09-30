@@ -31,7 +31,11 @@ var Confetti = {
 	},
 
 	addEvents ( el ) {
-		window.addEventListener('firstinteraction', () => this.run())
+		if (r.interaction) {
+			this.run()
+		} else {
+			window.addEventListener('firstinteraction', () => this.run())
+		}
 	},
 
 	run: function() {

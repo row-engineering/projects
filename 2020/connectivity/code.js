@@ -5,7 +5,11 @@
 (function() {
 	var app = {
 		init: function() {
-			window.addEventListener('firstinteraction', () => this.run())
+			if (r.interaction) {
+				this.run()
+			} else {
+				window.addEventListener('firstinteraction', () => this.run())
+			}
 		},
 		run: function(){
 			var paragraphs = document.querySelectorAll('.post-content p');
