@@ -1,3 +1,5 @@
+@import '../../symlinked-styles/production/variables';
+
 .conveyor-header.article--classic {
 	.main {
 		padding-top: 0;
@@ -14,5 +16,32 @@
 	.post-header__image,
 	.post-image-credit {
 		display: none;
+	}
+
+	.sift-screen__text-container {
+		font-size: 2.8rem;
+		max-width: 900px;
+		left: 50%;
+    transform: translateX(-50%);
+	}
+
+	@media (min-width: $fullwell) {
+		.post-header__text {
+			max-width: $content-width;
+			margin-left: auto;
+			margin-right: auto;
+		}
+	}
+
+	@media (min-width: $tablet) {
+		.sift-screen__text-container {
+			font-size: 4rem;
+		}
+	}
+
+	@media (min-width: $desktop) and (max-width: 1140px) {
+		.post-header__text {
+				max-width: $content-width--min-margin;
+		}
 	}
 }
