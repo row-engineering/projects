@@ -55,7 +55,7 @@
 
 		addFixedClass() {
 			const rect = this.gallery.getBoundingClientRect()
-			if (rect.top < 0 && rect.bottom >= windowHeight) {
+			if (rect.top < 0 && rect.bottom >= innerHeight) {
 				this.gallery.classList.add('sift--fixed')
 			}
 		}
