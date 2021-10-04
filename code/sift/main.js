@@ -10,9 +10,9 @@
 		},
 
 		groupContent() {
-			const galleries = document.querySelectorAll('.gallery')
+			const galleries = document.querySelectorAll('.gallery.gallery--conveyor')
 			galleries.forEach(gallery => {
-				const customClasses = [...gallery.classList].filter(c => c.indexOf('sift') === 0)
+				const customClasses = [...gallery.classList].filter(c => c.indexOf('gallery') !== 0)
 				const customClasslist = customClasses.join(' ')
 
 				let screensHTML = ''

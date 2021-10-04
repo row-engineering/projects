@@ -5,6 +5,7 @@
 	width: 100vw;
 	max-width: none;
 	z-index: 15;
+	pointer-events: none;
 
 	&-screen {
 		position: relative;
@@ -50,6 +51,7 @@
 				max-width: 350px;
 				bottom: 10vh;
 				left: 30px;
+				pointer-events: all;
 			}
 		}
 

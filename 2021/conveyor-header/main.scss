@@ -11,6 +11,11 @@
 		display: none;
 	}
 
+	.post-header__text,
+	.post-subheader__byline {
+		padding: 0;
+	}
+
 	.sift-screen__text-container {
 		font-size: 2.8rem;
 		max-width: 900px;

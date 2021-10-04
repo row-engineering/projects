@@ -1,14 +1,14 @@
 (function() {
 	const ConveyorHeader = {
 		checkForGallery() {
-			this.gallery = document.querySelector('.sift:first-child')
+			this.gallery = document.querySelector('.top-conveyor')
 			if (this.gallery) {
 				this.init()
 			} else {
 				let count = 0
 				const interval = setInterval(() => {
 					count++
-					this.gallery = document.querySelector('.sift:first-child')
+					this.gallery = document.querySelector('.top-conveyor')
 					if (this.gallery || count > 10) {
 						clearInterval(interval)
 						if (this.gallery) {
