@@ -222,7 +222,16 @@
 						targetEl.insertAdjacentHTML('afterend', `<div class="tech-hubs__hub-content__share">${this.shareTools(id, hed)}</div>`)
 					}
 
-					LazyLoad.observe()
+					if (window.LazyLoad) {
+						LazyLoad.observe()
+					} else {
+						const interval = setInterval(() => {
+							if (window.LazyLoad) {
+								LazyLoad.observe()
+								clearInterval(interval)
+							}
+						}, 300)
+					}
 
 					targetEl.parentElement.parentElement.classList.remove('placeholder')
 					targetEl.parentElement.parentElement.classList.add('loaded')

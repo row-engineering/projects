@@ -34,7 +34,7 @@ import '../../shared/utils/template'
     tidyInfluencerData(data) {
       // set required fields
       let requiredFields = [
-        'name', 
+        'name',
         'profile-image',
         'profile-image-thumbnail',
         'profile-image-preload'
@@ -159,8 +159,27 @@ import '../../shared/utils/template'
 
       this.addInfluencerLinkListeners(linksSelector)
 
-      LazyLoad.observe()
-      Sharing.customize()
+      if (window.LazyLoad) {
+				LazyLoad.observe()
+			} else {
+				const interval = setInterval(() => {
+					if (window.LazyLoad) {
+						LazyLoad.observe()
+						clearInterval(interval)
+					}
+				}, 300)
+			}
+
+      if (window.Sharing) {
+				Sharing.customize()
+			} else {
+				const interval = setInterval(() => {
+					if (window.Sharing) {
+						Sharing.customize()
+						clearInterval(interval)
+					}
+				}, 300)
+			}
     },
 
     updateHistory(title, hash) {

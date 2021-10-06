@@ -18,7 +18,16 @@
 			this.addResizeListener()
 
 			// init lazy-loading
-			LazyLoad.observe()
+			if (window.LazyLoad) {
+				LazyLoad.observe()
+			} else {
+				const interval = setInterval(() => {
+					if (window.LazyLoad) {
+						LazyLoad.observe()
+						clearInterval(interval)
+					}
+				}, 300)
+			}
 		},
 
 		moveFeaturedImage() {

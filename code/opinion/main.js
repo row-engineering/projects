@@ -40,6 +40,13 @@
 					img.sizes = '(max-width: 640px) 100vw, (max-width: 992px) calc(100vw - 40px), (max-width: 1140px) calc(100vw - 290px), calc(100vw - ((100vw - 640px)/2))'
 					if (window.LazyLoad) {
 						LazyLoad.observe()
+					} else {
+						const interval = setInterval(() => {
+							if (window.LazyLoad) {
+								LazyLoad.observe()
+								clearInterval(interval)
+							}
+						}, 300)
 					}
 					setTimeout(function() {
 						if (img.src.indexOf('-40x') > -1) {
