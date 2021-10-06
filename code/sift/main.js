@@ -63,7 +63,7 @@
 		},
 
 		scrollListener() {
-			const windowHeight = window.innerHeight
+			let windowHeight = window.innerHeight
 
 			window.addEventListener('scroll', () => {
 				this.els.forEach(sift => {
@@ -85,6 +85,10 @@
 						container.classList.remove('sift--fixed')
 					}
 				})
+			})
+
+			window.addEventListener('debouncedresize', () => {
+				windowHeight = window.innerHeight
 			})
 		}
 	}
