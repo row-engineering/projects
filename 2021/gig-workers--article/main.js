@@ -34,7 +34,6 @@
 		},
 
 		setCurrentGroup() {
-			console.log(window.gwGroup)
 			if (window.gwGroup) {
 				this.config.group = window.gwGroup
 				document.body.classList.add(`gig-workers--${this.config.group}`)

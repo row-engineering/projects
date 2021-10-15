@@ -1,7 +1,6 @@
 var ContactUs = {
 
 	init: function() {
-		console.log('Contact Us');
 		this.el = document.getElementById('row-contact-us') || false;
 		if (this.el) {
 			this.insertForm();

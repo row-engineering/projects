@@ -1,9 +1,7 @@
 
 (function(){
-	console.log('russia-innopolis');
 	var app = {
 		run: function() {
-			console.log('russia-innopolis run');
 			var el = document.querySelector('.russia-innopolis') || false;
 			if (el) {
 				this.render( el )

@@ -82,7 +82,6 @@
 				// if this is the last video of this particular gallery:
 				if (!v.nextElementSibling.classList.contains('video-gallery__video')) {
 					new VideoGallery(gallery, idx)
-					console.log(gallery, idx)
 					gallery = []
 					idx++
 				}

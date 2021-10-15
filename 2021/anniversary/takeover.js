@@ -1,8 +1,6 @@
 var Takeover = {
 
 	init: function() {
-		console.log( 'Takeover v1' );
-
 		if (!window._row ) {
 			return;
 		}

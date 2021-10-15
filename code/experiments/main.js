@@ -34,9 +34,8 @@ var labs = {
 		'dark-mode': 'Dark mode setting',
 		'list-hotspot-pulse': 'Article experience setting',
 	},
- 
+
 	init: function(){
-		console.log('Labs');
 		this.render();
 		this.addEvents();
 	},
@@ -50,7 +49,6 @@ var labs = {
 		var html = '';
 		for (var key in this.experiments) {
 			if (this.experiments.hasOwnProperty(key)) {
-				console.log(`${key}: ${this.experiments[key]}`);
 				html += this.addItem(key)
 			}
 		}
@@ -64,7 +62,7 @@ var labs = {
 	addItem: function( key ) {
 		var html = '';
 		var item = this.experiments[key];
-		
+
 		var c = ''
 		var status = localStorage.getItem( key );
 		if (status) {
@@ -108,7 +106,7 @@ var labs = {
 						'<td>Explanation</td>',
 						'<td class="lab-ls-desc">' + label + '</td>',
 					'</tr>',
-				].join('') : '' 
+				].join('') : ''
 
 				if (v.length > 199 ) {
 					v = '<span class="truncate" contenteditable="true" data-key="' + k + '">' + v + '</span>' + deleteBtnHTML + '<button class="ls-toggle down">&raquo;</button>';
@@ -158,7 +156,7 @@ var labs = {
 		for (var i=0; i<checboxes.length; i++) {
 			checboxes[i].addEventListener('click', this.toggleExperiment.bind(this));
 		}
-		
+
 		/* Toggle truncated view */
 		var buttons = document.querySelectorAll('article button.ls-toggle');
 		for (var i=0; i<buttons.length; i++) {
@@ -180,10 +178,8 @@ var labs = {
 	},
 
 	toggleExperiment: function (e) {
-		console.log('toggle', this, e.target.name);
 		var key = e.target.name;
 		if (this.experiments[key]) {
-			console.log('value', e.target.checked )
 			if (e.target.checked === true) {
 				localStorage.setItem( key, '1');
 			} else {
@@ -212,7 +208,6 @@ var labs = {
 		if (key) {
 			var text = el.innerText;
 			localStorage.setItem( key, text );
-			console.log('updated');
 		}
 	},
 
@@ -223,7 +218,6 @@ var labs = {
 		}
 		var key = el.getAttribute( 'data-key' ) || false;
 		var cleanKey = key.replace(/[\W_]+/g,'');
-		console.log('key', cleanKey, key);
 		if (key) {
 			localStorage.removeItem( key );
 			var table = document.querySelector('#key-' + cleanKey) || false;

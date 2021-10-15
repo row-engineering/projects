@@ -1,7 +1,6 @@
 var BlockMyFamily = {
 
 	init: function() {
-		console.log('BlockMyFamily v0.2');
 		this.images = [			
 			'profile-1.png',
 			'profile-2.png',
