@@ -27,7 +27,7 @@
 		getImgSrcset: function() {
 			const loaded = !!this.img.srcset
 			const srcset = loaded ? this.img.srcset : this.img.dataset.srcset
-			const imgUrl = srcset.match(/([\w\d\/-]*)-[\d]{1,4}x[\d]{1,4}[-\d]*\.(jpg|jpeg|png)\s[\d]+w/)
+			const imgUrl = srcset.match(/(\/[\w\d\/-]*)-[\d]{1,4}x[\d]{1,4}[-\d]*\.(jpg|jpeg|png)\s[\d]+w/)
 			let newSrcset = srcset
 			if (imgUrl) {
 				const path = imgUrl[1]
