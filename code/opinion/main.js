@@ -4,30 +4,56 @@
 
 (function() {
 	const Opinion = {
-		init: function() {
+		config: {
+			'ideas': {
+				link: '/series/ideas/',
+				name: 'Ideas',
+				callout: 'Arguments, opinions and essays from a global perspective',
+				footerCallout: false
+			},
+			'south-asia-newsletter': {
+				link: '/newsletters/south-asia/',
+				name: 'South Asia Newsletter',
+				callout: "This essay is part of Rest of World's South Asia newsletter. Every two weeks we go beyond the headlines to explore why this region's vibrant tech ecosystem affects the global landscape. You can sign up for the newsletter here.",
+				footerCallout: 'This is part of our new South Asia newsletter. <a href="/newsletters/south-asia/">You can subscribe here</a>.'
+			}
+		},
+
+		init() {
 			if (!window.schema.NewsArticle) {
 				this.searchForSchema()
 			}
 
 			this.isMobile = !r.isDesktop()
+			this.series = this.getSeries()
 			this.authors = window.schema.NewsArticle.author || false
 
 			if (this.authors) {
 				this.editMasthead()
 				this.editImage()
 				this.customHeaders()
-				this.insertExplainer()
+				this.insertExplainers()
 			}
 		},
 
-		editMasthead: function() {
+		getSeries() {
+			let series
+			const seriesLink = document.querySelector('.post-header__text__section a')
+			if (seriesLink) {
+				const seriesSlug = seriesLink.href.match(/\/series\/([\w-]+)\/?$/)
+				series = seriesSlug ? seriesSlug[1] : false
+			}
+			return series
+		},
+
+		editMasthead() {
 			document.body.classList.remove('masthead-state-1')
 			document.body.classList.add('masthead-state-2')
 			document.body.classList.add('series-opinion')
 			document.querySelector('.masthead').style.visibility = 'visible'
 		},
 
-		editImage: function() {
+		editImage() {
 			const imgContainer = document.querySelector('.post-header__image')
 			if (imgContainer) {
 				const img = imgContainer.querySelector('img')
@@ -61,7 +87,7 @@
 			}
 		},
 
-		customHeaders: function() {
+		customHeaders() {
 			// Date
 			const article = window.schema.NewsArticle
 			const d = new Date( article.datePublished )
@@ -106,7 +132,7 @@
 			this.editReadingHeader(bylineHTML, authorImgs)
 		},
 
-		addOpinionHeader: function(publishDate, translation, bylineHTML, authorImgs, authorBios) {
+		addOpinionHeader(publishDate, translation, bylineHTML, authorImgs, authorBios) {
 			const authorsClass = this.authors.length === 1 ? 'opinion-header--single' : 'opinion-header--multiple'
 			const html = `
 				<div id="opinion-header" class='opinion-header ${authorsClass}'>
@@ -130,7 +156,7 @@
 			headerText.insertAdjacentHTML('afterend', html)
 		},
 
-		editReadingHeader: function(bylineHTML, headshotsHTML) {
+		editReadingHeader(bylineHTML, headshotsHTML) {
 			if (!this.isMobile) {
 				const headlineEl = document.querySelector('.reading-header__headline') || false
 				if (headlineEl) {
@@ -146,34 +172,47 @@
 			}
 		},
 
-		insertExplainer: function() {
+		insertExplainers() {
+			if (this.series && this.config[this.series]) {
+				this.insertCalloutBox()
+				this.insertFooterCallout()
+			}
+		},
+
+		insertCalloutBox() {
+			const seriesConfig = this.config[this.series]
 			const firstTextBlock = document.querySelector('.post-content p')
 			const div = document.createElement( 'div' )
-
-			let seriesName = 'Ideas'
-			let seriesURL = '/series/ideas/'
-			const seriesEl = document.querySelector('.post-header h5 a')
-			if (seriesEl) {
-				seriesName = seriesEl.innerText
-				seriesURL = seriesEl.href
-			}
 
 			div.className = 'image--right-rail opinion-explainer'
 			div.id = 'opinion-explainer'
 			div.innerHTML = `
-				<div class="image__container ">
-					<a href="${seriesURL}">
+				<div class="image__container">
+					<a href="${seriesConfig.link}">
 						<svg class="opinion-explainer-arrow" width="26" height="15" viewBox="0 0 26 15" fill="none" xmlns="http://www.w3.org/2000/svg">
 							<path d="M1 1L13 13L25 1" stroke="var(--bright)" stroke-width="2"/>
 						</svg>
-						<h3><span>${seriesName}</span> Arguments, opinions and essays from a global perspective</h3>
+						<h3><span>${seriesConfig.name}</span> ${seriesConfig.callout}</h3>
 					</a>
 				</div>`
 
-			firstTextBlock.parentNode.insertBefore( div, firstTextBlock )
+			firstTextBlock.insertAdjacentElement('beforebegin', div)
 		},
 
-		searchForSchema: function() {
+		insertFooterCallout() {
+			const seriesConfig = this.config[this.series]
+			if (seriesConfig.footerCallout) {
+				const lastTextBlock = document.querySelector('.post-content > p:last-of-type')
+				const div = document.createElement( 'div' )
+
+				div.className = 'opinion-footer'
+				div.innerHTML = seriesConfig.footerCallout
+
+				lastTextBlock.insertAdjacentElement('afterend', div)
+			}
+		},
+
+		searchForSchema() {
 			this.schema = {}
 			const el = document.querySelector('script.schema') || false
 			if (el && el.innerText.length > 0) {
