@@ -14,7 +14,7 @@ h1 {
 }
 
 .lab-item-text {
-	width: 80%;
+	max-width: 80%;
 }
 
 .lab-item-text span {
@@ -26,7 +26,7 @@ h1 {
 }
 
 .lab-item-switch {
-	width: 10%;
+	min-width: 10%;
 	float: right;
 }
 
