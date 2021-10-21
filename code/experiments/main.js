@@ -63,28 +63,51 @@ var labs = {
 		var html = '';
 		var item = this.experiments[key];
 
+		var setting = key === 'dark-mode' ? this.getDarkModeToggle() : this.getCheckbox( key )
+
+		if (item.status === 'active' || item.status === 'development' ) {
+			html = `
+				<div class="lab-item" id="lab-${key}">
+					<div class="lab-item-text">
+						<label for="${item.name}">${item.name}</label>
+						<p>${item.description}</p>
+						<span>${item.status}</span>
+					</div>
+					<div class="lab-item-switch">
+						${setting}
+					</div>
+				</div>
+			`
+		}
+
+		return html;
+	},
+
+	getCheckbox: function ( key ) {
 		var c = ''
 		var status = localStorage.getItem( key );
 		if (status) {
 			c = ' checked';
 		}
 
-		if (item.status === 'active' || item.status === 'development' ) {
-			html = [
-				'<div class="lab-item" id="lab-' + key + '">',
-					'<div class="lab-item-text">',
-						'<label for="' + item.name + '">' + item.name + '</label>',
-						'<p>' + item.description + '</p>',
-						'<span>' + item.status + '</span>',
-					'</div>',
-					'<div class="lab-item-switch">',
-						'<input type="checkbox" name="' + key + '"' + c + '>',
-					'</div>',
-				'</div>'
-			].join('');
-		}
+		return `<input type="checkbox" name="${key}"${c}>`
+	},
 
-		return html;
+	getDarkModeToggle: function() {
+		return `
+			<div class="dm-select" data-selected="auto">
+				<input type="radio" name="dark-mode" value="off">
+				<input type="radio" name="dark-mode" value="auto" checked>
+				<input type="radio" name="dark-mode" value="on">
+				<div class="dm-select__slider">
+					<span class="dm-select__toggle">
+						<svg data-icon="daymode" aria-label="Turn night mode off"><use xlink:href="#daymode"></use></svg>
+						<svg data-icon="automode" aria-label="Turn night mode to auto"><use xlink:href="#automode"></use></svg>
+						<svg data-icon="nightmode" aria-label="Turn night mode on"><use xlink:href="#nightmode"></use></svg>
+					</span>
+				</div>
+			</div>
+		`
 	},
 
 	renderLocalStorageList: function() {
@@ -101,43 +124,43 @@ var labs = {
 
 				var label = this.labels[k] || false
 
-				var desc = (label) ? [
-					'<tr>',
-						'<td>Explanation</td>',
-						'<td class="lab-ls-desc">' + label + '</td>',
-					'</tr>',
-				].join('') : ''
+				var desc = (label) ? `
+					<tr>
+						<td>Explanation</td>
+						<td class="lab-ls-desc">${label}</td>
+					</tr>
+				` : ''
 
 				if (v.length > 199 ) {
-					v = '<span class="truncate" contenteditable="true" data-key="' + k + '">' + v + '</span>' + deleteBtnHTML + '<button class="ls-toggle down">&raquo;</button>';
+					v = `<span class="truncate" contenteditable="true" data-key="${k}">${v}</span>${deleteBtnHTML}<button class="ls-toggle down">&raquo;</button>`;
 				} else {
-					v = '<span contenteditable="true" data-key="' + k + '">' + v + '</span>' + deleteBtnHTML;
+					v = `<span contenteditable="true" data-key="${k}">${v}</span>${deleteBtnHTML}`;
 				}
 
 				var cleanKey = k.replace(/[\W_]+/g,'');
 
-				tables += [
-					'<table id="key-' + cleanKey + '">',
-						'<tr>',
-							'<td>Name</td>',
-							'<td class="lab-ls-val">' + k + '</td>',
-						'</tr>',
-						'<tr>',
-							'<td>Value</td>',
-							'<td class="lab-ls-val">' + v + '</td>',
-						'</tr>',
-						desc,
-					'</table>'
-				].join('');
+				tables += `
+					<table id="key-${cleanKey}">
+						<tr>
+							<td>Name</td>
+							<td class="lab-ls-val">${k}</td>
+						</tr>
+						<tr>
+							<td>Value</td>
+							<td class="lab-ls-val">${v}</td>
+						</tr>
+						${desc}
+					</table>
+				`;
 			}
 		}
 
-		var html = [
-			'<hr>',
-			'<h3>Device Settings</h3>',
-			'<p>We save <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" target="_blank" title="Learn more about localStorage">state</a> information on your device to provide a better site experience. None of this information is collected or shared.</p><p>You can delete or modify it. Nothing terrible will happen.</p>',
-			tables,
-		].join('');
+		var html = `
+			<hr>
+			<h3>Device Settings</h3>
+			<p>We save <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" target="_blank" title="Learn more about localStorage">state</a> information on your device to provide a better site experience. None of this information is collected or shared.</p><p>You can delete or modify it. Nothing terrible will happen.</p>
+			${tables}
+		`;
 
 		var div = document.querySelector('#lab-ls') || false;
 		if (!div) {
@@ -222,12 +245,12 @@ var labs = {
 			localStorage.removeItem( key );
 			var table = document.querySelector('#key-' + cleanKey) || false;
 			if (table) {
-				table.innerHTML = [
-					'<tr>',
-					'<td>&nbsp;</td>',
-					'<td>Deleted</td>',
-					'</tr>',
-				].join('');
+				table.innerHTML = `
+					<tr>
+						<td>&nbsp;</td>
+						<td>Deleted</td>
+					</tr>
+				`
 			}
 		}
 	}
