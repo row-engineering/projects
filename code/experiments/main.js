@@ -57,6 +57,13 @@ var labs = {
 		div.id = 'lab-experiments';
 		div.innerHTML = html;
 		document.querySelector('article .page-content').appendChild( div );
+
+		if (window.DarkModeToggle) {
+			var dmToggle = document.querySelector('.lab-item .dm-select')
+			if (dmToggle) {
+				DarkModeToggle.trackToggle(dmToggle)
+			}
+		}
 	},
 
 	addItem: function( key ) {
