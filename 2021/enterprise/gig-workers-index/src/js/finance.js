@@ -1,3 +1,9 @@
+/**
+ * To watch/compile:
+ *  - cd into 2021/enterprise/gig-workers-index
+ *  - run `make`
+ */
+
 const d3 = require('d3');
 let data = require('./data-finance');
 

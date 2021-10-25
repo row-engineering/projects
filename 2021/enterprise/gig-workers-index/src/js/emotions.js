@@ -1,3 +1,9 @@
+/**
+ * To watch/compile:
+ *  - cd into 2021/enterprise/gig-workers-index
+ *  - run `make`
+ */
+
 // NPM modules
 const _ = {};
 _.assign = require('lodash.assign');

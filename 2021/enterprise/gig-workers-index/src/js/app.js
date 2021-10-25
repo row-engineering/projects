@@ -1,3 +1,9 @@
+/**
+ * To watch/compile:
+ *  - cd into 2021/enterprise/gig-workers-index
+ *  - run `make`
+ */
+
 // NPM modules
 const _ = {};
 
@@ -17,8 +23,24 @@ let scales = {
 
 
 function init() {
+  if (window.innerHeight > 0) {
+    run()
+  } else {
+    let count = 0
+    const interval = setInterval(() => {
+      if (window.innerHeight > 0 || count > 10) {
+        clearInterval(interval)
+        if (window.innerHeight > 0) {
+          run()
+        }
+      }
+      count++
+    }, 100)
+  }
+}
 
-  drawCountryCharts(); 
+function run() {
+  drawCountryCharts();
 
   addEvents();
   onResize();
@@ -32,12 +54,12 @@ function drawBaseChart(container, w){
     .attr('width', w).attr('height', w)
     .append('g')
     .attr('transform', container.classed('main') ? 'translate(' + w/2 + ',' + w/2 + ')' : 'translate(' + w/2 + ',' + w/3*1.8 + ')');
-  
+
   // draw base rectangle
-  const basePts = [[0, scales.fi_sa.range()[1]*-1], 
+  const basePts = [[0, scales.fi_sa.range()[1]*-1],
   [ Math.cos(Math.PI/180*30) * scales.emo.range()[1], Math.sin(Math.PI/180*30) * scales.emo.range()[1]],
   [ Math.cos(Math.PI/180*30) * scales.prospect.range()[1] * -1, Math.sin(Math.PI/180*30) * scales.prospect.range()[1]]]
-  
+
   drawThreeRectangles(basePts[0], basePts[1], basePts[2],svg, 'base');
 
 
@@ -52,7 +74,7 @@ function drawBaseChart(container, w){
       .attr('refX', 6)
       .attr('refY', 6)
       .attr("orient","auto")
-      
+
       arrow
         .append('path')
         .attr('d', 'M2,2 L10,6 L2,10 L6,6 L2,2')
@@ -78,12 +100,12 @@ function drawBaseChart(container, w){
   }
 
 
-  // draw overall rectangle 
+  // draw overall rectangle
   const baseDt = data.filter(d=> d.cty == 'overall')[0];
   let pt_fi_sa = [0, scales.fi_sa(baseDt['fi_sa'])*-1];
-  let pt_emo = [ Math.cos(Math.PI/180*30) * scales.emo(baseDt['emo']), 
+  let pt_emo = [ Math.cos(Math.PI/180*30) * scales.emo(baseDt['emo']),
                 Math.sin(Math.PI/180*30) * scales.emo(baseDt['emo'])];
-  let pt_prospect = [ Math.cos(Math.PI/180*30) * scales.prospect(baseDt['prospect'])*-1, 
+  let pt_prospect = [ Math.cos(Math.PI/180*30) * scales.prospect(baseDt['prospect'])*-1,
                     Math.sin(Math.PI/180*30) * scales.prospect(baseDt['prospect'])];
 
   drawThreeRectangles(pt_fi_sa, pt_emo, pt_prospect, svg, 'overall');
@@ -97,7 +119,7 @@ function drawBaseChart(container, w){
         .attr('r',3)
         .style('fill','#F3FFF9')
         .style('stroke','#444')
-    
+
       svg.append('circle')
         .attr('cx', pt_emo[0])
         .attr('cy', pt_emo[1])
@@ -158,9 +180,9 @@ function drawBaseChart(container, w){
         .attr('d','M69.3,19.2c-2.8,2-1.3,5-1.3,5l-5.3-2.3')
       annArrow.append('path')
         .attr('d','M1.7,10.6C24.6-4.6,47.4-0.4,67.3,23')
-      
 
-      
+
+
 
   } else {
       // wrap label text
@@ -193,7 +215,7 @@ function drawThreeRectangles(pt1,pt2,pt3, container, layerName) {
 
   container.append('polygon').attr('class', layerName)
   .attr("points", [pt3, pt2, [0,0]].join(' '))
-  
+
   container.append('polygon').attr('class', layerName)
   .attr("points", [pt1, pt3, [0,0]].join(' '))
 
@@ -236,15 +258,15 @@ function drawCountryCharts() {
       })
 
   })
-    
+
 }
 
 function drawCountryTriangle(svg, countryDt){
 
   let pt_fi_sa = [0, scales.fi_sa(countryDt['fi_sa'])*-1];
-  let pt_emo = [ Math.cos(Math.PI/180*30) * scales.emo(countryDt['emo']), 
+  let pt_emo = [ Math.cos(Math.PI/180*30) * scales.emo(countryDt['emo']),
                 Math.sin(Math.PI/180*30) * scales.emo(countryDt['emo'])];
-  let pt_prospect = [ Math.cos(Math.PI/180*30) * scales.prospect(countryDt['prospect'])*-1, 
+  let pt_prospect = [ Math.cos(Math.PI/180*30) * scales.prospect(countryDt['prospect'])*-1,
                     Math.sin(Math.PI/180*30) * scales.prospect(countryDt['prospect'])];
 
   drawThreeRectangles(pt_fi_sa, pt_emo, pt_prospect, svg, 'country');
@@ -268,7 +290,7 @@ function drawCountryTriangle(svg, countryDt){
 
   var annotation3 = svg.append('g').attr('class','annotations')
     .attr('transform','translate(' + pt_prospect[0]+ ',' + pt_prospect[1] + ')');
-  
+
   annotation3
     .append('circle')
     .attr('class','annotation-circle')
@@ -277,7 +299,7 @@ function drawCountryTriangle(svg, countryDt){
   scales.fi_sa.range([0,1]);
   scales.emo.range([0,1]);
   scales.prospect.range([0,1]);
-  
+
   svg.select('text.fi_sa').text('Finance: ' + Math.round(scales.fi_sa(countryDt['fi_sa'])*100)/100)
   svg.select('text.emo').text('Emotion: ' + Math.round(scales.emo(countryDt['emo'])*100)/100)
   svg.select('text.prospect').text('Security: ' + Math.round(scales.prospect(countryDt['prospect'])*100)/100)
