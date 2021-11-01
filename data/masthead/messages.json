@@ -1,31 +1,35 @@
 [
 	{
-		"text": "14 tech trends for 2021",
-		"link": "https://restofworld.org/2020/14-tech-trends-to-watch-in-2021/"
+		"text": "Heat index: where climate crisis and tech innovation meet",
+		"link": "https://restofworld.org/collection/where-climate-crisis-meets-tech-innovation/"
+	},
+	{
+		"text": "Explorar una colección de historias selectas en su idioma",
+		"link": "https://restofworld.org/collection/rest-of-world-en-espanol/"
+	},
+	{
+		"text": "Dive deep into the story of Myanmar since the coup",
+		"link": "https://restofworld.org/collection/myanmars-coup-and-everything-thats-come-after/"
+	},
+	{
+		"text": "Critics got you down? Have you considered an internet shutdown?",
+		"link": "https://restofworld.org/collection/how-governments-deploy-internet-shutdowns-and-how-users-resist/"
+	},
+	{
+		"text": "Delivery us from evil",
+		"link": "https://restofworld.org/collection/inside-the-worlds-biggest-and-most-innovative-delivery-startups/"
+	},
+	{
+		"text": "How outsourcing is changing the global labor force",
+		"link": "https://restofworld.org/collection/global-outsourcing/"
+	},
+	{
+		"text": "Nigeria’s tech scene in the wake of #EndSARS",
+		"link": "https://restofworld.org/collection/nigerias-tech-scene-in-the-wake-of-endsars/"
 	},
 	{
 		"text": "Miss our latest newsletter? You can catch it here",
 		"link": "https://restofworld.org/newsletters/world/"
-	},
-	{
-		"text": "Tired of lockdown? Not these young Koreans.",
-		"link": "https://restofworld.org/2020/south-korea-honjok-loneliness/"
-	},
-	{
-		"text": "How a Google balloon led to love",
-		"link": "https://restofworld.org/2020/boy-meets-girl-meets-balloon/"
-	},
-	{
-		"text": "Need a loan? Don't use this app",
-		"link": "https://restofworld.org/2020/okash-microlending-public-shaming/"
-	},
-	{
-		"text": "Sign up for our new South Asia newsletter today",
-		"link": "https://restofworld.org/newsletters/south-asia/"
-	},
-	{
-		"text": "Sign up for our new biweekly South Asia newsletter today",
-		"link": "https://restofworld.org/newsletters/south-asia/"
 	},
 	{
 		"text": "Never miss a story. Sign up for our newsletter!",
@@ -34,5 +38,13 @@
 	{
 		"text": "You've got mail! Bringing you the tech stories you haven't heard.",
 		"link": "https://restofworld.org/newsletters/world/"
+	},
+	{
+		"text": "Sign up for our new South Asia newsletter today",
+		"link": "https://restofworld.org/newsletters/south-asia/"
+	},
+	{
+		"text": "Sign up for our new biweekly South Asia newsletter",
+		"link": "https://restofworld.org/newsletters/south-asia/"
 	}
 ]
