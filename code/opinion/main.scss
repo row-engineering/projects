@@ -5,8 +5,20 @@
 
 	--mast: var(--bright);
 
-	.masthead {
-		visibility: hidden;
+	&.masthead-state-1 {
+		.masthead {
+			visibility: hidden;
+		}
+	}
+	
+	&.masthead-state-2 {
+		.masthead {
+			visibility: visible;
+		}
+
+		&:not(.mast-ahoy) .masthead {
+			z-index: 20;
+		}
 	}
 
 	main {
@@ -194,7 +206,7 @@
 			font-weight: normal;
 			line-height: 1.14em;
 			margin: 0;
-			margin-right: 34px;
+			margin-right: 42px;
 
 			span {
 				font-family: $monospace;

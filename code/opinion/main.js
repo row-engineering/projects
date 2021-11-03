@@ -57,7 +57,6 @@
 			document.body.classList.remove('masthead-state-1')
 			document.body.classList.add('masthead-state-2')
 			document.body.classList.add('series-opinion')
-			document.querySelector('.masthead').style.visibility = 'visible'
 		},
 
 		editImage() {
