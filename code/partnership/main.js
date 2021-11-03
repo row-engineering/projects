@@ -2,7 +2,7 @@
 	const Partnership = {
 		config: {
 			'ucla': {
-				link: '/series/destabilization-experiment/',
+				link: '/series/the-destabilization-experiment/',
 				name: 'The Destabilization Experiment',
 				callout: 'This story is part of the Destabilization Experiment, a series produced in partnership between <em>Rest of World</em> and the UCLA Institute for Technology, Law & Policy. Check out the full series here.'
 			},
