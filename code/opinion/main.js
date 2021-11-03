@@ -1,5 +1,7 @@
 /*
 	Opinion
+
+	NOTE: The config key must match the series slug
 */
 
 (function() {
@@ -16,7 +18,12 @@
 				name: 'South Asia Newsletter',
 				callout: "This essay is part of Rest of World's South Asia newsletter. Every two weeks we go beyond the headlines to explore why this region's vibrant tech ecosystem affects the global landscape. You can sign up for the newsletter here.",
 				footerCallout: 'This is part of our new South Asia newsletter. <a href="/newsletters/south-asia/">You can subscribe here</a>.'
-			}
+			},
+			'the-destabilization-experiment': {
+				link: '/series/the-destabilization-experiment/',
+				name: 'The Destabilization Experiment',
+				callout: 'This story is part of the Destabilization Experiment, a series produced in partnership between <em>Rest of World</em> and the UCLA Institute for Technology, Law & Policy. Check out the full series here.'
+			},
 		},
 
 		init() {
