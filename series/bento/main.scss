@@ -1,0 +1,124 @@
+@import '../../symlinked-styles/production/variables';
+@import '../../symlinked-styles/production/helpers';
+
+.page.page--archive {
+	.archive-content__desc {
+		text-align: center;
+	}
+
+	.article {
+		display: block;
+		width: 100%;
+		padding: 0;
+		margin-bottom: 20px;
+		border: none;
+
+		&-link {
+			position: relative;
+		}
+
+		&-image {
+			position: relative;
+			width: 100%;
+			margin: 0;
+			border-radius: 10px 10px 0 0;
+			border: $default-border;
+			border-bottom: none;
+
+			&::after {
+				content: '';
+				display: block;
+				position: absolute;
+				bottom: 0;
+				height: 50%;
+				width: 100%;
+				background: linear-gradient(0deg, rgba(0, 0, 0, .5), $transparent);
+				z-index: 1;
+			}
+
+			.image__wrapper {
+				@include center-image(100%);
+			}
+		}
+
+		&-info {
+			// hide this until we remove it with JS
+			display: none;
+		}
+
+		.headline {
+			color: white;
+			font-size: 2.4rem;
+			position: absolute;
+			bottom: 0;
+			padding: 20px;
+			z-index: 2;
+		}
+
+		.dek:not(:empty) {
+			background-color: var(--white, white);
+			padding: 20px;
+			margin: 0;
+			border-radius: 0 0 10px 10px;
+			border: $default-border;
+			border-top: none;
+		}
+	}
+
+	@media (min-width: $tablet) {
+		main {
+			padding-bottom: 60px;
+		}
+
+		.articles {
+			$item-width: calc((100vw - 40px - 50px) / 3);	// (width - margin - grid gaps) / 3 columns
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-auto-rows: minmax(0, $item-width);	// need a set height so the active item can overflow
+			grid-gap: 25px;
+		}
+
+		.article {
+			width: 100%;
+			margin: 0;
+			transition: width 300ms $outexpo, transform 300ms $outexpo;
+
+			.dek {
+				display: none;
+				font-size: 1.4rem;
+			}
+
+			&:not(:hover) {
+				.article-image {
+					border-radius: 10px;
+					border-bottom: $default-border;
+				}
+			}
+
+			&:hover {
+				transform: scale(1.25);
+    		// width: 125%;
+				// transform: translate(-10%, -10%);
+				overflow: visible;
+				z-index: 2;
+
+				.article-image,
+				.dek {
+					box-shadow: 1px 1px 30px -5px rgba(0, 0, 0, 30%);
+				}
+
+				.dek {
+					position: relative;
+					display: block;
+				}
+			}
+		}
+	}
+
+	@media (min-width: 940px) {
+		.articles {
+			$item-width: calc((900px - 50px) / 3);	// (width - grid gaps) / 3 columns
+			grid-auto-rows: minmax(0, $item-width);
+		}
+	}
+}
