@@ -1,0 +1,140 @@
+@import '../../symlinked-styles/production/variables';
+@import '../../symlinked-styles/production/helpers';
+
+.shopping-guide {
+	#blue-sky {
+		max-width: calc(100vw - 40px);
+		margin: 0 auto;
+	}
+
+	&__filters {
+		margin-bottom: 40px;
+	}
+
+	&__filter {
+		font-size: 1.2rem;
+		display: inline-block;
+    width: auto;
+    margin: 0 10px 10px 0;
+
+		&:not(.button--subtle) {
+			color: var(--white, white);
+
+			&:hover {
+				background-color: var(--bright);
+				color: var(--white, white);
+				border: none;
+			}
+		}
+
+		&[data-val="South Asia"] 		{ --bright: #{$bright-10}; }
+		&[data-val="Asia"] 					{ --bright: #{$bright-40}; }
+		&[data-val="Africa"] 				{ --bright: #{$bright-50}; }
+		&[data-val="Latin America"] { --bright: #{$bright-60}; }
+	}
+
+	&__item {
+		margin-bottom: 30px;
+
+		&-image {
+			position: relative;
+			height: 0;
+    	padding-bottom: 75%;
+			margin-bottom: 20px;
+
+			.image__container {
+				position: absolute;
+				width: 100%;
+				height: 100%;
+			}
+
+			.image__wrapper {
+				background: white;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				padding: 20px 0;
+				border: 1px solid var(--black, black);
+			}
+
+			img {
+    		width: auto;
+				height: 100%;
+			}
+
+			&::after,
+			&::before {
+				content: '';
+				position: absolute;
+
+				[data-region="South Asia"] & 		{ background-color: $bright-10; }
+				[data-region="Asia"] & 					{ background-color: $bright-40; }
+				[data-region="Africa"] & 				{ background-color: $bright-50; }
+				[data-region="Latin America"] & { background-color: $bright-60; }
+			}
+
+			&::before {
+				width: 100%;
+				height: 5px;
+				left: 2.5px;
+				top: -5px;
+				transform: skewX(-45deg);
+			}
+
+			&::after {
+				width: 5px;
+				height: 100%;
+				top: -2.5px;
+				right: -5px;
+				transform: skewY(-45deg);
+			}
+		}
+
+		&-meta {
+			margin-bottom: 10px;
+
+			.item-country::after {
+				content: '|';
+				display: inline-block;
+				margin-left: 10px;
+				transform: translateY(-1px);
+			}
+		}
+
+		&-name {
+			font-size: 1.8rem;
+		}
+
+		&-desc {
+			margin-bottom: 10px;
+		}
+
+		&-link {
+			border-bottom: none;
+		}
+	}
+
+	@media (min-width: 600px) {
+		&__item {
+			width: calc(50% - 12.5px);
+		}
+	}
+
+	@media (min-width: $tablet) {
+		&__item {
+			width: calc(33.33% - 16.67px);
+		}
+	}
+
+	@media (min-width: $desktop) {
+		&__item {
+			width: calc(25% - 18.75px);
+		}
+	}
+
+	@media (min-width: $mw-plus) {
+		#blue-sky {
+			max-width: $maxwidth;
+		}
+	}
+}
