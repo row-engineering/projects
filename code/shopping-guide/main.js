@@ -5,11 +5,11 @@ import ajax from '../../shared/utils/ajax'
   const ShoppingGuide = {
     loadData() {
       const data = '/wp-content/projects/data/shopping-guide/index.json'
-      ajax(data, this.init.bind(this), () => this.showFallbackPage('Failed to fetch data') )
+      ajax(data, this.init.bind(this), () => console.error('Failed to fetch data') )
     },
 
     init(data) {
-      this.container = document.getElementById('blue-sky')
+      this.insertPt = document.body.querySelector('.post-container hr') || document.body.querySelector('.post-container .chapter_break')
       this.data = {
         items: [],
 				filters: {}
@@ -21,15 +21,15 @@ import ajax from '../../shared/utils/ajax'
 			this.filterBtns = document.getElementsByClassName('shopping-guide__filter')
 
 
-			if (!this.container) {
-				this.showFallbackPage('Could not find container for content')
+			if (!this.insertPt) {
+				console.error('Could not find insertion point for content')
 				return
 			}
 
 			try {
         data = JSON.parse(data)
       } catch(e) {
-        this.showFallbackPage('Failed to parse data: ' + e)
+        console.error('Failed to parse data: ' + e)
 				return
       }
 
@@ -84,7 +84,8 @@ import ajax from '../../shared/utils/ajax'
 			const filtersHTML = this.generateFiltersHTML()
 			const itemsHTML = this.generateItemsHTML()
 
-			this.container.innerHTML = filtersHTML + itemsHTML
+			this.deleteFallbackContent()
+			this.insertPt.insertAdjacentHTML('afterend', `<div class="shopping-guide__content">${filtersHTML}${itemsHTML}</div>`)
 		},
 
 		generateFiltersHTML() {
@@ -136,6 +137,14 @@ import ajax from '../../shared/utils/ajax'
 			itemsHTML += '</div>'
 
 			return itemsHTML
+		},
+
+		deleteFallbackContent() {
+			let nextSib = this.insertPt.nextElementSibling
+			while (nextSib) {
+				nextSib.parentElement.removeChild(nextSib)
+				nextSib = this.insertPt.nextElementSibling
+			}
 		},
 
 		initIsotope() {
@@ -190,12 +199,6 @@ import ajax from '../../shared/utils/ajax'
 			}
 			return selectors
 		},
-
-    showFallbackPage(errorMsg) {
-      document.getElementById('blue-sky').style.display = 'none'
-      document.querySelector('.post-container').style.display = 'block'
-			console.error(errorMsg)
-    }
   }
 
   ShoppingGuide.loadData()
