@@ -143,6 +143,8 @@
 	}
 }
 
+/* stylelint-disable declaration-no-important */
+
 // Fallback Content
 body:not(.shopping-guide) {
 	h4 {
@@ -175,3 +177,5 @@ body:not(.shopping-guide) {
 		}
 	}
 }
+
+/* stylelint-enable */
