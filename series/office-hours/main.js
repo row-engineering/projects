@@ -44,7 +44,7 @@
 			const layerMvmts = [.05, .35, .2, .45, 1, .05]
 			for (let i = 1; i <= layersCount; i++) {
 				const img = document.createElement('img')
-				const path = '/wp-content/projects/code/office-hours/assets'
+				const path = '/wp-content/projects/series/office-hours/assets'
 				const ext = i === 1 ? 'jpg' : 'png'
 				img.src = `${path}/office_hours_desktop-${i}.${ext}`
 				img.srcset = `${path}/office_hours_desktop-${i}.${ext} 2800w, ${path}/office_hours_mobile-${i}.${ext} 1200w`
@@ -136,7 +136,7 @@
 		},
 
 		handleFallbackImg() {
-			const path = '/wp-content/projects/code/office-hours/assets'
+			const path = '/wp-content/projects/series/office-hours/assets'
 			this.container.innerHTML = `
 				<img src="${path}/office_hours_mobile.jpg"
 						 srcset="${path}/office_hours_desktop.jpg 2800w, ${path}/office_hours_mobile.jpg 800w"
