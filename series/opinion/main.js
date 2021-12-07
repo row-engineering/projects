@@ -19,6 +19,12 @@
 				callout: "This essay is part of Rest of World's South Asia newsletter. Every two weeks we go beyond the headlines to explore why this region's vibrant tech ecosystem affects the global landscape. You can sign up for the newsletter here.",
 				footerCallout: 'This is part of our new South Asia newsletter. <a href="/newsletters/south-asia/">You can subscribe here</a>.'
 			},
+			'latin-america-newsletter': {
+				link: '/newsletters/latin-america/',
+				name: 'LatAm Newsletter',
+				callout: "This essay is part of Rest of World's LatAm newsletter. Every two weeks we deliver the Latin American ecosystem to your inbox: a one-stop shop for one of the world’s fastest-growing tech and startup scenes. You can sign up for the newsletter here.",
+				footerCallout: 'This is part of our new South Asia newsletter. <a href="/newsletters/latin-america/">You can subscribe here</a>.'
+			},
 			'the-destabilization-experiment': {
 				link: '/series/the-destabilization-experiment/',
 				name: 'The Destabilization Experiment',
