@@ -37,6 +37,8 @@ import ajax from '../../shared/utils/ajax'
 			this.insertMarkup()
 			this.initIsotope()
 			this.addFilterSortListeners()
+
+			this.container = document.querySelector('.shopping-guide__content')
     },
 
     tidyData(data) {
@@ -48,9 +50,9 @@ import ajax from '../../shared/utils/ajax'
 			data.forEach(item => {
         if (this.itemValid(item)) {
 					filteredItems.push(item)
-					if (regions.indexOf(item.region) < 0) regions.push(item.region)
-					if (occasions.indexOf(item.occasion) < 0) occasions.push(item.occasion)
-					if (categories.indexOf(item['item-type']) < 0) categories.push(item['item-type'])
+					this.addTags(item.region, regions)
+					this.addTags(item.occasion, occasions)
+					this.addTags(item['item-type'], categories)
 				}
       })
 
@@ -59,7 +61,7 @@ import ajax from '../../shared/utils/ajax'
 				region: regions,
 				occasion: occasions,
 				category: categories,
-				price: ['Under $25', 'Under $50']
+				price: ['Under $15', 'Over $15']
 			}
     },
 
@@ -78,14 +80,35 @@ import ajax from '../../shared/utils/ajax'
 			)
 		},
 
+		addTags(inputString, outputArray) {
+			inputString.split(',').forEach(t => {
+				t = t.trim()
+				if (outputArray.indexOf(t) < 0) {
+					outputArray.push(t)
+				}
+			})
+		},
+
 		insertMarkup() {
 			document.body.classList.add('shopping-guide')
 
 			const filtersHTML = this.generateFiltersHTML()
 			const itemsHTML = this.generateItemsHTML()
+			const gridHTML = `
+				<div class="shopping-guide__content">
+					${filtersHTML}
+					${itemsHTML}
+					<div class="shopping-guide__message">
+						<h4>
+							<span>(⊙_⊙)</span>
+							No results. Try again!
+						</h4>
+					</div>
+				</div>
+			`
 
 			this.deleteFallbackContent()
-			this.insertPt.insertAdjacentHTML('afterend', `<div class="shopping-guide__content">${filtersHTML}${itemsHTML}</div>`)
+			this.insertPt.insertAdjacentHTML('afterend', gridHTML)
 		},
 
 		generateFiltersHTML() {
@@ -106,7 +129,7 @@ import ajax from '../../shared/utils/ajax'
 		generateItemsHTML() {
 			let itemsHTML = '<div class="shopping-guide__items">'
 			this.data.items.forEach(item => {
-				const priceRange = parseFloat(item['price-usd']) < 25 ? 'Under $25' : parseFloat(item['price-usd']) < 50 ? 'Under $50' : 'Over $50'
+				const priceRange = parseFloat(item['price-usd']) < 16 ? 'Under $15' : 'Over $15'
 				itemsHTML += `
 					<div class="shopping-guide__item" data-region="${item.region}" data-occasion="${item.occasion}" data-region="${item.region}" data-category="${item['item-type']}" data-price="${priceRange}">
 						<figure class="shopping-guide__item-image image">
@@ -119,7 +142,7 @@ import ajax from '../../shared/utils/ajax'
 						<div class="shopping-guide__item-info">
 							<div class="shopping-guide__item-meta meta">
 								<span class="item-country">${item['country']}</span>
-								<span class="item-occasion">${item['occasion']}</span>
+								<span class="item-occasion">${item['occasion-detail']}</span>
 							</div>
 							<h4 class="shopping-guide__item-name">
 								${item['item-name']}
@@ -162,6 +185,8 @@ import ajax from '../../shared/utils/ajax'
 		addFilterSortListeners() {
 			const filterBtns = document.querySelectorAll('.shopping-guide__filter')
 			filterBtns.forEach(btn => btn.addEventListener('click', (e) => this.filterItems(e.currentTarget)))
+
+			this.grid.on('arrangeComplete', (filteredItems) => this.onArrange(filteredItems));
 		},
 
 		filterItems(btn) {
@@ -171,7 +196,7 @@ import ajax from '../../shared/utils/ajax'
 			const filterSelected = this.arrangement.filters[cat] && this.arrangement.filters[cat] === val
 			filterSelected ? this.deselectFilter(cat, btn) : this.selectFilter(cat, val)
 
-			this.grid.arrange({filter: `.shopping-guide__item${this.filtrationSelectors()}`})
+			this.grid.arrange({filter: this.filterCallback.bind(this)})
 		},
 
 		selectFilter(cat, val) {
@@ -188,17 +213,23 @@ import ajax from '../../shared/utils/ajax'
 			btn.classList.add('button--subtle')
 		},
 
-		filtrationSelectors() {
-			// TO DO: 'under 50' should also return 'under 25'
-			let selectors = ''
+		filterCallback(itemElem1, itemElem2) {
+			// weird issue with Isotope wherein sometimes the first arg is the item element, but sometimes it's the 2nd arg, and the first arg is 0
+			// see: https://github.com/metafizzy/isotope/issues/1542
+			const item = itemElem1 || itemElem2
+			let match = true
 			for (let filterType in this.arrangement.filters) {
 				const filterValue = this.arrangement.filters[filterType]
 				if (filterValue !== '') {
-					selectors += `[data-${filterType}="${filterValue}"]`
+					if (item.dataset[filterType].indexOf(filterValue) < 0) match = false
 				}
 			}
-			return selectors
+			return match
 		},
+
+		onArrange(filteredItems) {
+			filteredItems.length ? this.container.classList.remove('shopping-guide__content--empty') : this.container.classList.add('shopping-guide__content--empty')
+		}
   }
 
   ShoppingGuide.loadData()

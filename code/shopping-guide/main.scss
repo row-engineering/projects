@@ -1,14 +1,29 @@
 @import '../../symlinked-styles/production/variables';
 
 .shopping-guide {
+	&.mast-ahoy:not(.mast-ahoy--recirc) .masthead {
+		background: var(--body);
+
+		&-content {
+			padding-top: 20px;
+			border-bottom: $default-border;
+		}
+	}
+
 	.progress-bar,
-	.reading-header {
+	.reading-header,
+	.footer-recirc {
 		display: none;
 	}
 
 	&__content {
 		width: calc(100vw - 40px);
     max-width: 1440px;
+		min-height: 100vh;
+
+		&--empty .shopping-guide__message {
+			display: block;
+		}
 	}
 
 	&__filters {
@@ -31,14 +46,19 @@
 			}
 		}
 
-		&[data-val="South Asia"] 		{ --bright: #{$bright-10}; }
-		&[data-val="Asia"] 					{ --bright: #{$bright-40}; }
-		&[data-val="Africa"] 				{ --bright: #{$bright-50}; }
+		&[data-val="South Asia"] 		{ --bright: #{$bright-50}; }
+		&[data-val="Asia"] 					{ --bright: #{$bright-10}; }
+		&[data-val="Africa"] 				{ --bright: #{$bright-20}; }
 		&[data-val="Latin America"] { --bright: #{$bright-60}; }
 	}
 
 	&__item {
 		margin-bottom: 30px;
+
+		&[data-region="South Asia"] 		{ --bright: #{$bright-50}; }
+		&[data-region="Asia"] 					{ --bright: #{$bright-10}; }
+		&[data-region="Africa"] 				{ --bright: #{$bright-20}; }
+		&[data-region="Latin America"] 	{ --bright: #{$bright-60}; }
 
 		&-image {
 			position: relative;
@@ -70,11 +90,7 @@
 			&::before {
 				content: '';
 				position: absolute;
-
-				[data-region="South Asia"] & 		{ background-color: $bright-10; }
-				[data-region="Asia"] & 					{ background-color: $bright-40; }
-				[data-region="Africa"] & 				{ background-color: $bright-50; }
-				[data-region="Latin America"] & { background-color: $bright-60; }
+				background-color: var(--bright);
 			}
 
 			&::before {
@@ -100,6 +116,7 @@
 			.item-country::after {
 				content: '|';
 				display: inline-block;
+				color: var(--bright);
 				margin-left: 10px;
 				transform: translateY(-1px);
 			}
@@ -115,6 +132,19 @@
 
 		&-link {
 			border-bottom: none;
+		}
+	}
+
+	&__message {
+		display: none;
+
+		h4 {
+			text-align: center;
+
+			span {
+				display: block;
+				margin-bottom: 5px;
+			}
 		}
 	}
 
