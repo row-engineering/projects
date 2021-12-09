@@ -92,11 +92,11 @@ import ajax from '../../shared/utils/ajax'
 		insertMarkup() {
 			document.body.classList.add('shopping-guide')
 
-			const filtersHTML = this.generateFiltersHTML()
+			const sortHTML = this.generateSortHTML()
 			const itemsHTML = this.generateItemsHTML()
 			const gridHTML = `
 				<div class="shopping-guide__content">
-					${filtersHTML}
+					${sortHTML}
 					${itemsHTML}
 					<div class="shopping-guide__message">
 						<h4>
@@ -111,7 +111,7 @@ import ajax from '../../shared/utils/ajax'
 			this.insertPt.insertAdjacentHTML('afterend', gridHTML)
 		},
 
-		generateFiltersHTML() {
+		generateSortHTML() {
 			let filtersHTML = '<div class="shopping-guide__filters">'
 			for (let filterType in this.data.filters) {
 				const filterTerms = this.data.filters[filterType]
@@ -123,7 +123,18 @@ import ajax from '../../shared/utils/ajax'
 			}
 			filtersHTML += '</div>'
 
-			return filtersHTML
+			return `
+				<div class="shopping-guide__sort">
+					${filtersHTML}
+					<div class="shopping-guide__order">
+						<select class="meta">
+							<option value="original">Sort by</option>
+							<option value="price-asc">Price ↑</option>
+							<option value="price-desc">Price ↓</option>
+						</select>
+					</div>
+				</div>
+			`
 		},
 
 		generateItemsHTML() {
@@ -151,7 +162,7 @@ import ajax from '../../shared/utils/ajax'
 								${item['text']}
 							</p>
 							<a class="shopping-guide__item-link meta" href="${item['url']}" target="_blank">
-								${item['price-usd']} on ${item['platform']}
+								<span class="shopping-guide__item-price">${item['price-usd']}</span> on ${item['platform']}
 							</a>
 						</div>
 					</div>
@@ -177,6 +188,14 @@ import ajax from '../../shared/utils/ajax'
 					layoutMode: 'fitRows',
 					fitRows: {
 						gutter: 25
+					},
+					getSortData: {
+						price: function(itemElem) {
+							let price = itemElem.querySelector('.shopping-guide__item-price')
+							if (price) {
+								return parseInt(price.innerText)
+							}
+						}
 					}
 				})
 			}
@@ -185,6 +204,9 @@ import ajax from '../../shared/utils/ajax'
 		addFilterSortListeners() {
 			const filterBtns = document.querySelectorAll('.shopping-guide__filter')
 			filterBtns.forEach(btn => btn.addEventListener('click', (e) => this.filterItems(e.currentTarget)))
+			
+			const sortDropdown = document.querySelector('.shopping-guide__order select')
+			sortDropdown.addEventListener('change', (e) => this.orderItems(e.currentTarget))
 
 			this.grid.on('arrangeComplete', (filteredItems) => this.onArrange(filteredItems));
 		},
@@ -225,6 +247,20 @@ import ajax from '../../shared/utils/ajax'
 				}
 			}
 			return match
+		},
+
+		orderItems(dropdown) {
+			switch (dropdown.value) {
+				case 'original':
+					this.grid.arrange({sortBy: 'original-order'})
+					break;
+				case 'price-asc':
+					this.grid.arrange({sortBy: 'price', sortAscending: true})
+					break;
+				case 'price-desc':
+					this.grid.arrange({sortBy: 'price', sortAscending: false})
+					break;
+			}
 		},
 
 		onArrange(filteredItems) {

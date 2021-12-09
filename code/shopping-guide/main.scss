@@ -26,8 +26,20 @@
 		}
 	}
 
-	&__filters {
+	&__sort {
 		margin-bottom: 40px;
+	}
+
+	&__filters {
+		margin-bottom: 20px;
+	}
+
+	&__order {
+		select {
+			padding: 5px;
+			width: 110px;
+			height: 35px;
+		}
 	}
 
 	&__filter {
@@ -161,6 +173,15 @@
 	}
 
 	@media (min-width: $desktop) {
+		&__sort {
+			display: flex;
+		}
+
+		&__filters {
+			margin-right: 40px;
+			margin-bottom: 0;
+		}
+
 		&__item {
 			width: calc(25% - 18.75px);
 		}
