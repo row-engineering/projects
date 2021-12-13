@@ -115,11 +115,18 @@ import ajax from '../../shared/utils/ajax'
 			let filtersHTML = '<div class="shopping-guide__filters">'
 			for (let filterType in this.data.filters) {
 				const filterTerms = this.data.filters[filterType]
-				filtersHTML += '<span>'
+				let filterHTML = ''
 				filterTerms.forEach(term => {
-					filtersHTML += `<button type="button" class="shopping-guide__filter button button--subtle" data-key="${filterType}" data-val="${term}">${term}</button>`
+					filterHTML += `<button type="button" class="shopping-guide__filter button button--subtle" data-key="${filterType}" data-val="${term}">${term}</button>`
 				})
-				filtersHTML += '</span>'
+				filtersHTML += `
+					<div class="shopping-guide__filters-group">
+						<div class="shopping-guide__filters-header">${r.capitalizeWord(filterType)}</div>
+						<div class="shopping-guide__filters-terms">
+							${filterHTML}
+						</div>
+					</div>
+				`
 			}
 			filtersHTML += '</div>'
 
