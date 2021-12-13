@@ -12,9 +12,17 @@
 	}
 
 	.progress-bar,
-	.reading-header,
-	.footer-recirc {
+	.reading-header {
 		display: none;
+	}
+
+	.footer-recirc {
+		padding: 0;
+
+		> .footer-recirc__header,
+		> .footer-recirc__stories {
+			display: none;
+		}
 	}
 
 	&__content {
