@@ -121,7 +121,7 @@ import ajax from '../../shared/utils/ajax'
 				})
 				filtersHTML += `
 					<div class="shopping-guide__filters-group">
-						<div class="shopping-guide__filters-header">${r.capitalizeWord(filterType)}</div>
+						<div class="shopping-guide__filters-header meta">${r.capitalizeWord(filterType)}:</div>
 						<div class="shopping-guide__filters-terms">
 							${filterHTML}
 						</div>
@@ -134,11 +134,15 @@ import ajax from '../../shared/utils/ajax'
 				<div class="shopping-guide__sort">
 					${filtersHTML}
 					<div class="shopping-guide__order">
-						<select class="meta">
-							<option value="original">Sort by</option>
-							<option value="price-asc">Price ↑</option>
-							<option value="price-desc">Price ↓</option>
-						</select>
+						<span class="shopping-guide__order-wrapper">
+							<select class="meta">
+								<option value="" selected disabled>SORT BY</option>
+								<option value="original">Default</option>
+								<option value="price-asc">Price ↑</option>
+								<option value="price-desc">Price ↓</option>
+							</select>
+							<svg><use xlink:href='#chevron'></use></svg>
+						</span>
 					</div>
 				</div>
 			`
@@ -158,9 +162,8 @@ import ajax from '../../shared/utils/ajax'
 							</div>
 						</figure>
 						<div class="shopping-guide__item-info">
-							<div class="shopping-guide__item-meta meta">
-								<span class="item-country">${item['country']}</span>
-								<span class="item-occasion">${item['occasion-detail']}</span>
+							<div class="shopping-guide__item-country meta">
+								${item['country']}
 							</div>
 							<h4 class="shopping-guide__item-name">
 								${item['item-name']}
