@@ -171,7 +171,7 @@ import ajax from '../../shared/utils/ajax'
 								${item['text']}
 							</p>
 							<a class="shopping-guide__item-link meta" href="${item['url']}" target="_blank">
-								<span class="shopping-guide__item-price">US$${item['price-usd']}</span> on ${item['platform']}
+								US$<span class="shopping-guide__item-price">${item['price-usd']}</span> on ${item['platform']}
 							</a>
 						</div>
 					</div>
