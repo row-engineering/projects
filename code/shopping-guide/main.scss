@@ -180,10 +180,6 @@
 		&-link {
 			border-bottom: none;
 		}
-
-		&-price::before {
-			content: '$';
-		}
 	}
 
 	&__message {
