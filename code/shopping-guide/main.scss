@@ -71,27 +71,23 @@
 	&__filters {
 		margin-bottom: 20px;
 
-		&-header {
-			display: none;
+		&-group,
+		&-terms {
+			display: inline;
 		}
 
 		&-terms {
 			@include hide-scrollbar;
-			width: 100vw;
-			margin: 0 -20px;
-			padding-left: 20px;
-			display: flex;
-			flex-wrap: nowrap;
-			overflow-x: scroll;
 		}
 	}
 
-	&__filter {
+	&__filter.button {
 		display: inline-block;
+		background: var(--white, white);
 		font-size: 1.2rem;
 		white-space: nowrap;
     width: auto;
-    margin: 0 10px 15px 0;
+    margin: 0 10px 10px 0;
 
 		&:not(.button--subtle) {
 			color: var(--white, white);
@@ -103,10 +99,10 @@
 			}
 		}
 
-		&[data-val="South Asia"] 		{ --bright: #{$bright-50}; }
-		&[data-val="Asia"] 					{ --bright: #{$bright-10}; }
-		&[data-val="Africa"] 				{ --bright: #{$bright-20}; }
-		&[data-val="Latin America"] { --bright: #{$bright-60}; }
+		&[data-key="region"] 		{ --bright: #{$bright-60}; }
+		&[data-key="occasion"] 	{ --bright: #{$bright-50}; }
+		&[data-key="category"] 	{ --bright: #{$bright-20}; }
+		&[data-key="price"] 		{ --bright: #{$bright-10}; }
 
 		&[data-key="occasion"],
 		&[data-key="category"] {
@@ -116,11 +112,6 @@
 
 	&__item {
 		margin-bottom: 30px;
-
-		&[data-region="South Asia"] 		{ --bright: #{$bright-50}; }
-		&[data-region="Asia"] 					{ --bright: #{$bright-10}; }
-		&[data-region="Africa"] 				{ --bright: #{$bright-20}; }
-		&[data-region="Latin America"] 	{ --bright: #{$bright-60}; }
 
 		&-image {
 			position: relative;
@@ -215,27 +206,7 @@
 	}
 
 	@media (min-width: $tablet) {
-		&__filters {
-			&-group {
-				display: block;
-			}
-
-			&-header {
-				display: inline-block;
-				margin-right: 10px;
-			}
-
-			&-terms {
-				display: inline;
-				width: auto;
-				margin: 0;
-    		padding-left: 0;
-			}
-		}
-
-		&__filter {
-			margin-bottom: 10px;
-
+		&__filter.button {
 			&[data-key="occasion"],
 			&[data-key="category"] {
 				display: inline-block;
@@ -277,22 +248,14 @@
 	/* DARK MODE */
 	&.dark-mode {
 		.shopping-guide__filter {
-			&[data-val="South Asia"] 		{ --bright: #{$accent-50}; }
-			&[data-val="Asia"] 					{ --bright: #{$accent-10}; }
-			&[data-val="Africa"] 				{ --bright: #{$accent-20}; }
-			&[data-val="Latin America"] { --bright: #{$accent-60}; }
+			&[data-key="region"] 		{ --bright: #{$accent-60}; }
+			&[data-key="occasion"] 	{ --bright: #{$accent-50}; }
+			&[data-key="category"] 	{ --bright: #{$accent-20}; }
+			&[data-key="price"] 		{ --bright: #{$accent-10}; }
 		}
-		
+
 		.shopping-guide__order select {
 			background: var(--pumice, #{$pumice});
-
-		}
-		
-		.shopping-guide__item {
-			&[data-region="South Asia"] 		{ --bright: #{$accent-50}; }
-			&[data-region="Asia"] 					{ --bright: #{$accent-10}; }
-			&[data-region="Africa"] 				{ --bright: #{$accent-20}; }
-			&[data-region="Latin America"] 	{ --bright: #{$accent-60}; }
 		}
 	}
 }

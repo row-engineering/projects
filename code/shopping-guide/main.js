@@ -121,7 +121,6 @@ import ajax from '../../shared/utils/ajax'
 				})
 				filtersHTML += `
 					<div class="shopping-guide__filters-group">
-						<div class="shopping-guide__filters-header meta">${r.capitalizeWord(filterType)}:</div>
 						<div class="shopping-guide__filters-terms">
 							${filterHTML}
 						</div>
