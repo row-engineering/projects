@@ -11,48 +11,89 @@
 
 	.main {
 		padding-top: 0;
-		margin-top: 0;
+		margin-top: calc(var(--header-height-2) + 75px);
 	}
 
-	.archive-header {
-		height: auto;
+	.archive {
+		&-header {
+			height: auto;
+			width: calc(100vw + 60px);
+			margin: 0 -30px;
 
-		&__figure::before {
-			background: linear-gradient(rgba(0, 0, 0, 0.7), $transparent 10%, $transparent 80%, black);
+			&__container {
+				position: absolute;
+				top: -25px;
+			}
+
+			&__figure {
+				position: relative;
+				height: 0;
+				padding-bottom: 56.25%;
+
+				&::before {
+					content: '';
+					display: block;
+					position: absolute;
+					width: 100%;
+					height: 100%;
+					z-index: 1;
+					background: linear-gradient(rgba(0, 0, 0, 0.7), $transparent 10%, $transparent 80%, black);
+				}
+			}
+
+			#featured-video-player {
+				position: absolute;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+
+				iframe {
+					width: 100%;
+					height: 100%
+				}
+			}
+
+			.section {
+				text-align: center;
+				margin: 0;
+
+				span {
+					background: white;
+					color: var(--white, white);
+					padding: 0.6em 1em 0.4em;
+				}
+			}
+
+			&__title {
+				display: none;
+			}
 		}
 
-		#featured-video-player {
-			position: absolute;
-			top: 0;
-			left: 0;
-			width: 100%;
-			height: 100%;
+		&-content {
+			margin-top: 25px;
 
-			iframe {
-				width: 100%;
-				height: 100%
+			p {
+				font-size: 1.8rem;
 			}
 		}
 	}
 
 	@media (min-width: $tablet) {
+		.main {
+			margin-top: 0;
+		}
+
 		.archive {
 			&-header {
+				width: 100vw;
+				margin: 0;
+
 				&__container {
+					position: relative;
+					top: initial;
 					grid-row: 1;
 					margin-top: calc(var(--header-height-2) + 30px);
-
-					.section {
-						text-align: center;
-
-						a {
-							background: white;
-						}
-					}
-				}
-
-				&__title {
-					display: none;
 				}
 
 				&__notch {
@@ -60,11 +101,19 @@
 				}
 			}
 
-			&-content__desc {
-				margin-top: -100px;
+			&-content {
+				margin-top: 0;
 
-				p:first-child {
-					padding-top: 0;
+				&__desc {
+					margin-top: -100px;
+
+					p {
+						font-size: 2rem;
+
+						&:first-child {
+							padding-top: 0;
+						}
+					}
 				}
 			}
 		}
