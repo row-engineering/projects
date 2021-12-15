@@ -1,6 +1,12 @@
 @import '../../symlinked-styles/production/variables';
 @import '../../symlinked-styles/production/helpers';
 
+.progress-bar,
+.reading-header,
+.post-header__text__dek {
+	display: none;
+}
+
 .shopping-guide {
 	&.mast-ahoy:not(.mast-ahoy--recirc) .masthead {
 		background: var(--body);
@@ -9,11 +15,6 @@
 			padding-top: 20px;
 			border-bottom: $default-border;
 		}
-	}
-
-	.progress-bar,
-	.reading-header {
-		display: none;
 	}
 
 	.footer-recirc {
