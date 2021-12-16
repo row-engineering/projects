@@ -185,7 +185,7 @@ import ajax from '../../shared/utils/ajax'
 
 		deleteFallbackContent() {
 			let nextSib = this.insertPt.nextElementSibling
-			while (nextSib) {
+			while (nextSib && (!nextSib.classList.contains('chapter_break') && nextSib.tagName.toUpperCase() !== 'HR')) {
 				nextSib.parentElement.removeChild(nextSib)
 				nextSib = this.insertPt.nextElementSibling
 			}
