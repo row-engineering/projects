@@ -6,6 +6,7 @@ window.addEventListener('DOMContentLoaded', function() {
 
 			this.switchRubric()
 			this.insertFeaturedVideo()
+			this.insertMediaCredit()
 		},
 
 		switchRubric() {
@@ -43,6 +44,18 @@ window.addEventListener('DOMContentLoaded', function() {
 			`
 
 			headerImg.insertAdjacentHTML('afterend', ftVideoHTML)
+		},
+
+		insertMediaCredit() {
+			if (window.eoy && eoy.mediaCredit && eoy.mediaCredit.text) {
+				const mediaCaption = document.querySelector('.archive-header__figure figcaption')
+				if (mediaCaption) {
+					let creditText = eoy.mediaCredit.text
+					creditText = eoy.mediaCredit.url ? `<a href="${eoy.mediaCredit.url}" target="_blank">${creditText}</a>` : creditText
+					creditText = `<span class="figcaption__credit" itemprop="copyrightHolder">${creditText}</span>`
+					mediaCaption.innerHTML = creditText
+				}
+			}
 		}
 	}
 
