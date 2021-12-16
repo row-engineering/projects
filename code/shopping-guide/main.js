@@ -150,9 +150,10 @@ import ajax from '../../shared/utils/ajax'
 		generateItemsHTML() {
 			let itemsHTML = '<div class="shopping-guide__items">'
 			this.data.items.forEach(item => {
+				const occasion = item['occasion-detail'] ? item['occasion-detail'] : item.occasion
 				const priceRange = parseFloat(item['price-usd']) < 16 ? 'Under $15' : 'Over $15'
 				itemsHTML += `
-					<div class="shopping-guide__item" data-region="${item.region}" data-occasion="${item.occasion}" data-region="${item.region}" data-category="${item['item-type']}" data-price="${priceRange}">
+					<div class="shopping-guide__item" data-region="${item.region}" data-occasion="${occasion}" data-region="${item.region}" data-category="${item['item-type']}" data-price="${priceRange}">
 						<figure class="shopping-guide__item-image image">
 							<div class="image__container">
 								<div class="image__wrapper">
