@@ -1,12 +1,20 @@
-window.addEventListener('DOMContentLoaded', function() {
+(function() {
 	const EOYRoundup = {
 		init() {
 			document.body.classList.add('eoy-roundup')
 			document.body.classList.add('dark-mode')
 
 			this.switchRubric()
-			this.insertFeaturedVideo()
-			this.insertMediaCredit()
+
+			if (document.readyState !== 'loading') {
+				this.insertFeaturedVideo()
+				this.insertMediaCredit()
+			} else {
+				window.addEventListener('DOMContentLoaded', () => {
+					this.insertFeaturedVideo()
+					this.insertMediaCredit()
+				})
+			}
 		},
 
 		switchRubric() {
@@ -60,4 +68,4 @@ window.addEventListener('DOMContentLoaded', function() {
 	}
 
 	EOYRoundup.init()
-})
+}())
