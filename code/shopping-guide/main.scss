@@ -17,6 +17,23 @@
 		}
 	}
 
+	hr,
+	span.chapter_break {
+		width: auto;
+
+		&::before {
+			content: '';
+			display: block;
+			width: 100%;
+			height: 2px;
+			background: var(--bright);
+		}
+
+		svg {
+			display: none;
+		}
+	}
+
 	.footer-recirc {
 		padding: 0;
 		border: none;
