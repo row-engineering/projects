@@ -19,6 +19,7 @@
 
 	.footer-recirc {
 		padding: 0;
+		border: none;
 
 		> .footer-recirc__header,
 		> .footer-recirc__stories {
@@ -30,9 +31,14 @@
 		width: calc(100vw - 40px);
     max-width: 1440px;
 		min-height: 100vh;
+		margin-bottom: 40px;
 
 		&--empty .shopping-guide__message {
 			display: block;
+		}
+
+		+ span.chapter_break {
+			display: none;
 		}
 	}
 
@@ -203,6 +209,20 @@
 		}
 	}
 
+	&__purchase-note {
+		color: var(--ash, $ash);
+		font-family: $monospace;
+		font-size: 1.2rem;
+
+		em {
+			font-style: normal;
+		}
+
+		> .endmark__background:last-child {
+			display: none;
+		}
+	}
+
 	@media (min-width: 600px) {
 		&__item {
 			width: calc(50% - 12.5px);
@@ -210,6 +230,10 @@
 	}
 
 	@media (min-width: $tablet) {
+		&__content {
+			margin-bottom: 50px;
+		}
+
 		&__filters {
 			&-group,
 			&-terms {
