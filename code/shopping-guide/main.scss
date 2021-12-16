@@ -72,13 +72,17 @@
 	&__filters {
 		margin-bottom: 20px;
 
-		&-group,
-		&-terms {
-			display: inline;
+		&-group {
+			display: block;
 		}
 
 		&-terms {
 			@include hide-scrollbar;
+			width: 100vw;
+			margin: 0 -20px;
+			padding-left: 20px;
+    	white-space: nowrap;
+			overflow-x: scroll;
 		}
 	}
 
@@ -87,7 +91,7 @@
 		font-size: 1.2rem;
 		white-space: nowrap;
     width: auto;
-    margin: 0 10px 10px 0;
+    margin: 0 10px 15px 0;
 
 		&.button--subtle {
 			background: var(--white, white);
@@ -206,7 +210,23 @@
 	}
 
 	@media (min-width: $tablet) {
+		&__filters {
+			&-group,
+			&-terms {
+				display: inline;
+			}
+
+			&-terms {
+				width: auto;
+				margin: 0;
+				padding: 0;
+				white-space: initial;
+			}
+		}
+
 		&__filter.button {
+			margin-bottom: 10px;
+
 			&[data-key="occasion"],
 			&[data-key="category"] {
 				display: inline-block;
