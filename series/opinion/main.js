@@ -23,7 +23,7 @@
 				link: '/newsletters/latin-america/',
 				name: 'LatAm Newsletter',
 				callout: "This essay is part of Rest of World's LatAm newsletter. Every two weeks we deliver the Latin American ecosystem to your inbox: a one-stop shop for one of the world’s fastest-growing tech and startup scenes. You can sign up for the newsletter here.",
-				footerCallout: 'This is part of our new South Asia newsletter. <a href="/newsletters/latin-america/">You can subscribe here</a>.'
+				footerCallout: 'This is part of our new Latin America newsletter. <a href="/newsletters/latin-america/">You can subscribe here</a>.'
 			},
 			'the-destabilization-experiment': {
 				link: '/series/the-destabilization-experiment/',
