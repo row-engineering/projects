@@ -7,10 +7,12 @@
 			this.switchRubric()
 
 			if (document.readyState !== 'loading') {
+				this.setFallbackImg()
 				this.insertFeaturedVideo()
 				this.insertMediaCredit()
 			} else {
 				window.addEventListener('DOMContentLoaded', () => {
+					this.setFallbackImg()
 					this.insertFeaturedVideo()
 					this.insertMediaCredit()
 				})
@@ -24,8 +26,25 @@
 			}
 		},
 
+		setFallbackImg() {
+			if (window.eoy && eoy.mobileFallbackImg) {
+				const ftImgTag = document.querySelector('.archive-header__figure picture')
+				if (ftImgTag) {
+					ftImgTag.insertAdjacentHTML('afterbegin', `<source media="(orientation: portrait)" srcset="${eoy.mobileFallbackImg} 1x">`)
+				}
+			}
+			const img = document.querySelector('.archive-header__figure img')
+			img.style.display = 'block'
+		},
+
 		insertFeaturedVideo() {
 			if (!window.eoy || !eoy.videoId) {
+				console.warn('Featured video: Skipping because no video ID')
+				return
+			}
+
+			const videoID = this.getVideoID()
+			if (!videoID) {
 				console.warn('Featured video: Skipping because no video ID')
 				return
 			}
@@ -44,7 +63,7 @@
 				return
 			}
 
-			const iframeSrc = `https://player.vimeo.com/video/${eoy.videoId}?autoplay=1&loop=1&autopause=0&background=1`
+			const iframeSrc = `https://player.vimeo.com/video/${videoID}?autoplay=1&loop=1&autopause=0&background=1`
 			const ftVideoHTML = `
 				<div id="featured-video-player">
 					<iframe src="${iframeSrc}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen>
@@ -52,6 +71,20 @@
 			`
 
 			headerImg.insertAdjacentHTML('afterend', ftVideoHTML)
+		},
+
+		getVideoID() {
+			let videoID
+			if (typeof eoy.videoId === 'number') {
+				videoID = eoy.videoId
+			} else if (typeof eoy.videoId === 'object') {
+				if (eoy.videoId.mobile && typeof eoy.videoId.mobile === 'number' && r.isMobile()) {
+					videoID = eoy.videoId.mobile
+				} else if (eoy.videoId.desktop && typeof eoy.videoId.desktop === 'number' && !r.isMobile()) {
+					videoID = eoy.videoId.desktop
+				}
+			}
+			return videoID
 		},
 
 		insertMediaCredit() {

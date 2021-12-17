@@ -11,8 +11,7 @@
 
 	.main {
 		padding-top: 0;
-		margin-top: calc(var(--header-height-2) + 75px);
-		overflow-x: hidden;
+		margin-top: 0;
 	}
 
 	.footer {
@@ -42,18 +41,16 @@
 	.archive {
 		&-header {
 			height: auto;
-			width: calc(100vw + 60px);
-			margin: 0 -30px;
 
 			&__container {
 				position: absolute;
-				top: -25px;
+				top: calc(var(--header-height-2) + 25px);
 			}
 
 			&__figure {
 				position: relative;
 				height: 0;
-				padding-bottom: 56.25%;
+				padding-bottom: 177.78%;
 
 				&::before {
 					content: '';
@@ -65,11 +62,16 @@
 					background: linear-gradient(rgba(0, 0, 0, 0.7), $transparent 10%, $transparent 80%, black);
 				}
 
+				img {
+					display: none;
+					position: absolute;
+				}
+
 				figcaption {
 					color: var(--ash);
 					position: absolute;
 					bottom: 0;
-					right: 50px;
+					right: 20px;
 					transform: translateY(100%);
 					z-index: 1;
 				}
@@ -105,27 +107,27 @@
 		}
 
 		&-content {
-			margin-top: 25px;
+			position: relative;
 
-			p {
-				font-size: 1.8rem;
+			&__desc {
+				margin-top: -40vw;
+
+				p {
+					font-size: 1.8rem;
+				}
 			}
 		}
 	}
 
 	@media (min-width: $tablet) {
-		.main {
-			margin-top: 0;
-		}
-
 		.archive {
 			&-header {
-				width: 100vw;
-				margin: 0;
+				&__figure {
+					padding-bottom: 56.25%;
 
-				&__figure figcaption {
-					right: 20px;
-					max-width: calc(50vw - 360px - 40px);
+					figcaption {
+						max-width: calc(50vw - 360px - 40px);
+					}
 				}
 
 				&__container {
@@ -141,8 +143,6 @@
 			}
 
 			&-content {
-				margin-top: 0;
-
 				&__desc {
 					margin-top: -100px;
 
