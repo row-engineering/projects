@@ -56,10 +56,12 @@
 					content: '';
 					display: block;
 					position: absolute;
+					top: 0;
+					left: 0;
 					width: 100%;
-					height: 100%;
+					height: 177.78vw;
 					z-index: 1;
-					background: linear-gradient(rgba(0, 0, 0, 0.7), $transparent 10%, $transparent 80%, black);
+					background: linear-gradient(rgba(0, 0, 0, 0.7), $transparent-black 10%, $transparent-black 80%, black);
 				}
 
 				img {
@@ -116,6 +118,12 @@
 					font-size: 1.8rem;
 				}
 			}
+
+			.header-credit {
+				font-family: $monospace;
+				font-size: 1.2rem;
+				margin-top: 30px;
+			}
 		}
 	}
 
@@ -124,6 +132,10 @@
 			&-header {
 				&__figure {
 					padding-bottom: 56.25%;
+
+					&::before {
+						height: 56.25vw;
+					}
 
 					figcaption {
 						max-width: calc(50vw - 360px - 40px);
@@ -153,6 +165,11 @@
 							padding-top: 0;
 						}
 					}
+				}
+
+				.header-credit {
+					margin-top: 0;
+					margin-bottom: 40px;
 				}
 			}
 		}

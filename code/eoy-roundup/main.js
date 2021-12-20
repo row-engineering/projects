@@ -89,12 +89,12 @@
 
 		insertMediaCredit() {
 			if (window.eoy && eoy.mediaCredit && eoy.mediaCredit.text) {
-				const mediaCaption = document.querySelector('.archive-header__figure figcaption')
-				if (mediaCaption) {
+				const shareTools = document.querySelector('.archive-content__share')
+				if (shareTools) {
 					let creditText = eoy.mediaCredit.text
 					creditText = eoy.mediaCredit.url ? `<a href="${eoy.mediaCredit.url}" target="_blank">${creditText}</a>` : creditText
-					creditText = `<span class="figcaption__credit" itemprop="copyrightHolder">${creditText}</span>`
-					mediaCaption.innerHTML = creditText
+					creditText = `<div class="header-credit">Animation by <span itemprop="copyrightHolder">${creditText}</span></div>`
+					shareTools.insertAdjacentHTML('afterend', creditText)
 				}
 			}
 		}
