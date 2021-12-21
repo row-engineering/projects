@@ -308,10 +308,10 @@
 	/* DARK MODE */
 	&.dark-mode {
 		.shopping-guide__filter {
-			&[data-key="region"] 		{ --bright: #{$accent-60}; }
-			&[data-key="occasion"] 	{ --bright: #{$accent-50}; }
-			&[data-key="category"] 	{ --bright: #{$accent-20}; }
-			&[data-key="price"] 		{ --bright: #{$accent-10}; }
+			&,
+			&:hover {
+				color: white;
+			}
 		}
 
 		.shopping-guide__order select {
