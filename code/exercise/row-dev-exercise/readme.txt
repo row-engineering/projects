@@ -1,6 +1,6 @@
 # Coding Exercise: Weather v0.1.3
 
-Hello. This is a coding exercise for Rest of World (https://restofworlrd.org). 
+Hello. This is a coding exercise for Rest of World (https://restofworld.org). 
 
 We use it to help evaluate candidates and as the discussion point for a technical interview.
 
