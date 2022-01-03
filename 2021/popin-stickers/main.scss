@@ -1,0 +1,64 @@
+/* stylelint-disable declaration-no-important */
+
+@import '../../symlinked-styles/production/variables';
+
+.image--float > div {
+  max-width: 200px !important;
+  min-width: 0 !important;
+  transform: scale(0);
+}
+
+.image--float.popin > div {
+  animation: popin 1s ease-in;
+  transform: scale(1);
+}
+
+.image--float.float--left,
+.image--float.float--right {
+  .image__container {
+		float: none;
+		margin: 0;
+	}
+}
+
+.image--float.float--right {
+  float: right;
+  margin: 10px 20px 20px;
+}
+
+.image--float.float--left {
+  float: left;
+  margin: 10px 20px 20px;
+}
+
+@media (min-width: $fullwell) {
+  .image--float .image__container {
+    width: 200px !important;
+  }
+}
+
+@media (min-width: $xlarge) {
+	.image--float.float--left {
+		margin-right: calc((50vw - #{$content-half-width} - 200px) / 2);
+  }
+
+	.image--float.float--right {
+		margin-right: calc((50vw - #{$content-half-width} - 200px) / 2);
+	}
+}
+
+@media (min-width: $maxwidth) {
+  .image--float.float--right {
+    margin-right: 110px;
+  }
+}
+
+@keyframes popin {
+  0% { transform: scale(0); }
+  30% { transform: scale(.7); }
+  50% { transform: scale(1); }
+  70% { transform: scale(.75); }
+  100% { transform: scale(1); }
+}
+
+/* stylelint-enable */
