@@ -39,11 +39,11 @@
 
 @media (min-width: $xlarge) {
 	.image--float.float--left {
-		margin-right: calc((50vw - #{$content-half-width} - 200px) / 2);
+		margin-right: calc((50vw - #{$half-content-width} - 200px) / 2);
   }
 
 	.image--float.float--right {
-		margin-right: calc((50vw - #{$content-half-width} - 200px) / 2);
+		margin-right: calc((50vw - #{$half-content-width} - 200px) / 2);
 	}
 }
 
