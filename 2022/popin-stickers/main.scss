@@ -1,45 +1,128 @@
-/* stylelint-disable declaration-no-important */
-
 @import '../../symlinked-styles/production/variables';
 
-.image--float > div {
-  max-width: 200px !important;
-  min-width: 0 !important;
+// give reading header a background for the left-aligned stickers to scroll under
+.reading-header {
+  &::before {
+    content: '';
+    display: block;
+    position: absolute;
+    top: -100px;
+    left: -20px;
+    background: linear-gradient(180deg, var(--body) 50%, $transparent-white);
+    height: calc(100% + 120px);
+    width: calc(50vw - 300px);
+    min-width: calc(100% + 50px);
+    max-width: 420px;
+    z-index: -1;
+  }
+}
+
+// set animation on all stickers
+.image--float .image__container {
+  max-width: 200px;
+  min-width: 0;
   transform: scale(0);
 }
 
-.image--float.popin > div {
-  animation: popin 1s ease-in;
-  transform: scale(1);
+.image--float.popin {
+  .image__container {
+    animation-name: popin;
+    animation-timing-function: ease-in;
+    transform: scale(1);
+  }
+
+  // vary animation lengths
+  @for $i from 1 through 20 {
+    &:nth-of-type(#{$i}) {
+      .image__container {
+        $transition-length: (random(5) + 6) / 10; // random number b/w .7 & 1.1
+        animation-duration: #{$transition-length}s;
+      }
+    }
+  }
 }
 
+// center-align left- & right-floating stickers on mobile
 .image--float.float--left,
 .image--float.float--right {
+  margin: 0 auto 20px;
+
   .image__container {
 		float: none;
-		margin: 0;
+		margin: 0 auto;
 	}
+
+  // vary rotation angles
+  @for $i from 1 through 20 {
+    &:nth-of-type(#{$i}) {
+      $angle: (random(41) - 21); // random number b/w -20 & 20
+      transform: rotate(#{$angle}deg);
+    }
+  }
 }
 
-.image--float.float--right {
-  float: right;
-  margin: 10px 20px 20px;
+// center-floated stickers are grouped together
+.popin__group {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  .image--float.float--center {
+    margin: 0 10px;
+
+    .image__container {
+      width: calc((100vw - 120px) / 2);
+    }
+
+    &.popin--first,
+    &.popin--last {
+      .image__container {
+        width: calc((100vw - 120px) / 4); // 40px page margin + 40px center sticker margin + 40px extra
+      }
+    }
+
+    &.popin--first {
+      transform: translateY(-30px) rotate(-13deg);
+    }
+
+    &.popin--last {
+      transform: translateY(-70px) rotate(19deg);
+    }
+  }
 }
 
-.image--float.float--left {
-  float: left;
-  margin: 10px 20px 20px;
+@media (min-width: 500px) {
+  .popin__group {
+    .image--float.float--center {
+      .image__container {
+        width: 200px;
+      }
+
+      &.popin--first,
+      &.popin--last {
+        .image__container {
+          width: 100px;
+        }
+      }
+    }
+  }
 }
 
-@media (min-width: $fullwell) {
-  .image--float .image__container {
-    width: 200px !important;
+@media (min-width: $desktop) {
+  .image--float.float--right {
+    float: right;
+    margin: 10px 20px 20px;
+  }
+
+  .image--float.float--left {
+    float: left;
+    margin: 10px 20px 20px;
   }
 }
 
 @media (min-width: $xlarge) {
 	.image--float.float--left {
-		margin-right: calc((50vw - #{$half-content-width} - 200px) / 2);
+		margin-left: calc((50vw - #{$half-content-width} - 200px) / 2);
   }
 
 	.image--float.float--right {
@@ -48,6 +131,10 @@
 }
 
 @media (min-width: $maxwidth) {
+  .image--float.float--left {
+    margin-left: 110px;
+  }
+
   .image--float.float--right {
     margin-right: 110px;
   }
@@ -60,5 +147,3 @@
   70% { transform: scale(.75); }
   100% { transform: scale(1); }
 }
-
-/* stylelint-enable */
