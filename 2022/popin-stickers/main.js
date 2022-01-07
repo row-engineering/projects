@@ -49,9 +49,9 @@
             observer.unobserve(el)
           }
         })
-        }
-        const observer = new IntersectionObserver((entries) => popin(entries), { threshold: 1, rootMargin: '0px 50%' })
-        this.stickers.forEach((s) => observer.observe(s))
+      }
+      const observer = new IntersectionObserver((entries) => popin(entries), { threshold: 1, rootMargin: '0px 50%' })
+      this.stickers.forEach((s) => observer.observe(s))
     }
   }
 

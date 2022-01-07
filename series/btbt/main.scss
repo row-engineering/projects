@@ -60,3 +60,23 @@
 		.article--classic &-subheader__meta { max-width: 500px; }
 	}
 }
+
+/* 3 Minutes With */
+.btbt--3-minutes-with {
+	.post {
+		&-subheader__byline,
+		&-footer__authors {
+			display: none;
+		}
+
+		&-subheader__meta {
+			padding-top: 15px;
+		}
+
+		@media (min-width: $tablet) {
+			&-subheader__meta {
+				padding-top: 30px;
+			}
+		}
+	}
+}

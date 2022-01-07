@@ -1,22 +1,33 @@
 (function() {
 	const BTBT = {
-		init: function() {
+		init() {
 			this.img = this.getImg()
-
 			if (!this.img) return
 
-			this.srcset = this.getImgSrcset()
-
+			this.getSeries()
+			this.getImgSrcset()
 			this.amendImage()
 			this.amendReadingHeader()
 		},
 
-		getImg: function() {
+		getSeries() {
+			let series
+			const seriesLink = document.querySelector('.post-header__text__section a')
+			if (seriesLink) {
+				const seriesSlug = seriesLink.href.match(/\/series\/([\w-]+)\/?$/)
+				series = seriesSlug ? seriesSlug[1] : false
+			}
+			if (series) {
+				document.body.classList.add(`btbt--${series}`)
+			}
+		},
+
+		getImg() {
 			const img = document.querySelector('.post-header__image img') || false
 			return img
 		},
 
-		getImgSrcset: function() {
+		getImgSrcset() {
 			const loaded = !!this.img.srcset
 			const srcset = loaded ? this.img.srcset : this.img.dataset.srcset
 			const imgUrl = srcset.match(/(\/[\w\d\/-]*)-[\d]{1,4}x[\d]{1,4}[-\d]*\.(jpg|jpeg|png)\s[\d]+w/)
@@ -33,10 +44,10 @@
 				`
 			}
 
-			return newSrcset
+			this.srcset = newSrcset
 		},
 
-		amendImage: function(){
+		amendImage(){
 			const imgContainer = document.querySelector('.post-header__image')
 			const loaded = !!this.img.srcset
 			if (loaded) {
@@ -48,7 +59,7 @@
 			imgContainer.style.display = 'block'
 		},
 
-		amendReadingHeader: function(){
+		amendReadingHeader(){
 			const readingHeader = document.querySelector('div.reading-header h2') || false
 			if (readingHeader) {
 
@@ -67,7 +78,7 @@
 			}
 		},
 
-		addImage: function(el, imgUrl) {
+		addImage(el, imgUrl) {
 			const div = document.createElement( 'div' )
 			div.id = 'btbt-image'
 			div.className = 'btbt-image'
