@@ -5,6 +5,7 @@
 
 			if (!this.container) return
 
+			this.container.style.alignItems = 'flex-start'
 			this.parallax()
 		},
 
@@ -26,9 +27,9 @@
 
 		addParallaxLayers() {
 			// add layers
-			const layersCount = 5
-			const layerNames = ['background', 'man', 'keys-1', 'keys-2', 'keys-3']
-			const layerMvmts = [.05, .1, .35, .45, .75]
+			const layersCount = 4
+			const layerNames = ['background', 'keys-1', 'keys-2', 'keys-3']
+			const layerMvmts = [.05, .35, .45, .75]
 			for (let i = 1; i <= layersCount; i++) {
 				const img = document.createElement('img')
 				const path = '/wp-content/projects/2022/IT-castes-header/assets'
