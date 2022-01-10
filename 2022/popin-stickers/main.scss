@@ -109,6 +109,12 @@
   }
 }
 
+@media (min-width: $tablet) {
+  #most-popular {
+    display: none;
+  }
+}
+
 @media (min-width: $desktop) {
   .image--float.float--right {
     float: right;
