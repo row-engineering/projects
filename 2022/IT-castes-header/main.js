@@ -38,7 +38,7 @@
 				const file = layerNames[i - 1]
 				const ext = i === 1 ? 'jpg' : 'png'
 				img.src = `${path}/${file}-desktop.${ext}`
-				img.srcset = `${path}/${file}-desktop.${ext} 2800w, ${path}/${file}-mobile.${ext} 1200w`
+				img.srcset = `${path}/${file}-desktop.${ext} 2800w, ${path}/${file}-mobile.${ext} 1140w`
 				img.sizes = '100vw'
 				img.dataset.depth = layerMvmts[i - 1]
 				this.container.insertAdjacentElement('beforeend', img)
@@ -58,10 +58,10 @@
 
 			// init parallax
 			this.parallax = new Parallax(this.container, {
-				scalarX: 5,
-				scalarY: 3,
-				frictionX: .05,
-				frictionY: .03,
+				scalarX: 1,
+				scalarY: 5,
+				frictionX: .15,
+				frictionY: .15,
 			})
 		}
 	}
