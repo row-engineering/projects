@@ -56,11 +56,13 @@
 			// init parallax
 			const scalarX = r.isMobile() ? 5 : 1
 			const scalarY = r.isMobile() ? 8 : 5
+			const limitX = r.isMobile() ? 25 : false
+			const limitY = r.isMobile() ? 25 : false
 			this.parallax = new Parallax(this.container, {
 				scalarX,
 				scalarY,
-				limitX: 15,
-				limitY: 15,
+				limitX,
+				limitY,
 				frictionX: .05,
 				frictionY: .05
 			})
