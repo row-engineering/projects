@@ -18,11 +18,8 @@
 				return
 			}
 
-			const min = location.host.split('.')[1] === 'org' ? '.min' : ''
-			const path = `/wp-content/themes/orbis/static-assets/js/vendor/parallax${min}.js`
-
 			const script = document.createElement('script')
-			script.src = path
+			script.src = '/wp-content/themes/orbis/static-assets/js/vendor/parallax.js'
 			script.onload = this.addParallaxLayers.bind(this)
 			document.body.insertAdjacentElement('beforeend', script)
 		},
@@ -57,11 +54,13 @@
 			if (pic) this.container.removeChild(pic)
 
 			// init parallax
+			const scalarX = r.isMobile() ? 5 : 1
+			const scalarY = r.isMobile() ? 10 : 5
 			this.parallax = new Parallax(this.container, {
-				scalarX: 1,
-				scalarY: 5,
-				frictionX: .15,
-				frictionY: .15,
+				scalarX,
+				scalarY,
+				frictionX: .05,
+				frictionY: .05
 			})
 		}
 	}
