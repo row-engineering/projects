@@ -1,5 +1,9 @@
 @import '../../symlinked-styles/production/variables';
 
+#most-popular {
+  display: none;
+}
+
 // give reading header a background for the left-aligned stickers to scroll under
 .reading-header {
   &::before {
@@ -106,12 +110,6 @@
         }
       }
     }
-  }
-}
-
-@media (min-width: $tablet) {
-  #most-popular {
-    display: none;
   }
 }
 
