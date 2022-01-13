@@ -19,8 +19,14 @@
 
 		run() {
 			document.body.classList.add('parallax-header')
+
+      this.breakpoint = !r.isDesktop() && innerHeight > innerWidth ? 'mobile' : 'desktop'
+      this.layers = document.getElementsByClassName('parallax-header__layer')
+
 			this.addImgLayers()
-			this.rellax = new Rellax('.parallax-header__layer')
+      this.addResizeListener()
+
+      this.rellax = new Rellax('.parallax-header__layer')
 		},
 
 		addImgLayers() {
@@ -33,8 +39,7 @@
 				const path = '/wp-content/projects/2022/IT-castes-header/assets'
 				const file = layerNames[i - 1]
 				const ext = i === 1 ? 'jpg' : 'png'
-        const bkpt = !r.isDesktop() && innerHeight > innerWidth ? 'mobile' : 'desktop'
-				img.style.backgroundImage = `url(${path}/${file}-${bkpt}.${ext})`
+				img.style.backgroundImage = `url(${path}/${file}-${this.breakpoint}.${ext})`
 				img.dataset.rellaxSpeed = layerMvmts[i - 1]
         img.className = 'parallax-header__layer'
 				this.container.insertAdjacentElement('beforeend', img)
@@ -52,11 +57,21 @@
 			// this.container.classList.remove('parallax')
 			// this.container.parentElement.classList.remove('image-container--parallax')
 			// window.dispatchEvent( new Event('parallaxdestroy') )
-
-			// // remove fallback image
-			// const pic = this.container.querySelector('picture') || this.container.querySelector('img')
-			// if (pic) this.container.removeChild(pic)
 		},
+
+    addResizeListener() {
+      window.addEventListener('debouncedresize', () => this.updateLayerSrcs())
+    },
+
+    updateLayerSrcs() {
+      const breakpoint = !r.isDesktop() && innerHeight > innerWidth ? 'mobile' : 'desktop'
+      if (breakpoint !== this.breakpoint) {
+        Array.from(this.layers).forEach(l => {
+          l.style.backgroundImage = l.style.backgroundImage.replace(`-${this.breakpoint}.`, `-${breakpoint}.`)
+        })
+        this.breakpoint = breakpoint
+      }
+    },
 
 		loadScript(script, callback) {
 			const el = document.createElement('script')
