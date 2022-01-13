@@ -20,7 +20,7 @@
 		run() {
 			document.body.classList.add('parallax-header')
 
-      this.breakpoint = !r.isDesktop() && innerHeight > innerWidth ? 'mobile' : 'desktop'
+      this.breakpoint = this.getBreakpoint()
       this.layers = document.getElementsByClassName('parallax-header__layer')
 
 			this.addImgLayers()
@@ -33,14 +33,15 @@
 			// add layers
 			const layersCount = 4
 			const layerNames = ['background', 'keys-1', 'keys-2', 'keys-3']
-			const layerMvmts = [0, 2, 4, 6]
+			const layerMvmts = [[0, 0], [4, 6], [7, 9], [10, 12]]
 			for (let i = 1; i <= layersCount; i++) {
 				const img = document.createElement('div')
 				const path = '/wp-content/projects/2022/IT-castes-header/assets'
 				const file = layerNames[i - 1]
 				const ext = i === 1 ? 'jpg' : 'png'
 				img.style.backgroundImage = `url(${path}/${file}-${this.breakpoint}.${ext})`
-				img.dataset.rellaxSpeed = layerMvmts[i - 1]
+				img.dataset.rellaxSpeed = layerMvmts[i - 1][0]
+				img.dataset.rellaxMobileSpeed = layerMvmts[i - 1][1]
         img.className = 'parallax-header__layer'
 				this.container.insertAdjacentElement('beforeend', img)
 			}
@@ -64,13 +65,17 @@
     },
 
     updateLayerSrcs() {
-      const breakpoint = !r.isDesktop() && innerHeight > innerWidth ? 'mobile' : 'desktop'
+      const breakpoint = this.getBreakpoint()
       if (breakpoint !== this.breakpoint) {
         Array.from(this.layers).forEach(l => {
           l.style.backgroundImage = l.style.backgroundImage.replace(`-${this.breakpoint}.`, `-${breakpoint}.`)
         })
         this.breakpoint = breakpoint
       }
+    },
+
+    getBreakpoint() {
+      return r.isMobile() && innerHeight > innerWidth ? 'mobile' : 'desktop'
     },
 
 		loadScript(script, callback) {
