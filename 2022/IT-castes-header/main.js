@@ -1,15 +1,6 @@
 (function() {
 	const ParallaxHeader = {
 		init() {
-			this.container = document.querySelector('.image__wrapper.parallax')
-
-			if (!this.container) return
-
-			this.container.style.alignItems = 'flex-start'
-			this.parallax()
-		},
-
-		parallax() {
 			// if the connection is slow, skip parallax to keep the page lightweight
 			const connection = navigator.connection || false;
 			const slowNetwork = connection && (connection.effectiveType.indexOf('3g') > -1 || connection.effectiveType.indexOf('2g') > -1)
@@ -19,54 +10,62 @@
 				return
 			}
 
-			const script = document.createElement('script')
-			script.src = '/wp-content/themes/orbis/static-assets/js/vendor/parallax.js'
-			script.onload = this.addParallaxLayers.bind(this)
-			document.body.insertAdjacentElement('beforeend', script)
+			this.container = document.querySelector('.image__wrapper.parallax')
+			if (!this.container) return
+
+			const min = location.host.split('.')[1] === 'org' ? '.min' : ''
+			this.loadScript( `rellax/rellax${min}.js`, this.run )
 		},
 
-		addParallaxLayers() {
+		run() {
+			document.body.classList.add('parallax-header')
+			this.addImgLayers()
+			this.rellax = new Rellax('.parallax-header__layer')
+		},
+
+		addImgLayers() {
 			// add layers
 			const layersCount = 4
 			const layerNames = ['background', 'keys-1', 'keys-2', 'keys-3']
-			const layerMvmts = [.05, .35, .45, .75]
+			const layerMvmts = [0, 2, 4, 6]
 			for (let i = 1; i <= layersCount; i++) {
-				const img = document.createElement('img')
+				const img = document.createElement('div')
 				const path = '/wp-content/projects/2022/IT-castes-header/assets'
 				const file = layerNames[i - 1]
 				const ext = i === 1 ? 'jpg' : 'png'
-				img.src = `${path}/${file}-desktop.${ext}`
-				img.srcset = `${path}/${file}-desktop.${ext} 2800w, ${path}/${file}-mobile.${ext} 1140w`
-				img.sizes = '100vw'
-				img.dataset.depth = layerMvmts[i - 1]
+        const bkpt = !r.isDesktop() && innerHeight > innerWidth ? 'mobile' : 'desktop'
+				img.style.backgroundImage = `url(${path}/${file}-${bkpt}.${ext})`
+				img.dataset.rellaxSpeed = layerMvmts[i - 1]
+        img.className = 'parallax-header__layer'
 				this.container.insertAdjacentElement('beforeend', img)
 			}
 
 			// update lazy load classes
-			const wrapper = this.container.closest('.unloaded')
-			if (wrapper) {
-				wrapper.classList.add('loaded')
-				wrapper.classList.remove('unloaded')
-				wrapper.classList.remove('preload')
+			const llContainer = this.container.closest('.unloaded')
+			if (llContainer) {
+				llContainer.classList.add('loaded')
+				llContainer.classList.remove('unloaded')
+				llContainer.classList.remove('preload')
 			}
 
-			// remove fallback image
-			const pic = this.container.querySelector('picture') || this.container.querySelector('img')
-			if (pic) this.container.removeChild(pic)
+			// remove parallax classes
+			// this.container.classList.remove('parallax')
+			// this.container.parentElement.classList.remove('image-container--parallax')
+			// window.dispatchEvent( new Event('parallaxdestroy') )
 
-			// init parallax
-			const scalarX = r.isMobile() ? 5 : 1
-			const scalarY = r.isMobile() ? 8 : 5
-			const limitX = r.isMobile() ? 25 : false
-			const limitY = r.isMobile() ? 25 : false
-			this.parallax = new Parallax(this.container, {
-				scalarX,
-				scalarY,
-				limitX,
-				limitY,
-				frictionX: .05,
-				frictionY: .05
-			})
+			// // remove fallback image
+			// const pic = this.container.querySelector('picture') || this.container.querySelector('img')
+			// if (pic) this.container.removeChild(pic)
+		},
+
+		loadScript(script, callback) {
+			const el = document.createElement('script')
+			const self = this
+			el.src = '/wp-content/projects/vendor/' + script
+			el.onload = function(){
+				callback.bind(self).call()
+			}
+			document.body.insertAdjacentElement('beforeend', el)
 		}
 	}
 
