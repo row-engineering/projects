@@ -6,6 +6,10 @@
     .image__wrapper {
       transform: none !important;
     }
+
+    img {
+      object-position: center top;
+    }
   }
 
   .parallax-header__layer {
