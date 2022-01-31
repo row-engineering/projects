@@ -14,6 +14,11 @@ POST-SPECIFIC
 			display: none;
 		}
 
+		&__text__title {
+    	/* stylelint-disable-next-line declaration-no-important */
+			max-width: none !important;
+		}
+
 		.post-subheader {
 			display: block;
 			margin-left: 0;
