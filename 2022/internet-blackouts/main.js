@@ -281,8 +281,125 @@ class ScrollVideo {
 		init() {
 			document.body.classList.add('blackouts')
 
+			this.postContent = document.querySelector('.post-content')
+			this.postFooter = document.querySelector('article > footer')
+
+			this.groupContent()
+			this.initVideos()
+			this.initChapters()
+		},
+
+		groupContent() {
+			const container = document.createElement('section')
+			container.className = 'blackouts__chapter post-content'
+			container.dataset.path = location.pathname
+
+			Array.from(this.postContent.children).forEach(c => container.appendChild(c))
+
+			this.postContent.appendChild(container)
+		},
+
+		initVideos() {
 			this.videos.forEach(v => new ScrollVideo(v.id, v.videoData, v.insertSel, v.insertLoc))
-		}
+		},
+
+		initChapters() {
+			this.chapters = [
+				{
+					path: '/2022/blackouts-project/',
+					loaded: false
+				},
+				{
+					path: '/2022/blackouts-project-2/',
+					loaded: false
+				},
+				{
+					path: '/2022/blackouts-project-3/',
+					loaded: false
+				},
+				{
+					path: '/2022/blackouts-project-4/',
+					loaded: false
+				}
+			]
+			this.chapterEls = document.getElementsByClassName('blackouts__chapter')
+			this.chapter = this.chapters.findIndex((c) => location.pathname.indexOf(c.path) === 0)
+
+			if (this.chapter < 0) {
+				return
+			}
+
+			this.loading = false
+			this.chapters[this.chapter].loaded = true
+
+			window.addEventListener('throttledscroll', () => this.onScroll())
+		},
+
+		onScroll() {
+			this.loadNextChapter()
+			this.updateURL()
+		},
+
+		loadNextChapter() {
+			const approachingBottom = this.postFooter.getBoundingClientRect().top <= (window.innerHeight * 2)
+			const notLastChapter = this.chapter < this.chapters.length - 1
+			if (approachingBottom && notLastChapter && !this.loading) {
+				const nextChapter = this.chapters[this.chapter + 1]
+				if (!nextChapter.loaded) {
+					this.loadChapter(nextChapter)
+					this.chapter++
+				}
+			}
+		},
+
+		loadChapter(chapter) {
+			this.loading = true
+
+			const req = new XMLHttpRequest()
+			req.addEventListener('load', () => this.processChapter(req, chapter))
+			req.open('GET', chapter.path)
+			req.send()
+		},
+
+		processChapter(req, chapter) {
+			const section = document.createElement('section')
+			section.innerHTML = req.responseText
+
+			const content = section.querySelector('.post-content')
+			if (content) {
+				content.className = 'blackouts__chapter post-content'
+				content.dataset.path = chapter.path
+				this.postContent.appendChild(content)
+
+				if (window.LazyLoad) {
+					LazyLoad.observe()
+				} else {
+					const interval = setInterval(() => {
+						if (window.LazyLoad) {
+							LazyLoad.observe()
+							clearInterval(interval)
+						}
+					}, 300)
+				}
+			}
+
+			this.chapters[this.chapter].loaded = true
+			this.loading = false
+		},
+
+		updateURL() {
+			const sections = Array.from(this.chapterEls)
+			for (let i = 0, l = sections.length; i < l; i++) {
+				const section = sections[i]
+				const rect = section.getBoundingClientRect()
+				if (rect.top <= innerHeight * .333 && rect.bottom > innerHeight) {
+					if (location.pathname !== section.dataset.path) {
+						history.replaceState({}, '', section.dataset.path)
+					}
+					break
+				}
+			}
+		},
 	}
 
 	Blackouts.init()

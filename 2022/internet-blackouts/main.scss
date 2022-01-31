@@ -32,7 +32,9 @@ POST-SPECIFIC
 		}
 	}
 
-	.post-subheader {
+	// TO DO: do we want to still show the progress bar & dynamically update it as more content loads?
+	.post-subheader,
+	.progress-bar {
 		display: none;
 	}
 
@@ -42,6 +44,10 @@ POST-SPECIFIC
 			background: transparent;
 			padding: 0;
 		}
+	}
+
+	&__chapter {
+		max-width: $maxwidth;
 	}
 }
 
