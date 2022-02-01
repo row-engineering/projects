@@ -323,14 +323,14 @@ class ScrollVideo {
 				}
 			]
 			this.chapterEls = document.getElementsByClassName('blackouts__chapter')
-			this.chapter = this.chapters.findIndex((c) => location.pathname.indexOf(c.path) === 0)
+			this.lastLoadedChapter = this.chapters.findIndex((c) => location.pathname.indexOf(c.path) === 0)
 
-			if (this.chapter < 0) {
+			if (this.lastLoadedChapter < 0) {
 				return
 			}
 
 			this.loading = false
-			this.chapters[this.chapter].loaded = true
+			this.chapters[this.lastLoadedChapter].loaded = true
 
 			window.addEventListener('throttledscroll', () => this.onScroll())
 		},
@@ -342,12 +342,12 @@ class ScrollVideo {
 
 		loadNextChapter() {
 			const approachingBottom = this.postFooter.getBoundingClientRect().top <= (window.innerHeight * 2)
-			const notLastChapter = this.chapter < this.chapters.length - 1
+			const notLastChapter = this.lastLoadedChapter < this.chapters.length - 1
 			if (approachingBottom && notLastChapter && !this.loading) {
-				const nextChapter = this.chapters[this.chapter + 1]
+				const nextChapter = this.chapters[this.lastLoadedChapter + 1]
 				if (!nextChapter.loaded) {
 					this.loadChapter(nextChapter)
-					this.chapter++
+					this.lastLoadedChapter++
 				}
 			}
 		},
@@ -383,7 +383,7 @@ class ScrollVideo {
 				}
 			}
 
-			this.chapters[this.chapter].loaded = true
+			this.chapters[this.lastLoadedChapter].loaded = true
 			this.loading = false
 		},
 
