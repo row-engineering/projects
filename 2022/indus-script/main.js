@@ -3,7 +3,7 @@ import shuffle from '../../shared/utils/shuffle'
 (function() {
   const IndusScript = {
     run() {
-      const chapterBreakImgs = shuffle([
+      this.chapterBreakImgs = shuffle([
         {
           400: 'https://restofworld.org/wp-content/uploads/2022/02/breaks2-400x58.png',
           600: 'https://restofworld.org/wp-content/uploads/2022/02/breaks2-600x86.png'
@@ -25,9 +25,29 @@ import shuffle from '../../shared/utils/shuffle'
           600: 'https://restofworld.org/wp-content/uploads/2022/02/Break3-600x86.png'
         },
       ])
-      const chapterBreaks = document.querySelectorAll('.chapter_break')
-      chapterBreaks.forEach((cb, i) => {
-        const image  = chapterBreakImgs[i % chapterBreakImgs.length]
+      this.chapterBreaks = document.getElementsByClassName('chapter_break')
+      
+      if (this.chapterBreaks) {
+        this.replaceChapterBreaks()
+      } else {
+        let count = 0
+        const interval = setInterval(() => {
+          if (this.chapterBreaks) {
+            clearInterval(interval)
+            this.replaceChapterBreaks()
+          } else {
+            count++
+            if (count >= 10) {
+              clearInterval(interval)
+            }
+          }
+        }, 100)
+      }
+    },
+
+    replaceChapterBreaks() {
+      Array.from(this.chapterBreaks).forEach((cb, i) => {
+        const image  = this.chapterBreakImgs[i % this.chapterBreakImgs.length]
         const srcset = Object.keys(image).map(w => `${image[w]} ${w}w`).join(', ')
         cb.innerHTML = `<img srcset="${srcset}" sizes="280px">`
       })
