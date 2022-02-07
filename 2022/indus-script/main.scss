@@ -1,15 +1,19 @@
 @import '../../symlinked-styles/production/variables';
 
 .article--featured {
-  .masthead {
+  // masthead gradient
+  &:not(.mast-ahoy):not(.mast-ahoy--recirc) .masthead {
     --mast: black;
     background: linear-gradient(to bottom, rgba(255, 243, 250, .6), $transparent-white 100%);
   }
+
+  // post header gradient
   .post.has-gradient.bottom-middle-light-gradient .post-header::after {
     background: linear-gradient(to top, var(--body), $transparent-white 100%);
     height: 25%;
   }
 
+  // post header text
   .post-header__text {
     &__title,
     &__dek {
@@ -17,33 +21,39 @@
       text-shadow: 0 0 8px rgba(255, 243, 250, .5);
     }
   }
-  
-  .post-content span.chapter_break {
-    margin-bottom: 74px;
-  
-    img {
-      height: 40px;
-      width: auto;
-      margin: 0 auto;
-      transform: translateY(-10px);
+
+  .post-content {
+    // chapter breaks
+    span.chapter_break {
+      margin-bottom: 74px;
+
+      img {
+        height: 40px;
+        width: auto;
+        margin: 0 auto;
+        transform: translateY(-10px);
+      }
     }
-  }
-  
-  .video-candy.float--center.wide-video {
-    max-width: 1440px;
-  }
 
-  .endmark__background {
-    background: none;
-    overflow: hidden;
+    // wide video
+    .video-candy.float--center.wide-video {
+      max-width: 1440px;
+    }
 
-    img {
-      height: 100%;
-      width: auto;
+    // endmark
+    .endmark__background {
+      background: url(https://restofworld.org/wp-content/uploads/2022/02/breaks2-400x58.png);
+      background-position: center;
+      background-size: cover;
+
+      svg {
+        display: none;
+      }
     }
   }
 
   @media (min-width: $desktop) {
+    // post header text position
     .post.left .post-header__text {
       bottom: 40px;
     }
