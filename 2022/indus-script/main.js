@@ -26,20 +26,41 @@ import shuffle from '../../shared/utils/shuffle'
         },
       ])
       this.chapterBreaks = document.getElementsByClassName('chapter_break')
-      
+      this.endmark = document.getElementsByClassName('endmark__background')
+
+      this.runAfterArticleJS()
+    },
+
+    runAfterArticleJS() {
+      let replacedCBs = false
+      let replacedEndmark = false
+
       if (this.chapterBreaks.length) {
         this.replaceChapterBreaks()
-      } else {
+        replacedCBs = true
+      }
+
+      if (this.endmark.length) {
+        this.replaceEndmark()
+        replacedEndmark = true
+      }
+
+      if (!replacedCBs || !replacedEndmark) {
         let count = 0
         const interval = setInterval(() => {
-          if (this.chapterBreaks.length) {
-            clearInterval(interval)
+          count++
+
+          if (!replacedCBs && this.chapterBreaks.length) {
             this.replaceChapterBreaks()
-          } else {
-            count++
-            if (count >= 10) {
-              clearInterval(interval)
-            }
+            replacedCBs = true
+          }
+          if (!replacedEndmark && this.endmark.length) {
+            this.replaceEndmark()
+            replacedEndmark = true
+          }
+
+          if ((replacedCBs && replacedEndmark) || count >= 10) {
+            clearInterval(interval)
           }
         }, 100)
       }
@@ -49,8 +70,13 @@ import shuffle from '../../shared/utils/shuffle'
       Array.from(this.chapterBreaks).forEach((cb, i) => {
         const image  = this.chapterBreakImgs[i % this.chapterBreakImgs.length]
         const srcset = Object.keys(image).map(w => `${image[w]} ${w}w`).join(', ')
-        cb.innerHTML = `<img srcset="${srcset}" sizes="280px">`
+        cb.innerHTML = `<img srcset="${srcset}" src="${srcset.split(' ')[0]}" sizes="280px">`
       })
+    },
+
+    replaceEndmark() {
+      const imgSrc = Object.values(this.chapterBreakImgs[0])[0]
+      this.endmark[0].innerHTML = `<img src="${imgSrc}">`
     }
   }
 

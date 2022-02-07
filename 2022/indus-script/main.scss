@@ -33,6 +33,16 @@
     max-width: 1440px;
   }
 
+  .endmark__background {
+    background: none;
+    overflow: hidden;
+
+    img {
+      height: 100%;
+      width: auto;
+    }
+  }
+
   @media (min-width: $desktop) {
     .post.left .post-header__text {
       bottom: 40px;
