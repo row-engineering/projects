@@ -27,12 +27,12 @@ import shuffle from '../../shared/utils/shuffle'
       ])
       this.chapterBreaks = document.getElementsByClassName('chapter_break')
       
-      if (this.chapterBreaks) {
+      if (this.chapterBreaks.length) {
         this.replaceChapterBreaks()
       } else {
         let count = 0
         const interval = setInterval(() => {
-          if (this.chapterBreaks) {
+          if (this.chapterBreaks.length) {
             clearInterval(interval)
             this.replaceChapterBreaks()
           } else {
