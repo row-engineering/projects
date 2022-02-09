@@ -279,15 +279,67 @@ class ScrollVideo {
 		],
 
 		init() {
-			document.body.classList.add('blackouts')
+      // TO DO: finalize collection URL
+      const feed = '/feed/collection/blackouts/json'
+      const req = new XMLHttpRequest()
+      req.addEventListener('load', () => this.run(req))
+      req.open('GET', feed)
+      req.send()
+    },
 
-			this.postContent = document.querySelector('.post-content')
-			this.postFooter = document.querySelector('article > footer')
+		run(req) {
+      this.collection     = false
+			this.loading        = false
+      this.lastLoadedIdx  = -1
+      this.chapters       = []
+      this.chapterEls     = document.getElementsByClassName('blackouts__chapter')
 
-			this.groupContent()
-			this.initVideos()
-			this.initChapters()
+      try {
+        this.collection = JSON.parse(req.responseText)
+      } catch(e) {
+        console.log('Fetching Blackouts collection data failed')
+      }
+
+      if (this.collection) {
+        document.body.classList.add('blackouts')
+
+        this.initChapters()
+        this.saveSelectors()
+
+        if (this.lastLoadedIdx < 0) {
+          this.loadIndexPage()
+        } else {
+          this.groupContent()
+        }
+
+        this.initVideos()
+      }
 		},
+
+		initChapters() {
+      this.collection.items.forEach((chapter, idx) => {
+        const isCurrent = chapter.link === location.pathname
+        this.chapters.push({
+          path: chapter.link,
+          loaded: isCurrent
+        })
+        if (isCurrent) {
+          this.lastLoadedIdx = idx
+        }
+      })
+
+			window.addEventListener('throttledscroll', () => this.onScroll())
+		},
+
+    saveSelectors() {
+      this.postContent = document.querySelector('.post-content')
+      this.postFooter = document.querySelector('article > footer')
+    },
+
+    loadIndexPage() {
+      this.postContent.innerHTML = ''
+      this.loadNextChapter()
+    },
 
 		groupContent() {
 			const container = document.createElement('section')
@@ -299,57 +351,22 @@ class ScrollVideo {
 			this.postContent.appendChild(container)
 		},
 
-		initVideos() {
-			this.videos.forEach(v => new ScrollVideo(v.id, v.videoData, v.insertSel, v.insertLoc))
-		},
-
-		initChapters() {
-			this.chapters = [
-				{
-					path: '/2022/blackouts-project/',
-					loaded: false
-				},
-				{
-					path: '/2022/blackouts-project-2/',
-					loaded: false
-				},
-				{
-					path: '/2022/blackouts-project-3/',
-					loaded: false
-				},
-				{
-					path: '/2022/blackouts-project-4/',
-					loaded: false
-				}
-			]
-			this.chapterEls = document.getElementsByClassName('blackouts__chapter')
-			this.lastLoadedChapter = this.chapters.findIndex((c) => location.pathname.indexOf(c.path) === 0)
-
-			if (this.lastLoadedChapter < 0) {
-				return
-			}
-
-			this.loading = false
-			this.chapters[this.lastLoadedChapter].loaded = true
-
-			window.addEventListener('throttledscroll', () => this.onScroll())
-		},
-
 		onScroll() {
-			this.loadNextChapter()
+      const approachingBottom = this.postFooter.getBoundingClientRect().top <= (window.innerHeight * 2)
+			const notLastChapter = this.lastLoadedIdx < this.chapters.length - 1
+			if (approachingBottom && notLastChapter && !this.loading) {
+			  this.loadNextChapter()
+      }
+
 			this.updateURL()
 		},
 
 		loadNextChapter() {
-			const approachingBottom = this.postFooter.getBoundingClientRect().top <= (window.innerHeight * 2)
-			const notLastChapter = this.lastLoadedChapter < this.chapters.length - 1
-			if (approachingBottom && notLastChapter && !this.loading) {
-				const nextChapter = this.chapters[this.lastLoadedChapter + 1]
-				if (!nextChapter.loaded) {
-					this.loadChapter(nextChapter)
-					this.lastLoadedChapter++
-				}
-			}
+      const nextChapter = this.chapters[this.lastLoadedIdx + 1]
+      if (!nextChapter.loaded) {
+        this.loadChapter(nextChapter)
+        this.lastLoadedIdx++
+      }
 		},
 
 		loadChapter(chapter) {
@@ -383,7 +400,7 @@ class ScrollVideo {
 				}
 			}
 
-			this.chapters[this.lastLoadedChapter].loaded = true
+			this.chapters[this.lastLoadedIdx].loaded = true
 			this.loading = false
 		},
 
@@ -400,6 +417,10 @@ class ScrollVideo {
 				}
 			}
 		},
+
+    initVideos() {
+			this.videos.forEach(v => new ScrollVideo(v.id, v.videoData, v.insertSel, v.insertLoc))
+		}
 	}
 
 	Blackouts.init()
