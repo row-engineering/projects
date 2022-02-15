@@ -24,7 +24,7 @@
 					img.sizes = img.closest('.image').classList.contains('image--landscape') ? '(orientation: portrait) 300vw, 100vw' : '(orientation: portrait) 100vw, 50vw'
 
 					const imageHTML = screen.querySelector('.image').outerHTML
-					const caption = screen.querySelector('.blocks-gallery-item__caption')
+					const caption = screen.querySelector('.figcaption__caption')
 					const captionHTML = caption ? `<div class="sift-screen__text-container">${caption.innerHTML}</div>` : ''
 					screensHTML += `
 					<div class="sift-screen">
