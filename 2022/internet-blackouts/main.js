@@ -1,13 +1,19 @@
 (function() {
 	window.Blackouts = {
+    // TO DO
+    //  - add open icon to mobile nav header
+    //  - close mobile nav when click outside of it
+    //  - clicking on nav or loading on a hash feels a little glitchy sometimes? like sometimes it doesn't work?
 		init() {
       document.body.classList.add('blackouts')
 
-      this.headings = document.querySelectorAll('.post-content h3')
+      this.headings = [...document.querySelectorAll('.post-content h5 + h3')]
+      this.sections = []
 
       this.initNavs()
+      this.groupContent()
       this.scrollToSection()
-      this.updateActiveSection()
+      this.onScroll()
       this.addEventListeners()
 		},
 
@@ -54,37 +60,92 @@
       }
     },
 
+    groupContent() {
+      const postContent = document.querySelector('.post-content')
+      this.headings.forEach(sectionTitle => {
+        const section = document.createElement('section')
+        section.className = 'blackouts__section'
+        section.dataset.section = sectionTitle.id
+
+        section.appendChild(sectionTitle.previousElementSibling)  // start with the pre-header (e.g. Part 1, Part 2, etc)
+
+        let el = sectionTitle
+        while (el && !this.headings.includes(el.nextElementSibling)) {
+          const next = el.nextElementSibling
+          section.appendChild(el)
+          el = next
+        }
+
+        if (el && el.nextElementSibling) {
+          postContent.insertBefore(section, el)
+        } else {
+          postContent.appendChild(section)
+        }
+
+        this.sections.push({
+          el: section,
+          height: section.clientHeight
+        })
+      })
+    },
+
     scrollToSection() {
       const hash = location.hash.replace('#/', '')
-			const section = document.getElementById(hash)
-			if (section) {
-				const top = section.getBoundingClientRect().top
+			const sectionHeader = document.getElementById(hash)
+			if (sectionHeader) {
+				const top = sectionHeader.getBoundingClientRect().top
 				scrollTo(0, scrollY + top)
 			}
     },
 
-		updateActiveSection() {
+		onScroll() {
+      const activeIdx = this.findActiveSection()
+      this.updateActiveSection(activeIdx)
+      this.updateNavProgressBar(activeIdx)
+    },
+
+		findActiveSection() {
       let active = false
       for (let i = this.headings.length - 1; i >= 0; i--) {
 				const heading = this.headings[i]
 				const rect = heading.getBoundingClientRect()
 				if (rect.top <= innerHeight * .333) {
-          active = heading.id
-					if (location.hash.indexOf(heading.id) < 0) {  // only update when the in-view section is not the current one
-            location.hash = `#/${heading.id}`
-            this.updateNavs(i)
-					}
+          active = i
 					break
 				}
 			}
-      if (!active) {
+      return active
+    },
+
+		updateActiveSection(idx) {
+      if (idx !== false) {
+        const slug = this.headings[idx].id
+        if (location.hash.indexOf(slug) < 0) {  // only update when the in-view section is not the current one
+          location.hash = `#/${slug}`
+          this.updateNavs(idx)
+        }
+      } else {
         history.pushState('', document.title, location.pathname + location.search)
       }
 		},
 
+    updateNavProgressBar(idx) {
+      this.headings.forEach((h, i) => {
+        if (i === idx) {
+          const section = this.sections[i]
+          const portionRead = Math.abs(section.el.getBoundingClientRect().top) / section.height
+          this.mobileNavItems[i].style = `--complete: ${portionRead}`
+          this.desktopNavItems[i].style = `--complete: ${portionRead}`
+        } else {
+          this.mobileNavItems[i].style = '--complete: 0'
+          this.desktopNavItems[i].style = '--complete: 0'
+        }
+      })
+    },
+
     updateNavs(activeIdx = false) {
       this.headings.forEach((heading, idx) => {
-        if (idx === activeIdx || location.hash.indexOf(heading.id) > 0) {
+        if (idx === activeIdx || activeIdx === false && location.hash.indexOf(heading.id) > 0) {
           this.setNavItem(idx, true)
         } else {
           this.setNavItem(idx, false)
@@ -104,9 +165,18 @@
     },
 
     addEventListeners() {
-      window.addEventListener('throttledscroll', () => this.updateActiveSection())
+      window.addEventListener('throttledscroll', () => this.onScroll())
+
       this.mobileNavHeader.addEventListener('click', () => { this.mobileNav.classList.toggle('open') })
-      this.mobileNavItems.forEach(item => item.addEventListener('click', () => { this.mobileNav.classList.remove('open') }))
+
+      this.desktopNavItems.forEach((item, idx) => item.addEventListener('click', () => {
+        this.updateNavs(idx)
+      }))
+
+      this.mobileNavItems.forEach((item, idx) => item.addEventListener('click', () => {
+        this.updateNavs(idx)
+        this.mobileNav.classList.remove('open')
+      }))
     }
 	}
 
