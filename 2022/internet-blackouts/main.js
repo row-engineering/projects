@@ -1,405 +1,183 @@
-// TO DO: switch to minified before publishing
-
-import gsap from '../../vendor/gsap/minified/gsap.min';
-import ScrollTrigger from '../../vendor/gsap/src/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
-
-class ScrollVideo {
-	constructor(id, videoData, insertSel, insertLoc) {
-		// TO DO: add more checks (for video URLs, id, etc etc)
-		const insertEl = document.querySelector(insertSel)
-		if (!insertEl) return
-
-		this.id = id
-		this.videoData = videoData
-		this.container = false
-		this.videoContainer = false
-		this.video = false
-
-		this.insertContainer(insertEl, insertLoc)
-		this.insertVideo()
-		this.insertCaptions()
-		this.setStaticPosition()
-		this.initScrollTrigger()
-	}
-
-	insertContainer(insertEl, insertLoc) {
-		insertEl.insertAdjacentHTML(insertLoc, `<div id="${this.id}-scrollyvid" class="scrollyvid"></div>`)
-		this.container = document.body.querySelector(`#${this.id}-scrollyvid`)
-	}
-
-	insertVideo(id) {
-		this.container.insertAdjacentHTML('beforeend', `<div class="scrollyvid-video"><video preload="auto" muted pause playsinline src="${r.isMobile() ? this.videoData.src.mobile : this.videoData.src.desktop}"></video></div>`)
-		this.videoContainer = document.body.querySelector(`#${this.id}-scrollyvid .scrollyvid-video`)
-		this.video = this.videoContainer.querySelector('video')
-	}
-
-	insertCaptions() {
-		const contentHeight = parseInt(this.videoData.numFrames / this.videoData.framerate * window.innerHeight)
-
-		let captionHTML = `<div class="scrollyvid-text" style="height: ${contentHeight}px">`
-		this.videoData.captions.forEach(c => {
-			captionHTML += `<div class="scrollyvid-text__caption" style="top: ${parseInt(contentHeight * c.startPt)}px"><span>${c.text}</span></div>`
-		})
-		captionHTML += '</div>'
-
-		this.container.insertAdjacentHTML('beforeend', captionHTML)
-	}
-
-	initScrollTrigger() {
-		const timeline = gsap.timeline({
-			defaults: { duration: 1 },
-			scrollTrigger: {
-				trigger: `#${this.id}-scrollyvid .scrollyvid-text`,
-				start: 'top top',
-				end: 'bottom bottom',
-				scrub: true,
-				toggleClass: {
-					targets: `#${this.id}-scrollyvid`,
-					className: 'scrollyvid--fixed'
-				},
-				onToggle: self => { if (!self.isActive) this.setStaticPosition() }
-				// onUpdate: self => {
-				// 	Blackouts.setProgress(self.progress.toFixed(3))
-				// 	// console.log('progress:', self.progress.toFixed(3), 'direction:', self.direction, 'velocity', self.getVelocity());
-				// }
-			}
-		})
-
-		if (this.video.readyState === 4) {
-			timeline.fromTo(
-				this.video,
-				{ currentTime: 0 },
-				{ currentTime: this.video.duration || 1 }
-			)
-		} else {
-			this.video.addEventListener('loadeddata', () => {
-				timeline.fromTo(
-					this.video,
-					{ currentTime: 0 },
-					{ currentTime: this.video.duration || 1 }
-				)
-			})
-		}
-	}
-
-	setProgress(prog) {
-		if (prog > this.videoData.startPt && prog < this.videoData.endPt) {
-			let adjPt = (prog - this.videoData.startPt) / (this.videoData.endPt - this.videoData.startPt)
-			adjPt = adjPt > 1 ? 1 : adjPt < 0 ? 0 : adjPt
-			let forward = this.videoData.scrollPt < adjPt
-			this.videoData.scrollPt = adjPt
-
-			const lastFrame = this.videoData.lastFrame || 0
-			const targetFrame = this.videoData.numFrames * this.videoData.scrollPt
-			const frameDiff = (targetFrame - lastFrame) / this.videoData.frameSteps
-			console.log('lastFrame: ' + lastFrame, 'targetFrame: ' + targetFrame, 'frameDiff: ' + frameDiff);
-			if (this.videoData.times.length < this.videoData.frameSteps / 2) {
-				for (let i = 1; i <= this.videoData.frameSteps; i++) {
-					const t = lastFrame + i * frameDiff
-					const l = this.videoData.times[this.videoData.times.length - 1]
-					console.log('l: ' + l, 't: ' + t);
-					if (l === undefined) {
-						this.videoData.times.push(t);
-						console.log('l === undefined')
-						continue;
-					}
-					if (forward) {
-						if (t < l) {
-							console.log('forward && t < l')
-							continue;
-						}
-					} else {
-						if (t > l) {
-							console.log('backward && t > l')
-							continue;
-						}
-					}
-					this.videoData.times.push(t)
-					console.log('push times')
-				}
-				this.tick = setTimeout(() => {
-					console.log('return update')
-					return this.update()
-				})
-			}
-		}
-	}
-
-	update() {
-		console.log(this.videoData.times)
-		if (this.videoData.times.length) {
-			const t = this.videoData.times.shift()
-			this.videoEl.currentTime = t / this.videoData.framerate
-			this.videoData.lastFrame = t
-			console.log('lastFrame: ' + this.videoData.lastFrame);
-			console.log('currentTime: ' + this.videoEl.currentTime);
-		}
-	}
-
-	setStaticPosition() {
-		const rect = this.container.getBoundingClientRect()
-		rect.top >= 0 ? this.videoContainer.classList.add('position-top') : this.videoContainer.classList.remove('position-top')
-	}
-
-	// scrollScrub() {
-	// 	const text = document.querySelector('.intro-video__text');
-	// 	const video = document.querySelector('.post-header video');
-
-	// 	const textHeight = text.clientHeight;
-	// 	const viewportHeight = window.innerHeight
-
-	// 	const scrollableHeight = textHeight - viewportHeight;
-
-	// 	let videoDuration;
-	// 	let currentTime = 0;
-
-	// 	function handleScrollEvent() {
-	// 		currentTime = window.scrollY / scrollableHeight * videoDuration;
-	// 		video.currentTime = currentTime;
-	// 	}
-
-	// 	function handleLoadedData() {
-	// 		videoDuration = video.duration;
-	// 		window.addEventListener('scroll', handleScrollEvent);
-	// 	}
-
-	// 	if (video.readyState === 4) {
-	// 		handleLoadedData()
-	// 	} else {
-	// 		video.addEventListener('loadeddata', handleLoadedData);
-	// 	}
-	// }
-}
-
 (function() {
 	window.Blackouts = {
-		videos: [
-			{
-				id: 'intro',
-				insertSel: '.post-header',
-				insertLoc: 'beforeend',
-				videoData: {
-					src: {
-						mobile: 'https://int.nyt.com/newsgraphics/2021/tulsa-massacre-centennial-videos/topper/topper-video-v9-640.mp4',
-						desktop: 'https://int.nyt.com/newsgraphics/2021/tulsa-massacre-centennial-videos/topper/topper-video-v9-1600.mp4'
-						// desktop: 'https://nytimes.com/newsgraphics/2019/07/10/video-upload-notre-dame/427aa56d1c54e9fbb1eded200504f49f57b5c780/sequence2-1600.mp4'
-						// desktop: 'https://www.washingtonpost.com/wp-stat/graphics/2019/national/bears-ears/castle_butte_with_silence_q12.mp4'
-					},
-					numFrames: 260,
-					framerate: 30,
-					frameSteps: 10,	// actually have no idea
-					startPt: 0.01,
-					endPt: 0.97,
-					scrollPt: 0,
-					times: [],
-					captions: [
-						{
-							startPt: 0,
-							class: 'headline fs lede',
-							text: document.querySelector('.post-header__text').innerHTML + document.querySelector('.post-subheader').outerHTML
-						},
-						{
-							startPt: 0.3,
-							text: 'A century ago, a prosperous Black neighborhood in Tulsa, Okla., perished at the hands of a violent white mob.'
-						},
-						{
-							startPt: 0.5,
-							text: 'The Tulsa Race Massacre of 1921 killed hundreds of residents, burned more than 1,250 homes and erased years of Black success.'
-						},
-						{
-							startPt: 0.7,
-							text: 'Imagine a community of great possibilities and prosperity built by Black people for Black people. Places to work. Places to live. Places to learn and shop and play. Places to worship.'
-						},
-						{
-							startPt: 0.8,
-							text: 'Now imagine it being ravaged by flames.'
-						}
-					],
-				}
-			},
-			{
-				id: 'inter-1',
-				insertSel: '.post-content > p:nth-child(6)',
-				insertLoc: 'afterend',
-				videoData: {
-					src: {
-						// video with more keyframes: https://assets.codepen.io/39255/output_960.mp4
-						mobile: 'https://s3.amazonaws.com/projects.tampabay.com/projects/2019/investigations/scientology-clearwater-real-estate/opening_scene_mobile.mp4',
-						desktop: 'https://s3.amazonaws.com/projects.tampabay.com/projects/2019/investigations/scientology-clearwater-real-estate/opening_scene_desktop.mp4'
-					},
-					numFrames: 692,
-					framerate: 30,
-					frameSteps: 10,
-					startPt: 0.01,
-					endPt: 0.97,
-					scrollPt: 0,
-					times: [],
-					captions: [
-						{
-							startPt: 0,
-							text: 'Scientology came to downtown Clearwater in 1975. It bought <span class="highlight">a hotel</span> and wrote plans to take control of the city.'
-						},
-						{
-							startPt: 0.151,
-							text: 'The church’s campus grew slowly over decades. Its members bought <span class="highlight">property</span> on surrounding blocks.'
-						},
-						{
-							startPt: 0.3,
-							text: 'Then in 2017, companies controlled by parishioners began buying retail property at an unprecedented rate.'
-						},
-						{
-							startPt: 0.433,
-							text: 'They <span class="highlight">doubled</span> the church’s footprint in less than three years.'
-						},
-						{
-							startPt: 0.476,
-							text: 'The impact is clearest in the <span class="highlight">heart of downtown</span>.'
-						},
-						{
-							startPt: 0.585,
-							text: 'Take away the church footprint, a few condo towers and all buildings owned by the government.'
-						},
-						{
-							startPt: 0.628,
-							text: 'Look how little is <span class="highlight">left</span>.'
-						},
-						{
-							startPt: 0.731,
-							text: 'Then walk down Cleveland Street — downtown’s main artery.'
-						},
-						{
-							startPt: 0.932,
-							text: 'Leading up to the waterfront, <span class="highlight">22</span> of the first 33 buildings now have ties to Scientology.'
-						}
-					],
-				}
-			},
-		],
-
+    // TO DO
+    //  - add open icon to mobile nav header
+    //  - close mobile nav when click outside of it
+    //  - clicking on nav or loading on a hash feels a little glitchy sometimes? like sometimes it doesn't work?
 		init() {
-			document.body.classList.add('blackouts')
+      document.body.classList.add('blackouts')
 
-			this.postContent = document.querySelector('.post-content')
-			this.postFooter = document.querySelector('article > footer')
+      this.headings = [...document.querySelectorAll('.post-content h5 + h3')]
+      this.sections = []
 
-			this.groupContent()
-			this.initVideos()
-			this.initChapters()
+      this.initNavs()
+      this.groupContent()
+      this.scrollToSection()
+      this.onScroll()
+      this.addEventListeners()
 		},
 
-		groupContent() {
-			const container = document.createElement('section')
-			container.className = 'blackouts__chapter post-content'
-			container.dataset.path = location.pathname
+    initNavs() {
+      this.createNavs()
 
-			Array.from(this.postContent.children).forEach(c => container.appendChild(c))
+      this.mobileNav = document.querySelector('.blackouts__nav--mobile')
+      this.mobileNavItems = document.querySelectorAll('.blackouts__nav--mobile li')
+      this.desktopNavItems = document.querySelectorAll('.blackouts__nav--desktop li')
+      this.mobileNavHeader = document.querySelector('.blackouts__nav__header span')
 
-			this.postContent.appendChild(container)
-		},
+      this.updateNavs()
+    },
 
-		initVideos() {
-			this.videos.forEach(v => new ScrollVideo(v.id, v.videoData, v.insertSel, v.insertLoc))
-		},
+    createNavs() {
+      let markup = '<ul>'
+      this.headings.forEach(heading => {
+        markup += `<li><a href="#${heading.id}">${heading.innerText}</a></li>`
+      })
+      markup += '</ul>'
 
-		initChapters() {
-			this.chapters = [
-				{
-					path: '/2022/blackouts-project/',
-					loaded: false
-				},
-				{
-					path: '/2022/blackouts-project-2/',
-					loaded: false
-				},
-				{
-					path: '/2022/blackouts-project-3/',
-					loaded: false
-				},
-				{
-					path: '/2022/blackouts-project-4/',
-					loaded: false
-				}
-			]
-			this.chapterEls = document.getElementsByClassName('blackouts__chapter')
-			this.lastLoadedChapter = this.chapters.findIndex((c) => location.pathname.indexOf(c.path) === 0)
+      const postContainer = document.querySelector('.post-container')
+      if (postContainer) {
+        const mobileNav = `
+          <div class="blackouts__nav blackouts__nav--mobile">
+            <button class="blackouts__nav__header" aria-label="Toggle section menu">
+              <span></span>
+              <svg><use xlink:href='#X'></use></svg>
+            </button>
+            ${markup}
+          </div>
+        `
+        postContainer.insertAdjacentHTML('afterbegin', mobileNav)
+      }
 
-			if (this.lastLoadedChapter < 0) {
-				return
+      const readingHeadline = document.querySelector('.reading-header__headline')
+      if (readingHeadline) {
+        const desktopNav = `
+          <div class="blackouts__nav blackouts__nav--desktop">
+            ${markup}
+          </div>
+        `
+        readingHeadline.insertAdjacentHTML('afterend', desktopNav)
+      }
+    },
+
+    groupContent() {
+      const postContent = document.querySelector('.post-content')
+      this.headings.forEach(sectionTitle => {
+        const section = document.createElement('section')
+        section.className = 'blackouts__section'
+        section.dataset.section = sectionTitle.id
+
+        section.appendChild(sectionTitle.previousElementSibling)  // start with the pre-header (e.g. Part 1, Part 2, etc)
+
+        let el = sectionTitle
+        while (el && !this.headings.includes(el.nextElementSibling)) {
+          const next = el.nextElementSibling
+          section.appendChild(el)
+          el = next
+        }
+
+        if (el && el.nextElementSibling) {
+          postContent.insertBefore(section, el)
+        } else {
+          postContent.appendChild(section)
+        }
+
+        this.sections.push({
+          el: section,
+          height: section.clientHeight
+        })
+      })
+    },
+
+    scrollToSection() {
+      const hash = location.hash.replace('#/', '')
+			const sectionHeader = document.getElementById(hash)
+			if (sectionHeader) {
+				const top = sectionHeader.getBoundingClientRect().top
+				scrollTo(0, scrollY + top)
 			}
-
-			this.loading = false
-			this.chapters[this.lastLoadedChapter].loaded = true
-
-			window.addEventListener('throttledscroll', () => this.onScroll())
-		},
+    },
 
 		onScroll() {
-			this.loadNextChapter()
-			this.updateURL()
-		},
+      const activeIdx = this.findActiveSection()
+      this.updateActiveSection(activeIdx)
+      this.updateNavProgressBar(activeIdx)
+    },
 
-		loadNextChapter() {
-			const approachingBottom = this.postFooter.getBoundingClientRect().top <= (window.innerHeight * 2)
-			const notLastChapter = this.lastLoadedChapter < this.chapters.length - 1
-			if (approachingBottom && notLastChapter && !this.loading) {
-				const nextChapter = this.chapters[this.lastLoadedChapter + 1]
-				if (!nextChapter.loaded) {
-					this.loadChapter(nextChapter)
-					this.lastLoadedChapter++
-				}
-			}
-		},
-
-		loadChapter(chapter) {
-			this.loading = true
-
-			const req = new XMLHttpRequest()
-			req.addEventListener('load', () => this.processChapter(req, chapter))
-			req.open('GET', chapter.path)
-			req.send()
-		},
-
-		processChapter(req, chapter) {
-			const section = document.createElement('section')
-			section.innerHTML = req.responseText
-
-			const content = section.querySelector('.post-content')
-			if (content) {
-				content.className = 'blackouts__chapter post-content'
-				content.dataset.path = chapter.path
-				this.postContent.appendChild(content)
-
-				if (window.LazyLoad) {
-					LazyLoad.observe()
-				} else {
-					const interval = setInterval(() => {
-						if (window.LazyLoad) {
-							LazyLoad.observe()
-							clearInterval(interval)
-						}
-					}, 300)
-				}
-			}
-
-			this.chapters[this.lastLoadedChapter].loaded = true
-			this.loading = false
-		},
-
-		updateURL() {
-			const sections = Array.from(this.chapterEls)
-			for (let i = 0, l = sections.length; i < l; i++) {
-				const section = sections[i]
-				const rect = section.getBoundingClientRect()
-				if (rect.top <= innerHeight * .333 && rect.bottom > innerHeight) {
-					if (location.pathname !== section.dataset.path) {
-						history.replaceState({}, '', section.dataset.path)
-					}
+		findActiveSection() {
+      let active = false
+      for (let i = this.headings.length - 1; i >= 0; i--) {
+				const heading = this.headings[i]
+				const rect = heading.getBoundingClientRect()
+				if (rect.top <= innerHeight * .333) {
+          active = i
 					break
 				}
 			}
+      return active
+    },
+
+		updateActiveSection(idx) {
+      if (idx !== false) {
+        const slug = this.headings[idx].id
+        if (location.hash.indexOf(slug) < 0) {  // only update when the in-view section is not the current one
+          location.hash = `#/${slug}`
+          this.updateNavs(idx)
+        }
+      } else {
+        history.pushState('', document.title, location.pathname + location.search)
+      }
 		},
+
+    updateNavProgressBar(idx) {
+      this.headings.forEach((h, i) => {
+        if (i === idx) {
+          const section = this.sections[i]
+          const portionRead = Math.abs(section.el.getBoundingClientRect().top) / section.height
+          this.mobileNavItems[i].style = `--complete: ${portionRead}`
+          this.desktopNavItems[i].style = `--complete: ${portionRead}`
+        } else {
+          this.mobileNavItems[i].style = '--complete: 0'
+          this.desktopNavItems[i].style = '--complete: 0'
+        }
+      })
+    },
+
+    updateNavs(activeIdx = false) {
+      this.headings.forEach((heading, idx) => {
+        if (idx === activeIdx || activeIdx === false && location.hash.indexOf(heading.id) > 0) {
+          this.setNavItem(idx, true)
+        } else {
+          this.setNavItem(idx, false)
+        }
+      })
+    },
+
+    setNavItem(idx, active) {
+      if (active) {
+        this.mobileNavItems[idx].classList.add('active')
+        this.desktopNavItems[idx].classList.add('active')
+        this.mobileNavHeader.innerText = this.mobileNavItems[idx].innerText
+      } else {
+        this.mobileNavItems[idx].classList.remove('active')
+        this.desktopNavItems[idx].classList.remove('active')
+      }
+    },
+
+    addEventListeners() {
+      window.addEventListener('throttledscroll', () => this.onScroll())
+
+      this.mobileNavHeader.addEventListener('click', () => { this.mobileNav.classList.toggle('open') })
+
+      this.desktopNavItems.forEach((item, idx) => item.addEventListener('click', () => {
+        this.updateNavs(idx)
+      }))
+
+      this.mobileNavItems.forEach((item, idx) => item.addEventListener('click', () => {
+        this.updateNavs(idx)
+        this.mobileNav.classList.remove('open')
+      }))
+    }
 	}
 
 	Blackouts.init()
