@@ -1,8 +1,6 @@
 (function() {
 	window.Blackouts = {
     // TO DO
-    //  - add open icon to mobile nav header
-    //  - close mobile nav when click outside of it
     //  - clicking on nav or loading on a hash feels a little glitchy sometimes? like sometimes it doesn't work?
 		init() {
       document.body.classList.add('blackouts')
@@ -41,7 +39,8 @@
           <div class="blackouts__nav blackouts__nav--mobile">
             <button class="blackouts__nav__header" aria-label="Toggle section menu">
               <span></span>
-              <svg><use xlink:href='#X'></use></svg>
+              <svg class="chevron"><use xlink:href='#chevron'></use></svg>
+              <svg class="x"><use xlink:href='#X'></use></svg>
             </button>
             ${markup}
           </div>
@@ -167,7 +166,16 @@
     addEventListeners() {
       window.addEventListener('throttledscroll', () => this.onScroll())
 
-      this.mobileNavHeader.addEventListener('click', () => { this.mobileNav.classList.toggle('open') })
+      this.mobileNavHeader.addEventListener('click', () => {
+        this.mobileNav.classList.toggle('open')
+      })
+
+      const postContent = document.querySelector('.post-content')
+      postContent.addEventListener('click', () => {
+        if (this.mobileNav.classList.contains('open')) {
+          this.mobileNav.classList.remove('open')
+        }
+      })
 
       this.desktopNavItems.forEach((item, idx) => item.addEventListener('click', () => {
         this.updateNavs(idx)
