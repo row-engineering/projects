@@ -102,12 +102,16 @@
 		customHeaders() {
 			// Date
 			const article = window.schema.NewsArticle
-			const d = new Date( article.datePublished )
+			let timeZone = article.datePublished.slice(-5)
+			timeZone = timeZone.slice(0, 3) + ':' + timeZone.slice(3)
+			const d = new Date(article.datePublished.slice(0, -5) + timeZone)
 			const month = d.toLocaleString('default', { month: 'long' })
 			let day = '' + d.getDate()
 			if (day.length < 2) {
 				day = '0' + day
 			}
+
+
 			const publishDate = [ day, month, d.getFullYear() ].join(' ')
 
 			// Translation?
