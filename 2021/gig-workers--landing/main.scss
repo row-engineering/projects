@@ -114,7 +114,7 @@ html {
 			&.active {
 				#{$video-container},
 				.image__container {
-					left: calc(50vw - #{$maxwidth / 2});
+					left: calc(50vw - #{calc($maxwidth / 2)});
 				}
 
 				.image__container {

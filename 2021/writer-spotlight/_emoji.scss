@@ -95,7 +95,7 @@
 
       @for $i from 1 through 9 {
         &:nth-child(#{$i}) {
-          opacity: (random(7) / 10) + .3;
+          opacity: (calc(random(7) / 10)) + .3;
         }
       }
     }

@@ -39,7 +39,7 @@
   @for $i from 1 through 20 {
     &:nth-of-type(#{$i}) {
       .image__container {
-        $transition-length: (random(5) + 6) / 10; // random number b/w .7 & 1.1
+        $transition-length: calc((random(5) + 6) / 10); // random number b/w .7 & 1.1
         animation-duration: #{$transition-length}s;
       }
     }
