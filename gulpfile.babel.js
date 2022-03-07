@@ -56,10 +56,10 @@ function streamError(error) {
   console.log(error.toString())
   this.emit('end')
 }
-function failOnError(error) {
-  console.log(error.toString())
-  process.exit(1)
-}
+// function failOnError(error) {
+//   console.log(error.toString())
+//   process.exit(1)
+// }
 
 /*
   Styles
@@ -90,7 +90,7 @@ const compileCSS = () => {
 const minifyCSS = () => {
   return gulp.src(['code/*/style.css', '20**/*/style.css', 'series/*/style.css'], {base: './'})
     .pipe(cleanCSS())
-    .on('error', failOnError)
+    .on('error', streamError)
     .pipe(rename({ suffix: '.min' }))
     .pipe(gulp.dest('.'))
 }
@@ -121,7 +121,7 @@ const minifyJS = (done) => {
 
     const streams = entries.map((entry) => {
       return gulp.src(entry)
-        .on('error', failOnError)
+        .on('error', streamError)
         .pipe(buffer())
         .pipe(uglify())
         .pipe(rename({ suffix: '.min' }))
