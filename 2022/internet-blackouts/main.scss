@@ -1,34 +1,41 @@
-@import '../../symlinked-styles/production/variables';
+@import "../../symlinked-styles/production/variables";
+@import "../../symlinked-styles/production/helpers";
 
 .blackouts {
   // always dark mode
   --white: #{$basalt};
-	--black: #EEE;
-	--charcoal: #DDD;
-	--basalt: #DDD;
-	--ash: #{$pumice};
-	--pumice: #{$ash};
-	--body: var(--white);
-	--mast: var(--black);
-	--bright: var(--dma);
-	--accent: var(--pumice);
-	color: var(--black);
+  --black: #eee;
+  --charcoal: #ddd;
+  --basalt: #ddd;
+  --ash: #{$pumice};
+  --pumice: #{$ash};
+  --body: var(--white);
+  --mast: var(--black);
+  --bright: var(--dmb);
+  --accent: var(--pumice);
+  color: var(--black);
 
   .progress-bar {
     background: white;
-    
+
     &--completed {
       background: var(--dmb);
     }
   }
 
   &__section {
+    width: calc(100vw - 40px);
+    max-width: 1440px;
+    > * {
+      @include article-width;
+      margin-bottom: 20px;
+    }
     > h5 {
       transform: translateY(40px);
     }
 
     > h3 {
-      padding-top: 50px;  // extra padding for the sake of the anchor links
+      padding-top: 50px; // extra padding for the sake of the anchor links
     }
   }
 
@@ -50,7 +57,7 @@
         }
 
         &::after {
-          content: '';
+          content: "";
           height: 1px;
           background: var(--dmb);
           width: calc(100% - 20px);
@@ -66,7 +73,7 @@
       }
 
       &::before {
-        content: '';
+        content: "";
         width: 10px;
         height: 10px;
         display: block;
@@ -74,7 +81,7 @@
         position: absolute;
         top: 4px;
         left: 0;
-        opacity: .25;
+        opacity: 0.25;
       }
 
       a {
@@ -122,12 +129,12 @@
           width: 20px;
           transition: opacity 100ms ease-out;
           pointer-events: none;
-          
+
           &.chevron {
             stroke: var(--dmb);
             opacity: 1;
           }
-          
+
           &.x {
             fill: var(--dmb);
             opacity: 0;
@@ -163,6 +170,108 @@
             opacity: 1;
           }
         }
+      }
+    }
+  }
+
+  &__glossary {
+    display: flex;
+    overflow-x: scroll;
+    border-top: 1px solid var(--dmb);
+    border-bottom: 5px solid var(--dmb);
+    z-index: 11;
+    position: relative;
+    background: #262626;
+    width: calc(100vw - 40px);
+    max-width: 1400px;
+    margin-bottom: 20px;
+
+    .glossary_container {
+      margin: 50px 15px;
+      flex-basis: 350px;
+      flex-shrink: 0;
+      height: 300px;
+      background: none;
+      border-radius: 10px;
+
+      .card {
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        transition: all 0.8s ease;
+        border-radius: 10px;
+        display: inline-block;
+
+        h3 {
+          margin-bottom: 24px;
+          font-family: Moderat, sans-serif;
+          color: white;
+          font-size: 22px;
+          line-height: 24.2px;
+          font-weight: 700;
+
+          &:after {
+            content: "";
+            display: block;
+            width: 50%;
+            height: 1px;
+            background-color: var(--dmb);
+            margin-top: 20px;
+          }
+        }
+        p {
+          font-family: "Gt Sectra", sans-serif;
+          color: white;
+          font-size: 18px;
+          line-height: 24px;
+        }
+
+        .front {
+          padding: 28px;
+          position: absolute;
+          width: 100%;
+          height: 100%;
+          backface-visibility: hidden;
+          border: 2px solid var(--dmb);
+          border-radius: 10px;
+
+          & .curl {
+            background: linear-gradient(to bottom right, var(--dmb) 50%, $basalt 50%);
+          }
+        }
+
+        .back {
+          padding: 28px;
+          position: absolute;
+          width: 100%;
+          height: 100%;
+          backface-visibility: hidden;
+          background: var(--dmb);
+          border: 2px solid var(--dmb);
+          transform: rotate3d(-1, 1, 0, 180deg);
+          border-radius: 10px;
+        }
+
+        &.flipCard {
+          transform: rotate3d(1, -1, 0, 180deg);
+        }
+
+        &:hover {
+          .curl {
+            width: 40px;
+            height: 40px;
+          }
+        }
+      }
+
+      .curl {
+        width: 30px;
+        height: 30px;
+        position: absolute;
+        border-radius: 10px 0 0 0;
+        right: -2px;
+        bottom: -2px;
+        transition: all 0.5s ease;
       }
     }
   }

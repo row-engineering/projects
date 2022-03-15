@@ -1,8 +1,10 @@
-(function() {
-	window.Blackouts = {
+import data from './data'
+
+(function () {
+  window.Blackouts = {
     // TO DO
     //  - clicking on nav or loading on a hash feels a little glitchy sometimes? like sometimes it doesn't work?
-		init() {
+    init() {
       document.body.classList.add('blackouts')
 
       this.headings = [...document.querySelectorAll('.post-content h5 + h3')]
@@ -13,7 +15,8 @@
       this.scrollToSection()
       this.onScroll()
       this.addEventListeners()
-		},
+      this.createGlossary()
+    },
 
     initNavs() {
       this.createNavs()
@@ -90,33 +93,33 @@
 
     scrollToSection() {
       const hash = location.hash.replace('#/', '')
-			const sectionHeader = document.getElementById(hash)
-			if (sectionHeader) {
-				const top = sectionHeader.getBoundingClientRect().top
-				scrollTo(0, scrollY + top)
-			}
+      const sectionHeader = document.getElementById(hash)
+      if (sectionHeader) {
+        const top = sectionHeader.getBoundingClientRect().top
+        scrollTo(0, scrollY + top)
+      }
     },
 
-		onScroll() {
+    onScroll() {
       const activeIdx = this.findActiveSection()
       this.updateActiveSection(activeIdx)
       this.updateNavProgressBar(activeIdx)
     },
 
-		findActiveSection() {
+    findActiveSection() {
       let active = false
       for (let i = this.headings.length - 1; i >= 0; i--) {
-				const heading = this.headings[i]
-				const rect = heading.getBoundingClientRect()
-				if (rect.top <= innerHeight * .333) {
+        const heading = this.headings[i]
+        const rect = heading.getBoundingClientRect()
+        if (rect.top <= innerHeight * .333) {
           active = i
-					break
-				}
-			}
+          break
+        }
+      }
       return active
     },
 
-		updateActiveSection(idx) {
+    updateActiveSection(idx) {
       if (idx !== false) {
         const slug = this.headings[idx].id
         if (location.hash.indexOf(slug) < 0) {  // only update when the in-view section is not the current one
@@ -126,7 +129,7 @@
       } else {
         history.pushState('', document.title, location.pathname + location.search)
       }
-		},
+    },
 
     updateNavProgressBar(idx) {
       this.headings.forEach((h, i) => {
@@ -185,8 +188,36 @@
         this.updateNavs(idx)
         this.mobileNav.classList.remove('open')
       }))
-    }
-	}
+    },
+    createGlossary() {
+      let cardHTML = '<div class="blackouts__glossary">'
+      data.glossary.forEach(card => {
+        cardHTML += `<div class="glossary_container">
+                      <div class="card">
+                        <div class="front">
+                          <div class="curl"></div>
+                          <h3>${card.term}</h3>
+                          <p>${card.definition}</p>
+                        </div>
+                        <div class="back">
+                          <p>${card.cardBack}</p>
+                        </div>
+                      </div>
+                    </div>`
+    })
+      cardHTML += '</div>'
 
-	Blackouts.init()
+      const postContainer = document.querySelector('p:nth-child(3)')
+      if (postContainer) {
+        postContainer.insertAdjacentHTML('afterend', cardHTML)
+        const cards = document.querySelectorAll('.card')
+        cards.forEach((card) => card.addEventListener('click', () => {
+          card.classList.toggle('flipCard')
+        })
+        )
+      }
+    }
+  }
+
+  Blackouts.init()
 }())
