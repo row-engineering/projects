@@ -16,6 +16,7 @@ import data from './data'
       this.onScroll()
       this.addEventListeners()
       this.createGlossary()
+      this.createStepThrough()
     },
 
     initNavs() {
@@ -216,6 +217,32 @@ import data from './data'
         })
         )
       }
+    },
+    createStepThrough() {
+      let instructionsHTML = document.createElement('div');
+      instructionsHTML.className = 'blackouts__stepthrough'
+
+      const list = document.querySelector('h2 + p + ol')
+      if (list) {
+        const listItems = list.querySelectorAll('li')
+        const title = list.previousSibling.previousSibling.innerText;
+        const description = list.previousSibling.innerText;
+        list.parentElement.removeChild(list.previousSibling.previousSibling);
+        list.parentElement.removeChild(list.previousSibling);
+
+        let innerHTML = `<div class="step_container title_box"><h3>${title}</h3><p>${description}</p></div>`
+        for (let i = 0; i < listItems.length; i++) {
+          innerHTML += `
+              <div class="step_container">
+                <h2>${i + 1}</h2>
+                <p>${listItems[i].innerText}</p>
+              </div>
+            `
+        }
+
+        instructionsHTML.innerHTML = innerHTML
+        list.parentElement.replaceChild(instructionsHTML, list)
+        }
     }
   }
 

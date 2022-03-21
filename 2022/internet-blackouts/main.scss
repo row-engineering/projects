@@ -337,6 +337,84 @@
       }
     }
   }
+  &__stepthrough {
+    display: flex;
+    overflow-x: scroll;
+    border-top: 1px solid var(--dmb);
+    border-bottom: 5px solid var(--dmb);
+    z-index: 11;
+    position: relative;
+    background: $basalt;
+    width: calc(100vw - 40px);
+    max-width: 1400px;
+    margin-bottom: 20px;
+    height: 300px;
+
+    .step_container {
+      margin: 67px 35px 50px;
+      flex-basis: 350px;
+      flex-shrink: 0;
+      width: 300px;
+      background: none;
+      &.title_box {
+        border-right: 1px dashed var(--dmb);
+        margin: 50px 0;
+        padding-right: 40px;
+      }
+      h2 {
+        font-family: "Input Mono", sans-serif;
+        font-weight: 700;
+        color: white;
+        font-size: 40px;
+        line-height: 44px;
+
+        &:after {
+          content: "";
+          display: block;
+          width: 21px;
+          height: 2px;
+          background-color: var(--dmb);
+          margin-left: 4px;
+        }
+        &:before {
+          content: "";
+          display: block;
+          border-bottom: 2px dashed var(--dmb);
+          width: 360px;
+          margin-left: 41px;
+          margin-bottom: -20px;
+        }
+      }
+      h3 {
+        margin-bottom: 24px;
+        font-family: Moderat, sans-serif;
+        color: white;
+        font-size: 22px;
+        line-height: 24.2px;
+        font-weight: 700;
+      }
+      p {
+        font-family: "Gt Sectra", serif;
+        color: white;
+        font-size: 18px;
+        line-height: 24px;
+      }
+      &:nth-child(n + 11) {
+        h2:before {
+          width: 350px;
+          margin-left: 60px;
+        }
+        h2:after {
+          width: 45px;
+        }
+      }
+      &:last-child {
+        h2:before {
+          width: 0;
+        }
+      }
+    }
+  }
 
   @media (min-width: $desktop) {
     &__nav {
