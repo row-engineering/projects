@@ -205,7 +205,7 @@ import data from './data'
                         </div>
                       </div>
                     </div>`
-    })
+      })
       cardHTML += '</div></div>'
 
       const postContainer = document.querySelector('p:nth-child(3)')
@@ -219,18 +219,22 @@ import data from './data'
       }
     },
     createStepThrough() {
-      let instructionsHTML = document.createElement('div');
+      let instructionsHTML = document.createElement('div')
       instructionsHTML.className = 'blackouts__stepthrough'
 
       const list = document.querySelector('h2 + p + ol')
       if (list) {
         const listItems = list.querySelectorAll('li')
-        const title = list.previousSibling.previousSibling.innerText;
-        const description = list.previousSibling.innerText;
-        list.parentElement.removeChild(list.previousSibling.previousSibling);
-        list.parentElement.removeChild(list.previousSibling);
+        const title = list.previousSibling.previousSibling.innerText
+        const description = list.previousSibling.innerText
+        list.parentElement.removeChild(list.previousSibling.previousSibling)
+        list.parentElement.removeChild(list.previousSibling)
 
-        let innerHTML = `<div class="step_container title_box"><h3>${title}</h3><p>${description}</p></div>`
+        let innerHTML = `<div class="steps_wrapper">
+                          <div class="step_container title_box">
+                            <h3>${title}</h3>
+                            <p>${description}</p>
+                          </div>`
         for (let i = 0; i < listItems.length; i++) {
           innerHTML += `
               <div class="step_container">
@@ -239,10 +243,11 @@ import data from './data'
               </div>
             `
         }
+        innerHTML += '</div>'
 
         instructionsHTML.innerHTML = innerHTML
         list.parentElement.replaceChild(instructionsHTML, list)
-        }
+      }
     }
   }
 
