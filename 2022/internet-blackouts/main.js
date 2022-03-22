@@ -190,9 +190,9 @@ import data from './data'
       }))
     },
     createGlossary() {
-      let cardHTML = '<div class="blackouts__glossary">'
+      let cardHTML = '<div class="blackouts__glossary"><div class="glossary_wrapper">'
       data.glossary.forEach(card => {
-        cardHTML += `<div class="glossary_container">
+        cardHTML += `<div class="card_container">
                       <div class="card">
                         <div class="front">
                           <div class="curl"></div>
@@ -205,7 +205,7 @@ import data from './data'
                       </div>
                     </div>`
     })
-      cardHTML += '</div>'
+      cardHTML += '</div></div>'
 
       const postContainer = document.querySelector('p:nth-child(3)')
       if (postContainer) {
