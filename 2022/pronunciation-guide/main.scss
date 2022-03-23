@@ -3,90 +3,145 @@
 /* BUBBLE MIXINS */
 
 @mixin speech-bubble {
-  &::before,
-  &::after {
-    content: '';
-    display: block;
-    position: absolute;
-    width: 0;
-    border-style: solid;
-  }
+  .triangle {
+    &,
+    &::before,
+    &::after {
+      display: block;
+      position: absolute;
+      width: 0;
+      border-style: solid;
+    }
 
-  &::before {
-    opacity: .5;
+    &::before,
+    &::after {
+      content: '';
+      z-index: -1;
+    }
+
+    &::after {
+      opacity: .5;
+    }
   }
 }
 
 @mixin top-left-bubble {
   @include speech-bubble;
 
-  &::before {
-    top: -22px;
-    left: 19px;
-    border-width: 0 22px 22px 0;
-    border-color: var(--bright) $transparent-white;
-  }
-
-  &::after {
+  .triangle {
     top: -19px;
     left: 20px;
     border-width: 0 20px 20px 0;
     border-color: var(--accent) $transparent-white;
+
+    // border
+    &::before {
+      top: -2px;
+      left: -1px;
+      border-width: 0 22px 22px 0;
+      border-color: var(--bright) $transparent-white;
+    }
   }
 }
 
 @mixin top-right-bubble {
   @include speech-bubble;
 
-  &::before {
-    top: -14px;
-    right: 14px;
-    border-width: 22px 22px 0 0;
-    border-color: $transparent-white var(--bright);
-    z-index: -1;
-  }
-
-  &::after {
+  .triangle {
     top: -19px;
     right: 20px;
     border-width: 20px 20px 0 0;
     border-color: $transparent-white var(--accent);
+
+    // border
+    &::before {
+      bottom: 0;
+      left: -1px;
+      border-width: 22px 22px 0 0;
+      border-color: $transparent-white var(--bright);
+    }
+
+    // drop shadow
+    &::after {
+      top: -14px;
+      left: 15px;
+      border-width: 22px 22px 0 0;
+      border-color: $transparent-white var(--bright);
+      z-index: -1;
+      transition: top 300ms ease, left 300ms ease;
+    }
+  }
+
+  &.playing .triangle::after {
+    top: -11px;
+    left: 12px;
   }
 }
 
 @mixin bottom-left-bubble {
   @include speech-bubble;
 
-  &::before {
-    bottom: -27px;
-    left: 25px;
-    border-width: 17px 17px 0 0;
-    border-color: var(--bright) $transparent-white;
-  }
-
-  &::after {
+  .triangle {
     bottom: -19px;
     left: 20px;
     border-width: 20px 20px 0 0;
     border-color: var(--accent) $transparent-white;
+
+    // border
+    &::before {
+      bottom: -2px;
+      left: -1px;
+      border-width: 22px 22px 0 0;
+      border-color: var(--bright) $transparent-white;
+    }
+
+    // drop shadow
+    &::after {
+      top: -9px;
+      left: 5px;
+      border-width: 17px 17px 0 0;
+      border-color: var(--bright) $transparent-white;
+      z-index: -1;
+      transition: top 300ms ease, border-width 300ms ease;
+    }
+  }
+
+  &.playing .triangle::after {
+    top: -12px;
+    border-width: 15px 15px 0 0;
   }
 }
 
 @mixin bottom-right-bubble {
   @include speech-bubble;
 
-  &::before {
-    bottom: -27px;
-    right: 13px;
-    border-width: 0 17px 17px 0;
-    border-color: $transparent-white var(--bright);
-  }
-
-  &::after {
+  .triangle {
     bottom: -19px;
     right: 20px;
     border-width: 0 20px 20px 0;
     border-color: $transparent-white var(--accent);
+
+    // border
+    &::before {
+      top: 0;
+      left: -1px;
+      border-width: 0 22px 22px 0;
+      border-color: $transparent-white var(--bright);
+    }
+
+    // drop shadow
+    &::after {
+      bottom: -28px;
+      left: 16px;
+      border-width: 0 17px 17px 0;
+      border-color: $transparent-white var(--bright);
+      transition: bottom 300ms ease, border-width 300ms ease;
+    }
+  }
+
+  &.playing .triangle::after {
+    bottom: -23px;
+    border-width: 0 15px 15px 0;
   }
 }
 
@@ -108,13 +163,15 @@ ul:not(.pronunciation-guide__items) {
 
   li.pronunciation-guide__item {
     font-family: $moderat;
-    font-size: 1.8rem;
+    position: relative;
+    top: 0;
     padding: 20px;
     margin: 0 auto 25px;
     max-width: 400px;
     background: var(--accent);
     border-radius: 5px;
     border: $default-border;
+    transition: top 300ms ease;
 
     // hide default list style
     &::before {
@@ -134,14 +191,52 @@ ul:not(.pronunciation-guide__items) {
       border-radius: 5px;
       opacity: .5;
       z-index: -1;
+      transition: top 300ms ease, left 300ms ease;
     }
 
     // speech bubble
     &:first-child {
-      .pronunciation-guide__item-wrapper {
-        @include top-left-bubble;
+      @include top-left-bubble;
+    }
+
+    &.playing {
+      top: 3px;
+
+      // drop shadow
+      &::after {
+        top: 7px;
+        left: 7px;
+      }
+
+      svg path {
+        &#inner-ring {
+          animation: inner-ring 1s ease infinite forwards;
+        }
+
+        &#outer-ring {
+          animation: outer-ring 1s ease infinite forwards;
+        }
+
+        @keyframes inner-ring {
+          0% { opacity: 0; }
+          50% { opacity: 1; }
+        }
+
+        @keyframes outer-ring {
+          0% { opacity: 0; }
+          100% { opacity: 1; }
+        }
       }
     }
+  }
+
+  &__item-wrapper {
+    display: block;
+    width: 100%;
+    height: 100%;
+    font-size: 1.8rem;
+    text-align: left;
+    cursor: pointer;
   }
 
   &__word,
@@ -154,42 +249,14 @@ ul:not(.pronunciation-guide__items) {
   }
 
   &__prono {
-    button {
-      height: 38px;
-      padding: 10px;
-      margin-left: -10px;
-      cursor: pointer;
+    svg {
+      fill: var(--bright);
+      width: 18px;
+      height: 18px;
+      margin-right: 5px;
 
-      svg {
-        fill: var(--bright);
-        width: 18px;
-        height: 18px;
-
-        path {
-          opacity: 1;
-        }
-      }
-
-      &.playing {
-        svg path {
-          &#inner-ring {
-            animation: inner-ring 1s ease infinite forwards;
-          }
-          
-          &#outer-ring {
-            animation: outer-ring 1s ease infinite forwards;
-          }
-
-          @keyframes inner-ring {
-            0% { opacity: 0; }
-            50% { opacity: 1; }
-          }
-          
-          @keyframes outer-ring {
-            0% { opacity: 0; }
-            100% { opacity: 1; }
-          }
-        }
+      path {
+        opacity: 1;
       }
     }
 
@@ -199,6 +266,13 @@ ul:not(.pronunciation-guide__items) {
   }
 
   @media (min-width: $tablet) {
+    %top-left-bubble { @include top-left-bubble; }
+    %top-right-bubble { @include top-right-bubble; }
+    %bottom-left-bubble { @include bottom-left-bubble; }
+    %bottom-right-bubble { @include bottom-right-bubble; }
+
+    $bubbles: top-left-bubble, top-right-bubble, bottom-left-bubble, bottom-right-bubble;
+
     ul.pronunciation-guide__items {
       display: grid;
       grid-gap: 40px 30px;
@@ -209,30 +283,27 @@ ul:not(.pronunciation-guide__items) {
     li.pronunciation-guide__item {
       width: 100%;
 
-      %top-left-bubble { @include top-left-bubble; }
-      %top-right-bubble { @include top-right-bubble; }
-      %bottom-left-bubble { @include bottom-left-bubble; }
-      %bottom-right-bubble { @include bottom-right-bubble; }
-
-      $bubbles: top-left-bubble, top-right-bubble, bottom-left-bubble, bottom-right-bubble;
-
       @for $i from 2 through 25 { // skip first child, which already has a speech bubble
         &:nth-child(#{$i}) {
-          .pronunciation-guide__item-wrapper {
-            $bubble: nth($bubbles, random(4));
-            @extend %#{$bubble};
-          }
+          $bubble: nth($bubbles, random(4));
+          @extend %#{$bubble};
         }
       }
     }
   }
 
   @media (min-width: $tablet) and (max-width: $desktop) {
-    li.pronunciation-guide__item {
+    &__item-wrapper {
       font-size: 1.4rem;
     }
 
     &__prono {
+      svg {
+        width: 15px;
+        height: 15px;
+        transform: translateY(1px);
+      }
+
       span {
         font-size: 2.2rem;
       }
