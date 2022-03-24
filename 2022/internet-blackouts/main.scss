@@ -180,7 +180,7 @@
     max-width: 1400px;
     border-top: 1px solid var(--dmb);
     border-bottom: 5px solid var(--dmb);
-    z-index: 11;
+    z-index: 16;
     background: $basalt;
     margin-bottom: 20px;
 
@@ -359,7 +359,7 @@
   &__stepthrough {
     width: calc(100vw - 40px);
     max-width: 1400px;
-    z-index: 11;
+    z-index: 16;
     position: relative;
     background: $basalt;
     margin-bottom: 20px;
