@@ -24,6 +24,7 @@ import loadScript from '../../shared/utils/load-script'
         }
         listItem.innerHTML = markup
       })
+      this.list.className = 'pronunciation-guide__items'
     },
 
     getItemMarkup(listItem) {
@@ -98,7 +99,7 @@ import loadScript from '../../shared/utils/load-script'
     },
 
     justRellax() {
-      this.list.className = 'pronunciation-guide__items rellax'
+      this.list.classList.add('rellax')
       this.list.dataset.rellaxSpeed = 30
 
       this.rellax = new Rellax('.rellax')
@@ -123,7 +124,6 @@ import loadScript from '../../shared/utils/load-script'
 
     addResizeListener() {
       window.addEventListener('debouncedresize', () => {
-        this.postContentHeight = this.postContent.clientHeight
         if (this.isMobile !== r.isMobile()) {
     			this.isMobile = r.isMobile()
           if (!this.rellax && !this.isMobile) {
@@ -131,7 +131,10 @@ import loadScript from '../../shared/utils/load-script'
           } else if (this.isMobile && this.rellax) {
             this.rellax.destroy()
             this.rellax = false
+            this.postContent.style.height = ''
           }
+        } else if (!this.isMobile) {
+          this.postContentHeight = this.postContent.clientHeight
         }
       })
     }
