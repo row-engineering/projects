@@ -41,6 +41,11 @@
       border-width: 0 22px 22px 0;
       border-color: var(--bright) $transparent-white;
     }
+
+    // drop shadow
+    &::after {
+      content: none;
+    }
   }
 }
 
@@ -48,7 +53,7 @@
   @include speech-bubble;
 
   .triangle {
-    top: -19px;
+    top: -18px;
     right: 20px;
     border-width: 20px 20px 0 0;
     border-color: $transparent-white var(--accent);
@@ -73,7 +78,7 @@
   }
 
   &.playing .triangle::after {
-    top: -11px;
+    top: -10px;
     left: 12px;
   }
 }
@@ -82,7 +87,7 @@
   @include speech-bubble;
 
   .triangle {
-    bottom: -19px;
+    bottom: -18px;
     left: 20px;
     border-width: 20px 20px 0 0;
     border-color: var(--accent) $transparent-white;
@@ -97,17 +102,17 @@
 
     // drop shadow
     &::after {
-      top: -9px;
+      bottom: -9px;
       left: 5px;
       border-width: 17px 17px 0 0;
       border-color: var(--bright) $transparent-white;
       z-index: -1;
-      transition: top 300ms ease, border-width 300ms ease;
+      transition: bottom 300ms ease, border-width 300ms ease;
     }
   }
 
   &.playing .triangle::after {
-    top: -12px;
+    bottom: -4px;
     border-width: 15px 15px 0 0;
   }
 }
@@ -116,7 +121,7 @@
   @include speech-bubble;
 
   .triangle {
-    bottom: -19px;
+    bottom: -18px;
     right: 20px;
     border-width: 0 20px 20px 0;
     border-color: $transparent-white var(--accent);
@@ -131,16 +136,16 @@
 
     // drop shadow
     &::after {
-      bottom: -28px;
+      top: 12px;
       left: 16px;
       border-width: 0 17px 17px 0;
       border-color: $transparent-white var(--bright);
-      transition: bottom 300ms ease, border-width 300ms ease;
+      transition: top 300ms ease, border-width 300ms ease;
     }
   }
 
   &.playing .triangle::after {
-    bottom: -23px;
+    top: 9px;
     border-width: 0 15px 15px 0;
   }
 }
@@ -248,6 +253,8 @@ ul:not(.pronunciation-guide__items) {
   }
 
   &__prono {
+    margin: 5px 0;
+
     svg {
       fill: var(--bright);
       width: 18px;
@@ -261,6 +268,7 @@ ul:not(.pronunciation-guide__items) {
 
     span {
       font-size: 3rem;
+      line-height: 1;
     }
   }
 
@@ -273,10 +281,12 @@ ul:not(.pronunciation-guide__items) {
     $bubbles: top-left-bubble, top-right-bubble, bottom-left-bubble, bottom-right-bubble;
 
     ul.pronunciation-guide__items {
+      position: relative;
       display: grid;
       grid-gap: 40px 30px;
       width: calc(100vw - 40px);
       max-width: $maxwidth;
+      z-index: 15;
     }
 
     li.pronunciation-guide__item {

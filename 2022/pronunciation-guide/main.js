@@ -5,12 +5,14 @@ import loadScript from '../../shared/utils/load-script'
     init() {
       document.body.classList.add('pronunciation-guide')
 
+      this.list = document.querySelector('.post-content > ul')
       this.listItems = document.querySelectorAll('.post-content > ul > li')
 
       if (this.listItems) {
         this.groupContent()
         this.initParallax()
         this.addPlayListeners()
+        this.addResizeListener()
       }
     },
 
@@ -19,8 +21,6 @@ import loadScript from '../../shared/utils/load-script'
         const markup = this.getItemMarkup(listItem)
         if (markup) {
           listItem.className = 'pronunciation-guide__item'
-          // listItem.className = 'pronunciation-guide__item rellax'
-          // listItem.dataset.rellaxSpeed = Math.floor(Math.random() * 5) + 1 // random number between 1-5
         }
         listItem.innerHTML = markup
       })
@@ -69,6 +69,7 @@ import loadScript from '../../shared/utils/load-script'
     },
 
     initParallax() {
+			this.isMobile = r.isMobile()
 			const is2G = false
 			var connection = navigator.connection || false
 			if (connection) {
@@ -76,7 +77,7 @@ import loadScript from '../../shared/utils/load-script'
 					is2G = true
 				}
 			}
-			if (!is2G) {
+			if (!this.isMobile && !is2G) {
         loadScript('rellax/rellax.min.js', () => this.justRellax())
       }
     },
@@ -97,15 +98,42 @@ import loadScript from '../../shared/utils/load-script'
     },
 
     justRellax() {
-      const list = this.listItems[0].parentElement
-      list.className = 'pronunciation-guide__items rellax'
-      list.dataset.rellaxSpeed = 30
+      this.list.className = 'pronunciation-guide__items rellax'
+      this.list.dataset.rellaxSpeed = 30
 
-      new Rellax('.rellax')
+      this.rellax = new Rellax('.rellax')
 
-      // TO DO: handle extra whitespace at bottom of page
-      // window.addEventListener('throttledscroll', () => {
-      // })
+      this.handleParallaxWhitespace()
+    },
+
+    handleParallaxWhitespace() {
+      this.postContent = document.querySelector('.post-content')
+      this.postContentHeight = this.postContent.clientHeight
+
+      window.addEventListener('scroll', () => this.adjustContentHeight())
+    },
+
+    adjustContentHeight() {
+      const transform = this.list.style.transform
+      if (transform && transform.indexOf('translate3d') === 0) {
+        const yTransform = transform.split(',')[1]
+        this.postContent.style.height = `${this.postContentHeight - Math.abs(parseInt(yTransform))}px`
+      }
+    },
+
+    addResizeListener() {
+      window.addEventListener('debouncedresize', () => {
+        this.postContentHeight = this.postContent.clientHeight
+        if (this.isMobile !== r.isMobile()) {
+    			this.isMobile = r.isMobile()
+          if (!this.rellax && !this.isMobile) {
+            loadScript('rellax/rellax.min.js', () => this.justRellax())
+          } else if (this.isMobile && this.rellax) {
+            this.rellax.destroy()
+            this.rellax = false
+          }
+        }
+      })
     }
   }
 
