@@ -1,24 +1,29 @@
+import loadScript from '../../shared/utils/load-script'
+
 (function() {
 	window.PronoGuide = {
     init() {
       document.body.classList.add('pronunciation-guide')
 
-      this.groupContent()
-      this.addPlayListeners()
+      this.listItems = document.querySelectorAll('.post-content > ul > li')
+
+      if (this.listItems) {
+        this.groupContent()
+        this.initParallax()
+        this.addPlayListeners()
+      }
     },
 
     groupContent() {
-      const list = document.querySelector('.post-content ul')
-      if (list) {
-        list.childNodes.forEach(listItem => {
-          const markup = this.getItemMarkup(listItem)
-          if (markup) {
-            listItem.classList.add('pronunciation-guide__item')
-          }
-          listItem.innerHTML = markup
-        })
-      }
-      list.classList.add('pronunciation-guide__items')
+      this.listItems.forEach(listItem => {
+        const markup = this.getItemMarkup(listItem)
+        if (markup) {
+          listItem.className = 'pronunciation-guide__item'
+          // listItem.className = 'pronunciation-guide__item rellax'
+          // listItem.dataset.rellaxSpeed = Math.floor(Math.random() * 5) + 1 // random number between 1-5
+        }
+        listItem.innerHTML = markup
+      })
     },
 
     getItemMarkup(listItem) {
@@ -53,6 +58,7 @@
                     <span class="pronunciation-guide__desc">${description}</span>
                     <span class="triangle"></span>
                   </button>
+                  <span class="shadow"></span>
                 `
               }
             }
@@ -60,6 +66,19 @@
         }
       }
       return newMarkup
+    },
+
+    initParallax() {
+			const is2G = false
+			var connection = navigator.connection || false
+			if (connection) {
+				if (connection.effectiveType.indexOf('2g') > -1 ) {
+					is2G = true
+				}
+			}
+			if (!is2G) {
+        loadScript('rellax/rellax.min.js', () => this.justRellax())
+      }
     },
 
     addPlayListeners() {
@@ -75,6 +94,18 @@
         audio.addEventListener('ended', () => container.classList.remove('playing'))
         audio.play()
       }
+    },
+
+    justRellax() {
+      const list = this.listItems[0].parentElement
+      list.className = 'pronunciation-guide__items rellax'
+      list.dataset.rellaxSpeed = 30
+
+      new Rellax('.rellax')
+
+      // TO DO: handle extra whitespace at bottom of page
+      // window.addEventListener('throttledscroll', () => {
+      // })
     }
   }
 

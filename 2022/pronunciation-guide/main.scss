@@ -29,7 +29,7 @@
   @include speech-bubble;
 
   .triangle {
-    top: -19px;
+    top: -18px;
     left: 20px;
     border-width: 0 20px 20px 0;
     border-color: var(--accent) $transparent-white;
@@ -63,7 +63,7 @@
 
     // drop shadow
     &::after {
-      top: -14px;
+      top: -13px;
       left: 15px;
       border-width: 22px 22px 0 0;
       border-color: $transparent-white var(--bright);
@@ -147,6 +147,10 @@
 
 /* STYLES */
 
+.progress-bar {
+  display: none;
+}
+
 // hide list before it's styled
 ul:not(.pronunciation-guide__items) {
   display: none;
@@ -165,22 +169,19 @@ ul:not(.pronunciation-guide__items) {
     font-family: $moderat;
     position: relative;
     top: 0;
-    padding: 20px;
     margin: 0 auto 25px;
     max-width: 400px;
-    background: var(--accent);
-    border-radius: 5px;
-    border: $default-border;
     transition: top 300ms ease;
 
-    // hide default list style
     &::before {
-      content: none;
+      content: none;  // hide default list style
     }
 
-    // drop shadow
-    &::after {
-      content: '';
+    &:first-child {
+      @include top-left-bubble;
+    }
+
+    .shadow {
       display: block;
       width: 100%;
       height: 100%;
@@ -194,19 +195,8 @@ ul:not(.pronunciation-guide__items) {
       transition: top 300ms ease, left 300ms ease;
     }
 
-    // speech bubble
-    &:first-child {
-      @include top-left-bubble;
-    }
-
     &.playing {
       top: 3px;
-
-      // drop shadow
-      &::after {
-        top: 7px;
-        left: 7px;
-      }
 
       svg path {
         &#inner-ring {
@@ -227,6 +217,11 @@ ul:not(.pronunciation-guide__items) {
           100% { opacity: 1; }
         }
       }
+
+      .shadow {
+        top: 7px;
+        left: 7px;
+      }
     }
   }
 
@@ -234,8 +229,12 @@ ul:not(.pronunciation-guide__items) {
     display: block;
     width: 100%;
     height: 100%;
+    padding: 20px;
     font-size: 1.8rem;
     text-align: left;
+    background: var(--accent);
+    border-radius: 5px;
+    border: $default-border;
     cursor: pointer;
   }
 
