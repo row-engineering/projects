@@ -65,30 +65,41 @@ import data from './data'
 
     groupContent() {
       const postContent = document.querySelector('.post-content')
-      this.headings.forEach(sectionTitle => {
-        const section = document.createElement('section')
-        section.className = 'blackouts__section'
-        section.dataset.section = sectionTitle.id
+      this.headings.forEach(heading => {
+        this.headingMarkup(heading)
+        this.sectionMarkup(heading, postContent)
+      })
+    },
 
-        section.appendChild(sectionTitle.previousElementSibling)  // start with the pre-header (e.g. Part 1, Part 2, etc)
+    headingMarkup(heading) {
+      heading.innerHTML = `<span>${heading.innerText}</span>`
+      const span = heading.querySelector('span')
+      span.dataset.content = span.innerText
+    },
 
-        let el = sectionTitle
-        while (el && !this.headings.includes(el.nextElementSibling)) {
-          const next = el.nextElementSibling
-          section.appendChild(el)
-          el = next
-        }
+    sectionMarkup(heading, postContent) {
+      const section = document.createElement('section')
+      section.className = 'blackouts__section'
+      section.dataset.section = heading.id
 
-        if (el && el.nextElementSibling) {
-          postContent.insertBefore(section, el)
-        } else {
-          postContent.appendChild(section)
-        }
+      section.appendChild(heading.previousElementSibling)  // start with the pre-header (e.g. Part 1, Part 2, etc)
 
-        this.sections.push({
-          el: section,
-          height: section.clientHeight
-        })
+      let el = heading
+      while (el && !this.headings.includes(el.nextElementSibling)) {
+        const next = el.nextElementSibling
+        section.appendChild(el)
+        el = next
+      }
+
+      if (el && el.nextElementSibling) {
+        postContent.insertBefore(section, el)
+      } else {
+        postContent.appendChild(section)
+      }
+
+      this.sections.push({
+        el: section,
+        height: section.clientHeight
       })
     },
 

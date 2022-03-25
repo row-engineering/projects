@@ -1,12 +1,12 @@
-@import "../../symlinked-styles/production/variables";
-@import "../../symlinked-styles/production/helpers";
+@import '../../symlinked-styles/production/variables';
+@import '../../symlinked-styles/production/helpers';
 
 .blackouts {
   // always dark mode
   --white: #{$basalt};
-  --black: #eee;
-  --charcoal: #ddd;
-  --basalt: #ddd;
+  --black: #EEE;
+  --charcoal: #DDD;
+  --basalt: #DDD;
   --ash: #{$pumice};
   --pumice: #{$ash};
   --body: var(--white);
@@ -26,16 +26,82 @@
   &__section {
     width: calc(100vw - 40px);
     max-width: 1440px;
+
     > * {
       @include article-width;
       margin-bottom: 20px;
     }
+
     > h5 {
+      font-family: $monospace;
+      color: var(--bright);
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
       transform: translateY(40px);
     }
 
     > h3 {
+      display: flex;
+      // justify-content: center;
+      color: white;
+      font-size: 4rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
       padding-top: 50px; // extra padding for the sake of the anchor links
+
+      span {
+        position: relative;
+
+        &::before,
+        &::after {
+          content: attr(data-content);
+          display: block;
+          color: white;
+          position: absolute;
+          width: calc(100% + 6px);
+          height: 100%;
+          background: var(--body);
+          bottom: 0;
+          overflow: hidden;
+        }
+
+        &::before {
+          left: 3px;
+          text-shadow: -2px 0 $bright-70;
+          animation: glitch-animation-1 3s linear infinite alternate-reverse;
+        }
+
+        &::after {
+          left: -3px;
+          text-shadow: -2px 0 $bright-10;
+          animation: glitch-animation-2 3s linear infinite alternate-reverse;
+        }
+      }
+
+      @keyframes glitch-animation-1 {
+        0% { clip: rect(87px, 350px, 96px, 30px) }
+        5% { clip: rect(30px, 350px, 89px, 30px) }
+        10% { clip: rect(118px, 350px, 96px, 30px) }
+        15% { clip: rect(54px, 350px, 149px, 30px) }
+        20% { clip: rect(141px, 350px, 104px, 30px) }
+        25% { clip: rect(20px, 350px, 55px, 30px) }
+        30% { clip: rect(27px, 350px, 27px, 30px) }
+        35% { clip: auto }
+        100% { clip: auto }
+      }
+
+      @keyframes glitch-animation-2 {
+        0% { clip: rect(148px, 350px, 90px, 30px) }
+        5% { clip: rect(27px, 350px, 15px, 30px) }
+        10% { clip: rect(114px, 350px, 18px, 30px) }
+        15% { clip: rect(120px, 350px, 69px, 30px) }
+        20% { clip: rect(106px, 350px, 15px, 30px) }
+        25% { clip: rect(61px, 350px, 97px, 30px) }
+        30% { clip: rect(102px, 350px, 3px, 30px) }
+        35% { clip: auto }
+        100% { clip: auto }
+      }
     }
   }
 
@@ -57,7 +123,7 @@
         }
 
         &::after {
-          content: "";
+          content: '';
           height: 1px;
           background: var(--dmb);
           width: calc(100% - 20px);
@@ -73,7 +139,7 @@
       }
 
       &::before {
-        content: "";
+        content: '';
         width: 10px;
         height: 10px;
         display: block;
@@ -283,14 +349,14 @@
 
           h3 {
             margin-bottom: 24px;
-            font-family: Moderat, sans-serif;
+            font-family: $moderat;
             color: white;
             font-size: 22px;
             line-height: 24.2px;
             font-weight: 700;
 
             &:after {
-              content: "";
+              content: '';
               display: block;
               width: 50%;
               height: 1px;
@@ -300,7 +366,7 @@
           }
 
           p {
-            font-family: "Gt Sectra", sans-serif;
+            font-family: $gtsectra;
             color: white;
             font-size: 18px;
             line-height: 24px;
@@ -356,6 +422,7 @@
       }
     }
   }
+
   &__stepthrough {
     width: calc(100vw - 40px);
     max-width: 1400px;
@@ -421,14 +488,14 @@
       }
 
       h2 {
-        font-family: "Input Mono", sans-serif;
+        font-family: $monospace;
         font-weight: 700;
         color: white;
         font-size: 40px;
         line-height: 44px;
 
         &:after {
-          content: "";
+          content: '';
           display: block;
           width: 21px;
           height: 2px;
@@ -436,13 +503,14 @@
           margin-left: 4px;
         }
 
-        &:before {
-          content: "";
+        &::before {
+          content: '';
           display: block;
           border-bottom: 2px dashed var(--dmb);
           width: 360px;
           margin-left: 35px;
           margin-bottom: -20px;
+
           @media (max-width: $tablet) {
             width: 325px;
           }
@@ -451,7 +519,7 @@
 
       h3 {
         margin-bottom: 24px;
-        font-family: Moderat, sans-serif;
+        font-family: $moderat;
         color: white;
         font-size: 22px;
         line-height: 24.2px;
@@ -459,7 +527,7 @@
       }
 
       p {
-        font-family: "Gt Sectra", serif;
+        font-family: $gtsectra;
         color: white;
         font-size: 18px;
         line-height: 24px;
@@ -467,7 +535,7 @@
       }
 
       &:nth-child(n + 11) {
-        h2:before {
+        h2::before {
           width: 350px;
           margin-left: 60px;
           @media (max-width: $tablet) {
@@ -481,10 +549,16 @@
       }
 
       &:last-child {
-        h2:before {
+        h2::before {
           width: 0;
         }
       }
+    }
+  }
+
+  @media (min-width: $tablet) {
+    &__section > h3 {
+      font-size: 5rem;
     }
   }
 
