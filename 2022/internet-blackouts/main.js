@@ -33,7 +33,7 @@ import data from './data'
     createNavs() {
       let markup = '<ul>'
       this.headings.forEach(heading => {
-        markup += `<li><a href="#${heading.id}">${heading.innerText}</a></li>`
+        markup += `<a href="#${heading.id}"><li>${heading.innerText}</li></a>`
       })
       markup += '</ul>'
 
