@@ -241,6 +241,7 @@ ul:not(.pronunciation-guide__items) {
     border-radius: 5px;
     border: $default-border;
     cursor: pointer;
+    -webkit-tap-highlight-color: $transparent-white;
   }
 
   &__word,
