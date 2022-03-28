@@ -52,7 +52,6 @@
 
       span {
         position: relative;
-        animation: glitch-text-shift 3s linear infinite alternate-reverse;
 
         &::before,
         &::after {
@@ -69,25 +68,23 @@
 
         &::before {
           left: 3px;
-          text-shadow: -2px 0 $bright-70;
+          text-shadow: -2px 0 #00FFFF, 0px -2px #FF00FF, 2px 0 #FFFF00;
           animation: glitch-animation-1 3s linear infinite alternate-reverse;
         }
 
         &::after {
-          left: -3px;
-          text-shadow: -2px 0 $bright-10;
           animation: glitch-animation-2 3s linear infinite alternate-reverse;
         }
       }
 
       @keyframes glitch-animation-1 {
-        0% { clip: rect(87px, 350px, 96px, 30px) }
-        5% { clip: rect(30px, 350px, 89px, 30px) }
-        10% { clip: rect(118px, 350px, 96px, 30px) }
-        15% { clip: rect(54px, 350px, 149px, 30px) }
-        20% { clip: rect(141px, 350px, 104px, 30px) }
-        25% { clip: rect(20px, 350px, 55px, 30px) }
-        30% { clip: rect(27px, 350px, 27px, 30px) }
+        0% { clip: rect(87px, 350px, 96px, 0px) }
+        5% { clip: rect(30px, 350px, 89px, 0px) }
+        10% { clip: rect(118px, 350px, 96px, 0px) }
+        15% { clip: rect(54px, 350px, 149px, 0px) }
+        20% { clip: rect(141px, 350px, 104px, 0px) }
+        25% { clip: rect(20px, 350px, 55px, 0px) }
+        30% { clip: rect(27px, 350px, 27px, 0px) }
         35% { clip: auto }
         100% { clip: auto }
       }
@@ -102,13 +99,6 @@
         30% { clip: rect(102px, 350px, 3px, 30px) }
         35% { clip: auto }
         100% { clip: auto }
-      }
-
-      @keyframes glitch-text-shift {
-        0% { left: -3px; }
-        30% { left: -3px; }
-        35% { left: 0; }
-        100% { left: 0; }
       }
     }
   }
