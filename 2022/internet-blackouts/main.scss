@@ -52,6 +52,7 @@
 
       span {
         position: relative;
+        animation: glitch-text-shift 3s linear infinite alternate-reverse;
 
         &::before,
         &::after {
@@ -101,6 +102,13 @@
         30% { clip: rect(102px, 350px, 3px, 30px) }
         35% { clip: auto }
         100% { clip: auto }
+      }
+
+      @keyframes glitch-text-shift {
+        0% { left: -3px; }
+        30% { left: -3px; }
+        35% { left: 0; }
+        100% { left: 0; }
       }
     }
   }
