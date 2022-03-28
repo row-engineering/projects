@@ -136,7 +136,8 @@ import data from './data'
       this.headings.forEach((h, i) => {
         if (i === idx) {
           const section = this.sections[i]
-          const portionRead = Math.abs(section.el.getBoundingClientRect().top) / section.height
+          let portionRead = Math.abs(section.el.getBoundingClientRect().top) / section.height
+          if (portionRead > 1) portionRead = 1
           this.mobileNavItems[i].style = `--complete: ${portionRead}`
           this.desktopNavItems[i].style = `--complete: ${portionRead}`
         } else {
