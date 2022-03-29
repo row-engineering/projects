@@ -219,43 +219,37 @@ html {
         &::before {
           left: 3px;
           text-shadow: -2px 0 #00FFFF, 0px -2px #FF00FF, 2px 0 #FFFF00;
-          animation: glitch-animation-1 2s linear infinite alternate-reverse;
+          animation: glitch-animation-1 3s linear infinite alternate-reverse;
         }
 
         &::after {
-          animation: glitch-animation-2 2s linear infinite alternate-reverse;
+          animation: glitch-animation-2 3s linear infinite alternate-reverse;
         }
       }
 
       @keyframes glitch-animation-1 {
-        0% { clip: rect(87px, 350px, 96px, 0px) }
-        5% { clip: rect(30px, 350px, 89px, 0px) }
-        10% { clip: rect(118px, 350px, 213px, 0px) }
-        15% { clip: rect(54px, 350px, 149px, 0px) }
-        20% { clip: rect(141px, 350px, 104px, 0px) }
-        25% { clip: rect(20px, 350px, 55px, 0px) }
-        30% { clip: rect(27px, 350px, 27px, 0px) }
-        35% { clip: rect(34px, 350px, 69px, 0px); }
-        40% { clip: rect(94px, 350px, 197px, 0px); }
-        45% { clip: rect(36px, 350px, 93px, 0px); }
-        50% { clip: rect(60px, 350px, 60px, 0px); }
-        55% { clip: auto }
+        0% { clip: rect(87px, 600px, 96px, 0px) }
+        5% { clip: rect(30px, 600px, 89px, 0px) }
+        10% { clip: rect(118px, 600px, 196px, 0px) }
+        15% { clip: rect(54px, 600px, 149px, 0px) }
+        20% { clip: rect(141px, 600px, 104px, 0px) }
+        25% { clip: rect(20px, 600px, 55px, 0px) }
+        30% { clip: rect(27px, 600px, 27px, 0px) }
+        35% { clip: rect(134px, 600px, 209px, 0px) }
+        40% { clip: auto }
         100% { clip: auto }
       }
 
       @keyframes glitch-animation-2 {
-        0% { clip: rect(148px, 350px, 90px, 30px) }
-        5% { clip: rect(27px, 350px, 15px, 30px) }
-        10% { clip: rect(114px, 350px, 18px, 30px) }
-        15% { clip: rect(120px, 350px, 69px, 30px) }
-        20% { clip: rect(106px, 350px, 15px, 30px) }
-        25% { clip: rect(61px, 350px, 189px, 30px) }
-        30% { clip: rect(102px, 350px, 3px, 30px) }
-        35% { clip: rect(76px, 350px, 55px, 30px); }
-        40% { clip: rect(121px, 350px, 210px, 30px); }
-        45% { clip: rect(134px, 350px, 18px, 30px); }
-        50% { clip: rect(111px, 350px, 143px, 30px); }
-        55% { clip: auto }
+        0% { clip: rect(148px, 600px, 90px, 30px) }
+        5% { clip: rect(27px, 600px, 15px, 30px) }
+        10% { clip: rect(114px, 600px, 218px, 30px) }
+        15% { clip: rect(120px, 600px, 69px, 30px) }
+        20% { clip: rect(106px, 600px, 15px, 30px) }
+        25% { clip: rect(61px, 600px, 187px, 30px) }
+        30% { clip: rect(102px, 600px, 3px, 30px) }
+        35% { clip: rect(19px, 600px, 19px, 0px) }
+        40% { clip: auto }
         100% { clip: auto }
       }
     }
