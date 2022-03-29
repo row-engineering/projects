@@ -13,22 +13,25 @@ import data from './data'
       this.initHeader()
       this.initNavs()
       this.groupContent()
-      this.scrollToSection()
-      this.onScroll()
-      this.addEventListeners()
       this.createGlossary()
       this.createStepThrough()
+      this.scrollToSection()
+      this.updateSectionState()
+      this.addEventListeners()
     },
 
+    /* HEADER */
     initHeader() {
       const header = document.querySelector('.post-header')
       const headerText = header.querySelector('.post-header__text')
 
+      // add <span>s for black text background
       const hed = headerText.querySelector('.post-header__text__title')
       const dek = headerText.querySelector('.post-header__text__dek')
       hed.innerHTML = `<span class="black-bar">${hed.innerHTML}</span>`
       dek.innerHTML = `<span class="black-bar">${dek.innerHTML}</span>`
 
+      // insert header TOC
       let headerTOC = '<div class="blackouts__toc"><ul>'
       this.headings.forEach(heading => {
         const chapter = heading.previousElementSibling
@@ -44,14 +47,14 @@ import data from './data'
       headerTOC += '</ul></div>'
       headerText.insertAdjacentHTML('beforeend', headerTOC)
 
+      // init header video
       this.header = {
-        background: document.querySelector('.post-header__image') || false,
-        text: document.querySelector('.post-header__text') || false,
+        background: header.querySelector('.post-header__image') || false,
+        text: headerText,
         inFullView: null
       }
 
       this.setActiveHeader()
-			window.addEventListener('scroll', () => this.setActiveHeader())
     },
 
     setActiveHeader() {
@@ -64,6 +67,7 @@ import data from './data'
 			}
     },
 
+    /* NAVIGATION */
     initNavs() {
       this.createNavs()
 
@@ -108,6 +112,43 @@ import data from './data'
       }
     },
 
+    updateNavs(activeIdx = false) {
+      this.headings.forEach((heading, idx) => {
+        if (idx === activeIdx || activeIdx === false && location.hash.indexOf(heading.id) > 0) {
+          this.setNavItem(idx, true)
+        } else {
+          this.setNavItem(idx, false)
+        }
+      })
+    },
+
+    setNavItem(idx, active) {
+      if (active) {
+        this.mobileNavItems[idx].classList.add('active')
+        this.desktopNavItems[idx].classList.add('active')
+        this.mobileNavHeader.innerText = this.mobileNavItems[idx].innerText
+      } else {
+        this.mobileNavItems[idx].classList.remove('active')
+        this.desktopNavItems[idx].classList.remove('active')
+      }
+    },
+
+    updateNavProgressBar(idx) {
+      this.headings.forEach((h, i) => {
+        if (i === idx) {
+          const section = this.sections[i]
+          let portionRead = Math.abs(section.el.getBoundingClientRect().top) / section.height
+          if (portionRead > 1) portionRead = 1
+          this.mobileNavItems[i].style = `--complete: ${portionRead}`
+          this.desktopNavItems[i].style = `--complete: ${portionRead}`
+        } else {
+          this.mobileNavItems[i].style = '--complete: 0'
+          this.desktopNavItems[i].style = '--complete: 0'
+        }
+      })
+    },
+
+    /* CHAPTERS */
     groupContent() {
       const postContent = document.querySelector('.post-content')
       this.headings.forEach(heading => {
@@ -157,12 +198,6 @@ import data from './data'
       }
     },
 
-    onScroll() {
-      const activeIdx = this.findActiveSection()
-      this.updateActiveSection(activeIdx)
-      this.updateNavProgressBar(activeIdx)
-    },
-
     findActiveSection() {
       let active = false
       for (let i = this.headings.length - 1; i >= 0; i--) {
@@ -188,81 +223,24 @@ import data from './data'
       }
     },
 
-    updateNavProgressBar(idx) {
-      this.headings.forEach((h, i) => {
-        if (i === idx) {
-          const section = this.sections[i]
-          let portionRead = Math.abs(section.el.getBoundingClientRect().top) / section.height
-          if (portionRead > 1) portionRead = 1
-          this.mobileNavItems[i].style = `--complete: ${portionRead}`
-          this.desktopNavItems[i].style = `--complete: ${portionRead}`
-        } else {
-          this.mobileNavItems[i].style = '--complete: 0'
-          this.desktopNavItems[i].style = '--complete: 0'
-        }
-      })
-    },
-
-    updateNavs(activeIdx = false) {
-      this.headings.forEach((heading, idx) => {
-        if (idx === activeIdx || activeIdx === false && location.hash.indexOf(heading.id) > 0) {
-          this.setNavItem(idx, true)
-        } else {
-          this.setNavItem(idx, false)
-        }
-      })
-    },
-
-    setNavItem(idx, active) {
-      if (active) {
-        this.mobileNavItems[idx].classList.add('active')
-        this.desktopNavItems[idx].classList.add('active')
-        this.mobileNavHeader.innerText = this.mobileNavItems[idx].innerText
-      } else {
-        this.mobileNavItems[idx].classList.remove('active')
-        this.desktopNavItems[idx].classList.remove('active')
-      }
-    },
-
-    addEventListeners() {
-      window.addEventListener('throttledscroll', () => this.onScroll())
-
-      this.mobileNavHeader.addEventListener('click', () => {
-        this.mobileNav.classList.toggle('open')
-      })
-
-      const postContent = document.querySelector('.post-content')
-      postContent.addEventListener('click', () => {
-        if (this.mobileNav.classList.contains('open')) {
-          this.mobileNav.classList.remove('open')
-        }
-      })
-
-      this.desktopNavItems.forEach((item, idx) => item.addEventListener('click', () => {
-        this.updateNavs(idx)
-      }))
-
-      this.mobileNavItems.forEach((item, idx) => item.addEventListener('click', () => {
-        this.updateNavs(idx)
-        this.mobileNav.classList.remove('open')
-      }))
-    },
-
+    /* ASIDES */
     createGlossary() {
       let cardHTML = '<div class="blackouts__glossary"><div class="glossary_wrapper">'
       data.glossary.forEach(card => {
-        cardHTML += `<div class="card_container">
-                      <div class="card">
-                        <div class="front">
-                          <div class="curl"></div>
-                          <h3>${card.term}</h3>
-                          <p>${card.definition}</p>
-                        </div>
-                        <div class="back">
-                          <p>${card.cardBack}</p>
-                        </div>
-                      </div>
-                    </div>`
+        cardHTML += `
+          <div class="card_container">
+            <div class="card">
+              <div class="front">
+                <div class="curl"></div>
+                <h3>${card.term}</h3>
+                <p>${card.definition}</p>
+              </div>
+              <div class="back">
+                <p>${card.cardBack}</p>
+              </div>
+            </div>
+          </div>
+        `
       })
       cardHTML += '</div></div>'
 
@@ -289,11 +267,13 @@ import data from './data'
         list.parentElement.removeChild(list.previousSibling.previousSibling)
         list.parentElement.removeChild(list.previousSibling)
 
-        let innerHTML = `<div class="steps_wrapper">
-                          <div class="step_container title_box">
-                            <h3>${title}</h3>
-                            <p>${description}</p>
-                          </div>`
+        let innerHTML = `
+          <div class="steps_wrapper">
+            <div class="step_container title_box">
+              <h3>${title}</h3>
+              <p>${description}</p>
+            </div>
+        `
         for (let i = 0; i < listItems.length; i++) {
           innerHTML += `
               <div class="step_container">
@@ -307,6 +287,43 @@ import data from './data'
         instructionsHTML.innerHTML = innerHTML
         list.parentElement.replaceChild(instructionsHTML, list)
       }
+    },
+
+    /* EVENTS */
+    addEventListeners() {
+      // on scroll
+      window.addEventListener('throttledscroll', () => {
+        this.updateSectionState()
+        this.setActiveHeader()
+      })
+
+      // toggling mobile nav
+      this.mobileNavHeader.addEventListener('click', () => {
+        this.mobileNav.classList.toggle('open')
+      })
+
+      const postContent = document.querySelector('.post-content')
+      postContent.addEventListener('click', () => {
+        if (this.mobileNav.classList.contains('open')) {
+          this.mobileNav.classList.remove('open')
+        }
+      })
+
+      // clicking on nav items
+      this.desktopNavItems.forEach((item, idx) => item.addEventListener('click', () => {
+        this.updateNavs(idx)
+      }))
+
+      this.mobileNavItems.forEach((item, idx) => item.addEventListener('click', () => {
+        this.updateNavs(idx)
+        this.mobileNav.classList.remove('open')
+      }))
+    },
+
+    updateSectionState() {
+      const activeIdx = this.findActiveSection()
+      this.updateActiveSection(activeIdx)
+      this.updateNavProgressBar(activeIdx)
     }
   }
 
