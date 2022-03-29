@@ -10,6 +10,7 @@ import data from './data'
       this.headings = [...document.querySelectorAll('.post-content h5 + h3')]
       this.sections = []
 
+      this.initHeader()
       this.initNavs()
       this.groupContent()
       this.scrollToSection()
@@ -17,6 +18,50 @@ import data from './data'
       this.addEventListeners()
       this.createGlossary()
       this.createStepThrough()
+    },
+
+    initHeader() {
+      const header = document.querySelector('.post-header')
+      const headerText = header.querySelector('.post-header__text')
+
+      const hed = headerText.querySelector('.post-header__text__title')
+      const dek = headerText.querySelector('.post-header__text__dek')
+      hed.innerHTML = `<span class="black-bar">${hed.innerHTML}</span>`
+      dek.innerHTML = `<span class="black-bar">${dek.innerHTML}</span>`
+
+      let headerTOC = '<div class="blackouts__toc"><ul>'
+      this.headings.forEach(heading => {
+        const chapter = heading.previousElementSibling
+        headerTOC += `
+          <a href="#${heading.id}">
+            <li>
+              <span><span class="black-bar">${chapter.innerText}:</span></span>
+              <span><span class="black-bar">${heading.innerText}</span></span>
+            </li>
+          </a>
+        `
+      })
+      headerTOC += '</ul></div>'
+      headerText.insertAdjacentHTML('beforeend', headerTOC)
+
+      this.header = {
+        background: document.querySelector('.post-header__image') || false,
+        text: document.querySelector('.post-header__text') || false,
+        inFullView: null
+      }
+
+      this.setActiveHeader()
+			window.addEventListener('scroll', () => this.setActiveHeader())
+    },
+
+    setActiveHeader() {
+      const rect = this.header.text.getBoundingClientRect()
+			const inFullView = rect.top <= 0 && rect.bottom > window.innerHeight
+
+			if (inFullView !== this.header.inFullView) {
+				inFullView ? this.header.background.classList.add('active') : this.header.background.classList.remove('active')
+				this.header.inFullView = inFullView
+			}
     },
 
     initNavs() {
@@ -202,6 +247,7 @@ import data from './data'
         this.mobileNav.classList.remove('open')
       }))
     },
+
     createGlossary() {
       let cardHTML = '<div class="blackouts__glossary"><div class="glossary_wrapper">'
       data.glossary.forEach(card => {
@@ -230,6 +276,7 @@ import data from './data'
         )
       }
     },
+
     createStepThrough() {
       let instructionsHTML = document.createElement('div')
       instructionsHTML.className = 'blackouts__stepthrough'
