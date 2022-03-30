@@ -225,10 +225,10 @@ import data from './data'
 
     /* ASIDES */
     createGlossary() {
-      let cardHTML = '<div class="blackouts__glossary"><div class="glossary_wrapper">'
+      let cardHTML = '<div class="blackouts__aside blackouts__aside--glossary"><div class="aside__wrapper">'
       data.glossary.forEach(card => {
         cardHTML += `
-          <div class="card_container">
+          <div class="card_container aside__item">
             <div class="card">
               <div class="front">
                 <div class="curl"></div>
@@ -257,8 +257,7 @@ import data from './data'
 
     createStepThrough() {
       let instructionsHTML = document.createElement('div')
-      instructionsHTML.className = 'blackouts__stepthrough'
-
+      instructionsHTML.classList.add('blackouts__aside', 'blackouts__aside--stepthrough');
       const list = document.querySelector('h2 + p + ol')
       if (list) {
         const listItems = list.querySelectorAll('li')
@@ -268,15 +267,15 @@ import data from './data'
         list.parentElement.removeChild(list.previousSibling)
 
         let innerHTML = `
-          <div class="steps_wrapper">
-            <div class="step_container title_box">
+          <div class="aside__wrapper">
+            <div class="step_container aside__item title_box">
               <h3>${title}</h3>
               <p>${description}</p>
             </div>
         `
         for (let i = 0; i < listItems.length; i++) {
           innerHTML += `
-              <div class="step_container">
+              <div class="step_container aside__item">
                 <h2>${i + 1}</h2>
                 <p>${listItems[i].innerText}</p>
               </div>
