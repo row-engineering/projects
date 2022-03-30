@@ -7,6 +7,7 @@ import loadScript from '../../shared/utils/load-script'
 
       this.list = document.querySelector('.post-content > ul')
       this.listItems = document.querySelectorAll('.post-content > ul > li')
+      this.audioPlayers = document.getElementsByTagName('audio')
 
       if (this.listItems) {
         this.groupContent()
@@ -49,11 +50,11 @@ import loadScript from '../../shared/utils/load-script'
               const description = detailItems[1].innerHTML
               if (pronunciation && description) {
                 newMarkup = `
-                  <button class="pronunciation-guide__item-wrapper" aria-label="play pronunciation audio">
+                  <button class="pronunciation-guide__item-wrapper" aria-label="play pronunciation audio for ${word}" data-word="${word}">
                     <span class="pronunciation-guide__word">${word}</span>
                     <div class="pronunciation-guide__prono">
                       <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 103.44 100" xml:space="preserve"><g><polygon id="speaker" points="53.39,0.32 23.03,32.23 -0.5,32.23 -0.5,67.77 23.03,67.77 53.39,99.68"/><path id="inner-ring" d="M65.11,25.05V75c8.97-4.72,15.09-14.13,15.09-24.98S74.09,29.77,65.11,25.05z"/><path id="outer-ring" d="M65.11,0.37v11.58c15.83,5.42,27.25,20.43,27.25,38.07c0,17.64-11.42,32.66-27.25,38.08v11.58 c22.03-5.77,38.33-25.84,38.33-49.65S87.14,6.14,65.11,0.37z"/></g></svg>
-                      <audio><source src="${audioFile.href}" type="audio/${fileType}"></audio>
+                      <audio data-word="${word}"><source src="${audioFile.href}" type="audio/${fileType}"></audio>
                       <span>${pronunciation}</span>
                     </div>
                     <span class="pronunciation-guide__desc">${description}</span>
@@ -85,17 +86,36 @@ import loadScript from '../../shared/utils/load-script'
 
     addPlayListeners() {
       const playBtns = document.querySelectorAll('.pronunciation-guide__item button')
-      playBtns.forEach(btn => btn.addEventListener('click', e => this.playAudio(e.currentTarget)))
+      playBtns.forEach(btn => btn.addEventListener('click', e => this.toggleAudio(e.currentTarget)))
     },
 
-    playAudio(btn) {
+    toggleAudio(btn) {
       const audio = btn.querySelector('audio')
-      if (audio && audio.tagName.toLowerCase() === 'audio') {
-        const container = btn.parentElement
-        container.classList.add('playing')
-        audio.addEventListener('ended', () => container.classList.remove('playing'))
-        audio.play()
+      if (audio) {
+        const isPlaying = audio.duration > 0 && !audio.paused
+        isPlaying ? this.pauseAudio(audio, btn.parentElement) : this.playAudio(audio, btn.parentElement)
       }
+    },
+
+    playAudio(audio, container) {
+      this.pauseOtherAudio()
+      container.classList.add('playing')
+      audio.addEventListener('ended', () => container.classList.remove('playing'))
+      audio.play()
+    },
+
+    pauseAudio(audio, container) {
+      container.classList.remove('playing')
+      audio.pause()
+    },
+
+    pauseOtherAudio() {
+      [...this.audioPlayers].forEach(audio => {
+        if (audio.duration > 0 && !audio.paused) {
+          const container = this.list.querySelector(`button[data-word="${audio.dataset.word}"]`).parentElement
+          this.pauseAudio(audio, container)
+        }
+      })
     },
 
     justRellax() {
