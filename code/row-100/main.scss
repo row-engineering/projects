@@ -1,0 +1,86 @@
+@import '../../symlinked-styles/production/variables';
+
+.row100 {
+  &__people {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 20px;
+
+    .row100 .page-content > & {
+      max-width: $maxwidth;
+    }
+
+    @media (min-width: 455px)  { grid-template-columns: repeat(3, 1fr); }
+    @media (min-width: 600px)  { grid-template-columns: repeat(4, 1fr); }
+    @media (min-width: 745px)  { grid-template-columns: repeat(5, 1fr); }
+    @media (min-width: 890px)  { grid-template-columns: repeat(6, 1fr); }
+    @media (min-width: 1035px) { grid-template-columns: repeat(7, 1fr); }
+    @media (min-width: 1180px) { grid-template-columns: repeat(8, 1fr); }
+  }
+
+  &__person {
+    background-color: var(--bright);
+
+    .image__container::after,
+    .image__wrapper::before,
+    .image__wrapper::after {
+      content: '';
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .image__container {
+      position: relative;
+
+      &::after {
+        background-image: url(/wp-content/projects/code/row-100/assets/static.jpg);
+        mix-blend-mode: soft-light;
+      }
+    }
+
+    .image__wrapper::before,
+    .image__wrapper::after {
+      background-size: 300%;
+      mix-blend-mode: hard-light;
+      transition: background-position 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @function generate-random-angle() {
+      $random-angle: random(301) - 151;  // random number between -150 and 150
+
+      // angles between -40 and 40 don't work well with the present configuration
+      @while ($random-angle < 0 and $random-angle >= -40) or ($random-angle > 0 and $random-angle <= 40) {
+        $random-angle: random(301) - 151;
+      }
+
+      @return $random-angle;
+    }
+
+    @for $i from 1 through 100 {
+      &:nth-child(#{$i}) {
+        $random-angle: generate-random-angle();
+        $random-bool: random(2) % 2 == 1;
+        $start-post: if($random-bool, right bottom, left top);
+        $end-pos: if($random-bool, left top, right bottom);
+
+        .image__wrapper::before,
+        .image__wrapper::after {
+          background-position: $start-post;
+          background-image: linear-gradient(#{$random-angle}deg, transparent 15%, var(--accent) 50%, transparent 85%);
+        }
+
+        &:hover {
+          .image__wrapper::before,
+          .image__wrapper::after {
+            background-position: $end-pos;
+          }
+        }
+      }
+    }
+  }
+}
