@@ -1,0 +1,274 @@
+<html>
+	<body>
+		<style>
+
+		body {
+			font-family: Arial;
+			font-size: 18px;
+		}
+
+		#content,
+		#results,
+		#tools {
+			width: 600px;
+			height: 180px;
+			margin: 60px auto 10px auto;
+			position: relative;
+		}
+
+		#content {
+			height: 220px;
+		}
+
+		#results {
+			margin: 10px auto 10px auto;
+			height: 125px;
+		}
+
+		#results p {
+			margin-left: 25px;
+		}
+
+		#tools {
+			margin: 10px auto 10px auto;
+		}
+
+		#container {
+			width: 600px;
+		}
+		#logo-cover {
+			z-index: 100;
+		}
+		#logo {
+			z-index: 200;
+		}
+
+		img {
+			width: 560px;
+			margin: 0 20px;
+			position: absolute;
+			top: 0;
+			left: 0;
+		}
+
+		#text {
+			z-index: 5;
+			font-family: Helvetica, Arial;
+			font-size: 96px;
+			font-weight: 800;
+			text-align: center;
+			color: black;
+
+			left: 14px;
+			top: -1px;
+			line-height: 68px;
+			position: absolute;
+		}
+
+		.fix {
+			position: absolute;
+			top:  0;
+			left: 0;
+		}
+
+		.break #text {
+			top: 110px;
+		}
+
+		button {
+			width: 100px;
+			height: 33px;
+			font-size: 16px;
+			border-radius: 8px;
+		}
+
+		#break {
+			margin-left: 25px;
+		}
+		</style>
+
+
+		<div id="content">
+			<div id="container">
+				<img id="logo-cover" src="wordmark-cover-white.svg"/>
+				<img id="logo" src="wordmark.svg"/>
+				<div id="text">rest of world</div>
+			</div>
+		</div>
+
+		<div id="results"></div>
+		<div id="tools"><button id="break">Break</button>&nbsp;<button id="randomize">Randomize</button></div>
+		<!--
+
+			https://dmitripavlutin.com/what-every-javascript-developer-should-know-about-unicode/
+			https://www.compart.com/en/unicode/block/U+0300
+
+		-->
+		<script>
+
+		var aboveDiacritics = [
+
+			[ "0300", "◌̀", "Combining Grave Accent" ],
+			[ "0301", "◌́", "Combining Acute Accent" ],
+			[ "0302", "◌̂", "Combining Circumflex Accent" ],
+			[ "0303", "◌̃", "Combining Tilde" ],
+			[ "0304", "◌̄", "Combining Macron" ],
+			[ "0305", "◌̅", "Combining Overline" ],
+			[ "0306", "◌̆", "Combining Breve" ],
+			[ "0307", "◌̇", "Combining Dot Above" ],
+			[ "0308", "◌̈", "Combining Diaeresis" ],
+			[ "0309", "◌̉", "Combining Hook Above" ],
+			[ "030A", "◌̊", "Combining Ring Above" ],
+			[ "030B", "◌̋", "Combining Double Acute Accent" ],
+			[ "030C", "◌̌", "Combining Caron" ],
+			[ "030D", "◌̍", "Combining Vertical Line Above" ],
+			[ "030E", "◌̎", "Combining Double Vertical Line Above" ],
+			[ "030F", "◌̏", "Combining Double Grave Accent" ],
+			[ "0310", "◌̐", "Combining Candrabindu" ],
+			[ "0311", "◌̑", "Combining Inverted Breve" ],
+			[ "0312", "◌̒", "Combining Turned Comma Above" ],
+			[ "0313", "◌̓", "Combining Comma Above" ],
+			[ "0314", "◌̔", "Combining Reversed Comma Above" ],
+			[ "0315", "◌̕", "Combining Comma Above Right" ],
+			[ "0316", "◌̖", "Combining Grave Accent Below" ],
+			[ "0317", "◌̗", "Combining Acute Accent Below" ],
+			[ "0318", "◌̘", "Combining Left Tack Below" ],
+			[ "0319", "◌̙", "Combining Right Tack Below" ],
+			[ "031A", "◌̚", "Combining Left Angle Above" ],
+			[ "031B", "◌̛", "Combining Horn" ],
+			[ "031C", "◌̜", "Combining Left Half Ring Below" ],
+			[ "031D", "◌̝", "Combining Up Tack Below" ],
+			[ "031E", "◌̞", "Combining Down Tack Below" ],
+			[ "031F", "◌̟", "Combining Plus Sign Below" ],
+			[ "0320", "◌̠", "Combining Minus Sign Below" ],
+			[ "0321", "◌̡", "Combining Palatalized Hook Below" ],
+			[ "0322", "◌̢", "Combining Retroflex Hook Below" ],
+			[ "0323", "◌̣", "Combining Dot Below" ],
+			[ "0324", "◌̤", "Combining Diaeresis Below" ],
+			[ "0325", "◌̥", "Combining Ring Below" ],
+			[ "0326", "◌̦", "Combining Comma Below" ],
+			[ "0327", "◌̧", "Combining Cedilla" ],
+			[ "0328", "◌̨", "Combining Ogonek" ],
+			[ "0329", "◌̩", "Combining Vertical Line Below" ],
+			[ "032A", "◌̪", "Combining Bridge Below" ],
+			[ "032B", "◌̫", "Combining Inverted Double Arch Below" ],
+			[ "032C", "◌̬", "Combining Caron Below" ],
+			[ "032D", "◌̭", "Combining Circumflex Accent Below" ],
+			[ "032E", "◌̮", "Combining Breve Below" ],
+			[ "032F", "◌̯", "Combining Inverted Breve Below" ],
+			[ "0330", "◌̰", "Combining Tilde Below" ],
+			[ "0331", "◌̱", "Combining Macron Below" ],
+			[ "0332", "◌̲", "Combining Low Line" ],
+			[ "0333", "◌̳", "Combining Double Low Line" ],
+			[ "0334", "◌̴", "Combining Tilde Overlay" ],
+			[ "0335", "◌̵", "Combining Short Stroke Overlay" ],
+			[ "0336", "◌̶", "Combining Long Stroke Overlay" ],
+			[ "0337", "◌̷", "Combining Short Solidus Overlay" ],
+			[ "0338", "◌̸", "Combining Long Solidus Overlay" ],
+			[ "0339", "◌̹", "Combining Right Half Ring Below" ],
+			[ "033A", "◌̺", "Combining Inverted Bridge Below" ],
+			[ "033B", "◌̻", "Combining Square Below" ],
+			[ "033C", "◌̼", "Combining Seagull Below" ],
+			[ "033D", "◌̽", "Combining X Above" ],
+			[ "033E", "◌̾", "Combining Vertical Tilde" ],
+			// [ "033F", "◌̿", "Combining Double Overline" ],
+			[ "0340", "◌̀", "Combining Grave Tone Mark" ],
+			[ "0341", "◌́", "Combining Acute Tone Mark" ],
+			[ "0342", "◌͂", "Combining Greek Perispomeni" ],
+			[ "0343", "◌̓", "Combining Greek Koronis" ],
+			[ "0344", "◌̈́", "Combining Greek Dialytika Tonos" ],
+			[ "0345", "◌ͅ", "Combining Greek Ypogegrammeni" ],
+			[ "0346", "◌͆", "Combining Bridge Above" ],
+			[ "0347", "◌͇", "Combining Equals Sign Below" ],
+			[ "0348", "◌͈", "Combining Double Vertical Line Below" ],
+			[ "0349", "◌͉", "Combining Left Angle Below" ],
+			[ "034A", "◌͊", "Combining Not Tilde Above" ],
+			[ "034B", "◌͋", "Combining Homothetic Above" ],
+			[ "034C", "◌͌", "Combining Almost Equal to Above" ],
+			// [ "034D", "◌͍", "Combining Left Right Arrow Below" ],
+			[ "034E", "◌͎", "Combining Upwards Arrow Below" ],
+			[ "034F", "CGJ", "Combining Grapheme Joiner (CGJ)" ],
+			[ "0350", "◌͐", "Combining Right Arrowhead Above" ],
+			[ "0351", "◌͑", "Combining Left Half Ring Above" ],
+			[ "0352", "◌͒", "Combining Fermata" ],
+			[ "0353", "◌͓", "Combining X Below" ],
+			[ "0354", "◌͔", "Combining Left Arrowhead Below" ],
+			[ "0355", "◌͕", "Combining Right Arrowhead Below" ],
+			[ "0356", "◌͖", "Combining Right Arrowhead and Up Arrowhead Below" ],
+			[ "0357", "◌͗", "Combining Right Half Ring Above" ],
+			[ "0358", "◌͘", "Combining Dot Above Right" ],
+			[ "0359", "◌͙", "Combining Asterisk Below" ],
+			[ "035A", "◌͚", "Combining Double Ring Below" ],
+			[ "035B", "◌͛", "Combining Zigzag Above" ],
+			[ "035C", "◌͜◌", "Combining Double Breve Below" ],
+			[ "035D", "◌͝◌", "Combining Double Breve" ],
+			[ "035E", "◌͞◌", "Combining Double Macron" ],
+			[ "035F", "◌͟◌", "Combining Double Macron Below" ],
+			[ "0360", "◌͠◌", "Combining Double Tilde" ],
+			[ "0361", "◌͡◌", "Combining Double Inverted Breve" ],
+			[ "0362", "◌͢◌", "Combining Double Rightwards Arrow Below" ],
+			// [ "0363", "◌ͣ", "Combining Latin Small Letter A" ],
+			// [ "0364", "◌ͤ", "Combining Latin Small Letter E" ],
+			// [ "0365", "◌ͥ", "Combining Latin Small Letter I" ],
+			// [ "0366", "◌ͦ", "Combining Latin Small Letter O" ],
+			// [ "0367", "◌ͧ", "Combining Latin Small Letter U" ],
+			// [ "0368", "◌ͨ", "Combining Latin Small Letter C" ],
+			// [ "0369", "◌ͩ", "Combining Latin Small Letter D" ],
+			// [ "036A", "◌ͪ", "Combining Latin Small Letter H" ],
+			// [ "036B", "◌ͫ", "Combining Latin Small Letter M" ],
+			// [ "036C", "◌ͬ", "Combining Latin Small Letter R" ],
+			// [ "036D", "◌ͭ", "Combining Latin Small Letter T" ],
+			// [ "036E", "◌ͮ", "Combining Latin Small Letter V" ],
+			// [ "036F", "◌ͯ", "Combining Latin Small Letter X" ],
+
+		].sort(() => 0.5 - Math.random());
+
+		function run() {
+			
+			var text = "<d>r</d>_e1_<d>s</d><d>t</d> <d>_o1_</d><d>t</d> <d>w</d><d>_o2_</d><d>r</d>&nbsp;&nbsp;";
+			var map = [
+				[ "_e1_", "e", "0065" ],
+				[ "_o1_", "o", "006F" ],
+				[ "_o2_", "o", "006F" ],
+			];
+			var resultsText = "";
+
+			var len = map.length;
+			for (var i=0; i<len; i++) {
+
+				var char = map[i];
+
+				var diacritic = aboveDiacritics[Math.floor(Math.random() * aboveDiacritics.length)]; // aboveDiacritics.slice(0, 1);
+				
+				var unicodeChar = String.fromCodePoint('0x' + char[2]) + String.fromCodePoint('0x' + diacritic[0] );
+				
+				console.log("diacritic", char[1], diacritic[0], diacritic[2] );
+				resultsText += "<p>" + char[1] + ": " + diacritic[0] + " " + diacritic[2] + "</p>";
+
+				text = text.replace( char[0], unicodeChar );
+
+			}
+			// <div id="text">rest of world</div>
+			document.getElementById("text").innerHTML = text;
+			document.getElementById("results").innerHTML = resultsText;
+
+		}
+
+		document.querySelector("#break").addEventListener('click', function() {
+			if (document.body.className.indexOf("break") > -1) {
+				document.body.className = "";
+			} else {
+				document.body.className = "break";
+			}
+		})
+
+		document.querySelector("#randomize").addEventListener('click', function() {
+			run();
+		})
+
+		run();
+
+		</script>
+
+	</body>
+</html>
