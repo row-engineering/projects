@@ -596,7 +596,9 @@ html {
     @media (max-width: $maxwidth) {
       padding: 0 calc((100vw - 100%) / 2);
 
-      .aside__wrapper {
+    }
+    @media (max-width: $maxwidth) and (min-width: 1400px) {
+      .aside__wrapper { 
         padding: 0 calc(((100vw - $mw-minus) / 2) + 10px);
       }
     }
