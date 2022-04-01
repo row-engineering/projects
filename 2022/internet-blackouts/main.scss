@@ -313,7 +313,7 @@ html {
       top: -60px;
       width: 100vw;
       background: var(--body);
-      z-index: 10;
+      z-index: 17;
       transition: top 500ms $outexpo;
 
       .show-progress & {
