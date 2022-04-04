@@ -481,7 +481,7 @@ html {
             border-radius: 10px;
 
             & .curl {
-              background: linear-gradient(to bottom right, var(--dmb) 50%, $basalt 50%);
+              background: linear-gradient(to bottom right, var(--dmb) 49.5%, $basalt 49.5%);
             }
           }
 
@@ -514,8 +514,8 @@ html {
           height: 30px;
           position: absolute;
           border-radius: 10px 0 0 0;
-          right: -2px;
-          bottom: -2px;
+          right: -2.5px;
+          bottom: -2.5px;
           transition: all 0.5s ease;
         }
       }
@@ -544,7 +544,6 @@ html {
           font-weight: 700;
           color: white;
           font-size: 4rem;
-          line-height: 2.75;
 
           &::after {
             content: '';
