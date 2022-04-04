@@ -253,6 +253,12 @@ html {
         100% { clip: auto }
       }
     }
+
+    @media (max-width: $tablet) {
+      > h3 {
+        scroll-margin-top: 60px;
+      }
+    }
   }
 
   /* NAVIGATION */
@@ -313,7 +319,7 @@ html {
       top: -60px;
       width: 100vw;
       background: var(--body);
-      z-index: 10;
+      z-index: 17;
       transition: top 500ms $outexpo;
 
       .show-progress & {
@@ -407,6 +413,7 @@ html {
       overflow-x: scroll;
       padding: 0 calc((100vw - $mw-minus) / 2);
       margin-left: calc((100% - 100vw) / 2);
+      scroll-snap-type: x proximity;
       /* Hide scrollbar for IE, Edge and Firefox */
       -ms-overflow-style: none; /* IE and Edge */
       scrollbar-width: none; /* Firefox */
@@ -418,6 +425,8 @@ html {
       .aside__item {
         flex-shrink: 0;
         background: none;
+        scroll-snap-align: start;
+        scroll-margin-left: calc((100vw - $mw-minus) / 2);
 
         h3 {
           margin-bottom: 24px;
@@ -481,7 +490,7 @@ html {
             border-radius: 10px;
 
             & .curl {
-              background: linear-gradient(to bottom right, var(--dmb) 50%, $basalt 50%);
+              background: linear-gradient(to bottom right, var(--dmb) 49.5%, $basalt 49.5%);
             }
           }
 
@@ -514,8 +523,8 @@ html {
           height: 30px;
           position: absolute;
           border-radius: 10px 0 0 0;
-          right: -2px;
-          bottom: -2px;
+          right: -2.5px;
+          bottom: -2.5px;
           transition: all 0.5s ease;
         }
       }
@@ -544,7 +553,6 @@ html {
           font-weight: 700;
           color: white;
           font-size: 4rem;
-          line-height: 2.75;
 
           &::after {
             content: '';
@@ -595,15 +603,27 @@ html {
 
     @media (max-width: $maxwidth) {
       padding: 0 calc((100vw - 100%) / 2);
+    }
 
-      .aside__wrapper {
+    @media (max-width: $maxwidth) and (min-width: 1400px) {
+
+      .aside__wrapper { 
         padding: 0 calc(((100vw - $mw-minus) / 2) + 10px);
+
+        .aside__item {
+          scroll-margin-left: calc(((100vw - $mw-minus) / 2) + 10px);
+        }
       }
     }
 
     @media (max-width: $mw-minus) {
+
       .aside__wrapper {
         padding: 0 calc((100vw - 100% - 40px) / 2);
+
+        .aside__item {
+          scroll-margin-left: 20px;
+        }
       }
     }
     @media (min-width: $tablet) {
@@ -623,6 +643,12 @@ html {
         &:nth-child(n + 11) {
           h2::before {
             width: 300px;
+          }
+        }
+
+        &:last-child {
+          h2::before {
+            width: 0;
           }
         }
       }
