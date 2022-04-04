@@ -572,7 +572,7 @@ html {
         }
 
         &:nth-child(n + 11) {
-          
+
           h2::before {
             width: 350px;
             margin-left: 60px;
@@ -637,6 +637,12 @@ html {
         &:nth-child(n + 11) {
           h2::before {
             width: 300px;
+          }
+        }
+
+        &:last-child {
+          h2::before {
+            width: 0;
           }
         }
       }
