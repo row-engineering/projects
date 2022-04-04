@@ -253,6 +253,12 @@ html {
         100% { clip: auto }
       }
     }
+
+    @media (max-width: $tablet) {
+      > h3 {
+        scroll-margin-top: 60px;
+      }
+    }
   }
 
   /* NAVIGATION */
