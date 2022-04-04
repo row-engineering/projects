@@ -407,6 +407,7 @@ html {
       overflow-x: scroll;
       padding: 0 calc((100vw - $mw-minus) / 2);
       margin-left: calc((100% - 100vw) / 2);
+      scroll-snap-type: x proximity;
       /* Hide scrollbar for IE, Edge and Firefox */
       -ms-overflow-style: none; /* IE and Edge */
       scrollbar-width: none; /* Firefox */
@@ -418,6 +419,8 @@ html {
       .aside__item {
         flex-shrink: 0;
         background: none;
+        scroll-snap-align: start;
+        scroll-margin-left: calc((100vw - $mw-minus) / 2);
 
         h3 {
           margin-bottom: 24px;
@@ -569,7 +572,7 @@ html {
         }
 
         &:nth-child(n + 11) {
-
+          
           h2::before {
             width: 350px;
             margin-left: 60px;
@@ -594,17 +597,27 @@ html {
 
     @media (max-width: $maxwidth) {
       padding: 0 calc((100vw - 100%) / 2);
-
     }
+
     @media (max-width: $maxwidth) and (min-width: 1400px) {
+
       .aside__wrapper { 
         padding: 0 calc(((100vw - $mw-minus) / 2) + 10px);
+
+        .aside__item {
+          scroll-margin-left: calc(((100vw - $mw-minus) / 2) + 10px);
+        }
       }
     }
 
     @media (max-width: $mw-minus) {
+
       .aside__wrapper {
         padding: 0 calc((100vw - 100% - 40px) / 2);
+
+        .aside__item {
+          scroll-margin-left: 20px;
+        }
       }
     }
     @media (min-width: $tablet) {
