@@ -59,12 +59,12 @@ import data from './data'
 
     setActiveHeader() {
       const rect = this.header.text.getBoundingClientRect()
-			const inFullView = rect.top <= 0 && rect.bottom > window.innerHeight
+      const inFullView = rect.top <= 0 && rect.bottom > window.innerHeight
 
-			if (inFullView !== this.header.inFullView) {
-				inFullView ? this.header.background.classList.add('active') : this.header.background.classList.remove('active')
-				this.header.inFullView = inFullView
-			}
+      if (inFullView !== this.header.inFullView) {
+        inFullView ? this.header.background.classList.add('active') : this.header.background.classList.remove('active')
+        this.header.inFullView = inFullView
+      }
     },
 
     /* NAVIGATION */
@@ -73,6 +73,7 @@ import data from './data'
 
       this.mobileNav = document.querySelector('.blackouts__nav--mobile')
       this.mobileNavItems = document.querySelectorAll('.blackouts__nav--mobile li')
+      this.mobileNavLinks = document.querySelectorAll('.blackouts__nav--mobile a')
       this.desktopNavItems = document.querySelectorAll('.blackouts__nav--desktop li')
       this.mobileNavHeader = document.querySelector('.blackouts__nav__header span')
 
@@ -313,9 +314,9 @@ import data from './data'
         this.updateNavs(idx)
       }))
 
-      this.mobileNavItems.forEach((item, idx) => item.addEventListener('click', () => {
-        this.updateNavs(idx)
+      this.mobileNavLinks.forEach((item, idx) => item.addEventListener('click', () => {
         this.mobileNav.classList.remove('open')
+        this.updateNavs(idx)
       }))
     },
 
