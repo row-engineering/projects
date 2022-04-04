@@ -162,8 +162,14 @@ ul:not(.pronunciation-guide__items) {
 }
 
 .pronunciation-guide {
+  .post-header__image,
+  .post-image-credit,
   .reading-header {
     display: none;
+  }
+
+  .post-header__text {
+    padding-bottom: 0;
   }
 
   ul.pronunciation-guide__items {
