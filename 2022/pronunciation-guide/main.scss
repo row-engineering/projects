@@ -152,12 +152,9 @@
 
 /* STYLES */
 
-.progress-bar {
-  display: none;
-}
-
-// hide list before it's styled
-ul:not(.pronunciation-guide__items) {
+ul:not(.pronunciation-guide__items),   // hide list before it's styled
+.progress-bar,
+.post-content > p .endmark__background {
   display: none;
 }
 
@@ -293,6 +290,7 @@ ul:not(.pronunciation-guide__items) {
       grid-gap: 40px 30px;
       width: calc(100vw - 40px);
       max-width: $maxwidth;
+      margin-top: 100px;
       z-index: 15;
     }
 
