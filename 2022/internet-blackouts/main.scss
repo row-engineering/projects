@@ -139,6 +139,20 @@ html {
       }
     }
   }
+  
+  .reading-header__sharing {
+    position: fixed;
+    bottom: 20px;
+
+    .sharing-header {
+      border-top: none;
+    }
+
+    .recirc-in-view & {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
 
   /* HEADER TABLE OF CONTENTS */
   &__toc {
