@@ -359,6 +359,7 @@ import data from './data'
       window.addEventListener('throttledscroll', () => {
         this.updateSectionState()
         this.setActiveHeader()
+        this.mobileNav.classList.remove('open')
       })
 
       // toggling mobile nav
