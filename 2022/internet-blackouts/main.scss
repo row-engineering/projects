@@ -254,7 +254,7 @@ html {
       }
     }
 
-    @media (max-width: $tablet) {
+    @media (max-width: $desktop) {
       > h3 {
         scroll-margin-top: 60px;
       }
@@ -282,7 +282,7 @@ html {
         display: block;
         background: var(--dmb);
         position: absolute;
-        top: 4px;
+        top: 3.3px;
         left: 0;
         opacity: 0.25;
       }
@@ -295,7 +295,11 @@ html {
         &::before {
           opacity: 1;
         }
+      }
+    }
 
+    &--desktop {
+      li {
         // nav progress bars
         &::after {
           content: '';
@@ -316,9 +320,9 @@ html {
 
     &--mobile {
       position: fixed;
-      top: -60px;
+      top: -73px;
       width: 100vw;
-      background: var(--body);
+      background: none;
       z-index: 17;
       transition: top 500ms $outexpo;
 
@@ -327,7 +331,6 @@ html {
       }
 
       .blackouts__nav__header {
-        height: 60px;
         width: 100%;
         text-align: left;
         background: var(--body);
@@ -341,7 +344,7 @@ html {
           display: block;
           font-weight: bold;
           line-height: 1.25;
-          padding: 20px 40px 20px 0;
+          padding: 29px 40px 24px 0;
           margin: 0 20px;
           border-bottom: 2px solid var(--dmb);
         }
@@ -371,13 +374,20 @@ html {
         display: flex;
         flex-direction: column;
         width: 100%;
-        padding: 90px 20px 0;
+        padding: 16px 20px 0;
         background: var(--body);
-        position: absolute;
         top: 0;
         border-bottom: 2px solid var(--bright);
         transform: translateY(-100%);
         transition: transform 300ms $outexpo;
+
+        a {
+          border-bottom: none;
+
+          li {
+            margin-bottom: 16px;
+          }
+        }
       }
 
       &.open {
@@ -390,6 +400,33 @@ html {
 
           &.chevron { opacity: 0; }
           &.x { opacity: 1; }
+        }
+      }
+      @media (max-width: 350px) {
+        top: -94px;
+
+        &.open {
+          top: 0;
+
+          .blackouts__nav__header {
+            transform: translateY(-98%);
+            transition: transform 300ms $outexpo;
+          }
+
+          .show-progress & {
+
+            .blackouts__nav__header {
+              transform: translateY(0);
+            }
+
+            ul {
+              position: relative;
+            }
+          }
+
+          ul {
+            position: absolute;
+          }
         }
       }
     }
