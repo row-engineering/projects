@@ -17,6 +17,7 @@ import data from './data'
       this.createStepThrough()
       this.scrollToSection()
       this.updateSectionState()
+      this.setEmbedFallbackImgs()
       this.addEventListeners()
     },
 
@@ -289,6 +290,56 @@ import data from './data'
       }
     },
 
+    /* EMBEDS */
+    setEmbedFallbackImgs() {
+      this.embeds = document.querySelectorAll('.embed--restofworld')
+      this.embeds.forEach(embed => {
+        if (embed.classList.contains('embed--fallback')) {
+          this.setEmbedFallbackImg(embed)
+        }
+      })
+    },
+
+    setEmbedFallbackImg(embed) {
+      const image = embed.querySelector('.image')
+      const imageWrapper = image.querySelector('.image__wrapper')
+      const embedWrapper = embed.querySelector('.embed__wrapper')
+      const embedId = embedWrapper.id.replace('-index', '')
+      const img = imageWrapper.querySelector('img')
+      const loaded = !image.classList.contains('unloaded')
+      const imgDir = `/wp-content/projects/2022/internet-blackouts/embeds/${embedId}/fallbacks`
+
+      let src, srcset
+      if (!loaded) {
+        src    = 'data-src'
+        srcset = 'data-srcset'
+      } else {
+        src    = 'src'
+        srcset = 'srcset'
+      }
+
+      imageWrapper.innerHTML = `
+        <picture>
+          <source ${srcset}="${imgDir}/desktop.png" media="(min-width: 768px)">
+          <source ${srcset}="${imgDir}/mobile.png" media="(max-width: 768px)">
+          <img sizes="${img.sizes}" ${src}="${imgDir}/mobile.png">
+        </picture>
+      `
+
+      if (!loaded) {
+        if (window.LazyLoad) {
+          LazyLoad.observe()
+        } else {
+          const interval = setInterval(() => {
+            if (window.LazyLoad) {
+              LazyLoad.observe()
+              clearInterval(interval)
+            }
+          }, 300)
+        }
+      }
+    },
+
     /* EVENTS */
     addEventListeners() {
       // on scroll
@@ -318,6 +369,19 @@ import data from './data'
         this.mobileNav.classList.remove('open')
         this.updateNavs(idx)
       }))
+
+      // setting iframe sizes
+			window.addEventListener('message', e => {
+				if (e.origin === location.origin) {
+          this.embeds.forEach(embed => {
+            const iframe = embed.querySelector('iframe')
+            if (iframe.contentWindow === e.source) {
+              const message = JSON.parse(e.data)
+              iframe.height = `${message.content}px`
+            }
+          })
+        }
+			})
     },
 
     updateSectionState() {
