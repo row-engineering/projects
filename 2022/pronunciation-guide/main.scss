@@ -290,7 +290,7 @@ ul:not(.pronunciation-guide__items),   // hide list before it's styled
       grid-gap: 40px 30px;
       width: calc(100vw - 40px);
       max-width: $maxwidth;
-      padding-top: 100px;
+      margin-top: 100px;
       z-index: 15;
     }
 
@@ -308,7 +308,7 @@ ul:not(.pronunciation-guide__items),   // hide list before it's styled
 
   @media (min-width: $tablet) and (orientation: landscape) {
     ul.pronunciation-guide__items {
-      padding-top: 50vh;
+      margin-top: 50vh;
     }
   }
 
