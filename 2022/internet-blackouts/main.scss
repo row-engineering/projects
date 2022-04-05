@@ -140,20 +140,6 @@ html {
     }
   }
   
-  .reading-header__sharing {
-    position: fixed;
-    bottom: 20px;
-
-    .sharing-header {
-      border-top: none;
-    }
-
-    .recirc-in-view & {
-      opacity: 0;
-      pointer-events: none;
-    }
-  }
-
   /* HEADER TABLE OF CONTENTS */
   &__toc {
     position: relative;
@@ -183,6 +169,22 @@ html {
       > span {
         display: block;
       }
+    }
+  }
+
+  /* READING HEADER */
+  &.recirc-in-view .reading-header__sharing {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .reading-header__sharing {
+    position: fixed;
+    bottom: 20px;
+    transition: opacity 150ms ease-in;
+
+    .sharing-header {
+      border-top: none;
     }
   }
 

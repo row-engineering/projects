@@ -405,7 +405,7 @@ import data from './data'
         const recirc = document.querySelector('.footer-recirc')
         if (recirc) {
           const self = this
-          // hide the desktop downpage player when recirc comes into view
+          // hide the desktop sharing icons when recirc comes into view
           const setRecircClass = function () {
             const recircInView = recirc.getBoundingClientRect().top <= window.innerHeight
             if (recircInView) {
