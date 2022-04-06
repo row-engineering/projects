@@ -773,4 +773,10 @@ html {
       }
     }
   }
+
+  @media (min-width: $mw-plus) {
+    .embed__wrapper {
+      padding: 0 20px;
+    }
+  }
 }
