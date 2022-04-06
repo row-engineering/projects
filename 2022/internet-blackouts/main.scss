@@ -139,6 +139,20 @@ html {
       }
     }
   }
+  
+  .reading-header__sharing {
+    position: fixed;
+    bottom: 20px;
+
+    .sharing-header {
+      border-top: none;
+    }
+
+    .recirc-in-view & {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
 
   /* HEADER TABLE OF CONTENTS */
   &__toc {
@@ -251,6 +265,27 @@ html {
         35% { clip: rect(19px, 600px, 19px, 0px) }
         40% { clip: auto }
         100% { clip: auto }
+      }
+    }
+
+    .endmark {
+      white-space: nowrap;
+    }
+    
+    .endmark__background {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 24px;
+      height: 24px;
+      background-color: var(--bright);
+      margin-left: 10px;
+      position: relative;
+      top: 2px;
+      
+      svg {
+        width: 18px;
+        height: 18px;
       }
     }
 
