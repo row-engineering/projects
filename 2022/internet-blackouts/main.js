@@ -155,7 +155,20 @@ import data from './data'
       const postContent = document.querySelector('.post-content')
       this.headings.forEach(heading => {
         this.headingMarkup(heading)
-        this.sectionMarkup(heading, postContent)
+
+        // wait for endmark to load, since it only targets direct children of .post-content
+        if (postContent.querySelector('.endmark')) {
+          this.sectionMarkup(heading, postContent)
+        } else {
+          const interval = setInterval(() => {
+            if (document.querySelector('.endmark')) {
+              this.sectionMarkup(heading, postContent)
+              clearInterval(interval)
+            }
+          }, 100)
+        }
+
+
       })
     },
 
@@ -311,10 +324,10 @@ import data from './data'
 
       let src, srcset
       if (!loaded) {
-        src    = 'data-src'
+        src = 'data-src'
         srcset = 'data-srcset'
       } else {
-        src    = 'src'
+        src = 'src'
         srcset = 'srcset'
       }
 
@@ -371,8 +384,8 @@ import data from './data'
       }))
 
       // setting iframe sizes
-			window.addEventListener('message', e => {
-				if (e.origin === location.origin) {
+      window.addEventListener('message', e => {
+        if (e.origin === location.origin) {
           this.embeds.forEach(embed => {
             const iframe = embed.querySelector('iframe')
             if (iframe.contentWindow === e.source) {
@@ -381,7 +394,7 @@ import data from './data'
             }
           })
         }
-			})
+      })
     },
 
     updateSectionState() {
