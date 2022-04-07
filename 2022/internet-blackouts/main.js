@@ -19,6 +19,7 @@ import data from './data'
       this.updateSectionState()
       this.setEmbedFallbackImgs()
       this.addEventListeners()
+      this.recircObserver()
     },
 
     /* HEADER */
@@ -169,8 +170,6 @@ import data from './data'
             }
           }, 100)
         }
-
-
       })
     },
 
@@ -398,6 +397,27 @@ import data from './data'
           })
         }
       })
+    },
+
+    recircObserver() {
+      // TO DO: If/when this is formalized within the CMS, incorporate this within reading header logic
+      if (r.isDesktop()) {
+        const recirc = document.querySelector('.footer-recirc')
+        if (recirc) {
+          const self = this
+          // hide the desktop downpage player when recirc comes into view
+          const setRecircClass = function () {
+            const recircInView = recirc.getBoundingClientRect().top <= window.innerHeight
+            if (recircInView) {
+              document.body.classList.add('recirc-in-view')
+              window.setTimeout(self.onPause.bind(self), 150)
+            } else {
+              document.body.classList.remove('recirc-in-view')
+            }
+          }
+          window.addEventListener('throttledscroll', setRecircClass)
+        }
+      }
     },
 
     updateSectionState() {
