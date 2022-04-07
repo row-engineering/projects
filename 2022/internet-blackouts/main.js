@@ -385,6 +385,11 @@ import data from './data'
         this.updateNavs(idx)
       }))
 
+      document.querySelectorAll('.blackouts__toc ul a').forEach((item, idx) => item.addEventListener('click', () => {
+        this.mobileNav.classList.remove('open')
+        this.updateNavs(idx)
+      }))
+
       // setting iframe sizes
       window.addEventListener('message', e => {
         if (e.origin === location.origin) {
