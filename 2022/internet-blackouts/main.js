@@ -12,9 +12,7 @@ import data from './data'
 
       this.initHeader()
       this.initNavs()
-      this.groupContent()
-      this.createGlossary()
-      this.createStepThrough()
+      this.initContent()
       this.scrollToSection()
       this.updateSectionState()
       this.setEmbedFallbackImgs()
@@ -154,23 +152,27 @@ import data from './data'
     },
 
     /* CHAPTERS */
+    initContent() {
+      // wait for endmark to load, since it only targets direct children of .post-content
+      if (document.querySelector('.endmark')) {
+        this.groupContent()
+      } else {
+        const interval = setInterval(() => {
+          if (document.querySelector('.endmark')) {
+            this.groupContent()
+            clearInterval(interval)
+          }
+        }, 100)
+      }
+    },
+
     groupContent() {
       const postContent = document.querySelector('.post-content')
       this.headings.forEach(heading => {
         this.headingMarkup(heading)
-
-        // wait for endmark to load, since it only targets direct children of .post-content
-        if (postContent.querySelector('.endmark')) {
-          this.sectionMarkup(heading, postContent)
-        } else {
-          const interval = setInterval(() => {
-            if (document.querySelector('.endmark')) {
-              this.sectionMarkup(heading, postContent)
-              clearInterval(interval)
-            }
-          }, 100)
-        }
+        this.sectionMarkup(heading, postContent)
       })
+      this.createAsides()
     },
 
     headingMarkup(heading) {
@@ -240,6 +242,11 @@ import data from './data'
     },
 
     /* ASIDES */
+    createAsides() {
+      this.createGlossary()
+      this.createStepThrough()
+    },
+
     createGlossary() {
       let cardHTML = '<div class="blackouts__aside blackouts__aside--glossary"><div class="aside__wrapper">'
       data.glossary.forEach(card => {
@@ -260,9 +267,9 @@ import data from './data'
       })
       cardHTML += '</div></div>'
 
-      const postContainer = document.querySelector('.blackouts__section:nth-child(2) p:nth-last-child(5)')
-      if (postContainer) {
-        postContainer.insertAdjacentHTML('afterend', cardHTML)
+      const insertionPt = document.querySelector('.blackouts__section:nth-child(2) p:nth-last-of-type(5)')
+      if (insertionPt) {
+        insertionPt.insertAdjacentHTML('afterend', cardHTML)
         const cards = document.querySelectorAll('.card')
         cards.forEach((card) => card.addEventListener('click', () => {
           card.classList.toggle('flipCard')
