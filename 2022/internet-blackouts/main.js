@@ -277,16 +277,16 @@ import data from './data'
       const list = document.querySelector('h2 + p + ol')
       if (list) {
         const listItems = list.querySelectorAll('li')
-        const title = list.previousSibling.previousSibling.innerText
-        const description = list.previousSibling.innerText
-        list.parentElement.removeChild(list.previousSibling.previousSibling)
-        list.parentElement.removeChild(list.previousSibling)
+        const description = list.previousElementSibling
+        const title = description.previousElementSibling
+        list.parentElement.removeChild(title)
+        list.parentElement.removeChild(description)
 
         let innerHTML = `
           <div class="aside__wrapper">
             <div class="step_container aside__item title_box">
-              <h3>${title}</h3>
-              <p>${description}</p>
+              <h3>${title.innerText}</h3>
+              <p>${description.innerText}</p>
             </div>
         `
         for (let i = 0; i < listItems.length; i++) {
