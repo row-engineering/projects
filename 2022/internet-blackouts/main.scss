@@ -357,9 +357,9 @@ html {
 
     &--mobile {
       position: fixed;
-      top: -73px;
+      top: -100px;
       width: 100vw;
-      background: none;
+      background: var(--body);
       z-index: 17;
       transition: top 500ms $outexpo;
 
@@ -368,6 +368,7 @@ html {
       }
 
       .blackouts__nav__header {
+        min-height: 60px;
         width: 100%;
         text-align: left;
         background: var(--body);
@@ -381,7 +382,7 @@ html {
           display: block;
           font-weight: bold;
           line-height: 1.25;
-          padding: 29px 40px 24px 0;
+          padding: 20px 40px 15px 0;
           margin: 0 20px;
           border-bottom: 2px solid var(--dmb);
         }
@@ -411,11 +412,12 @@ html {
         display: flex;
         flex-direction: column;
         width: 100%;
-        padding: 16px 20px 0;
+        padding: 30px 20px 0;
+        position: absolute;
         background: var(--body);
-        top: 0;
+        bottom: 0;
         border-bottom: 2px solid var(--bright);
-        transform: translateY(-100%);
+        transform: translateY(0%);
         transition: transform 300ms $outexpo;
 
         a {
@@ -429,7 +431,7 @@ html {
 
       &.open {
         ul {
-          transform: translateY(0);
+          transform: translateY(100%);
         }
 
         svg {
@@ -437,33 +439,6 @@ html {
 
           &.chevron { opacity: 0; }
           &.x { opacity: 1; }
-        }
-      }
-      @media (max-width: 350px) {
-        top: -94px;
-
-        &.open {
-          top: 0;
-
-          .blackouts__nav__header {
-            transform: translateY(-98%);
-            transition: transform 300ms $outexpo;
-          }
-
-          .show-progress & {
-
-            .blackouts__nav__header {
-              transform: translateY(0);
-            }
-
-            ul {
-              position: relative;
-            }
-          }
-
-          ul {
-            position: absolute;
-          }
         }
       }
     }
