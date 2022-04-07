@@ -260,7 +260,7 @@ import data from './data'
       })
       cardHTML += '</div></div>'
 
-      const postContainer = document.querySelector('p:nth-child(3)')
+      const postContainer = document.querySelector('.blackouts__section:nth-child(2) p:nth-last-child(5)')
       if (postContainer) {
         postContainer.insertAdjacentHTML('afterend', cardHTML)
         const cards = document.querySelectorAll('.card')
