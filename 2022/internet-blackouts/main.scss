@@ -139,7 +139,7 @@ html {
       }
     }
   }
-  
+
   /* HEADER TABLE OF CONTENTS */
   &__toc {
     position: relative;
@@ -168,6 +168,36 @@ html {
 
       > span {
         display: block;
+      }
+    }
+
+    @media (min-width: $tablet) {
+      &::before {
+        content: none;
+      }
+
+      ul {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-gap: 20px;
+
+        a {
+          position: relative;
+
+          &::after {
+            content: '';
+            display: block;
+            position: absolute;
+            top: 0;
+            right: -10px;
+            height: 50px;
+            border: $default-border;
+          }
+
+          &:last-child::after {
+            content: none;
+          }
+        }
       }
     }
   }
@@ -207,14 +237,42 @@ html {
       transform: translateY(40px);
     }
 
+    .endmark {
+      white-space: nowrap;
+
+      &__background {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        width: 24px;
+        height: 24px;
+        background-color: var(--bright);
+        margin-left: 10px;
+        position: relative;
+        top: 2px;
+
+        svg {
+          width: 18px;
+          height: 18px;
+        }
+      }
+    }
+
+    @media (min-width: $mw-plus) {
+      .embed__wrapper {
+        padding: 0 20px;
+      }
+    }
+
     /* GLITCHY SECTION HEADINGS */
-    > h3 {
+    > h2 {
       display: flex;
       color: white;
       font-size: 4rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       padding-top: 50px; // extra padding for the sake of the anchor links
+      scroll-margin-top: 60px;
 
       span {
         position: relative;
@@ -243,6 +301,14 @@ html {
         }
       }
 
+      @media (min-width: $tablet) {
+        font-size: 5rem;
+      }
+
+      @media (min-width: $desktop) {
+        scroll-margin-top: 10px;
+      }
+
       @keyframes glitch-animation-1 {
         0% { clip: rect(87px, 600px, 96px, 0px) }
         5% { clip: rect(30px, 600px, 89px, 0px) }
@@ -267,33 +333,6 @@ html {
         35% { clip: rect(19px, 600px, 19px, 0px) }
         40% { clip: auto }
         100% { clip: auto }
-      }
-    }
-
-    .endmark {
-      white-space: nowrap;
-    }
-    
-    .endmark__background {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      width: 24px;
-      height: 24px;
-      background-color: var(--bright);
-      margin-left: 10px;
-      position: relative;
-      top: 2px;
-      
-      svg {
-        width: 18px;
-        height: 18px;
-      }
-    }
-
-    @media (max-width: $desktop) {
-      > h3 {
-        scroll-margin-top: 60px;
       }
     }
   }
@@ -442,6 +481,12 @@ html {
         }
       }
     }
+
+    @media (min-width: $desktop) {
+      &--mobile {
+        display: none;
+      }
+    }
   }
 
   /* GLOSSARY & STEPTHROUGH ASIDES*/
@@ -478,12 +523,12 @@ html {
         scroll-margin-left: calc((100vw - $mw-minus) / 2);
 
         h3 {
-          margin-bottom: 24px;
           font-family: $moderat;
           color: white;
           font-size: 2.2rem;
           line-height: 1.5125;
-          font-weight: 700;
+          font-weight: bold;
+          margin-bottom: 24px;
         }
 
         p {
@@ -496,7 +541,6 @@ html {
     }
 
     &--glossary {
-      
       .card_container {
         margin: 50px 15px;
         flex-basis: 300px;
@@ -580,7 +624,6 @@ html {
     }
 
     &--stepthrough {
-
       .step_container {
         margin: 67px 35px 50px;
         flex-basis: 350px;
@@ -597,7 +640,7 @@ html {
           padding-right: 40px;
         }
 
-        h2 {
+        span {
           font-family: $monospace;
           font-weight: 700;
           color: white;
@@ -627,36 +670,34 @@ html {
         }
 
         &:nth-child(n + 11) {
-
-          h2::before {
+          span::before {
             width: 350px;
             margin-left: 60px;
           }
 
-          h2::after {
+          span::after {
             width: 45px;
           }
         }
 
         &:last-child {
-          h2::before {
+          span::before {
             width: 0;
           }
         }
       }
     }
 
-    @media (min-width: $mw-minus) and (max-width: $mw-plus) {
-      max-width: $maxwidth;
-    }
-
     @media (max-width: $maxwidth) {
       padding: 0 calc((100vw - 100%) / 2);
     }
 
-    @media (max-width: $maxwidth) and (min-width: 1400px) {
+    @media (min-width: $mw-minus) and (max-width: $mw-plus) {
+      max-width: $maxwidth;
+    }
 
-      .aside__wrapper { 
+    @media (min-width: $mw-minus) and (max-width: $maxwidth) {
+      .aside__wrapper {
         padding: 0 calc(((100vw - $mw-minus) / 2) + 10px);
 
         .aside__item {
@@ -666,7 +707,6 @@ html {
     }
 
     @media (max-width: $mw-minus) {
-
       .aside__wrapper {
         padding: 0 calc((100vw - 100% - 40px) / 2);
 
@@ -675,33 +715,36 @@ html {
         }
       }
     }
+
     @media (min-width: $tablet) {
       .card_container {
         height: 300px;
         flex-basis: 350px;
       }
     }
+
     @media (max-width: $tablet) {
       .step_container {
         flex-basis: 300px;
 
-        h2::before {
+        span::before {
           width: 325px;
         }
 
         &:nth-child(n + 11) {
-          h2::before {
+          span::before {
             width: 300px;
           }
         }
 
         &:last-child {
-          h2::before {
+          span::before {
             width: 0;
           }
         }
       }
     }
+
     @media (hover: none) {
       .card_container {
 
@@ -739,56 +782,6 @@ html {
           }
         }
       }
-    }
-  }
-
-  @media (min-width: $tablet) {
-    &__toc {
-      &::before {
-        content: none;
-      }
-
-      ul {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        grid-gap: 20px;
-
-        a {
-          position: relative;
-
-          &::after {
-            content: '';
-            display: block;
-            position: absolute;
-            top: 0;
-            right: -10px;
-            height: 50px;
-            border: $default-border;
-          }
-
-          &:last-child::after {
-            content: none;
-          }
-        }
-      }
-    }
-
-    &__section > h3 {
-      font-size: 5rem;
-    }
-  }
-
-  @media (min-width: $desktop) {
-    &__nav {
-      &--mobile {
-        display: none;
-      }
-    }
-  }
-
-  @media (min-width: $mw-plus) {
-    .embed__wrapper {
-      padding: 0 20px;
     }
   }
 }

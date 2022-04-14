@@ -7,7 +7,7 @@ import data from './data'
     init() {
       document.body.classList.add('blackouts')
 
-      this.headings = [...document.querySelectorAll('.post-content h5 + h3')]
+      this.headings = [...document.querySelectorAll('.post-content h5 + h2')]
       this.sections = []
 
       this.initHeader()
@@ -281,7 +281,7 @@ import data from './data'
     createStepThrough() {
       let instructionsHTML = document.createElement('div')
       instructionsHTML.classList.add('blackouts__aside', 'blackouts__aside--stepthrough');
-      const list = document.querySelector('h2 + p + ol')
+      const list = document.querySelector('h3 + p + ol')
       if (list) {
         const listItems = list.querySelectorAll('li')
         const description = list.previousElementSibling
@@ -299,7 +299,7 @@ import data from './data'
         for (let i = 0; i < listItems.length; i++) {
           innerHTML += `
               <div class="step_container aside__item">
-                <h2>${i + 1}</h2>
+                <span>${i + 1}</span>
                 <p>${listItems[i].innerText}</p>
               </div>
             `
