@@ -267,7 +267,7 @@ import data from './data'
       })
       cardHTML += '</div></div>'
 
-      const insertionPt = document.querySelector('.blackouts__section:nth-child(2) p:nth-last-of-type(5)')
+      const insertionPt = document.querySelector('.blackouts__section:nth-child(3) p:nth-last-of-type(8)')
       if (insertionPt) {
         insertionPt.insertAdjacentHTML('afterend', cardHTML)
         const cards = document.querySelectorAll('.card')
