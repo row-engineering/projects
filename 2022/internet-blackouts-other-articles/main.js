@@ -4,6 +4,7 @@
 		init() {
 			document.body.classList.add('blackouts'),
 			this.addSeriesExplainer()
+			this.recircObserver()
 		},
 
 		addSeriesExplainer() {
@@ -30,7 +31,28 @@
 			if (readingHeader) {
 				readingHeader.insertAdjacentHTML('beforeend', seriesExplainer)
 			}
-		}
+		},
+
+		recircObserver() {
+      // TO DO: If/when this is formalized within the CMS, incorporate this within reading header logic
+      if (r.isDesktop()) {
+        const recirc = document.querySelector('.footer-recirc')
+        if (recirc) {
+          const self = this
+          // hide the desktop sharing icons when recirc comes into view
+          const setRecircClass = function () {
+            const recircInView = recirc.getBoundingClientRect().top <= window.innerHeight
+            if (recircInView) {
+              document.body.classList.add('recirc-in-view')
+              window.setTimeout(self.onPause.bind(self), 150)
+            } else {
+              document.body.classList.remove('recirc-in-view')
+            }
+          }
+          window.addEventListener('throttledscroll', setRecircClass)
+        }
+      }
+    }
 	}
 
 	BlackoutsArticle.init()

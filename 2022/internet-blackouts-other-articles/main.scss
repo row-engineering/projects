@@ -22,8 +22,15 @@
 		}
 	}
 
+	&.recirc-in-view &__explainer {
+		opacity: 0;
+		pointer-events: none;
+	}
+
 	/* Explainer */
 	&__explainer {
+		transition: opacity 150ms ease-in;
+
 		.post-subheader & {
 			@include article-width;
 			padding-bottom: 35px;
@@ -33,7 +40,7 @@
 				margin: 5px 0;
 			}
 		}
-
+	
 		.reading-header & {
 			width: 100%;
 			margin-top: 35px;
@@ -80,17 +87,9 @@
 			border-bottom: 0;
 		}
 
-		@media (min-width: 1300px) {
+		@media (min-width: 1280px) {
 			.reading-header & {
-				width: calc(100% + 53px);
-			}
-		}
-		@media (max-width: 1300px) {
-			.reading-header & {
-				h3 span {
-					display: block;
-					padding-bottom: 10px;
-				}
+				width: calc(100% + 55px);
 			}
 		}
 	}
