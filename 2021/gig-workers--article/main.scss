@@ -386,9 +386,9 @@ html {
 			border-bottom: 0;
 		}
 
-		@media (min-width: 1300px) {
+		@media (min-width: 1280px) {
 			.reading-header & {
-				width: calc(100% + 53px);
+				width: calc(100% + 55px);
 			}
 		}
 	}
