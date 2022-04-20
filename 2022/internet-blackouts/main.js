@@ -35,11 +35,12 @@ import data from './data'
       let headerTOC = '<div class="blackouts__toc"><ul>'
       this.headings.forEach(heading => {
         const chapter = heading.previousElementSibling
+        const headingWithSpans = '<span>' + heading.innerText.split(' ').join('</span> <span>') + '</span>'
         headerTOC += `
           <a href="#${heading.id}">
             <li>
               <span><span class="black-bar">${chapter.innerText}:</span></span>
-              <span><span class="black-bar">${heading.innerText}</span></span>
+              <span><span class="black-bar black-bar__spacing">${headingWithSpans}</span></span>
             </li>
           </a>
         `
