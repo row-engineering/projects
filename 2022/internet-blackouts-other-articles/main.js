@@ -5,6 +5,7 @@
 			document.body.classList.add('blackouts'),
 			this.addSeriesExplainer()
 			this.recircObserver()
+			this.createStepThrough()
 		},
 
 		addSeriesExplainer() {
@@ -51,6 +52,39 @@
           }
           window.addEventListener('throttledscroll', setRecircClass)
         }
+      }
+    },
+
+createStepThrough() {
+      const list = document.querySelector('h3 + p + ol')
+      if (list) {
+        let instructionsHTML = document.createElement('div')
+        instructionsHTML.classList.add('blackouts__aside', 'blackouts__aside--stepthrough')
+        const listItems = list.querySelectorAll('li')
+        const description = list.previousElementSibling
+        const title = description.previousElementSibling
+        list.parentElement.removeChild(title)
+        list.parentElement.removeChild(description)
+
+        let innerHTML = `
+          <div class="aside__wrapper">
+            <div class="step_container aside__item title_box">
+              <h3>${title.innerText}</h3>
+              <p>${description.innerText}</p>
+            </div>
+        `
+        for (let i = 0; i < listItems.length; i++) {
+          innerHTML += `
+              <div class="step_container aside__item">
+                <span>${i + 1}</span>
+                <p>${listItems[i].innerText}</p>
+              </div>
+            `
+        }
+        innerHTML += '</div>'
+
+        instructionsHTML.innerHTML = innerHTML
+        list.parentElement.replaceChild(instructionsHTML, list)
       }
     }
 	}
