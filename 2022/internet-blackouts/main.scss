@@ -793,4 +793,23 @@ html {
       }
     }
   }
+
+  /* HIDE INLINE ELEMENTS AND COMPONENT ADJUSTMENTS */
+  .tally-popup, 
+  .tally-loading-indicator, 
+  #most-popular-article, 
+  #recirc-inline {
+    /* stylelint-disable-next-line declaration-no-important */
+    display: none!important;  
+  }
+
+  &:not(.list-js) .post {
+    .pullquote--right-rail, 
+    .image--right-rail {
+      @media (max-width: $fullwell) {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+  }
 }
