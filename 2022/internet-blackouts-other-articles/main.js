@@ -3,7 +3,7 @@
   window.BlackoutsArticle = {
     init() {
       document.body.classList.add('blackouts'),
-        this.addSeriesExplainer()
+      this.addSeriesExplainer()
       this.recircObserver()
       this.createStepThrough()
     },
@@ -45,7 +45,6 @@
             const recircInView = recirc.getBoundingClientRect().top <= window.innerHeight
             if (recircInView) {
               document.body.classList.add('recirc-in-view')
-              window.setTimeout(self.onPause.bind(self), 150)
             } else {
               document.body.classList.remove('recirc-in-view')
             }

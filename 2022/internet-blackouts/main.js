@@ -2,8 +2,6 @@ import data from './data'
 
 (function () {
   window.Blackouts = {
-    // TO DO
-    //  - clicking on nav or loading on a hash feels a little glitchy sometimes? like sometimes it doesn't work?
     init() {
       document.body.classList.add('blackouts')
 
@@ -423,7 +421,6 @@ import data from './data'
             const recircInView = recirc.getBoundingClientRect().top <= window.innerHeight
             if (recircInView) {
               document.body.classList.add('recirc-in-view')
-              window.setTimeout(self.onPause.bind(self), 150)
             } else {
               document.body.classList.remove('recirc-in-view')
             }
