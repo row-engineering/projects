@@ -16,6 +16,7 @@ import data from './data'
       this.setEmbedFallbackImgs()
       this.addEventListeners()
       this.recircObserver()
+      this.manageGlitchImages()
     },
 
     /* HEADER */
@@ -434,6 +435,58 @@ import data from './data'
       const activeIdx = this.findActiveSection()
       this.updateActiveSection(activeIdx)
       this.updateNavProgressBar(activeIdx)
+    },
+
+    manageGlitchImages() {
+
+      if (r.isDesktop()) {
+
+        const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+        if (mediaQuery.matches) {
+          console.log('prefers-reduced-motion')
+          return
+        }
+
+        const self = this
+        let observer = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutationRecord) {
+            const figureEl = mutationRecord.target
+            const isGlitched = figureEl.getAttribute('data-glitched') || false
+            const isLoaded = (figureEl.className.indexOf(' loaded') > -1)
+            if (!isGlitched && isLoaded) {
+              figureEl.setAttribute('data-glitched', true )
+              self.renderGlitchedImage( figureEl )
+            }
+          })
+        })
+
+        const glitchImageEls = document.querySelectorAll('.glitch-this')
+        if (glitchImageEls.length) {
+          const l = glitchImageEls.length
+          for (let i=0; i<l; i++) {
+            let figureEl = glitchImageEls[i]
+            observer.observe(figureEl, { attributes : true, attributeFilter : ['style', 'class', 'className'] })
+          }
+        }
+      }
+    },
+
+    renderGlitchedImage( figureEl ) {
+      const wrapperEl = figureEl.querySelector('.image__wrapper')
+			const img = wrapperEl.querySelector('img')
+			const currentSrc = img.currentSrc || false
+      if (currentSrc) {
+        const w = img.width
+        const h = img.height
+        wrapperEl.style.width = w + 'px'
+        wrapperEl.style.height = h + 'px'
+
+        img.parentElement.removeChild(img);
+        const itemHTML = '<div class="glitch__item" style="background-image: url(' + currentSrc + ');"></div>'
+        wrapperEl.innerHTML = [
+          itemHTML, itemHTML, itemHTML, itemHTML, itemHTML
+        ].join('')
+      }
     }
   }
 
