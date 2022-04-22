@@ -441,7 +441,7 @@ import data from './data'
     },
 
     manageGlitchImages() {
-      // glitch-this
+
       if (r.isDesktop()) {
 
         const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -453,15 +453,12 @@ import data from './data'
         const self = this
         let observer = new MutationObserver(function(mutations) {
           mutations.forEach(function(mutationRecord) {
-            console.log('mutation record')
             const figureEl = mutationRecord.target
             const isGlitched = figureEl.getAttribute('data-glitched') || false
             const isLoaded = (figureEl.className.indexOf(' loaded') > -1)
             if (!isGlitched && isLoaded) {
               figureEl.setAttribute('data-glitched', true )
               self.renderGlitchedImage( figureEl, mutationRecord )
-            } else {
-              console.log('Glicthing has already run or image not loaded')
             }
           })
         })
@@ -471,20 +468,16 @@ import data from './data'
           const l = glitchImageEls.length
           for (var i=0; i<l; i++) {
             let figureEl = glitchImageEls[i]
-            console.log('figureEl', figureEl)
-            observer.observe(figureEl, { attributes : true, attributeFilter : ['style', 'class', 'className'] });
+            observer.observe(figureEl, { attributes : true, attributeFilter : ['style', 'class', 'className'] })
           }
         }
       }
     },
 
     renderGlitchedImage( figureEl, mutationRecord ) {
-
-      console.log('renderGlitchedImage ', figureEl, mutationRecord);
-
       const wrapperEl = figureEl.querySelector('.image__wrapper')
 			const img = wrapperEl.querySelector('img')
-			const currentSrc = img.currentSrc;
+			const currentSrc = img.currentSrc || false
       if (currentSrc) {
         const w = img.width
         const h = img.height
@@ -496,10 +489,7 @@ import data from './data'
         wrapperEl.innerHTML = [
           itemHTML, itemHTML, itemHTML, itemHTML, itemHTML
         ].join('')
-      } else {
-        console.log('currentSrc is not supported')
       }
-
     }
   }
 
