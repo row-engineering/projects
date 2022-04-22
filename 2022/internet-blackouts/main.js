@@ -458,7 +458,7 @@ import data from './data'
             const isLoaded = (figureEl.className.indexOf(' loaded') > -1)
             if (!isGlitched && isLoaded) {
               figureEl.setAttribute('data-glitched', true )
-              self.renderGlitchedImage( figureEl, mutationRecord )
+              self.renderGlitchedImage( figureEl )
             }
           })
         })
@@ -466,7 +466,7 @@ import data from './data'
         const glitchImageEls = document.querySelectorAll('.glitch-this')
         if (glitchImageEls.length) {
           const l = glitchImageEls.length
-          for (var i=0; i<l; i++) {
+          for (let i=0; i<l; i++) {
             let figureEl = glitchImageEls[i]
             observer.observe(figureEl, { attributes : true, attributeFilter : ['style', 'class', 'className'] })
           }
@@ -474,7 +474,7 @@ import data from './data'
       }
     },
 
-    renderGlitchedImage( figureEl, mutationRecord ) {
+    renderGlitchedImage( figureEl ) {
       const wrapperEl = figureEl.querySelector('.image__wrapper')
 			const img = wrapperEl.querySelector('img')
 			const currentSrc = img.currentSrc || false
