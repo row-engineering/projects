@@ -472,7 +472,7 @@ import data from './data'
       const wrapperEl = figureEl.querySelector('.image__wrapper')
 			const img = wrapperEl.querySelector('img')
 			const currentSrc = img.currentSrc || false
-      if (currentSrc) {
+      if (currentSrc && (currentSrc.indexOf('-40x') < 0)) {
         const w = img.width
         const h = img.height
         wrapperEl.style.width = `${w}px`
