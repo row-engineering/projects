@@ -268,10 +268,9 @@ body.blackouts.dark-mode {
       }
     }
 
-    @media (min-width: $mw-plus) {
-      .embed__wrapper {
-        padding: 0 20px;
-      }
+    .embed--fullwidth {
+      border-top: 1px solid var(--dmb);
+      border-bottom: 5px solid var(--dmb);
     }
 
     /* GLITCHY SECTION HEADINGS */
