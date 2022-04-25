@@ -5,7 +5,8 @@ html {
   overflow-x: hidden;
 }
 
-.blackouts {
+.blackouts, 
+body.blackouts.dark-mode {
   // always dark mode
   --white: #{$basalt};
   --black: #EEE;

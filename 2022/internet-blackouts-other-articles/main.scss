@@ -2,7 +2,8 @@
 @import '../../symlinked-styles/production/helpers';
 
 
-.blackouts {
+.blackouts,
+body.blackouts.dark-mode {
   // always dark mode
   --white: #{$basalt};
   --black: #EEE;
