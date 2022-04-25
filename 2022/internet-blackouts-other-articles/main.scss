@@ -231,7 +231,7 @@ body.blackouts.dark-mode {
 
 		@media (max-width: $mw-minus) {
 			.aside__wrapper {
-				padding: 0 calc((100vw - 100% - 40px) / 2);
+				padding: 0 calc((100vw - 100%) / 2);
 
 				.aside__item {
 					scroll-margin-left: 20px;
