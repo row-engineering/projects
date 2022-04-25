@@ -639,11 +639,6 @@ body.blackouts.dark-mode {
         flex-basis: 350px;
         width: 300px;
 
-        &:last-child {
-          margin-right: 15px;
-          padding-right: 5px;
-        }
-
         &.title_box {
           border-right: 1px dashed var(--dmb);
           margin: 50px 0;
@@ -656,15 +651,6 @@ body.blackouts.dark-mode {
           color: white;
           font-size: 4rem;
 
-          &::after {
-            content: '';
-            display: block;
-            width: 21px;
-            height: 2px;
-            background-color: var(--dmb);
-            margin-left: 4px;
-          }
-
           &::before {
             content: '';
             display: block;
@@ -672,6 +658,15 @@ body.blackouts.dark-mode {
             width: 360px;
             margin-left: 35px;
             margin-bottom: -20px;
+          }
+
+          &::after {
+            content: '';
+            display: block;
+            width: 21px;
+            height: 2px;
+            background-color: var(--dmb);
+            margin-left: 4px;
           }
         }
 
@@ -691,6 +686,9 @@ body.blackouts.dark-mode {
         }
 
         &:last-child {
+          margin-right: 15px;
+          padding-right: 5px;
+
           span::before {
             width: 0;
           }
