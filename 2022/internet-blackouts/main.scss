@@ -311,6 +311,10 @@ body.blackouts.dark-mode {
         }
       }
 
+      @media (max-width: 400px) {
+        font-size: 9.75vw;
+      }
+
       @media (min-width: $tablet) {
         font-size: 5rem;
       }
