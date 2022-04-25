@@ -452,7 +452,7 @@ import data from './data'
           const isGlitched = figureEl.getAttribute('data-glitched') || false
           const isLoaded = (figureEl.className.indexOf(' loaded') > -1)
           if (!isGlitched && isLoaded) {
-            figureEl.setAttribute('data-glitched', true )
+            figureEl.setAttribute('data-glitched', true)
             self.renderGlitchedImage(figureEl)
           }
         })

@@ -231,7 +231,7 @@ body.blackouts.dark-mode {
   /* SECTIONS */
   &__section {
     width: calc(100vw - 40px);
-    max-width: $maxwidth;
+    max-width: $mw-minus;
 
     > * {
       @include article-width;
