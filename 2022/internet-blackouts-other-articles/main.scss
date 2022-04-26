@@ -127,6 +127,7 @@ body.blackouts.dark-mode {
 				background: none;
 				scroll-snap-align: start;
 				scroll-margin-left: calc((100vw - $mw-minus) / 2);
+				scroll-snap-stop: always;
 
 				h3 {
 					font-family: $moderat;
