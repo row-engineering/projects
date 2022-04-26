@@ -113,7 +113,7 @@ body.blackouts.dark-mode {
 			overflow-x: scroll;
 			padding: 0 calc((100vw - $mw-minus) / 2);
 			margin-left: calc((100% - 100vw) / 2);
-			scroll-snap-type: x proximity;
+			scroll-snap-type: x mandatory;
 			/* Hide scrollbar for IE, Edge and Firefox */
 			-ms-overflow-style: none; /* IE and Edge */
 			scrollbar-width: none; /* Firefox */
