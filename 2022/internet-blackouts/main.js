@@ -470,20 +470,28 @@ import data from './data'
 
     renderGlitchedImage(figureEl) {
       const wrapperEl = figureEl.querySelector('.image__wrapper')
-			const img = wrapperEl.querySelector('img')
-			const currentSrc = img.currentSrc || false
-      if (currentSrc && (currentSrc.indexOf('-40x') < 0)) {
-        const w = img.width
-        const h = img.height
-        wrapperEl.style.width = `${w}px`
-        wrapperEl.style.height = `${h}px`
-
-        img.parentElement.removeChild(img);
-        const itemHTML = `<div class="glitch__item" style="background-image: url(${currentSrc});"></div>`
-        wrapperEl.innerHTML = [
-          itemHTML, itemHTML, itemHTML, itemHTML, itemHTML
-        ].join('')
+      const img = wrapperEl.querySelector('img')
+      const currentSrc = img.currentSrc || false
+      if (currentSrc) {
+        if (img.naturalWidth > 40) {
+          this.replaceGlitchedImageHTML(img, wrapperEl, currentSrc)
+        } else {
+          img.addEventListener('load', () => this.replaceGlitchedImageHTML(img, wrapperEl, img.currentSrc))
+        }
       }
+    },
+
+    replaceGlitchedImageHTML(img, wrapper, src) {
+      const w = img.width
+      const h = img.height
+      wrapper.style.width = `${w}px`
+      wrapper.style.height = `${h}px`
+
+      img.parentElement.removeChild(img);
+      const itemHTML = `<div class="glitch__item" style="background-image: url(${src});"></div>`
+      wrapper.innerHTML = [
+        itemHTML, itemHTML, itemHTML, itemHTML, itemHTML
+      ].join('')
     }
   }
 
