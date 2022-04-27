@@ -1,0 +1,10 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+DTSTART:20220512T120000Z
+DTEND:20220512T130000Z
+SUMMARY:#row100 Panel Series - "Is anything local anymore?" - Africa/MENA Edition
+DESCRIPTION:"Is anything local anymore?" How regional tech’s solutions to local problems are resonating around the world\n\nPart of a global panel series brought to you by Rest of World\n\nZoom:\nhttps://us02web.zoom.us/webinar/register/WN_EfifqFnpQSGdHWfqYzxmzA\n\nPanel discussion followed by Q&A.\n\nModerator: Yinka Adegoke, Editor for Strategic Initiatives at Rest of World\n\nPanelists:\n- Ismael Belkhayat, Founder & CEO, Chari, @ismaelbelkhayat\n- Maya Horgan Famodu, Partner & Founder, Ingressive Capital, @mayahorgan\n- Elie Habib, Co-Founder & CTO, Anghami, @elie_h\n- Ory Okolloh, Partner, Verod Kepple Africa Ventures, @kenyanpundit\n
+LOCATION:Virtual
+END:VEVENT
+END:VCALENDAR

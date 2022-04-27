@@ -1,0 +1,10 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+DTSTART:20220512T210000Z
+DTEND:20220512T220000Z
+SUMMARY:#row100 Panel Series - "Is anything local anymore?" - Global Edition
+DESCRIPTION:"Is anything local anymore?" How regional tech’s solutions to local problems are resonating around the world\n\nPart of a global panel series brought to you by Rest of World\n\nZoom:\nhttps://us02web.zoom.us/webinar/register/WN_MPsPTbtDT0WjCMz_kNbgqA\n\nPanel discussion followed by Q&A.\n\nIntroduction: Sophie Schmidt, CEO & Founder at Rest of World\nModerator: Anup Kaphle, Executive Editor at Rest of World\n\nPanelists:\n- Claire Díaz Ortiz, LatAm VC Investor, formerly at Magma Partners, @claire\n- Rishi Jaitly, Founding CEO, Times Bridge, formerly Google/Twitter VP APAC, @rsjaitly\n- Rui Ma, Co-Host, Analyst & Head Writer, Tech Buzz China, @ruima
+LOCATION:Virtual
+END:VEVENT
+END:VCALENDAR
