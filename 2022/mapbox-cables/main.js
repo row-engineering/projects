@@ -1,0 +1,44 @@
+(function () {
+  const InternetCables = {
+    init() {
+      const script = document.createElement('script')
+      script.src = 'https://api.tiles.mapbox.com/mapbox-gl-js/v2.6.1/mapbox-gl.js'
+      script.addEventListener('load', this.loadMap)
+      document.body.appendChild(script)
+    },
+    loadMap() {
+      document.querySelector('p').insertAdjacentHTML('afterend', `<div id="map" style="height: ${r.isMobile() ? 400 : 600}px"></div>`)
+      mapboxgl.accessToken = 'pk.eyJ1IjoicmVzdG9md29ybGQiLCJhIjoiY2tpaG5sbmlxMDVuZDJ4bW80OXNwcWQ4OSJ9.SShrq0MLPihhifsXxu0x1Q';
+      const map = new mapboxgl.Map({
+        container: 'map',
+        style: 'mapbox://styles/restofworld/cl0ve58zz000d14qpq0l0clmp',
+        center: [15, 0],
+        zoom: r.isMobile() ? 1.5 : 2.3
+      });
+
+      map.on('click', 'landing-point-geo', (event) => {
+        map.getCanvas().style.cursor = 'pointer'
+        const features = map.queryRenderedFeatures(event.point, {
+          layers: ['landing-point-geo']
+        });
+        if (!features.length) {
+          return;
+        }
+        const feature = features[0];
+        const popup = new mapboxgl.Popup({ offset: [0, 1] })
+          .setLngLat(feature.geometry.coordinates)
+          .setHTML(
+            `${feature.properties.name}`
+          )
+          .addTo(map);
+      });
+      map.on('mouseenter', 'landing-point-geo', () => {
+        map.getCanvas().style.cursor = 'pointer'
+      })
+      map.on('mouseleave', 'landing-point-geo', () => {
+        map.getCanvas().style.cursor = ''
+      })
+    }
+  }
+  InternetCables.init()
+}())
