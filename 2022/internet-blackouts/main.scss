@@ -357,27 +357,27 @@ body.blackouts.dark-mode {
       }
 
       @keyframes glitch-animation-cp-1 {
-        0% { clip-path: inset(87px 0px 46px 0px) }
-        5% { clip-path: inset(30px 0px 39px 0px) }
-        10% { clip-path: inset(118px 0px 146px 0px) }
-        15% { clip-path: inset(54px 0px 99px 0px) }
-        20% { clip-path: inset(141px 0px 54px 0px) }
-        25% { clip-path: inset(20px 0px 15px 0px) }
-        30% { clip-path: inset(27px 0px 27px 0px) }
-        35% { clip-path: inset(134px 0px 159px 0px) }
+        0% { clip-path: inset(87px 0px 80% 0px) }
+        5% { clip-path: inset(30px 0px 9% 0px) }
+        10% { clip-path: inset(118px 0px 53% 0px) }
+        15% { clip-path: inset(54px 0px 75% 0px) }
+        20% { clip-path: inset(141px 0px 58% 0px) }
+        25% { clip-path: inset(20px 0px 23% 0px) }
+        30% { clip-path: inset(27px 0px 7% 0px) }
+        35% { clip-path: inset(134px 0px 59% 0px) }
         40% { clip-path: none }
         100% { clip-path: none }
       }
 
       @keyframes glitch-animation-cp-2 {
-        0% { clip-path: inset(148px 0px 40px 30px) }
-        5% { clip-path: inset(27px 0px 133px 30px) }
-        10% { clip-path: inset(114px 0px 168px 30px) }
-        15% { clip-path: inset(120px 0px 19px 30px) }
-        20% { clip-path: inset(106px 0px 15px 30px) }
-        25% { clip-path: inset(61px 0px 137px 30px) }
-        30% { clip-path: inset(102px 0px 3px 30px) }
-        35% { clip-path: inset(19px 0px 19px 0px) }
+        0% { clip-path: inset(148px 0px 40% 30px) }
+        5% { clip-path: inset(27px 0px 83% 30px) }
+        10% { clip-path: inset(114px 0px 8% 30px) }
+        15% { clip-path: inset(120px 0px 97% 30px) }
+        20% { clip-path: inset(106px 0px 45% 30px) }
+        25% { clip-path: inset(61px 0px 37% 30px) }
+        30% { clip-path: inset(102px 0px 3% 30px) }
+        35% { clip-path: inset(19px 0px 69% 30px) }
         40% { clip-path: none }
         100% { clip-path: none }
       }
