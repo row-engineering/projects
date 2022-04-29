@@ -1,7 +1,6 @@
-
 @import "../../../../symlinked-styles/production/variables";
-html {
-	background: $body-10;
+header.masthead {
+	border-bottom: 1px solid var(--bright);
 }
 
 .page,
@@ -28,7 +27,8 @@ body.dark-mode.page {
 		justify-content: center;
 		margin-bottom: 0;
 
-		h1 {
+		h1,
+		h2 {
 			text-align: left;
 		}
 
@@ -41,14 +41,15 @@ body.dark-mode.page {
 			//background: linear-gradient(rgba(249, 226, 232, 1) 0%, rgba(239, 236, 247, 1) 81%, rgb(231, 245, 244) 100%);
 
 			.section_content {
-				
+				max-width: 600px;
+
 				#logo-header {
 					border-bottom: 3px $bright-10 solid;
 					padding-bottom: 30px;
 					margin-bottom: 15px;
 
 					img {
-						max-width: 100px;
+						max-width: 230px;
 					}
 				}
 
@@ -79,8 +80,8 @@ body.dark-mode.page {
 		&--description {
 			//background-color: $body-10;
 
-			.section_content { 
-				max-width: 965px;
+			.section_content {
+				max-width: 600px;
 				p {
 					font-family: $gtsectra;
 				}
@@ -93,26 +94,34 @@ body.dark-mode.page {
 			a,
 			a:visited {
 				color: white;
+				text-decoration: underline transparent;
+				transition: text-decoration 1s ease;
 			}
 
-			h2 {
-				color: $accent-10;
+			a:hover {
+				text-decoration: underline white;
+				transition: text-decoration-color 300ms;
 			}
 
-			.section_content { 
+			.section_content {
 				max-width: 980px;
 
 				#panelist_grid {
 					display: block;
-					text-align: center;
+					text-align: left;
 					color: white;
+					padding-left: 0;
 
+					h2 {
+						color: $accent-10;
+						padding-bottom: 50px;
+					}
 					.panelist {
 						width: 24.5%;
 						float: none;
 						display: inline-block;
 						vertical-align: top;
-						padding: 1.5%;
+						padding-right: 3%;
 						text-align: left;
 						padding-bottom: 40px;
 
@@ -149,59 +158,78 @@ body.dark-mode.page {
 				a {
 					border-bottom: none;
 				}
-			
+
 				button {
 					border: $default-border;
 					border-radius: 5px;
 					display: inline-block;
 					color: var(--bright);
-					padding: 0 10px;
+					padding: 2px 10px 0px;
 					margin-right: 10px;
-	
+					cursor: pointer;
+					background: var(--bright);
+					color: white;
+
+					&.calendar-links-btn {
+						display: flex;
+						.calendar-links-icon {
+							margin-right: 5px;
+							margin-top: 5.5px;
+							min-width: 12px;
+							min-height: 12px;
+						}
+					}
 					&:hover {
-						background: var(--bright);
-						color: white;
+						background: none;
+						color: var(--bright);
+
+						.calendar-links-icon#generic {
+							background-image: url(./assets/calendar-generic-dark.svg);
+							background-repeat: no-repeat;
+							background-size: cover;
+						}
 					}
 					&.icon {
 						border-radius: 50%;
 						padding: 6.5px;
 					}
-					.calendar-links-icon { 
+					.calendar-links-icon {
 						background-repeat: no-repeat;
 						background-size: cover;
 						min-width: 15px;
 						min-height: 15px;
-	
+
 						&#gcal {
 							background-image: url(./assets/gcal.svg);
 						}
-	
+
 						&#outlook {
 							background-image: url(./assets/microsoft-outlook.svg);
 						}
-	
+
+						&#generic {
+							background-image: url(./assets/calendar-generic.svg);
+						}
 						&:hover {
 							&#gcal {
 								//background-image: url(./assets/gcal-dark.svg);
 							}
-							
+
 							&#outlook {
 								//background-image: url(./assets/microsoft-outlook-dark.svg);
 							}
-		
 						}
 					}
-					
+
 					p {
 						font-family: $monospace;
 						font-size: 1rem;
-						line-height: 28px;
+						line-height: 26px;
 						text-transform: uppercase;
 						letter-spacing: 1px;
 					}
 				}
-			}			
-
+			}
 
 			table {
 				border-collapse: collapse;
@@ -220,7 +248,7 @@ body.dark-mode.page {
 						&:nth-child(3) {
 							padding-right: 0;
 						}
-						
+
 						> p:first-child {
 							font-weight: bold;
 							font-size: 110%;
@@ -230,7 +258,7 @@ body.dark-mode.page {
 			}
 		}
 
-		@media (max-width: $tablet) {
+		@media (max-width: 795px) {
 			justify-content: left;
 
 			&--panelists {
@@ -245,7 +273,6 @@ body.dark-mode.page {
 			}
 
 			&--schedule {
-
 				table {
 					margin-top: 10px;
 
