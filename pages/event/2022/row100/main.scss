@@ -40,7 +40,6 @@ body.dark-mode.page {
 
 		&--intro {
 			padding-bottom: 0;
-			//background: linear-gradient(rgba(249, 226, 232, 1) 0%, rgba(239, 236, 247, 1) 81%, rgb(231, 245, 244) 100%);
 
 			.section_content {
 				max-width: 600px;
@@ -83,11 +82,16 @@ body.dark-mode.page {
 						border-left: $default-border;
 					}
 
+					span {
+						min-width: 350px;
+					}
+
 					.date {
 						width: 90%;
 
 						p {
 							font-weight: bold;
+							min-width: 180px;
 						}
 					}
 
@@ -99,7 +103,6 @@ body.dark-mode.page {
 		}
 
 		&--description {
-			//background-color: $body-10;
 
 			.section_content {
 				max-width: 600px;
@@ -165,7 +168,6 @@ body.dark-mode.page {
 		}
 
 		&--schedule {
-			//background-color: $body-10;
 
 			p {
 				font-size: 90%;
@@ -192,8 +194,9 @@ body.dark-mode.page {
 
 					&.calendar-links-btn {
 						display: flex;
+
 						.calendar-links-icon {
-							margin-right: 5px;
+							margin-right: 12px;
 							margin-top: 5.5px;
 							min-width: 12px;
 							min-height: 12px;
@@ -229,15 +232,6 @@ body.dark-mode.page {
 
 						&#generic {
 							background-image: url(./assets/calendar-generic.svg);
-						}
-						&:hover {
-							&#gcal {
-								//background-image: url(./assets/gcal-dark.svg);
-							}
-
-							&#outlook {
-								//background-image: url(./assets/microsoft-outlook-dark.svg);
-							}
 						}
 					}
 
@@ -317,6 +311,25 @@ body.dark-mode.page {
 		@media (max-width: 805px) and (min-width: $tablet) {
 			&--schedule {
 				padding: 5% 3%;
+			}
+		}
+
+		@media (max-width: $fullwell) {
+			&--intro {
+				.section_content {
+
+					#time {
+						display: block;
+
+						div {
+							border-left: $default-border;
+						}
+
+						p {
+							border: none;
+						}						
+					}
+				}
 			}
 		}
 	}
