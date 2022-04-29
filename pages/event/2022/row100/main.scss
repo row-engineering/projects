@@ -1,7 +1,4 @@
 @import "../../../../symlinked-styles/production/variables";
-header.masthead {
-	border-bottom: 1px solid var(--bright);
-}
 
 .page,
 body.dark-mode.page {
@@ -13,6 +10,10 @@ body.dark-mode.page {
 	--mast: #0043ef;
 	--white: white;
 	--black: black;
+
+	header.masthead {
+		border-bottom: 1px solid var(--bright);
+	}	
 }
 
 .main {
@@ -38,6 +39,7 @@ body.dark-mode.page {
 		}
 
 		&--intro {
+			padding-bottom: 0;
 			//background: linear-gradient(rgba(249, 226, 232, 1) 0%, rgba(239, 236, 247, 1) 81%, rgb(231, 245, 244) 100%);
 
 			.section_content {
@@ -46,32 +48,51 @@ body.dark-mode.page {
 				#logo-header {
 					border-bottom: 3px $bright-10 solid;
 					padding-bottom: 30px;
-					margin-bottom: 15px;
+					margin-bottom: 30px;
 
 					img {
 						max-width: 230px;
 					}
 				}
 
+				h3 {
+					margin-top: 15px;
+					font-weight: 100;
+				}
+
 				#time {
+					display: flex;
 					margin-top: 30px;
 					border: $default-border;
 					border-width: 1px 0;
 					padding: 10px 15px;
+					margin-bottom: 15px;
 
 					img {
 						height: 20px;
 						width: 20px;
 						display: inline-block;
 						margin-right: 10px;
-						vertical-align: text-bottom;
+						margin-top: 5px;
 					}
 
 					p {
 						display: inline-block;
 						margin-bottom: 0;
-						padding-left: 20px;
+						padding-left: 12px;
 						border-left: $default-border;
+					}
+
+					.date {
+						width: 90%;
+
+						p {
+							font-weight: bold;
+						}
+					}
+
+					div:last-child p {
+						border: none;
 					}
 				}
 			}
@@ -90,7 +111,7 @@ body.dark-mode.page {
 
 		&--panelists {
 			background-color: $bright-10;
-
+			
 			a,
 			a:visited {
 				color: white;
@@ -163,7 +184,6 @@ body.dark-mode.page {
 					border: $default-border;
 					border-radius: 5px;
 					display: inline-block;
-					color: var(--bright);
 					padding: 2px 10px 0px;
 					margin-right: 10px;
 					cursor: pointer;
@@ -258,7 +278,7 @@ body.dark-mode.page {
 			}
 		}
 
-		@media (max-width: 795px) {
+		@media (max-width: $tablet) {
 			justify-content: left;
 
 			&--panelists {
@@ -292,6 +312,11 @@ body.dark-mode.page {
 						}
 					}
 				}
+			}
+		}
+		@media (max-width: 805px) and (min-width: $tablet) {
+			&--schedule {
+				padding: 5% 3%;
 			}
 		}
 	}
