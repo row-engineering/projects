@@ -1,0 +1,271 @@
+
+@import "../../../../symlinked-styles/production/variables";
+html {
+	background: $body-10;
+}
+
+.page,
+body.dark-mode.page {
+	--bright: #0043ef;
+	--accent: #ffe0e0;
+	--body: #fff3f3;
+	--dma: #ffe0e0;
+	--dmb: #0043ef;
+	--mast: #0043ef;
+	--white: white;
+	--black: black;
+}
+
+.main {
+	padding: 0;
+
+	.row100_section {
+		min-height: 400px;
+		max-width: 1440px;
+		padding: 5%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin-bottom: 0;
+
+		h1 {
+			text-align: left;
+		}
+
+		h3 {
+			font-family: $moderat;
+			color: $basalt;
+		}
+
+		&--intro {
+			//background: linear-gradient(rgba(249, 226, 232, 1) 0%, rgba(239, 236, 247, 1) 81%, rgb(231, 245, 244) 100%);
+
+			.section_content {
+				
+				#logo-header {
+					border-bottom: 3px $bright-10 solid;
+					padding-bottom: 30px;
+					margin-bottom: 15px;
+
+					img {
+						max-width: 100px;
+					}
+				}
+
+				#time {
+					margin-top: 30px;
+					border: $default-border;
+					border-width: 1px 0;
+					padding: 10px 15px;
+
+					img {
+						height: 20px;
+						width: 20px;
+						display: inline-block;
+						margin-right: 10px;
+						vertical-align: text-bottom;
+					}
+
+					p {
+						display: inline-block;
+						margin-bottom: 0;
+						padding-left: 20px;
+						border-left: $default-border;
+					}
+				}
+			}
+		}
+
+		&--description {
+			//background-color: $body-10;
+
+			.section_content { 
+				max-width: 965px;
+				p {
+					font-family: $gtsectra;
+				}
+			}
+		}
+
+		&--panelists {
+			background-color: $bright-10;
+
+			a,
+			a:visited {
+				color: white;
+			}
+
+			h2 {
+				color: $accent-10;
+			}
+
+			.section_content { 
+				max-width: 980px;
+
+				#panelist_grid {
+					display: block;
+					text-align: center;
+					color: white;
+
+					.panelist {
+						width: 24.5%;
+						float: none;
+						display: inline-block;
+						vertical-align: top;
+						padding: 1.5%;
+						text-align: left;
+						padding-bottom: 40px;
+
+						p {
+							margin-bottom: 5px;
+						}
+
+						p:nth-last-child(-n + 2) {
+							font-size: 80%;
+							margin: 0;
+						}
+
+						> p:first-child {
+							font-weight: 600;
+							letter-spacing: 0.5px;
+						}
+					}
+				}
+			}
+		}
+
+		&--schedule {
+			//background-color: $body-10;
+
+			p {
+				font-size: 90%;
+				margin: 0;
+			}
+
+			.calendar-links {
+				margin: 10px 0;
+				display: flex;
+
+				a {
+					border-bottom: none;
+				}
+			
+				button {
+					border: $default-border;
+					border-radius: 5px;
+					display: inline-block;
+					color: var(--bright);
+					padding: 0 10px;
+					margin-right: 10px;
+	
+					&:hover {
+						background: var(--bright);
+						color: white;
+					}
+					&.icon {
+						border-radius: 50%;
+						padding: 6.5px;
+					}
+					.calendar-links-icon { 
+						background-repeat: no-repeat;
+						background-size: cover;
+						min-width: 15px;
+						min-height: 15px;
+	
+						&#gcal {
+							background-image: url(./assets/gcal.svg);
+						}
+	
+						&#outlook {
+							background-image: url(./assets/microsoft-outlook.svg);
+						}
+	
+						&:hover {
+							&#gcal {
+								//background-image: url(./assets/gcal-dark.svg);
+							}
+							
+							&#outlook {
+								//background-image: url(./assets/microsoft-outlook-dark.svg);
+							}
+		
+						}
+					}
+					
+					p {
+						font-family: $monospace;
+						font-size: 1rem;
+						line-height: 28px;
+						text-transform: uppercase;
+						letter-spacing: 1px;
+					}
+				}
+			}			
+
+
+			table {
+				border-collapse: collapse;
+				margin-top: 50px;
+
+				tr {
+					border-bottom: 1px solid $basalt;
+
+					td {
+						padding-top: 30px;
+						padding-bottom: 10px;
+						vertical-align: top;
+						width: 33%;
+						padding-right: 2%;
+
+						&:nth-child(3) {
+							padding-right: 0;
+						}
+						
+						> p:first-child {
+							font-weight: bold;
+							font-size: 110%;
+						}
+					}
+				}
+			}
+		}
+
+		@media (max-width: $tablet) {
+			justify-content: left;
+
+			&--panelists {
+				.section_content {
+					#panelist_grid {
+						.panelist {
+							width: 100%;
+							padding-left: 0;
+						}
+					}
+				}
+			}
+
+			&--schedule {
+
+				table {
+					margin-top: 10px;
+
+					tr {
+						td {
+							display: block;
+							width: 100%;
+							padding-top: 10px;
+
+							&:first-child {
+								padding-top: 30px;
+							}
+
+							&:last-child {
+								padding-bottom: 30px;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
