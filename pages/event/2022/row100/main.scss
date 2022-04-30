@@ -308,9 +308,20 @@ body.dark-mode.page {
 				}
 			}
 		}
-		@media (max-width: 805px) and (min-width: $tablet) {
+
+		@media (max-width: 825px) and (min-width: $tablet) {
 			&--schedule {
-				padding: 5% 3%;
+				table {
+					tr {
+						td {
+							width: 32%;
+							
+							&:nth-child(3) {
+								width: 35%;
+							}
+						}
+					}
+				}
 			}
 		}
 
