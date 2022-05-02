@@ -7,13 +7,14 @@
       document.body.appendChild(script)
     },
     loadMap() {
-      document.querySelector('p').insertAdjacentHTML('afterend', `<div id="map" style="height: ${r.isMobile() ? 400 : 600}px"></div>`)
+      document.querySelector('p:nth-of-type(8)').insertAdjacentHTML('afterend', `<div id="map" style="height: ${r.isMobile() ? 625 : 600}px"></div>`)
       mapboxgl.accessToken = 'pk.eyJ1IjoicmVzdG9md29ybGQiLCJhIjoiY2tpaG5sbmlxMDVuZDJ4bW80OXNwcWQ4OSJ9.SShrq0MLPihhifsXxu0x1Q';
       const map = new mapboxgl.Map({
         container: 'map',
         style: 'mapbox://styles/restofworld/cl0ve58zz000d14qpq0l0clmp',
         center: [15, 0],
-        zoom: r.isMobile() ? 1.5 : 2.3
+        zoom: r.isMobile() ? 1.5 : 2.3,
+        maxBounds: [[-25, -50], [60, 50]]
       });
 
       map.on('click', 'landing-point-geo', (event) => {
