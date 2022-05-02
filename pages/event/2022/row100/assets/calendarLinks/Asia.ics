@@ -1,0 +1,10 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+DTSTART:20220512T040000Z
+DTEND:20220512T050000Z
+SUMMARY:RoW100 Panel Series - "Is anything local anymore?" - Asia Edition
+DESCRIPTION:"Is anything local anymore?" How regional tech’s solutions to local problems are resonating around the world.\n\nPart of a global panel series brought to you by Rest of World\n\nZoom:\nhttps://us02web.zoom.us/j/86763130736\n\nPanel discussion followed by Q&A.\n\nModerator: Itika Sharma Punit, South Asia Editor\n\nPanelists:\n- Eddy Chan, Intudo Ventures\n- Kalsoom Lakhani, i2i Ventures\n- Aprameya Radhakrishna, Koo\n
+LOCATION:Virtual
+END:VEVENT
+END:VCALENDAR
