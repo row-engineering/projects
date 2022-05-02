@@ -101,13 +101,7 @@ body.dark-mode.page {
 					div:last-child p {
 						border: none;
 					}
-				}
-
-				.redirect-to-schedule {
-					text-align: center;
-				}
-				
-
+				}				
 			}
 		}
 
@@ -183,10 +177,6 @@ body.dark-mode.page {
 				margin: 0;
 			}
 			
-			h3 {
-				text-align: center;
-			}
-
 			.calendar-links {
 				margin: 10px 0;
 				display: flex;
@@ -287,9 +277,10 @@ body.dark-mode.page {
 
 		@media (max-width: $tablet) {
 			justify-content: left;
-
-			br {
-				display: none;
+			&--intro {
+				br {
+					display: none;
+				}
 			}
 
 			&--panelists {
