@@ -7,7 +7,7 @@
       document.body.appendChild(script)
     },
     loadMap() {
-      document.querySelector('p:nth-of-type(8)').insertAdjacentHTML('afterend', `<div id="map" style="height: ${r.isMobile() ? 625 : 600}px"></div>`)
+      document.querySelector('p:nth-of-type(8)').insertAdjacentHTML('afterend', `<figure><div id="map" style="height: ${r.isMobile() ? 625 : 600}px"></div><figcaption class="figcaption" itemprop="caption description"><span class="figcaption__caption">Undersea cable landing points on the African continent.</span></figcaption></figure>`)
       mapboxgl.accessToken = 'pk.eyJ1IjoicmVzdG9md29ybGQiLCJhIjoiY2tpaG5sbmlxMDVuZDJ4bW80OXNwcWQ4OSJ9.SShrq0MLPihhifsXxu0x1Q';
       const map = new mapboxgl.Map({
         container: 'map',
