@@ -30,6 +30,7 @@ var row100Video = {
             z-index: 1;
             pointer-events: none;
             overflow: hidden;
+            border: 1px solid var(--bright);
         }
         #featured-video-player iframe {
             width: 100%;
@@ -40,8 +41,8 @@ var row100Video = {
             transform: translate(-50%,-50%);
         }
         @media (max-width: 460px) {
-            #featured-video-player iframe {
-
+            #featured-video-player {
+                border: 0;
             }
         }
         </style>
