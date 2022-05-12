@@ -108,8 +108,12 @@ html {
 		@media (min-width: $maxwidth) {
 			#{$video-container},
 			.image__container {
-				width: $maxwidth;
+        width: $maxwidth;
 			}
+      
+      #{$video-container} iframe {
+        height: 56.25vw;
+      }
 
 			&.active {
 				#{$video-container},
