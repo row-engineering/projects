@@ -1,0 +1,13 @@
+.h2b {
+  .post {
+    .reading-header {
+      display: none;
+    }
+
+    &.post--active {
+      .reading-header {
+        display: block;
+      }
+    }
+  }
+}

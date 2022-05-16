@@ -1,5 +1,3 @@
-import throttle from  '../../shared/utils/throttle'
-
 (function() {
 	const GWLanding = {
 		init() {
