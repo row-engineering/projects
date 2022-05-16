@@ -1,5 +1,87 @@
 @import "../../../../symlinked-styles/production/variables";
 
+@keyframes shifting-gradient-1 {
+	0% {
+		background-image: radial-gradient(circle at bottom left, $accent-40 10%, $accent-10 30%, $accent-70);
+		opacity: 1;
+	}
+	17% {
+		background-image: radial-gradient(circle at bottom left, $accent-40 10%, $accent-10 30%, $accent-70);
+		opacity: 0;
+	}
+	17.1% {
+		background-image: radial-gradient(circle at top left, $accent-10 10%, $accent-70 30%, $accent-60);
+		opacity: 0;
+	}
+	34% {
+		background-image: radial-gradient(circle at top left, $accent-10 10%, $accent-70 30%, $accent-60);
+		opacity: 1;
+	}
+	51% {
+		background-image: radial-gradient(circle at top left, $accent-10 10%, $accent-70 30%, $accent-60);
+		opacity: 0;
+	}
+	51.1% {
+		background-image: radial-gradient(circle at top right, $accent-70 10%, $accent-30 30%, $accent-10);
+		opacity: 0;
+	}
+	68% {
+		background-image: radial-gradient(circle at top right, $accent-70 10%, $accent-30 30%, $accent-10);
+		opacity: 1;
+	}
+	85% {
+		background-image: radial-gradient(circle at top right, $accent-70 10%, $accent-30 30%, $accent-10);
+		opacity: 0;
+	}
+	85.1% {
+		background-image: radial-gradient(circle at bottom right, $accent-10 10%, $accent-20 30%, $accent-40);
+		opacity: 0;
+	}
+	100% {
+		background-image: radial-gradient(circle at bottom right, $accent-10 10%, $accent-20 30%, $accent-40);
+		opacity: 1;
+	}
+}
+
+@keyframes shifting-gradient-2 {
+	0% {
+		background-image: radial-gradient(circle at left, $accent-20 10%, $accent-30 30%, $accent-50);
+		opacity: 0;
+	}
+	17% {
+		background-image: radial-gradient(circle at left, $accent-20 10%, $accent-30 30%, $accent-50);
+		opacity: 1;
+	}
+	34% {
+		background-image: radial-gradient(circle at left, $accent-20 10%, $accent-30 30%, $accent-50);
+		opacity: 0;
+	}
+	34.1% {
+		background-image: radial-gradient(circle at top, $accent-30 10%, $accent-70 30%, $accent-50);
+		opacity: 0;
+	}
+	51% {
+		background-image: radial-gradient(circle at top, $accent-30 10%, $accent-70 30%, $accent-50);
+		opacity: 1;
+	}
+	68% {
+		background-image: radial-gradient(circle at top, $accent-30 10%, $accent-70 30%, $accent-50);
+		opacity: 0;
+	}
+	68.1% {
+		background-image: radial-gradient(circle at right, $accent-30 10%, $accent-10 30%, $accent-20);
+		opacity: 0;
+	}
+	85% {
+		background-image: radial-gradient(circle at right, $accent-30 10%, $accent-10 30%, $accent-20);
+		opacity: 1;
+	}
+	100% {
+		background-image: radial-gradient(circle at right, $accent-30 10%, $accent-10 30%, $accent-20);
+		opacity: 0;
+	}
+}
+
 .page,
 body.dark-mode.page {
 	--bright: #0043ef;
@@ -11,9 +93,45 @@ body.dark-mode.page {
 	--white: white;
 	--black: black;
 
+	position: absolute;
+	width: 100vw;
+
 	header.masthead {
 		border-bottom: 1px solid var(--bright);
-	}	
+		position: absolute;
+		background-color: $transparent-white;
+	}
+
+	&::before,
+	&::after {
+		content: "";
+		display: block;
+		position: absolute;
+		top: 0;
+		left: 0;
+		height: 100%;
+		width: 100%;
+	}
+
+	&::before {
+		animation: shifting-gradient-1 20s infinite ease alternate;
+	}
+
+	&::after {
+		animation: shifting-gradient-2 20s infinite ease alternate;
+		z-index: -1;
+	}
+}
+
+.page-content {
+	margin-top: 0 !important;
+	position: relative;
+	z-index: 11;
+}
+
+main,
+footer {
+	position: relative;
 }
 
 .main {
@@ -38,8 +156,13 @@ body.dark-mode.page {
 			color: $basalt;
 		}
 
+		.section_content {
+			margin-top: 70px;
+		}
+
 		&--intro {
 			padding-bottom: 0;
+			padding-top: 10px;
 
 			.section_content {
 				max-width: 600px;
@@ -66,7 +189,7 @@ body.dark-mode.page {
 					border-width: 1px 0;
 					padding: 10px 15px;
 					margin-bottom: 15px;
-					
+
 					p {
 						min-width: 345px;
 					}
@@ -101,14 +224,13 @@ body.dark-mode.page {
 					div:last-child p {
 						border: none;
 					}
-				}	
+				}
 
 				.redirect-to-schedule {
 					p {
 						text-align: center;
 					}
 				}
-		
 			}
 		}
 
@@ -116,6 +238,7 @@ body.dark-mode.page {
 
 			.section_content {
 				max-width: 600px;
+
 				p {
 					font-family: $gtsectra;
 				}
@@ -123,8 +246,9 @@ body.dark-mode.page {
 		}
 
 		&--panelists {
+
 			background-color: $bright-10;
-			
+
 			a,
 			a:visited {
 				color: white;
@@ -150,6 +274,7 @@ body.dark-mode.page {
 						color: $accent-10;
 						padding-bottom: 50px;
 					}
+
 					.panelist {
 						width: 24.5%;
 						float: none;
@@ -183,7 +308,7 @@ body.dark-mode.page {
 				font-size: 90%;
 				margin: 0;
 			}
-			
+
 			.calendar-links {
 				margin: 10px 0;
 				display: flex;
@@ -222,10 +347,12 @@ body.dark-mode.page {
 							background-size: cover;
 						}
 					}
+
 					&.icon {
 						border-radius: 50%;
 						padding: 6.5px;
 					}
+
 					.calendar-links-icon {
 						background-repeat: no-repeat;
 						background-size: cover;
@@ -284,7 +411,13 @@ body.dark-mode.page {
 
 		@media (max-width: $tablet) {
 			justify-content: left;
+
 			&--intro {
+
+				.section_content {
+					margin-top: 4%;
+				}
+
 				br {
 					display: none;
 				}
@@ -302,6 +435,7 @@ body.dark-mode.page {
 			}
 
 			&--schedule {
+
 				table {
 					margin-top: 10px;
 
@@ -328,9 +462,10 @@ body.dark-mode.page {
 			&--schedule {
 				table {
 					tr {
+
 						td {
 							width: 32%;
-							
+
 							&:nth-child(3) {
 								width: 35%;
 							}
@@ -343,7 +478,6 @@ body.dark-mode.page {
 		@media (max-width: $fullwell) {
 			&--intro {
 				.section_content {
-				
 					#time {
 						display: block;
 
@@ -366,4 +500,9 @@ body.dark-mode.page {
 			}
 		}
 	}
+}
+
+.footer {
+	z-index: 1;
+	position: relative;
 }
