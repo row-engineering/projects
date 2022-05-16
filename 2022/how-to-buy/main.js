@@ -27,14 +27,14 @@ import ajax from '../../shared/utils/ajax'
 		},
 
 		init(articles) {
-      document.body.classList.add('h2b')
-
 			this.saveArticlesData(articles)
       this.setInitialIdx()
       this.setInitialArticleData()
 
       window.addEventListener('throttledscroll', () => this.onScroll())
       window.addEventListener('popstate', () => this.manageHistory())
+
+      document.body.classList.add('h2b')
 		},
 
     saveArticlesData(articles) {
@@ -55,7 +55,7 @@ import ajax from '../../shared/utils/ajax'
       this.idx = -1
 
       for (let i = 0, l = this.articles.length; i < l; i++) {
-        if (this.articles[i].path === location.pathname) {
+        if (this.articles[i].path.indexOf(location.pathname) > -1) {
           this.idx = i
           break
         }
@@ -109,7 +109,7 @@ import ajax from '../../shared/utils/ajax'
     findCurrentArticle() {
       for (let i = 0, l = this.articles.length; i < l; i++) {
         const article = this.articles[i]
-        if (article.el && article.path !== location.pathname) {
+        if (article.el && article.path.indexOf(location.pathname) < 0) {
           const rect = article.el.getBoundingClientRect()
           if (rect.top <= innerHeight * .33 && rect.bottom > innerHeight * .33) {
             this.updateCurrentArticle(article)
