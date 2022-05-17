@@ -39,10 +39,11 @@ import ajax from '../../shared/utils/ajax'
 
     saveArticlesData(articles) {
       articles.forEach(article => {
+        const path = article.link.replace(/(https?:\/\/)?(restofworld\.(test|xyz|org))/, '')
         if (article.id) {
           this.articles.push({
             id: article.id,
-            path: article.link,
+            path: path,
             hed: article.title,
             loaded: false,
             el: false
@@ -55,7 +56,7 @@ import ajax from '../../shared/utils/ajax'
       this.idx = -1
 
       for (let i = 0, l = this.articles.length; i < l; i++) {
-        if (this.articles[i].path.indexOf(location.pathname) > -1) {
+        if (this.articles[i].path === location.pathname) {
           this.idx = i
           break
         }
@@ -109,7 +110,7 @@ import ajax from '../../shared/utils/ajax'
     findCurrentArticle() {
       for (let i = 0, l = this.articles.length; i < l; i++) {
         const article = this.articles[i]
-        if (article.el && article.path.indexOf(location.pathname) < 0) {
+        if (article.el && this.articles[i].path !== location.pathname) {
           const rect = article.el.getBoundingClientRect()
           if (rect.top <= innerHeight * .33 && rect.bottom > innerHeight * .33) {
             this.updateCurrentArticle(article)
