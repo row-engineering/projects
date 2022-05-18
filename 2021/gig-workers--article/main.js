@@ -242,14 +242,14 @@
 			}
 		},
 
-		modifyByline: function(){
+		modifyByline() {
 			const el = document.querySelector('div.post-subheader__byline') || false
 			if (el) {
 				el.innerHTML = el.innerHTML.replace('By ', 'As told to ')
 			}
 		},
 
-		updateHeaderImg: function(figure) {
+		updateHeaderImg(figure) {
 			const img = figure.querySelector('img')
 			const source = figure.querySelector('source')
 
