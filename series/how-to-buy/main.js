@@ -2,19 +2,19 @@ import ajax from '../../shared/utils/ajax'
 
 (function() {
 
-	const H2B = {
-		articles: [],
+  const H2B = {
+    articles: [],
     loading: false,
     allLoaded: false,
     main: document.querySelector('main#content'),
     recirc: document.getElementById('bottom-article-recirc'),
 
-		fetchFeed() {
-      const feedPath = '/feed/collection/how-to-buy/json'
+    fetchFeed() {
+      const feedPath = '/feed/series/how-to-buy/json'
       ajax(feedPath, this.getArticles.bind(this), () => { console.log('Unable to load other articles in series') } )
-		},
+    },
 
-		getArticles(responseText) {
+    getArticles(responseText) {
       try {
         const response = JSON.parse(responseText)
         const articles = response.items
@@ -24,18 +24,25 @@ import ajax from '../../shared/utils/ajax'
       } catch(e) {
         console.log('Unable to load other articles in series')
       }
-		},
+    },
 
-		init(articles) {
-			this.saveArticlesData(articles)
-      this.setInitialIdx()
-      this.setInitialArticleData()
-
-      window.addEventListener('throttledscroll', () => this.onScroll())
-      window.addEventListener('popstate', () => this.manageHistory())
+    init(articles) {
+      this.initArticleLazyLoading(articles)
+      this.customMarkup()
+      this.addEventListeners()
 
       document.body.classList.add('h2b')
-		},
+    },
+
+    /****************
+     * LAZY-LOADING *
+     ****************/
+
+    initArticleLazyLoading(articles) {
+      this.saveArticlesData(articles)
+      this.setInitialIdx()
+      this.setInitialArticleData()
+    },
 
     saveArticlesData(articles) {
       articles.forEach(article => {
@@ -98,6 +105,8 @@ import ajax from '../../shared/utils/ajax'
       div.innerHTML = response
       const content = div.querySelector('article.post')
 
+      this.decreaseFtImgSize(content)
+      this.addSeriesExplainer(content)
       this.recirc.insertAdjacentElement('beforebegin', content)
       this.articles[this.idx].el = content
 
@@ -115,6 +124,7 @@ import ajax from '../../shared/utils/ajax'
           if (rect.top <= innerHeight * .33 && rect.bottom > innerHeight * .33) {
             this.updateCurrentArticle(article)
             this.manageReadingState(article)
+            this.updateTOC()
             break
           }
         }
@@ -130,7 +140,8 @@ import ajax from '../../shared/utils/ajax'
       }
 
       document.title = window.dataLayer.title = pageTitle
-      history.pushState({}, pageTitle, path)
+      history.pushState({article: article.hed}, pageTitle, path)
+      console.log('pushstate', pageTitle, path)
 
       window.dataLayer.location = location.href
       window.dataLayer.page = location.pathname
@@ -138,12 +149,22 @@ import ajax from '../../shared/utils/ajax'
     },
 
     manageHistory() {
+      if (this.navigating) {
+        this.navigating = false
+        return
+      }
+
       const path = location.pathname
-      const article = this.articles.filter(a => a.path === path)
+      let article = this.articles.filter(a => a.path === path)
+      article = article.length ? article[0] : false
+
+      console.log('popstate', article)
 
       if (article) {
-        article[0].el.scrollIntoView()
-        this.manageReadingState(article[0])
+        this.navigating = true
+        article.el.scrollIntoView()
+        this.manageReadingState(article)
+        this.updateTOC()
       }
     },
 
@@ -155,11 +176,155 @@ import ajax from '../../shared/utils/ajax'
 
       const articleBod = article.el.querySelector('.post-content')
       ReadingState.updateContentEl(articleBod)
-      
+
       setTimeout(() => article.el.classList.add('post--active'), 500) // give the reading header transition time to complete
+    },
+
+    updateTOC() {
+      this.tocItems.forEach(item => {
+        const link = item.querySelector('a')
+        if (item.classList.contains('selected')) {
+          item.classList.add('visited')
+        }
+        link.href.indexOf(location.pathname) > -1 ? item.classList.add('selected') : item.classList.remove('selected')
+      })
+    },
+
+    /*****************
+     * CUSTOM MARKUP *
+     *****************/
+
+    customMarkup() {
+      this.decreaseFtImgSize()
+      this.addSeriesExplainer()
+      this.addTableOfContents()
+    },
+
+    decreaseFtImgSize(container = document) {
+      const img = container.querySelector('.post-header__image img')
+
+      if (img) {
+        const loaded = !!img.srcset
+
+        // sizes
+        img.sizes = '(min-width: 640px) 600px, 100vw'
+
+        // srcset
+        const srcset = loaded ? img.srcset : img.dataset.srcset
+        const imgUrl = srcset.match(/(\/[\w\d\/-]*)-[\d]{1,4}x[\d]{1,4}[-\d]*\.(jpg|jpeg|png)\s[\d]+w/)
+        let newSrcset = srcset
+        if (imgUrl) {
+          const path = imgUrl[1]
+          const ext = imgUrl[2]
+          newSrcset = `
+            ${path}-900x900.${ext} 900w,
+            ${path}-640x640.${ext} 640w,
+            ${path}-320x320.${ext} 320w,
+            ${path}-160x160.${ext} 160w
+          `
+        }
+
+        if (loaded) {
+          const figure = img.closest('figure')
+          figure.classList.remove('unloaded')
+          figure.classList.remove('preload')
+          img.srcset = newSrcset
+        } else {
+          img.dataset.srcset = newSrcset
+        }
+      }
+    },
+
+    addSeriesExplainer(container = document) {
+      const seriesExplainer = `
+        <div class="h2b__explainer">
+          <div class="h2b__explainer-wrapper">
+            <a href="/series/how-to-buy">
+              <svg class="h2b__explainer-arrow" width="26" height="15" viewBox="0 0 26 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L13 13L25 1" stroke="var(--bright)" stroke-width="2"></path></svg>
+              <h3>
+                <span>How to Buy</span>
+                How, and what, people buy online differs drastically from country to country, region to region.
+              </h3>
+            </a>
+          </div>
+        </div>
+      `
+
+      const postSubheader = container.querySelector('.post-subheader')
+      if (postSubheader) {
+        postSubheader.insertAdjacentHTML('beforeend', seriesExplainer)
+      }
+
+      const readingHeader = container.querySelector('.reading-header')
+      if (readingHeader) {
+        readingHeader.insertAdjacentHTML('beforeend', seriesExplainer)
+      }
+    },
+
+    addTableOfContents() {
+      const siteMenu = document.getElementById('hamburger-menu')
+      if (siteMenu) {
+        let articleLinks = ''
+        this.articles.forEach(a => {
+          const selectedClass = a.path === location.pathname ? 'selected' : ''
+          articleLinks += `<li class="h2b__toc-item ${selectedClass}"><a href="${a.path}">${a.hed}</a></li>`
+        })
+
+        const nav = `
+          <div class="h2b__nav">
+            <div class="h2b__nav-header">
+              <div class="h2b__nav-header__wrapper">
+                <button class="h2b__nav-toggle meta" aria-label="Toggle Table of Contents">
+                  How to Buy
+                  <svg><use xlink:href='#chevron'></use></svg>
+                </button>
+                <button class="h2b__nav-close" aria-label="Close Table of Contents">
+                  <svg><use xlink:href="#X"></use></svg>
+                </button>
+              </div>
+            </div>
+            <div class="h2b__nav-menu">
+              <div class="h2b__toc">
+                <ul>
+                  ${articleLinks}
+                </ul>
+              </div>
+            </div>
+          </div>
+        `
+        siteMenu.insertAdjacentHTML('afterend', nav)
+
+        this.tocItems = document.querySelectorAll('.h2b__toc li')
+      }
+    },
+
+    /*******************
+     * EVENT LISTENERS *
+     *******************/
+
+    addEventListeners() {
+
+      window.addEventListener('throttledscroll', () => this.onScroll())
+
+      window.addEventListener('popstate', () => this.manageHistory())
+
+      const navToggle = document.querySelector('.h2b__nav-toggle')
+      if (navToggle) {
+        navToggle.addEventListener('click', () => document.body.classList.toggle('h2b-nav-open'))
+      }
+
+      const navClose = document.querySelector('.h2b__nav-close')
+      if (navClose) {
+        navClose.addEventListener('click', () => document.body.classList.remove('h2b-nav-open'))
+      }
+
+      const navBG = document.querySelector('.nav__background')
+      if (navBG) {
+        navBG.addEventListener('click', () => document.body.classList.remove('h2b-nav-open'))
+      }
     }
   }
 
-	H2B.fetchFeed()
+  H2B.fetchFeed()
 
 }())
