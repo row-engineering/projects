@@ -27,6 +27,15 @@ import ajax from '../../shared/utils/ajax'
     },
 
     init(articles) {
+      if (history.scrollRestoration) {
+        history.scrollRestoration = 'manual';
+      }
+      history.replaceState( { 'first_story': 1 }, document.title, location.path)
+
+      if (!window.dataLayer) {
+        window.dataLayer = {}
+      }
+
       this.initArticleLazyLoading(articles)
       this.customMarkup()
       this.addEventListeners()
@@ -132,39 +141,43 @@ import ajax from '../../shared/utils/ajax'
     },
 
     updateCurrentArticle(article) {
-      let path = article.path
-      let pageTitle = `${article.hed} - Rest of World`
+      const pageTitle = `${article.hed}`
+      const navigating = this.navigating || false
 
-      if (!window.dataLayer) {
-        window.dataLayer = {}
+      if (!navigating) {
+        history.pushState({ article: article.hed }, '', article.path)
+        document.title = window.dataLayer.title = pageTitle
       }
-
-      document.title = window.dataLayer.title = pageTitle
-      history.pushState({article: article.hed}, pageTitle, path)
-      console.log('pushstate', pageTitle, path)
 
       window.dataLayer.location = location.href
       window.dataLayer.page = location.pathname
       window.ga('send', 'pageview', window.dataLayer)
     },
 
-    manageHistory() {
-      if (this.navigating) {
-        this.navigating = false
-        return
-      }
+    manageHistory(event) {
 
+      this.navigating = true
       const path = location.pathname
       let article = this.articles.filter(a => a.path === path)
       article = article.length ? article[0] : false
 
-      console.log('popstate', article)
-
       if (article) {
-        this.navigating = true
-        article.el.scrollIntoView()
+        const isFirst = (event.state.first_story) ? true : false
+        const self = this
+        setTimeout(function(){
+          if (isFirst) {
+            window.scrollTo(0, 0);
+          } else {
+            article.el.scrollIntoView()
+          }
+          setTimeout(function(){
+            self.navigating = false /* This timeout might not be needed, keeping for now */
+          }, 52)
+        }, 26)
         this.manageReadingState(article)
         this.updateTOC()
+      } else {
+        this.navigating = false
       }
     },
 
@@ -306,7 +319,7 @@ import ajax from '../../shared/utils/ajax'
 
       window.addEventListener('throttledscroll', () => this.onScroll())
 
-      window.addEventListener('popstate', () => this.manageHistory())
+      window.addEventListener('popstate', () => this.manageHistory(event))
 
       const navToggle = document.querySelector('.h2b__nav-toggle')
       if (navToggle) {
