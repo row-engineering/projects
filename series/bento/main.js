@@ -3,7 +3,6 @@
 	const Bento = {
 		init() {
 			this.reorganizeMarkup()
-			this.setPageHeight()
 		},
 
 		reorganizeMarkup() {
@@ -13,7 +12,7 @@
 				const img  = article.querySelector('.article-image')
 				const hed  = article.querySelector('.article-info__title')
 				const dek  = article.querySelector('.article-info__dek')
-				if (hed) {
+				if (hed && img) {
 					img.insertAdjacentElement('afterend', hed)
 				}
 				if (dek) {
