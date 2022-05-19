@@ -9,13 +9,15 @@
       @include article-width;
     }
 
-    .reading-header {
-      display: none;
-    }
-
-    &.post--active {
+    @media (min-width: $desktop) {
       .reading-header {
-        display: block;
+        display: none;
+      }
+  
+      &.post--active {
+        .reading-header {
+          display: block;
+        }
       }
     }
   }
