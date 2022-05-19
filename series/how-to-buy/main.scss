@@ -7,18 +7,37 @@
   .post {
     &-header {
       @include article-width;
+
+      &__text {
+        margin: 0;
+      }
     }
 
-    @media (min-width: $desktop) {
-      .reading-header {
-        display: none;
-      }
-  
-      &.post--active {
-        .reading-header {
-          display: block;
-        }
-      }
+    + .post .post-header {
+      padding-top: 60px;
+      margin-top: 30px;
+      border-top: 3px solid var(--bright);
+    }
+  }
+
+  @media (min-width: $tablet) {
+    .post + .post .post-header {
+      padding-top: 80px;
+      margin-top: 20px;
+    }
+  }
+
+  @media (min-width: $desktop) {
+    &.mast-ahoy .reading-header {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 150ms ease;
+    }
+
+    &.mast-ahoy .post--active .reading-header {
+      opacity: 1;
+      pointer-events: all;
+      transition: opacity 150ms ease 150ms;
     }
   }
 }
@@ -102,23 +121,23 @@
   }
 }
 
-/* TOC */
+/* Table of Contents */
 
 .article--classic {
   .progress-bar,
   .nav {
     z-index: 215;	// sit over TOC
   }
-  
+
   @media (min-width: $desktop) {
     &.mast-ahoy:not(.mast-ahoy--recirc) .masthead {
       background: var(--body);
-  
+
       .masthead-content {
         border-bottom: $default-border;
       }
     }
-  
+
     &.mast-ahoy--recirc .masthead {
       transition: top 0s ease;
     }

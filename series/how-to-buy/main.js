@@ -186,9 +186,9 @@ import ajax from '../../shared/utils/ajax'
       }
 
       const articleBod = article.el.querySelector('.post-content')
-      ReadingState.updateContentEl(articleBod)
+      ReadingState.setCurrentContentEl(articleBod)
 
-      setTimeout(() => article.el.classList.add('post--active'), 500) // give the reading header transition time to complete
+      article.el.classList.add('post--active')
     },
 
     updateTOC() {
