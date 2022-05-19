@@ -114,8 +114,6 @@ import ajax from '../../shared/utils/ajax'
       div.innerHTML = response
       const content = div.querySelector('article.post')
 
-      this.decreaseFtImgSize(content)
-      this.addSeriesExplainer(content)
       this.recirc.insertAdjacentElement('beforebegin', content)
       this.articles[this.idx].el = content
 
@@ -208,44 +206,8 @@ import ajax from '../../shared/utils/ajax'
      *****************/
 
     customMarkup() {
-      this.decreaseFtImgSize()
       this.addSeriesExplainer()
       this.addTableOfContents()
-    },
-
-    decreaseFtImgSize(container = document) {
-      const img = container.querySelector('.post-header__image img')
-
-      if (img) {
-        const loaded = !!img.srcset
-
-        // sizes
-        img.sizes = '(min-width: 640px) 600px, 100vw'
-
-        // srcset
-        const srcset = loaded ? img.srcset : img.dataset.srcset
-        const imgUrl = srcset.match(/(\/[\w\d\/-]*)-[\d]{1,4}x[\d]{1,4}[-\d]*\.(jpg|jpeg|png)\s[\d]+w/)
-        let newSrcset = srcset
-        if (imgUrl) {
-          const path = imgUrl[1]
-          const ext = imgUrl[2]
-          newSrcset = `
-            ${path}-900x900.${ext} 900w,
-            ${path}-640x640.${ext} 640w,
-            ${path}-320x320.${ext} 320w,
-            ${path}-160x160.${ext} 160w
-          `
-        }
-
-        if (loaded) {
-          const figure = img.closest('figure')
-          figure.classList.remove('unloaded')
-          figure.classList.remove('preload')
-          img.srcset = newSrcset
-        } else {
-          img.dataset.srcset = newSrcset
-        }
-      }
     },
 
     addSeriesExplainer(container = document) {
