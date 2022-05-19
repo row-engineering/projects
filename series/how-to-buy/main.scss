@@ -28,13 +28,13 @@
   }
 
   @media (min-width: $desktop) {
-    &.mast-ahoy .reading-header {
+    &.mast-ahoy:not(.mast-ahoy--recirc) .reading-header {
       opacity: 0;
       pointer-events: none;
       transition: opacity 150ms ease;
     }
 
-    &.mast-ahoy .post--active .reading-header {
+    &.mast-ahoy:not(.mast-ahoy--recirc) .post--active .reading-header {
       opacity: 1;
       pointer-events: all;
       transition: opacity 150ms ease 150ms;
@@ -183,14 +183,16 @@
         width: 15px;
         height: 8px;
         stroke: var(--black, black);
-        margin-left: 20px;
+        stroke-width: 1.5px;
+        margin: 0 20px;
+        transform: scaleX(.8);
       }
     }
 
     &-close {
       position: absolute;
       right: 15px;
-      top: 15px;
+      top: 17px;
       height: 30px;
       width: 30px;
       padding: 5px;
@@ -252,11 +254,6 @@
         padding: 7.5px 0;
         margin: 0;
 
-        span {
-          color: var(--bright);
-          font-weight: bold;
-        }
-
         a {
           display: inline-block;
           font-family: $moderat;
@@ -273,10 +270,10 @@
           height: 10px;
           width: 10px;
           background: var(--bright);
-          opacity: .5;
         }
 
-        &.visited {
+        &.visited,
+        &:visited {
           &::before,
           a {
             opacity: .5;
@@ -288,12 +285,8 @@
         }
 
         &.selected {
-          &::before,
           a {
-            opacity: 1;
-          }
-
-          a {
+            color: var(--bright);
             pointer-events: none;
           }
         }
@@ -314,7 +307,7 @@
       }
 
       &-toggle svg {
-        transform: rotate(180deg);
+        transform: rotate(180deg) scaleX(.8);
       }
 
       &-close {
@@ -356,13 +349,22 @@
       }
 
       &-toggle {
+        display: flex;
+        align-items: center;
+        flex-direction: row-reverse;
         padding: 10px 10px 0 0;
         width: calc(100% - 50px);
+        text-align: right;
         pointer-events: all;
       }
 
       &-close {
-        top: 20px;
+        top: 22px;
+
+        svg {
+          width: 18px;
+          height: 18px;
+        }
       }
 
       &-menu {
