@@ -27,15 +27,7 @@ import ajax from '../../shared/utils/ajax'
     },
 
     init(articles) {
-      if (history.scrollRestoration) {
-        history.scrollRestoration = 'manual';
-      }
-      history.replaceState( { 'first_story': 1 }, document.title, location.path)
-
-      if (!window.dataLayer) {
-        window.dataLayer = {}
-      }
-
+      this.initHistory()
       this.initArticleLazyLoading(articles)
       this.customMarkup()
       this.addEventListeners()
@@ -51,6 +43,7 @@ import ajax from '../../shared/utils/ajax'
       this.saveArticlesData(articles)
       this.setInitialIdx()
       this.setInitialArticleData()
+      this.reorderArticles()
     },
 
     saveArticlesData(articles) {
@@ -87,6 +80,11 @@ import ajax from '../../shared/utils/ajax'
       this.articles[this.idx].loaded = true
       this.articles[this.idx].el = document.getElementById(`post-${this.articles[this.idx].id}`)
       this.articles[this.idx].el.classList.add('post--active')
+    },
+
+    reorderArticles() {
+      const rearr = this.articles.slice(this.idx).concat(this.articles.slice(0, this.idx))
+      this.articles = rearr
     },
 
     onScroll() {
@@ -153,8 +151,8 @@ import ajax from '../../shared/utils/ajax'
     },
 
     manageHistory(event) {
-
       this.navigating = true
+      
       const path = location.pathname
       let article = this.articles.filter(a => a.path === path)
       article = article.length ? article[0] : false
@@ -176,6 +174,17 @@ import ajax from '../../shared/utils/ajax'
         this.updateTOC()
       } else {
         this.navigating = false
+      }
+    },
+
+    initHistory() {
+      if (history.scrollRestoration) {
+        history.scrollRestoration = 'manual';
+      }
+      history.replaceState( { 'first_story': 1 }, document.title, location.path)
+
+      if (!window.dataLayer) {
+        window.dataLayer = {}
       }
     },
 
@@ -281,7 +290,7 @@ import ajax from '../../shared/utils/ajax'
 
       window.addEventListener('throttledscroll', () => this.onScroll())
 
-      window.addEventListener('popstate', () => this.manageHistory(event))
+      window.addEventListener('popstate', (e) => this.manageHistory(e))
 
       const navToggle = document.querySelector('.h2b__nav-toggle')
       if (navToggle) {
