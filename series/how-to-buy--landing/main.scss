@@ -24,6 +24,10 @@
 			width: 100%;
 			margin: 0;
 
+      .image__container {
+        margin: 10px;
+      }
+
 			.image__wrapper {
 				@include center-image(100%);
 			}
@@ -85,7 +89,7 @@
 			}
 
 			&:hover {
-				transform: scale(1.25);
+				transform: scale(1.1);
 				overflow: visible;
         border: none;
 				z-index: 2;
