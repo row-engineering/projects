@@ -208,7 +208,7 @@
     }
 
     &-menu {
-      background-color: var(--accent);
+      background-color: var(--body);
       position: fixed;
       top: 60px;
       right: 0;
@@ -260,35 +260,35 @@
           font-size: 1.6rem;
           padding-left: 20px;
           border: none;
-        }
-
-        &::before {
-          content: '';
-          display: inline-block;
-          position: absolute;
-          top: 11px;
-          height: 10px;
-          width: 10px;
-          background: var(--bright);
-        }
-
-        &.visited,
-        &:visited {
-          &::before,
-          a {
-            opacity: .5;
+  
+          &::before {
+            content: '';
+            display: inline-block;
+            position: absolute;
+            top: 11px;
+            left: 0;
+            height: 10px;
+            width: 10px;
+            background: var(--bright);
           }
 
-          &:hover a {
+          &:visited {
+            opacity: .5;
+          }
+        }
+
+        &.visited a {
+          opacity: .5;
+
+          &:hover {
             opacity: 1;
           }
         }
 
-        &.selected {
-          a {
-            color: var(--bright);
-            pointer-events: none;
-          }
+        &.selected a {
+          color: var(--bright);
+          pointer-events: none;
+          opacity: 1;
         }
       }
     }
@@ -302,7 +302,7 @@
       transition: z-index 0s ease 0s;
 
       &-header {
-        background: var(--accent);
+        background: var(--body);
         transition: background-color 150ms ease;
       }
 
