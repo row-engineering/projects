@@ -260,7 +260,7 @@
           font-size: 1.6rem;
           padding-left: 20px;
           border: none;
-  
+
           &::before {
             content: '';
             display: inline-block;
@@ -271,17 +271,15 @@
             width: 10px;
             background: var(--bright);
           }
-
-          &:visited {
-            opacity: .5;
-          }
         }
 
-        &.visited a {
-          opacity: .5;
+        &.visited:not(.selected) a:not(:hover),
+        &:not(.selected) a:visited:not(:hover) {
+          // for security reasons, browsers only let you set color properties for visited links; so we approximate 50% opacity
+          color: #807A7D;
 
-          &:hover {
-            opacity: 1;
+          &::before {
+            background-color: #9FE0B5;
           }
         }
 
