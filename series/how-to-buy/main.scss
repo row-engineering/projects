@@ -392,3 +392,45 @@
     }
   }
 }
+
+/* Stat */
+
+.article--classic .blockquote {
+  padding: 20px 0 25px;
+  border-color: var(--bright);
+  border-style: solid;
+  border-width: 1px 0 3px;
+
+  p {
+    color: var(--black, black);
+    font-family: $moderat;
+    font-size: 2.2rem;
+    line-height: 1.2;
+    padding: 0;
+  }
+
+  strong,
+  cite {
+    display: block;
+    font-family: $monospace;
+  }
+
+  strong {
+    color: var(--bright);
+    font-size: 5rem;
+    margin-bottom: .2em;
+  }
+
+  cite {
+    color: var(--ash, $ash);
+    font-size: 1.2rem;
+    text-align: right;
+    font-style: normal;
+  }
+
+  @media (min-width: $xlarge) {
+    strong {
+      font-size: 6rem;
+    }
+  }
+}
