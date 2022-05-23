@@ -2,10 +2,6 @@
 @import '../../symlinked-styles/production/helpers';
 
 .page.page--archive {
-	.archive-content__desc {
-		text-align: center;
-	}
-
 	.article {
 		display: block;
 		width: 100%;
@@ -38,8 +34,8 @@
 		}
 
 		.headline {
-			font-size: 2.4rem;
-			padding: 10px 20px 15px;
+			font-size: 2.2rem;
+			padding: 10px 20px;
       margin: 0;
 		}
 
@@ -74,7 +70,7 @@
 			$item-width: calc((100vw - 40px - 50px) / 3);	// (width - margin - grid gaps) / 3 columns
 			display: grid;
 			grid-template-columns: repeat(3, minmax(0, 1fr));
-			grid-auto-rows: minmax(0, calc($item-width + 110px));	// need a set height so the active item can overflow
+			grid-auto-rows: minmax(0, calc($item-width + 70px));	// need a set height so the active item can overflow
 			grid-gap: 25px;
 		}
 
@@ -133,7 +129,7 @@
 	@media (min-width: 940px) {
 		.articles {
 			$item-width: calc((900px - 50px) / 3);	// (width - grid gaps) / 3 columns
-			grid-auto-rows: minmax(0, calc($item-width + 110px));
+			grid-auto-rows: minmax(0, calc($item-width + 70px));
 		}
 	}
 }
