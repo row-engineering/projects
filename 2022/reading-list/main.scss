@@ -7,7 +7,8 @@
 		border-bottom: 2px solid var(--bright);
 		position: relative;
 
-		&:last-of-type {
+		&:last-of-type, 
+		&:nth-last-of-type(2) {
 			border-bottom: none;
 		}
 
@@ -29,11 +30,18 @@
 				}
 
 				&:nth-child(2) {
+					font-family: $monospace;
+					text-transform: uppercase;
+					letter-spacing: 1px;
+					font-size: 1.4rem;	
+				}
+
+				&:nth-child(3) {
 					font-weight: bold;
 					font-size: 2.4rem;
 				}
 
-				&:nth-child(3) {
+				&:nth-child(4) {
 					font-size: 1.8rem;
 				}
 			}
@@ -129,11 +137,11 @@
 				width: 150px;
 				top: 260px;
 
-				> li:nth-child(2) {
+				> li:nth-child(3) {
 					font-size: 1.9rem;
 				}
 
-				> li:nth-child(3) {
+				> li:nth-child(4) {
 					font-size: 1.6rem;
 				}
 			}
