@@ -6,12 +6,12 @@ var row100Video = {
         if (window.r.isMobile()) {
             return;
         }
-        var targetEl = document.querySelector('#big-story') || false;
-        if (targetEl) {
-            var link = targetEl.querySelector('.bs__link') || false;
+        var targetEl = document.querySelectorAll('.bs');
+        for (const element of targetEl) {
+            var link = element.querySelector('.bs__link') || false;
             if (link) {
                 if (link.href.indexOf('row100') > -1) {
-                    this.insertVideo(targetEl);
+                    this.insertVideo(element);
                 }
             }
         }
@@ -48,6 +48,7 @@ var row100Video = {
         </style>
         <div id="featured-video-player">
             <iframe src="https://player.vimeo.com/video/708731361?h=44c73071ee&autoplay=1&amp;loop=1&amp;autopause=0&amp;background=1" frameborder="0" allow="autoplay; fullscreen" allowfullscreen="">
+            </iframe>
         </div>`;
         }
     }
