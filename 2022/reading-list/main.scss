@@ -9,7 +9,12 @@
 
 		&:last-of-type, 
 		&:nth-last-of-type(2) {
-			border-bottom: none;
+			margin-bottom: 40px;
+
+			& + p {
+				line-height: 1;
+				font-size: 1.6rem;
+			}
 		}
 
 		> ul {
@@ -83,7 +88,8 @@
 		}
 
 		.image + p + p,
-		p:nth-last-of-type(2) {
+		p:nth-last-of-type(2), 
+		& + p {
 			color: var(--ash, ash);
 			font-family: $moderat;
 			font-size: 1.8rem;
@@ -121,7 +127,7 @@
 	}
 
 	#most-popular,
-	.endmark__background {
+	.post-content > p .endmark__background {
 		display: none;
 	}
 
@@ -228,11 +234,9 @@
 		}
 
 		.post-footer {
-			margin-top: 10em;
-			margin-left: 270px;
-
-			&__contributors {
-				border-top: none;
+			&__authors {
+				width: 100%;
+				margin: 0 135px;
 			}
 		}
 
