@@ -235,9 +235,13 @@
 		}
 
 		.post-footer {
+			margin-left: 270px;
+			margin-right: 20px;
+			max-width: calc(100vw - 40px);
+
 			&__authors {
-				width: 100%;
-				margin: 0 135px;
+				max-width: 600px;
+				margin: 0 auto;
 			}
 		}
 
