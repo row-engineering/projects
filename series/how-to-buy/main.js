@@ -7,7 +7,7 @@ import ajax from '../../shared/utils/ajax'
     loading: false,
     allLoaded: false,
     main: document.querySelector('main#content'),
-    recirc: document.getElementById('bottom-article-recirc'),
+    endOfPage: document.getElementById('bottom-article-recirc'),
 
     fetchFeed() {
       const feedPath = '/feed/series/how-to-buy/json'
@@ -88,7 +88,7 @@ import ajax from '../../shared/utils/ajax'
     },
 
     onScroll() {
-      if (!this.loading && !this.allLoaded && this.recirc.getBoundingClientRect().top < innerHeight * 2) {
+      if (!this.loading && !this.allLoaded && this.endOfPage.getBoundingClientRect().top < innerHeight * 2) {
         this.loadNextArticle()
       }
       this.findCurrentArticle()
@@ -112,7 +112,7 @@ import ajax from '../../shared/utils/ajax'
       div.innerHTML = response
       const content = div.querySelector('article.post')
 
-      this.recirc.insertAdjacentElement('beforebegin', content)
+      this.endOfPage.insertAdjacentElement('beforebegin', content)
       this.articles[this.idx].el = content
 
       LazyLoad.observe(content)
@@ -217,6 +217,7 @@ import ajax from '../../shared/utils/ajax'
     customMarkup() {
       this.addSeriesExplainer()
       this.addTableOfContents()
+      this.addNewsletterSignup()
     },
 
     addSeriesExplainer(container = document) {
@@ -279,6 +280,57 @@ import ajax from '../../shared/utils/ajax'
         siteMenu.insertAdjacentHTML('afterend', nav)
 
         this.tocItems = document.querySelectorAll('.h2b__toc li')
+      }
+    },
+
+    addNewsletterSignup() {
+      const html = `
+      <div class="h2b__newsletter">
+        <div class="h2b__newsletter-header meta">Email Notification</div>
+        <div class="h2b__newsletter-subheader">Get notified when the next story in this series is published.</div>
+        <form class="h2b__newsletter-form newsletter-form form form--short form--bright form--flex">
+          <div class="h2b__newsletter-form__field form__field form__field--email">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="text" required onblur="if(this.value==''){this.style.background='transparent';}" onfocus="this.style.background='var(--white, white)'">
+		        <span class="form__field__error"></span>
+          </div>
+          <div class="h2b__newsletter-form__submit newsletter-form__submit form__submit">
+            <input class="form__submit__btn" type="submit" value="Sign Up">
+            <input name="b_c76200c89df50977d8e39d720_0480e6c86f" tabindex="-1" value="" aria-hidden="true" type="hidden">
+            <div class="h2b__newsletter-form__feedback form__submit__success"></div>
+          </div>
+        </form>
+        <div class="h2b__newsletter-ps">Your e-mail will only be used for this purpose. We will not subscribe you to any other newsletter.</div>
+      </div>
+      `
+      const firstArticle = document.querySelector('.post')
+      const grafs = firstArticle.querySelectorAll('p')
+      grafs[grafs.length - 2].insertAdjacentHTML('beforebegin', html)
+
+      this.endOfPage.insertAdjacentHTML('beforebegin', html)
+      const endcap = document.querySelector('article + .h2b__newsletter')
+      endcap.classList.add('h2b__newsletter--endcap')
+      this.endOfPage = endcap
+
+      this.initNewsletterSignup()
+    },
+
+    initNewsletterSignup() {
+      const newsletterForm = document.querySelector('.h2b__newsletter-form')
+      if (window.NewsletterSignup) {
+        new NewsletterSignup(newsletterForm)
+      } else {
+        let attempts = 0
+        const interval = setInterval(() => {
+          if (window.NewsletterSignup) {
+            new NewsletterSignup(newsletterForm)
+          } else {
+            attempts++
+          }
+          if (window.NewsletterSignup || attempts > 5) {
+            clearInterval(interval)
+          }
+        }, 300)
       }
     },
 

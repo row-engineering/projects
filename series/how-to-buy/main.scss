@@ -393,6 +393,62 @@
   }
 }
 
+/* Alert Signup */
+
+.h2b__newsletter {
+  padding: 30px 20px 25px;
+  border: 2px solid var(--bright);
+  border-radius: 10px;
+
+  &--endcap {
+    @include article-width;
+    margin-bottom: 60px;
+  }
+
+  &-header,
+  &-subheader,
+  &-form {
+    margin-bottom: 15px;
+  }
+
+  &-subheader {
+    font-size: 1.6rem;
+  }
+
+  .h2b__newsletter-form.form--bright {
+    .form__field input {
+      border: 1px solid var(--pumice, $pumice);
+    }
+
+    .form__submit input {
+      &:hover {
+        color: var(--white, white);
+        background-color: var(--bright);
+      }
+
+      &:not(:hover) {
+        color: var(--bright);
+        background-color: var(--white, white);
+        border: $default-border;
+      }
+    }
+
+    .form__submit__success {
+      color: var(--bright);
+      text-align: left;
+      background-color: transparent;
+    }
+
+    &.form--submitted + .h2b__newsletter-ps {
+      opacity: 0;
+    }
+  }
+
+  &-ps {
+    font-size: 1.2rem;
+  }
+}
+
 /* Stat */
 
 .article--classic .blockquote {
