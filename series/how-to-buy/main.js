@@ -85,6 +85,7 @@ import ajax from '../../shared/utils/ajax'
     reorderArticles() {
       const rearr = this.articles.slice(this.idx).concat(this.articles.slice(0, this.idx))
       this.articles = rearr
+      this.idx = 0
     },
 
     onScroll() {
