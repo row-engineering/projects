@@ -286,8 +286,8 @@ import ajax from '../../shared/utils/ajax'
     addNewsletterSignup() {
       const html = `
       <div class="h2b__newsletter">
-        <div class="h2b__newsletter-header meta">Email Notification</div>
-        <div class="h2b__newsletter-subheader">Get notified when the next story in this series is published.</div>
+        <div class="h2b__newsletter-header meta">HOW TO BUY is an ongoing series</div>
+        <div class="h2b__newsletter-subheader">Get an email when the next story is published.</div>
         <form class="h2b__newsletter-form newsletter-form form form--short form--bright form--flex">
           <div class="h2b__newsletter-form__field form__field form__field--email">
             <label for="email">Email</label>
