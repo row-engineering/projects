@@ -2,42 +2,52 @@
 @import '../../symlinked-styles/production/helpers';
 
 .page.page--archive {
-	.article {
-		display: block;
-		width: 100%;
-		padding: 0;
-		margin-bottom: 20px;
+  .archive-content__desc {
+    max-width: 600px;
+    margin: 0 auto;
+
+    p {
+      font-family: $gtsectra;
+      font-size: 2rem;
+    }
+  }
+
+  .article {
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 20px;
     background-color: var(--accent);
     border-radius: 10px;
     border: $default-border;
 
-		&-link {
-			position: relative;
-		}
+    &-link {
+      position: relative;
+    }
 
-		&-image {
-			position: relative;
-			width: 100%;
-			margin: 0;
+    &-image {
+      position: relative;
+      width: 100%;
+      margin: 0;
 
       .image__container {
         margin: 10px;
       }
 
-			.image__wrapper {
-				@include center-image(100%);
-			}
+      .image__wrapper {
+        @include center-image(100%);
+      }
 
       figcaption {
         display: none;
       }
-		}
+    }
 
-		.headline {
-			font-size: 2.2rem;
-			padding: 10px 20px;
+    .headline {
+      font-size: 2.2rem;
+      padding: 10px 20px;
       margin: 0;
-		}
+    }
 
     &-info {
       display: flex;
@@ -55,11 +65,11 @@
       }
     }
 
-		.rubric,
+    .rubric,
     .dek {
       display: none;
     }
-	}
+  }
 
   .h2b__newsletter {
     @include article-width;
@@ -117,34 +127,34 @@
     }
   }
 
-	@media (min-width: $tablet) {
-		main {
-			padding-bottom: 60px;
-		}
+  @media (min-width: $tablet) {
+    main {
+      padding-bottom: 60px;
+    }
 
-		.articles {
-			$item-width: calc((100vw - 40px - 50px) / 3);	// (width - margin - grid gaps) / 3 columns
-			display: grid;
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			grid-auto-rows: minmax(0, calc($item-width + 70px));	// need a set height so the active item can overflow
-			grid-gap: 25px;
-		}
+    .articles {
+      $item-width: calc((100vw - 40px - 50px) / 3);	// (width - margin - grid gaps) / 3 columns
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: minmax(0, calc($item-width + 70px));	// need a set height so the active item can overflow
+      grid-gap: 25px;
+    }
 
-		.article {
-			margin: 0;
-			transition: width 300ms $outexpo, transform 300ms $outexpo;
+    .article {
+      margin: 0;
+      transition: width 300ms $outexpo, transform 300ms $outexpo;
 
-			&-info {
-				display: none;
-				font-size: 1.4rem;
+      &-info {
+        display: none;
+        font-size: 1.4rem;
         background-color: var(--accent);
-			}
+      }
 
-			&:hover {
-				transform: scale(1.1);
-				overflow: visible;
+      &:hover {
+        transform: scale(1.1);
+        overflow: visible;
         border: none;
-				z-index: 2;
+        z-index: 2;
 
         .headline,
         .byline,
@@ -159,10 +169,10 @@
           border-bottom: none;
         }
 
-				.article-image,
-				.article-info {
-					box-shadow: 1px 1px 30px -5px rgba(0, 0, 0, 30%);
-				}
+        .article-image,
+        .article-info {
+          box-shadow: 1px 1px 30px -5px rgba(0, 0, 0, 30%);
+        }
 
         .headline {
           position: relative;
@@ -170,22 +180,22 @@
           z-index: 1;
         }
 
-				.article-info {
-					display: flex;
-					position: relative;
-					color: var(--black, black);
+        .article-info {
+          display: flex;
+          position: relative;
+          color: var(--black, black);
           border-radius: 0 0 10px 10px;
           border: $default-border;
           border-top: none;
-				}
-			}
-		}
-	}
+        }
+      }
+    }
+  }
 
-	@media (min-width: 940px) {
-		.articles {
-			$item-width: calc((900px - 50px) / 3);	// (width - grid gaps) / 3 columns
-			grid-auto-rows: minmax(0, calc($item-width + 70px));
-		}
-	}
+  @media (min-width: 940px) {
+    .articles {
+      $item-width: calc((900px - 50px) / 3);	// (width - grid gaps) / 3 columns
+      grid-auto-rows: minmax(0, calc($item-width + 70px));
+    }
+  }
 }
