@@ -228,7 +228,7 @@ import ajax from '../../shared/utils/ajax'
               <svg class="h2b__explainer-arrow" width="26" height="15" viewBox="0 0 26 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L13 13L25 1" stroke="var(--bright)" stroke-width="2"></path></svg>
               <h3>
                 <span>How to Buy</span>
-                How, and what, people buy online differs drastically from country to country, region to region.
+                From fresh meat in Bengaluru to old clothes in Florianópolis.
               </h3>
             </a>
           </div>
