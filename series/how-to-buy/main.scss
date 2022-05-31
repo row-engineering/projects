@@ -20,10 +20,23 @@
     }
   }
 
+  @media (min-width: $fullwell) {
+    .post-image-credit {
+      @include article-width;
+    }
+  }
+
   @media (min-width: $tablet) {
-    .post + .post .post-header {
-      padding-top: 80px;
-      margin-top: 20px;
+    .post {
+      &-image-credit {
+        position: relative;
+        margin-bottom: -24px;
+      }
+
+      + .post .post-header {
+        padding-top: 80px;
+        margin-top: 20px;
+      }
     }
   }
 
