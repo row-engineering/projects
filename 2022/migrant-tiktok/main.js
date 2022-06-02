@@ -38,7 +38,7 @@ import config from './config'
 	
 			const video = `
 				<div id="tiktok-header" class="video-header">
-					<iframe width="100%" height="100%" frameborder="0" src="https://player.vimeo.com/video/716513669?autoplay=1&amp;loop=1&amp;autopause=0&amp;background=1"></iframe>
+					<iframe width="100%" height="100%" frameborder="0" src="https://player.vimeo.com/video/716532591?autoplay=1&amp;loop=1&amp;autopause=0&amp;background=1"></iframe>
 				</div>
 			`
 			this.articleHeader.insertAdjacentHTML('afterbegin', video)
