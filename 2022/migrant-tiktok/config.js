@@ -15,7 +15,7 @@ const config = {
 				speed: 12,
 			},
 			{
-				path: 'MigrantTT-4.mp4',
+				path: 'MigrantTT-9.mp4',
 				speed: 11,
 			},
 			{
@@ -35,7 +35,7 @@ const config = {
 				speed: 17,
 			},
 			{
-				path: 'MigrantTT-9.mp4',
+				path: 'MigrantTT-4.mp4',
 				speed: 13,
 			},
 		]
