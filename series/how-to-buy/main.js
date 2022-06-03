@@ -149,6 +149,7 @@ import ajax from '../../shared/utils/ajax'
       window.dataLayer.location = location.href
       window.dataLayer.page = location.pathname
       window.ga('send', 'pageview', window.dataLayer)
+      window.ga('send', 'event', 'DPV', 'How To Buy', (window.r.isMobile()) ? 'mobile' : 'desktop' )
     },
 
     manageHistory(event) {
