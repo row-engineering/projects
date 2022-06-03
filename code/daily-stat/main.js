@@ -87,8 +87,8 @@ import ajax from '../../shared/utils/ajax'
         <section class="sotd">
           <div id="sotd-quiz"></div>
             <header class="sotd-header">
-              <a href="/2020/stat-of-the-day/">Stat of the day</a>
-              <span class='sotd-link sotd-link--xl mono'><a href="/2020/stat-of-the-day/">Explore more Stats ></a></span>
+              <a href="/stat-of-the-day/">Stat of the day</a>
+              <span class='sotd-link sotd-link--xl mono'><a href="/stat-of-the-day/">Explore more Stats ></a></span>
             </header>
             <div class="sotd-content">
               <div class="sotd-stats__wrapper">
@@ -97,7 +97,7 @@ import ajax from '../../shared/utils/ajax'
               <ul class="sotd-details">${deetsList}</ul>
             </div>
             ${nav}
-            <span class='sotd-link sotd-link--reg mono'><a href="/2020/stat-of-the-day/">Explore more Stats ></a></span>
+            <span class='sotd-link sotd-link--reg mono'><a href="/stat-of-the-day/">Explore more Stats ></a></span>
           </div>
         </section>
       `

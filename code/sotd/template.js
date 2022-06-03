@@ -2,7 +2,7 @@ window.Templates = {}
 
 /********************************* MAIN *********************************/
 Templates.main = `
-	<header class="sotd-header"><a href="/2020/stat-of-the-day/"><% this.header %></a></header>
+	<header class="sotd-header"><a href="/stat-of-the-day/"><% this.header %></a></header>
 	<div class="sotd-section sotd-section--stack">
 		<% this.stackHTML %>
 		<button class="sotd-cards__next meta">Next Stat Plz</button>
@@ -81,7 +81,7 @@ Templates.related = `
 `
 
 Templates.relatedStat = `
-	<a class="sotd-tagged__list-item <% this.palette %>" href="/2020/stat-of-the-day/<% this.slug %>">
+	<a class="sotd-tagged__list-item <% this.palette %>" href="/stat-of-the-day/<% this.slug %>">
 		<div class="sotd-tagged__list-item__stat sotd-stat sotd-tagged__list-item__stat--<% this.fontSize %>"><% this.statistic %></div>
 		<div class="sotd-tagged__list-item__info">
 			<div class="sotd-tagged__list-item__desc sotd-desc"><% this.description %></div>
