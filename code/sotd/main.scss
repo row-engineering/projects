@@ -4,7 +4,7 @@
 @import 'stack';
 @import 'tagged';
 
-.post--blue-sky {
+#content {
 	padding: 20px;
 }
 
@@ -16,6 +16,7 @@
 .sotd {
 	&-header {
 		margin-bottom: 20px;
+
 		h1,
 		h2 {
 			font-size: 2.6rem;
@@ -62,6 +63,7 @@
 @media (min-width: $tablet) {
 	.sotd-header {
 		margin-bottom: 40px;
+
 		h1,
 		h2 {
 			font-size: 3.2rem;
@@ -70,7 +72,7 @@
 }
 
 @media (min-width: $desktop) {
-	.post--blue-sky {
+	#content {
 		padding-top: 40px;
 	}
 
