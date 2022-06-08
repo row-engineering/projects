@@ -3,6 +3,7 @@ import data from './data'
 import Templates from './templates'
 import '../../shared/utils/template'
 
+import loadScript from '../../shared/utils/load-script'
 import ElastiStack from '../../vendor/elastistack/elastistack.row';
 
 (function() {
@@ -94,13 +95,7 @@ import ElastiStack from '../../vendor/elastistack/elastistack.row';
 
 		loadScripts() {
       ['draggabilly/draggabilly.pkgd.min.js', 'modernizr/modernizr.custom.js'].forEach(s => {
-        const script = document.createElement('script')
-        script.src = `/wp-content/projects/vendor/${s}`
-        script.onerror = () => console.log('A required script failed to load')
-        script.onload = () => {
-					LandingPage.initStacks()
-				}
-        document.body.insertAdjacentElement('beforeend', script)
+        loadScript(s, () => LandingPage.initStacks())
       })
     },
 

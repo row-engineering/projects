@@ -1,4 +1,5 @@
 import config from './config'
+import loadScript from '../../shared/utils/load-script'
 
 (function() {
 
@@ -23,7 +24,7 @@ import config from './config'
 			if (this.isMobile) {
 				this.experienceForMobile()
 			} else {
-				this.loadScript( 'rellax/rellax.min.js', this.experienceForDesktop )
+				loadScript( 'rellax/rellax.min.js', () => this.experienceForDesktop() )
 			}
 	
 			window.addEventListener('debouncedresize', () => this.checkRes())
@@ -140,7 +141,7 @@ import config from './config'
 		checkRes() {
 			if (this.isMobile && !r.isMobile()) {
 				this.isMobile = false
-				this.loadScript( 'rellax/rellax.min.js', this.experienceForDesktop )
+				loadScript( 'rellax/rellax.min.js', () => this.experienceForDesktop() )
 			} else if (!this.isMobile && r.isMobile()) {
 				if (this.rellax) this.rellax.destroy()
 				this.isMobile = true
@@ -152,16 +153,6 @@ import config from './config'
 			const min = 17
 			const max = 42
 			return Math.floor(Math.random() * (max - min + 1)) + min
-		},
-	
-		loadScript(script, callback) {
-			const el = document.createElement('script')
-			const self = this
-			el.src = '/wp-content/projects/vendor/' + script
-			el.onload = function(){
-				callback.bind(self).call()
-			}
-			document.body.insertAdjacentElement('beforeend', el)
 		}
 	}
 	

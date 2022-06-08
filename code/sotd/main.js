@@ -2,6 +2,7 @@ import ElastiStack from '../../vendor/elastistack/elastistack.row';
 import Templates from './template'
 import social from '../../shared/social'
 import shuffle from '../../shared/utils/shuffle'
+import loadScript from '../../shared/utils/load-script'
 
 import '../../shared/utils/template'
 
@@ -46,11 +47,7 @@ const SOTD = {
 
 		loadScripts() {
 			['draggabilly/draggabilly.pkgd.min.js', 'modernizr/modernizr.custom.js'].forEach(s => {
-				const script = document.createElement('script')
-				script.src = `/wp-content/projects/vendor/${s}`
-				script.onerror = () => console.log('A required script failed to load')
-				script.onload = () => SOTD.initStack()
-				document.body.insertAdjacentElement('beforeend', script)
+				loadScript(s, () => SOTD.initStack())
 			})
 		},
 
