@@ -33,23 +33,11 @@ import config from './config'
 
 		addEventListeners() {
 			const header = document.querySelector('.post-header ')
-			const instagramHeader = document.querySelector('#instagram-header')
 			const images = document.querySelectorAll('#instagram-header .image__container')
-
-			const setStaticPositioning = function () {
-				if (header) {
-					const contentInView = Math.abs(header.getBoundingClientRect().top) > window.innerHeight
-					if (contentInView) {
-						instagramHeader.style.position = 'sticky'
-					} else {
-						instagramHeader.style.position = 'fixed'
-					}
-				}
-			}
 
 			const unblurImages = function () {
 				let size = Math.abs(header.getBoundingClientRect().bottom)
-				let increment = size / 12
+				let increment = size / 240
 				images.forEach((image) => {
 					let order = image.getAttribute('data-order') || (Math.random() * 10)
 					if (Math.abs(header.getBoundingClientRect().top) > (increment * order)) {
@@ -60,16 +48,7 @@ import config from './config'
 						image.style.filter = 'blur(1.5rem)'
 					}
 				})
-				const contentInView = Math.abs(header.getBoundingClientRect().top) > window.innerHeight
-				if (contentInView) {
-					instagramHeader.style.position = 'sticky'
-				} else {
-					instagramHeader.style.position = 'fixed'
-
-				}
 			}
-
-			window.addEventListener('throttledscroll', setStaticPositioning)
 			window.addEventListener('throttledscroll', unblurImages)
 		}
 	}
