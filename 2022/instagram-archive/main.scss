@@ -1,0 +1,110 @@
+@import '../../symlinked-styles/production/variables';
+
+.article--featured {
+  &.instagram-archive {
+    .post-header {
+      min-height: 250vh;
+      background: $basalt;
+      overflow: visible;
+      &__text {
+        padding-bottom: 53vh;
+        position: sticky;
+        top: 30vh;
+        &::before {
+          display: none;
+        }
+      }
+    }
+    #instagram-header {
+      position: fixed;
+      top: 15vh;
+      display: grid;
+      grid-template-columns: repeat(24, 1fr);
+      height: 110vh;
+      width: calc(100vw - 40px);
+      max-height: 900px;
+      max-width: 1440px;
+      margin: 0 20px;
+      z-index: 100;
+      pointer-events: none;
+
+      .image__container {
+        filter: blur(1.5rem);
+        opacity: 0;
+        transition: opacity 1s ease, filter 1s ease;
+
+        &:nth-child(1) {
+          grid-column: 3 / span 4;
+          z-index: 2;
+          align-self: end;
+        }
+
+        &:nth-child(2) {
+          grid-column: 10 / span 4;
+          padding-left: 10%;
+        }
+
+        &:nth-child(3) {
+          grid-column: 16 / span 3;
+          margin-top: -80px;
+        }
+
+        &:nth-child(4) {
+          grid-column: 19 / span 3;
+          margin-left: -60px;
+          margin-top: -20px;
+        }
+
+        &:nth-child(5) {
+          grid-column: 5 / span 4;
+          margin-top: -20%;
+          z-index: 1;
+        }
+
+        &:nth-child(6) {
+          grid-column: 9 / span 5;
+          padding-left: 20%;
+          margin-top: 25vh;
+        }
+
+        &:nth-child(7) {
+          grid-column: 14 / span 4;
+          margin-left: 2vw;
+          margin-top: 2vh;
+        }
+
+        &:nth-child(8) {
+          grid-column: 18 / span 3;
+          padding-top: 50%;
+          margin-left: -35%;
+          z-index: -1;
+        }
+
+        &:nth-child(9) {
+          grid-column: 4 / span 3;
+          margin-top: -1vh;
+        }
+
+        &:nth-child(10) {
+          grid-column: 20 / span 4;
+        }
+      }
+    }
+
+    .post-subheader {
+      &::before {
+        display: none;
+      }
+    }
+    @media (min-width: $desktop) {
+      .post {
+        .post-header{
+          &__text { 
+            padding-bottom: 53vh;
+          }
+        } 
+  
+      }
+    }
+  }
+}
