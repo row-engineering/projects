@@ -2,21 +2,26 @@
 
 .article--featured {
   &.instagram-archive {
+    :not(.mast-ahoy) {
+      .masthead {
+        background: $basalt;
+      }  
+    }
+
     .post-header {
-      min-height: 250vh;
+      min-height: 110vh;
       background: $basalt;
       overflow: visible;
       &__text {
-        padding-bottom: 53vh;
-        position: sticky;
         top: 30vh;
         &::before {
           display: none;
         }
       }
     }
+
     #instagram-header {
-      position: fixed;
+      position: absolute;
       top: 15vh;
       display: grid;
       grid-template-columns: repeat(24, 1fr);
@@ -82,11 +87,12 @@
 
         &:nth-child(9) {
           grid-column: 4 / span 3;
-          margin-top: -1vh;
+          margin-top: -5vh;
         }
 
         &:nth-child(10) {
           grid-column: 20 / span 4;
+          margin-top: -10vh;
         }
       }
     }
@@ -98,12 +104,11 @@
     }
     @media (min-width: $desktop) {
       .post {
-        .post-header{
-          &__text { 
+        .post-header {
+          &__text {
             padding-bottom: 53vh;
           }
-        } 
-  
+        }
       }
     }
   }

@@ -12,7 +12,7 @@ const config = {
 			},
 			{
 				path: 'Screen-Shot-2022-06-13-at-7.26-1.png',
-				order: 9
+				order: 3
 			},
 			{
 				path: 'Screen-Shot-2022-06-13-at-7.28-1.png',
@@ -40,7 +40,7 @@ const config = {
 			},
 			{
 				path: 'Screen-Shot-2022-06-13-at-7.25-1.png',
-				order: 10
+				order: 9
 			}
 		]
 	}
