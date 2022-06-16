@@ -10,6 +10,8 @@ import config from './config'
       this.createBreakoutSections()
     },
 
+    /* HEADER */
+
     initFadeinHeader() {
       this.articleHeader = document.querySelector('header.post-header')
       if (this.articleHeader) {
@@ -54,13 +56,14 @@ import config from './config'
       })
     },
 
+    /* BREAKOUT SECTIONS */
+
     createBreakoutSections() {
       this.findSectionItems()
       this.groupContent()
       this.setSectionSizes()
+      this.addHorizontalScrollListener()
 
-      // https://alvarotrigo.com/blog/scroll-horizontally-with-mouse-wheel-vanilla-java/
-      window.addEventListener('wheel', (e) => this.horizontalScroll(e))
       window.addEventListener('debouncedresize', () => this.setSectionSizes())
     },
 
@@ -88,10 +91,10 @@ import config from './config'
       const wrapper = document.createElement('div')
       container.className = 'breakout-section'
       wrapper.className = 'breakout-section__wrapper'
-      
+
       section.items[0].insertAdjacentElement('beforebegin', container)
       container.appendChild(wrapper)
-      
+
       section.container = container
       section.wrapper = wrapper
     },
@@ -140,7 +143,29 @@ import config from './config'
       })
     },
 
-    horizontalScroll(e) {
+    addHorizontalScrollListener() {
+      this.currentY = false
+      this.deltaY = false
+
+      // https://alvarotrigo.com/blog/scroll-horizontally-with-mouse-wheel-vanilla-java/
+      window.addEventListener('wheel', (e) => {
+        this.deltaY = e.deltaY
+        this.horizontalScroll()
+      })
+
+      if ('ontouchstart' in window) {
+        window.addEventListener('touchstart', (e) => this.currentY = e.touches[0].clientY)
+        window.addEventListener('touchmove', (e) => {
+          this.deltaY = this.currentY - e.touches[0].clientY
+          console.log(this.currentY, e.touches[0].clientY, this.deltaY)
+          this.currentY = e.touches[0].clientY
+          this.horizontalScroll()
+        })
+        window.addEventListener('touchend', () => this.currentY = false)
+      }
+    },
+
+    horizontalScroll() {
       this.sections.forEach(section => {
         const container = section.container
         if (this.inFullView(container)) {
@@ -148,8 +173,9 @@ import config from './config'
           const isPlaceHolderBelowBottom = container.offsetTop + container.offsetHeight > document.documentElement.scrollTop
           const canScrollHorizontally = isPlaceHolderBelowTop && isPlaceHolderBelowBottom
 
-          if(canScrollHorizontally){
-            section.wrapper.scrollLeft += e.deltaY
+          if (canScrollHorizontally) {
+            section.wrapper.scrollLeft += this.deltaY
+            console.log(this.deltaY, section.wrapper.scrollLeft)
           }
         }
       })
