@@ -2,56 +2,164 @@ import config from './config'
 
 (function () {
 
-	const IGArchive = {
+  const IGArchive = {
+    sections: [],
 
-		init() {
-			this.articleHeader = document.querySelector('header.post-header') || false
-			document.body.classList.add('instagram-archive')
-			this.loadHeader()
-			this.addEventListeners()
-		},
+    init() {
+      this.initFadeinHeader()
+      this.createBreakoutSections()
+    },
 
-		loadHeader() {
-			if (!this.articleHeader) return
+    initFadeinHeader() {
+      this.articleHeader = document.querySelector('header.post-header')
+      if (this.articleHeader) {
+        document.body.classList.add('instagram-archive')
+        this.loadHeaderImages()
+        window.addEventListener('throttledscroll', () => this.unblurImages())
+      }
+    },
 
-			let html = '<div id="instagram-header">'
-			config.instagramPosts.header.forEach(post => {
-				const path = post.path
-				const src = `/${config.base}/${path}`
+    loadHeaderImages() {
+      let html = '<div id="instagram-header">'
+      config.instagramPosts.header.forEach(post => {
+        const path = post.path
+        const src = `/${config.base}/${path}`
 
-				html += `
-				<div class='image__container' data-order=${post.order}>
-					<div class='image__wrapper'>
-						<img src='${src}'/>
-					</div>
-				</div>`
-			})
+        html += `
+        <div class='image__container' data-order=${post.order}>
+          <div class='image__wrapper'>
+            <img src='${src}'/>
+          </div>
+        </div>`
+      })
+      html += '</div>'
 
-			html += '</div>'
-			this.articleHeader.insertAdjacentHTML('beforeend', html)
-		},
+      this.articleHeader.insertAdjacentHTML('beforeend', html)
 
-		addEventListeners() {
-			const header = document.querySelector('.post-header ')
-			const images = document.querySelectorAll('#instagram-header .image__container')
+      this.images = this.articleHeader.querySelectorAll('#instagram-header .image__container')
+    },
 
-			const unblurImages = function () {
-				let size = Math.abs(header.getBoundingClientRect().bottom)
-				let increment = size / 240
-				images.forEach((image) => {
-					let order = image.getAttribute('data-order') || (Math.random() * 10)
-					if (Math.abs(header.getBoundingClientRect().top) > (increment * order)) {
-						image.style.opacity = 1
-						image.style.filter = 'blur(0)'
-					} else {
-						image.style.opacity = 0
-						image.style.filter = 'blur(1.5rem)'
-					}
-				})
-			}
-			window.addEventListener('throttledscroll', unblurImages)
-		}
-	}
+    unblurImages() {
+      const size = Math.abs(this.articleHeader.getBoundingClientRect().bottom)
+      const increment = size / 240
+      this.images.forEach(image => {
+        const order = image.getAttribute('data-order') || (Math.random() * 10)
+        if (Math.abs(this.articleHeader.getBoundingClientRect().top) > (increment * order)) {
+          image.style.opacity = 1
+          image.style.filter = 'blur(0)'
+        } else {
+          image.style.opacity = 0
+          image.style.filter = 'blur(1.5rem)'
+        }
+      })
+    },
 
-	IGArchive.init()
+    createBreakoutSections() {
+      this.findSectionItems()
+      this.groupContent()
+      this.setSectionSizes()
+
+      // https://alvarotrigo.com/blog/scroll-horizontally-with-mouse-wheel-vanilla-java/
+      window.addEventListener('wheel', (e) => this.horizontalScroll(e))
+      window.addEventListener('debouncedresize', () => this.setSectionSizes())
+    },
+
+    findSectionItems() {
+      let sectionIdx = -1
+      const sectionItems = document.querySelectorAll('.breakout-section__item')
+      sectionItems.forEach(item => {
+        if (!item.previousElementSibling || !item.previousElementSibling.classList.contains('breakout-section__item')) {
+          this.sections.push({ items: [] })
+          sectionIdx++
+        }
+        this.sections[sectionIdx].items.push(item)
+      })
+    },
+
+    groupContent() {
+      this.sections.forEach(section => {
+        this.createSectionContainer(section)
+        this.moveItemsIntoContainer(section)
+      })
+    },
+
+    createSectionContainer(section) {
+      const container = document.createElement('div')
+      const wrapper = document.createElement('div')
+      container.className = 'breakout-section'
+      wrapper.className = 'breakout-section__wrapper'
+      
+      section.items[0].insertAdjacentElement('beforebegin', container)
+      container.appendChild(wrapper)
+      
+      section.container = container
+      section.wrapper = wrapper
+    },
+
+    moveItemsIntoContainer(section) {
+      section.items.forEach(item => {
+        this.addTypeClass(item)
+        section.wrapper.appendChild(item)
+
+        if (item.querySelector('.figcaption__caption')) {
+          this.prependTextBlock(item)
+        }
+      })
+    },
+
+    addTypeClass(item) {
+      if (item.classList.contains('image')) {
+        item.classList.add('breakout-section__item--image')
+      } else if (item.tagName.toLowerCase() === 'p') {
+        item.classList.add('breakout-section__item--text')
+      } else if (item.classList.contains('pullquote')) {
+        item.classList.add('breakout-section__item--pullquote')
+      } else {
+        item.classList.add('breakout-section__item--unknown')
+      }
+    },
+
+    prependTextBlock(item) {
+      const caption = item.querySelector('.figcaption__caption')
+      const p = document.createElement('p')
+      p.innerHTML = caption.innerHTML
+      p.className = 'breakout-section__item breakout-section__item--text'
+      item.insertAdjacentElement('beforebegin', p)
+      caption.parentElement.removeChild(caption)
+    },
+
+    setSectionSizes() {
+      this.sections.forEach(section => {
+        const scrollWidth = section.wrapper.scrollWidth - window.innerWidth
+        section.container.setAttribute('style', `height: ${scrollWidth}px`)
+
+        const rect = section.container.getBoundingClientRect()
+        if (rect.top < 0) {
+          section.wrapper.scrollLeft = scrollWidth
+        }
+      })
+    },
+
+    horizontalScroll(e) {
+      this.sections.forEach(section => {
+        const container = section.container
+        if (this.inFullView(container)) {
+          const isPlaceHolderBelowTop = container.offsetTop < document.documentElement.scrollTop
+          const isPlaceHolderBelowBottom = container.offsetTop + container.offsetHeight > document.documentElement.scrollTop
+          const canScrollHorizontally = isPlaceHolderBelowTop && isPlaceHolderBelowBottom
+
+          if(canScrollHorizontally){
+            section.wrapper.scrollLeft += e.deltaY
+          }
+        }
+      })
+    },
+
+    inFullView(el) {
+      const rect = el.getBoundingClientRect()
+      return rect.top <= 0 && rect.bottom >= window.innerHeight
+    }
+  }
+
+  IGArchive.init()
 }())
