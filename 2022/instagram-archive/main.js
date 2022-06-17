@@ -156,16 +156,10 @@ import config from './config'
       this.deltaY = false
 
       // https://alvarotrigo.com/blog/scroll-horizontally-with-mouse-wheel-vanilla-java/
-      if ('onwheel' in window) {
-        window.addEventListener('wheel', (e) => this.horizontalScroll(e))
-      }
-
       if ('ontouchstart' in window) {
-        window.addEventListener('touchstart', (e) => {
-          e.preventDefault() 
-          this.touchstart = true
-        })
-        window.addEventListener('touchmove', (e) => this.horizontalScroll(e))
+        window.addEventListener('scroll', (e) => this.horizontalScroll(e))
+      } else {
+        window.addEventListener('wheel', (e) => this.horizontalScroll(e))
       }
     },
 
@@ -179,23 +173,21 @@ import config from './config'
 
           if (scrollHorizontally) {
             let deltaY = false
-            if (e.touches) {
-              e.preventDefault()
-              if (this.touchstart) {
-                this.currentY = e.touches[0].clientY
-                this.touchstart = false
-              } else {
-                deltaY = this.currentY - e.touches[0].clientY
-                this.currentY = e.touches[0].clientY
-              }
-            } else {
+            if (e.deltaY) {
               deltaY = e.deltaY
+            } else {
+              this.scrollTop = this.scrollTop || document.documentElement.scrollTop
+              deltaY = document.documentElement.scrollTop - this.scrollTop
+              console.log(this.scrollTop, deltaY)
+              this.scrollTop = document.documentElement.scrollTop
             }
 
             if (deltaY) {
               section.wrapper.scrollLeft += deltaY
             }
             console.log(deltaY, section.wrapper.scrollLeft)
+          } else {
+            this.scrollTop = false
           }
         }
       })
