@@ -156,10 +156,15 @@ import config from './config'
       this.deltaY = false
 
       // https://alvarotrigo.com/blog/scroll-horizontally-with-mouse-wheel-vanilla-java/
-      window.addEventListener('wheel', (e) => this.horizontalScroll(e))
+      if ('onwheel' in window) {
+        window.addEventListener('wheel', (e) => this.horizontalScroll(e))
+      }
 
       if ('ontouchstart' in window) {
-        window.addEventListener('touchstart', () => this.touchstart = true)
+        window.addEventListener('touchstart', (e) => {
+          e.preventDefault() 
+          this.touchstart = true
+        })
         window.addEventListener('touchmove', (e) => this.horizontalScroll(e))
       }
     },
@@ -181,6 +186,7 @@ import config from './config'
                 this.touchstart = false
               } else {
                 deltaY = this.currentY - e.touches[0].clientY
+                this.currentY = e.touches[0].clientY
               }
             } else {
               deltaY = e.deltaY
@@ -189,7 +195,7 @@ import config from './config'
             if (deltaY) {
               section.wrapper.scrollLeft += deltaY
             }
-            // console.log(deltaY, section.wrapper.scrollLeft)
+            console.log(deltaY, section.wrapper.scrollLeft)
           }
         }
       })
