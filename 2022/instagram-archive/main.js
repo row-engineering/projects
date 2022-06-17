@@ -7,6 +7,7 @@ import config from './config'
 
     init() {
       document.body.classList.add('instagram-archive')
+      this.initFadeinHeader()
       this.createBreakoutSections()
     },
 
