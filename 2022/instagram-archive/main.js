@@ -156,34 +156,40 @@ import config from './config'
       this.deltaY = false
 
       // https://alvarotrigo.com/blog/scroll-horizontally-with-mouse-wheel-vanilla-java/
-      window.addEventListener('wheel', (e) => {
-        this.deltaY = e.deltaY
-        this.horizontalScroll()
-      })
+      window.addEventListener('wheel', (e) => this.horizontalScroll(e))
 
       if ('ontouchstart' in window) {
-        window.addEventListener('touchstart', (e) => this.currentY = e.touches[0].clientY)
-        window.addEventListener('touchmove', (e) => {
-          this.deltaY = this.currentY - e.touches[0].clientY
-          console.log(this.currentY, e.touches[0].clientY, this.deltaY)
-          this.currentY = e.touches[0].clientY
-          this.horizontalScroll()
-        })
-        window.addEventListener('touchend', () => this.currentY = false)
+        window.addEventListener('touchstart', () => this.touchstart = true)
+        window.addEventListener('touchmove', (e) => this.horizontalScroll(e))
       }
     },
 
-    horizontalScroll() {
+    horizontalScroll(e) {
       this.sections.forEach(section => {
         const container = section.container
         if (this.inFullView(container)) {
-          const isPlaceHolderBelowTop = container.offsetTop < document.documentElement.scrollTop
-          const isPlaceHolderBelowBottom = container.offsetTop + container.offsetHeight > document.documentElement.scrollTop
-          const canScrollHorizontally = isPlaceHolderBelowTop && isPlaceHolderBelowBottom
+          const isPlaceHolderAboveTop = this.offsetTop(container) < document.documentElement.scrollTop
+          const isPlaceHolderBelowBottom = this.offsetTop(container) + container.offsetHeight > document.documentElement.scrollTop + innerHeight
+          const scrollHorizontally = isPlaceHolderAboveTop && isPlaceHolderBelowBottom
 
-          if (canScrollHorizontally) {
-            section.wrapper.scrollLeft += this.deltaY
-            console.log(this.deltaY, section.wrapper.scrollLeft)
+          if (scrollHorizontally) {
+            let deltaY = false
+            if (e.touches) {
+              e.preventDefault()
+              if (this.touchstart) {
+                this.currentY = e.touches[0].clientY
+                this.touchstart = false
+              } else {
+                deltaY = this.currentY - e.touches[0].clientY
+              }
+            } else {
+              deltaY = e.deltaY
+            }
+
+            if (deltaY) {
+              section.wrapper.scrollLeft += deltaY
+            }
+            // console.log(deltaY, section.wrapper.scrollLeft)
           }
         }
       })
@@ -192,6 +198,12 @@ import config from './config'
     inFullView(el) {
       const rect = el.getBoundingClientRect()
       return rect.top <= 0 && rect.bottom >= window.innerHeight
+    },
+
+    offsetTop(el) {
+      const rect = el.getBoundingClientRect()
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop
+      return Math.round(rect.top + scrollTop)
     }
   }
 
