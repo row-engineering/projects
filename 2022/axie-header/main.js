@@ -40,7 +40,7 @@
       
 			layerNames.forEach((file, i) => {
 				const img = document.createElement('div')
-				const path = '/wp-content/projects/2022/axies-header/assets'
+				const path = '/wp-content/projects/2022/axie-header/assets'
 				const ext = i === 0 ? 'jpg' : 'png'
 				img.style.backgroundImage = `url(${path}/${file}-${this.breakpoint}.${ext})`
 				img.dataset.rellaxSpeed = layerMvmts[i][0]
