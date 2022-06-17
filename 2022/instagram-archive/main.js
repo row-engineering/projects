@@ -6,7 +6,7 @@ import config from './config'
     sections: [],
 
     init() {
-      this.initFadeinHeader()
+      document.body.classList.add('instagram-archive')
       this.createBreakoutSections()
     },
 
@@ -15,7 +15,6 @@ import config from './config'
     initFadeinHeader() {
       this.articleHeader = document.querySelector('header.post-header')
       if (this.articleHeader) {
-        document.body.classList.add('instagram-archive')
         this.loadHeaderImages()
         window.addEventListener('throttledscroll', () => this.unblurImages())
       }
@@ -104,8 +103,16 @@ import config from './config'
         this.addTypeClass(item)
         section.wrapper.appendChild(item)
 
-        if (item.querySelector('.figcaption__caption')) {
-          this.prependTextBlock(item)
+        if (item.classList.contains('image')) {
+          const instaHandleClass = item.className.match(/credit--([\w_]+)/)
+          if (instaHandleClass) {
+            const instaHandle = instaHandleClass[1]
+            const handleHTML = `<span class="breakout-section__image-handle">@${instaHandle}</span>`
+            item.insertAdjacentHTML('afterbegin', handleHTML)
+          }
+          if (item.querySelector('.figcaption__caption')) {
+            this.prependTextBlock(item)
+          }
         }
       })
     },
