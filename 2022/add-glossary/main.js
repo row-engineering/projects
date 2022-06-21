@@ -22,7 +22,7 @@ import data from './data'
       })
       cardHTML += '</div></div>'
 
-      const insertionPt = document.querySelector('.post-content p:nth-last-of-type(8)')
+      const insertionPt = document.querySelector('.post-content p:nth-of-type(36)')
       if (insertionPt) {
         insertionPt.insertAdjacentHTML('afterend', cardHTML)
       }
