@@ -3,43 +3,43 @@ const config = {
 	instagramPosts: {
 		header: [
 			{
-				path: 'Screen-Shot-2022-06-13-at-7.25-3.png',
+				path: 'korean-archives-3.jpeg',
 				order: 3
 			},
 			{
-				path: 'Screen-Shot-2022-06-13-at-7.25-1.png',
+				path: 'uyghur-collective.jpeg',
 				order: 2
 			},
 			{
-				path: 'Screen-Shot-2022-06-13-at-7.26-1.png',
+				path: 'ko-archives.jpeg',
 				order: 3
 			},
 			{
-				path: 'Screen-Shot-2022-06-13-at-7.28-1.png',
+				path: 'uyghur-collective-2.jpeg',
 				order: 5
 			},
 			{
-				path: 'Screen-Shot-2022-06-13-at-7.29-1.png',
+				path: 'ko-archives-2.jpeg',
 				order: 6
 			},
 			{
-				path: 'Screen-Shot-2022-06-13-at-7.25-3.png',
+				path: 'ko-archives-3.jpeg',
 				order: 8
 			},
 			{
-				path: 'Screen-Shot-2022-06-13-at-7.22.png',
+				path: 'ko-archives-4.jpeg',
 				order: 1
 			},
 			{
-				path: 'Screen-Shot-2022-06-13-at-7.36-1.png',
+				path: 'korean-archives-2.jpeg',
 				order: 4
 			},
 			{
-				path: 'Screen-Shot-2022-06-13-at-7.26-1.png',
+				path: 'korean-archives.jpeg',
 				order: 7
 			},
 			{
-				path: 'Screen-Shot-2022-06-13-at-7.25-1.png',
+				path: 'takweer-3.jpeg',
 				order: 9
 			}
 		]
