@@ -157,19 +157,15 @@ import config from './config'
       this.deltaY = false
 
       // https://alvarotrigo.com/blog/scroll-horizontally-with-mouse-wheel-vanilla-java/
-      // if ('ontouchstart' in window) {
-        window.addEventListener('scroll', (e) => this.horizontalScroll(e))
-      // } else {
-      //   window.addEventListener('wheel', (e) => this.horizontalScroll(e))
-      // }
+      window.addEventListener('scroll', (e) => this.horizontalScroll(e))
     },
 
     horizontalScroll(e) {
       this.sections.forEach(section => {
         const container = section.container
         if (this.inFullView(container)) {
-          const isPlaceHolderAboveTop = container.offsetTop < document.documentElement.scrollTop
-          const isPlaceHolderBelowBottom = container.offsetTop + container.offsetHeight > document.documentElement.scrollTop
+          const isPlaceHolderAboveTop = this.offsetTop(container) < document.documentElement.scrollTop
+          const isPlaceHolderBelowBottom = this.offsetTop(container) + container.offsetHeight > document.documentElement.scrollTop + innerHeight
           const scrollHorizontally = isPlaceHolderAboveTop && isPlaceHolderBelowBottom
 
           if (scrollHorizontally) {
