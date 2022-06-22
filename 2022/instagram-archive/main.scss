@@ -292,12 +292,13 @@
 
           &--image {
             position: relative;
+            margin: 0 7.5px;
 
             .breakout-section__image-handle {
               font-family: $monospace;
               font-size: 1.4rem;
               color: black;
-              background: white;
+              background: var(--body);
               position: absolute;
               top: -10px;
               left: 10px;
@@ -360,14 +361,14 @@
       }
 
       @media (min-width: $tablet) {
-        &__wrapper > .breakout-section__item--text {
-          font-size: 2.6rem;
-        }
-      }
-
-      @media (min-width: $desktop) {
-        &__wrapper > .breakout-section__item--text {
-          font-size: 2.8rem;
+        &__wrapper > .breakout-section__item {
+          &--text {
+            font-size: 2.4rem;
+          }
+          
+          &--pullquote p {
+            font-size: 3rem;
+          }
         }
       }
 
