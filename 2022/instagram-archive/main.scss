@@ -18,7 +18,6 @@
       min-height: 110vh;
       background: $basalt;
       overflow: visible;
-      overflow-x: clip;
 
       &__text {
         top: 30vh;
@@ -34,6 +33,7 @@
 
       @media (max-width: 510px) {
         min-height: 105vh;
+        overflow: hidden;
       }
 
       @media (max-width: $tablet) {
