@@ -39,7 +39,7 @@ const config = {
 				order: 7
 			},
 			{
-				path: 'takweer-3.jpeg',
+				path: 'korean-archives-4.jpeg',
 				order: 9
 			}
 		]
