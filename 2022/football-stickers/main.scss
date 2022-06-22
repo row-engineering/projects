@@ -1,0 +1,29 @@
+.football {
+  &__stickers {
+    &.stack {
+      position: relative;
+      height: 100%;
+      margin-top: 20px;
+
+      .football__sticker {
+        position: sticky;
+        top: 20px;
+        margin-top: 10px;
+        transform-origin: center top;
+
+        @for $i from 1 through 3 {
+          &:nth-child(#{$i}) {
+            .image__container {
+              $angle: calc(random(40) / 10 * if($i % 2 == 0, -1, 1));
+              transform: rotate(#{$angle}deg);
+            }
+          }
+         }
+  
+        .mast-ahoy & {
+          top: calc(var(--header-height-2) + 20px);
+        }
+      }
+    }
+  }
+}
