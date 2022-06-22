@@ -141,7 +141,8 @@ import config from './config'
 
     setSectionSizes() {
       this.sections.forEach(section => {
-        const scrollWidth = section.wrapper.scrollWidth - window.innerWidth
+        // const scrollWidth = section.wrapper.scrollWidth - section.wrapper.clientWidth
+        const scrollWidth = section.wrapper.scrollWidth - section.wrapper.clientWidth + window.innerHeight
         section.container.setAttribute('style', `height: ${scrollWidth}px`)
 
         const rect = section.container.getBoundingClientRect()
@@ -156,19 +157,19 @@ import config from './config'
       this.deltaY = false
 
       // https://alvarotrigo.com/blog/scroll-horizontally-with-mouse-wheel-vanilla-java/
-      if ('ontouchstart' in window) {
+      // if ('ontouchstart' in window) {
         window.addEventListener('scroll', (e) => this.horizontalScroll(e))
-      } else {
-        window.addEventListener('wheel', (e) => this.horizontalScroll(e))
-      }
+      // } else {
+      //   window.addEventListener('wheel', (e) => this.horizontalScroll(e))
+      // }
     },
 
     horizontalScroll(e) {
       this.sections.forEach(section => {
         const container = section.container
         if (this.inFullView(container)) {
-          const isPlaceHolderAboveTop = this.offsetTop(container) < document.documentElement.scrollTop
-          const isPlaceHolderBelowBottom = this.offsetTop(container) + container.offsetHeight > document.documentElement.scrollTop + innerHeight
+          const isPlaceHolderAboveTop = container.offsetTop < document.documentElement.scrollTop
+          const isPlaceHolderBelowBottom = container.offsetTop + container.offsetHeight > document.documentElement.scrollTop
           const scrollHorizontally = isPlaceHolderAboveTop && isPlaceHolderBelowBottom
 
           if (scrollHorizontally) {
@@ -176,26 +177,24 @@ import config from './config'
             if (e.deltaY) {
               deltaY = e.deltaY
             } else {
-              this.scrollTop = this.scrollTop || document.documentElement.scrollTop
-              deltaY = document.documentElement.scrollTop - this.scrollTop
-              console.log(this.scrollTop, deltaY)
-              this.scrollTop = document.documentElement.scrollTop
+              section.scrollTop = section.scrollTop || document.documentElement.scrollTop
+              deltaY = document.documentElement.scrollTop - section.scrollTop
+              section.scrollTop = document.documentElement.scrollTop
             }
 
             if (deltaY) {
               section.wrapper.scrollLeft += deltaY
             }
-            console.log(deltaY, section.wrapper.scrollLeft)
-          } else {
-            this.scrollTop = false
           }
+        } else {
+          section.scrollTop = false
         }
       })
     },
 
     inFullView(el) {
       const rect = el.getBoundingClientRect()
-      return rect.top <= 0 && rect.bottom >= window.innerHeight
+      return rect.top <= 0 && rect.bottom > document.documentElement.clientHeight
     },
 
     offsetTop(el) {
