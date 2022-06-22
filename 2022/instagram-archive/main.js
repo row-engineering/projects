@@ -141,14 +141,18 @@ import config from './config'
 
     setSectionSizes() {
       this.sections.forEach(section => {
-        // const scrollWidth = section.wrapper.scrollWidth - section.wrapper.clientWidth
+        section.wrapper.style.overflowX = 'hidden'
+
         const scrollWidth = section.wrapper.scrollWidth - section.wrapper.clientWidth + window.innerHeight
-        section.container.setAttribute('style', `height: ${scrollWidth}px`)
+        section.container.style.height = `${scrollWidth}px`
 
         const rect = section.container.getBoundingClientRect()
         if (rect.top < 0) {
-          section.wrapper.scrollLeft = scrollWidth
+          section.scrollLeft = section.wrapper.scrollWidth - section.wrapper.clientWidth
+          section.wrapper.style.transform = `translate3d(-${section.scrollLeft}px, 0, 0)`
         }
+
+        section.wrapper.style.overflowX = 'visible'
       })
     },
 
@@ -192,7 +196,9 @@ import config from './config'
             }
 
             if (deltaY) {
-              section.wrapper.scrollLeft += deltaY
+              section.scrollLeft = section.scrollLeft || 0
+              section.scrollLeft += deltaY
+              section.wrapper.style.transform = `translate3d(-${section.scrollLeft}px, 0, 0)`
             }
           }
         } else {
