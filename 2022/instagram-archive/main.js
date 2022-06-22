@@ -157,7 +157,20 @@ import config from './config'
       this.deltaY = false
 
       // https://alvarotrigo.com/blog/scroll-horizontally-with-mouse-wheel-vanilla-java/
-      window.addEventListener('scroll', (e) => this.horizontalScroll(e))
+      const scrollCB = (e) => this.horizontalScroll(e)
+
+      // only use the scroll callback when a section is actually in view
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            window.addEventListener('scroll', scrollCB, {passive: true})
+          } else {
+            window.removeEventListener('scroll', scrollCB, {passive: true})
+          }
+        })
+      })
+
+      this.sections.forEach(section => observer.observe(section.container))
     },
 
     horizontalScroll(e) {
