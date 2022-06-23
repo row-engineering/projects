@@ -175,7 +175,7 @@ import config from './config'
             window.removeEventListener('scroll', scrollCB, {passive: true})
           }
         })
-      })
+      }, { rootMargin: '-50%' })
 
       this.sections.forEach(section => observer.observe(section.container))
     },
