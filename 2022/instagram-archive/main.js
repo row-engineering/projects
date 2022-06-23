@@ -89,14 +89,17 @@ import config from './config'
     createSectionContainer(section) {
       const container = document.createElement('div')
       const wrapper = document.createElement('div')
+      const innerWrapper = document.createElement('div')
+      
       container.className = 'breakout-section'
       wrapper.className = 'breakout-section__wrapper'
 
       section.items[0].insertAdjacentElement('beforebegin', container)
       container.appendChild(wrapper)
+      wrapper.appendChild(innerWrapper)
 
       section.container = container
-      section.wrapper = wrapper
+      section.wrapper = innerWrapper
     },
 
     moveItemsIntoContainer(section) {

@@ -267,87 +267,92 @@
       z-index: 15;
 
       &__wrapper {
-        color: white;
-        display: flex;
-        align-items: center;
         position: sticky;
         top: 0;
         height: 100vh;
-        padding: 40px 0;
-        // overflow-x: hidden;
+        overflow-x: hidden;
 
-        > .breakout-section__item {
-          width: 100vw;
-          height: auto;
-          max-width: none;
-          flex-shrink: 0;
+        > div {
+          color: white;
+          display: flex;
+          align-items: center;
+          height: 100vh;
+          padding: 40px 10vw;
 
-          &:first-child {
-            margin-left: 10vw;
-          }
-
-          &:last-child {
-            margin-right: 10vw;
-          }
-
-          &--image {
-            position: relative;
-            margin: 0 7.5px;
-
-            .breakout-section__image-handle {
-              font-family: $monospace;
-              font-size: 1.4rem;
-              color: black;
-              background: var(--body);
-              position: absolute;
-              top: -10px;
-              left: 10px;
-              padding: 3px 8px;
-              z-index: 1;
+          > .breakout-section__item {
+            width: 100vw;
+            height: auto;
+            max-width: none;
+            flex-shrink: 0;
+  
+            &:first-child {
+              margin-left: 0;
             }
-
-            .image__container {
-              height: 100%;
+  
+            &:last-child {
+              margin-right: 0;
             }
-
-            .figcaption {
-              position: absolute;
-              width: 100%;
-
-              &__credit {
-                color: $pumice;
+  
+            &--image {
+              position: relative;
+              margin: 0 7.5px;
+  
+              .breakout-section__image-handle {
+                font-family: $monospace;
+                font-size: 1.4rem;
+                color: black;
+                background: var(--body);
+                position: absolute;
+                top: -10px;
+                left: 10px;
+                padding: 3px 8px;
+                z-index: 1;
+              }
+  
+              .image__container {
+                height: 100%;
+              }
+  
+              .figcaption {
+                position: absolute;
+                width: 100%;
+  
+                &__credit {
+                  color: $pumice;
+                }
+              }
+            }
+  
+            &--text,
+            &--pullquote {
+              justify-self: center;
+              align-self: center;
+              height: auto;
+              width: 70vw;
+              max-width: 450px;
+              margin: 0 10vw;
+            }
+  
+            &--text {
+              font-size: 2.2rem;
+            }
+  
+            &--pullquote {
+              background-color: transparent;
+              border-top-color: white;
+              border-bottom-color: white;
+  
+              p {
+                color: white;
               }
             }
           }
-
-          &--text,
-          &--pullquote {
-            justify-self: center;
-            align-self: center;
-            height: auto;
-            width: 70vw;
-            max-width: 450px;
-            margin: 0 10vw;
-          }
-
-          &--text {
-            font-size: 2.2rem;
-          }
-
-          &--pullquote {
-            background-color: transparent;
-            border-top-color: white;
-            border-bottom-color: white;
-
-            p {
-              color: white;
-            }
-          }
         }
+
       }
 
       @media (orientation: landscape) {
-        &__wrapper > .breakout-section__item {
+        &__wrapper > div > .breakout-section__item {
           &:not(.breakout-section__item--text):not(.breakout-section__item--pullquote) {
             width: auto;
             height: calc(100vh - 80px);
@@ -361,7 +366,7 @@
       }
 
       @media (min-width: $tablet) {
-        &__wrapper > .breakout-section__item {
+        &__wrapper > div > .breakout-section__item {
           &--text {
             font-size: 2.4rem;
           }
