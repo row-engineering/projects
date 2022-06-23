@@ -290,6 +290,7 @@
             }
   
             &:last-child {
+              position: relative;
               margin-right: 0;
 
               // scrollWidth is ignoring padding, so add this spacer
