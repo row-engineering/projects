@@ -144,18 +144,8 @@ import config from './config'
 
     setSectionSizes() {
       this.sections.forEach(section => {
-        section.wrapper.style.overflowX = 'hidden'
-
         const scrollWidth = section.wrapper.scrollWidth - section.wrapper.clientWidth + window.innerHeight
         section.container.style.height = `${scrollWidth}px`
-
-        const rect = section.container.getBoundingClientRect()
-        if (rect.top < 0) {
-          section.scrollLeft = section.wrapper.scrollWidth - section.wrapper.clientWidth
-          section.wrapper.style.transform = `translate3d(-${section.scrollLeft}px, 0, 0)`
-        }
-
-        section.wrapper.style.overflowX = 'visible'
       })
     },
 
