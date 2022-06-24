@@ -25,7 +25,7 @@ import config from './config'
       let html = '<div id="instagram-header">'
       config.instagramPosts.header.forEach(post => {
         const path = post.path
-        const src = `/${config.base}/${path}`
+        const src = `${config.base}/${path}`
 
         html += `
         <div class='image__container' data-order=${post.order}>

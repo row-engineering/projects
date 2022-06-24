@@ -1,5 +1,5 @@
 const config = {
-	base: 'wp-content/uploads/2022/06',
+	base: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2022/06',
 	instagramPosts: {
 		header: [
 			{
