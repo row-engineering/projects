@@ -35,6 +35,11 @@
         pack.container = container
 
         pack.stickers.forEach(sticker => {
+ 
+          const stickerPlaceholder = document.createElement('div')
+          stickerPlaceholder.className = 'placeholder'
+          sticker.insertAdjacentElement('afterbegin', stickerPlaceholder)
+
           pack.container.appendChild(sticker)
         })
       })
