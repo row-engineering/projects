@@ -7,6 +7,7 @@
       document.body.classList.add('football')
       this.findStickerPacks()
       this.groupContent()
+      this.addCredits()
 
       if (r.isMobile() && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         this.initPackStacks()
@@ -29,19 +30,38 @@
 
     groupContent() {
       this.packs.forEach(pack => {
-        const container = document.createElement('div')
+        const container = document.createElement('figure')
+        const wrapper = document.createElement('div')
         container.className = 'football__stickers'
+        wrapper.className = 'football__stickers-wrapper'
+
         pack.stickers[0].insertAdjacentElement('beforebegin', container)
+        container.appendChild(wrapper)
+
         pack.container = container
+        pack.wrapper = wrapper
 
         pack.stickers.forEach(sticker => {
- 
-          const stickerPlaceholder = document.createElement('div')
-          stickerPlaceholder.className = 'placeholder'
-          sticker.insertAdjacentElement('afterbegin', stickerPlaceholder)
-
-          pack.container.appendChild(sticker)
+          sticker.insertAdjacentHTML('afterbegin', '<div class="placeholder"></div>')
+          pack.wrapper.appendChild(sticker)
         })
+      })
+    },
+
+    addCredits() {
+      this.packs.forEach(pack => {
+        let credits = []
+        pack.stickers.forEach(sticker => {
+          const credit = sticker.querySelector('.figcaption__credit')
+          if (credit) {
+            credits.push(credit.innerHTML)
+          } else {
+            credits.push('No credit')
+          }
+        })
+        const groupCredit = `Photos credit: ${credits.join(', ')}`
+
+        pack.container.insertAdjacentHTML('beforeend', `<figcaption class="football__stickers-credit"><span class="figcaption__credit">${groupCredit}</span></figcaption>`)
       })
     },
 
@@ -54,7 +74,7 @@
           pack.numStacked = 0
           pack.animInstances = []
 
-          pack.container.classList.add('stack')
+          pack.wrapper.classList.add('stack')
 
           pack.stickers.forEach((sticker, index) => {
             const stickerMarginY = parseInt(window.getComputedStyle(sticker).getPropertyValue('margin-top'))
@@ -66,7 +86,7 @@
             this.createAnimateInstance(pack, sticker, index, spacing)
 
             if (index === pack.stickers.length - 1) {
-              pack.container.style.paddingBottom = `${spacing * 2}px`
+              pack.wrapper.style.paddingBottom = `${spacing * 2}px`
             }
           })
 
@@ -86,7 +106,7 @@
             })
           })
 
-          pack.packWatch.observe(pack.container)
+          pack.packWatch.observe(pack.wrapper)
         }
       })
     },
@@ -137,15 +157,15 @@
           pack.numStacked = 0
           pack.animInstances = []
 
-          pack.container.classList.remove('stack')
-          pack.container.style.paddingBottom = ''
+          pack.wrapper.classList.remove('stack')
+          pack.wrapper.style.paddingBottom = ''
 
           pack.stickers.forEach(sticker => {
             sticker.style.transform = ''
             sticker.classList.remove('sticky')
           })
 
-          pack.packWatch.unobserve(pack.container)
+          pack.packWatch.unobserve(pack.wrapper)
           window.removeEventListener('scroll', pack.scrollCB, {passive: true})
         }
       })

@@ -1,61 +1,70 @@
 @import "../../symlinked-styles/production/variables";
 
 .football {
-  &__stickers {
-    &.stack {
-      position: relative;
-      height: 100%;
-      margin-top: 20px;
-
-      .football__sticker {
-        position: sticky;
-        top: 20px;
-        margin-top: 10px;
-        transform-origin: center top;
-
-        &:not(:first-child) {
-          .placeholder {
-            display: none;
-          }
-        }
-
-        .mast-ahoy & {
-          top: calc(var(--header-height-2) + 20px);
-        }
-      }
-    }
+  &__stickers-wrapper.stack {
+    position: relative;
+    height: 100%;
+    margin-top: 20px;
 
     .football__sticker {
-      position: relative;
+      position: sticky;
+      top: 20px;
+      margin-top: 10px;
+      transform-origin: center top;
 
       .placeholder {
-        position: absolute;
-        top: 1%;
-        left: 2%;
-        width: 96%;
-        height: 93%;
-        display: inline-block;
-        background-color: var(--accent);
-        border: 1px solid var(--bright);
+        display: none;
       }
 
-      @for $i from 1 through 3 {
-        &:nth-last-child(#{$i}) {
-          .image__container {
-            $angle: calc(random(40) / 10 * if($i % 2 == 0, -1, 1));
-            transform: rotate(#{$angle}deg);
-          }
+      .mast-ahoy & {
+        top: calc(var(--header-height-2) + 20px);
+      }
+    }
+  }
+
+  &__sticker {
+    position: relative;
+
+    .placeholder {
+      position: absolute;
+      top: 1%;
+      left: 2%;
+      width: 96%;
+      height: 93%;
+      display: inline-block;
+      background-color: var(--accent);
+      border: 1px solid var(--bright);
+    }
+
+    figcaption {
+      display: none;
+    }
+
+    @for $i from 1 through 3 {
+      &:nth-last-child(#{$i}) {
+        .image__container {
+          $angle: calc(random(40) / 10 * if($i % 2 == 0, -1, 1));
+          transform: rotate(#{$angle}deg);
         }
       }
     }
+  }
 
-    @media (min-width: $tablet) {
-      display: flex;
-      max-width: 992px;
-      column-gap: 10px;
-    }
-    @media (max-width: $desktop) {
+  @media (min-width: $tablet) {
+    &__stickers {
+      max-width: $desktop;
       padding: 0 20px;
+
+      &-wrapper {
+        display: flex;
+        column-gap: 10px;
+      }
+    }
+  }
+
+  @media (min-width: $desktop) {
+    &__stickers {
+      padding: 0;
     }
   }
 }
