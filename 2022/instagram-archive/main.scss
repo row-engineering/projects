@@ -280,7 +280,7 @@
           padding: 40px 10vw;
 
           > .breakout-section__item {
-            width: 100vw;
+            width: calc(100vw - 40px);
             height: auto;
             max-width: none;
             flex-shrink: 0;
@@ -307,7 +307,7 @@
   
             &--image {
               position: relative;
-              margin: 0 7.5px;
+              margin: 0 10px;
   
               .breakout-section__image-handle {
                 font-family: $monospace;
@@ -329,7 +329,8 @@
                 position: absolute;
                 width: 100%;
   
-                &__credit {
+                &__credit,
+                &__credit a {
                   color: $pumice;
                 }
               }
@@ -368,6 +369,7 @@
           &:not(.breakout-section__item--text):not(.breakout-section__item--pullquote) {
             width: auto;
             height: calc(100vh - 80px);
+            margin: 0 7.5px;
 
             img {
               height: 100%;
