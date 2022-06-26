@@ -114,9 +114,9 @@ import config from './config'
             const handleHTML = `<span class="breakout-section__image-handle">@${instaHandle}</span>`
             item.insertAdjacentHTML('afterbegin', handleHTML)
           }
-          if (item.querySelector('.figcaption__caption')) {
-            this.prependTextBlock(item)
-          }
+          // if (item.querySelector('.figcaption__caption')) {
+          //   this.prependTextBlock(item)
+          // }
         }
       })
     },
@@ -124,6 +124,12 @@ import config from './config'
     addTypeClass(item) {
       if (item.classList.contains('image')) {
         item.classList.add('breakout-section__item--image')
+        if (item.clientHeight / item.clientWidth > 1.66) {
+          item.classList.add('breakout-section__item--image--tall')
+        }
+        if (item.querySelector('.figcaption__caption')) {
+          item.classList.add('breakout-section__item--image--caption')
+        }
       } else if (item.tagName.toLowerCase() === 'p') {
         item.classList.add('breakout-section__item--text')
       } else if (item.classList.contains('pullquote')) {
@@ -133,14 +139,14 @@ import config from './config'
       }
     },
 
-    prependTextBlock(item) {
-      const caption = item.querySelector('.figcaption__caption')
-      const p = document.createElement('p')
-      p.innerHTML = caption.innerHTML
-      p.className = 'breakout-section__item breakout-section__item--text'
-      item.insertAdjacentElement('beforebegin', p)
-      caption.parentElement.removeChild(caption)
-    },
+    // prependTextBlock(item) {
+    //   const caption = item.querySelector('.figcaption__caption')
+    //   const p = document.createElement('p')
+    //   p.innerHTML = caption.innerHTML
+    //   p.className = 'breakout-section__item breakout-section__item--text'
+    //   item.insertAdjacentElement('beforebegin', p)
+    //   caption.parentElement.removeChild(caption)
+    // },
 
     setSectionSizes() {
       this.sections.forEach(section => {

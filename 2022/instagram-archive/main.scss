@@ -284,11 +284,11 @@
             height: auto;
             max-width: none;
             flex-shrink: 0;
-  
+
             &:first-child {
               margin-left: 0;
             }
-  
+
             &:last-child {
               position: relative;
               margin-right: 0;
@@ -304,11 +304,12 @@
                 right: -10vw;
               }
             }
-  
+
             &--image {
               position: relative;
               margin: 0 10px;
-  
+              transform: translateY(-55px);
+
               .breakout-section__image-handle {
                 font-family: $monospace;
                 font-size: 1.4rem;
@@ -320,22 +321,23 @@
                 padding: 3px 8px;
                 z-index: 1;
               }
-  
+
               .image__container {
                 height: 100%;
               }
-  
+
               .figcaption {
                 position: absolute;
-                width: 100%;
-  
+                top: 100%;
+                max-width: none;
+
                 &__credit,
                 &__credit a {
                   color: $pumice;
                 }
               }
             }
-  
+
             &--text,
             &--pullquote {
               justify-self: center;
@@ -345,16 +347,16 @@
               max-width: 450px;
               margin: 0 10vw;
             }
-  
+
             &--text {
               font-size: 2.2rem;
             }
-  
+
             &--pullquote {
               background-color: transparent;
               border-top-color: white;
               border-bottom-color: white;
-  
+
               p {
                 color: white;
               }
@@ -364,12 +366,33 @@
 
       }
 
+      @media (orientation: portrait) {
+        &__wrapper > div > .breakout-section__item {
+          &--image--tall {
+            height: 100%;
+            width: auto;
+
+            &.breakout-section__item--image--caption {
+              height: calc(100% - 110px);
+            }
+
+            &:not(.breakout-section__item--image--caption) {
+              transform: translateY(0);
+            }
+            
+            img {
+              height: 100%;
+              width: auto;
+            }
+          }
+        }
+      }
+
       @media (orientation: landscape) {
         &__wrapper > div > .breakout-section__item {
-          &:not(.breakout-section__item--text):not(.breakout-section__item--pullquote) {
+          &--image {
             width: auto;
-            height: calc(100vh - 80px);
-            margin: 0 7.5px;
+            height: calc(100% - 80px);
 
             img {
               height: 100%;
@@ -384,7 +407,7 @@
           &--text {
             font-size: 2.4rem;
           }
-          
+
           &--pullquote p {
             font-size: 3rem;
           }
