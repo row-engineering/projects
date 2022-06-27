@@ -59,7 +59,7 @@
             credits.push('No credit')
           }
         })
-        const groupCredit = `Photos credit: ${credits.join(', ')}`
+        const groupCredit = `Photo credit: ${credits.join(', ')}`
 
         pack.container.insertAdjacentHTML('beforeend', `<figcaption class="football__stickers-credit"><span class="figcaption__credit">${groupCredit}</span></figcaption>`)
       })
