@@ -15,7 +15,7 @@ const config = {
 				order: 3
 			},
 			{
-				path: 'takweer.jpeg',
+				path: 'takweer-header.jpeg',
 				order: 5
 			},
 			{
