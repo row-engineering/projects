@@ -124,7 +124,7 @@ import config from './config'
     addTypeClass(item) {
       if (item.classList.contains('image')) {
         item.classList.add('breakout-section__item--image')
-        if (item.clientHeight / item.clientWidth > 1.66) {
+        if (item.clientHeight / item.clientWidth > 1.33) {
           item.classList.add('breakout-section__item--image--tall')
         }
         if (item.querySelector('.figcaption__caption')) {

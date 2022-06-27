@@ -270,7 +270,7 @@
         position: sticky;
         top: 0;
         height: 100vh;
-        overflow-x: hidden;
+        overflow: hidden;
 
         > div {
           color: white;
@@ -308,7 +308,6 @@
             &--image {
               position: relative;
               margin: 0 10px;
-              transform: translateY(-55px);
 
               .breakout-section__image-handle {
                 font-family: $monospace;
@@ -359,6 +358,7 @@
 
               p {
                 color: white;
+                font-size: 2.4rem;
               }
             }
           }
@@ -369,16 +369,8 @@
       @media (orientation: portrait) {
         &__wrapper > div > .breakout-section__item {
           &--image--tall {
-            height: 100%;
+            height: calc(100% - 140px);
             width: auto;
-
-            &.breakout-section__item--image--caption {
-              height: calc(100% - 110px);
-            }
-
-            &:not(.breakout-section__item--image--caption) {
-              transform: translateY(0);
-            }
             
             img {
               height: 100%;
@@ -392,7 +384,7 @@
         &__wrapper > div > .breakout-section__item {
           &--image {
             width: auto;
-            height: calc(100% - 80px);
+            height: calc(100% - 200px);
 
             img {
               height: 100%;
