@@ -7,27 +7,27 @@ const config = {
 				order: 3
 			},
 			{
-				path: 'uyghur-collective.jpeg',
+				path: '82029145_207969330224606_2574535149734230444_n.jpg',
 				order: 2
 			},
 			{
-				path: 'ko-archives.jpeg',
+				path: 'ko-archives-3.jpeg',
 				order: 3
 			},
 			{
-				path: 'uyghur-collective-2.jpeg',
+				path: 'takweer.jpeg',
 				order: 5
 			},
 			{
-				path: 'ko-archives-2.jpeg',
+				path: '101070779_199521347794007_5640769273575558954_n.jpg',
 				order: 6
 			},
 			{
-				path: 'ko-archives-3.jpeg',
+				path: '174609090_296917555147728_9145352521081000465_n.jpg',
 				order: 8
 			},
 			{
-				path: 'ko-archives-4.jpeg',
+				path: '154732610_1305186316534610_3364735496982027312_n.jpg',
 				order: 1
 			},
 			{
