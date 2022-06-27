@@ -12,8 +12,10 @@
       margin-top: 10px;
       transform-origin: center top;
 
-      .placeholder {
-        display: none;
+      &:not(:first-child) {
+        .placeholder {
+          display: none;
+        }
       }
 
       .mast-ahoy & {
@@ -22,9 +24,23 @@
     }
   }
 
-  &__sticker {
-    position: relative;
+  .football__sticker {
+    position: sticky;
+    top: 20px;
+    margin-top: 10px;
+    transform-origin: center top;
 
+    @for $i from 1 through 3 {
+      &:nth-last-child(#{$i}) {
+        .image__container {
+          $angle: calc(random(40) / 10 * if($i % 2 == 0, -1, 1));
+          transform: rotate(#{$angle}deg);
+        }
+      }
+    }
+  }
+
+  &__stickers-wrapper {
     .placeholder {
       position: absolute;
       top: 1%;
@@ -34,18 +50,23 @@
       display: inline-block;
       background-color: var(--accent);
       border: 1px solid var(--bright);
-    }
 
-    figcaption {
-      display: none;
-    }
+      &__text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        -webkit-transform: translate(-50%, -50%);
+        font-family: $monospace;
+        font-size: 1.2rem;
+        color: var(--bright);
+        line-height: 32px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
 
-    @for $i from 1 through 3 {
-      &:nth-last-child(#{$i}) {
-        .image__container {
-          $angle: calc(random(40) / 10 * if($i % 2 == 0, -1, 1));
-          transform: rotate(#{$angle}deg);
-        }
+      figcaption {
+        display: none;
       }
     }
   }
@@ -58,13 +79,161 @@
       &-wrapper {
         display: flex;
         column-gap: 10px;
+        max-width: 992px;
+        z-index: 15;
+        position: relative;
+      }
+
+      .football__sticker {
+        img {
+          opacity: 0;
+        }
+        &__animation {
+          &:before,
+          &:after {
+            content: "";
+            display: block;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: center/cover var(--background);
+          }
+
+          &:before {
+            background: center/cover var(--background);
+
+          }
+          &:after {
+            background: var(--bright);
+
+          }
+        }
+
+        &:nth-child(even) {
+          .football__sticker__animation.animate {
+            &:before {
+              animation: f 2s both;
+              @keyframes f {
+                from {
+                  clip-path: inset(0 80% 0 0);
+                }
+                50%,
+                to {
+                  clip-path: inset(0 0% 0 0);
+                }
+              }
+            }
+
+            &:after {
+              //filter: brightness(0.2);
+              transform: rotateY(180deg);
+              animation: i 2s both;
+              @keyframes i {
+                from {
+                  clip-path: inset(80% 0 0 0);
+                  transform-origin: 50% 100%;
+                }
+                50%,
+                to {
+                  clip-path: inset(0 0 100% 0);
+                }
+              }
+            }
+          }
+        }
+
+        &:nth-child(odd) {
+          .football__sticker__animation.animate {
+            &:before {
+              animation: q 3.4s both;
+              animation-delay: 0.3s;
+              @keyframes q {
+                from {
+                  clip-path: inset(0 100% 0 0);
+                }
+                50%,
+                to {
+                  clip-path: inset(0 0 0 0);
+                }
+              }
+            }
+
+            &:after {
+              transform: rotateY(180deg);
+              animation: g 4s both;
+
+              @keyframes g {
+                from {
+                  clip-path: inset(0 0 0 70%);
+                }
+                50%,
+                to {
+                  clip-path: inset(0 0 0 100%);
+                }
+              }
+            }
+          }
+        }
+
+        &__animation {
+          height: 97%;
+          width: 96%;
+          margin: 2%;
+          position: absolute;
+
+          &.animate {
+            &:nth-child(even) {
+              $time: random(1);
+
+              &:before,
+              &:after {
+                content: "";
+                display: block;
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                background: center/cover var(--background);
+              }
+
+              &:before {
+                animation: f #{$time}s both;
+                @keyframes f {
+                  from {
+                    clip-path: inset(80% 0 0 0);
+                  }
+                  50%,
+                  to {
+                    clip-path: inset(0 0 0 0);
+                  }
+                }
+              }
+
+              &:after {
+                filter: brightness(0.2);
+                transform: rotateY(-180deg);
+                animation: g #{$time}s both;
+                @keyframes g {
+                  from {
+                    clip-path: inset(0 0 0 80%);
+                    transform-origin: 20% 0;
+                  }
+                  50%,
+                  to {
+                    clip-path: inset(0 0 0 100%);
+                    transform-origin: 100% 0;
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     }
-  }
 
-  @media (min-width: $desktop) {
-    &__stickers {
-      padding: 0;
+    @media (min-width: $desktop) {
+      &__stickers {
+        padding: 0;
+      }
     }
   }
 }

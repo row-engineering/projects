@@ -13,6 +13,11 @@
         this.initPackStacks()
       }
 
+      if (!r.isMobile()) {
+        this.loadImagesToDiv()
+        this.cardObserver()
+      }
+
       window.addEventListener('debouncedresize', () => this.checkBreakpoint())
     },
 
@@ -42,7 +47,14 @@
         pack.wrapper = wrapper
 
         pack.stickers.forEach(sticker => {
-          sticker.insertAdjacentHTML('afterbegin', '<div class="placeholder"></div>')
+          let cardText = sticker.querySelector('figcaption span');
+          if (cardText) {
+            cardText = sticker.querySelector('figcaption span').textContent
+            sticker.querySelector('figcaption').remove()
+          } else {
+            cardText = ''
+          }
+          sticker.insertAdjacentHTML('afterbegin', `<div class="placeholder"><p class="placeholder__text">${cardText}</p></div>`)
           pack.wrapper.appendChild(sticker)
         })
       })
@@ -63,6 +75,73 @@
 
         pack.container.insertAdjacentHTML('beforeend', `<figcaption class="football__stickers-credit"><span class="figcaption__credit">${groupCredit}</span></figcaption>`)
       })
+    },
+
+    loadImagesToDiv() {
+      const imageContainer = document.querySelectorAll('.football__sticker .image__wrapper')
+
+      imageContainer.forEach(cardImage => {
+        const image = cardImage.querySelector('img')
+        const url = this.getImgSrcset(image)
+        const sticker = document.createElement('div')
+        sticker.className = 'football__sticker__animation'
+        sticker.style.setProperty('--background', `url(${url})`);
+        sticker.style.backgroundSize = 'cover'
+        sticker.style.backgroundRepeat = 'no-repeat'
+        sticker.style.backgroundPosition = 'center center'
+
+        image.insertAdjacentElement('beforebegin', sticker)
+
+        if (url) {
+          image.src = url
+        }
+      })
+
+    },
+
+    cardObserver() {
+      // TO DO: If/when this is formalized within the CMS, incorporate this within reading header logic
+      if (r.isDesktop()) {
+        const cards = document.querySelectorAll('.football__sticker__animation')
+        const setAnimateClass = function () {
+          cards.forEach(card => {
+            const cardInView = card.getBoundingClientRect().top <= window.innerHeight
+            if (cardInView) {
+              card.classList.add('animate')
+            }
+          })
+        }
+
+        window.addEventListener('throttledscroll', setAnimateClass)
+
+        if (cards) {
+          const self = this
+
+        }
+      }
+    },
+
+
+    getImgSrcset(image) {
+      const loaded = !!image.srcset
+      const srcset = loaded ? image.srcset : image.dataset.srcset
+
+      const imgUrl = srcset.match(/(\/[\w\d\/-]*)(-[\d]{0,4}x[\d]{1,4}[-\d]*)?\.(jpg|jpeg|png)\s[\d]+w/)
+
+      if (imgUrl) {
+        const path = imgUrl[1].substring(0, imgUrl[1].lastIndexOf('-'))
+        const ext = imgUrl[3]
+        if (screen.width > 980) {
+          return `${path}-1000x1341.${ext}`
+        } else if (screen.width >= 768) { // max width of cards is 992, subtract 20 and divide by 3 since there are 3 cards w a colgap of 20
+          return `${path}-640x640.${ext}`
+        } else if (screen.width > 320) {
+          return `${path}-1000x1341.${ext}`
+        } else {
+          return `${path}-640x640.${ext}`
+        }
+      }
+      return null;
     },
 
     initPackStacks() {
@@ -99,9 +178,9 @@
           pack.packWatch = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
               if (entry.isIntersecting) {
-                window.addEventListener('scroll', pack.scrollCB, {passive: true})
+                window.addEventListener('scroll', pack.scrollCB, { passive: true })
               } else {
-                window.removeEventListener('scroll', pack.scrollCB, {passive: true})
+                window.removeEventListener('scroll', pack.scrollCB, { passive: true })
               }
             })
           })
@@ -166,7 +245,7 @@
           })
 
           pack.packWatch.unobserve(pack.wrapper)
-          window.removeEventListener('scroll', pack.scrollCB, {passive: true})
+          window.removeEventListener('scroll', pack.scrollCB, { passive: true })
         }
       })
 
