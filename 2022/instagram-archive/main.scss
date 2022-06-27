@@ -369,9 +369,9 @@
       @media (orientation: portrait) {
         &__wrapper > div > .breakout-section__item {
           &--image--tall {
-            height: calc(100% - 140px);
+            height: 100%;
             width: auto;
-            
+
             img {
               height: 100%;
               width: auto;
@@ -384,7 +384,8 @@
         &__wrapper > div > .breakout-section__item {
           &--image {
             width: auto;
-            height: calc(100% - 200px);
+            height: 100%;
+            margin: 0 7.5px;
 
             img {
               height: 100%;
@@ -395,13 +396,17 @@
       }
 
       @media (min-width: $tablet) {
-        &__wrapper > div > .breakout-section__item {
-          &--text {
-            font-size: 2.4rem;
-          }
+        &__wrapper > div {
+          padding: 60px 10vw;
 
-          &--pullquote p {
-            font-size: 3rem;
+          > .breakout-section__item {
+            &--text {
+              font-size: 2.4rem;
+            }
+
+            &--pullquote p {
+              font-size: 3rem;
+            }
           }
         }
       }
