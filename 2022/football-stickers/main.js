@@ -50,7 +50,7 @@
           let cardText = sticker.querySelector('figcaption span');
           if (cardText) {
             cardText = sticker.querySelector('figcaption span').textContent
-            sticker.querySelector('figcaption').remove()
+            sticker.querySelector('figcaption').style.display = 'none';
           } else {
             cardText = ''
           }
