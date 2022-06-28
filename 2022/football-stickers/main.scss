@@ -125,7 +125,6 @@
             }
 
             &:after {
-              //filter: brightness(0.2);
               transform: rotateY(180deg);
               animation: i 2s both;
               @keyframes i {
@@ -145,8 +144,8 @@
         &:nth-child(odd) {
           .football__sticker__animation.animate {
             &:before {
-              animation: q 3.4s both;
-              animation-delay: 0.3s;
+              animation: q 2s both;
+              animation-delay: .24s;
               @keyframes q {
                 from {
                   clip-path: inset(0 100% 0 0);
@@ -160,7 +159,8 @@
 
             &:after {
               transform: rotateY(180deg);
-              animation: g 4s both;
+              animation: g 2.4s both;
+              animation-delay: .05s;
 
               @keyframes g {
                 from {
@@ -209,7 +209,6 @@
               }
 
               &:after {
-                filter: brightness(0.2);
                 transform: rotateY(-180deg);
                 animation: g #{$time}s both;
                 @keyframes g {
