@@ -2,12 +2,12 @@
 
 .page,
 body.dark-mode.page {
-	--bright: #D74E45;
-	--accent: #E3EEFF;
-	--body: #F3F7FF;
-	--dma: #E3EEFF;
-	--dmb: #D74E45;
-	--mast: #D74E45;
+	--bright: #d74e45;
+	--accent: #e3eeff;
+	--body: #f3f7ff;
+	--dma: #e3eeff;
+	--dmb: #d74e45;
+	--mast: #d74e45;
 	--white: white;
 	--black: black;
 
@@ -133,7 +133,6 @@ footer {
 		}
 
 		&--description {
-
 			.section_content {
 				max-width: 600px;
 
@@ -144,8 +143,7 @@ footer {
 		}
 
 		&--panelists {
-
-			background-color: #D74E45;
+			background-color: #d74e45;
 
 			a,
 			a:visited {
@@ -201,7 +199,6 @@ footer {
 		}
 
 		&--schedule {
-
 			padding: 0 5% 5%;
 
 			p {
@@ -273,7 +270,6 @@ footer {
 			justify-content: left;
 
 			&--intro {
-
 				.section_content {
 					margin-top: 4%;
 				}
@@ -295,7 +291,6 @@ footer {
 			}
 
 			&--schedule {
-
 				table {
 					margin-top: 10px;
 
@@ -322,7 +317,6 @@ footer {
 			&--schedule {
 				table {
 					tr {
-
 						td {
 							width: 32%;
 
@@ -365,4 +359,41 @@ footer {
 .footer {
 	z-index: 1;
 	position: relative;
+}
+
+@media (min-width: 1440px) {
+	.events-landing__bg {
+		width: 100vw;
+		margin-left: calc((50vw - 1440px / 2) * -1);
+	}
+}
+.events-landing__bg {
+	display: block;
+	position: absolute;
+	top: calc(var(--header-height-2) * -1);
+	left: 0;
+	height: 50%;
+	width: 100%;
+	z-index: -1;
+	right: 0;
+	/* stylelint-disable declaration-no-important */
+	max-width: 100vw !important;
+
+	svg {
+		width: 100%;
+		height: 100%;
+		fill: var(--accent, transparent);
+		transition: none;
+	}
+
+	&::after {
+		content: "";
+		display: block;
+		position: absolute;
+		height: 100%;
+		width: 100%;
+		top: 0;
+		left: 0;
+		background: linear-gradient(180deg, rgba(255, 255, 255, 0), var(--body));
+	}
 }
