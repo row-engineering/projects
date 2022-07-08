@@ -73,7 +73,29 @@ footer {
 
 			.section_content {
 				max-width: 600px;
-
+				h1 {
+					display: inline-block;
+				}
+				h4 {
+					display: inline-block;
+					background: var(--bright);
+					padding: 7px 6px 6px 5px;
+					color: white;
+					font-family: $monospace;
+					font-weight: 100;
+					letter-spacing: 1px;
+					font-size: 80%;
+					vertical-align: bottom;
+					margin-bottom: 11px;
+					margin-left: 15px;
+					span.dot {
+						font-size: 180%;
+						line-height: 1rem;
+					}
+					span {
+						vertical-align: middle;
+					}
+				}
 				h3 {
 					margin-top: 15px;
 					font-weight: 100;
@@ -91,6 +113,7 @@ footer {
 					}
 
 					img {
+						vertical-align: sub;
 						height: 20px;
 						width: 20px;
 						display: inline-block;
@@ -116,7 +139,6 @@ footer {
 							min-width: 200px;
 						}
 					}
-
 				}
 			}
 		}
@@ -124,9 +146,32 @@ footer {
 		&--description {
 			.section_content {
 				max-width: 600px;
-
+				span {
+					display: inline-block;
+					float: left;
+					font-size: 8rem;
+					line-height: 6.5rem;
+					font-weight: 700;
+					min-width: 8rem;
+					text-align: center;
+					margin: 4px 10px 0 0;
+					padding-top: 0.1em;
+					background: var(--bright);
+					color: var(--body);
+				}
 				p {
 					font-family: $gtsectra;
+				}
+				p:first-child {
+					font-family: Moderat, sans-serif;
+					line-height: 1.45;
+				}
+			}
+			@media (min-width: $tablet) {
+				span {
+					font-size: 9.2rem;
+					line-height: 7.2rem;
+					min-width: 8.8rem;
 				}
 			}
 		}
@@ -161,7 +206,7 @@ footer {
 					}
 
 					.speaker {
-						width: 24.5%;
+						width: 32%;
 						float: none;
 						display: inline-block;
 						vertical-align: top;
