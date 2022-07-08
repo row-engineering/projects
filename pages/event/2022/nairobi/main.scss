@@ -148,7 +148,6 @@ footer {
 				max-width: 600px;
 				span {
 					display: inline-block;
-					float: left;
 					font-size: 8rem;
 					line-height: 6.5rem;
 					font-weight: 700;
@@ -324,6 +323,14 @@ footer {
 			}
 		}
 
+		@media (min-width: $xlarge) {
+			&--schedule {
+				padding: 0 0 5%;
+				.section_content {
+					width: 980px;
+				}
+			}
+		}
 		@media (max-width: $fullwell) {
 			&--intro {
 				.section_content {
