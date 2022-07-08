@@ -80,17 +80,17 @@ footer {
 				h4 {
 					display: inline-block;
 					background: var(--bright);
-					padding: 7px 6px 6px 5px;
+					padding: 7px 7px 5px 5px;
 					color: white;
 					font-family: $monospace;
 					font-size: 120%;
 					font-weight: 100;
 					letter-spacing: 1px;
 					vertical-align: bottom;
-					margin-bottom: 11px;
+					margin-bottom: 8px;
 					margin-left: 15px;
 					span.dot {
-						font-size: 180%;
+						font-size: 150%;
 						line-height: 1rem;
 					}
 					span {
@@ -268,7 +268,13 @@ footer {
 			&--intro {
 				.section_content {
 					margin-top: 4%;
+					
+					h4 {
+						margin-bottom: 2px;
+					}
+	
 				}
+
 
 				br {
 					display: none;
