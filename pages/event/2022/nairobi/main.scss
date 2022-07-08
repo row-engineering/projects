@@ -79,8 +79,7 @@ footer {
 					font-weight: 100;
 				}
 
-				#time {
-					display: flex;
+				#logistics {
 					margin-top: 30px;
 					border: $default-border;
 					border-width: 1px 0;
@@ -100,7 +99,7 @@ footer {
 					}
 
 					p {
-						display: inline-block;
+						display: inline;
 						margin-bottom: 0;
 						padding-left: 12px;
 					}
@@ -118,9 +117,6 @@ footer {
 						}
 					}
 
-					div:last-child p {
-						border: none;
-					}
 				}
 			}
 		}
@@ -135,7 +131,7 @@ footer {
 			}
 		}
 
-		&--panelists {
+		&--speakers {
 			background-color: #d74e45;
 
 			a,
@@ -153,7 +149,7 @@ footer {
 			.section_content {
 				max-width: 980px;
 
-				#panelist_grid {
+				#speaker_grid {
 					display: block;
 					text-align: left;
 					color: var(--white, white);
@@ -164,7 +160,7 @@ footer {
 						padding-bottom: 50px;
 					}
 
-					.panelist {
+					.speaker {
 						width: 24.5%;
 						float: none;
 						display: inline-block;
@@ -177,7 +173,7 @@ footer {
 							margin-bottom: 5px;
 						}
 
-						p:nth-last-child(-n + 2) {
+						p:nth-last-child(-n + 3) {
 							font-size: 80%;
 							margin: 0;
 						}
@@ -199,60 +195,21 @@ footer {
 				margin: 0;
 			}
 
-			.calendar-links {
-				margin: 10px 0;
-				display: flex;
-
-				a {
-					border-bottom: none;
-				}
-
-				button {
-					border: $default-border;
-					border-radius: 5px;
-					display: inline-block;
-					padding: 2px 10px 0px;
-					margin-right: 10px;
-					cursor: pointer;
-					background: var(--bright);
-					color: white;
-
-					&:hover {
-						background: none;
-						color: var(--bright);
-					}
-
-					p {
-						font-family: $monospace;
-						font-size: 1rem;
-						line-height: 26px;
-						text-transform: uppercase;
-						letter-spacing: 1px;
-					}
-				}
-			}
-
 			table {
 				border-collapse: collapse;
 				margin-top: 50px;
 
 				tr {
-					//border-bottom: 1px solid $basalt;
+					border-bottom: 1px solid $basalt;
 
 					td {
-						padding-top: 30px;
-						padding-bottom: 10px;
+						padding: 10px 0;
 						vertical-align: top;
 						width: 33%;
 						padding-right: 2%;
 
 						&:nth-child(3) {
 							padding-right: 0;
-						}
-
-						> p:first-child {
-							font-weight: bold;
-							font-size: 110%;
 						}
 					}
 				}
@@ -272,10 +229,10 @@ footer {
 				}
 			}
 
-			&--panelists {
+			&--speakers {
 				.section_content {
-					#panelist_grid {
-						.panelist {
+					#speaker_grid {
+						.speaker {
 							width: 100%;
 							padding-left: 0;
 						}
