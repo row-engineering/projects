@@ -61,6 +61,7 @@ footer {
 		h3 {
 			font-family: $moderat;
 			color: $basalt;
+			font-size: 2.5rem;
 		}
 
 		.section_content {
@@ -82,9 +83,9 @@ footer {
 					padding: 7px 6px 6px 5px;
 					color: white;
 					font-family: $monospace;
+					font-size: 120%;
 					font-weight: 100;
 					letter-spacing: 1px;
-					font-size: 80%;
 					vertical-align: bottom;
 					margin-bottom: 11px;
 					margin-left: 15px;
@@ -323,7 +324,6 @@ footer {
 				}
 			}
 		}
-
 
 		@media (max-width: $fullwell) {
 			&--intro {
