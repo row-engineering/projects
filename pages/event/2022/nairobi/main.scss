@@ -11,7 +11,6 @@ body.dark-mode.page {
 	--white: white;
 	--black: black;
 
-	position: absolute;
 	width: 100vw;
 
 	header.masthead {
@@ -121,12 +120,6 @@ footer {
 
 					div:last-child p {
 						border: none;
-					}
-				}
-
-				.redirect-to-schedule {
-					p {
-						text-align: center;
 					}
 				}
 			}
