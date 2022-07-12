@@ -123,6 +123,7 @@ footer {
 						margin-bottom: 0;
 						padding-left: 35px;
 						margin-top: -2.7rem;
+						display: block;
 					}
 
 					span {
@@ -261,6 +262,7 @@ footer {
 
 		@media (max-width: $tablet) {
 			justify-content: left;
+			display: block;
 
 			&--intro {
 				.section_content {
