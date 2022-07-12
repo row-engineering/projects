@@ -109,10 +109,6 @@ footer {
 					padding: 10px 15px;
 					margin-bottom: 15px;
 
-					p {
-						min-width: 345px;
-					}
-
 					img {
 						vertical-align: sub;
 						height: 20px;
@@ -123,9 +119,10 @@ footer {
 					}
 
 					p {
-						display: inline;
+						min-width: 345px;
 						margin-bottom: 0;
-						padding-left: 12px;
+						padding-left: 35px;
+						margin-top: -2.7rem;
 					}
 
 					span {
