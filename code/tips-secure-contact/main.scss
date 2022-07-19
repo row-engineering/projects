@@ -1,0 +1,66 @@
+@import "../../symlinked-styles/production/variables";
+
+.about-page-child {
+	.contact__container {
+		padding: 23px;
+		background: var(--accent);
+		border-radius: 10px;
+		max-width: 613px;
+
+		h2 {
+			margin-top: 0;
+		}
+
+		hr {
+			background: var(--bright);
+		}
+
+		p {
+			font-family: $gtsectra;
+		}
+
+		.links__container {
+			p {
+				font-family: $monospace;
+				text-transform: uppercase;
+				font-size: 1.2rem;
+				display: inline-block;
+				width: auto;
+				color: var(--bright);
+				margin-right: 50px;
+
+				a {
+					overflow: hidden;
+					color: var(--bright);
+					text-decoration: none;
+					border-bottom: none;
+
+					&:hover {
+						border-bottom: 1px solid var(--bright);
+					}
+				}
+			}
+
+			svg {
+				margin-left: 5px;
+				width: 12px;
+				height: 12px;
+
+				path:nth-child(1) {
+					stroke: var(--bright);
+				}
+
+				path:nth-child(2) {
+					fill: var(--bright);
+				}
+			}
+		}
+	}
+
+	@media (min-width: 768px) {
+		.contact__container {
+			max-width: 680px;
+			margin: 0 0 20px;
+		}
+	}
+}
