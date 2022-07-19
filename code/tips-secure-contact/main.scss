@@ -6,6 +6,8 @@
 		background: var(--accent);
 		border-radius: 10px;
 		max-width: 613px;
+		padding-bottom: 5px;
+		margin-bottom: 30px;
 
 		h2 {
 			margin-top: 0;
@@ -27,8 +29,8 @@
 				display: inline-block;
 				width: auto;
 				color: var(--bright);
+				margin: 0 0 20px;
 				margin-right: 50px;
-
 				a {
 					overflow: hidden;
 					color: var(--bright);
@@ -60,7 +62,7 @@
 	@media (min-width: 768px) {
 		.contact__container {
 			max-width: 680px;
-			margin: 0 0 20px;
+			margin: 0 0 30px;
 		}
 	}
 }
