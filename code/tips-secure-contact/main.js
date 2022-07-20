@@ -6,12 +6,17 @@
 
 		groupContent() {
 			const pageContent = document.querySelector('.page-content')
-			let postContent = [...document.querySelectorAll('.page-content h2, .page-content p, .page-content hr')]
+			let postContent = [...document.querySelectorAll('.page-content h3, .page-content p, .page-content hr')]
 			let i = 1;
 			let contactContainer;
 
+			// loop until you reach the first h3 tag
+			while (i < postContent.length && postContent[i].tagName !== 'H3') {
+				i++
+			}
+
 			while (i < postContent.length) {
-				if (postContent[i].tagName === 'H2') {
+				if (postContent[i].tagName === 'H3') {
 					if (contactContainer) {
 						pageContent.appendChild(contactContainer)
 					}
@@ -24,7 +29,7 @@
 					i++
 					let linksContainer = document.createElement('div')
 					linksContainer.className = 'links__container'
-					while (postContent[i] && postContent[i].tagName !== 'H2') {
+					while (postContent[i] && postContent[i].tagName !== 'H3') {
 						linksContainer.appendChild(postContent[i])
 						var svgWrapper = document.createElement('div');
 						svgWrapper.innerHTML = `<svg viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -49,5 +54,6 @@
 			}
 		}
 	}
+	
 	SecureContact.init()
 }())
