@@ -1,6 +1,11 @@
 @import "../../symlinked-styles/production/variables";
 
 .about-page-child {
+	
+	.post-thumbnail {
+		display: none;
+	}
+
 	.contact__container {
 		padding: 23px;
 		background: var(--accent);
