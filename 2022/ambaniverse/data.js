@@ -11,10 +11,10 @@ const scenes = [
       desktop: '/wp-content/projects/2022/ambaniverse/assets/phone-screen.jpeg',
     },
     items: {
-      'jiophone-next': [13, 53, 3],
-      'milkbasket': [29, 30, 3],
-      'embibe': [56, 24, 3],
-      'just-dial': [81, 9, 3]
+      'jiophone-next': [13, 53, 5],
+      'milkbasket': [29, 30, 5],
+      'embibe': [56, 24, 5],
+      'just-dial': [81, 9, 5]
     }
   },
   {
@@ -24,11 +24,11 @@ const scenes = [
     },
     items: {
       'relwood': [13, 53, 3],
-      'pottery-barn': [29, 30, 3],
+      'pottery-barn': [29, 30, 4],
       'samvaad': [56, 24, 2],
       'aarambh': [81, 9, 5],
       'relflex-stylamer-sbr': [43, 79, 5],
-      'snactac': [18, 79, 3],
+      'snactac': [18, 79, 4],
     }
   },
   {
@@ -39,8 +39,8 @@ const scenes = [
     items: {
       'calcident': [13, 53, 4],
       'petals': [29, 30, 3],
-      'yeah': [56, 24, 2],
-      'relene': [81, 9, 2],
+      'yeah': [56, 24, 4],
+      'relene': [81, 9, 5],
       'repol': [43, 79, 2],
       'good-life': [18, 79, 5],
     }
