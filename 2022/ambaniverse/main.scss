@@ -108,7 +108,7 @@
     }
 
     &__frame {
-      margin-bottom: 100px;
+      margin-bottom: 0;
 
       li {
         margin-bottom: 20px;
@@ -126,6 +126,10 @@
           color: var(--bright);
         }
       }
+    }
+
+    &--list {
+      padding-bottom: 0;
     }
 
     &:not(:last-child)::after {
@@ -184,8 +188,12 @@
     &__images {
       &-wrapper {
         transform: translateY(calc(var(--idx, 0) * 125vw * -1));
-        transition: transform 1s ease;
+        transition: transform 500ms ease;
       }
+    }
+
+    &__text-scene__frame {
+      padding-bottom: 70px;
     }
   }
 
@@ -258,6 +266,10 @@
 
       &-scene {
         min-height: 100vh;
+
+        &__frame {
+          padding-bottom: 100px;
+        }
       }
     }
   }
