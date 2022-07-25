@@ -1,0 +1,194 @@
+import scenes from './data'
+
+(function() {
+  const Ambaniverse = {
+    init() {
+      this.container = document.getElementById('blue-sky')
+      this.postContent = document.querySelector('.post-content')
+
+      if (this.container && this.postContent) {
+        document.body.classList.add('ambaniverse')
+
+        this.windowHeight = window.innerHeight
+
+        this.insertHTMLFramework()
+
+        this.imagesContainer = this.mainContent.querySelector('.ambaniverse__images-wrapper')
+        this.textContainer = this.mainContent.querySelector('.ambaniverse__text')
+
+        this.findScenes()
+        this.completeScenes()
+
+        this.images = this.container.querySelectorAll('.ambaniverse__images-image')
+        this.scenes = this.container.querySelectorAll('.ambaniverse__text-scene')
+        this.frames = Array.from(this.scenes).map(scene => scene.querySelectorAll('.ambaniverse__text-scene__frame'))
+
+        this.initLazyLoad()
+        this.addEventListeners()
+      }
+    },
+
+    insertHTMLFramework() {
+      this.mainContent = document.createElement('div')
+      this.mainContent.className = 'ambaniverse__content'
+      this.container.appendChild(this.mainContent)
+
+      this.mainContent.innerHTML = `
+        <div class="ambaniverse__images">
+          <div class="ambaniverse__images-container">
+            <div class="ambaniverse__images-wrapper"></div>
+          </div>
+        </div>
+        <div class="ambaniverse__text"></div>
+      `
+    },
+
+    findScenes() {
+      // create initial container
+      let div = document.createElement('div')
+      div.className = 'ambaniverse__text-scene'
+
+      let el = this.postContent.firstElementChild
+      while (el) {
+        // save the next sibling before we move the element into its new container
+        const nextEl = el.nextElementSibling
+
+        // chapter break = new scene delimiter
+        if (el.tagName.toLowerCase() !== 'hr' && !el.classList.contains('chapter_break')) {
+          div.appendChild(el)
+        } else {
+          this.textContainer.appendChild(div)
+          div = document.createElement('div')
+          div.className = 'ambaniverse__text-scene'
+        }
+
+        el = nextEl
+      }
+
+      this.textContainer.appendChild(div)
+    },
+
+    completeScenes() {
+      Array.from(this.textContainer.children).forEach((child, idx) => {
+        if (idx === 0) {
+          this.handleIntroScene(child)
+        } else if (idx === this.textContainer.childElementCount - 1) {
+          // if outro slide, add share tools
+        } else {
+          this.handleListScene(child, idx)
+        }
+
+        if (scenes[idx]) {
+          const imgHTML = this.getImgHTML(scenes[idx].img.mobile, scenes[idx].img.desktop)
+          this.imagesContainer.insertAdjacentHTML('beforeend', imgHTML)
+        }
+      })
+    },
+
+    handleIntroScene(el) {
+      // if intro slide, get the head & subhead
+      const postSubheader = document.querySelector('.post-subheader')
+      if (postSubheader) {
+        el.prepend(postSubheader)
+      }
+      const postHeader = document.querySelector('.post-header')
+      if (postHeader) {
+        el.prepend(postHeader)
+      }
+    },
+
+    handleListScene(el, sceneIdx) {
+      const frames = el.querySelectorAll('ul')
+
+      frames.forEach(frame => {
+        const items = frame.querySelectorAll('li')
+        items.forEach((item, itemIdx) => {
+          const parts = item.innerText.split(/ [-|–|—] /)
+          const company = parts[0]
+          const desc = parts[1]
+          item.innerHTML = `<span class="company">${company}</span><span class="desc">${desc}</span>`
+
+          if (itemIdx === 0) {
+            const key = company.replace(/[^\w\s]/g, '').replace(' ', '-').toLowerCase()
+            if (scenes[sceneIdx].items[key]) {
+              frame.classList.add('ambaniverse__text-scene__frame')
+              frame.dataset.clipX = scenes[sceneIdx].items[key][0]
+              frame.dataset.clipY = scenes[sceneIdx].items[key][1]
+              frame.dataset.clipR = scenes[sceneIdx].items[key][2]
+            } else {
+              frame.parentElement.removeChild(frame)
+            }
+          }
+        })
+      })
+    },
+
+    getImgHTML(mobileSrc, desktopSrc) {
+      return `
+        <div class="ambaniverse__images-image image unloaded">
+          <div class="image__container">
+            <div class="image__wrapper">
+              <img data-src="${mobileSrc}" data-srcset="${mobileSrc} 1000w, ${desktopSrc} 2000w" sizes="(orientation: landscape) 80vh, 100vw">
+            </div>
+            <div class="image__overlay">
+              <img data-src="${mobileSrc}" data-srcset="${mobileSrc} 1000w, ${desktopSrc} 2000w" sizes="(orientation: landscape) 80vh, 100vw">
+            </div>
+          </div>
+        </div>
+      `
+    },
+
+    initLazyLoad() {
+      if (window.LazyLoad) {
+        LazyLoad.observe(this.mainContent)
+      } else {
+        const interval = setInterval(() => {
+          if (window.LazyLoad) {
+            LazyLoad.observe(this.mainContent)
+            clearInterval(interval)
+          }
+        }, 300)
+      }
+    },
+
+    addEventListeners() {
+      window.addEventListener('scroll', () => this.setScrollState())
+      window.addEventListener('debouncedresize', () => this.windowHeight = window.innerHeight)
+    },
+
+    setScrollState() {
+      const rect = this.mainContent.getBoundingClientRect()
+      if (rect.top <= 0) {
+        this.mainContent.classList.add('fixed')
+
+        this.scenes.forEach((scene, idx) => {
+          const rect2 = scene.getBoundingClientRect()
+          if (rect2.top <= (this.windowHeight * .5) && rect2.bottom > 0) {
+            this.imagesContainer.setAttribute('style', `--idx: ${idx}`)
+            this.images[idx].classList.add('active')
+            
+            let foundActive = false
+            for (let i = 0, l = this.frames[idx].length; i < l; i++) {
+              const frame = this.frames[idx][i]
+              const rect3 = frame.getBoundingClientRect()
+              if (!foundActive && rect3.top <= (this.windowHeight * .5) && rect3.bottom > 0) {
+                foundActive = true
+                frame.classList.add('active')
+                this.images[idx].setAttribute('style', `--clip-x: ${frame.dataset.clipX}%; --clip-y: ${frame.dataset.clipY}%; --clip-r: ${frame.dataset.clipR}`)
+              } else {
+                frame.classList.remove('active')
+              }
+            }
+          } else {
+            scene.classList.remove('active')
+            this.images[idx].classList.remove('active')
+          }
+        })
+      } else {
+        this.mainContent.classList.remove('fixed')
+      }
+    }
+  }
+
+  Ambaniverse.init()
+}())
