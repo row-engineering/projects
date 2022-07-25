@@ -24,6 +24,7 @@ import scenes from './data'
         this.frames = Array.from(this.scenes).map(scene => scene.querySelectorAll('.ambaniverse__text-scene__frame'))
 
         this.initLazyLoad()
+        this.setScrollState()
         this.addEventListeners()
       }
     },
@@ -166,7 +167,7 @@ import scenes from './data'
           if (rect2.top <= (this.windowHeight * .5) && rect2.bottom > 0) {
             this.imagesContainer.setAttribute('style', `--idx: ${idx}`)
             this.images[idx].classList.add('active')
-            
+
             let foundActive = false
             for (let i = 0, l = this.frames[idx].length; i < l; i++) {
               const frame = this.frames[idx][i]
