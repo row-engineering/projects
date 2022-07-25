@@ -10,6 +10,7 @@ import scenes from './data'
         document.body.classList.add('ambaniverse')
 
         this.windowHeight = window.innerHeight
+        this.activeThreshold = innerWidth >= innerHeight ? .5 : .9
 
         this.insertHTMLFramework()
 
@@ -24,6 +25,7 @@ import scenes from './data'
         this.frames = Array.from(this.scenes).map(scene => scene.querySelectorAll('.ambaniverse__text-scene__frame'))
 
         this.initLazyLoad()
+        this.setScrollState()
         this.addEventListeners()
       }
     },
@@ -86,7 +88,6 @@ import scenes from './data'
     },
 
     handleIntroScene(el) {
-      // if intro slide, get the head & subhead
       const postSubheader = document.querySelector('.post-subheader')
       if (postSubheader) {
         el.prepend(postSubheader)
@@ -95,6 +96,8 @@ import scenes from './data'
       if (postHeader) {
         el.prepend(postHeader)
       }
+
+      el.classList.add('ambaniverse__text-scene--intro')
     },
 
     handleListScene(el, sceneIdx) {
@@ -121,6 +124,8 @@ import scenes from './data'
           }
         })
       })
+
+      el.classList.add('ambaniverse__text-scene--list')
     },
 
     getImgHTML(mobileSrc, desktopSrc) {
@@ -153,7 +158,7 @@ import scenes from './data'
 
     addEventListeners() {
       window.addEventListener('scroll', () => this.setScrollState())
-      window.addEventListener('debouncedresize', () => this.windowHeight = window.innerHeight)
+      window.addEventListener('debouncedresize', () => this.handleResize())
     },
 
     setScrollState() {
@@ -163,15 +168,15 @@ import scenes from './data'
 
         this.scenes.forEach((scene, idx) => {
           const rect2 = scene.getBoundingClientRect()
-          if (rect2.top <= (this.windowHeight * .5) && rect2.bottom > 0) {
+          if (rect2.top <= (this.windowHeight * this.activeThreshold) && rect2.bottom > 0) {
             this.imagesContainer.setAttribute('style', `--idx: ${idx}`)
             this.images[idx].classList.add('active')
-            
+
             let foundActive = false
             for (let i = 0, l = this.frames[idx].length; i < l; i++) {
               const frame = this.frames[idx][i]
               const rect3 = frame.getBoundingClientRect()
-              if (!foundActive && rect3.top <= (this.windowHeight * .5) && rect3.bottom > 0) {
+              if (!foundActive && rect3.top <= (this.windowHeight * this.activeThreshold) && rect3.bottom > (this.windowHeight * this.activeThreshold)) {
                 foundActive = true
                 frame.classList.add('active')
                 this.images[idx].setAttribute('style', `--clip-x: ${frame.dataset.clipX}%; --clip-y: ${frame.dataset.clipY}%; --clip-r: ${frame.dataset.clipR}`)
@@ -187,6 +192,11 @@ import scenes from './data'
       } else {
         this.mainContent.classList.remove('fixed')
       }
+    },
+
+    handleResize() {
+      this.windowHeight = window.innerHeight
+      this.activeThreshold = innerWidth >= innerHeight ? .5 : .9
     }
   }
 
