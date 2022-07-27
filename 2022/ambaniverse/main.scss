@@ -249,6 +249,7 @@
     .masthead,
     &__text {
       width: calc(100vw - 80vh);
+      max-width: 600px;
     }
 
     .masthead {
@@ -288,13 +289,27 @@
     &__content {
       display: flex;
       align-items: flex-end;
+      max-width: calc(80vh + 600px);
+      margin-left: auto;
     }
 
-    &__images,
-    &__images .image__wrapper,
-    &__images .image__overlay {
-      width: 80vh;
-      height: 100vh;
+    &__images {
+      &::before {
+        content: '';
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: calc(100vw - 80vh - 600px);
+        height: 100vh;
+        background: var(--white, white);  // TO DO: set to image background color
+      }
+
+      .image__wrapper,
+      .image__overlay {
+        width: 80vh;
+        height: 100vh;
+      }
     }
 
     &__images-wrapper {
@@ -322,22 +337,6 @@
           padding-bottom: 120px;
         }
       }
-    }
-  }
-
-  @media (orientation: landscape) and (min-width: 1000px) {
-    &__content {
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    .masthead,
-    &__text {
-      width: calc(1000px - 80vh);
-    }
-
-    .masthead {
-      margin-right: calc((100vw - 1000px) / 2);
     }
   }
 }
