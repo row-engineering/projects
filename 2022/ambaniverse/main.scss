@@ -111,7 +111,32 @@
       margin-bottom: 0;
 
       li {
-        margin-bottom: 20px;
+        position: relative;
+        padding-left: 20px;
+
+        &::before,
+        &::after {
+          content: '';
+          display: block;
+          position: absolute;
+        }
+
+        &::before {
+          width: 10px;
+          height: 10px;
+          top: 11px;
+          left: 0;
+          background: var(--bright);
+          border-radius: 50%;
+        }
+
+        &::after {
+          width: 1px;
+          height: calc(100% - 30px);
+          top: 31px;
+          left: 4px;
+          background: black;
+        }
       }
 
       .company {
@@ -121,7 +146,16 @@
         font-weight: bold;
       }
 
+      &:last-child li:last-child::after {
+        content: none;
+      }
+
       &.active {
+        li::before,
+        li:not(:last-child)::after {
+          background-color: var(--bright);
+        }
+
         .company {
           color: var(--bright);
         }
@@ -192,8 +226,8 @@
       }
     }
 
-    &__text-scene__frame {
-      padding-bottom: 70px;
+    &__text-scene__frame li {
+      padding-bottom: 90px;
     }
   }
 
@@ -267,8 +301,8 @@
       &-scene {
         min-height: 100vh;
 
-        &__frame {
-          padding-bottom: 100px;
+        &__frame li {
+          padding-bottom: 120px;
         }
       }
     }
