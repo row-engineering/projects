@@ -81,7 +81,7 @@ import scenes from './data'
         }
 
         if (scenes[idx]) {
-          const imgHTML = this.getImgHTML(scenes[idx].img.mobile, scenes[idx].img.desktop)
+          const imgHTML = this.getImgHTML(idx)
           this.imagesContainer.insertAdjacentHTML('beforeend', imgHTML)
         }
       })
@@ -112,7 +112,7 @@ import scenes from './data'
           item.innerHTML = `<span class="company">${company}</span><span class="desc">${desc}</span>`
 
           if (itemIdx === 0) {
-            const key = company.replace(/[^\w\s]/g, '').replace(' ', '-').toLowerCase()
+            const key = company.replaceAll(/[^\w\s]/g, '').replaceAll(' ', '-').toLowerCase()
             if (scenes[sceneIdx].items[key]) {
               frame.classList.add('ambaniverse__text-scene__frame')
               frame.dataset.clipX = scenes[sceneIdx].items[key][0]
@@ -128,9 +128,13 @@ import scenes from './data'
       el.classList.add('ambaniverse__text-scene--list')
     },
 
-    getImgHTML(mobileSrc, desktopSrc) {
+    getImgHTML(idx) {
+      const slideType = idx === 0 ? 'intro' : (idx === this.textContainer.childElementCount - 1 ? 'outro' : 'list')
+      const mobileSrc = scenes[idx].img.mobile
+      const desktopSrc = scenes[idx].img.desktop
+
       return `
-        <div class="ambaniverse__images-image image unloaded">
+        <div class="ambaniverse__images-image ambaniverse__images-image--${slideType} image unloaded">
           <div class="image__container">
             <div class="image__wrapper">
               <img data-src="${mobileSrc}" data-srcset="${mobileSrc} 1000w, ${desktopSrc} 2000w" sizes="(orientation: landscape) 80vh, 100vw">
