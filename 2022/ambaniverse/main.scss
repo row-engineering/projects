@@ -258,6 +258,7 @@
 
     .masthead {
       margin-left: auto;
+      margin-right: calc((100vw - $maxwidth) / 2);
 
       &-content {
         align-items: flex-start;
@@ -364,6 +365,12 @@
     }
   }
 
+  @media (orientation: landscape) and (min-width: $maxwidth) {
+    &__images {
+      right: calc((100vw - $maxwidth) / 2 + 600px);
+    }
+  }
+
   @media (orientation: portrait) and (min-width: 600px),
          (orientation: landscape) and (min-height: 600px) {
     &__images-image--list.active {
@@ -375,6 +382,38 @@
 
         img {
           clip-path: circle(calc(var(--clip-r) * 10px) at var(--clip-x) var(--clip-y));
+        }
+      }
+    }
+  }
+
+  @media (orientation: portrait) and (min-width: 1000px),
+         (orientation: landscape) and (min-height: 1000px) {
+    &__images-image--list.active {
+      .image__overlay {
+        &::before,
+        &::after {
+          transform: scale(1.5);
+        }
+
+        img {
+          clip-path: circle(calc(var(--clip-r) * 15px) at var(--clip-x) var(--clip-y));
+        }
+      }
+    }
+  }
+
+  @media (orientation: portrait) and (min-width: 1400px),
+         (orientation: landscape) and (min-height: 1400px) {
+    &__images-image--list.active {
+      .image__overlay {
+        &::before,
+        &::after {
+          transform: scale(2);
+        }
+
+        img {
+          clip-path: circle(calc(var(--clip-r) * 20px) at var(--clip-x) var(--clip-y));
         }
       }
     }
