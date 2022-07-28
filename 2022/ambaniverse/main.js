@@ -174,7 +174,6 @@ import scenes from './data'
           const rect2 = scene.getBoundingClientRect()
           if (rect2.top <= (this.windowHeight * this.activeThreshold) && rect2.bottom > 0) {
             this.imagesContainer.setAttribute('style', `--idx: ${idx}`)
-            this.images[idx].classList.add('active')
 
             let foundActive = false
             for (let i = 0, l = this.frames[idx].length; i < l; i++) {
@@ -183,6 +182,7 @@ import scenes from './data'
               if (!foundActive && rect3.top <= (this.windowHeight * this.activeThreshold) && rect3.bottom > (this.windowHeight * this.activeThreshold)) {
                 foundActive = true
                 frame.classList.add('active')
+                this.images[idx].classList.add('active')
                 this.images[idx].setAttribute('style', `--clip-x: ${frame.dataset.clipX}%; --clip-y: ${frame.dataset.clipY}%; --clip-r: ${frame.dataset.clipR}`)
               } else {
                 frame.classList.remove('active')
