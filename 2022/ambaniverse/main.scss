@@ -202,10 +202,26 @@
           color: var(--bright);
         }
       }
+
+      &.visited {
+        li::after {
+          background-color: var(--bright);
+        }
+      }
     }
 
     &--list {
       padding-bottom: 0;
+    }
+
+    &--outro {
+      .endmark__background {
+        display: none;
+      }
+
+      .post-footer {
+        margin-top: 60px;
+      }
     }
 
     // border between scenes
@@ -220,31 +236,7 @@
     }
   }
 
-  .endmark {
-    white-space: nowrap;
-
-    &__background {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      width: 24px;
-      height: 24px;
-      background-color: var(--bright);
-      margin-left: 10px;
-      position: relative;
-      top: 2px;
-
-      svg {
-        fill: var(--white, white);
-        stroke: var(--white, white);
-        width: 18px;
-        height: 18px;
-      }
-    }
-  }
-
-  .footer-recirc,
-  .footer {
+  .footer-recirc {
     display: none;
   }
 
@@ -329,6 +321,15 @@
       align-items: flex-end;
       max-width: calc(80vh + 600px);
       margin-left: auto;
+
+      &:not(.fixed) {
+        .ambaniverse__images {
+          height: 100vh;
+          margin-bottom: 0;
+          align-self: flex-end;
+          overflow-y: hidden;
+        }
+      }
     }
 
     &__images {
@@ -371,6 +372,12 @@
 
         &:not(.ambaniverse__text-scene--list) {
           padding-bottom: 120px;
+        }
+
+        &--outro {
+          .post-footer {
+            margin-top: 100px;
+          }
         }
       }
     }
