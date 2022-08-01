@@ -218,7 +218,7 @@
       .endmark__background {
         display: none;
       }
-      
+
       .post-footer {
         margin-top: 60px;
       }
@@ -236,8 +236,7 @@
     }
   }
 
-  .footer-recirc,
-  .footer {
+  .footer-recirc {
     display: none;
   }
 
@@ -322,6 +321,15 @@
       align-items: flex-end;
       max-width: calc(80vh + 600px);
       margin-left: auto;
+
+      &:not(.fixed) {
+        .ambaniverse__images {
+          height: 100vh;
+          margin-bottom: 0;
+          align-self: flex-end;
+          overflow-y: hidden;
+        }
+      }
     }
 
     &__images {

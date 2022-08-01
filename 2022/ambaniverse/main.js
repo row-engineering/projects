@@ -5,6 +5,7 @@ import scenes from './data'
     init() {
       this.container = document.getElementById('blue-sky')
       this.postContent = document.querySelector('.post-content')
+      this.siteFooter = document.querySelector('.footer')
 
       if (this.container && this.postContent) {
         document.body.classList.add('ambaniverse')
@@ -176,39 +177,53 @@ import scenes from './data'
     },
 
     setScrollState() {
-      const rect = this.mainContent.getBoundingClientRect()
-      if (rect.top <= 0) {
-        this.mainContent.classList.add('fixed')
-
-        this.scenes.forEach((scene, idx) => {
-          const rect2 = scene.getBoundingClientRect()
-          if (rect2.top <= (this.windowHeight * this.activeThreshold) && rect2.bottom > 0) {
-            this.imagesContainer.setAttribute('style', `--idx: ${idx}`)
-
-            let foundActive = false
-            for (let i = 0, l = this.frames[idx].length; i < l; i++) {
-              const frame = this.frames[idx][i]
-              const rect3 = frame.getBoundingClientRect()
-              if (!foundActive && rect3.top <= (this.windowHeight * this.activeThreshold) && rect3.bottom > (this.windowHeight * this.activeThreshold)) {
-                foundActive = true
-                frame.classList.add('active')
-                this.images[idx].classList.add('active')
-                this.images[idx].setAttribute('style', `--clip-x: ${frame.dataset.clipX}%; --clip-y: ${frame.dataset.clipY}%; --clip-r: ${frame.dataset.clipR}`)
-              } else {
-                if (frame.classList.contains('active')) {
-                  frame.classList.add('visited')
-                }
-                frame.classList.remove('active')
-              }
-            }
-          } else {
-            scene.classList.remove('active')
-            this.images[idx].classList.remove('active')
-          }
-        })
+      const orientation = window.matchMedia('(orientation: landscape)').matches ? 'landscape' : 'portrait'
+      if (orientation === 'portrait') {
+        const rect = this.mainContent.getBoundingClientRect()
+        if (rect.top <= 0) {
+          this.mainContent.classList.add('fixed')
+          this.setSceneState()
+        } else {
+          this.mainContent.classList.remove('fixed')
+        }
       } else {
-        this.mainContent.classList.remove('fixed')
+        const rect = this.siteFooter.getBoundingClientRect()
+        if (rect.top > this.windowHeight) {
+          this.mainContent.classList.add('fixed')
+          this.setSceneState()
+        } else {
+          this.mainContent.classList.remove('fixed')
+        }
       }
+    },
+
+    setSceneState() {
+      this.scenes.forEach((scene, idx) => {
+        const rect2 = scene.getBoundingClientRect()
+        if (rect2.top <= (this.windowHeight * this.activeThreshold) && rect2.bottom > 0) {
+          this.imagesContainer.setAttribute('style', `--idx: ${idx}`)
+
+          let foundActive = false
+          for (let i = 0, l = this.frames[idx].length; i < l; i++) {
+            const frame = this.frames[idx][i]
+            const rect3 = frame.getBoundingClientRect()
+            if (!foundActive && rect3.top <= (this.windowHeight * this.activeThreshold) && rect3.bottom > (this.windowHeight * this.activeThreshold)) {
+              foundActive = true
+              frame.classList.add('active')
+              this.images[idx].classList.add('active')
+              this.images[idx].setAttribute('style', `--clip-x: ${frame.dataset.clipX}%; --clip-y: ${frame.dataset.clipY}%; --clip-r: ${frame.dataset.clipR}`)
+            } else {
+              if (frame.classList.contains('active')) {
+                frame.classList.add('visited')
+              }
+              frame.classList.remove('active')
+            }
+          }
+        } else {
+          scene.classList.remove('active')
+          this.images[idx].classList.remove('active')
+        }
+      })
     },
 
     handleResize() {
