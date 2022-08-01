@@ -283,7 +283,6 @@
 
     .masthead {
       margin-left: auto;
-      margin-right: calc((100vw - $maxwidth) / 2);
 
       &-content {
         align-items: flex-start;
@@ -384,6 +383,10 @@
   }
 
   @media (orientation: landscape) and (min-width: $maxwidth) {
+    .masthead {
+      margin-right: calc((100vw - $maxwidth) / 2);
+    }
+
     &__images {
       right: calc((100vw - $maxwidth) / 2 + 600px);
     }
