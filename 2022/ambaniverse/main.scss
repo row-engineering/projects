@@ -202,6 +202,12 @@
           color: var(--bright);
         }
       }
+
+      &.visited {
+        li::after {
+          background-color: var(--bright);
+        }
+      }
     }
 
     &--list {
