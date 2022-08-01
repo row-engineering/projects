@@ -208,6 +208,16 @@
       padding-bottom: 0;
     }
 
+    &--outro {
+      .endmark__background {
+        display: none;
+      }
+      
+      .post-footer {
+        margin-top: 60px;
+      }
+    }
+
     // border between scenes
     &:not(:last-child)::after {
       content: '';
@@ -217,29 +227,6 @@
       left: 20px;
       width: 200px;
       border-bottom: 2px solid var(--bright);
-    }
-  }
-
-  .endmark {
-    white-space: nowrap;
-
-    &__background {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      width: 24px;
-      height: 24px;
-      background-color: var(--bright);
-      margin-left: 10px;
-      position: relative;
-      top: 2px;
-
-      svg {
-        fill: var(--white, white);
-        stroke: var(--white, white);
-        width: 18px;
-        height: 18px;
-      }
     }
   }
 
@@ -371,6 +358,12 @@
 
         &:not(.ambaniverse__text-scene--list) {
           padding-bottom: 120px;
+        }
+
+        &--outro {
+          .post-footer {
+            margin-top: 100px;
+          }
         }
       }
     }

@@ -75,7 +75,7 @@ import scenes from './data'
         if (idx === 0) {
           this.handleIntroScene(child)
         } else if (idx === this.textContainer.childElementCount - 1) {
-          // if outro slide, add share tools
+          this.handleOutroScene(child)
         } else {
           this.handleListScene(child, idx)
         }
@@ -98,6 +98,16 @@ import scenes from './data'
       }
 
       el.classList.add('ambaniverse__text-scene--intro')
+    },
+
+    handleOutroScene(el) {
+      const postFooter = document.querySelector('.post-footer')
+      if (postFooter) {
+        el.appendChild(postFooter)
+        postFooter.style = ''
+      }
+
+      el.classList.add('ambaniverse__text-scene--outro')
     },
 
     handleListScene(el, sceneIdx) {
@@ -185,6 +195,9 @@ import scenes from './data'
                 this.images[idx].classList.add('active')
                 this.images[idx].setAttribute('style', `--clip-x: ${frame.dataset.clipX}%; --clip-y: ${frame.dataset.clipY}%; --clip-r: ${frame.dataset.clipR}`)
               } else {
+                if (frame.classList.contains('active')) {
+                  frame.classList.add('visited')
+                }
                 frame.classList.remove('active')
               }
             }
