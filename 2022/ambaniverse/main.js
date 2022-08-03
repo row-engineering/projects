@@ -199,15 +199,15 @@ import scenes from './data'
 
     setSceneState() {
       this.scenes.forEach((scene, idx) => {
-        const rect2 = scene.getBoundingClientRect()
-        if (rect2.top <= (this.windowHeight * this.activeThreshold) && rect2.bottom > 0) {
+        const rect = scene.getBoundingClientRect()
+        if (rect.top <= (this.windowHeight * this.activeThreshold) && rect.bottom > (this.windowHeight * this.activeThreshold)) {
           this.imagesContainer.setAttribute('style', `--idx: ${idx}`)
 
           let foundActive = false
           for (let i = 0, l = this.frames[idx].length; i < l; i++) {
             const frame = this.frames[idx][i]
-            const rect3 = frame.getBoundingClientRect()
-            if (!foundActive && rect3.top <= (this.windowHeight * this.activeThreshold) && rect3.bottom > (this.windowHeight * this.activeThreshold)) {
+            const rect2 = frame.getBoundingClientRect()
+            if (!foundActive && rect2.top <= (this.windowHeight * this.activeThreshold) && rect2.bottom > (this.windowHeight * this.activeThreshold)) {
               foundActive = true
               frame.classList.add('active')
               this.images[idx].classList.add('active')
@@ -218,6 +218,11 @@ import scenes from './data'
               }
               frame.classList.remove('active')
             }
+          }
+          if (!foundActive) {
+            this.images[idx].setAttribute('style', '')
+            this.images[idx].classList.remove('active')
+            scene.classList.remove('active')
           }
         } else {
           scene.classList.remove('active')
