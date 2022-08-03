@@ -1,0 +1,538 @@
+html,
+body {
+	margin: 0;
+	padding: 0;
+	font-size: 16px;
+	font-family: sans-serif;
+	background-color: white;
+	color:black;
+}
+
+/* Page over-ride and hide */
+
+body {
+
+    min-height: 450px;
+	height: 100vh;
+	overflow-x: hidden;
+	background-color: black;
+
+    &.page {
+        main.main {
+            margin-top: 0;
+            padding: 0;
+        }
+        article {
+            margin-bottom: 0;
+        }
+    }
+
+    header.masthead,
+    #global-footer {
+        display: none;
+    }
+
+    &.page--static {
+        h1, h2, h3, h4 {
+            margin: 0;
+            padding: 0;
+            font-size: 16px;
+            font-weight: normal;
+            line-height: 1.42em;
+        }
+    }
+
+    a {
+        text-decoration: none;
+    }
+}
+
+/* End Hide */
+
+
+#main {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	bottom: 0;
+	animation: crtAnimation 1.2s 0.2s both;
+	animation-timing-function: cubic-bezier(0.2, -0.1, 0, 1);
+	overflow: hidden;
+}
+
+#page {
+	width: 100%;
+	max-width: 520px;
+	margin: 0 auto;
+	position: relative;
+	height: 100vh;
+    a {
+        border-bottom: 0;
+    }
+}
+
+header {
+	z-index: 1000;
+	position: relative;
+}
+
+header img {
+	max-width: 142px;
+	padding: 10px 20px;
+}
+
+/* Video */
+
+// #background { display: none; }
+
+#video-frame {
+	// height: 100%;
+    // width: 177vh;
+
+    // position: absolute;
+    // top: 0;
+	// bottom: 0;
+	// right: 0;
+    // left: 0;
+
+
+	width: 200vw;
+    position: absolute;
+    top: -10vh;
+    left: -50vw;
+    overflow: hidden;
+    text-align: center;
+    height: 120vh;
+
+
+	iframe {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		right: 0;
+	}
+}
+
+/* *** */
+
+#frame {
+	color: white;
+	position: absolute;
+	border-radius: 3px;
+	left: 0;
+	right: 0;
+	bottom: 0; // 18vh;
+	margin: 0 auto;
+	width: 100%;
+	max-width: 90vw;
+	z-index: 200;
+    /* height: 100px; */
+	height: 50vh;
+    overflow: hidden;
+}
+
+#frame:hover {
+	height: 50vh;
+}
+
+#player-controls {
+	background-color: black;
+	width: 100%;
+    // overflow: hidden;
+    // max-height: 98px;
+
+}
+
+/* Player and COntrols */
+
+// #player,
+// #control {
+// 	width: 	120px;
+// 	height: 98px;
+// }
+
+#control {
+	// position: absolute;
+	// top: 0;
+	// left: 0;
+	background-color: black;
+	opacity: 1;
+	text-align: center;
+
+	& > * {
+		display: inline-block;
+	}
+
+	#button-playpause {
+		color: white;
+		width: 36px;
+		height: 36px;
+		border-radius: 18px;
+		background-color: #fff;
+		svg {
+			fill: black;
+		}
+	}
+
+	button {
+		svg {
+			width:  18px;
+			height: 18px;
+			fill: white;
+		}
+		-webkit-box-align: center;
+		-ms-flex-align: center;
+		-webkit-box-pack: center;
+		-ms-flex-pack: center;
+		align-items: center;
+		background-color: transparent;
+		color: #ffffff;
+		border: none;
+		display: inline-block;
+		justify-content: center;
+		position: relative;
+		margin: 0 6px;
+
+		width: 18px;
+		height: 18px;
+
+		&.play {
+			#icon-pause {
+				display: none;
+			}
+		}
+		&.pause {
+			#icon-play {
+				display: none;
+			}
+		}
+	}
+
+}
+
+#control:hover {
+	opacity: 1;
+
+}
+
+/* * */
+
+#info {
+	// width: calc( 100% - 120px );
+	// position: absolute;
+    // left: 120px;
+    // top: 0;
+	width: 100%;
+
+	h1, h2, h3 {
+		text-align: center;
+	}
+
+	h2 {
+		font-size: 32px;
+	}
+
+	h3 {
+		font-size: 18px;
+	}
+}
+
+#info .inner {
+	padding: 10px;
+}
+
+#links {
+	position: absolute;
+    right: 0;
+    top: 0;
+    margin: 10px;
+
+	svg {
+		fill: white;
+	}
+	a.link-youtube:hover {
+		svg { 
+			fill: red;
+		}
+	}
+	a.link-spotify svg:hover {
+		fill: #1ED760;
+	}
+}
+
+#progress {
+	width: 80%;
+    background-color: darkgray;
+    margin: 0 10%;
+}
+
+#bar {
+	width: 0%;
+    background-color: hotpink;
+    height: 5px;
+	margin: 5px 0;
+}
+
+#time {
+	display: none;
+	float: right;
+	margin-top: 5px;
+    font-size: 12px;
+}
+
+h2, h3 {
+	margin: 0;
+	padding: 0;
+	font-size: 16px;
+	font-weight: normal;
+	line-height: 1.42em;
+}
+
+/* Track List */
+
+#list {
+	/* display: none; */
+	background-color: black;
+	color: white;
+    height: calc( 100% - 98px );
+    overflow: scroll;
+}
+
+#list ol {
+	padding: 0;
+    margin: 0;//10px 0;
+    color: darkgray;
+}
+
+#list li {
+	/* padding: 10px 14px; */
+    display: block;
+	// padding: 10px 20px;
+    padding: 15px 20px 12px 20px;
+	cursor: pointer;
+}
+
+#list h2, 
+#list h3 {
+    font-size: 14px;
+	color: white;
+}
+
+#list h3 {
+	color: darkgray;
+}
+
+#list li span {
+	float: right;
+	font-size: 14px;
+}
+
+/* Hover */
+
+#list li:hover {
+	background-color: darkgrey;
+	color: lightgrey;
+}
+#list li:hover  h3 {
+	color: lightgrey;
+}
+
+/* Active Track */
+
+#list li.active h2 {
+	color: hotpink;
+}
+
+/* #player-cover,
+#player {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 18vh;
+	margin: 0 auto;
+	width: 100%;
+	max-width: 90vw;
+	z-index: 200;
+} */
+
+#player-cover {
+	background-color: black;
+	color: white;
+	z-index: 210;
+	height: 80px;
+	// transition-timing-function: ease-out;
+	transition: opacity 4s;
+	opacity: 1;
+}
+
+#player-cover.fade {
+	opacity: 0;
+}
+
+#player-cover h3 {
+	font-size: 24px;
+	line-height: 80px;
+	padding: 0;
+	margin: 0;
+	text-align: center;
+}
+/* Header */
+
+#header {
+	margin-top: 0;
+}
+
+#logo {
+	width: 80px;
+	height: 80px;
+	margin: 0.42em 0.12em;
+}
+
+h1 {
+	display: inline-block;
+	margin: 0.4em 0.2em;
+	padding: 0;
+	position: relative;
+	top: 0;
+	vertical-align: bottom;
+	font-size: 2.4em;
+}
+
+h1 span {
+	font-size: 0.48em;
+	display: block;
+	line-height: 1em;
+}
+
+/* Links */
+
+#learn-more {
+	margin-top: 3em;
+}
+
+#learn-more ul {
+	padding: 0 0 0 1.4em;
+}
+
+#learn-more li span {
+	color: grey;
+	font-size: 14px;
+	white-space: nowrap;
+}
+
+/* Viewports */
+
+@media screen and (max-width: 500px) /* Mobile */ {
+	body {
+		margin: 0;
+	}
+	#page {
+		position: relative;
+	}
+	#header {
+		margin-top: 0;
+	}
+	#player {
+
+		bottom: 5vw;
+	}
+	
+}
+
+@media screen and (max-width: 320px) /* Mobile iPhone5 */ {
+
+}
+
+/* New */
+
+#background {
+	position: absolute; 
+	width: 100vw; 
+	height: 100vh; 
+	top: 0px; 
+	left: 0px; 
+	object-fit: cover;
+	z-index: 0;
+}
+
+iframe {
+	padding: 0;
+	margin: 0;
+	border: 0;
+}
+
+img#x {
+	position: absolute;
+	width: 100vw;
+	height: 100vh;
+	top: 0px;
+	left: 0px;
+	object-fit: cover;
+	z-index: 0;
+}
+
+#crt {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: url(images/lines.jpg);
+	z-index: 10;
+	background-size: 7px auto;
+	mix-blend-mode: overlay;
+	pointer-events: none;
+	opacity: 0.4;
+	animation: moveDownAnimation 150s linear infinite;
+}
+
+#vignette {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: url(images/vignette.png);
+	z-index: 11;
+	background-size: 100% 100%;
+	mix-blend-mode: overlay;
+	pointer-events: none;
+	opacity: 0.6;
+}
+
+@keyframes lineInserted {
+	from {
+	  height: 0;
+	}
+	to {
+	  height: 80px; /* your line height here */
+	}
+}
+
+iframe {
+	/* height: 80px; */
+	animation-duration: 0.3s;
+	animation-name: lineInserted;
+	transition: height 0.3s;
+	height: 232px;
+}
+
+/* iframe:hover{
+	height: 232px;
+} */
+
+/* Animation */
+
+@keyframes crtAnimation {
+	0% {
+	  transform: scaleY(0) scaleX(0);
+	  filter: brightness(15) blur(0px);
+	}
+	20% {
+	  transform: scaleY(0.02) scaleX(0.8);
+	  filter: brightness(15) blur(0px);
+	}
+}
