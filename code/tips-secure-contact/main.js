@@ -25,6 +25,17 @@
 					contactContainer.appendChild(postContent[i])
 					i++
 				} else if (postContent[i].tagName === 'HR') {
+					// tag phone number / email
+					if (!postContent[i-1].querySelector('a')) {
+						let boldText = postContent[i-1].querySelector('strong')
+						postContent[i-1].removeChild(boldText)
+						let numberContainer = document.createElement('span')
+						numberContainer.className = 'contact-number'
+						numberContainer.textContent = postContent[i-1].textContent
+						postContent[i-1].textContent = ''
+						postContent[i-1].appendChild(boldText)
+						postContent[i-1].appendChild(numberContainer)
+					}
 					contactContainer.appendChild(postContent[i])
 					i++
 					let linksContainer = document.createElement('div')

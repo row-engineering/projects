@@ -24,9 +24,17 @@
 
 		p {
 			font-family: $gtsectra;
+
+			.contact-number {
+				font-family: $monospace;
+				font-size: 75%;
+			}
+
 		}
 
 		.links__container {
+			display: flex;
+			flex-direction: column;
 			p {
 				font-family: $monospace;
 				text-transform: uppercase;
@@ -36,6 +44,7 @@
 				color: var(--bright);
 				margin: 0 0 20px;
 				margin-right: 50px;
+				line-height: 0;
 				a {
 					overflow: hidden;
 					color: var(--bright);
@@ -69,5 +78,20 @@
 			max-width: 680px;
 			margin: 0 0 30px;
 		}
+	}
+	
+	@media (min-width: $desktop) {
+		.contact__container {
+			max-width: 680px;
+			margin: 0 0 30px;
+
+			.links__container {
+				flex-direction: row;
+				p {
+					line-height: 1.55;
+				}
+			}
+		}
+		
 	}
 }
