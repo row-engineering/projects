@@ -1,16 +1,19 @@
+import shuffle from '../../shared/utils/shuffle'
+
 (function () {
   const Playlist = {
     init() {
       window.onYouTubeIframeAPIReady = this.onYouTubeIframeAPIReady
-      window.Playlist = Playlist
+      window.Playlist = this
 
       this.path = '/wp-content/projects/pages/player/'
       this.playState = -1
       this.trackNumber = 0
-      this.tracks = this.shuffle(window.tracks || {})
-      this.gifs = this.shuffle(window.gifs || {})
+      this.tracks = shuffle(window.tracks || {})
+      this.gifs = shuffle(window.gifs || [])
 
       this.insertHTML()
+      this.saveSelectors()
       this.run()
     },
 
@@ -21,7 +24,7 @@
 
         contentEl.innerHTML = `
           <div id="main" class="playlist__video">
-            <div class="playlist__video-wrapper" >
+            <div class="playlist__video-wrapper">
               <div id="video"></div>
             </div>
             <img id="background">
@@ -31,21 +34,21 @@
           <div id="page" class="playlist__player">
             <div class="playlist__player-wrapper">
               <div class="playlist__player-main">
-                <div id="info" class="playlist__player-main__info">
+                <div id="info" class="playlist__player-current">
                   <div class="inner">
                     <div id="links">
                       <a href="/" class="link-youtube"></a>
                       <a href="/" class="link-spotify"></a>
                     </div>
-                    <h2>&nbsp;</h2>
-                    <h3>&nbsp;</h3>
+                    <h2 class="song-title">&nbsp;</h2>
+                    <h3 class="song-artist">&nbsp;</h3>
                     <div id="progress">
-                      <div id="bar"></div>
-                      <span id="time">0:00</span>
+                      <span class="song-progress"></span>
+                      <span class="song-duration">0:00</span>
                     </div>
                   </div>
                 </div>
-                <div class="playlist__player-main__controls">
+                <div class="playlist__player-controls">
                   <button aria-label="Previous" id="button-skip-back">
                     <svg role="img" viewBox="0 0 16 16"><path d="M3.3 1a.7.7 0 01.7.7v5.15l9.95-5.744a.7.7 0 011.05.606v12.575a.7.7 0 01-1.05.607L4 9.149V14.3a.7.7 0 01-.7.7H1.7a.7.7 0 01-.7-.7V1.7a.7.7 0 01.7-.7h1.6z"></path></svg>
                   </button>
@@ -58,7 +61,7 @@
                   </button>
                 </div>
               </div>
-              <div id="list">
+              <div class="playlist__player-list">
                 <ol></ol>
               </div>
             </div>
@@ -67,53 +70,19 @@
       }
     },
 
+    saveSelectors() {
+      this.background = document.getElementById('background')
+      this.playPauseBtn = document.getElementById('button-playpause')
+      this.currentSong = document.querySelector('.playlist__player-current .song-title')
+      this.currentArtist = document.querySelector('.playlist__player-current .song-artist')
+      this.currentDuration = document.querySelector('.playlist__player-current .song-duration')
+      this.progressBar = document.querySelector('.playlist__player-current .song-progress')
+      this.trackEls = document.getElementsByClassName('playlist__player-list__track')
+    },
+
     run() {
-      console.log('Run: Track 0:', this.tracks[0].name)
       this.setBackground()
       this.initiatePlayer()
-      this.addEvents()
-    },
-
-    addEvents() {
-      const self = this
-      document.body.addEventListener('click', (event) => {
-        self.setBackground(true)
-      })
-
-      document.getElementById('button-playpause').addEventListener('click', function (e) {
-        self.managePlayback(this)
-        e.stopPropagation()
-      })
-    },
-
-    setBackground(x) {
-      console.log('setBackground')
-      const self = Playlist
-      if (self.gifs.length === 0) {
-        self.gifs = self.shuffle(gifs)
-      }
-
-      const gif = self.gifs.shift()
-      const bkgndEl = document.getElementById('background')
-
-      if (x) {
-        bkgndEl.src = self.path + '/gifs/static/' + ((Math.random() < 0.5) ? 1 : 2) + '.gif'
-        setTimeout(function () {
-          bkgndEl.src = self.path + '/gifs/' + gif
-        }, 422)
-      } else {
-        bkgndEl.src = self.path + '/gifs/' + gif
-      }
-    },
-
-    shuffle: function (array) {
-      let i = array.length
-      let t, r
-      while (0 !== i) {
-        r = Math.floor(Math.random() * i)
-        i -= 1; t = array[i]; array[i] = array[r]; array[r] = t;
-      }
-      return array
     },
 
     initiatePlayer() {
@@ -123,115 +92,18 @@
       firstScriptTag.parentNode.insertBefore(tag, firstScriptTag)
     },
 
-    updateTrackInformation() {
-      var track = this.tracks[this.trackNumber]
-      document.querySelector('#info h2').innerText = track.name
-      document.querySelector('#info h3').innerText = track.artist
-      document.querySelector('#info #time').innerText = track.duration
-      // document.querySelector('#links').innerHTML = [
-      // 	'<a href="' + track.youtube + '" class="link-youtube" target="_blank">YT</a>',
-      // 	'<a href="' + track.spotify + '" class="link-spotify" target="_blank">SP</a>'
-      // ].join('')
-      var el = document.querySelector('#links')
-      el.querySelector('.link-youtube').href = track.youtube
-      el.querySelector('.link-spotify').href = track.spotify
-    },
-
-    renderTrackList() {
-      console.log('renderTrackList')
-      var trackListEl = document.querySelector('#list ol')
-      var html = ''
-      if (trackListEl) {
-        this.tracks.forEach((track, i) => {
-          html += `
-            <li data-name="${track.name}" data-track-index="${i}">
-              <span style="">${track.duration}</span>
-              <h2>${track.name}</h2>
-              <h3>${track.artist}</h3>
-            </li>
-          `
-        })
-
-        trackListEl.innerHTML = html
-        Playlist.setActiveTrackInList()
-
-        // Track from list of Tracks
-
-        setTimeout(function () {
-          var trackEls = trackListEl.querySelectorAll('li')
-          for (var i = 0, l = trackEls.length; i < l; i++) {
-            trackEls[i].addEventListener('click', function () {
-              var trackIndex = this.getAttribute('data-track-index')
-              Playlist.playTrack(trackIndex)
-            })
-          }
-        }, 42)
-
-      }
-    },
-
-    setActiveTrackInList() {
-      var trackEls = document.querySelectorAll('#list ol li')
-      if (trackEls.length) {
-        for (var i = 0, l = trackEls.length; i < l; i++) {
-          if (i === parseInt(Playlist.trackNumber, 10)) {
-            trackEls[i].className = 'active'
-          } else {
-            trackEls[i].className = ''
-          }
-        }
-      }
-    },
-
-    getVideoId(track) {
-      return track.youtube.replace('https://www.youtube.com/watch?v=', '')
-    },
-
-    playTrack(trackIndex) {
-      var self = Playlist
-      var track = self.tracks[trackIndex]
-      if (track) {
-        self.trackNumber = trackIndex
-        var videoId = self.getVideoId(track)
-        self.player.loadVideoById(videoId)
-        self.updateTrackInformation()
-        self.setActiveTrackInList()
-      } else {
-        console.warn('Unable to get track information')
-      }
-    },
-
-    playCurrentTrack() {
-      console.log('Play', Playlist.player)
-      Playlist.player.playVideo()
-      Playlist.setActiveTrackInList()
-    },
-
-    playNextTrack() {
-      // Debug helper: Playlist.player.seekTo( 60*3+40 )
-      var self = Playlist
-      var numberOfTracks = self.tracks.length
-
-      var trackNumber = self.trackNumber + 1
-      if (trackNumber >= numberOfTracks) {
-        trackNumber = 0 // Loop to beginning
-      }
-
-      self.playTrack(trackNumber)
-      self.setActiveTrackInList()
-    },
-
-    pauseCurrentTrack() {
-      console.log('pauseCurrentTrack')
-      Playlist.player.pauseVideo()
+    onYouTubeIframeAPIReady() {
+      Playlist.renderPlayer()
+      Playlist.renderTrackList()
+      Playlist.addEvents()
     },
 
     renderPlayer() {
-      console.log('renderPlayer', this.tracks)
       /* https://developers.google.com/youtube/player_parameters */
-      var track = this.tracks[0]
-      var videoId = Playlist.getVideoId(track)
-      window.Playlist.player = new YT.Player('video', {
+      const track = this.tracks[0]
+      const videoId = this.getVideoId(track)
+
+      this.player = new YT.Player('video', {
         height: '400',
         width: '600',
         videoId: videoId,
@@ -246,39 +118,129 @@
           'iv_load_policy': 3,
         },
         events: {
-          'onReady': this.onPlayerReady,
-          'onStateChange': this.onPlayerStateChange
+          'onReady': () => this.updateTrackInformation(),
+          'onStateChange': (e) => this.onPlayerStateChange(e)
         }
       })
-
     },
 
-    onPlayerReady(event) {
-      Playlist.updateTrackInformation()
+    renderTrackList() {
+      const trackListEl = document.querySelector('.playlist__player-list ol')
+      if (trackListEl) {
+        let html = ''
+        this.tracks.forEach((track, i) => {
+          html += `
+            <li class="playlist__player-list__track" data-name="${track.name}" data-track-index="${i}">
+              <h2 class="song-title">${track.name}</h2>
+              <h3 class="song-artist">${track.artist}</h3>
+              <span class="song-duration">${track.duration}</span>
+            </li>
+          `
+          // TO ADD:
+          // `<a href="${track.youtube}" class="link-youtube" target="_blank">YT</a>`
+          // `<a href="${track.spotify}" class="link-spotify" target="_blank">SP</a>`
+        })
+
+        trackListEl.innerHTML = html
+        this.setActiveTrackInList()
+      }
+    },
+
+    addEvents() {
+      // Debug helper: Playlist.player.seekTo( 60*3+40 )
+
+      const visualBG = document.querySelector('.playlist__video')
+      visualBG.addEventListener('click', () => this.setBackground(true))
+
+      const prevBtn = document.getElementById('button-skip-back')
+      prevBtn.addEventListener('click', () => this.playPrevTrack())
+
+      const nextBtn = document.getElementById('button-skip-forward')
+      nextBtn.addEventListener('click', () => this.playNextTrack())
+
+      this.playPauseBtn.addEventListener('click', e => this.managePlayback(e.currentTarget))
+
+      Array.from(this.trackEls).forEach(track => {
+        track.addEventListener('click', e => {
+          var trackIndex = e.currentTarget.dataset.trackIndex
+          this.playNewTrack(trackIndex)
+        })
+      })
+    },
+
+    updateTrackInformation() {
+      const track = this.tracks[this.trackNumber]
+
+      this.currentSong.innerText = track.name
+      this.currentArtist.innerText = track.artist
+      this.currentDuration.innerText = track.duration
     },
 
     onPlayerStateChange(event) {
-      var self = Playlist
-      const data = parseInt(event.data, 10)
-      self.playState = data
-      if (data === YT.PlayerState.PLAYING) {
-        // console.log('PLAYING')
-        self.managePlayBackButton('pause')
-        self.updateRemainingTime()
-      }
+      this.playState = event.data
 
-      if (data === YT.PlayerState.PAUSED) {
-        // console.log('PAUSED')
-        self.managePlayBackButton('play')
-      }
+      // PLAYING = 1; PAUSED = 2; ENDED = 0
 
-      if (data === YT.PlayerState.ENDED) {
-        // console.log('ENDED')
-        self.playNextTrack()
+      if (this.playState === YT.PlayerState.PLAYING) {
+        this.managePlayBackButton('pause')
+        this.updateRemainingTime()
+      } else if (this.playState === YT.PlayerState.PAUSED) {
+        this.managePlayBackButton('play')
+      } else if (this.playState === YT.PlayerState.ENDED) {
+        this.playNextTrack()
       }
     },
 
-    managePlayback(el, x) {
+    managePlayBackButton(status) {
+      this.playPauseBtn.className = status
+    },
+
+    updateRemainingTime() {
+      if (this.playState === YT.PlayerState.PLAYING) {
+        setTimeout(() => {
+          const duration = this.player.getDuration()
+          const current = this.player.getCurrentTime()
+
+          const diff = duration - current
+          const minutes = parseInt(diff / 60, 10)
+          let seconds = parseInt(diff % 60, 10)
+          seconds = (seconds < 10) ? '0' + seconds : seconds
+
+          this.currentDuration.innerText = (minutes > 0) ? `${minutes}:${seconds}` : seconds
+          this.progressBar.style.width = `${((100 * current) / duration).toFixed(2)}%`
+
+          this.updateRemainingTime()
+        }, 1000)
+      }
+    },
+
+    setBackground(staticTransition) {
+      // regenerate gifs list once user has cycled through all
+      if (this.gifs.length <= 1) {
+        this.gifs = shuffle(window.gifs)
+      }
+
+      const gif = this.gifs.shift()
+
+      if (staticTransition) {
+        this.background.src = `${this.path}/gifs/static/${((Math.random() < 0.5) ? 1 : 2)}.gif`
+        setTimeout(() => this.background.src = `${this.path}/gifs/${gif}`, 422)
+      } else {
+        this.background.src = `${this.path}/gifs/${gif}`
+      }
+    },
+
+    setActiveTrackInList() {
+      Array.from(this.trackEls).forEach((track, i) => {
+        if (i === this.trackNumber) {
+          track.classList.add('active')
+        } else {
+          track.classList.remove('active')
+        }
+      })
+    },
+
+    managePlayback(el) {
       var action = el.className
       if (action === 'play') {
         this.playCurrentTrack()
@@ -287,36 +249,54 @@
       }
     },
 
-    managePlayBackButton(status) {
-      console.log('managePlayBackButton', status)
-      var el = document.getElementById('button-playpause')
-      var action = el.className
-      el.className = status
+    playCurrentTrack() {
+      this.player.playVideo()
+      this.setActiveTrackInList()
     },
 
-    updateRemainingTime() {
-      if (this.playState === YT.PlayerState.PLAYING) {
-        var self = this
-        setTimeout(function () {
-          var duration = Playlist.player.getDuration()
-          var current = Playlist.player.getCurrentTime()
-          var diff = duration - current
-          var minutes = parseInt(diff / 60, 10)
-          var seconds = parseInt(diff % 60, 10)
-          seconds = (seconds < 10) ? '0' + seconds : seconds
-          document.querySelector('#info #time').innerText = (minutes > 0) ? minutes + ':' + seconds : seconds
-          document.getElementById('bar').style.width = ((100 * current) / duration).toFixed(2) + '%'
-          self.updateRemainingTime()
-        }, 1000)
+    pauseCurrentTrack() {
+      this.player.pauseVideo()
+    },
+
+    playNextTrack() {
+      var trackNumber = this.trackNumber + 1
+      if (trackNumber >= this.tracks.length) {
+        trackNumber = 0 // Loop to beginning
+      }
+
+      this.playNewTrack(trackNumber)
+      this.setActiveTrackInList()
+    },
+
+    playPrevTrack() {
+      var trackNumber = this.trackNumber - 1
+      if (trackNumber < 0) {
+        trackNumber = this.tracks.length - 1 // Loop to end
+      }
+
+      this.playNewTrack(trackNumber)
+      this.setActiveTrackInList()
+    },
+
+    playNewTrack(trackIndex) {
+      const track = this.tracks[trackIndex]
+      if (track) {
+        const videoId = this.getVideoId(track)
+
+        this.trackNumber = trackIndex
+
+        this.player.loadVideoById(videoId)
+        this.setBackground(true)
+        this.updateTrackInformation()
+        this.setActiveTrackInList()
+      } else {
+        console.warn('Unable to get track information')
       }
     },
 
-    /* YouTube Callback */
-
-    onYouTubeIframeAPIReady() {
-      Playlist.renderPlayer()
-      Playlist.renderTrackList()
-    }
+    getVideoId(track) {
+      return track.youtube.replace('https://www.youtube.com/watch?v=', '')
+    },
   }
 
   Playlist.init()

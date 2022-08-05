@@ -179,167 +179,168 @@
     &-main {
       background-color: black;
       width: 100%;
-
-      /* Current Song */
-
-      &__info {
-        width: 100%;
-
-        h2,
-        h3 {
-          text-align: center;
-        }
-
-        h2 {
-          font-size: 3.2rem;
-        }
-
-        h3 {
-          font-size: 1.8rem;
-        }
-
-        .inner {
-          padding: 10px;
-        }
-
-        #links {
-          position: absolute;
-          right: 0;
-          top: 0;
-          margin: 10px;
-
-          svg {
-            fill: white;
-          }
-
-          a.link-youtube:hover svg {
-            fill: red;
-          }
-
-          a.link-spotify:hover svg {
-            fill: #1ed760;
-          }
-        }
-
-        #progress {
-          width: 80%;
-          background-color: darkgray;
-          margin: 0 10%;
-
-          #bar {
-            width: 0%;
-            background-color: hotpink;
-            height: 5px;
-            margin: 5px 0;
-          }
-
-          #time {
-            display: none;
-            float: right;
-            margin-top: 5px;
-            font-size: 12px;
-          }
-        }
-      }
-
-      /* Player Controls */
-
-      &__controls {
-        text-align: center;
-
-        & > * {
-          display: inline-block;
-        }
-
-        button {
-          width: 18px;
-          height: 18px;
-          margin: 0 6px;
-          cursor: pointer;
-
-          svg {
-            width: 18px;
-            height: 18px;
-            margin-top: 6px;
-            fill: white;
-          }
-        }
-
-        #button-playpause {
-          color: white;
-          width: 36px;
-          height: 36px;
-          border-radius: 18px;
-          background-color: white;
-
-          svg {
-            fill: black;
-          }
-
-          &.play {
-            #icon-pause {
-              display: none;
-            }
-          }
-
-          &.pause {
-            #icon-play {
-              display: none;
-            }
-          }
-        }
-
-        &:hover {
-          opacity: 1;
-        }
-      }
-    }
-  }
-
-  /* Track List */
-
-  #list {
-    background-color: black;
-    color: white;
-    height: calc(100% - 98px);
-    overflow: scroll;
-
-    ol {
-      color: darkgray;
-      padding: 0;
-      margin: 0;
     }
 
-    li {
-      display: block;
-      padding: 15px 20px 12px;
-      cursor: pointer;
+    /* Current Song */
+
+    &-current {
+      width: 100%;
 
       h2,
       h3 {
-        font-size: 14px;
-        color: white;
+        text-align: center;
+      }
+
+      h2 {
+        font-size: 3.2rem;
       }
 
       h3 {
-        color: darkgray;
+        font-size: 1.8rem;
       }
 
-      span {
-        float: right;
-        font-size: 14px;
+      .inner {
+        padding: 10px;
       }
 
-      &:hover {
-        background-color: darkgrey;
+      #links {
+        position: absolute;
+        right: 0;
+        top: 0;
+        margin: 10px;
 
-        h3 {
-          color: lightgrey;
+        svg {
+          fill: white;
+        }
+
+        a.link-youtube:hover svg {
+          fill: red;
+        }
+
+        a.link-spotify:hover svg {
+          fill: #1ed760;
         }
       }
 
-      &.active h2 {
-        color: hotpink;
+      #progress {
+        width: 80%;
+        background-color: darkgray;
+        margin: 0 10%;
+
+        .song-progress {
+          display: block;
+          background-color: hotpink;
+          width: 0%;
+          height: 5px;
+          margin: 5px 0;
+        }
+
+        .song-duration {
+          display: none;
+          float: right;
+          margin-top: 5px;
+          font-size: 12px;
+        }
+      }
+    }
+
+    /* Player Controls */
+
+    &-controls {
+      text-align: center;
+
+      & > * {
+        display: inline-block;
+      }
+
+      button {
+        width: 18px;
+        height: 18px;
+        margin: 0 6px;
+        cursor: pointer;
+
+        svg {
+          width: 18px;
+          height: 18px;
+          margin-top: 6px;
+          fill: white;
+        }
+      }
+
+      #button-playpause {
+        color: white;
+        width: 36px;
+        height: 36px;
+        border-radius: 18px;
+        background-color: white;
+
+        svg {
+          fill: black;
+        }
+
+        &.play {
+          #icon-pause {
+            display: none;
+          }
+        }
+
+        &.pause {
+          #icon-play {
+            display: none;
+          }
+        }
+      }
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+
+    /* Track List */
+
+    &-list {
+      background-color: black;
+      color: white;
+      height: calc(100% - 98px);
+      overflow: scroll;
+
+      ol {
+        color: darkgray;
+        padding: 0;
+        margin: 0;
+      }
+
+      li {
+        display: block;
+        padding: 15px 20px 12px;
+        cursor: pointer;
+
+        h2,
+        h3 {
+          font-size: 14px;
+          color: white;
+        }
+
+        h3 {
+          color: darkgray;
+        }
+
+        .song-duration {
+          float: right;
+          font-size: 14px;
+        }
+
+        &:hover {
+          background-color: darkgrey;
+
+          h3 {
+            color: lightgrey;
+          }
+        }
+
+        &.active h2 {
+          color: hotpink;
+        }
       }
     }
   }
