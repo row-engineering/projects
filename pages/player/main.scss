@@ -7,10 +7,21 @@
   background-color: black;
   height: 100vh;
   min-height: 450px;
+  max-width: none;
   overflow-x: hidden;
 
   .masthead {
+    --bright: white;
     background-color: transparent;
+
+    &-content {
+      border-bottom: none;
+      max-width: calc(100vw - 40px);
+    }
+
+    &-navigation__search {
+      display: none;
+    }
   }
 
   main {
@@ -20,15 +31,10 @@
 
   article {
     margin-bottom: 0;
+  }
 
-    h2,
-    h3 {
-      margin: 0;
-      padding: 0;
-      font-size: 1.6rem;
-      font-weight: normal;
-      line-height: 1.42em;
-    }
+  a {
+    border-bottom: 0;
   }
 
   .footer {
@@ -43,6 +49,7 @@
   /* Video */
 
   &__video {
+    // display: none;  // TO DO: remove
     position: absolute;
     top: 0;
     bottom: 0;
@@ -137,117 +144,67 @@
 
   &__player {
     position: relative;
-    width: 100%;
+    width: calc(100vw - 40px);
     height: 100vh;
-    max-width: 520px;
+    max-width: 600px;
     margin: 0 auto;
 
-    h2,
-    h3 {
-      margin: 0;
-      padding: 0;
-      font-size: 16px;
+    .song-title,
+    .song-artist {
+      color: white;
       font-weight: normal;
-      line-height: 1.42em;
+      line-height: 1.25;
+      margin: 0;
     }
 
-    a {
-      border-bottom: 0;
+    .song-artist {
+      opacity: .5;
     }
 
     &-wrapper {
+      display: flex;
+      flex-direction: column;
       color: white;
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      // bottom: 18vh;
-      width: 100%;
-      height: 50vh;
-      // height: 100px;
-      max-width: 90vw;
-      margin: 0 auto;
-      border-radius: 3px;
-      z-index: 200;
+      z-index: 15;
       overflow: hidden;
-
-      // &:hover {
-      //   height: 50vh;
-      // }
     }
 
     &-main {
-      background-color: black;
+      background-color: $basalt;
       width: 100%;
+      padding: 20px 20px 30px;
+      margin-bottom: 20px;
+      border-radius: 10px;
     }
 
     /* Current Song */
 
     &-current {
       width: 100%;
+      margin-bottom: 10px;
 
-      h2,
-      h3 {
-        text-align: center;
+      .song-title,
+      .song-artist {
+        display: inline;
+        font-size: 2.4rem;
       }
 
-      h2 {
-        font-size: 3.2rem;
-      }
-
-      h3 {
-        font-size: 1.8rem;
-      }
-
-      .inner {
-        padding: 10px;
-      }
-
-      #links {
-        position: absolute;
-        right: 0;
-        top: 0;
-        margin: 10px;
-
-        svg {
-          fill: white;
-        }
-
-        a.link-youtube:hover svg {
-          fill: red;
-        }
-
-        a.link-spotify:hover svg {
-          fill: #1ed760;
-        }
-      }
-
-      #progress {
-        width: 80%;
-        background-color: darkgray;
-        margin: 0 10%;
-
-        .song-progress {
-          display: block;
-          background-color: hotpink;
-          width: 0%;
-          height: 5px;
-          margin: 5px 0;
-        }
-
-        .song-duration {
-          display: none;
-          float: right;
-          margin-top: 5px;
-          font-size: 12px;
-        }
+      .song-artist::before {
+        content: '';
+          display: inline-block;
+          width: 15px;
       }
     }
 
     /* Player Controls */
 
     &-controls {
-      text-align: center;
+      display: flex;
+      align-items: center;
 
       & > * {
         display: inline-block;
@@ -260,22 +217,19 @@
         cursor: pointer;
 
         svg {
+          fill: white;
           width: 18px;
           height: 18px;
-          margin-top: 6px;
-          fill: white;
         }
       }
 
       #button-playpause {
-        color: white;
         width: 36px;
         height: 36px;
-        border-radius: 18px;
-        background-color: white;
 
         svg {
-          fill: black;
+          width: 36px;
+          height: 36px;
         }
 
         &.play {
@@ -291,57 +245,88 @@
         }
       }
 
-      &:hover {
-        opacity: 1;
+      #progress {
+        background-color: $pumice;
+        width: calc(100% - 40px);
+        height: 5px;
+        margin: 0 20px;
+
+        .song-duration {
+          display: none;
+        }
+
+        .song-progress {
+          display: block;
+          background-color: var(--bright);
+          width: 0%;
+          height: 5px;
+        }
       }
     }
 
     /* Track List */
 
     &-list {
-      background-color: black;
       color: white;
-      height: calc(100% - 98px);
+      background-color: $basalt;
+      height: 33vh;
+      border-radius: 10px 10px 0 0;
       overflow: scroll;
 
       ol {
-        color: darkgray;
-        padding: 0;
-        margin: 0;
+        margin-bottom: 40px;
       }
 
-      li {
-        display: block;
-        padding: 15px 20px 12px;
+      &__track {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+        margin: 0 20px;
+        border-bottom: 1px solid $ash;
         cursor: pointer;
 
-        h2,
-        h3 {
-          font-size: 14px;
-          color: white;
+        &-etc {
+          display: flex;
+          align-items: center;
+          gap: 0 10px;
+          line-height: 20px;
         }
 
-        h3 {
-          color: darkgray;
+        .song-title,
+        .song-artist {
+          font-size: 1.6rem;
         }
 
-        .song-duration {
-          float: right;
-          font-size: 14px;
-        }
+        .song-link {
+          svg {
+            fill: white;
+            height: 20px;
+          }
 
-        &:hover {
-          background-color: darkgrey;
+          &.link-youtube:hover svg {
+            fill: #FF0000;
+          }
 
-          h3 {
-            color: lightgrey;
+          &.link-spotify:hover svg {
+            fill: #1ED760;
           }
         }
 
-        &.active h2 {
-          color: hotpink;
+        &.active {
+          pointer-events: none;
+
+          h2 {
+            color: var(--bright);
+          }
         }
       }
+    }
+  }
+
+  @media (min-width: $tablet) {
+    &__player {
+      margin: 0 20px;
     }
   }
 }
