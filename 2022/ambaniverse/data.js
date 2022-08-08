@@ -7,8 +7,8 @@ const scenes = [
   },
   {
     img: {
-      mobile: '/wp-content/projects/2022/ambaniverse/assets/phone-screen.jpg',
-      desktop: '/wp-content/projects/2022/ambaniverse/assets/phone-screen.jpg',
+      mobile: '/wp-content/projects/2022/ambaniverse/assets/phone-screen.png',
+      desktop: '/wp-content/projects/2022/ambaniverse/assets/phone-screen.png',
     },
     items: {
       'jiophone-next': [17.1, 16.3, 7],
@@ -19,8 +19,8 @@ const scenes = [
   },
   {
     img: {
-      mobile: '/wp-content/projects/2022/ambaniverse/assets/bedroom.jpg',
-      desktop: '/wp-content/projects/2022/ambaniverse/assets/bedroom.jpg',
+      mobile: '/wp-content/projects/2022/ambaniverse/assets/bedroom.png',
+      desktop: '/wp-content/projects/2022/ambaniverse/assets/bedroom.png',
     },
     items: {
       'relwood': [74.3, 21.5, 4],
@@ -33,8 +33,8 @@ const scenes = [
   },
   {
     img: {
-      mobile: '/wp-content/projects/2022/ambaniverse/assets/home.jpg',
-      desktop: '/wp-content/projects/2022/ambaniverse/assets/home.jpg',
+      mobile: '/wp-content/projects/2022/ambaniverse/assets/home.png',
+      desktop: '/wp-content/projects/2022/ambaniverse/assets/home.png',
     },
     items: {
       'calcident': [84.2, 48.5, 7],

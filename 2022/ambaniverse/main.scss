@@ -25,7 +25,7 @@
   }
 
   &__images {
-    background-color: var(--accent);
+    // background-color: var(--accent);
     overflow-x: visible;
     margin-bottom: 20px;
 
@@ -36,6 +36,8 @@
     &-image {
       position: relative;
       max-width: none;
+      background: linear-gradient(180deg, var(--bg1, var(--accent)), var(--bg2, var(--accent)));
+      border-image: linear-gradient(180deg, var(--bg1, var(--accent)), var(--bg2, var(--accent)));
 
       .image__overlay {
         position: absolute;
@@ -49,6 +51,27 @@
         height: 100%;
         object-fit: contain;
         object-position: center;
+      }
+
+      &:nth-child(1) {
+        --bg1: lightblue;
+        --bg2: #fff4a9;
+      }
+      &:nth-child(2) {
+        --bg1: #fff4a9;
+        --bg2: pink;
+      }
+      &:nth-child(3) {
+        --bg1: pink;
+        --bg2: #ffc672;
+      }
+      &:nth-child(4) {
+        --bg1: #ffc672;
+        --bg2: #976ae7;
+      }
+      &:nth-child(5) {
+        --bg1: #976ae7;
+        --bg2: #ff9292;
       }
 
       &--list {
@@ -161,19 +184,19 @@
         &::after {
           background: var(--bright);
           height: 0;
-          transition: height 500ms ease;
+          // transition: height 500ms ease;
         }
 
-        @for $i from 1 through 10 {
-          &:nth-child(#{$i})::after {
-            transition-delay: #{$i * 500ms};
-          }
-        }
+        // @for $i from 1 through 10 {
+        //   &:nth-child(#{$i})::after {
+        //     transition-delay: #{$i * 500ms};
+        //   }
+        // }
 
-        &:first-child::after,
-        &:last-child::after {
-          transition-delay: 0ms;
-        }
+        // &:first-child::after,
+        // &:last-child::after {
+        //   transition-delay: 0ms;
+        // }
 
         .company {
           position: relative;
@@ -363,10 +386,13 @@
     }
 
     &__images {
-      border-left: calc(100vw - 80vh - 600px) solid var(--accent);
-
       &-wrapper {
         transform: translateY(calc(var(--idx, 0) * 100vh * -1));
+      }
+
+      &-image {
+        border-left-width: calc(100vw - 80vh - 600px);
+        border-left-style: solid;
       }
 
       .image__wrapper,
