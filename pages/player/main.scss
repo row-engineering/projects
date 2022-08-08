@@ -1,538 +1,332 @@
-html,
-body {
-	margin: 0;
-	padding: 0;
-	font-size: 16px;
-	font-family: sans-serif;
-	background-color: white;
-	color:black;
-}
+@import '../../symlinked-styles/production/variables';
 
-/* Page over-ride and hide */
+.page--static {
 
-body {
+  /* Default Overrides */
 
-    min-height: 450px;
-	height: 100vh;
-	overflow-x: hidden;
-	background-color: black;
+  background-color: black;
+  height: 100vh;
+  min-height: 450px;
+  max-width: none;
+  overflow-x: hidden;
 
-    &.page {
-        main.main {
-            margin-top: 0;
-            padding: 0;
-        }
-        article {
-            margin-bottom: 0;
-        }
+  .masthead {
+    --bright: white;
+    background-color: transparent;
+
+    &-content {
+      border-bottom: none;
+      max-width: calc(100vw - 40px);
     }
 
-    header.masthead,
-    #global-footer {
-        display: none;
+    &-navigation__search {
+      display: none;
     }
+  }
 
-    &.page--static {
-        h1, h2, h3, h4 {
-            margin: 0;
-            padding: 0;
-            font-size: 16px;
-            font-weight: normal;
-            line-height: 1.42em;
-        }
-    }
+  main {
+    margin-top: 0;
+    padding: 0;
+  }
 
-    a {
-        text-decoration: none;
-    }
+  article {
+    margin-bottom: 0;
+  }
+
+  a {
+    border-bottom: 0;
+  }
+
+  .footer {
+    display: none;
+  }
 }
 
-/* End Hide */
+/* Player Styling */
 
+.playlist {
 
-#main {
-	position: absolute;
-	left: 0;
-	right: 0;
-	top: 0;
-	bottom: 0;
-	animation: crtAnimation 1.2s 0.2s both;
-	animation-timing-function: cubic-bezier(0.2, -0.1, 0, 1);
-	overflow: hidden;
-}
+  /* Video */
 
-#page {
-	width: 100%;
-	max-width: 520px;
-	margin: 0 auto;
-	position: relative;
-	height: 100vh;
-    a {
-        border-bottom: 0;
-    }
-}
-
-header {
-	z-index: 1000;
-	position: relative;
-}
-
-header img {
-	max-width: 142px;
-	padding: 10px 20px;
-}
-
-/* Video */
-
-// #background { display: none; }
-
-#video-frame {
-	// height: 100%;
-    // width: 177vh;
-
-    // position: absolute;
-    // top: 0;
-	// bottom: 0;
-	// right: 0;
-    // left: 0;
-
-
-	width: 200vw;
+  &__video {
+    // display: none;  // TO DO: remove
     position: absolute;
-    top: -10vh;
-    left: -50vw;
-    overflow: hidden;
-    text-align: center;
-    height: 120vh;
-
-
-	iframe {
-		position: absolute;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-		right: 0;
-	}
-}
-
-/* *** */
-
-#frame {
-	color: white;
-	position: absolute;
-	border-radius: 3px;
-	left: 0;
-	right: 0;
-	bottom: 0; // 18vh;
-	margin: 0 auto;
-	width: 100%;
-	max-width: 90vw;
-	z-index: 200;
-    /* height: 100px; */
-	height: 50vh;
-    overflow: hidden;
-}
-
-#frame:hover {
-	height: 50vh;
-}
-
-#player-controls {
-	background-color: black;
-	width: 100%;
-    // overflow: hidden;
-    // max-height: 98px;
-
-}
-
-/* Player and COntrols */
-
-// #player,
-// #control {
-// 	width: 	120px;
-// 	height: 98px;
-// }
-
-#control {
-	// position: absolute;
-	// top: 0;
-	// left: 0;
-	background-color: black;
-	opacity: 1;
-	text-align: center;
-
-	& > * {
-		display: inline-block;
-	}
-
-	#button-playpause {
-		color: white;
-		width: 36px;
-		height: 36px;
-		border-radius: 18px;
-		background-color: #fff;
-		svg {
-			fill: black;
-		}
-	}
-
-	button {
-		svg {
-			width:  18px;
-			height: 18px;
-			fill: white;
-		}
-		-webkit-box-align: center;
-		-ms-flex-align: center;
-		-webkit-box-pack: center;
-		-ms-flex-pack: center;
-		align-items: center;
-		background-color: transparent;
-		color: #ffffff;
-		border: none;
-		display: inline-block;
-		justify-content: center;
-		position: relative;
-		margin: 0 6px;
-
-		width: 18px;
-		height: 18px;
-
-		&.play {
-			#icon-pause {
-				display: none;
-			}
-		}
-		&.pause {
-			#icon-play {
-				display: none;
-			}
-		}
-	}
-
-}
-
-#control:hover {
-	opacity: 1;
-
-}
-
-/* * */
-
-#info {
-	// width: calc( 100% - 120px );
-	// position: absolute;
-    // left: 120px;
-    // top: 0;
-	width: 100%;
-
-	h1, h2, h3 {
-		text-align: center;
-	}
-
-	h2 {
-		font-size: 32px;
-	}
-
-	h3 {
-		font-size: 18px;
-	}
-}
-
-#info .inner {
-	padding: 10px;
-}
-
-#links {
-	position: absolute;
-    right: 0;
     top: 0;
-    margin: 10px;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    animation: crtAnimation 1.2s 0.2s both;
+    animation-timing-function: cubic-bezier(0.2, -0.1, 0, 1);
+    overflow: hidden;
 
-	svg {
-		fill: white;
-	}
-	a.link-youtube:hover {
-		svg { 
-			fill: red;
-		}
-	}
-	a.link-spotify svg:hover {
-		fill: #1ED760;
-	}
-}
+    &-wrapper {
+      position: absolute;
+      top: -10vh;
+      left: -50vw;
+      width: 200vw;
+      height: 120vh;
+      text-align: center;
+      overflow: hidden;
 
-#progress {
-	width: 80%;
-    background-color: darkgray;
-    margin: 0 10%;
-}
+      iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: 100%;
+        animation: lineInserted 300ms;
+        transition: height 0.3s;
+      }
+    }
 
-#bar {
-	width: 0%;
-    background-color: hotpink;
-    height: 5px;
-	margin: 5px 0;
-}
+    #background {
+      position: absolute;
+      top: 0px;
+      left: 0px;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: 0;
+    }
 
-#time {
-	display: none;
-	float: right;
-	margin-top: 5px;
-    font-size: 12px;
-}
+    #crt {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url(images/lines.jpg);
+      background-size: 7px auto;
+      mix-blend-mode: overlay;
+      animation: moveDownAnimation 150s linear infinite;
+      pointer-events: none;
+      opacity: 0.4;
+      z-index: 10;
+    }
 
-h2, h3 {
-	margin: 0;
-	padding: 0;
-	font-size: 16px;
-	font-weight: normal;
-	line-height: 1.42em;
-}
+    #vignette {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url(images/vignette.png);
+      background-size: 100% 100%;
+      mix-blend-mode: overlay;
+      pointer-events: none;
+      opacity: 0.6;
+      z-index: 11;
+    }
 
-/* Track List */
+    @keyframes crtAnimation {
+      0% {
+        transform: scaleY(0) scaleX(0);
+        filter: brightness(15) blur(0px);
+      }
+      20% {
+        transform: scaleY(0.02) scaleX(0.8);
+        filter: brightness(15) blur(0px);
+      }
+    }
 
-#list {
-	/* display: none; */
-	background-color: black;
-	color: white;
-    height: calc( 100% - 98px );
-    overflow: scroll;
-}
+    @keyframes lineInserted {
+      from {
+        height: 0;
+      }
+      to {
+        height: 80px; /* your line height here */
+      }
+    }
+  }
 
-#list ol {
-	padding: 0;
-    margin: 0;//10px 0;
-    color: darkgray;
-}
+  /* Player */
 
-#list li {
-	/* padding: 10px 14px; */
-    display: block;
-	// padding: 10px 20px;
-    padding: 15px 20px 12px 20px;
-	cursor: pointer;
-}
+  &__player {
+    position: relative;
+    width: calc(100vw - 40px);
+    height: 100vh;
+    max-width: 600px;
+    margin: 0 auto;
 
-#list h2, 
-#list h3 {
-    font-size: 14px;
-	color: white;
-}
+    .song-title,
+    .song-artist {
+      color: white;
+      font-weight: normal;
+      line-height: 1.25;
+      margin: 0;
+    }
 
-#list h3 {
-	color: darkgray;
-}
+    .song-artist {
+      opacity: .5;
+    }
 
-#list li span {
-	float: right;
-	font-size: 14px;
-}
+    &-wrapper {
+      display: flex;
+      flex-direction: column;
+      color: white;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 15;
+      overflow: hidden;
+    }
 
-/* Hover */
+    &-main {
+      background-color: $basalt;
+      width: 100%;
+      padding: 20px 20px 30px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+    }
 
-#list li:hover {
-	background-color: darkgrey;
-	color: lightgrey;
-}
-#list li:hover  h3 {
-	color: lightgrey;
-}
+    /* Current Song */
 
-/* Active Track */
+    &-current {
+      width: 100%;
+      margin-bottom: 10px;
 
-#list li.active h2 {
-	color: hotpink;
-}
+      .song-title,
+      .song-artist {
+        display: inline;
+        font-size: 2.4rem;
+      }
 
-/* #player-cover,
-#player {
-	position: absolute;
-	left: 0;
-	right: 0;
-	bottom: 18vh;
-	margin: 0 auto;
-	width: 100%;
-	max-width: 90vw;
-	z-index: 200;
-} */
+      .song-artist::before {
+        content: '';
+          display: inline-block;
+          width: 15px;
+      }
+    }
 
-#player-cover {
-	background-color: black;
-	color: white;
-	z-index: 210;
-	height: 80px;
-	// transition-timing-function: ease-out;
-	transition: opacity 4s;
-	opacity: 1;
-}
+    /* Player Controls */
 
-#player-cover.fade {
-	opacity: 0;
-}
+    &-controls {
+      display: flex;
+      align-items: center;
 
-#player-cover h3 {
-	font-size: 24px;
-	line-height: 80px;
-	padding: 0;
-	margin: 0;
-	text-align: center;
-}
-/* Header */
+      & > * {
+        display: inline-block;
+      }
 
-#header {
-	margin-top: 0;
-}
+      button {
+        width: 18px;
+        height: 18px;
+        margin: 0 6px;
+        cursor: pointer;
 
-#logo {
-	width: 80px;
-	height: 80px;
-	margin: 0.42em 0.12em;
-}
+        svg {
+          fill: white;
+          width: 18px;
+          height: 18px;
+        }
+      }
 
-h1 {
-	display: inline-block;
-	margin: 0.4em 0.2em;
-	padding: 0;
-	position: relative;
-	top: 0;
-	vertical-align: bottom;
-	font-size: 2.4em;
-}
+      #button-playpause {
+        width: 36px;
+        height: 36px;
 
-h1 span {
-	font-size: 0.48em;
-	display: block;
-	line-height: 1em;
-}
+        svg {
+          width: 36px;
+          height: 36px;
+        }
 
-/* Links */
+        &.play {
+          #icon-pause {
+            display: none;
+          }
+        }
 
-#learn-more {
-	margin-top: 3em;
-}
+        &.pause {
+          #icon-play {
+            display: none;
+          }
+        }
+      }
 
-#learn-more ul {
-	padding: 0 0 0 1.4em;
-}
+      #progress {
+        background-color: $pumice;
+        width: calc(100% - 40px);
+        height: 5px;
+        margin: 0 20px;
 
-#learn-more li span {
-	color: grey;
-	font-size: 14px;
-	white-space: nowrap;
-}
+        .song-duration {
+          display: none;
+        }
 
-/* Viewports */
+        .song-progress {
+          display: block;
+          background-color: var(--bright);
+          width: 0%;
+          height: 5px;
+        }
+      }
+    }
 
-@media screen and (max-width: 500px) /* Mobile */ {
-	body {
-		margin: 0;
-	}
-	#page {
-		position: relative;
-	}
-	#header {
-		margin-top: 0;
-	}
-	#player {
+    /* Track List */
 
-		bottom: 5vw;
-	}
-	
-}
+    &-list {
+      color: white;
+      background-color: $basalt;
+      height: 33vh;
+      border-radius: 10px 10px 0 0;
+      overflow: scroll;
 
-@media screen and (max-width: 320px) /* Mobile iPhone5 */ {
+      ol {
+        margin-bottom: 40px;
+      }
 
-}
+      &__track {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+        margin: 0 20px;
+        border-bottom: 1px solid $ash;
+        cursor: pointer;
 
-/* New */
+        &-etc {
+          display: flex;
+          align-items: center;
+          gap: 0 10px;
+          line-height: 20px;
+        }
 
-#background {
-	position: absolute; 
-	width: 100vw; 
-	height: 100vh; 
-	top: 0px; 
-	left: 0px; 
-	object-fit: cover;
-	z-index: 0;
-}
+        .song-title,
+        .song-artist {
+          font-size: 1.6rem;
+        }
 
-iframe {
-	padding: 0;
-	margin: 0;
-	border: 0;
-}
+        .song-link {
+          svg {
+            fill: white;
+            height: 20px;
+          }
 
-img#x {
-	position: absolute;
-	width: 100vw;
-	height: 100vh;
-	top: 0px;
-	left: 0px;
-	object-fit: cover;
-	z-index: 0;
-}
+          &.link-youtube:hover svg {
+            fill: #FF0000;
+          }
 
-#crt {
-	position: absolute;
-	top: 0;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	background: url(images/lines.jpg);
-	z-index: 10;
-	background-size: 7px auto;
-	mix-blend-mode: overlay;
-	pointer-events: none;
-	opacity: 0.4;
-	animation: moveDownAnimation 150s linear infinite;
-}
+          &.link-spotify:hover svg {
+            fill: #1ED760;
+          }
+        }
 
-#vignette {
-	position: absolute;
-	top: 0;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	background: url(images/vignette.png);
-	z-index: 11;
-	background-size: 100% 100%;
-	mix-blend-mode: overlay;
-	pointer-events: none;
-	opacity: 0.6;
-}
+        &.active {
+          pointer-events: none;
 
-@keyframes lineInserted {
-	from {
-	  height: 0;
-	}
-	to {
-	  height: 80px; /* your line height here */
-	}
-}
+          h2 {
+            color: var(--bright);
+          }
+        }
+      }
+    }
+  }
 
-iframe {
-	/* height: 80px; */
-	animation-duration: 0.3s;
-	animation-name: lineInserted;
-	transition: height 0.3s;
-	height: 232px;
-}
-
-/* iframe:hover{
-	height: 232px;
-} */
-
-/* Animation */
-
-@keyframes crtAnimation {
-	0% {
-	  transform: scaleY(0) scaleX(0);
-	  filter: brightness(15) blur(0px);
-	}
-	20% {
-	  transform: scaleY(0.02) scaleX(0.8);
-	  filter: brightness(15) blur(0px);
-	}
+  @media (min-width: $tablet) {
+    &__player {
+      margin: 0 20px;
+    }
+  }
 }

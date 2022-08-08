@@ -1,348 +1,302 @@
-console.log('Playlists project v4.1');
+import shuffle from '../../shared/utils/shuffle'
 
-const contentEl = document.getElementById('content') || false;
-if (contentEl) {
+(function () {
+  const Playlist = {
+    init() {
+      window.onYouTubeIframeAPIReady = this.onYouTubeIframeAPIReady
+      window.Playlist = this
 
-	contentEl.innerHTML = [
-	   ' <div id="main">',
-			'<header>',
-				'<img src="/wp-content/projects/pages/player/images/logo.svg">',
-			'</header>',
-			'<div id="video-frame">',
-				'<div id="video"></div>',
-			'</div>',
-			'<img id="background" alt="" style="">',
-			'<div id="crt"></div>',
-			'<div id="vignette"></div>',
-	   ' </div>',
-	   ' <div id="page">',
-			'<div id="frame">',
-				'<div id="player-controls">',
-					'<div id="info">',
-						'<div class="inner">',
-							'<div id="links">',
-								'<a href="/" class="link-youtube">',
-									// '<svg height="20" width="30" viewBox="-35.20005 -41.33325 305.0671 247.9995">',
-									// 	'<path d="M229.763 25.817c-2.699-10.162-10.65-18.165-20.748-20.881C190.716 0 117.333 0 117.333 0S43.951 0 25.651 4.936C15.553 7.652 7.6 15.655 4.903 25.817 0 44.236 0 82.667 0 82.667s0 38.429 4.903 56.85C7.6 149.68 15.553 157.681 25.65 160.4c18.3 4.934 91.682 4.934 91.682 4.934s73.383 0 91.682-4.934c10.098-2.718 18.049-10.72 20.748-20.882 4.904-18.421 4.904-56.85 4.904-56.85s0-38.431-4.904-56.85" fill="red"/>',
-									// 	'<path d="M93.333 117.559l61.333-34.89-61.333-34.894z"/>',
-									// '</svg>',
-									// '<svg width="30px" height="30px" viewBox="0 0 752 752">',
-									// 	'<path d="m497.55 228.2c-80.746-13.418-163.15-13.418-243.89 0-46.176 9.6719-74.984 39.465-74.984 78.34v138.13c0 39.465 28.809 68.867 75.773 78.93 40.164 6.7617 80.82 10.195 121.55 10.262 40.859-0.011719 81.645-3.375 121.95-10.066 45.781-8.6836 75.379-39.465 75.379-78.93v-138.13c0-39.266-29.602-70.047-75.773-78.535zm-57.223 156.68-98.664 59.199c-1.543 0.94141-3.3242 1.4219-5.1328 1.3828-1.7109-0.015626-3.3984-0.41797-4.9336-1.1836-3.1562-1.918-5.043-5.3867-4.9297-9.0781v-118.39c0.027344-3.5547 1.8945-6.8398 4.9297-8.6836 3.1445-1.6836 6.9219-1.6836 10.066 0l98.664 59.199h-0.003906c2.8984 1.8477 4.6523 5.0469 4.6523 8.4844s-1.7539 6.6367-4.6523 8.4844z"/>',
-									// '</svg>',
-								'</a>',
-								'<a href="/" class="link-spotify">',
-									// '<svg height="30px" width="30px" viewBox="0 0 168 168">',
-									// 	'<path d="m83.996 0.277c-46.249 0-83.743 37.493-83.743 83.742 0 46.251 37.494 83.741 83.743 83.741 46.254 0 83.744-37.49 83.744-83.741 0-46.246-37.49-83.738-83.745-83.738l0.001-0.004zm38.404 120.78c-1.5 2.46-4.72 3.24-7.18 1.73-19.662-12.01-44.414-14.73-73.564-8.07-2.809 0.64-5.609-1.12-6.249-3.93-0.643-2.81 1.11-5.61 3.926-6.25 31.9-7.291 59.263-4.15 81.337 9.34 2.46 1.51 3.24 4.72 1.73 7.18zm10.25-22.805c-1.89 3.075-5.91 4.045-8.98 2.155-22.51-13.839-56.823-17.846-83.448-9.764-3.453 1.043-7.1-0.903-8.148-4.35-1.04-3.453 0.907-7.093 4.354-8.143 30.413-9.228 68.222-4.758 94.072 11.127 3.07 1.89 4.04 5.91 2.15 8.976v-0.001zm0.88-23.744c-26.99-16.031-71.52-17.505-97.289-9.684-4.138 1.255-8.514-1.081-9.768-5.219-1.254-4.14 1.08-8.513 5.221-9.771 29.581-8.98 78.756-7.245 109.83 11.202 3.73 2.209 4.95 7.016 2.74 10.733-2.2 3.722-7.02 4.949-10.73 2.739z"/>',
-									// '</svg>',
-								'</a>',
-							'</div>',
-							'<h2>&nbsp;</h2>',
-							'<h3>&nbsp;</h3>',
-							'<div id="progress">',
-								'<div id="bar"></div>',
-								'<span id="time">0:00</span>',
-							'</div>',
-						'</div>',
-					'</div>',
+      this.path = '/wp-content/projects/pages/player/'
+      this.playState = -1
+      this.trackNumber = 0
+      this.tracks = shuffle(window.tracks || {})
+      this.gifs = shuffle(window.gifs || [])
 
-					'<div id="control">',
-						'<button aria-label="Previous" id="button-skip-back">',
-							'<svg role="img" viewBox="0 0 16 16"><path d="M3.3 1a.7.7 0 01.7.7v5.15l9.95-5.744a.7.7 0 011.05.606v12.575a.7.7 0 01-1.05.607L4 9.149V14.3a.7.7 0 01-.7.7H1.7a.7.7 0 01-.7-.7V1.7a.7.7 0 01.7-.7h1.6z"></path></svg>',
-						'</button>',
-						'<button aria-label="Play" id="button-playpause" class="play">',
-							'<svg id="icon-play" role="img" viewBox="0 0 16 16"><path d="M3 1.713a.7.7 0 011.05-.607l10.89 6.288a.7.7 0 010 1.212L4.05 14.894A.7.7 0 013 14.288V1.713z"></path></svg>',
-							'<svg id="icon-pause" role="img" viewBox="0 0 16 16"><path d="M2.7 1a.7.7 0 00-.7.7v12.6a.7.7 0 00.7.7h2.6a.7.7 0 00.7-.7V1.7a.7.7 0 00-.7-.7H2.7zm8 0a.7.7 0 00-.7.7v12.6a.7.7 0 00.7.7h2.6a.7.7 0 00.7-.7V1.7a.7.7 0 00-.7-.7h-2.6z"></path></svg>',
-						'</button>',
-						'<button aria-label="Next" id="button-skip-forward">',
-							'<svg role="img" viewBox="0 0 16 16"><path d="M12.7 1a.7.7 0 00-.7.7v5.15L2.05 1.107A.7.7 0 001 1.712v12.575a.7.7 0 001.05.607L12 9.149V14.3a.7.7 0 00.7.7h1.6a.7.7 0 00.7-.7V1.7a.7.7 0 00-.7-.7h-1.6z"></path></svg>',
-						'</button>',
-					'</div>',
+      this.insertHTML()
+      this.saveSelectors()
+      this.run()
+    },
 
-				'</div>',
-				'<div id="list">',
-					'<ol></ol>',
-				'</div>',
-			'</div>',
-		'</div>',
-	].join('').replace(	'', '')
-}
+    insertHTML() {
+      const contentEl = document.getElementById('content')
+      if (contentEl) {
+        contentEl.classList.add('playlist')
 
-const Playlist = {
+        contentEl.innerHTML = `
+          <div id="main" class="playlist__video">
+            <div class="playlist__video-wrapper">
+              <div id="video"></div>
+            </div>
+            <img id="background">
+            <div id="crt"></div>
+            <div id="vignette"></div>
+          </div>
+          <div id="page" class="playlist__player">
+            <div class="playlist__player-wrapper">
+              <div class="playlist__player-main">
+                <div id="info" class="playlist__player-current">
+                  <h2 class="song-title">&nbsp;</h2>
+                  <h3 class="song-artist">&nbsp;</h3>
+                </div>
+                <div class="playlist__player-controls">
+                  <button aria-label="Previous" id="button-skip-back">
+                    <svg role="img" viewBox="0 0 16 16"><path d="M3.3 1a.7.7 0 01.7.7v5.15l9.95-5.744a.7.7 0 011.05.606v12.575a.7.7 0 01-1.05.607L4 9.149V14.3a.7.7 0 01-.7.7H1.7a.7.7 0 01-.7-.7V1.7a.7.7 0 01.7-.7h1.6z"></path></svg>
+                  </button>
+                  <button aria-label="Play" id="button-playpause" class="play">
+                    <svg id="icon-play" role="img" viewBox="0 0 16 16"><path d="M3 1.713a.7.7 0 011.05-.607l10.89 6.288a.7.7 0 010 1.212L4.05 14.894A.7.7 0 013 14.288V1.713z"></path></svg>
+                    <svg id="icon-pause" role="img" viewBox="0 0 16 16"><path d="M2.7 1a.7.7 0 00-.7.7v12.6a.7.7 0 00.7.7h2.6a.7.7 0 00.7-.7V1.7a.7.7 0 00-.7-.7H2.7zm8 0a.7.7 0 00-.7.7v12.6a.7.7 0 00.7.7h2.6a.7.7 0 00.7-.7V1.7a.7.7 0 00-.7-.7h-2.6z"></path></svg>
+                  </button>
+                  <button aria-label="Next" id="button-skip-forward">
+                    <svg role="img" viewBox="0 0 16 16"><path d="M12.7 1a.7.7 0 00-.7.7v5.15L2.05 1.107A.7.7 0 001 1.712v12.575a.7.7 0 001.05.607L12 9.149V14.3a.7.7 0 00.7.7h1.6a.7.7 0 00.7-.7V1.7a.7.7 0 00-.7-.7h-1.6z"></path></svg>
+                  </button>
+                  <div id="progress">
+                    <span class="song-duration meta">0:00</span>
+                    <span class="song-progress"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="playlist__player-list">
+                <ol></ol>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    },
 
-	init() {
-		console.log('Init player v10.00.01');
+    saveSelectors() {
+      this.background = document.getElementById('background')
+      this.playPauseBtn = document.getElementById('button-playpause')
+      this.currentSong = document.querySelector('.playlist__player-main .song-title')
+      this.currentArtist = document.querySelector('.playlist__player-main .song-artist')
+      this.currentDuration = document.querySelector('.playlist__player-main .song-duration')
+      this.progressBar = document.querySelector('.playlist__player-main .song-progress')
+      this.trackEls = document.getElementsByClassName('playlist__player-list__track')
+    },
 
-		window.onYouTubeIframeAPIReady = this.onYouTubeIframeAPIReady
-		window.Playlist = Playlist
+    run() {
+      this.setBackground()
+      this.initiatePlayer()
+    },
 
-		this.path = '/wp-content/projects/pages/player/'
-		this.playState = -1;
-		this.trackNumber = 0;
-		this.tracks = this.shuffle( window.tracks || {} );
-		this.gifs = this.shuffle( window.gifs || {} );
+    initiatePlayer() {
+      var tag = document.createElement('script')
+      tag.src = location.protocol + '//www.youtube.com/iframe_api'
+      var firstScriptTag = document.getElementsByTagName('script')[0]
+      firstScriptTag.parentNode.insertBefore(tag, firstScriptTag)
+    },
 
-		this.run()
-	},
+    onYouTubeIframeAPIReady() {
+      Playlist.renderPlayer()
+      Playlist.renderTrackList()
+      Playlist.addEvents()
+    },
 
-	run() {
-		console.log('Run: Track 0:', this.tracks[0].name );
-		this.setBackground()
-		this.initiatePlayer();
-		this.addEvents()
-	},
+    renderPlayer() {
+      /* https://developers.google.com/youtube/player_parameters */
+      const track = this.tracks[0]
+      const videoId = this.getVideoId(track)
 
-	addEvents() {
-		const self = this
-		document.body.addEventListener('click', (event) => {
-			self.setBackground( true )
-		});
+      this.player = new YT.Player('video', {
+        height: '400',
+        width: '600',
+        videoId: videoId,
+        playerVars: {
+          'fs': 0,
+          'rel': 0,
+          'controls': 0,
+          'disablekb': 1,
+          'playsinline': 1,
+          'enablejsapi': 1,
+          'modestbranding': 1,
+          'iv_load_policy': 3,
+        },
+        events: {
+          'onReady': () => this.updateTrackInformation(),
+          'onStateChange': (e) => this.onPlayerStateChange(e)
+        }
+      })
+    },
 
-		document.getElementById('button-playpause').addEventListener('click', function(e) {
-			self.managePlayback(this)
-			e.stopPropagation()
-		});
+    renderTrackList() {
+      const trackListEl = document.querySelector('.playlist__player-list ol')
+      if (trackListEl) {
+        let html = ''
+        this.tracks.forEach((track, i) => {
+          html += `
+            <li class="playlist__player-list__track" data-name="${track.name}" data-track-index="${i}">
+              <div class="playlist__player-list__track-info">
+                <h2 class="song-title">${track.name}</h2>
+                <h3 class="song-artist">${track.artist}</h3>
+              </div>
+              <div class="playlist__player-list__track-etc">
+                <span class="song-duration meta">${track.duration}</span>
+                <a class="song-link link-youtube" href="${track.youtube}" target="_blank">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="15" viewBox="0 0 20 15" fill="none"><path d="M15.8463 0H4.15374C1.85969 0 0 1.85969 0 4.15374V9.99876C0 12.2928 1.85969 14.1525 4.15374 14.1525H15.8463C18.1403 14.1525 20 12.2928 20 9.99876V4.15374C20 1.85969 18.1403 0 15.8463 0ZM13.0371 7.36063L7.56814 9.969C7.42241 10.0385 7.25408 9.93225 7.25408 9.77082V4.39105C7.25408 4.22732 7.42684 4.12121 7.57287 4.19522L13.0418 6.96662C13.2044 7.04901 13.2016 7.2822 13.0371 7.36063Z"/></svg></a>
+                <a class="song-link link-spotify" href="${track.spotify}" target="_blank">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M9.99992 0.000150004C4.47721 0.000150004 0 4.47731 0 10.0001C0 15.5231 4.47721 20.0001 9.99992 20.0001C15.5232 20.0001 20 15.5233 20 10.0001C20 4.47761 15.5232 0.000600015 9.99978 0.000600015L9.99992 0V0.000150004ZM14.5859 14.4232C14.4068 14.7169 14.0223 14.8102 13.7285 14.6297C11.3807 13.1955 8.42492 12.8708 4.94401 13.6661C4.60861 13.7424 4.27426 13.5323 4.19776 13.1967C4.12096 12.8612 4.33036 12.5268 4.66666 12.4505C8.47592 11.5801 11.7434 11.9548 14.3793 13.5657C14.6732 13.746 14.7663 14.1293 14.5859 14.4232ZM15.8099 11.7003C15.5841 12.067 15.1041 12.1829 14.7375 11.9572C12.0495 10.305 7.95227 9.82644 4.77286 10.7917C4.36051 10.9162 3.92506 10.6839 3.79996 10.2723C3.67576 9.85989 3.90826 9.42533 4.31986 9.29993C7.95152 8.198 12.4664 8.73172 15.5532 10.6287C15.9198 10.8544 16.0356 11.3344 15.81 11.7006V11.7004L15.8099 11.7003ZM15.915 8.86492C12.692 6.95057 7.37462 6.77462 4.29751 7.70854C3.80341 7.8584 3.28081 7.57954 3.13111 7.08528C2.98141 6.59086 3.26011 6.0687 3.75451 5.91855C7.28687 4.84617 13.1589 5.05333 16.8696 7.25628C17.315 7.52014 17.4608 8.09405 17.1968 8.53791C16.934 8.98237 16.3584 9.12893 15.9155 8.86492H15.915Z"/></svg>
+                </a>
+            </li>
+          `
+        })
 
-		// document.getElementById('button-playpause').addEventListener('click', (event) => {
-		// 	self.managePlayback(event)
-		// 	event.stopPropagation()
-		// });
-	},
+        trackListEl.innerHTML = html
+        this.setActiveTrackInList()
+      }
+    },
 
-	setBackground( x ) {
-		console.log('setBackground')
-		const self = Playlist
-		if (self.gifs.length === 0) {
-			self.gifs = self.shuffle( gifs )
-		}
+    addEvents() {
+      // Debug helper: Playlist.player.seekTo( 60*3+40 )
 
-		const gif = self.gifs.shift()
-		const bkgndEl = document.getElementById( 'background' )
+      const visualBG = document.querySelector('.playlist__video')
+      visualBG.addEventListener('click', () => this.setBackground(true))
 
-		if (x) {
-			bkgndEl.src = self.path + '/gifs/static/' + ((Math.random() < 0.5) ? 1 : 2)+ '.gif'
-			setTimeout(function(){
-				bkgndEl.src = self.path + '/gifs/' + gif
-			}, 422)
-		} else {
-			bkgndEl.src = self.path + '/gifs/' + gif
-		}
-	},
+      const prevBtn = document.getElementById('button-skip-back')
+      prevBtn.addEventListener('click', () => this.playPrevTrack())
 
-	shuffle: function( array ) {
-		let i = array.length
-		let t, r;
-		while (0 !== i) {
-			r = Math.floor( Math.random() * i );
-			i -= 1; t = array[i]; array[i] = array[r]; array[r] = t;
-		}
-		return array
-	},
+      const nextBtn = document.getElementById('button-skip-forward')
+      nextBtn.addEventListener('click', () => this.playNextTrack())
 
-	initiatePlayer() {
-		var tag = document.createElement('script');
-		tag.src = location.protocol + '//www.youtube.com/iframe_api';
-		var firstScriptTag = document.getElementsByTagName('script')[0];
-		firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-	},
+      this.playPauseBtn.addEventListener('click', e => this.managePlayback(e.currentTarget))
 
-	updateTrackInformation() {
-		var track = this.tracks[ this.trackNumber ];
-		document.querySelector('#info h2').innerText = track.name;
-		document.querySelector('#info h3').innerText = track.artist;
-		document.querySelector('#info #time').innerText = track.duration;
-		// document.querySelector('#links').innerHTML = [
-		// 	'<a href="' + track.youtube + '" class="link-youtube" target="_blank">YT</a>',
-		// 	'<a href="' + track.spotify + '" class="link-spotify" target="_blank">SP</a>'
-		// ].join('');
-		var el = document.querySelector('#links');
-		el.querySelector('.link-youtube').href = track.youtube;
-		el.querySelector('.link-spotify').href = track.spotify;
-	},
+      Array.from(this.trackEls).forEach(track => {
+        track.addEventListener('click', e => {
+          var trackIndex = e.currentTarget.dataset.trackIndex
+          this.playNewTrack(trackIndex)
+        })
+      })
+    },
 
-	renderTrackList() {
-		console.log('renderTrackList')
-		var trackListEl = document.querySelector('#list ol') || false;
-		var html = '';
-		if (trackListEl) {
-			var i = 0;
-			this.tracks.forEach(track => {
-				html += [
-					'<li data-name="' + track.name + '" data-track-index="' + i + '">',
-						'<span style="">' + track.duration + '</span>',
-						'<h2>' + track.name + '</h2>',
-						'<h3>' + track.artist + '</h3>',
-					'</li>'
-				].join('');
-				i++;
-			});
+    updateTrackInformation() {
+      const track = this.tracks[this.trackNumber]
 
-			trackListEl.innerHTML = html;
-			Playlist.setActiveTrackInList();
+      this.currentSong.innerText = track.name
+      this.currentArtist.innerText = track.artist
+      this.currentDuration.innerText = track.duration
+    },
 
-			// Track from list of Tracks
+    onPlayerStateChange(event) {
+      this.playState = event.data
 
-			setTimeout(function(){
-				var trackEls = trackListEl.querySelectorAll('li');
-				for (var i = 0, l = trackEls.length; i < l; i++) {
-					trackEls[i].addEventListener('click', function() {
-						var trackIndex = this.getAttribute('data-track-index');
-						Playlist.playTrack( trackIndex );
-					});
-				}
-			}, 42);
+      // PLAYING = 1; PAUSED = 2; ENDED = 0
 
-		}
-	},
+      if (this.playState === YT.PlayerState.PLAYING) {
+        this.managePlayBackButton('pause')
+        this.updateRemainingTime()
+      } else if (this.playState === YT.PlayerState.PAUSED) {
+        this.managePlayBackButton('play')
+      } else if (this.playState === YT.PlayerState.ENDED) {
+        this.playNextTrack()
+      }
+    },
 
-	setActiveTrackInList(){
-		var trackEls = document.querySelectorAll('#list ol li');
-		if (trackEls.length) {
-			for (var i = 0, l = trackEls.length; i < l; i++) {
-				if (i === parseInt(Playlist.trackNumber, 10)) {
-					trackEls[i].className = 'active';
-				} else {
-					trackEls[i].className = '';
-				}
-			}
-		}
-	},
+    managePlayBackButton(status) {
+      this.playPauseBtn.className = status
+    },
 
-	getVideoId( track ){
-		return track.youtube.replace('https://www.youtube.com/watch?v=', '');
-	},
+    updateRemainingTime() {
+      if (this.playState === YT.PlayerState.PLAYING) {
+        setTimeout(() => {
+          const duration = this.player.getDuration()
+          const current = this.player.getCurrentTime()
 
-	playTrack( trackIndex ) {
-		var self = Playlist;
-		var track = self.tracks[ trackIndex ];
-		if (track) {
-			self.trackNumber = trackIndex;
-			var videoId = self.getVideoId( track );
-			self.player.loadVideoById(videoId);
-			self.updateTrackInformation();
-			self.setActiveTrackInList();
-		} else {
-			console.warn('Unable to get track information');
-		}
-	},
+          const diff = duration - current
+          const minutes = parseInt(diff / 60, 10)
+          let seconds = parseInt(diff % 60, 10)
+          seconds = (seconds < 10) ? '0' + seconds : seconds
 
-	playCurrentTrack() {
-		console.log('Play', Playlist.player);
-		Playlist.player.playVideo();
-		Playlist.setActiveTrackInList();
-	},
+          this.currentDuration.innerText = (minutes > 0) ? `${minutes}:${seconds}` : seconds
+          this.progressBar.style.width = `${((100 * current) / duration).toFixed(2)}%`
 
-	playNextTrack(){
-		// Debug helpder: Playlist.player.seekTo( 60*3+40 );
-		var self = Playlist;
-		var numberOfTracks = self.tracks.length;
+          this.updateRemainingTime()
+        }, 1000)
+      }
+    },
 
-		var trackNumber = self.trackNumber + 1;
-		if (trackNumber >= numberOfTracks) {
-			trackNumber = 0; // Loop to beginning
-		}
+    setBackground(staticTransition) {
+      // regenerate gifs list once user has cycled through all
+      if (this.gifs.length <= 1) {
+        this.gifs = shuffle(window.gifs)
+      }
 
-		self.playTrack( trackNumber )
-		self.setActiveTrackInList();
-	},
+      const gif = this.gifs.shift()
 
-	pauseCurrentTrack() {
-		console.log('pauseCurrentTrack');
-		Playlist.player.pauseVideo();
-	},
+      if (staticTransition) {
+        this.background.src = `${this.path}/gifs/static/${((Math.random() < 0.5) ? 1 : 2)}.gif`
+        setTimeout(() => this.background.src = `${this.path}/gifs/${gif}`, 422)
+      } else {
+        this.background.src = `${this.path}/gifs/${gif}`
+      }
+    },
 
-	renderPlayer() {
-		console.log('renderPlayer', this.tracks)
-		/* https://developers.google.com/youtube/player_parameters */
-		var track = this.tracks[ 0 ];
-		var videoId = Playlist.getVideoId( track );
-		window.Playlist.player = new YT.Player('video', {
-			height: '400',
-			width:  '600',
-			videoId: videoId,
-			playerVars: {
-				'fs': 0,
-				'rel': 0,
-				'controls': 0,
-				'disablekb': 1,
-				'playsinline': 1,
-				'enablejsapi': 1,
-				'modestbranding': 1,
-				'iv_load_policy': 3,
-			},
-			events: {
-				'onReady': this.onPlayerReady,
-				'onStateChange': this.onPlayerStateChange
-			}
-		});
+    setActiveTrackInList() {
+      Array.from(this.trackEls).forEach((track, i) => {
+        if (i === this.trackNumber) {
+          track.classList.add('active')
+        } else {
+          track.classList.remove('active')
+        }
+      })
+    },
 
-	},
+    managePlayback(el) {
+      var action = el.className
+      if (action === 'play') {
+        this.playCurrentTrack()
+      } else {
+        this.pauseCurrentTrack()
+      }
+    },
 
-	onPlayerReady(event) {
-		Playlist.updateTrackInformation();
-	},
+    playCurrentTrack() {
+      this.player.playVideo()
+      this.setActiveTrackInList()
+    },
 
-	onPlayerStateChange(event) {
-		var self = Playlist;
-		const data = parseInt(event.data, 10)
-		self.playState = data;
-		if (data === YT.PlayerState.PLAYING) {
-			// console.log('PLAYING')
-			self.managePlayBackButton('pause');
-			self.updateRemainingTime();
-		}
+    pauseCurrentTrack() {
+      this.player.pauseVideo()
+    },
 
-		if (data === YT.PlayerState.PAUSED) {
-			// console.log('PAUSED')
-			self.managePlayBackButton('play');
-		}
+    playNextTrack() {
+      var trackNumber = this.trackNumber + 1
+      if (trackNumber >= this.tracks.length) {
+        trackNumber = 0 // Loop to beginning
+      }
 
-		if (data === YT.PlayerState.ENDED) {
-			// console.log('ENDED')
-			self.playNextTrack();
-		}
-	},
+      this.playNewTrack(trackNumber)
+      this.setActiveTrackInList()
+    },
 
-	managePlayback(el, x) {
-		var action = el.className;
-		if (action === 'play') {
-			this.playCurrentTrack()
-		} else {
-			this.pauseCurrentTrack()
-		}
-	},
+    playPrevTrack() {
+      var trackNumber = this.trackNumber - 1
+      if (trackNumber < 0) {
+        trackNumber = this.tracks.length - 1 // Loop to end
+      }
 
-	managePlayBackButton( status ) {
-		console.log('managePlayBackButton', status)
-		var el = document.getElementById('button-playpause');
-		var action = el.className;
-		el.className = status;
-	},
+      this.playNewTrack(trackNumber)
+      this.setActiveTrackInList()
+    },
 
-	updateRemainingTime(){
-		if (this.playState === YT.PlayerState.PLAYING) {
-			var self = this;
-			setTimeout(function(){
-				var duration = Playlist.player.getDuration();
-				var current = Playlist.player.getCurrentTime();
-				var diff = duration - current;
-				var minutes = parseInt(diff / 60, 10);
-				var seconds = parseInt(diff % 60, 10);
-				seconds = (seconds <10) ? '0' + seconds : seconds;
-				document.querySelector('#info #time').innerText = (minutes > 0) ? minutes + ':' + seconds : seconds;
-				document.getElementById('bar').style.width = ((100 * current) / duration ).toFixed(2) + '%';
-				self.updateRemainingTime()
-			}, 1000);
-		}
-	},
+    playNewTrack(trackIndex) {
+      const track = this.tracks[trackIndex]
+      if (track) {
+        const videoId = this.getVideoId(track)
 
-	/* YouTube Callback */
+        this.trackNumber = trackIndex
 
-	onYouTubeIframeAPIReady() {
-		console.log('onYouTubeIframeAPIReady')
-		Playlist.renderPlayer();
-		Playlist.renderTrackList()
-	}
-};
+        this.player.loadVideoById(videoId)
+        this.setBackground(true)
+        this.updateTrackInformation()
+        this.setActiveTrackInList()
+      } else {
+        console.warn('Unable to get track information')
+      }
+    },
 
-Playlist.init()
+    getVideoId(track) {
+      return track.youtube.replace('https://www.youtube.com/watch?v=', '')
+    },
+  }
 
+  Playlist.init()
+}())
