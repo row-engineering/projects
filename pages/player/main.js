@@ -1,4 +1,7 @@
+import ajax from '../../shared/utils/ajax'
 import shuffle from '../../shared/utils/shuffle'
+
+import gifs from './gifs'
 
 (function () {
   const Playlist = {
@@ -9,12 +12,25 @@ import shuffle from '../../shared/utils/shuffle'
       this.path = '/wp-content/projects/pages/player/'
       this.playState = -1
       this.trackNumber = 0
-      this.tracks = shuffle(window.tracks || {})
-      this.gifs = shuffle(window.gifs || [])
+      this.tracks = []
+      this.gifs = shuffle(gifs)
 
+      this.loadScripts()
       this.insertHTML()
       this.saveSelectors()
-      this.run()
+      this.setBackground()
+    },
+
+    loadScripts() {
+      // load playlist & set tracks
+      const playlist = window.config && config.playlist ? config.playlist : '2022'
+      ajax(`/wp-content/projects/pages/player/playlists/${playlist}.json`, (r) => Playlist.tracks = JSON.parse(r))
+
+      // load YouTube API
+      const tag = document.createElement('script')
+      tag.src = `${location.protocol}//www.youtube.com/iframe_api`
+      const firstScriptTag = document.getElementsByTagName('script')[0]
+      firstScriptTag.parentNode.insertBefore(tag, firstScriptTag)
     },
 
     insertHTML() {
@@ -74,19 +90,8 @@ import shuffle from '../../shared/utils/shuffle'
       this.trackEls = document.getElementsByClassName('playlist__player-list__track')
     },
 
-    run() {
-      this.setBackground()
-      this.initiatePlayer()
-    },
-
-    initiatePlayer() {
-      var tag = document.createElement('script')
-      tag.src = location.protocol + '//www.youtube.com/iframe_api'
-      var firstScriptTag = document.getElementsByTagName('script')[0]
-      firstScriptTag.parentNode.insertBefore(tag, firstScriptTag)
-    },
-
     onYouTubeIframeAPIReady() {
+      console.log('onYouTubeIframeAPIReady')
       Playlist.renderPlayer()
       Playlist.renderTrackList()
       Playlist.addEvents()
@@ -95,6 +100,11 @@ import shuffle from '../../shared/utils/shuffle'
     renderPlayer() {
       /* https://developers.google.com/youtube/player_parameters */
       const track = this.tracks[0]
+
+      if (!track) {
+        return
+      }
+
       const videoId = this.getVideoId(track)
 
       this.player = new YT.Player('video', {
@@ -216,7 +226,7 @@ import shuffle from '../../shared/utils/shuffle'
     setBackground(staticTransition) {
       // regenerate gifs list once user has cycled through all
       if (this.gifs.length <= 1) {
-        this.gifs = shuffle(window.gifs)
+        this.gifs = shuffle(gifs)
       }
 
       const gif = this.gifs.shift()
