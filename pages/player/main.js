@@ -19,18 +19,21 @@ import gifs from './gifs'
       this.tracks = []
       this.gifs = shuffle(gifs)
 
-      this.loadScripts()
+      this.loadPlaylist()
       this.insertHTML()
       this.saveSelectors()
       this.setBackground()
     },
 
-    loadScripts() {
-      // load playlist & set tracks
+    loadPlaylist() {
       const playlist = window.config && config.playlist ? config.playlist : '2022'
-      ajax(`/wp-content/projects/pages/player/playlists/${playlist}.json`, (r) => Playlist.tracks = JSON.parse(r))
+      ajax(`/wp-content/projects/pages/player/playlists/${playlist}.json`, (r) => {
+        Playlist.tracks = JSON.parse(r)
+        Playlist.loadYouTube()
+      })
+    },
 
-      // load YouTube API
+    loadYouTube() {
       const tag = document.createElement('script')
       tag.src = `${location.protocol}//www.youtube.com/iframe_api`
       const firstScriptTag = document.getElementsByTagName('script')[0]
