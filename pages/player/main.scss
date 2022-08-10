@@ -62,11 +62,10 @@
 
     &-video {
       position: absolute;
-      top: -10vh;
-      left: -50vw;
-      width: 200vw;
-      height: 120vh;
-      text-align: center;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
       overflow: hidden;
 
       iframe {
@@ -75,9 +74,10 @@
         left: 50%;
         right: 0;
         transform: translate(-50%, -50%);
-        width: 177.78vh;
-        height: 100vh;
+        width: 233.33vh;
+        height: 120vh;
         min-width: 100vw;
+        max-width: none;
         animation: lineInserted 300ms;
         transition: height 300ms;
         pointer-events: none;
@@ -92,7 +92,7 @@
       height: 100vh;
       object-fit: cover;
       z-index: 0;
-      
+
       .show-video & {
         display: none;
       }
