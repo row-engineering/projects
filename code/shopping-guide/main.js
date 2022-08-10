@@ -1,4 +1,4 @@
-import '../../vendor/isotope/isotope.row.min';
+import '../../vendor/isotope/isotope.row.min'
 import ajax from '../../shared/utils/ajax'
 
 (function() {

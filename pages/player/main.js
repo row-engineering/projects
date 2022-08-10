@@ -1,4 +1,7 @@
+import ajax from '../../shared/utils/ajax'
 import shuffle from '../../shared/utils/shuffle'
+
+import gifs from './gifs'
 
 (function () {
   const Playlist = {
@@ -7,14 +10,31 @@ import shuffle from '../../shared/utils/shuffle'
       window.Playlist = this
 
       this.path = '/wp-content/projects/pages/player/'
+      this.selectedMedia = 'gif'
+      this.infoHidden = false
+      this.tracklistHidden = false
+      this.firstInteraction = true
       this.playState = -1
       this.trackNumber = 0
-      this.tracks = shuffle(window.tracks || {})
-      this.gifs = shuffle(window.gifs || [])
+      this.tracks = []
+      this.gifs = shuffle(gifs)
 
+      this.loadScripts()
       this.insertHTML()
       this.saveSelectors()
-      this.run()
+      this.setBackground()
+    },
+
+    loadScripts() {
+      // load playlist & set tracks
+      const playlist = window.config && config.playlist ? config.playlist : '2022'
+      ajax(`/wp-content/projects/pages/player/playlists/${playlist}.json`, (r) => Playlist.tracks = JSON.parse(r))
+
+      // load YouTube API
+      const tag = document.createElement('script')
+      tag.src = `${location.protocol}//www.youtube.com/iframe_api`
+      const firstScriptTag = document.getElementsByTagName('script')[0]
+      firstScriptTag.parentNode.insertBefore(tag, firstScriptTag)
     },
 
     insertHTML() {
@@ -22,23 +42,36 @@ import shuffle from '../../shared/utils/shuffle'
       if (contentEl) {
         contentEl.classList.add('playlist')
 
+        const title = document.querySelector('.page-heading__title').innerHTML
+
         contentEl.innerHTML = `
-          <div id="main" class="playlist__video">
-            <div class="playlist__video-wrapper">
+          <div id="main" class="playlist__media">
+            <div class="playlist__media-video">
               <div id="video"></div>
             </div>
-            <img id="background">
+            <img class="playlist__media-gif">
             <div id="crt"></div>
             <div id="vignette"></div>
           </div>
           <div id="page" class="playlist__player">
             <div class="playlist__player-wrapper">
+              <div class="playlist__player-info">
+                <h1 class="playlist__player-info__title">${title}</h1>
+              </div>
               <div class="playlist__player-main">
                 <div id="info" class="playlist__player-current">
                   <h2 class="song-title">&nbsp;</h2>
                   <h3 class="song-artist">&nbsp;</h3>
                 </div>
-                <div class="playlist__player-controls">
+                <div class="playlist__player-interface">
+                  <button aria-label="Toggle between music video & GIF" id="button-toggle-media">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26" fill="none" stroke="white"><rect x="1.5" y="8.5" width="19" height="16" rx="3.5" stroke-width="3"/><line x1="4.70711" y1="1.29289" x2="11.7071" y2="8.29289" stroke-width="2"/><line y1="-1" x2="9.8995" y2="-1" transform="matrix(-0.707107 0.707107 0.707107 0.707107 18 2)" stroke-width="2"/></svg>
+                  </button>
+                  <button aria-label="Display page info" id="button-toggle-info" class="active">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23"><g style="transform: translate(-31px, -3px);"><circle cx="42" cy="15" r="10" stroke-width="2" fill="none" stroke="white"/><path d="M38.8618 19V17.6364H40.8909V13.8182H38.8618V12.4545H42.7455V17.6364H44.7745V19H38.8618ZM41.9055 11.4073C41.5345 11.4073 41.2327 11.3527 41 11.2436C40.7673 11.1273 40.6509 10.9273 40.6509 10.6436V10.5018C40.6509 10.2109 40.7673 10.0073 41 9.89091C41.2327 9.76727 41.5345 9.70545 41.9055 9.70545C42.2764 9.70545 42.5782 9.76727 42.8109 9.89091C43.0436 10.0073 43.16 10.2109 43.16 10.5018V10.6436C43.16 10.9273 43.0436 11.1273 42.8109 11.2436C42.5782 11.3527 42.2764 11.4073 41.9055 11.4073Z" fill="white" stroke="none"/></g></svg>
+                  </button>
+                </div>
+                <div class="playlist__player-playback">
                   <button aria-label="Previous" id="button-skip-back">
                     <svg role="img" viewBox="0 0 16 16"><path d="M3.3 1a.7.7 0 01.7.7v5.15l9.95-5.744a.7.7 0 011.05.606v12.575a.7.7 0 01-1.05.607L4 9.149V14.3a.7.7 0 01-.7.7H1.7a.7.7 0 01-.7-.7V1.7a.7.7 0 01.7-.7h1.6z"></path></svg>
                   </button>
@@ -65,25 +98,18 @@ import shuffle from '../../shared/utils/shuffle'
     },
 
     saveSelectors() {
-      this.background = document.getElementById('background')
+      this.background = document.querySelector('.playlist__media')
+      this.bgGif = document.querySelector('.playlist__media-gif')
+      this.infoBlock = document.querySelector('.playlist__player-info')
       this.playPauseBtn = document.getElementById('button-playpause')
+      this.toggleInfoBtn = document.getElementById('button-toggle-info')
+      this.toggleMediaBtn = document.getElementById('button-toggle-media')
       this.currentSong = document.querySelector('.playlist__player-main .song-title')
       this.currentArtist = document.querySelector('.playlist__player-main .song-artist')
       this.currentDuration = document.querySelector('.playlist__player-main .song-duration')
       this.progressBar = document.querySelector('.playlist__player-main .song-progress')
+      this.trackList = document.querySelector('.playlist__player-list')
       this.trackEls = document.getElementsByClassName('playlist__player-list__track')
-    },
-
-    run() {
-      this.setBackground()
-      this.initiatePlayer()
-    },
-
-    initiatePlayer() {
-      var tag = document.createElement('script')
-      tag.src = location.protocol + '//www.youtube.com/iframe_api'
-      var firstScriptTag = document.getElementsByTagName('script')[0]
-      firstScriptTag.parentNode.insertBefore(tag, firstScriptTag)
     },
 
     onYouTubeIframeAPIReady() {
@@ -95,6 +121,11 @@ import shuffle from '../../shared/utils/shuffle'
     renderPlayer() {
       /* https://developers.google.com/youtube/player_parameters */
       const track = this.tracks[0]
+
+      if (!track) {
+        return
+      }
+
       const videoId = this.getVideoId(track)
 
       this.player = new YT.Player('video', {
@@ -146,24 +177,44 @@ import shuffle from '../../shared/utils/shuffle'
     },
 
     addEvents() {
-      // Debug helper: Playlist.player.seekTo( 60*3+40 )
+      // on background click: contract playlist, update random gif
+      this.background.addEventListener('click', () => this.onBGClick())
 
-      const visualBG = document.querySelector('.playlist__video')
-      visualBG.addEventListener('click', () => this.setBackground(true))
+      // manage track list height on mobile
+      if (window.matchMedia('(hover: none)').matches) {
+        // expand track list on touchstart
+        this.trackList.addEventListener('touchstart', () => {
+          console.log('touchstart')
+          this.expandTrackList()
+        })
 
+        // contract track list on touchend
+        this.trackList.addEventListener('touchend', () => {
+          console.log('touchend')
+          this.contractTrackList()
+        })
+      }
+
+      // toggle media between GIF & music video
+      this.toggleMediaBtn.addEventListener('click', () => this.toggleMedia())
+
+      // show/hide page info 
+      this.toggleInfoBtn.addEventListener('click', () => this.toggleInfo())
+
+      // go to previous track
       const prevBtn = document.getElementById('button-skip-back')
       prevBtn.addEventListener('click', () => this.playPrevTrack())
 
+      // go to next track
       const nextBtn = document.getElementById('button-skip-forward')
       nextBtn.addEventListener('click', () => this.playNextTrack())
 
+      // play/pause
       this.playPauseBtn.addEventListener('click', e => this.managePlayback(e.currentTarget))
 
+      // select a track from the list
       Array.from(this.trackEls).forEach(track => {
-        track.addEventListener('click', e => {
-          var trackIndex = e.currentTarget.dataset.trackIndex
-          this.playNewTrack(trackIndex)
-        })
+        track.addEventListener('click', e => this.playNewTrack(e.currentTarget.dataset.trackIndex))
       })
     },
 
@@ -192,6 +243,21 @@ import shuffle from '../../shared/utils/shuffle'
 
     managePlayBackButton(status) {
       this.playPauseBtn.className = status
+
+      if (this.firstInteraction) {
+        if (!this.infoHidden) {
+          this.toggleInfo()
+        }
+        this.firstInteraction = false
+      }
+
+      if (!this.tracklistHidden) {
+        this.trackList.classList.add('hide')
+        this.tracklistHidden = true
+      } else {
+        this.trackList.classList.remove('hide')
+        this.tracklistHidden = false
+      }
     },
 
     updateRemainingTime() {
@@ -216,16 +282,16 @@ import shuffle from '../../shared/utils/shuffle'
     setBackground(staticTransition) {
       // regenerate gifs list once user has cycled through all
       if (this.gifs.length <= 1) {
-        this.gifs = shuffle(window.gifs)
+        this.gifs = shuffle(gifs)
       }
 
       const gif = this.gifs.shift()
 
       if (staticTransition) {
-        this.background.src = `${this.path}/gifs/static/${((Math.random() < 0.5) ? 1 : 2)}.gif`
-        setTimeout(() => this.background.src = `${this.path}/gifs/${gif}`, 422)
+        this.bgGif.src = `${this.path}/gifs/static/${((Math.random() < 0.5) ? 1 : 2)}.gif`
+        setTimeout(() => this.bgGif.src = `${this.path}/gifs/${gif}`, 422)
       } else {
-        this.background.src = `${this.path}/gifs/${gif}`
+        this.bgGif.src = `${this.path}/gifs/${gif}`
       }
     },
 
@@ -240,7 +306,7 @@ import shuffle from '../../shared/utils/shuffle'
     },
 
     managePlayback(el) {
-      var action = el.className
+      const action = el.className
       if (action === 'play') {
         this.playCurrentTrack()
       } else {
@@ -258,7 +324,7 @@ import shuffle from '../../shared/utils/shuffle'
     },
 
     playNextTrack() {
-      var trackNumber = this.trackNumber + 1
+      const trackNumber = this.trackNumber + 1
       if (trackNumber >= this.tracks.length) {
         trackNumber = 0 // Loop to beginning
       }
@@ -268,7 +334,7 @@ import shuffle from '../../shared/utils/shuffle'
     },
 
     playPrevTrack() {
-      var trackNumber = this.trackNumber - 1
+      const trackNumber = this.trackNumber - 1
       if (trackNumber < 0) {
         trackNumber = this.tracks.length - 1 // Loop to end
       }
@@ -278,6 +344,8 @@ import shuffle from '../../shared/utils/shuffle'
     },
 
     playNewTrack(trackIndex) {
+      trackIndex = parseInt(trackIndex)
+
       const track = this.tracks[trackIndex]
       if (track) {
         const videoId = this.getVideoId(track)
@@ -296,6 +364,53 @@ import shuffle from '../../shared/utils/shuffle'
     getVideoId(track) {
       return track.youtube.replace('https://www.youtube.com/watch?v=', '')
     },
+
+    onBGClick() {
+      console.log('background click')
+      this.setBackground(true)
+      this.trackList.classList.remove('expand')
+    },
+
+    toggleMedia() {
+      if (this.selectedMedia === 'gif') {
+        this.selectedMedia = 'video'
+        this.background.classList.add('show-video')
+        this.toggleMediaBtn.classList.add('active')
+      } else {
+        this.selectedMedia = 'gif'
+        this.background.classList.remove('show-video')
+        this.toggleMediaBtn.classList.remove('active')
+      }
+    },
+
+    toggleInfo() {
+      if (this.infoHidden) {
+        this.infoBlock.classList.remove('fade-out')
+        this.toggleInfoBtn.classList.add('active')
+        this.infoHidden = false
+      } else {
+        this.infoBlock.classList.add('fade-out')
+        this.toggleInfoBtn.classList.remove('active')
+        this.infoHidden = true
+      }
+    },
+
+    expandTrackList() {
+      this.trackList.classList.add('expand')
+      this.trackList.classList.remove('hide')
+    },
+
+    contractTrackList() {
+      this.expandedListTimeout = setTimeout(() => {
+        // if there's already a timeout, clear it
+        if (this.expandedListTimeout) {
+          console.log('clear existing expandedListTimeout')
+          this.expandedListTimeout = false
+        }
+        console.log('contract track list')
+        this.trackList.classList.remove('expand')
+      }, 10000)
+    }
   }
 
   Playlist.init()
