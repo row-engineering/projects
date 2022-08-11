@@ -536,7 +536,7 @@ body.blackouts.dark-mode {
     }
   }
 
-  /* GLOSSARY & STEPTHROUGH ASIDES*/
+  /* STEPTHROUGH ASIDE*/
   &__aside {
     position: relative;
     width: calc(100vw - 40px);
@@ -578,89 +578,6 @@ body.blackouts.dark-mode {
           color: white;
           font-size: 1.8rem;
           line-height: 1.5;
-        }
-      }
-    }
-
-    &--glossary {
-      .card_container {
-        margin: 50px 15px;
-        flex-basis: 300px;
-        height: 350px;
-        border-radius: 10px;
-
-        &:first-child {
-          margin-left: 0;
-        }
-
-        &:last-child {
-          margin-right: 0;
-        }
-
-        .card {
-          width: 100%;
-          height: 100%;
-          transform-style: preserve-3d;
-          transition: all 0.8s ease;
-          border-radius: 10px;
-          display: inline-block;
-          cursor: pointer;
-
-          h3::after {
-            content: '';
-            display: block;
-            width: 50%;
-            height: 1px;
-            background-color: var(--dmb);
-            margin-top: 20px;
-          }
-
-          .front {
-            padding: 28px;
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            backface-visibility: hidden;
-            border: 2px solid var(--dmb);
-            border-radius: 10px;
-
-            & .curl {
-              background: linear-gradient(to bottom right, var(--dmb) 49.5%, $basalt 49.5%);
-            }
-          }
-
-          .back {
-            padding: 28px;
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            backface-visibility: hidden;
-            background: var(--dmb);
-            border: 2px solid var(--dmb);
-            transform: rotate3d(-1, 1, 0, 180deg);
-            border-radius: 10px;
-          }
-
-          &.flipCard {
-            transform: rotate3d(1, -1, 0, 180deg);
-          }
-
-          &:hover {
-            .curl {
-              width: 40px;
-              height: 40px;
-            }
-          }
-        }
-
-        .curl {
-          width: 30px;
-          height: 30px;
-          position: absolute;
-          border-radius: 10px 0 0 0;
-          right: -2.5px;
-          bottom: -2.5px;
-          transition: all 0.5s ease;
         }
       }
     }

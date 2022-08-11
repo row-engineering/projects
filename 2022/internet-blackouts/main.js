@@ -172,7 +172,7 @@ import data from './data'
         this.headingMarkup(heading)
         this.sectionMarkup(heading, postContent)
       })
-      this.createAsides()
+      this.createStepThrough()
     },
 
     headingMarkup(heading) {
@@ -241,42 +241,7 @@ import data from './data'
       }
     },
 
-    /* ASIDES */
-    createAsides() {
-      this.createGlossary()
-      this.createStepThrough()
-    },
-
-    createGlossary() {
-      let cardHTML = '<div class="blackouts__aside blackouts__aside--glossary"><div class="aside__wrapper">'
-      data.glossary.forEach(card => {
-        cardHTML += `
-          <div class="card_container aside__item">
-            <div class="card">
-              <div class="front">
-                <div class="curl"></div>
-                <h3>${card.term}</h3>
-                <p>${card.definition}</p>
-              </div>
-              <div class="back">
-                <p>${card.cardBack}</p>
-              </div>
-            </div>
-          </div>
-        `
-      })
-      cardHTML += '</div></div>'
-
-      const insertionPt = document.querySelector('.blackouts__section:nth-child(3) p:nth-last-of-type(8)')
-      if (insertionPt) {
-        insertionPt.insertAdjacentHTML('afterend', cardHTML)
-        const cards = document.querySelectorAll('.card')
-        cards.forEach((card) => card.addEventListener('click', () => {
-          card.classList.toggle('flipCard')
-        })
-        )
-      }
-    },
+    /* STEP THROUGH */
 
     createStepThrough() {
       let instructionsHTML = document.createElement('div')
