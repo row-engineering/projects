@@ -54,6 +54,22 @@
   .footer {
     display: none;
   }
+
+
+  /* Share Tools */
+
+  .sharing-btns {
+    display: none;
+    margin-right: 20px;
+
+    a {
+      margin-right: 10px;
+
+      svg {
+        stroke: none;
+      }
+    }
+  }
 }
 
 /* Player Styling */
@@ -77,8 +93,8 @@
       position: absolute;
       top: 0;
       left: 0;
-      width: 100vw;
-      height: 100vh;
+      width: 100px;
+      height: 100px;
       overflow: hidden;
 
       iframe {
@@ -105,10 +121,6 @@
       height: 100vh;
       object-fit: cover;
       z-index: 0;
-
-      .show-video & {
-        display: none;
-      }
     }
 
     #crt {
@@ -138,6 +150,19 @@
       pointer-events: none;
       opacity: 0.6;
       z-index: 11;
+    }
+
+    &.show-video {
+      .playlist__media {
+        &-video {
+          width: 100vw;
+          height: 100vh;
+        }
+
+        &-gif {
+          display: none;
+        }
+      }
     }
 
     @keyframes crtAnimation {
@@ -266,6 +291,10 @@
         &.active {
           opacity: 1;
         }
+
+        &#button-toggle-info {
+          transform: translateY(2px);
+        }
       }
     }
 
@@ -302,6 +331,14 @@
         svg {
           width: 25px;
           height: 25px;
+
+          &#icon-play {
+            transform: translate(1px, -1px);
+          }
+
+          &#icon-pause {
+            transform: translate(-1px, -1px);
+          }
         }
 
         &.play {
@@ -431,26 +468,30 @@
       font-size: 1.2rem;
     }
   }
+}
 
-  @media (min-width: $tablet) {
-    &__player {
-      margin: 0 20px;
+@media (min-width: $tablet) {
+  .page--static .sharing-btns {
+    display: flex;
+  }
 
-      &-info,
-      &-main {
-        padding-bottom: 30px;
-      }
-      
-      &-info p {
-        font-size: 2.8rem;
-        margin-top: 30px;
-      }
+  .playlist__player {
+    margin: 0 20px;
 
-      &-current {
-        .song-title,
-        .song-artist {
-          font-size: 2.4rem;
-        }
+    &-info,
+    &-main {
+      padding-bottom: 30px;
+    }
+
+    &-info p {
+      font-size: 2.8rem;
+      margin-top: 30px;
+    }
+
+    &-current {
+      .song-title,
+      .song-artist {
+        font-size: 2.4rem;
       }
     }
   }

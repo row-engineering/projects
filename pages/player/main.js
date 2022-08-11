@@ -1,3 +1,4 @@
+import social from '../../shared/social'
 import ajax from '../../shared/utils/ajax'
 import shuffle from '../../shared/utils/shuffle'
 
@@ -39,6 +40,7 @@ import gifs from './gifs'
         this.content.credits = response.content.contributors ? response.content.contributors : ''
 
         this.insertContent()
+        this.insertShareTools()
         this.saveSelectors()
         this.loadYouTube()
       })
@@ -106,7 +108,7 @@ import gifs from './gifs'
                     <svg role="img" viewBox="0 0 16 16"><path d="M3.3 1a.7.7 0 01.7.7v5.15l9.95-5.744a.7.7 0 011.05.606v12.575a.7.7 0 01-1.05.607L4 9.149V14.3a.7.7 0 01-.7.7H1.7a.7.7 0 01-.7-.7V1.7a.7.7 0 01.7-.7h1.6z" stroke="none"/></svg>
                   </button>
                   <button aria-label="Play" id="button-playpause" class="play">
-                    <svg id="icon-play" role="img" viewBox="0 0 16 16"><path d="M3 1.713a.7.7 0 011.05-.607l10.89 6.288a.7.7 0 010 1.212L4.05 14.894A.7.7 0 013 14.288V1.713z" stroke="none"/></svg>
+                    <svg id="icon-play" role="img" viewBox="0 0 16 16"><path d="M3 1.713a.7.7 0 011.05-.607l10.89 6.288a.7.7 0 010 1.212L4.05 14.894A.7.7 0 013 14.288V1.713z" stroke="none" style="transform: translateX(-1px)"/></svg>
                     <svg id="icon-pause" role="img" viewBox="0 0 16 16"><path d="M2.7 1a.7.7 0 00-.7.7v12.6a.7.7 0 00.7.7h2.6a.7.7 0 00.7-.7V1.7a.7.7 0 00-.7-.7H2.7zm8 0a.7.7 0 00-.7.7v12.6a.7.7 0 00.7.7h2.6a.7.7 0 00.7-.7V1.7a.7.7 0 00-.7-.7h-2.6z" stroke="none"/></svg>
                   </button>
                   <button aria-label="Next" id="button-skip-forward">
@@ -129,6 +131,25 @@ import gifs from './gifs'
         `
         contentEl.insertAdjacentHTML('beforeend', playerHTML)
       }
+    },
+
+    insertShareTools() {
+      let socialHTML = '<ul class="playlist__share sharing-btns">'
+      social.forEach(platform => {
+        socialHTML += `
+          <li>
+            <a href="${platform.link}" title="Share on ${platform.medium}" data-platform="${platform.medium}" target="_blank" rel="noopener noreferrer" class="share-btns__btn share-icon share-icon--${platform.medium}">
+              <svg><use xlink:href="#${platform.medium}"></use></svg>
+            </a>
+          </li>
+        `
+      })
+      socialHTML += '</ul>'
+
+      const mastheadArea = document.querySelector('.masthead-navigation')
+      mastheadArea.insertAdjacentHTML('afterbegin', socialHTML)
+
+      Sharing.customize()
     },
 
     saveSelectors() {
