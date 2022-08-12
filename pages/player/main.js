@@ -377,7 +377,6 @@ import gifs from './gifs'
       }
 
       this.playNewTrack(trackNumber)
-      this.setActiveTrackInList()
     },
 
     playPrevTrack() {
@@ -387,7 +386,6 @@ import gifs from './gifs'
       }
 
       this.playNewTrack(trackNumber)
-      this.setActiveTrackInList()
     },
 
     playNewTrack(trackIndex) {
@@ -399,7 +397,7 @@ import gifs from './gifs'
 
         this.trackNumber = trackIndex
 
-        this.player.loadVideoById(videoId)
+        this.playState === 1 ? this.player.loadVideoById(videoId) : this.player.cueVideoById(videoId)
         this.setBackground(true)
         this.updateTrackInformation()
         this.setActiveTrackInList()
