@@ -93,7 +93,7 @@ import gifs from './gifs'
               <div class="playlist__player-main">
                 <div id="info" class="playlist__player-current">
                   <h2 class="song-title">&nbsp;</h2>
-                  <h3 class="song-artist">&nbsp;</h3>
+                  <h3 class="song-meta">&nbsp;</h3>
                 </div>
                 <div class="playlist__player-interface">
                   <button aria-label="Toggle between music video & GIF" id="button-toggle-media">
@@ -158,7 +158,7 @@ import gifs from './gifs'
       this.toggleInfoBtn = document.getElementById('button-toggle-info')
       this.toggleMediaBtn = document.getElementById('button-toggle-media')
       this.currentSong = document.querySelector('.playlist__player-main .song-title')
-      this.currentArtist = document.querySelector('.playlist__player-main .song-artist')
+      this.currentArtist = document.querySelector('.playlist__player-main .song-meta')
       this.currentTimestamp = document.getElementById('song-timestamp')
       this.currentDuration = document.getElementById('song-duration')
       this.progressBar = document.querySelector('.playlist__player-main .song-progress')
@@ -206,7 +206,7 @@ import gifs from './gifs'
             <li class="playlist__player-list__track" data-name="${track.name}" data-track-index="${i}">
               <div class="playlist__player-list__track-info">
                 <h2 class="song-title">${track.name}</h2>
-                <h3 class="song-artist">${track.artist}</h3>
+                <h3 class="song-meta">${track.artist} (${track.country} ${track.flag})</h3>
               </div>
               <div class="playlist__player-list__track-etc">
                 <span class="song-duration meta">${track.duration}</span>
