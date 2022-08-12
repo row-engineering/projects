@@ -55,7 +55,7 @@ import gifs from './gifs'
 
     onYouTubeIframeAPIReady() {
       Playlist.renderPlayer()
-      Playlist.renderTrackList()
+      Playlist.renderTracklist()
       Playlist.addEvents()
     },
 
@@ -123,8 +123,10 @@ import gifs from './gifs'
                 </div>
               </div>
               <div class="playlist__player-list">
-                <ol></ol>
-                <div class="playlist__player-credits">${this.content.credits}</div>
+                <div class="playlist__player-list__wrapper">
+                  <ol></ol>
+                  <div class="playlist__player-credits">${this.content.credits}</div>
+                </div>
               </div>
             </div>
           </div>
@@ -171,7 +173,7 @@ import gifs from './gifs'
       this.currentTimestamp = document.getElementById('song-timestamp')
       this.currentDuration = document.getElementById('song-duration')
       this.progressBar = document.querySelector('.playlist__player-main .song-progress')
-      this.trackList = document.querySelector('.playlist__player-list')
+      this.tracklist = document.querySelector('.playlist__player-list')
       this.trackEls = document.getElementsByClassName('playlist__player-list__track')
     },
 
@@ -206,9 +208,9 @@ import gifs from './gifs'
       })
     },
 
-    renderTrackList() {
-      const trackListEl = document.querySelector('.playlist__player-list ol')
-      if (trackListEl) {
+    renderTracklist() {
+      const tracklistEl = document.querySelector('.playlist__player-list ol')
+      if (tracklistEl) {
         let html = ''
         this.tracks.forEach((track, i) => {
           html += `
@@ -228,27 +230,39 @@ import gifs from './gifs'
           `
         })
 
-        trackListEl.innerHTML = html
+        tracklistEl.innerHTML = html
         this.setActiveTrackInList()
       }
     },
 
     addEvents() {
       // on background click: contract playlist, update random gif
-      this.background.addEventListener('click', () => this.onBGClick())
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.playlist__player-wrapper')) {
+          this.onBGClick()
+        }
+      })
 
       // manage track list height on mobile
       if (window.matchMedia('(hover: none)').matches) {
         // expand track list on touchstart
-        this.trackList.addEventListener('touchstart', () => {
+        this.tracklist.addEventListener('touchstart', () => {
           console.log('touchstart')
-          this.expandTrackList()
+          this.expandTracklist()
         })
 
         // contract track list on touchend
-        this.trackList.addEventListener('touchend', () => {
+        this.tracklist.addEventListener('touchend', () => {
           console.log('touchend')
-          this.contractTrackList()
+          this.contractTracklist()
+        })
+
+        // when tracklist is fully minimized, expand it by clicking on player
+        const mainPlayer = document.querySelector('.playlist__player-main')
+        mainPlayer.addEventListener('click', (e) => {
+          if (this.tracklistHidden && !e.target.closest('button')) {
+            this.unhideTracklist()
+          }
         })
       }
 
@@ -271,7 +285,7 @@ import gifs from './gifs'
 
       // select a track from the list
       Array.from(this.trackEls).forEach(track => {
-        track.addEventListener('click', e => this.playNewTrack(e.currentTarget.dataset.trackIndex))
+        track.addEventListener('click', e => this.playNewTrack(e.currentTarget.dataset.trackIndex, true))
       })
     },
 
@@ -286,7 +300,7 @@ import gifs from './gifs'
     onPlayerStateChange(event) {
       this.playState = event.data
 
-      // PLAYING = 1; PAUSED = 2; ENDED = 0
+      // UNSTARTED = -1; ENDED = 0; PLAYING = 1; PAUSED = 2; BUFFERING = 3; CUED = 5;
 
       if (this.playState === YT.PlayerState.PLAYING) {
         this.managePlayBackButton('pause')
@@ -308,12 +322,10 @@ import gifs from './gifs'
         this.firstInteraction = false
       }
 
-      if (!this.tracklistHidden) {
-        this.trackList.classList.add('hide')
-        this.tracklistHidden = true
+      if (this.playState === 1 && !this.tracklistHidden) {
+        this.hideTracklist()
       } else {
-        this.trackList.classList.remove('hide')
-        this.tracklistHidden = false
+        this.unhideTracklist()
       }
     },
 
@@ -397,7 +409,7 @@ import gifs from './gifs'
       this.playNewTrack(trackNumber)
     },
 
-    playNewTrack(trackIndex) {
+    playNewTrack(trackIndex, forcePlay = false) {
       trackIndex = parseInt(trackIndex)
 
       const track = this.tracks[trackIndex]
@@ -406,7 +418,8 @@ import gifs from './gifs'
 
         this.trackNumber = trackIndex
 
-        this.playState === 1 ? this.player.loadVideoById(videoId) : this.player.cueVideoById(videoId)
+        const playingStates = [0, 1, 3]
+        forcePlay || playingStates.indexOf(this.playState) > -1 ? this.player.loadVideoById(videoId) : this.player.cueVideoById(videoId)
         this.setBackground(true)
         this.updateTrackInformation()
         this.setActiveTrackInList()
@@ -422,7 +435,7 @@ import gifs from './gifs'
     onBGClick() {
       console.log('background click')
       this.setBackground(true)
-      this.trackList.classList.remove('expand')
+      this.hideTracklist()
     },
 
     toggleMedia() {
@@ -449,12 +462,22 @@ import gifs from './gifs'
       }
     },
 
-    expandTrackList() {
-      this.trackList.classList.add('expand')
-      this.trackList.classList.remove('hide')
+    hideTracklist() {
+      this.tracklist.classList.add('hide')
+      this.tracklistHidden = true
     },
 
-    contractTrackList() {
+    unhideTracklist() {
+      this.tracklist.classList.remove('hide')
+      this.tracklistHidden = false
+    },
+
+    expandTracklist() {
+      this.tracklist.classList.add('expand')
+      this.tracklist.classList.remove('hide')
+    },
+
+    contractTracklist() {
       this.expandedListTimeout = setTimeout(() => {
         // if there's already a timeout, clear it
         if (this.expandedListTimeout) {
@@ -462,8 +485,8 @@ import gifs from './gifs'
           this.expandedListTimeout = false
         }
         console.log('contract track list')
-        this.trackList.classList.remove('expand')
-      }, 10000)
+        this.tracklist.classList.remove('expand')
+      }, 3000)
     }
   }
 

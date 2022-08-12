@@ -6,8 +6,7 @@
   /* Default Overrides */
 
   background-color: black;
-  height: 100vh;
-  min-height: 450px;
+  height: calc(var(--vh, 1vh) * 100);
   max-width: none;
   overflow-x: hidden;
 
@@ -26,8 +25,10 @@
   }
 
   main {
+    height: calc(var(--vh, 1vh) * 100);
     margin-top: 0;
     padding: 0;
+    overflow: hidden;
   }
 
   article {
@@ -93,8 +94,8 @@
       position: absolute;
       top: 0;
       left: 0;
-      width: 100px;
-      height: 100px;
+      width: 1px;
+      height: 1px;
       overflow: hidden;
 
       iframe {
@@ -118,7 +119,7 @@
       top: 0px;
       left: 0px;
       width: 100vw;
-      height: 100vh;
+      height: calc(var(--vh, 1vh) * 100);
       object-fit: cover;
       z-index: 0;
     }
@@ -156,7 +157,7 @@
       .playlist__media {
         &-video {
           width: 100vw;
-          height: 100vh;
+          height: calc(var(--vh, 1vh) * 100);
         }
 
         &-gif {
@@ -191,7 +192,7 @@
   &__player {
     position: relative;
     width: calc(100vw - 40px);
-    height: 100vh;
+    height: calc(var(--vh, 1vh) * 100);
     max-width: 600px;
     margin: 0 auto;
 
@@ -220,6 +221,13 @@
       bottom: 0;
       z-index: 15;
       overflow: hidden;
+      pointer-events: none;
+    }
+
+    &-info,
+    &-main,
+    &-list {
+      pointer-events: all;
     }
 
     &-info,
@@ -394,13 +402,11 @@
       color: white;
       background-color: $basalt;
       height: 33vh;
-      padding: 20px;
       border-radius: 10px 10px 0 0;
       overflow: scroll;
       transition: height 200ms $outexpo;
 
-      &.expand,
-      &:hover {
+      &.expand {
         height: 50vh;
       }
 
@@ -408,11 +414,10 @@
         height: 0vh;
         transition-duration: 500ms;
         transition-delay: 1s;
+      }
 
-        .playlist__player-wrapper:hover & {
-          height: 33vh;
-          transition-delay: 0s;
-        }
+      &__wrapper {
+        padding: 20px;
       }
 
       ol {
@@ -464,6 +469,17 @@
           h2 {
             color: var(--bright);
           }
+        }
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          height: 50vh;
+        }
+
+        .playlist__player-wrapper:hover &.hide {
+          height: 33vh;
+          transition-delay: 0s;
         }
       }
     }
