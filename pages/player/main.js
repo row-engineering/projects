@@ -134,11 +134,20 @@ import gifs from './gifs'
     },
 
     insertShareTools() {
+      const link = location.href + '?utm-source=sharing'
+      const linkEncoded = encodeURIComponent(link)
+      const headEncoded = encodeURIComponent(this.content.title)
+
       let socialHTML = '<ul class="playlist__share sharing-btns">'
       social.forEach(platform => {
+        let link = platform.link
+        link = link.replace(/_LINK_/g, link)
+        link = link.replace(/_ENCODEDLINK_/g, linkEncoded)
+        link = link.replace(/_HEAD_/g, headEncoded)
+
         socialHTML += `
           <li>
-            <a href="${platform.link}" title="Share on ${platform.medium}" data-platform="${platform.medium}" target="_blank" rel="noopener noreferrer" class="share-btns__btn share-icon share-icon--${platform.medium}">
+            <a href="${link}" title="Share on ${platform.medium}" data-platform="${platform.medium}" target="_blank" rel="noopener noreferrer" class="share-btns__btn share-icon share-icon--${platform.medium}">
               <svg><use xlink:href="#${platform.medium}"></use></svg>
             </a>
           </li>
