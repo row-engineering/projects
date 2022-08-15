@@ -246,16 +246,10 @@ import gifs from './gifs'
       // manage track list height on mobile
       if (window.matchMedia('(hover: none)').matches) {
         // expand track list on touchstart
-        this.tracklist.addEventListener('touchstart', () => {
-          console.log('touchstart')
-          this.expandTracklist()
-        })
+        this.tracklist.addEventListener('touchstart', () => this.expandTracklist())
 
         // contract track list on touchend
-        this.tracklist.addEventListener('touchend', () => {
-          console.log('touchend')
-          this.contractTracklist()
-        })
+        this.tracklist.addEventListener('touchend', () => this.contractTracklist())
 
         // when tracklist is fully minimized, expand it by clicking on player
         const mainPlayer = document.querySelector('.playlist__player-main')
@@ -356,8 +350,19 @@ import gifs from './gifs'
       const gif = this.gifs.shift()
 
       if (staticTransition) {
+        if (this.selectedMedia === 'video') {
+          this.background.classList.remove('show-video')
+        }
+
         this.bgGif.src = `${this.path}/gifs/static/${((Math.random() < 0.5) ? 1 : 2)}.gif`
-        setTimeout(() => this.bgGif.src = `${this.path}/gifs/${gif}`, 422)
+
+        setTimeout(() => {
+          if (this.selectedMedia === 'video') {
+            this.background.classList.add('show-video')
+          }
+
+          this.bgGif.src = `${this.path}/gifs/${gif}`
+        }, 422)
       } else {
         this.bgGif.src = `${this.path}/gifs/${gif}`
       }
@@ -433,8 +438,9 @@ import gifs from './gifs'
     },
 
     onBGClick() {
-      console.log('background click')
-      this.setBackground(true)
+      if (this.selectedMedia === 'gif') {
+        this.setBackground(true)
+      }
       this.hideTracklist()
     },
 
@@ -481,10 +487,8 @@ import gifs from './gifs'
       this.expandedListTimeout = setTimeout(() => {
         // if there's already a timeout, clear it
         if (this.expandedListTimeout) {
-          console.log('clear existing expandedListTimeout')
           this.expandedListTimeout = false
         }
-        console.log('contract track list')
         this.tracklist.classList.remove('expand')
       }, 3000)
     }

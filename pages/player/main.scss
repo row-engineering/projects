@@ -94,8 +94,9 @@
       position: absolute;
       top: 0;
       left: 0;
-      width: 1px;
-      height: 1px;
+      width: 200px;
+      height: 200px;
+      opacity: 0;
       overflow: hidden;
 
       iframe {
@@ -158,6 +159,7 @@
         &-video {
           width: 100vw;
           height: calc(var(--vh, 1vh) * 100);
+          opacity: 1;
         }
 
         &-gif {
@@ -330,6 +332,11 @@
         svg {
           width: 15px;
           height: 15px;
+          fill: #929292; // white at .5 opacity
+        }
+
+        &:hover svg {
+          fill: white;
         }
       }
 
@@ -346,6 +353,7 @@
         svg {
           width: 25px;
           height: 25px;
+          fill: white;
 
           &#icon-play {
             transform: translate(1px, -1px);
