@@ -36,10 +36,10 @@ import shuffle from '../../shared/utils/shuffle'
         this.content.desc = response.content.description ? response.content.description : ''
         this.content.credits = response.content.contributors ? response.content.contributors : ''
 
-        this.setBackground(false)
         this.insertContent()
         this.insertShareTools()
         this.saveSelectors()
+        this.setBackground(false)
         this.loadYouTube()
       })
     },
@@ -67,14 +67,14 @@ import shuffle from '../../shared/utils/shuffle'
             <div class="playlist__media-video">
               <div id="video"></div>
             </div>
-            <img class="playlist__media-gif" alt="Abstract GIF for page background">
+            <figure class="playlist__media-gif">
+              <img alt="Abstract GIF for page background">
+              <figcaption></figcaption>
+            </figure>
             <div id="crt"></div>
             <div id="vignette"></div>
           </div>
         `
-
-        this.background = document.querySelector('.playlist__media')
-        this.bgGif = document.querySelector('.playlist__media-gif')
       }
     },
 
@@ -158,10 +158,22 @@ import shuffle from '../../shared/utils/shuffle'
       const mastheadArea = document.querySelector('.masthead-navigation')
       mastheadArea.insertAdjacentHTML('afterbegin', socialHTML)
 
-      Sharing.customize()
+      if (window.Sharing) {
+				Sharing.customize()
+			} else {
+				const interval = setInterval(() => {
+					if (window.Sharing) {
+						Sharing.customize()
+						clearInterval(interval)
+					}
+				}, 300)
+			}
     },
 
     saveSelectors() {
+      this.background = document.querySelector('.playlist__media')
+      this.bgGif = document.querySelector('.playlist__media-gif img')
+      this.gifCredit = document.querySelector('.playlist__media-gif figcaption')
       this.infoBlock = document.querySelector('.playlist__player-info')
       this.playPauseBtn = document.getElementById('button-playpause')
       this.toggleInfoBtn = document.getElementById('button-toggle-info')
@@ -219,9 +231,9 @@ import shuffle from '../../shared/utils/shuffle'
               </div>
               <div class="playlist__player-list__track-etc">
                 <span class="song-duration meta">${track.duration}</span>
-                <a class="song-link link-youtube" href="${track.youtube}" target="_blank" alt="Watch on YouTube">
+                <a class="song-link link-youtube" href="${track.youtube}" target="_blank" aria-label="Watch on YouTube">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="15" viewBox="0 0 20 15" fill="none"><path d="M15.8463 0H4.15374C1.85969 0 0 1.85969 0 4.15374V9.99876C0 12.2928 1.85969 14.1525 4.15374 14.1525H15.8463C18.1403 14.1525 20 12.2928 20 9.99876V4.15374C20 1.85969 18.1403 0 15.8463 0ZM13.0371 7.36063L7.56814 9.969C7.42241 10.0385 7.25408 9.93225 7.25408 9.77082V4.39105C7.25408 4.22732 7.42684 4.12121 7.57287 4.19522L13.0418 6.96662C13.2044 7.04901 13.2016 7.2822 13.0371 7.36063Z" stroke="none"/></svg></a>
-                <a class="song-link link-spotify" href="${track.spotify}" target="_blank" alt="Listen on Spotify">
+                <a class="song-link link-spotify" href="${track.spotify}" target="_blank" aria-label="Listen on Spotify">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M9.99992 0.000150004C4.47721 0.000150004 0 4.47731 0 10.0001C0 15.5231 4.47721 20.0001 9.99992 20.0001C15.5232 20.0001 20 15.5233 20 10.0001C20 4.47761 15.5232 0.000600015 9.99978 0.000600015L9.99992 0V0.000150004ZM14.5859 14.4232C14.4068 14.7169 14.0223 14.8102 13.7285 14.6297C11.3807 13.1955 8.42492 12.8708 4.94401 13.6661C4.60861 13.7424 4.27426 13.5323 4.19776 13.1967C4.12096 12.8612 4.33036 12.5268 4.66666 12.4505C8.47592 11.5801 11.7434 11.9548 14.3793 13.5657C14.6732 13.746 14.7663 14.1293 14.5859 14.4232ZM15.8099 11.7003C15.5841 12.067 15.1041 12.1829 14.7375 11.9572C12.0495 10.305 7.95227 9.82644 4.77286 10.7917C4.36051 10.9162 3.92506 10.6839 3.79996 10.2723C3.67576 9.85989 3.90826 9.42533 4.31986 9.29993C7.95152 8.198 12.4664 8.73172 15.5532 10.6287C15.9198 10.8544 16.0356 11.3344 15.81 11.7006V11.7004L15.8099 11.7003ZM15.915 8.86492C12.692 6.95057 7.37462 6.77462 4.29751 7.70854C3.80341 7.8584 3.28081 7.57954 3.13111 7.08528C2.98141 6.59086 3.26011 6.0687 3.75451 5.91855C7.28687 4.84617 13.1589 5.05333 16.8696 7.25628C17.315 7.52014 17.4608 8.09405 17.1968 8.53791C16.934 8.98237 16.3584 9.12893 15.9155 8.86492H15.915Z" stroke="none"/></svg>
                 </a>
             </li>
@@ -363,10 +375,24 @@ import shuffle from '../../shared/utils/shuffle'
             this.background.classList.add('show-video')
           }
 
-          this.bgGif.src = `${this.path}/gifs/${this.gif.file}`
+          this.updateGif()
         }, 422)
       } else {
-        this.bgGif.src = `${this.path}/gifs/${this.gif.file}`
+        this.updateGif()
+      }
+    },
+
+    updateGif() {
+      this.bgGif.src = `${this.path}/gifs/${this.gif.file}`
+
+      if (this.gif.label) {
+        if (this.gif.link) {
+          this.gifCredit.innerHTML = `<a href="${this.gif.link}" target="_blank">${this.gif.label}</a>`
+        } else {
+          this.gifCredit.innerHTML = this.gif.label
+        }
+      } else {
+        this.gifCredit.innerHTML = ''
       }
     },
 

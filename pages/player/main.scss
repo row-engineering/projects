@@ -116,13 +116,26 @@
     }
 
     &-gif {
-      position: absolute;
-      top: 0px;
-      left: 0px;
-      width: 100vw;
-      height: calc(var(--vh, 1vh) * 100);
-      object-fit: cover;
-      z-index: 0;
+      img {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        width: 100vw;
+        height: calc(var(--vh, 1vh) * 100);
+        object-fit: cover;
+        z-index: 0;
+      }
+
+      figcaption {
+        position: absolute;
+        bottom: 0;
+        right: 20px;
+        
+        &,
+        a {
+          color: $pumice;
+        }
+      }
     }
 
     #crt {
@@ -237,7 +250,7 @@
       background-color: $basalt;
       width: 100%;
       padding: 20px 20px 25px;
-      margin-bottom: 20px;
+      margin-bottom: 25px;
       border-radius: 10px;
     }
 
