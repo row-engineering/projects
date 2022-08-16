@@ -2,8 +2,6 @@ import social from '../../shared/social'
 import ajax from '../../shared/utils/ajax'
 import shuffle from '../../shared/utils/shuffle'
 
-import gifs from './gifs'
-
 (function () {
   const Playlist = {
     init() {
@@ -22,12 +20,11 @@ import gifs from './gifs'
       this.firstInteraction = true
       this.playState = -1
       this.trackNumber = 0
+      this.gif = ''
       this.tracks = []
-      this.gifs = shuffle(gifs)
 
       this.loadPlaylist()
       this.insertBackground()
-      this.setBackground()
     },
 
     loadPlaylist() {
@@ -39,6 +36,7 @@ import gifs from './gifs'
         this.content.desc = response.content.description ? response.content.description : ''
         this.content.credits = response.content.contributors ? response.content.contributors : ''
 
+        this.setBackground(false)
         this.insertContent()
         this.insertShareTools()
         this.saveSelectors()
@@ -69,7 +67,7 @@ import gifs from './gifs'
             <div class="playlist__media-video">
               <div id="video"></div>
             </div>
-            <img class="playlist__media-gif" alt="Randomly selected abstract GIF for page background">
+            <img class="playlist__media-gif" alt="Abstract GIF for page background">
             <div id="crt"></div>
             <div id="vignette"></div>
           </div>
@@ -341,13 +339,17 @@ import gifs from './gifs'
       }
     },
 
-    setBackground(staticTransition) {
-      // regenerate gifs list once user has cycled through all
-      if (this.gifs.length <= 1) {
-        this.gifs = shuffle(gifs)
-      }
+    setBackground(staticTransition = true, shuffleGifs = true) {
+      const track = this.tracks[this.trackNumber]
 
-      const gif = this.gifs.shift()
+      if (shuffleGifs) {
+        track.gifs = shuffle(track.gifs)
+        this.gif = track.gifs[0]
+      } else {
+        let gifIdx = track.gifs.indexOf(this.gif)
+        gifIdx = gifIdx > track.gifs.length - 2 ? 0 : gifIdx + 1
+        this.gif = track.gifs[gifIdx]
+      }
 
       if (staticTransition) {
         if (this.selectedMedia === 'video') {
@@ -361,10 +363,10 @@ import gifs from './gifs'
             this.background.classList.add('show-video')
           }
 
-          this.bgGif.src = `${this.path}/gifs/${gif}`
+          this.bgGif.src = `${this.path}/gifs/${this.gif.file}`
         }, 422)
       } else {
-        this.bgGif.src = `${this.path}/gifs/${gif}`
+        this.bgGif.src = `${this.path}/gifs/${this.gif.file}`
       }
     },
 
@@ -425,7 +427,7 @@ import gifs from './gifs'
 
         const playingStates = [0, 1, 3]
         forcePlay || playingStates.indexOf(this.playState) > -1 ? this.player.loadVideoById(videoId) : this.player.cueVideoById(videoId)
-        this.setBackground(true)
+        this.setBackground()
         this.updateTrackInformation()
         this.setActiveTrackInList()
       } else {
@@ -439,7 +441,7 @@ import gifs from './gifs'
 
     onBGClick() {
       if (this.selectedMedia === 'gif') {
-        this.setBackground(true)
+        this.setBackground(true, false)
       }
       this.hideTracklist()
     },
