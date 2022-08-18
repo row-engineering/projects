@@ -219,7 +219,7 @@ import ajax from '../../shared/utils/ajax'
     customMarkup() {
       this.addSeriesExplainer()
       this.addTableOfContents()
-      this.addNewsletterSignup()
+      //this.addNewsletterSignup()
     },
 
     addSeriesExplainer(container = document) {
@@ -284,7 +284,7 @@ import ajax from '../../shared/utils/ajax'
         this.tocItems = document.querySelectorAll('.h2b__toc li')
       }
     },
-
+    /* 
     addNewsletterSignup() {
       const html = `
       <div class="h2b__newsletter">
@@ -335,6 +335,7 @@ import ajax from '../../shared/utils/ajax'
         }, 300)
       }
     },
+    */
 
     /*******************
      * EVENT LISTENERS *
