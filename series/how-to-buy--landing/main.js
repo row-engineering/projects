@@ -4,7 +4,7 @@
 		init() {
 			this.reorganizeMarkup()
       this.setGridRowHeight()
-      this.addNewsletterSignup()
+      //this.addNewsletterSignup()
 
       window.addEventListener('debouncedresize', this.setGridRowHeight)
 		},
@@ -32,8 +32,8 @@
         articlesGrid.style.gridAutoRows = `minmax(0, ${height + 10}px)`
       }
     },
-
-    addNewsletterSignup() {
+   
+     /* addNewsletterSignup() {
       const html = `
       <div class="h2b__newsletter">
         <div class="h2b__newsletter-header meta">Curious for more?</div>
@@ -76,7 +76,7 @@
           }
         }, 300)
       }
-    },
+    }, */
 	}
 
 	H2BLanding.init()
