@@ -253,12 +253,41 @@ import shuffle from '../../shared/utils/shuffle'
         }
       })
 
-      // manage track list height on mobile
+      // on scroll: scroll the tracklist
+      const tracklistWrapper = document.querySelector('.playlist__player-list')
+      const tracklistHeight = tracklistWrapper.scrollHeight
+
+      if ('ontouchmove' in window) {
+        this.clientY = 0
+        window.addEventListener('touchstart', e => this.clientY = e.touches[0].clientY)
+        window.addEventListener('touchmove', e => {
+          e.preventDefault()
+
+          const deltaY = Math.ceil(this.clientY - e.touches[0].clientY)
+          this.clientY = e.touches[0].clientY
+
+          if (!this.tracklistHidden) {
+            let scrollPos = tracklistWrapper.scrollTop + deltaY
+            scrollPos = Math.max(0, Math.min(scrollPos, tracklistHeight))
+            tracklistWrapper.scrollTop = scrollPos
+          }
+        })
+      } else {
+        window.addEventListener('wheel', e => {
+          if (!this.tracklistHidden) {
+            let scrollPos = tracklistWrapper.scrollTop + e.deltaY
+            scrollPos = Math.max(0, Math.min(scrollPos, tracklistHeight))
+            tracklistWrapper.scrollTop = scrollPos
+          }
+        }, { passive: true })
+      }
+
+      // manage tracklist height on mobile
       if (window.matchMedia('(hover: none)').matches) {
-        // expand track list on touchstart
+        // expand tracklist on touchstart
         this.tracklist.addEventListener('touchstart', () => this.expandTracklist())
 
-        // contract track list on touchend
+        // contract tracklist on touchend
         this.tracklist.addEventListener('touchend', () => this.contractTracklist())
 
         // when tracklist is fully minimized, expand it by clicking on player
@@ -518,7 +547,7 @@ import shuffle from '../../shared/utils/shuffle'
           this.expandedListTimeout = false
         }
         this.tracklist.classList.remove('expand')
-      }, 3000)
+      }, 5000)
     }
   }
 
