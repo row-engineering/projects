@@ -19,6 +19,7 @@
       &__images {
         position: fixed;
         top: 0;
+        left: 0;
         z-index: 1;
       }
     }
@@ -406,12 +407,6 @@
         width: 80vh;
         height: 100vh;
       }
-
-      // darkened screen
-      .image__wrapper::after {
-        left: calc((100vw - 80vh - 600px) * -1);
-        width: calc(100% + (100vw - 80vh - 600px));
-      }
     }
 
     &__text {
@@ -449,13 +444,24 @@
     }
   }
 
+  @media (orientation: landscape) and (min-width: $xlarge) {
+    &__images .image__wrapper::after {
+      left: calc((100vw - 80vh - 600px) * -1);
+      width: calc(100% + (100vw - 80vh - 600px));
+    }
+  }
+
   @media (orientation: landscape) and (min-width: $maxwidth) {
     .masthead {
       margin-right: calc((100vw - $maxwidth) / 2);
     }
 
     &__images {
-      right: calc((100vw - $maxwidth) / 2 + 600px);
+      &,
+      .ambaniverse__content.fixed & {
+        left: auto;
+        right: calc((100vw - $maxwidth) / 2 + 600px);
+      }
     }
   }
 
