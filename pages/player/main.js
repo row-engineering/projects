@@ -54,6 +54,7 @@ import shuffle from '../../shared/utils/shuffle'
     onYouTubeIframeAPIReady() {
       Playlist.renderPlayer()
       Playlist.renderTracklist()
+      Playlist.setUpScrolling()
       Playlist.addEvents()
     },
 
@@ -245,6 +246,41 @@ import shuffle from '../../shared/utils/shuffle'
       }
     },
 
+    setUpScrolling() {
+      // scroll to top (in case this is a page refresh)
+      document.documentElement.scrollTop = 0
+
+      // get tracklist overflow height and apply it to <main>
+      this.getTracklistOverflow()
+
+      // update tracklist scroll on page scroll
+      let scrollTop = 0
+      window.addEventListener('scroll', e => {
+        // figure out how much the reader has scrolled
+        let deltaY = false
+        if (e.deltaY) {
+          deltaY = e.deltaY
+        } else {
+          deltaY = document.documentElement.scrollTop - scrollTop
+          scrollTop = document.documentElement.scrollTop
+        }
+
+        // apply the scroll distance to the tracklist
+        if (deltaY) {
+          this.tracklist.scrollTop = this.tracklist.scrollTop || 0
+          this.tracklist.scrollTop += deltaY
+        }
+      }, { passive: true })
+
+      window.addEventListener('debouncedresize', () => this.getTracklistOverflow())
+    },
+
+    getTracklistOverflow() {
+      const tracklistHeight = this.tracklist.scrollHeight
+      const visibleHeight = this.tracklist.clientHeight
+      document.body.setAttribute('style', `--listOverflow: ${tracklistHeight - visibleHeight}px`)
+    },
+
     addEvents() {
       // on background click: contract playlist, update random gif
       document.addEventListener('click', (e) => {
@@ -252,35 +288,6 @@ import shuffle from '../../shared/utils/shuffle'
           this.onBGClick()
         }
       })
-
-      // on scroll: scroll the tracklist
-      const tracklistWrapper = document.querySelector('.playlist__player-list')
-      const tracklistHeight = tracklistWrapper.scrollHeight
-
-      if ('ontouchmove' in window) {
-        this.clientY = 0
-        window.addEventListener('touchstart', e => this.clientY = e.touches[0].clientY)
-        window.addEventListener('touchmove', e => {
-          e.preventDefault()
-
-          const deltaY = Math.ceil(this.clientY - e.touches[0].clientY)
-          this.clientY = e.touches[0].clientY
-
-          if (!this.tracklistHidden) {
-            let scrollPos = tracklistWrapper.scrollTop + deltaY
-            scrollPos = Math.max(0, Math.min(scrollPos, tracklistHeight))
-            tracklistWrapper.scrollTop = scrollPos
-          }
-        })
-      } else {
-        window.addEventListener('wheel', e => {
-          if (!this.tracklistHidden) {
-            let scrollPos = tracklistWrapper.scrollTop + e.deltaY
-            scrollPos = Math.max(0, Math.min(scrollPos, tracklistHeight))
-            tracklistWrapper.scrollTop = scrollPos
-          }
-        }, { passive: true })
-      }
 
       // manage tracklist height on mobile
       if (window.matchMedia('(hover: none)').matches) {
