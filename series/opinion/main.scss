@@ -10,7 +10,7 @@
 			visibility: hidden;
 		}
 	}
-	
+
 	&.masthead-state-2 {
 		.masthead {
 			visibility: visible;
@@ -151,6 +151,11 @@
 			}
 
 			.opinion-header {
+				&__info {
+          width: auto;
+          float: none;
+        }
+
 				&__bio {
 					position: relative;
 					padding: 10px 0;
