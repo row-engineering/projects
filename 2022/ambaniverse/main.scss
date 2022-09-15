@@ -48,6 +48,8 @@
         position: absolute;
         top: 0;
         opacity: 0;
+        transform: scale(1.5);
+        transform-origin: var(--clip-x, center) var(--clip-y, center);
       }
 
       img {
