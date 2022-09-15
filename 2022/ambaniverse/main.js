@@ -129,6 +129,7 @@ import scenes from './data'
               frame.dataset.clipX = scenes[sceneIdx].items[key][0]
               frame.dataset.clipY = scenes[sceneIdx].items[key][1]
               frame.dataset.clipR = scenes[sceneIdx].items[key][2]
+              frame.dataset.magnify = scenes[sceneIdx].items[key][3] || '1'
             } else {
               frame.parentElement.removeChild(frame)
             }
@@ -212,7 +213,7 @@ import scenes from './data'
               foundActive = true
               frame.classList.add('active')
               this.images[idx].classList.add('active')
-              this.images[idx].setAttribute('style', `--clip-x: ${frame.dataset.clipX}%; --clip-y: ${frame.dataset.clipY}%; --clip-r: ${frame.dataset.clipR}`)
+              this.images[idx].setAttribute('style', `--clip-x: ${frame.dataset.clipX}%; --clip-y: ${frame.dataset.clipY}%; --clip-r: ${frame.dataset.clipR}; --magnify: ${frame.dataset.magnify};`)
             } else {
               if (frame.classList.contains('active')) {
                 frame.classList.add('visited')

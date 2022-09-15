@@ -48,9 +48,9 @@
         position: absolute;
         top: 0;
         opacity: 0;
-        transform: scale(1.5);
+        transform: scale(var(--magnify, 1));
         transform-origin: var(--clip-x, center) var(--clip-y, center);
-        transition: transform-origin 300ms ease;
+        transition: transform 300ms ease, transform-origin 300ms ease;
       }
 
       img {
