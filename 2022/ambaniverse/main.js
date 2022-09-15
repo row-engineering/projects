@@ -144,14 +144,15 @@ import scenes from './data'
       const mobileSrc = scenes[idx].img.mobile
       const desktopSrc = scenes[idx].img.desktop
 
+      // the sizes attributes aren't correct, but for some reason the browser kept loading the lower-res image
       return `
         <div class="ambaniverse__images-image ambaniverse__images-image--${slideType} image unloaded">
           <div class="image__container">
             <div class="image__wrapper">
-              <img data-src="${mobileSrc}" data-srcset="${mobileSrc} 1000w, ${desktopSrc} 2000w" sizes="(orientation: landscape) 80vh, 100vw">
+              <img data-src="${mobileSrc}" data-srcset="${mobileSrc} 2000w, ${desktopSrc} 4000w" sizes="(orientation: landscape) 80vh, 100vw">
             </div>
             <div class="image__overlay">
-              <img data-src="${mobileSrc}" data-srcset="${mobileSrc} 1000w, ${desktopSrc} 2000w" sizes="(orientation: landscape) 80vh, 100vw">
+              <img data-src="${mobileSrc}" data-srcset="${mobileSrc} 2000w, ${desktopSrc} 4000w" sizes="(orientation: landscape) 160vh, 200vw">
             </div>
           </div>
         </div>
