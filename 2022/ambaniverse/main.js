@@ -153,7 +153,7 @@ import scenes from './data'
               <img data-src="${mobileSrc}" data-srcset="${mobileSrc} 2000w, ${desktopSrc} 4000w" sizes="(orientation: landscape) 80vh, 100vw">
             </div>
             <div class="image__overlay">
-              <img data-src="${mobileSrc}" data-srcset="${mobileSrc} 2000w, ${desktopSrc} 4000w" sizes="(orientation: landscape) 160vh, 200vw">
+              <img data-src="${mobileSrc}" data-srcset="${mobileSrc} 2000w, ${desktopSrc} 4000w" sizes="(orientation: landscape) 300vh, 400vw">
             </div>
           </div>
         </div>

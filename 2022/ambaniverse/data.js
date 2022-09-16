@@ -1,3 +1,4 @@
+// each item's array = [x-coord, y-coord, radius, magnify]
 const scenes = [
   {
     img: {
@@ -12,13 +13,12 @@ const scenes = [
     },
     items: {
       'zivame': [52, 55, 11, 1],
-      'reliance-jewels': [54, 52.2, 2, 1.5],
+      'reliance-jewels': [54, 52.2, 2, 2.5],
       'trends-footwear': [77.1, 79.5, 5.2, 1],
       'jiofiber': [90.7, 65.5, 4, 1.2],
       'jiosaavn': [65.2, 79, 3.5, 1.2],
       'jiomeet': [52.7, 82, 5, 1.2],
-      'muji': [44.5, 79, 4.7, 1.5],
-      'snactac': [39.4, 79, 7.5, 1.2],
+      'snactac': [39.4, 79, 6.9, 2],
       'glimmer': [34.2, 67, 3.8, 1.5],
       'samvaad': [13, 78, 9.5, 1],
     }
@@ -29,16 +29,16 @@ const scenes = [
       desktop: '/wp-content/projects/2022/ambaniverse/assets/3-home.jpg',
     },
     items: {
-      'netmeds': [69.7, 60.3, 3.2, 1.5],
+      'netmeds': [69.9, 60.3, 2.2, 2.5],
       'puric-instasafe': [66.5, 56.8, 3, 1.5],
-      'get-real': [56.7, 57.8, 4.5, 1.5],
-      'calcident': [39.4, 64.2, 2, 2],
-      'petals': [34, 70.5, 2.4, 2],
-      'my-home': [22, 68, 2.8, 1.2],
-      'good-life': [65.9, 38.5, 5, 1.5],
-      'desi-kitchen': [75, 35, 5, 1.5],
-      'happy-living': [32.5, 33, 2.5, 1.5],
-      'project-eve': [22, 26.5, 8, 1],
+      'get-real': [56.7, 57.8, 3.5, 2.5],
+      'calcident': [39.6, 64.2, 1.3, 3],
+      'petals': [34, 70.5, 1.5, 4],
+      'my-home': [22, 68, 2, 2.4],
+      'good-life': [65.9, 38.5, 3.5, 2.5],
+      'desi-kitchen': [75.5, 35, 3.7, 2.5],
+      'happy-living': [32.5, 32.9, 1.8, 3],
+      'project-eve': [22, 26.5, 7, 1],
     }
   },
   {
