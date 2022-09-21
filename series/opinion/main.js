@@ -16,13 +16,13 @@
 			'south-asia-newsletter': {
 				link: '/newsletters/south-asia/',
 				name: 'South Asia Newsletter',
-				callout: 'This essay was originally published in Rest of World’s bi-weekly newsletter that explores South Asia’s vibrant tech ecosystem and how it impacts the world. <a href="/newsletters/south-asia/">You can sign up here</a>.',
+				callout: 'This essay is from our South Asia newsletter. Subscribe now to get great updates like this, right in your inbox.',
 				footerCallout: 'This essay was originally published in our South Asia newsletter. <a href="/newsletters/south-asia/">You can subscribe here</a>.'
 			},
 			'latin-america-newsletter': {
 				link: '/newsletters/latin-america/',
 				name: 'LatAm Newsletter',
-				callout: 'This essay is part of Rest of World’s LatAm newsletter. Every two weeks we deliver the Latin American ecosystem to your inbox: a one-stop shop for one of the world’s fastest-growing tech and startup scenes. <a href="/newsletters/latin-america/">You can sign up here</a>.',
+				callout: 'This essay is from our LatAm newsletter. Subscribe now to get great updates like this, right in your inbox.',
 				footerCallout: 'This essay was originally published in our Latin America newsletter. <a href="/newsletters/latin-america/">You can subscribe here</a>.'
 			},
 			'the-destabilization-experiment': {
