@@ -3,20 +3,25 @@
  * TO DO
  *  - switch out images for SVGs (including header img)
  *  - animate cross-outs
+ *  - make the SVG header accessible/SEO-friendly
  *
  */
+
+import svgs from './svgs'
 
 (function() {
   const Censorship = {
     init() {
       this.groupContent()
-      this.listStyles()
+      this.styleList()
 
       if (window.LazyLoad) {
         LazyLoad.observe()
       } else {
         window.addEventListener('lazyloadReady', () => LazyLoad.observe())
       }
+
+      this.addEventListeners()
     },
 
     groupContent() {
@@ -40,10 +45,9 @@
           const headerImg = document.createElement('figure')
           headerImg.className = 'cc__header unloaded'
           headerImg.innerHTML = `
-            <div class="image__container">
-              <div class="image__wrapper">
-                <img data-src="/wp-content/projects/2022/chinese-censorship/assets/header.png" alt="article headline: How to beat the censors and say what you want on Chinese social media">
-              </div>
+            <div class="cc__header-wrapper">
+              ${svgs.header.mobile}
+              ${svgs.header.desktop}
             </div>
           `
 
@@ -90,7 +94,7 @@
       return nextEl
     },
 
-    listStyles() {
+    styleList() {
       const list = document.querySelector('.cc__list')
       if (list) {
         Array.from(list.children).forEach(item => {
@@ -109,6 +113,24 @@
             item.parentElement.removeChild(item)
           }
         })
+      }
+    },
+
+    addEventListeners() {
+      // header SVG highlight
+      const headerSVGs = document.querySelectorAll('.cc__header svg')
+      if (headerSVGs) {
+        const observer = new IntersectionObserver((entries) => {
+          const entry = entries[0]
+          if (entry.intersectionRatio === 0) {
+            return false
+          } else {
+            const el = entry.target
+            el.classList.add('strike')
+            observer.unobserve(el)
+          }
+        }, { threshold: 1, rootMargin: '0px 50%' })
+        headerSVGs.forEach(svg => observer.observe(svg))
       }
     }
   }

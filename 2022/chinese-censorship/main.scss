@@ -21,6 +21,11 @@
         text-align: center;
       }
 
+      .image {
+        margin-top: 40px;
+        margin-bottom: 40px;
+      }
+
       hr,
       span.chapter_break {
         width: 250px;
@@ -81,8 +86,42 @@
         left: calc(50% - 8px);
       }
 
-      .image__container {
-        margin: 15px 0;
+      &-wrapper {
+        position: relative;
+        width: 100%;
+        height: 0;
+        padding-bottom: 179.79%;
+        margin: 15px auto;
+      }
+
+      &-svg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+
+        &--mobile {
+          display: block;
+        }
+
+        &--desktop {
+          display: none;
+        }
+
+        &.strike {
+          .highlight {
+            width: calc(var(--w) * 1px);
+            transition-duration: calc(var(--w) * 1ms);
+            transition-delay: calc(var(--d) * 1ms);
+          }
+        }
+
+        .highlight {
+          width: 0;
+          transition-property: width;
+          transition-timing-function: ease-out;
+        }
       }
     }
 
@@ -156,6 +195,16 @@
         max-width: 750px;
       }
 
+      &__header-svg {
+        &--mobile {
+          display: none;
+        }
+
+        &--desktop {
+          display: block;
+        }
+      }
+
       &__intro {
         p.has-drop-cap > span:first-child {
           font-size: 9.2rem;
@@ -212,13 +261,21 @@
         &::before {
           height: 80px;
         }
-  
+
         &::after {
           content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='81' viewBox='0 0 16 81' %3E%3Cpath d='M7.29289 80.7071C7.68341 81.0976 8.31658 81.0976 8.7071 80.7071L15.0711 74.3431C15.4616 73.9526 15.4616 73.3195 15.0711 72.9289C14.6805 72.5384 14.0474 72.5384 13.6569 72.9289L8 78.5858L2.34314 72.9289C1.95262 72.5384 1.31945 72.5384 0.928929 72.9289C0.538405 73.3195 0.538405 73.9526 0.928929 74.3431L7.29289 80.7071ZM7 -4.37114e-08L7 80L9 80L9 4.37114e-08L7 -4.37114e-08Z' fill='%23D231A0'/%3E%3C/svg%3E");
         }
 
-        .image__container {
+        &-wrapper {
+          padding-bottom: 47.87%;
           margin: 30px 0;
+
+          svg.strike {
+            .highlight {
+              transition-duration: calc(var(--w) * .6ms);
+              transition-delay: calc(var(--d) * .6ms);
+            }
+          }
         }
       }
 
@@ -229,7 +286,7 @@
           &:nth-child(3n + 1) {
             padding-left: 0;
           }
-          
+
           &:nth-child(3n + 3) {
             padding-right: 0;
 
