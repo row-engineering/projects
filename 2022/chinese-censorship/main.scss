@@ -110,14 +110,14 @@
         }
 
         &.strike {
-          .highlight {
+          .highlight--animated {
             width: calc(var(--w) * 1px);
             transition-duration: calc(var(--w) * 1ms);
             transition-delay: calc(var(--d) * 1ms);
           }
         }
 
-        .highlight {
+        .highlight--animated {
           width: 0;
           transition-property: width;
           transition-timing-function: ease-out;
@@ -271,7 +271,7 @@
           margin: 30px 0;
 
           svg.strike {
-            .highlight {
+            .highlight--animated {
               transition-duration: calc(var(--w) * .6ms);
               transition-delay: calc(var(--d) * .6ms);
             }
