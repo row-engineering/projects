@@ -2,17 +2,18 @@
  *
  * TO DO
  *  - switch out images for SVGs (including header img)
- *  - animate cross-outs
  *  - make the SVG header accessible/SEO-friendly
  *
  */
 
+import textGraphics from './data'
 import svgs from './svgs'
 
 (function() {
   const Censorship = {
     init() {
       this.groupContent()
+      this.graphicText()
       this.styleList()
 
       if (window.LazyLoad) {
@@ -21,7 +22,7 @@ import svgs from './svgs'
         window.addEventListener('lazyloadReady', () => LazyLoad.observe())
       }
 
-      this.addEventListeners()
+      this.addAnimationListeners()
     },
 
     groupContent() {
@@ -94,6 +95,22 @@ import svgs from './svgs'
       return nextEl
     },
 
+    graphicText() {
+      const graphics = document.querySelectorAll('figure[class*=text-]')
+      graphics.forEach(graphic => {
+        const id = graphic.className.match(/text-[\w-]+/)[0].replace('text-', '')
+        if (textGraphics[id]) {
+          const optClasses = `${textGraphics[id].animate ? 'animate' : ''} ${textGraphics[id].arrows ? 'arrows' : ''}`
+          graphic.className = `cc__graphic text-${id} ${optClasses}`
+          graphic.innerHTML = textGraphics[id].html
+
+          const stylesheet = document.createElement('style')
+          stylesheet.innerHTML = textGraphics[id].style
+          document.head.appendChild(stylesheet)
+        }
+      })
+    },
+
     styleList() {
       const list = document.querySelector('.cc__list')
       if (list) {
@@ -116,22 +133,39 @@ import svgs from './svgs'
       }
     },
 
-    addEventListeners() {
-      // header SVG highlight
-      const headerSVGs = document.querySelectorAll('.cc__header svg')
-      if (headerSVGs) {
-        const observer = new IntersectionObserver((entries) => {
-          const entry = entries[0]
-          if (entry.intersectionRatio === 0) {
-            return false
-          } else {
-            const el = entry.target
-            el.classList.add('strike')
-            observer.unobserve(el)
-          }
-        }, { threshold: 1, rootMargin: '0px 50%' })
-        headerSVGs.forEach(svg => observer.observe(svg))
+    addAnimationListeners() {
+      const observer = new IntersectionObserver((entries) => {
+        const entry = entries[0]
+        if (entry.intersectionRatio === 0) {
+          return false
+        } else {
+          const el = entry.target
+          el.classList.add('animating')
+          observer.unobserve(el)
+        }
+      }, { threshold: 1, rootMargin: '0px 50%' })
+
+      const firstInteractionCB = () => {
+        // header SVG highlight
+        const headerSVGs = document.querySelectorAll('.cc__header svg')
+        if (headerSVGs) {
+          headerSVGs.forEach(svg => {
+            r.inFullView(svg) ? svg.classList.add('animating') : observer.observe(svg)
+          })
+        }
+
+        // text graphics animation
+        const animatingGraphics = document.querySelectorAll('.cc__graphic.animate')
+        if (animatingGraphics) {
+          animatingGraphics.forEach(el => {
+            r.inFullView(el) ? el.classList.add('animating') : observer.observe(el)
+          })
+        }
+
+        window.removeEventListener('scroll', firstInteractionCB)
       }
+
+      window.addEventListener('scroll', firstInteractionCB)
     }
   }
 
