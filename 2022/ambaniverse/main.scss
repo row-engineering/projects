@@ -51,6 +51,7 @@
         transform: scale(var(--magnify, 1));
         transform-origin: var(--clip-x, center) var(--clip-y, center);
         transition: transform 300ms ease, transform-origin 300ms ease;
+        z-index: 2;
       }
 
       img {
@@ -84,26 +85,26 @@
 
       &--list {
         // darkened screen for spotlight
-        .image__wrapper {
-          overflow: visible;
+        &::after {
+          content: '';
+          display: block;
+          position: fixed;
+          top: 0;
+          left: 0;
+          height: 100%;
+          width: 100%;
+          background: black;
+          opacity: 0;
+          transition: opacity 500ms ease;
+        }
 
-          &::after {
-            content: '';
-            display: block;
-            position: absolute;
-            top: 0;
-            left: 0;
-            height: 100%;
-            width: 100%;
-            background: black;
-            opacity: 0;
-            transition: opacity 500ms ease;
-          }
+        .image__container {
+          position: relative;
         }
 
         &.active {
           // darkened screen
-          .image__wrapper::after {
+          &::after {
             opacity: .1;
           }
 
@@ -127,6 +128,9 @@
 
             // spotlight drop-shadow
             &::before {
+              // for when spotlight extends past image edge, add a background; 
+              // TO DO: if we go with a gradient, this'll need to be changed
+              background: var(--bg1);
               box-shadow: 0 0 calc(20px / var(--magnify, 1)) calc(10px / var(--magnify, 1)) rgba(0, 0, 0, 0.25);
             }
 
@@ -447,13 +451,6 @@
     }
   }
 
-  @media (orientation: landscape) and (min-width: $xlarge) {
-    &__images .image__wrapper::after {
-      left: calc((100vw - 80vh - 600px) * -1);
-      width: calc(100% + (100vw - 80vh - 600px));
-    }
-  }
-
   @media (orientation: landscape) and (min-width: $maxwidth) {
     .masthead {
       margin-right: calc((100vw - $maxwidth) / 2);
@@ -467,6 +464,30 @@
       }
     }
   }
+
+  @media (orientation: portrait) and (min-aspect-ratio: 4/7) {
+    &__content.fixed .ambaniverse__text {
+      padding-top: calc(70vh + 20px);
+    }
+
+    &__images,
+    &__images .image__wrapper,
+    &__images .image__overlay {
+      width: 100%;
+      height: 70vh;
+    }
+
+    &__images .image__container {
+      width: 56vh;
+      margin: 0 auto;
+    }
+
+    &__images-wrapper {
+      transform: translateY(calc(var(--idx, 0) * 70vh * -1));
+    }
+  }
+
+  // SPOTLIGHT SIZING
 
   @media (orientation: portrait) and (min-width: 600px), (orientation: landscape) and (min-height: 600px) {
     &__images-image--list.active {
@@ -509,41 +530,6 @@
         img {
           clip-path: circle(calc(var(--clip-r) * 20px) at var(--clip-x) var(--clip-y));
         }
-      }
-    }
-  }
-
-  @media (orientation: portrait) and (min-aspect-ratio: 4/7) {
-    &__content.fixed .ambaniverse__text {
-      padding-top: calc(70vh + 20px);
-    }
-
-    &__images,
-    &__images .image__wrapper,
-    &__images .image__overlay {
-      height: 70vh;
-    }
-
-    &__images {
-      &-wrapper {
-        transform: translateY(calc(var(--idx, 0) * 70vh * -1));
-      }
-
-      &-image,
-      .image__wrapper,
-      .image__overlay {
-        width: 56vh;
-      }
-
-      .image__container {
-        position: relative;
-        z-index: 1;
-      }
-
-      // darkened screen
-      .image__wrapper::after {
-        width: 100vw;
-        left: calc((100vw - 56vh) / 2 * -1);
       }
     }
   }
