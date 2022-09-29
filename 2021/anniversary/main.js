@@ -81,12 +81,7 @@ import ElastiStack from '../../vendor/elastistack/elastistack.row';
 			if (window.LazyLoad) {
 				LazyLoad.observe()
 			} else {
-				const interval = setInterval(() => {
-					if (window.LazyLoad) {
-						LazyLoad.observe()
-						clearInterval(interval)
-					}
-				}, 300)
+				window.addEventListener('lazyloadReady', () => LazyLoad.observe(this.container))
 			}
 
 			this.sections = document.querySelectorAll('.anniversary-section')
@@ -178,12 +173,7 @@ import ElastiStack from '../../vendor/elastistack/elastistack.row';
 				if (window.NewsletterSignup) {
 					new NewsletterSignup(signup)
 				} else {
-					const interval = setInterval(() => {
-						if (window.NewsletterSignup) {
-							new NewsletterSignup(signup)
-							clearInterval(interval)
-						}
-					}, 300)
+          window.addEventListener('newslettersReady', () => new NewsletterSignup(signup))
 				}
 			}
 		},

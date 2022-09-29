@@ -19,7 +19,7 @@ import svgs from './svgs'
       if (window.LazyLoad) {
         LazyLoad.observe()
       } else {
-        window.addEventListener('lazyloadReady', () => LazyLoad.observe())
+        window.addEventListener('lazyloadReady', LazyLoad.observe)
       }
 
       this.addAnimationListeners()

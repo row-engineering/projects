@@ -58,8 +58,10 @@ var WF_Loader = {
 			self.loadStyles();
 			self.loadScripts();
 			if (window.LazyLoad) {
-				LazyLoad.observe();
-			}
+        LazyLoad.observe()
+      } else {
+        window.addEventListener('lazyloadReady', LazyLoad.observe)
+      }
 		}
 
 		request.open( 'GET', this.markup );

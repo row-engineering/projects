@@ -40,14 +40,10 @@
 
 		initLazyLoad() {
 			if (window.LazyLoad) {
-				LazyLoad.observe()
-			} else {
-				const interval = setInterval(() => {
-					if (window.LazyLoad) {
-						LazyLoad.observe()
-						clearInterval(interval)
-					}
-				}, 300)
+        LazyLoad.observe()
+      } else {
+        window.addEventListener('lazyloadReady', LazyLoad.observe)
+      }
 			}
 		},
 
