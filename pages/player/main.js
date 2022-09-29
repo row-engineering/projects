@@ -15,9 +15,7 @@ import shuffle from '../../shared/utils/shuffle'
       }
       this.path = '/wp-content/projects/pages/player/'
       this.selectedMedia = 'gif'
-      this.infoHidden = false
       this.tracklistHidden = false
-      this.firstInteraction = true
       this.playState = -1
       this.trackNumber = 0
       this.gif = ''
@@ -54,8 +52,12 @@ import shuffle from '../../shared/utils/shuffle'
     onYouTubeIframeAPIReady() {
       Playlist.renderPlayer()
       Playlist.renderTracklist()
-      Playlist.setUpScrolling()
       Playlist.addEvents()
+
+      document.documentElement.scrollTop = 0
+
+      const infoHeight = document.querySelector('.playlist__player-info').clientHeight
+      document.body.setAttribute('style', `--infoHeight: ${infoHeight - 15}px`)
     },
 
     insertBackground() {
@@ -97,9 +99,6 @@ import shuffle from '../../shared/utils/shuffle'
                 <div class="playlist__player-interface">
                   <button aria-label="Toggle between music video & GIF" id="button-toggle-media">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26" stroke="var(--color, white)"><rect x="1.5" y="8.5" width="19" height="16" rx="3.5" fill="none" stroke-width="3"/><line x1="4.70711" y1="1.29289" x2="11.7071" y2="8.29289" stroke-width="2"/><line y1="-1" x2="9.8995" y2="-1" transform="matrix(-0.707107 0.707107 0.707107 0.707107 18 2)" stroke-width="2"/></svg>
-                  </button>
-                  <button aria-label="Display page info" id="button-toggle-info" class="active">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23"><g style="transform: translate(-31px, -3px);"><circle cx="42" cy="15" r="10" stroke-width="2" fill="none"/><path d="M38.8618 19V17.6364H40.8909V13.8182H38.8618V12.4545H42.7455V17.6364H44.7745V19H38.8618ZM41.9055 11.4073C41.5345 11.4073 41.2327 11.3527 41 11.2436C40.7673 11.1273 40.6509 10.9273 40.6509 10.6436V10.5018C40.6509 10.2109 40.7673 10.0073 41 9.89091C41.2327 9.76727 41.5345 9.70545 41.9055 9.70545C42.2764 9.70545 42.5782 9.76727 42.8109 9.89091C43.0436 10.0073 43.16 10.2109 43.16 10.5018V10.6436C43.16 10.9273 43.0436 11.1273 42.8109 11.2436C42.5782 11.3527 42.2764 11.4073 41.9055 11.4073Z" stroke="none"/></g></svg>
                   </button>
                 </div>
                 <div class="playlist__player-playback">
@@ -172,12 +171,12 @@ import shuffle from '../../shared/utils/shuffle'
     },
 
     saveSelectors() {
+      this.main = document.querySelector('.playlist')
       this.background = document.querySelector('.playlist__media')
       this.bgGif = document.querySelector('.playlist__media-gif img')
       this.gifCredit = document.querySelector('.playlist__media-gif figcaption')
       this.infoBlock = document.querySelector('.playlist__player-info')
       this.playPauseBtn = document.getElementById('button-playpause')
-      this.toggleInfoBtn = document.getElementById('button-toggle-info')
       this.toggleMediaBtn = document.getElementById('button-toggle-media')
       this.currentSong = document.querySelector('.playlist__player-main .song-title')
       this.currentArtist = document.querySelector('.playlist__player-main .song-meta')
@@ -246,41 +245,6 @@ import shuffle from '../../shared/utils/shuffle'
       }
     },
 
-    setUpScrolling() {
-      // scroll to top (in case this is a page refresh)
-      document.documentElement.scrollTop = 0
-
-      // get tracklist overflow height and apply it to <main>
-      this.getTracklistOverflow()
-
-      // update tracklist scroll on page scroll
-      let scrollTop = 0
-      window.addEventListener('scroll', e => {
-        // figure out how much the reader has scrolled
-        let deltaY = false
-        if (e.deltaY) {
-          deltaY = e.deltaY
-        } else {
-          deltaY = document.documentElement.scrollTop - scrollTop
-          scrollTop = document.documentElement.scrollTop
-        }
-
-        // apply the scroll distance to the tracklist
-        if (deltaY) {
-          this.tracklist.scrollTop = this.tracklist.scrollTop || 0
-          this.tracklist.scrollTop += deltaY
-        }
-      }, { passive: true })
-
-      window.addEventListener('debouncedresize', () => this.getTracklistOverflow())
-    },
-
-    getTracklistOverflow() {
-      const tracklistHeight = this.tracklist.scrollHeight
-      const visibleHeight = this.tracklist.clientHeight
-      document.body.setAttribute('style', `--listOverflow: ${tracklistHeight - visibleHeight}px`)
-    },
-
     addEvents() {
       // on background click: contract playlist, update random gif
       document.addEventListener('click', (e) => {
@@ -291,12 +255,6 @@ import shuffle from '../../shared/utils/shuffle'
 
       // manage tracklist height on mobile
       if (window.matchMedia('(hover: none)').matches) {
-        // expand tracklist on touchstart
-        this.tracklist.addEventListener('touchstart', () => this.expandTracklist())
-
-        // contract tracklist on touchend
-        this.tracklist.addEventListener('touchend', () => this.contractTracklist())
-
         // when tracklist is fully minimized, expand it by clicking on player
         const mainPlayer = document.querySelector('.playlist__player-main')
         mainPlayer.addEventListener('click', (e) => {
@@ -308,9 +266,6 @@ import shuffle from '../../shared/utils/shuffle'
 
       // toggle media between GIF & music video
       this.toggleMediaBtn.addEventListener('click', () => this.toggleMedia())
-
-      // show/hide page info
-      this.toggleInfoBtn.addEventListener('click', () => this.toggleInfo())
 
       // go to previous track
       const prevBtn = document.getElementById('button-skip-back')
@@ -346,6 +301,7 @@ import shuffle from '../../shared/utils/shuffle'
         this.managePlayBackButton('pause')
         this.updateRemainingTime()
       } else if (this.playState === YT.PlayerState.PAUSED) {
+        console.log('paused')
         this.managePlayBackButton('play')
       } else if (this.playState === YT.PlayerState.ENDED) {
         this.playNextTrack()
@@ -354,13 +310,6 @@ import shuffle from '../../shared/utils/shuffle'
 
     managePlayBackButton(status) {
       this.playPauseBtn.className = status
-
-      if (this.firstInteraction) {
-        if (!this.infoHidden) {
-          this.toggleInfo()
-        }
-        this.firstInteraction = false
-      }
 
       if (this.playState === 1 && !this.tracklistHidden) {
         this.hideTracklist()
@@ -520,41 +469,15 @@ import shuffle from '../../shared/utils/shuffle'
       }
     },
 
-    toggleInfo() {
-      if (this.infoHidden) {
-        this.infoBlock.classList.remove('fade-out')
-        this.toggleInfoBtn.classList.add('active')
-        this.infoHidden = false
-      } else {
-        this.infoBlock.classList.add('fade-out')
-        this.toggleInfoBtn.classList.remove('active')
-        this.infoHidden = true
-      }
-    },
-
     hideTracklist() {
-      this.tracklist.classList.add('hide')
+      this.main.classList.add('hide-tracklist')
       this.tracklistHidden = true
     },
 
     unhideTracklist() {
-      this.tracklist.classList.remove('hide')
+      document.documentElement.scrollTop = 0
+      this.main.classList.remove('hide-tracklist')
       this.tracklistHidden = false
-    },
-
-    expandTracklist() {
-      this.tracklist.classList.add('expand')
-      this.tracklist.classList.remove('hide')
-    },
-
-    contractTracklist() {
-      this.expandedListTimeout = setTimeout(() => {
-        // if there's already a timeout, clear it
-        if (this.expandedListTimeout) {
-          this.expandedListTimeout = false
-        }
-        this.tracklist.classList.remove('expand')
-      }, 5000)
     }
   }
 

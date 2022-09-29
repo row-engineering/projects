@@ -205,10 +205,9 @@
   /* Player */
 
   &__player {
-    position: fixed;
+    position: absolute;
     top: 0;
     width: calc(100vw - 40px);
-    height: 100vh;
     max-width: 600px;
     margin: 0 20px;
 
@@ -234,9 +233,8 @@
       position: absolute;
       left: 0;
       right: 0;
-      bottom: 0;
+      top: calc(var(--header-height-2) + 30px);
       z-index: 15;
-      overflow: hidden;
       pointer-events: none;
     }
 
@@ -248,27 +246,31 @@
 
     &-info,
     &-main {
+      position: sticky;
       background-color: $basalt;
       width: 100%;
       padding: 20px 20px 25px;
       margin-bottom: 25px;
       border-radius: 10px;
+      z-index: 1;
     }
 
-    &-main {
-      position: relative;
+    &-info,
+    &-list {
+      opacity: 1;
+      transition: opacity 500ms ease 100ms;
+
+      .hide-tracklist & {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 600ms ease;
+      }
     }
 
     /* Page Info */
 
     &-info {
-      opacity: 1;
-      transition: opacity 1s ease;
-
-      &.fade-out {
-        opacity: 0;
-        pointer-events: none;
-      }
+      top: 0;
 
       h1 {
         font-size: 2.6rem;
@@ -284,6 +286,16 @@
     }
 
     /* Current Song */
+
+    &-main {
+      top: var(--infoHeight, 155px);
+      transition: top 600ms $outexpo;
+
+      .hide-tracklist & {
+        top: calc(100vh - 150px - var(--safe-area-inset-bottom));
+        transition: top 500ms $outexpo 100ms;
+      }
+    }
 
     &-current {
       margin: 0 65px 10px 0;
@@ -321,10 +333,6 @@
 
         &.active {
           opacity: 1;
-        }
-
-        &#button-toggle-info {
-          transform: translateY(2px);
         }
       }
     }
@@ -423,20 +431,10 @@
       @include hide-scrollbar();
       color: white;
       background-color: $basalt;
-      height: 33vh;
+      // height: 33vh;
+      margin-bottom: 40px;
       border-radius: 10px 10px 0 0;
       overflow: hidden;
-      transition: height 200ms $outexpo;
-
-      &.expand {
-        height: 50vh;
-      }
-
-      &.hide {
-        height: 0vh;
-        transition-duration: 500ms;
-        transition-delay: 1s;
-      }
 
       &__wrapper {
         padding: 20px;
@@ -491,17 +489,6 @@
           h2 {
             color: var(--bright);
           }
-        }
-      }
-
-      @media (hover: hover) {
-        &:hover {
-          height: 50vh;
-        }
-
-        .playlist__player-wrapper:hover &.hide {
-          height: 33vh;
-          transition-delay: 0s;
         }
       }
     }
