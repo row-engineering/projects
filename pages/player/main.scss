@@ -28,7 +28,6 @@
     height: calc(100vh + var(--listOverflow, 0px));
     margin-top: 0;
     padding: 0;
-    overflow: hidden;
   }
 
   article {
@@ -292,7 +291,7 @@
       transition: top 600ms $outexpo;
 
       .hide-tracklist & {
-        top: calc(100vh - 150px - var(--safe-area-inset-bottom));
+        top: calc((var(--vh, 1vh) * 100) - 165px - var(--safe-area-inset-bottom, 0px));
         transition: top 500ms $outexpo 100ms;
       }
     }
