@@ -246,23 +246,20 @@ import shuffle from '../../shared/utils/shuffle'
     },
 
     addEvents() {
-      // on background click: contract playlist, update random gif
+      // on background click: contract playlist or update random gif
       document.addEventListener('click', (e) => {
         if (!e.target.closest('.playlist__player-wrapper')) {
           this.onBGClick()
         }
       })
 
-      // manage tracklist height on mobile
-      if (window.matchMedia('(hover: none)').matches) {
-        // when tracklist is fully minimized, expand it by clicking on player
-        const mainPlayer = document.querySelector('.playlist__player-main')
-        mainPlayer.addEventListener('click', (e) => {
-          if (this.tracklistHidden && !e.target.closest('button')) {
-            this.unhideTracklist()
-          }
-        })
-      }
+      // when tracklist is minimized, expand it by clicking on player
+      const mainPlayer = document.querySelector('.playlist__player-main')
+      mainPlayer.addEventListener('click', (e) => {
+        if (this.tracklistHidden && !e.target.closest('button')) {
+          this.unhideTracklist()
+        }
+      })
 
       // toggle media between GIF & music video
       this.toggleMediaBtn.addEventListener('click', () => this.toggleMedia())
@@ -301,7 +298,6 @@ import shuffle from '../../shared/utils/shuffle'
         this.managePlayBackButton('pause')
         this.updateRemainingTime()
       } else if (this.playState === YT.PlayerState.PAUSED) {
-        console.log('paused')
         this.managePlayBackButton('play')
       } else if (this.playState === YT.PlayerState.ENDED) {
         this.playNextTrack()
@@ -451,10 +447,11 @@ import shuffle from '../../shared/utils/shuffle'
     },
 
     onBGClick() {
-      if (this.selectedMedia === 'gif') {
+      if (!this.tracklistHidden && this.playState === 1) {
+        this.hideTracklist()
+      } else if (this.selectedMedia === 'gif') {
         this.setBackground(true, false)
       }
-      this.hideTracklist()
     },
 
     toggleMedia() {
