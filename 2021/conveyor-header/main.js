@@ -44,12 +44,7 @@
 			if (window.LazyLoad) {
 				LazyLoad.observe()
 			} else {
-				const interval = setInterval(() => {
-					if (window.LazyLoad) {
-						LazyLoad.observe()
-						clearInterval(interval)
-					}
-				}, 300)
+				window.addEventListener('lazyloadReady', () => LazyLoad.observe(this.gallery))
 			}
 		},
 

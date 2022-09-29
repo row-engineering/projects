@@ -282,6 +282,12 @@
           this.setEmbedFallbackImg(embed)
         }
       })
+      
+      if (window.LazyLoad) {
+        LazyLoad.observe()
+      } else {
+        window.addEventListener('lazyloadReady', () => LazyLoad.observe())
+      }
     },
 
     setEmbedFallbackImg(embed) {
@@ -310,19 +316,6 @@
             <img sizes="${img.sizes}" ${src}="${imgDir}/mobile.png">
           </picture>
         `
-  
-        if (!loaded) {
-          if (window.LazyLoad) {
-            LazyLoad.observe()
-          } else {
-            const interval = setInterval(() => {
-              if (window.LazyLoad) {
-                LazyLoad.observe()
-                clearInterval(interval)
-              }
-            }, 300)
-          }
-        }
       }
     },
 

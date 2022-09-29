@@ -164,12 +164,7 @@ import scenes from './data'
       if (window.LazyLoad) {
         LazyLoad.observe(this.mainContent)
       } else {
-        const interval = setInterval(() => {
-          if (window.LazyLoad) {
-            LazyLoad.observe(this.mainContent)
-            clearInterval(interval)
-          }
-        }, 300)
+        window.addEventListener('lazyloadReady', () => LazyLoad.observe(this.mainContent))
       }
     },
 

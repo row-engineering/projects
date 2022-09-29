@@ -138,17 +138,7 @@ import '../../shared/utils/template'
         if (window.NewsletterSignup) {
           new NewsletterSignup(newsletterForm)
         } else {
-          let attempts = 0
-          const interval = setInterval(() => {
-            if (window.NewsletterSignup) {
-              new NewsletterSignup(newsletterForm)
-            } else {
-              attempts++
-            }
-            if (window.NewsletterSignup || attempts > 5) {
-              clearInterval(interval)
-            }
-          }, 300)
+          window.addEventListener('newslettersReady', () => new NewsletterSignup(newsletterForm))
         }
       } else if (pageType === 'influencer') {
         // add event listener for link back to landing page
@@ -162,23 +152,13 @@ import '../../shared/utils/template'
       if (window.LazyLoad) {
 				LazyLoad.observe()
 			} else {
-				const interval = setInterval(() => {
-					if (window.LazyLoad) {
-						LazyLoad.observe()
-						clearInterval(interval)
-					}
-				}, 300)
+				window.addEventListener('lazyloadReady', () => LazyLoad.observe())
 			}
 
       if (window.Sharing) {
 				Sharing.customize()
 			} else {
-				const interval = setInterval(() => {
-					if (window.Sharing) {
-						Sharing.customize()
-						clearInterval(interval)
-					}
-				}, 300)
+        window.addEventListener('sharingReady', () => Sharing.customize())
 			}
     },
 

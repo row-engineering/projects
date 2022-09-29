@@ -322,17 +322,7 @@ import ajax from '../../shared/utils/ajax'
       if (window.NewsletterSignup) {
         newsletterForms.forEach(f => new NewsletterSignup(f))
       } else {
-        let attempts = 0
-        const interval = setInterval(() => {
-          if (window.NewsletterSignup) {
-            newsletterForms.forEach(f => new NewsletterSignup(f))
-          } else {
-            attempts++
-          }
-          if (window.NewsletterSignup || attempts > 5) {
-            clearInterval(interval)
-          }
-        }, 300)
+        window.addEventListener('newslettersReady', newsletterForms.forEach(f => new NewsletterSignup(f)))
       }
     },
     */

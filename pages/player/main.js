@@ -161,12 +161,7 @@ import shuffle from '../../shared/utils/shuffle'
       if (window.Sharing) {
 				Sharing.customize()
 			} else {
-				const interval = setInterval(() => {
-					if (window.Sharing) {
-						Sharing.customize()
-						clearInterval(interval)
-					}
-				}, 300)
+				window.addEventListener('sharingReady', () => Sharing.customize())
 			}
     },
 

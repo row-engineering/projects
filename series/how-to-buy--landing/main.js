@@ -64,17 +64,7 @@
       if (window.NewsletterSignup) {
         new NewsletterSignup(newsletterForm)
       } else {
-        let attempts = 0
-        const interval = setInterval(() => {
-          if (window.NewsletterSignup) {
-            new NewsletterSignup(newsletterForm)
-          } else {
-            attempts++
-          }
-          if (window.NewsletterSignup || attempts > 5) {
-            clearInterval(interval)
-          }
-        }, 300)
+        window.addEventListener('newslettersReady', () => new NewsletterSignup(newsletterForm))
       }
     }, */
 	}
