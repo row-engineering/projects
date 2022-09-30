@@ -289,6 +289,7 @@
     &-main {
       top: var(--infoHeight, 155px);
       transition: top 600ms $outexpo;
+      border: 1px solid $pumice;
 
       .hide-tracklist & {
         top: calc((var(--vh, 1vh) * 100) - 165px - var(--safe-area-inset-bottom, 0px));
