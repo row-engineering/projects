@@ -40,7 +40,6 @@
 
       position: relative;
       max-width: none;
-      margin-bottom: -1px;
       background: linear-gradient(180deg, var(--bg1, var(--accent)), var(--bg2, var(--accent)));
       border-image: linear-gradient(180deg, var(--bg1, var(--accent)), var(--bg2, var(--accent)));
 
@@ -48,10 +47,14 @@
         position: absolute;
         top: 0;
         opacity: 0;
-        transform: scale(var(--magnify, 1));
+        transform: scale(var(--magnify, 1)) translate3d(0, 0, 0);
         transform-origin: var(--clip-x, center) var(--clip-y, center);
         transition: transform 300ms ease, transform-origin 300ms ease;
         z-index: 2;
+
+        img {
+          transform: translate3d(0, 0, 0);  // bugfix for blurry images on safari
+        }
       }
 
       img {
@@ -121,7 +124,7 @@
               left: calc(var(--clip-x) - (var(--clip-r) * 10px));
               width: calc(var(--clip-r) * 20px);
               height: calc(var(--clip-r) * 20px);
-              transform: scale(.75);
+              transform: scale(.75) translate3d(0, 0, 0);
               border-radius: 50%;
               transition: top 300ms ease, left 300ms ease, width 300ms ease, height 300ms ease;
             }
@@ -314,7 +317,7 @@
       overflow-y: hidden;
 
       &-wrapper {
-        transform: translateY(calc(var(--idx, 0) * 125vw * -1));
+        transform: translate3d(0, calc(var(--idx, 0) * 125vw * -1), 0);
       }
     }
 
@@ -391,6 +394,7 @@
       &:not(.fixed) {
         .ambaniverse__images {
           position: absolute;
+          left: 0;
           height: 100vh;
           margin-bottom: 0;
           align-self: flex-end;
@@ -401,7 +405,7 @@
 
     &__images {
       &-wrapper {
-        transform: translateY(calc(var(--idx, 0) * 100vh * -1));
+        transform: translate3d(0, calc(var(--idx, 0) * 100vh * -1), 0);
       }
 
       &-image {
@@ -483,7 +487,7 @@
     }
 
     &__images-wrapper {
-      transform: translateY(calc(var(--idx, 0) * 70vh * -1));
+      transform: translate3d(0, calc(var(--idx, 0) * 70vh * -1), 0);
     }
   }
 

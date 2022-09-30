@@ -142,19 +142,28 @@ import scenes from './data'
 
     getImgHTML(idx) {
       const slideType = idx === 0 ? 'intro' : (idx === this.textContainer.childElementCount - 1 ? 'outro' : 'list')
-      const mobileSrc = scenes[idx].img.mobile
-      const desktopSrc = scenes[idx].img.desktop
 
-      // the sizes attributes aren't correct, but for some reason the browser kept loading the lower-res image
+      let overlay, sizes
+      if (slideType === 'list') {
+        sizes = '(orientation: landscape) 750vh, 750vw'
+        overlay = `
+          <div class="image__overlay" aria-hidden="true">
+            <img data-src="${scenes[idx].img.src}" data-srcset="${scenes[idx].img.srcset}" sizes="${sizes}">
+          </div>
+        `
+      } else {
+        sizes = '(orientation: landscape) 80vh, 100vw'
+        overlay = ''
+      }
+
+      // the sizes attributes are based on the largest zoom level
       return `
-        <div class="ambaniverse__images-image ambaniverse__images-image--${slideType} image unloaded">
+        <div class="ambaniverse__images-image ambaniverse__images-image--${slideType} image unloaded preload">
           <div class="image__container">
             <div class="image__wrapper">
-              <img data-src="${mobileSrc}" data-srcset="${mobileSrc} 2000w, ${desktopSrc} 4000w" sizes="(orientation: landscape) 80vh, 100vw">
+              <img alt="${scenes[idx].img.alt}" src="${scenes[idx].img.preload}" data-src="${scenes[idx].img.src}" data-srcset="${scenes[idx].img.srcset}" sizes="${sizes}">
             </div>
-            <div class="image__overlay">
-              <img data-src="${mobileSrc}" data-srcset="${mobileSrc} 2000w, ${desktopSrc} 4000w" sizes="(orientation: landscape) 300vh, 400vw">
-            </div>
+            ${overlay}
           </div>
         </div>
       `

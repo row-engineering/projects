@@ -1,15 +1,20 @@
+// TO DO: add 2800px size to srcset array
 // each item's array = [x-coord, y-coord, radius, magnify]
 const scenes = [
   {
     img: {
-      mobile: '/wp-content/uploads/2022/07/ambaniverse.png',
-      desktop: '/wp-content/uploads/2022/07/ambaniverse.png',
+      preload: '/wp-content/uploads/2022/09/5-city-40x50.jpg',
+      src: '/wp-content/uploads/2022/09/5-city-600x750.jpg',
+      srcset: '/wp-content/uploads/2022/09/5-city-400x500.jpg 400w, /wp-content/uploads/2022/09/5-city-600x750.jpg 600w, /wp-content/uploads/2022/09/5-city-1000x1250.jpg 1000w, /wp-content/uploads/2022/09/5-city-1600x2000.jpg 1600w, /wp-content/uploads/2022/09/5-city.jpg 2048w',
+      alt: 'A highly-detailed illustration of Mumbai, with TKTKTK'
     }
   },
   {
     img: {
-      mobile: '/wp-content/projects/2022/ambaniverse/assets/2-room-mobile.jpg',
-      desktop: '/wp-content/projects/2022/ambaniverse/assets/2-room.jpg',
+      preload: '/wp-content/uploads/2022/09/2-room-40x50.jpg',
+      src: '/wp-content/uploads/2022/09/2-room-600x750.jpg',
+      srcset: '/wp-content/uploads/2022/09/2-room-400x500.jpg 400w, /wp-content/uploads/2022/09/2-room-600x750.jpg 600w, /wp-content/uploads/2022/09/2-room-1000x1250.jpg 1000w, /wp-content/uploads/2022/09/2-room-1600x2000.jpg 1600w, /wp-content/uploads/2022/09/2-room.jpg 2048w',
+      alt: 'A woman in her living room. She is in her pajamas, the coffee table is scattered with snacks and tech gadgets, incense burns on the end table, self-care products like vitamins and lotion are on the kitchen counter. TKTKTK'
     },
     items: {
       'zivame': [52, 55, 11, 1],
@@ -25,8 +30,10 @@ const scenes = [
   },
   {
     img: {
-      mobile: '/wp-content/projects/2022/ambaniverse/assets/3-home-mobile.jpg',
-      desktop: '/wp-content/projects/2022/ambaniverse/assets/3-home.jpg',
+      preload: '/wp-content/uploads/2022/09/3-home-40x50.jpg',
+      src: '/wp-content/uploads/2022/09/3-home-600x750.jpg',
+      srcset: '/wp-content/uploads/2022/09/3-home-400x500.jpg 400w, /wp-content/uploads/2022/09/3-home-600x750.jpg 600w, /wp-content/uploads/2022/09/3-home-1000x1250.jpg 1000w, /wp-content/uploads/2022/09/3-home-1600x2000.jpg 1600w, /wp-content/uploads/2022/09/3-home.jpg 2048w',
+      alt: 'A cross-section of the entire apartment the living room is in. We can see the spices, oils and other pantry items in the kitchen, the cleaning supplies under the bathroom sink, TKTKTK.'
     },
     items: {
       'netmeds': [69.9, 60.3, 2.2, 2.5],
@@ -43,8 +50,10 @@ const scenes = [
   },
   {
     img: {
-      mobile: '/wp-content/projects/2022/ambaniverse/assets/4-neighborhood-mobile.jpg',
-      desktop: '/wp-content/projects/2022/ambaniverse/assets/4-neighborhood.jpg',
+      preload: '/wp-content/uploads/2022/09/4-neighborhood-40x50.jpg',
+      src: '/wp-content/uploads/2022/09/4-neighborhood-600x750.jpg',
+      srcset: '/wp-content/uploads/2022/09/4-neighborhood-400x500.jpg 400w, /wp-content/uploads/2022/09/4-neighborhood-600x750.jpg 600w, /wp-content/uploads/2022/09/4-neighborhood-1000x1250.jpg 1000w, /wp-content/uploads/2022/09, /wp-content/uploads/2022/09/4-neighborhood.jpg 2048w',
+      alt: 'A view of the neighborhood the apartment is in. The apartment is above a grocery store, next door to a bank and a clothing store. A grocery delivery truck drives down the road, a cell tower is in the background, TKTKTK'
     },
     items: {
       'calcident': [84.2, 48.5, 7],
@@ -57,8 +66,10 @@ const scenes = [
   },
   {
     img: {
-      mobile: '/wp-content/projects/2022/ambaniverse/assets/5-city-mobile.jpg',
-      desktop: '/wp-content/projects/2022/ambaniverse/assets/5-city.jpg',
+      preload: '/wp-content/uploads/2022/09/5-city-40x50.jpg',
+      src: '/wp-content/uploads/2022/09/5-city-600x750.jpg',
+      srcset: '/wp-content/uploads/2022/09/5-city-400x500.jpg 400w, /wp-content/uploads/2022/09/5-city-600x750.jpg 600w, /wp-content/uploads/2022/09/5-city-1000x1250.jpg 1000w, /wp-content/uploads/2022/09/5-city-1600x2000.jpg 1600w, /wp-content/uploads/2022/09/5-city.jpg 2048w',
+      alt: 'TKTKTKTK'
     },
     items: {
       'calcident': [84.2, 48.5, 7],
