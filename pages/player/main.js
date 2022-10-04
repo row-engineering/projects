@@ -4,6 +4,9 @@ import shuffle from '../../shared/utils/shuffle'
 
 (function () {
   const Playlist = {
+
+    /* INITIAL SETUP */
+
     init() {
       window.onYouTubeIframeAPIReady = this.onYouTubeIframeAPIReady
       window.Playlist = this
@@ -50,7 +53,7 @@ import shuffle from '../../shared/utils/shuffle'
     },
 
     onYouTubeIframeAPIReady() {
-      Playlist.renderPlayer()
+      Playlist.initPlayer()
       Playlist.renderTracklist()
       Playlist.addEvents()
 
@@ -59,6 +62,88 @@ import shuffle from '../../shared/utils/shuffle'
       const infoHeight = document.querySelector('.playlist__player-info').clientHeight
       document.body.setAttribute('style', `--infoHeight: ${infoHeight - 15}px`)
     },
+
+    initPlayer() {
+      /* https://developers.google.com/youtube/player_parameters */
+      const track = this.tracks[0]
+
+      if (!track) {
+        return
+      }
+
+      const videoId = this.getVideoId(track)
+
+      this.player = new YT.Player('video', {
+        height: '400',
+        width: '600',
+        videoId: videoId,
+        playerVars: {
+          'fs': 0,
+          'rel': 0,
+          'controls': 0,
+          'disablekb': 1,
+          'playsinline': 1,
+          'enablejsapi': 1,
+          'modestbranding': 1,
+          'iv_load_policy': 3,
+        },
+        events: {
+          'onReady': () => this.updateTrackInformation(),
+          'onStateChange': (e) => this.onPlayerStateChange(e)
+        }
+      })
+    },
+
+    saveSelectors() {
+      this.main = document.querySelector('.playlist')
+      this.background = document.querySelector('.playlist__media')
+      this.bgGif = document.querySelector('.playlist__media-gif img')
+      this.gifCredit = document.querySelector('.playlist__media-gif figcaption')
+      this.infoBlock = document.querySelector('.playlist__player-info')
+      this.playPauseBtn = document.getElementById('button-playpause')
+      this.toggleMediaBtn = document.getElementById('button-toggle-media')
+      this.currentSong = document.querySelector('.playlist__player-main .song-title')
+      this.currentArtist = document.querySelector('.playlist__player-main .song-meta')
+      this.currentTimestamp = document.getElementById('song-timestamp')
+      this.currentDuration = document.getElementById('song-duration')
+      this.progressBar = document.querySelector('.playlist__player-main .song-progress')
+      this.tracklist = document.querySelector('.playlist__player-list')
+      this.trackEls = document.getElementsByClassName('playlist__player-list__track')
+    },
+
+    addEvents() {
+      // on background click: contract playlist or update random gif
+      this.bgGif.addEventListener('click', () => this.onBGClick())
+
+      // when tracklist is minimized, expand it by clicking on player
+      const mainPlayer = document.querySelector('.playlist__player-main')
+      mainPlayer.addEventListener('click', (e) => {
+        if (this.tracklistHidden && !e.target.closest('button')) {
+          this.unhideTracklist()
+        }
+      })
+
+      // toggle media between GIF & music video
+      this.toggleMediaBtn.addEventListener('click', () => this.toggleMedia())
+
+      // go to previous track
+      const prevBtn = document.getElementById('button-skip-back')
+      prevBtn.addEventListener('click', () => this.playPrevTrack())
+
+      // go to next track
+      const nextBtn = document.getElementById('button-skip-forward')
+      nextBtn.addEventListener('click', () => this.playNextTrack())
+
+      // play/pause
+      this.playPauseBtn.addEventListener('click', e => this.managePlayback(e.currentTarget))
+
+      // select a track from the list
+      Array.from(this.trackEls).forEach(track => {
+        track.addEventListener('click', e => this.playNewTrack(e.currentTarget.dataset.trackIndex, true))
+      })
+    },
+
+    /* MARKUP */
 
     insertBackground() {
       const contentEl = document.getElementById('content')
@@ -165,54 +250,6 @@ import shuffle from '../../shared/utils/shuffle'
 			}
     },
 
-    saveSelectors() {
-      this.main = document.querySelector('.playlist')
-      this.background = document.querySelector('.playlist__media')
-      this.bgGif = document.querySelector('.playlist__media-gif img')
-      this.gifCredit = document.querySelector('.playlist__media-gif figcaption')
-      this.infoBlock = document.querySelector('.playlist__player-info')
-      this.playPauseBtn = document.getElementById('button-playpause')
-      this.toggleMediaBtn = document.getElementById('button-toggle-media')
-      this.currentSong = document.querySelector('.playlist__player-main .song-title')
-      this.currentArtist = document.querySelector('.playlist__player-main .song-meta')
-      this.currentTimestamp = document.getElementById('song-timestamp')
-      this.currentDuration = document.getElementById('song-duration')
-      this.progressBar = document.querySelector('.playlist__player-main .song-progress')
-      this.tracklist = document.querySelector('.playlist__player-list')
-      this.trackEls = document.getElementsByClassName('playlist__player-list__track')
-    },
-
-    renderPlayer() {
-      /* https://developers.google.com/youtube/player_parameters */
-      const track = this.tracks[0]
-
-      if (!track) {
-        return
-      }
-
-      const videoId = this.getVideoId(track)
-
-      this.player = new YT.Player('video', {
-        height: '400',
-        width: '600',
-        videoId: videoId,
-        playerVars: {
-          'fs': 0,
-          'rel': 0,
-          'controls': 0,
-          'disablekb': 1,
-          'playsinline': 1,
-          'enablejsapi': 1,
-          'modestbranding': 1,
-          'iv_load_policy': 3,
-        },
-        events: {
-          'onReady': () => this.updateTrackInformation(),
-          'onStateChange': (e) => this.onPlayerStateChange(e)
-        }
-      })
-    },
-
     renderTracklist() {
       const tracklistEl = document.querySelector('.playlist__player-list ol')
       if (tracklistEl) {
@@ -240,40 +277,29 @@ import shuffle from '../../shared/utils/shuffle'
       }
     },
 
-    addEvents() {
-      // on background click: contract playlist or update random gif
-      document.addEventListener('click', (e) => {
-        if (!e.target.closest('.playlist__player-wrapper')) {
-          this.onBGClick()
-        }
-      })
+    /* PLAYBACK */
 
-      // when tracklist is minimized, expand it by clicking on player
-      const mainPlayer = document.querySelector('.playlist__player-main')
-      mainPlayer.addEventListener('click', (e) => {
-        if (this.tracklistHidden && !e.target.closest('button')) {
-          this.unhideTracklist()
-        }
-      })
+    managePlayback(el) {
+      const action = el.className
+      if (action === 'play') {
+        this.playCurrentTrack()
+        this.managePlayBackState('playing')
+      } else {
+        this.pauseCurrentTrack()
+        this.managePlayBackState('paused')
+      }
+    },
 
-      // toggle media between GIF & music video
-      this.toggleMediaBtn.addEventListener('click', () => this.toggleMedia())
+    managePlayBackState(status) {
+      this.playPauseBtn.className = status === 'playing' ? 'pause' : 'play'
 
-      // go to previous track
-      const prevBtn = document.getElementById('button-skip-back')
-      prevBtn.addEventListener('click', () => this.playPrevTrack())
+      this.playState = status === 'playing' ? 1 : 2
 
-      // go to next track
-      const nextBtn = document.getElementById('button-skip-forward')
-      nextBtn.addEventListener('click', () => this.playNextTrack())
-
-      // play/pause
-      this.playPauseBtn.addEventListener('click', e => this.managePlayback(e.currentTarget))
-
-      // select a track from the list
-      Array.from(this.trackEls).forEach(track => {
-        track.addEventListener('click', e => this.playNewTrack(e.currentTarget.dataset.trackIndex, true))
-      })
+      if (status === 'playing' && !this.tracklistHidden) {
+        this.hideTracklist()
+      } else {
+        this.unhideTracklist()
+      }
     },
 
     updateTrackInformation() {
@@ -290,22 +316,9 @@ import shuffle from '../../shared/utils/shuffle'
       // UNSTARTED = -1; ENDED = 0; PLAYING = 1; PAUSED = 2; BUFFERING = 3; CUED = 5;
 
       if (this.playState === YT.PlayerState.PLAYING) {
-        this.managePlayBackButton('pause')
         this.updateRemainingTime()
-      } else if (this.playState === YT.PlayerState.PAUSED) {
-        this.managePlayBackButton('play')
       } else if (this.playState === YT.PlayerState.ENDED) {
         this.playNextTrack()
-      }
-    },
-
-    managePlayBackButton(status) {
-      this.playPauseBtn.className = status
-
-      if (this.playState === 1 && !this.tracklistHidden) {
-        this.hideTracklist()
-      } else {
-        this.unhideTracklist()
       }
     },
 
@@ -327,51 +340,6 @@ import shuffle from '../../shared/utils/shuffle'
       }
     },
 
-    setBackground(staticTransition = true, shuffleGifs = true) {
-      const track = this.tracks[this.trackNumber]
-
-      if (shuffleGifs) {
-        track.gifs = shuffle(track.gifs)
-        this.gif = track.gifs[0]
-      } else {
-        let gifIdx = track.gifs.indexOf(this.gif)
-        gifIdx = gifIdx > track.gifs.length - 2 ? 0 : gifIdx + 1
-        this.gif = track.gifs[gifIdx]
-      }
-
-      if (staticTransition) {
-        if (this.selectedMedia === 'video') {
-          this.background.classList.remove('show-video')
-        }
-
-        this.bgGif.src = `${this.path}/gifs/static/${((Math.random() < 0.5) ? 1 : 2)}.gif`
-
-        setTimeout(() => {
-          if (this.selectedMedia === 'video') {
-            this.background.classList.add('show-video')
-          }
-
-          this.updateGif()
-        }, 422)
-      } else {
-        this.updateGif()
-      }
-    },
-
-    updateGif() {
-      this.bgGif.src = `${this.path}/gifs/${this.gif.file}`
-
-      if (this.gif.label) {
-        if (this.gif.link) {
-          this.gifCredit.innerHTML = `<a href="${this.gif.link}" target="_blank">${this.gif.label}</a>`
-        } else {
-          this.gifCredit.innerHTML = this.gif.label
-        }
-      } else {
-        this.gifCredit.innerHTML = ''
-      }
-    },
-
     setActiveTrackInList() {
       Array.from(this.trackEls).forEach((track, i) => {
         if (i === this.trackNumber) {
@@ -380,15 +348,6 @@ import shuffle from '../../shared/utils/shuffle'
           track.classList.remove('active')
         }
       })
-    },
-
-    managePlayback(el) {
-      const action = el.className
-      if (action === 'play') {
-        this.playCurrentTrack()
-      } else {
-        this.pauseCurrentTrack()
-      }
     },
 
     playCurrentTrack() {
@@ -437,6 +396,19 @@ import shuffle from '../../shared/utils/shuffle'
       }
     },
 
+    hideTracklist() {
+      document.body.classList.add('hide-tracklist')
+      this.tracklistHidden = true
+    },
+
+    unhideTracklist() {
+      document.documentElement.scrollTop = 0
+      document.body.classList.remove('hide-tracklist')
+      this.tracklistHidden = false
+    },
+
+    /* BACKGROUND */
+
     getVideoId(track) {
       return track.youtube.replace('https://www.youtube.com/watch?v=', '')
     },
@@ -461,16 +433,50 @@ import shuffle from '../../shared/utils/shuffle'
       }
     },
 
-    hideTracklist() {
-      this.main.classList.add('hide-tracklist')
-      this.tracklistHidden = true
+    setBackground(staticTransition = true, shuffleGifs = true) {
+      const track = this.tracks[this.trackNumber]
+
+      if (shuffleGifs) {
+        track.gifs = shuffle(track.gifs)
+        this.gif = track.gifs[0]
+      } else {
+        let gifIdx = track.gifs.indexOf(this.gif)
+        gifIdx = gifIdx > track.gifs.length - 2 ? 0 : gifIdx + 1
+        this.gif = track.gifs[gifIdx]
+      }
+
+      if (staticTransition) {
+        if (this.selectedMedia === 'video') {
+          this.background.classList.remove('show-video')
+        }
+
+        this.bgGif.src = `${this.path}/gifs/static/${((Math.random() < 0.5) ? 1 : 2)}.gif`
+
+        setTimeout(() => {
+          if (this.selectedMedia === 'video') {
+            this.background.classList.add('show-video')
+          }
+
+          this.updateGif()
+        }, 422)
+      } else {
+        this.updateGif()
+      }
     },
 
-    unhideTracklist() {
-      document.documentElement.scrollTop = 0
-      this.main.classList.remove('hide-tracklist')
-      this.tracklistHidden = false
-    }
+    updateGif() {
+      this.bgGif.src = `${this.path}/gifs/${this.gif.file}`
+
+      if (this.gif.label) {
+        if (this.gif.link) {
+          this.gifCredit.innerHTML = `<a href="${this.gif.link}" target="_blank">${this.gif.label}</a>`
+        } else {
+          this.gifCredit.innerHTML = this.gif.label
+        }
+      } else {
+        this.gifCredit.innerHTML = ''
+      }
+    },
   }
 
   Playlist.init()
