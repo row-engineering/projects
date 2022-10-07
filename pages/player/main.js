@@ -16,11 +16,13 @@ import shuffle from '../../shared/utils/shuffle'
         desc: '',
         credits: ''
       }
+      this.playlist = window.config && config.playlist ? config.playlist : '2022'
       this.path = '/wp-content/projects/pages/player/'
       this.selectedMedia = 'gif'
       this.tracklistHidden = false
       this.playState = -1
       this.trackNumber = 0
+      this.mediaInfo = { title: '', artist: '', artwork: this.getMediaSessionArtwork() }
       this.gif = ''
       this.tracks = []
 
@@ -29,8 +31,7 @@ import shuffle from '../../shared/utils/shuffle'
     },
 
     loadPlaylist() {
-      const playlist = window.config && config.playlist ? config.playlist : '2022'
-      ajax(`/wp-content/projects/pages/player/playlists/${playlist}.json`, r => {
+      ajax(`/wp-content/projects/pages/player/playlists/${this.playlist}.json`, r => {
         const response = JSON.parse(r)
 
         this.tracks = response.tracks
@@ -281,13 +282,7 @@ import shuffle from '../../shared/utils/shuffle'
 
     managePlayback(el) {
       const action = el.className
-      if (action === 'play') {
-        this.playCurrentTrack()
-        this.managePlayBackState('playing')
-      } else {
-        this.pauseCurrentTrack()
-        this.managePlayBackState('paused')
-      }
+      action === 'play' ? this.playCurrentTrack() : this.pauseCurrentTrack()
     },
 
     managePlayBackState(status) {
@@ -308,6 +303,9 @@ import shuffle from '../../shared/utils/shuffle'
       this.currentSong.innerText = track.name
       this.currentArtist.innerText = track.artist
       this.currentDuration.innerText = track.duration
+
+      this.mediaInfo.title = track.name
+      this.mediaInfo.artist = track.title
     },
 
     onPlayerStateChange(event) {
@@ -353,10 +351,13 @@ import shuffle from '../../shared/utils/shuffle'
     playCurrentTrack() {
       this.player.playVideo()
       this.setActiveTrackInList()
+      this.setMediaSessionMetadata()
+      this.managePlayBackState('playing')
     },
 
     pauseCurrentTrack() {
       this.player.pauseVideo()
+      this.managePlayBackState('paused')
     },
 
     playNextTrack() {
@@ -390,6 +391,7 @@ import shuffle from '../../shared/utils/shuffle'
         forcePlay || playingStates.indexOf(this.playState) > -1 ? this.player.loadVideoById(videoId) : this.player.cueVideoById(videoId)
         this.setBackground()
         this.updateTrackInformation()
+        this.setMediaSessionMetadata()
         this.setActiveTrackInList()
       } else {
         console.warn('Unable to get track information')
@@ -477,6 +479,46 @@ import shuffle from '../../shared/utils/shuffle'
         this.gifCredit.innerHTML = ''
       }
     },
+
+    /* MEDIA SESSION */
+
+    mediaSessionSetup() {
+			if ('mediaSession' in navigator) {
+				navigator.mediaSession.setActionHandler('play', () => this.playCurrentTrack())
+				navigator.mediaSession.setActionHandler('pause', () => this.pauseCurrentTrack())
+				navigator.mediaSession.setActionHandler('nexttrack', () => this.playPrevTrack())
+				navigator.mediaSession.setActionHandler('previoustrack', () => this.playPrevTrack())
+				navigator.mediaSession.setActionHandler('stop', () => this.reset())
+			}
+		},
+
+    setMediaSessionMetadata() {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: this.mediaInfo.title,
+        artist: this.mediaInfo.artist,
+        artwork: this.mediaInfo.artwork,
+        album: `Rest of World Global Playlist = ${this.playlist}`
+      })
+    },
+
+    getMediaSessionArtwork() {
+      let artwork = []
+      const ftImg = document.head.querySelector('meta[property="og:image"]')
+      if (ftImg) {
+        const src = ftImg.content.match(/(\/wp-content\/uploads\/[\w\d\/-]*)-[\d]{1,4}x[\d]{1,4}.(jpg|jpeg|png)/)
+        if (src) {
+          const path = src[1]
+          const ext = src[2]
+          artwork = [
+            { src: `${path}-160x160.${ext}`, sizes: '160x160', type: `image/${ext}` },
+            { src: `${path}-320x320.${ext}`, sizes: '320x320', type: `image/${ext}` },
+            { src: `${path}-640x640.${ext}`, sizes: '640x640', type: `image/${ext}` },
+            { src: `${path}-900x900.${ext}`, sizes: '900x900', type: `image/${ext}` },
+          ]
+        }
+      }
+      return artwork
+    }
   }
 
   Playlist.init()
