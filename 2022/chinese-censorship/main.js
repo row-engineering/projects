@@ -122,14 +122,14 @@ import svgs from './svgs'
       if (list) {
         Array.from(list.children).forEach(item => {
           const parts = item.innerText.split('\n')
-          if (item.tagName.toLowerCase() === 'p' || parts.length === 3) {
-            let [subject, euphemism, explanation] = parts
-            subject = `${subject.replace(': ', ' ')}...`
-            euphemism = `...${euphemism.replace(': ', ' ')}`
+          if (item.tagName.toLowerCase() === 'p' && parts.length >= 3) {
+            const subject = `${parts[0].replace(': ', ' ')}...`
+            const euphemism = `...${parts[1].replace(': ', ' ')}`
+            const explanation = `<span class="cc__list-item__explanation">${parts.slice(2).join('</span><span class="cc__list-item__explanation">')}</span>`
             item.innerHTML = `
               <span class="cc__list-item__subject">${subject}</span>
               <span class="cc__list-item__euphemism">${euphemism}</span>
-              <span class="cc__list-item__explanation">${explanation}</span>
+              ${explanation}
             `
             item.className = 'cc__list-item'
           } else {
