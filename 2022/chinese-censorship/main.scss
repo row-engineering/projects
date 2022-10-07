@@ -96,8 +96,9 @@
       }
     }
 
-    // LEADUP
-    &__leadup {
+    // LEADUP & INTERSTITIAL
+    &__leadup,
+    &__interstitial {
       p {
         font-family: $moderat;
         text-align: center;
@@ -107,49 +108,15 @@
         margin-top: 40px;
         margin-bottom: 40px;
       }
-
-      hr,
-      span.chapter_break {
-        width: 250px;
-        height: 0;
-        margin: 40px auto;
-        border-bottom: 3px solid var(--bright);
-
-        &:last-child {
-          display: none;
-        }
-
-        svg {
-          display: none;
-        }
-      }
-    }
-
-    // INTRO
-    &__intro {
-      p.has-drop-cap {
-        font-family: $moderat;
-        line-height: 1.45;
-
-        > span:first-child {
-          display: inline-block;
-          float: left;
-          font-size: 8rem;
-          line-height: 6.5rem;
-          font-weight: bold;
-          min-width: 8rem;
-          text-align: center;
-          margin: 4px 10px 0 0;
-          padding-top: 0.1em;
-          background: var(--bright);
-          color: var(--body);
-        }
-      }
     }
 
     // HEADER
     &__header {
       @include arrow();
+
+      &::before {
+        content: none;
+      }
 
       &-wrapper {
         position: relative;
@@ -189,16 +156,44 @@
       }
     }
 
-    // LIST & OUTRO
-    &__list,
-    &__outro {
-      padding-top: 25px;
+    // INTRO
+    &__intro {
+      p.has-drop-cap {
+        font-family: $moderat;
+        line-height: 1.45;
+
+        > span:first-child {
+          display: inline-block;
+          float: left;
+          font-size: 8rem;
+          line-height: 6.5rem;
+          font-weight: bold;
+          min-width: 8rem;
+          text-align: center;
+          margin: 4px 10px 0 0;
+          padding-top: 0.1em;
+          background: var(--bright);
+          color: var(--body);
+        }
+      }
+    }
+
+    // INTERSTITIAL
+    &__interstitial {
+      border-top: $default-border;
+      border-bottom: 3px solid var(--bright);
+    }
+
+    // INTERSTITIAL & LIST
+    &__interstitial,
+    &__list {
+      padding: 25px 0;
     }
 
     // LIST
     &__list {
       border-top: 3px solid var(--bright);
-      border-bottom: 3px solid var(--bright);
+      padding-bottom: 0;
 
       &-item {
         border-bottom: 1px solid black;
@@ -241,6 +236,7 @@
       &__leadup,
       &__header,
       &__intro,
+      &__interstitial,
       &__list {
         max-width: calc(100vw - 40px);
       }
@@ -292,6 +288,7 @@
       }
 
       &__leadup p,
+      &__interstitial p,
       &__intro p.has-drop-cap,
       &__list-item__subject,
       &__list-item__euphemism {
@@ -299,32 +296,17 @@
       }
 
       &__leadup,
-      &__intro {
+      &__intro,
+      &__interstitial {
         max-width: 750px;
       }
 
-      &__leadup {
-        hr,
-        span.chapter_break {
-          margin: 60px auto;
-        }
-      }
-
       &__header {
-        margin-top: 120px;
         margin-bottom: 130px;
-
-        &::before,
-        &::after {
-          height: 80px;
-        }
-
-        &::before {
-          top: -100px;
-        }
 
         &::after {
           content: url($long-downwards-arrow-LG);
+          height: 80px;
           bottom: -100px;
         }
       }
@@ -337,9 +319,14 @@
         }
       }
 
+      &__interstitial,
+      &__list {
+        padding: 40px 0;
+      }
+
       &__list {
         display: grid;
-        padding-top: 40px;
+        padding-bottom: 0;
 
         &-item {
           position: relative;
@@ -401,13 +388,6 @@
           &::after {
             font-size: 2.4rem;
           }
-        }
-      }
-
-      &__leadup {
-        hr,
-        span.chapter_break {
-          margin: 80px auto;
         }
       }
 

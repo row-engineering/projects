@@ -57,25 +57,31 @@ import svgs from './svgs'
           intro.className = 'cc__intro'
           this.groupTilSeparator(intro)
 
+          // INTERSTITIAL
+          const interstitial = document.createElement('div')
+          interstitial.className = 'cc__interstitial'
+          this.groupTilSeparator(interstitial)
+
+          // INTRO (CONTD)
+          const introContd = document.createElement('div')
+          introContd.className = 'cc__intro'
+          this.groupTilSeparator(introContd)
+
           // LIST
           const list = document.createElement('div')
           list.className = 'cc__list'
-          this.groupTilSeparator(list)
-
-          // OUTRO
-          const outro = document.createElement('div')
-          outro.className = 'cc__outro'
 
           nextEl = this.postContent.firstElementChild
           while (nextEl) {
-            nextEl = this.addToGroup(nextEl, outro)
+            nextEl = this.addToGroup(nextEl, list)
           }
 
           this.postContent.appendChild(leadup)
           this.postContent.appendChild(headerImg)
           this.postContent.appendChild(intro)
+          this.postContent.appendChild(interstitial)
+          this.postContent.appendChild(introContd)
           this.postContent.appendChild(list)
-          this.postContent.appendChild(outro)
         }
       }
     },
