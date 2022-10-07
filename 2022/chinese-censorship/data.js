@@ -55,10 +55,10 @@ const textGraphics = {
     `,
     style: `
       .text-rice-bunny .cc__graphic-char:first-child::after {
-        content: 'mi';
+        content: 'mí';
       }
       .text-rice-bunny .cc__graphic-char:last-child::after {
-        content: 'tu';
+        content: 'tù';
       }
     `
   },
