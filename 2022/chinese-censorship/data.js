@@ -34,14 +34,14 @@ const textGraphics = {
   'mi-tu': {
     html: `
       <span>
-        #<span class="cc__graphic-char">米</span><span class="cc__graphic-char">兔</span>
+        #<span class="cc-graphic__char">米</span><span class="cc-graphic__char">兔</span>
       </span>
     `,
     style: `
-      .text-mi-tu .cc__graphic-char:first-child::after {
+      .text-mi-tu .cc-graphic__char:first-child::after {
         content: 'mí';
       }
-      .text-mi-tu .cc__graphic-char:last-child::after {
+      .text-mi-tu .cc-graphic__char:last-child::after {
         content: 'tù';
       }
     `,
@@ -50,14 +50,14 @@ const textGraphics = {
   'rice-bunny': {
     html: `
       <span>
-        #<span class="cc__graphic-char">🍚</span><span class="cc__graphic-char">🐰</span>
+        #<span class="cc-graphic__char">🍚</span><span class="cc-graphic__char">🐰</span>
       </span>
     `,
     style: `
-      .text-rice-bunny .cc__graphic-char:first-child::after {
+      .text-rice-bunny .cc-graphic__char:first-child::after {
         content: 'mí';
       }
-      .text-rice-bunny .cc__graphic-char:last-child::after {
+      .text-rice-bunny .cc-graphic__char:last-child::after {
         content: 'tù';
       }
     `
@@ -97,16 +97,16 @@ const textGraphics = {
       .text-again.animating g:nth-child(10) {
         animation: tenth-char 3s ease infinite;
       }
-      .text-again .cc__graphic-char:nth-child(1)::after {
+      .text-again .cc-graphic__char:nth-child(1)::after {
         content: 'yòu';
       }
-      .text-again .cc__graphic-char:nth-child(2)::after {
+      .text-again .cc-graphic__char:nth-child(2)::after {
         content: 'shuāng';
       }
-      .text-again .cc__graphic-char:nth-child(3)::after {
+      .text-again .cc-graphic__char:nth-child(3)::after {
         content: 'ruò';
       }
-      .text-again .cc__graphic-char:nth-child(4)::after {
+      .text-again .cc-graphic__char:nth-child(4)::after {
         content: 'zhuó';
       }
       @keyframes first-char {
@@ -189,41 +189,200 @@ const textGraphics = {
   },
   'henan': {
     html: `
-      <span class="cc__graphic-char"><span class="cc__graphic-char">河</span><span class="cc__graphic-char">南</span></span>
-      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="44" viewBox="0 0 16 44" fill="#D231A0"><path d="M7.29289 43.7071C7.68342 44.0976 8.31658 44.0976 8.7071 43.7071L15.0711 37.3431C15.4616 36.9526 15.4616 36.3195 15.0711 35.9289C14.6805 35.5384 14.0474 35.5384 13.6569 35.9289L8 41.5858L2.34314 35.9289C1.95262 35.5384 1.31946 35.5384 0.928931 35.9289C0.538406 36.3195 0.538406 36.9526 0.928931 37.3431L7.29289 43.7071ZM7 -4.37114e-08L7 43L9 43L9 4.37114e-08L7 -4.37114e-08Z"></svg>
-      <span class="cc__graphic-char"><span class="cc__graphic-char">荷</span><span class="cc__graphic-char">兰</span></span>
+      <span class="cc-graphic__char"><span class="cc-graphic__char">河</span><span class="cc-graphic__char">南</span></span>
+      <svg class="cc-graphic__arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="44" viewBox="0 0 16 44" fill="#D231A0"><path d="M7.29289 43.7071C7.68342 44.0976 8.31658 44.0976 8.7071 43.7071L15.0711 37.3431C15.4616 36.9526 15.4616 36.3195 15.0711 35.9289C14.6805 35.5384 14.0474 35.5384 13.6569 35.9289L8 41.5858L2.34314 35.9289C1.95262 35.5384 1.31946 35.5384 0.928931 35.9289C0.538406 36.3195 0.538406 36.9526 0.928931 37.3431L7.29289 43.7071ZM7 -4.37114e-08L7 43L9 43L9 4.37114e-08L7 -4.37114e-08Z"></svg>
+      <span class="cc-graphic__char"><span class="cc-graphic__char">荷</span><span class="cc-graphic__char">兰</span></span>
     `,
     style: `
       .cc__graphic.text-henan > span {
         margin: 30px 0 0;
       }
-      .text-henan > .cc__graphic-char::after {
+      .text-henan > .cc-graphic__char::after {
         top: -1.5em;
         bottom: auto;
       }
-      .text-henan > .cc__graphic-char:first-child::after {
+      .text-henan > .cc-graphic__char:first-child::after {
         content: 'Henan province';
       }
-      .text-henan span:first-child .cc__graphic-char:first-child::after {
+      .text-henan span:first-child .cc-graphic__char:first-child::after {
         content: 'hé';
       }
-      .text-henan span:first-child .cc__graphic-char:last-child::after {
+      .text-henan span:first-child .cc-graphic__char:last-child::after {
         content: 'nán';
         color: var(--bright);
       }
-      .text-henan > .cc__graphic-char:last-child::after {
+      .text-henan > .cc-graphic__char:last-child::after {
         content: 'The Netherlands';
       }
-      .text-henan span:last-child .cc__graphic-char:first-child::after {
+      .text-henan span:last-child .cc-graphic__char:first-child::after {
         content: 'hé';
       }
-      .text-henan span:last-child .cc__graphic-char:last-child::after {
+      .text-henan span:last-child .cc-graphic__char:last-child::after {
         content: 'lán';
         color: var(--bright);
       }
-      .text-henan svg {
+      .text-henan .cc-graphic__arrow {
+        transform: rotate(-90deg);
+        margin: auto 25px;
+      }
+      @media (min-width: 992px) {
+        .text-henan .cc-graphic__arrow {
+          transform: rotate(-90deg) translateX(15px);
+        }
+      }
+    `
+  },
+  'seafood': {
+    html: `
+      <span class="cc-graphic__char"><span class="cc-graphic__char">和</span><span class="cc-graphic__char">谐</span></span>
+      <svg class="cc-graphic__arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="44" viewBox="0 0 16 44" fill="#D231A0"><path d="M7.29289 43.7071C7.68342 44.0976 8.31658 44.0976 8.7071 43.7071L15.0711 37.3431C15.4616 36.9526 15.4616 36.3195 15.0711 35.9289C14.6805 35.5384 14.0474 35.5384 13.6569 35.9289L8 41.5858L2.34314 35.9289C1.95262 35.5384 1.31946 35.5384 0.928931 35.9289C0.538406 36.3195 0.538406 36.9526 0.928931 37.3431L7.29289 43.7071ZM7 -4.37114e-08L7 43L9 43L9 4.37114e-08L7 -4.37114e-08Z"></svg>
+      <span class="cc-graphic__char"><span class="cc-graphic__char">河</span><span class="cc-graphic__char">蟹</span></span>
+    `,
+    style: `
+      .cc-graphic.text-seafood > span {
+        margin: 15px 0 0;
+      }
+      .text-seafood > .cc-graphic__char::after {
+        top: -1.5em;
+        bottom: auto;
+      }
+      .text-seafood > .cc-graphic__char:first-child::after {
+        content: 'harmony';
+      }
+      .text-seafood span:first-child .cc-graphic__char:first-child::after {
+        content: 'hé';
+      }
+      .text-seafood span:first-child .cc-graphic__char:last-child::after {
+        content: 'xié';
+      }
+      .text-seafood > .cc-graphic__char:last-child::after {
+        content: 'river crab';
+      }
+      .text-seafood span:last-child .cc-graphic__char:first-child::after {
+        content: 'hé';
+      }
+      .text-seafood span:last-child .cc-graphic__char:last-child::after {
+        content: 'xiè';
+      }
+      .text-seafood .cc-graphic__arrow {
         transform: rotate(-90deg) translateX(-5px);
         margin: 0 25px;
+      }
+    `
+  },
+  'governrot': {
+    html: `
+      <span class="cc-graphic__char"><span class="cc-graphic__char">政</span><span class="cc-graphic__char">府</span></span>
+      <svg class="cc-graphic__arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="44" viewBox="0 0 16 44" fill="#D231A0"><path d="M7.29289 43.7071C7.68342 44.0976 8.31658 44.0976 8.7071 43.7071L15.0711 37.3431C15.4616 36.9526 15.4616 36.3195 15.0711 35.9289C14.6805 35.5384 14.0474 35.5384 13.6569 35.9289L8 41.5858L2.34314 35.9289C1.95262 35.5384 1.31946 35.5384 0.928931 35.9289C0.538406 36.3195 0.538406 36.9526 0.928931 37.3431L7.29289 43.7071ZM7 -4.37114e-08L7 43L9 43L9 4.37114e-08L7 -4.37114e-08Z"></svg>
+      <span class="cc-graphic__char"><span class="cc-graphic__char">正</span><span class="cc-graphic__char">腐</span></span>
+    `,
+    style: `
+      .cc-graphic.text-governrot > span {
+        margin: 15px 0 0;
+      }
+      .text-governrot > .cc-graphic__char::after {
+        top: -1.5em;
+        bottom: auto;
+      }
+      .text-governrot > .cc-graphic__char:first-child::after {
+        content: 'government';
+      }
+      .text-governrot span:first-child .cc-graphic__char:first-child::after {
+        content: 'zhèng';
+      }
+      .text-governrot span:first-child .cc-graphic__char:last-child::after {
+        content: 'fǔ';
+      }
+      .text-governrot > .cc-graphic__char:last-child::after {
+        content: 'rotten';
+      }
+      .text-governrot span:last-child .cc-graphic__char:first-child::after {
+        content: 'zhèng';
+      }
+      .text-governrot span:last-child .cc-graphic__char:last-child::after {
+        content: 'fǔ';
+      }
+      .text-governrot .cc-graphic__arrow {
+        transform: rotate(-90deg) translateX(-5px);
+        margin: 0 25px;
+      }
+    `
+  },
+  'demolish': {
+    html: `
+      <span class="cc-graphic__char"><span class="cc-graphic__char">拆</span><span class="cc-graphic__char">哪</span></span>
+    `,
+    style: `
+      .cc-graphic.text-demolish > span {
+        margin: 15px 0 0;
+      }
+      .text-demolish > .cc-graphic__char::after {
+        content: 'demolish it';
+        top: -1.5em;
+        bottom: auto;
+      }
+      .text-demolish .cc-graphic__char .cc-graphic__char:first-child::after {
+        content: 'chāi';
+      }
+      .text-demolish .cc-graphic__char .cc-graphic__char:last-child::after {
+        content: 'nǎ';
+      }
+    `
+  },
+  'valley-dove': {
+    html: `
+      <span class="cc-graphic__char"><span class="cc-graphic__char">谷</span><span class="cc-graphic__char">鸽</span></span>
+    `,
+    style: `
+      .cc-graphic.text-valley-dove > span {
+        margin: 15px 0 0;
+      }
+      .text-valley-dove > .cc-graphic__char::after {
+        content: 'valley dove';
+        top: -1.5em;
+        bottom: auto;
+      }
+      .text-valley-dove .cc-graphic__char .cc-graphic__char:first-child::after {
+        content: 'gǔ';
+      }
+      .text-valley-dove .cc-graphic__char .cc-graphic__char:last-child::after {
+        content: 'gē';
+      }
+    `
+  },
+  'sitting': {
+    html: `
+      <svg class="cc-graphic__svg" viewBox="0 0 140 138" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_253_345)"><path d="M86.5 32.4H75.6V128.8H86.5V32.4Z" fill="black"/><path d="M129.4 91.8H34.2V101.7H129.4V91.8Z" fill="black"/><path d="M138.8 124.2H24.5V134.1H138.8V124.2Z" fill="black"/><path d="M48.8 34.9C45.9 54 38.9 69.3 26 78.9C28.4 80.4 32.9 83.7 34.5 85.5C47.7 74.5 55.8 57.9 59.3 36L48.8 34.9Z" fill="#D231A0"/><path d="M45 58.6C52.7 65.5 62 75.2 66.5 81.2L73.3 73.9001C68.8 68.1001 59.2 58.8 51.5 52.3L45 58.6Z" fill="#D231A0"/><path d="M109.1 34.9C106.3 53.2 98.9 67.6 86.2 76.6C88.6 78.2 92.8 81.7 94.3 83.5C107.4 73 116 57.1 119.4 36.1L109.1 34.9Z" fill="#D231A0"/><path d="M104.3 58.3C113.9 66.2 126.1 77.5 132.1 84.5L139.2 76.8C133 70 120.6 59.3 111.1 51.6L104.3 58.3Z" fill="#D231A0"/><path d="M81.1 0H69.5V23.1H81.1V0Z" fill="black"/><path d="M138.3 15.7H18.6V26.3H138.3V15.7Z" fill="black"/><path d="M12.8 15.7V57.4C12.8 79.2 11.7 109.6 0 131.2C2.7 132.4 7.5 135.4 9.6 137.5C21.8 114.6 23.7 80.4999 23.7 57.5999V15.7H12.8Z" fill="black"/></g><defs><clipPath id="clip0_253_345"><rect width="139.1" height="137.5" fill="white"/></clipPath></defs></svg>
+      <svg class="cc-graphic__arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="44" viewBox="0 0 16 44" fill="#D231A0"><path d="M7.29289 43.7071C7.68342 44.0976 8.31658 44.0976 8.7071 43.7071L15.0711 37.3431C15.4616 36.9526 15.4616 36.3195 15.0711 35.9289C14.6805 35.5384 14.0474 35.5384 13.6569 35.9289L8 41.5858L2.34314 35.9289C1.95262 35.5384 1.31946 35.5384 0.928931 35.9289C0.538406 36.3195 0.538406 36.9526 0.928931 37.3431L7.29289 43.7071ZM7 -4.37114e-08L7 43L9 43L9 4.37114e-08L7 -4.37114e-08Z"></svg>
+      <svg class="cc-graphic__svg" viewBox="0 0 139 138" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_253_332)"><path d="M86.5 32.4H75.6V128.8H86.5V32.4Z" fill="black"/><path d="M129.4 71.7H34.2V81.6H129.4V71.7Z" fill="black"/><path d="M138.8 124.2H24.5V134.1H138.8V124.2Z" fill="black"/><path d="M51.1 31.5C48.9 45.6 43.7 56.9 34.2 64C36 65.1 39.3 67.5 40.5 68.9C50.3 60.8 56.2 48.5 58.8 32.3L51.1 31.5Z" fill="#D231A0"/><path d="M48.3 49C54 54.1 60.8 61.3 64.2 65.7L69.2 60.3C65.8 56 58.7 49.1 53 44.3L48.3 49Z" fill="#D231A0"/><path d="M107.9 84.6C105.8 98.1 100.4 108.8 90.9 115.4C92.7 116.6 95.8 119.2 96.9 120.5C106.7 112.7 113 101 115.5 85.5L107.9 84.6Z" fill="#D231A0"/><path d="M104.3 101.8C111.4 107.7 120.4 116 124.8 121.2L130 115.5C125.5 110.5 116.3 102.5 109.3 96.9L104.3 101.8Z" fill="#D231A0"/><path d="M81.1 0H69.5V23.1H81.1V0Z" fill="black"/><path d="M138.3 15.7H18.6V26.3H138.3V15.7Z" fill="black"/><path d="M12.8 15.7V57.4C12.8 79.2 11.7 109.6 0 131.2C2.7 132.4 7.5 135.4 9.6 137.5C21.8 114.6 23.7 80.4999 23.7 57.5999V15.7H12.8Z" fill="black"/></g><defs><clipPath id="clip0_253_332"><rect width="138.8" height="137.5" fill="white"/></clipPath></defs></svg>
+    `,
+    style: `
+      .text-sitting {
+        margin-bottom: 20px;
+      }
+      .text-sitting .cc-graphic__arrow {
+        transform: rotate(-90deg);
+        margin: 0 25px;
+      }
+      .text-sitting .cc-graphic__svg {
+        width: 50px;
+      }
+    `
+  },
+  'chrysanthemum': {
+    html: `
+      <span class="cc-graphic__char">菊花文</span>
+      <svg class="cc-graphic__arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="44" viewBox="0 0 16 44" fill="#D231A0"><path d="M7.29289 43.7071C7.68342 44.0976 8.31658 44.0976 8.7071 43.7071L15.0711 37.3431C15.4616 36.9526 15.4616 36.3195 15.0711 35.9289C14.6805 35.5384 14.0474 35.5384 13.6569 35.9289L8 41.5858L2.34314 35.9289C1.95262 35.5384 1.31946 35.5384 0.928931 35.9289C0.538406 36.3195 0.538406 36.9526 0.928931 37.3431L7.29289 43.7071ZM7 -4.37114e-08L7 43L9 43L9 4.37114e-08L7 -4.37114e-08Z"></svg>
+      <svg class="cc-graphic__svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Layer_1" x="0px" y="0px" viewBox="0 0 155 56" xml:space="preserve"><style xmlns="http://www.w3.org/2000/svg" type="text/css">.cc-graphic__svg .st0 {fill:#D231A0;}</style><text x="0" y="41" class="headline">菊花文</text><path class="st0" d="M84.2,11.9c-1.4,0.9-2.9,1.9-4.5,2.9c-1.6,1-3,2-4.2,2.9l-2.8-2.9l0-0.5c0.9-0.5,1.9-1,3-1.5  c1.1-0.5,2.2-1.1,3.3-1.6c1.1-0.5,2.2-0.9,3.2-1.4L84.2,11.9z M49.5,40.5l2.8,2.9l0,0.4c-0.7,0.4-1.4,0.8-2.1,1.2  c-0.8,0.4-1.6,0.8-2.4,1.2c-0.8,0.4-1.7,0.8-2.5,1.1c-0.8,0.4-1.7,0.7-2.5,1l-2-2c1.4-0.9,3-1.9,4.5-3C47,42.3,48.3,41.4,49.5,40.5z   M35,25.3c1.7,0.4,3.5,0.8,5.3,1.2c1.9,0.4,3.5,0.6,5,0.9v4.1l-0.5,0.3c-1.5-0.4-3.1-0.9-4.8-1.6c-1.8-0.7-3.4-1.3-5-2V25.3z   M65.8,46.2c-0.4,1.5-0.9,3.1-1.6,4.8c-0.7,1.8-1.3,3.4-2,5h-2.9c0.4-1.7,0.8-3.5,1.2-5.3c0.4-1.9,0.7-3.5,0.8-5h4.1L65.8,46.2z   M77.2,39.3c0.5,0.9,1.1,1.9,1.6,3c0.5,1.1,1.1,2.2,1.6,3.2c0.5,1.1,0.9,2.2,1.3,3.3l-2,2.1c-0.9-1.5-1.9-3-3-4.6  c-1-1.6-2-3-2.8-4.1l2.8-2.9L77.2,39.3z M45.3,7.4c0.9,1.4,1.9,2.9,3,4.6c1,1.6,2,3,2.8,4.1L48.2,19l-0.5,0  c-0.8-1.4-1.5-2.9-2.3-4.6c-0.8-1.7-1.5-3.3-2.1-4.9L45.3,7.4z M80.2,25.3c1,0.3,2.1,0.6,3.2,1c1.1,0.4,2.3,0.8,3.4,1.2  c1.1,0.4,2.2,0.9,3.2,1.4v2.9c-1.6-0.4-3.4-0.8-5.3-1.1c-1.9-0.4-3.5-0.7-5-0.9v-4.1L80.2,25.3z M65.8,1c-0.4,1.6-0.8,3.4-1.2,5.3  c-0.4,1.9-0.7,3.5-0.9,5h-4.1l-0.3-0.4c0.3-1,0.6-2.1,1-3.2c0.4-1.1,0.8-2.3,1.2-3.4C62,3.1,62.5,2,62.9,1H65.8z"/><path class="st0" d="M147.7,11.9c-1.4,0.9-2.9,1.9-4.6,2.9c-1.6,1-3,2-4.1,2.9l-2.9-2.9l0.1-0.5c0.9-0.5,1.9-1,2.9-1.5  c1.1-0.5,2.2-1.1,3.3-1.6c1.1-0.5,2.2-0.9,3.2-1.4L147.7,11.9z M113,40.5l2.9,2.9l-0.1,0.4c-0.7,0.4-1.4,0.8-2.2,1.2  c-0.8,0.4-1.6,0.8-2.4,1.2c-0.8,0.4-1.7,0.8-2.5,1.1c-0.8,0.4-1.6,0.7-2.4,1l-2-2c1.4-0.9,2.9-1.9,4.6-3  C110.4,42.3,111.8,41.4,113,40.5z M98.5,25.3c1.7,0.4,3.5,0.8,5.4,1.2c1.9,0.4,3.5,0.6,4.9,0.9v4.1l-0.4,0.3  c-1.5-0.4-3.1-0.9-4.9-1.6c-1.8-0.7-3.4-1.3-5-2V25.3z M129.2,46.2c-0.4,1.5-0.9,3.1-1.6,4.8c-0.7,1.8-1.3,3.4-2,5h-2.8  c0.4-1.7,0.8-3.5,1.2-5.3c0.4-1.9,0.7-3.5,0.9-5h4.1L129.2,46.2z M140.7,39.3c0.5,0.9,1.1,1.9,1.6,3c0.5,1.1,1,2.2,1.5,3.2  c0.5,1.1,1,2.2,1.4,3.3l-2,2.1c-0.9-1.5-1.9-3-2.9-4.6c-1-1.6-2-3-2.9-4.1l2.9-2.9L140.7,39.3z M108.8,7.4c0.9,1.4,1.9,2.9,2.9,4.6  c1,1.6,2,3,2.9,4.1l-2.9,2.9l-0.5,0c-0.8-1.4-1.5-2.9-2.3-4.6c-0.8-1.7-1.5-3.3-2.1-4.9L108.8,7.4z M143.6,25.3c1,0.3,2.1,0.6,3.2,1  c1.1,0.4,2.3,0.8,3.4,1.2c1.1,0.4,2.2,0.9,3.2,1.4v2.9c-1.6-0.4-3.4-0.8-5.3-1.1c-1.9-0.4-3.5-0.7-5-0.9v-4.1L143.6,25.3z M129.2,1  c-0.4,1.6-0.8,3.4-1.2,5.3c-0.4,1.9-0.6,3.5-0.8,5h-4.1l-0.3-0.4c0.3-1,0.6-2.1,1-3.2c0.4-1.1,0.8-2.3,1.2-3.4  c0.5-1.1,0.9-2.2,1.3-3.3H129.2z"/></svg>
+    `,
+    style: `
+      .text-chrysanthemum .cc-graphic__arrow {
+        display: block;
+        margin: -15px auto 10px;
+        transform: scaleY(.75);
+      }
+      .text-chrysanthemum .cc-graphic__svg {
+        width: 150px;
       }
     `
   },

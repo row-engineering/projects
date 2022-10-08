@@ -67,31 +67,26 @@
 
   .cc {
     // TEXT GRAPHICS
-    &__graphic {
+    &-graphic {
+      font-family: $moderat;
       text-align: center;
-      margin-top: 40px;
-      margin-bottom: 40px;
 
       svg {
         text {
           font-family: $moderat;
-          font-size: 5.5rem;
           fill: black;
         }
       }
 
       span {
         display: inline-block;
-        font-size: 6rem;
         line-height: 1;
       }
 
-      &-char {
+      &__char {
         position: relative;
-        margin-bottom: 24px;
 
         &::after {
-          font-size: 1.5rem;
           position: absolute;
           bottom: -1.5em;
           left: 50%;
@@ -99,9 +94,52 @@
           transform: translateX(-50%);
         }
       }
+    }
+
+    &__graphic {
+      max-width: 90%;
+      margin: 40px auto;
+
+      svg {
+        text {
+          font-size: 5.5rem;
+        }
+      }
+
+      span {
+        font-size: 6rem;
+      }
+
+      .cc-graphic__char {
+        margin-bottom: 24px;
+
+        &::after {
+          font-size: 1.5rem;
+        }
+      }
 
       &.arrows + p {
         @include arrow();
+      }
+    }
+
+    &__list-item__graphic {
+      svg {
+        text {
+          font-size: 5rem;
+        }
+      }
+
+      span {
+        font-size: 5rem;
+      }
+
+      .cc-graphic__char {
+        margin-bottom: 20px;
+
+        &::after {
+          font-size: 1.2rem;
+        }
       }
     }
 
@@ -214,7 +252,7 @@
           border-bottom: none;
         }
 
-        span {
+        > span {
           display: block;
         }
 
@@ -288,7 +326,7 @@
     .cc {
       &__graphic {
         span {
-          font-size: 8rem;
+          font-size: 10rem;
         }
       }
 
@@ -298,12 +336,6 @@
       &__list-item__subject,
       &__list-item__euphemism {
         font-size: 2.2rem;
-      }
-
-      &__leadup,
-      &__intro,
-      &__interstitial {
-        max-width: 750px;
       }
 
       &__header {
@@ -353,7 +385,15 @@
     }
   }
 
-  @media (min-width: $tablet) and (max-width: $desktop) {
+  @media (min-width: 790px) {
+    &__leadup,
+    &__intro,
+    &__interstitial {
+      max-width: 750px;
+    }
+  }
+
+  @media (min-width: $tablet) and (max-width: 991px) {
     .cc__list {
       grid-template-columns: 1fr 1fr;
 
