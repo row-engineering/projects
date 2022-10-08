@@ -386,10 +386,12 @@
   }
 
   @media (min-width: 790px) {
-    &__leadup,
-    &__intro,
-    &__interstitial {
-      max-width: 750px;
+    .cc {
+      &__leadup,
+      &__intro,
+      &__interstitial {
+        max-width: 750px;
+      }
     }
   }
 
