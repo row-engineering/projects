@@ -13,14 +13,14 @@ const textGraphics = {
         background: var(--bright);
         position: absolute;
         top: 50%;
-        transform: translateY(-50%) scaleX(0.01);
+        transform: translate3d(0, -50%, 0) scale3d(0, 1, 1);
         width: 100%;
         height: 12px;
         transform-origin: center left;
         transition: transform ease-in 300ms;
       }
       .text-me-too.animating span::after {
-        transform: translateY(-50%) scaleX(1);
+        transform: translate3d(0, -50%, 0) scale3d(1, 1, 1);
       }
       @media (min-width: 992px) {
         .text-me-too span::after {
