@@ -13,7 +13,7 @@ import svgs from './svgs'
   const Censorship = {
     init() {
       this.groupContent()
-      this.graphicText()
+      this.introGraphics()
       this.styleList()
 
       if (window.LazyLoad) {
@@ -101,13 +101,13 @@ import svgs from './svgs'
       return nextEl
     },
 
-    graphicText() {
+    introGraphics() {
       const graphics = document.querySelectorAll('figure[class*=text-]')
       graphics.forEach(graphic => {
         const id = graphic.className.match(/text-[\w-]+/)[0].replace('text-', '')
         if (textGraphics[id]) {
           const optClasses = `${textGraphics[id].animate ? 'animate' : ''} ${textGraphics[id].arrows ? 'arrows' : ''}`
-          graphic.className = `cc__graphic text-${id} ${optClasses}`
+          graphic.className = `cc__graphic cc-graphic text-${id} ${optClasses}`
           graphic.innerHTML = textGraphics[id].html
 
           const stylesheet = document.createElement('style')
@@ -125,13 +125,43 @@ import svgs from './svgs'
           if (item.tagName.toLowerCase() === 'p' && parts.length >= 3) {
             const subject = `${parts[0].replace(': ', ' ')}...`
             const euphemism = `...${parts[1].replace(': ', ' ')}`
-            const explanation = `<span class="cc__list-item__explanation">${parts.slice(2).join('</span><span class="cc__list-item__explanation">')}</span>`
+
+            let explanation = ''
+            if (parts.length === 3) {
+              // if there's only one paragraph in the explanation, add it
+              explanation = `<span class="cc__list-item__explanation">${parts[2]}</span>`
+            // otherwise...
+            } else if (parts.length > 3) {
+              // check if there's a graphic
+              const graphicClass = item.className.match(/text-[\w-]+/)
+              const graphicId = graphicClass ? graphicClass[0].replace('text-', '') : ''
+              if (textGraphics[graphicId]) {
+                // if there's a graphic, insert it after the 1st paragraph                
+                explanation = `
+                  <span class="cc__list-item__explanation">${parts[2]}</span>
+                  <span class="cc__list-item__graphic cc-graphic ${graphicClass}">${textGraphics[graphicId].html}</span>
+                  <span class="cc__list-item__explanation">${parts[3]}</span>
+                `
+                // and add any remaining paragraphs
+                if (parts.length > 4) {
+                  explanation += `<span class="cc__list-item__explanation">${parts.slice(4).join('</span><span class="cc__list-item__explanation">')}</span>`
+                }
+                // and don't forget the graphic styling
+                const stylesheet = document.createElement('style')
+                stylesheet.innerHTML = textGraphics[graphicId].style
+                document.head.appendChild(stylesheet)
+              } else {
+                // if there's no graphic, just add the paragraphs
+                explanation = `<span class="cc__list-item__explanation">${parts.slice(2).join('</span><span class="cc__list-item__explanation">')}</span>`
+              }
+            }
+
             item.innerHTML = `
               <span class="cc__list-item__subject">${subject}</span>
               <span class="cc__list-item__euphemism">${euphemism}</span>
               ${explanation}
             `
-            item.className = 'cc__list-item'
+            item.className = `cc__list-item ${item.className}`
           } else {
             item.parentElement.removeChild(item)
           }
