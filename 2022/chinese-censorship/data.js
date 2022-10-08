@@ -230,6 +230,14 @@ const textGraphics = {
         transform: rotate(-90deg);
         margin: auto 25px;
       }
+      @media (max-width: 400px) {
+        .cc__graphic.text-henan {
+          max-width: 100%;
+        }
+        .cc__graphic.text-henan > .cc-graphic__char > .cc-graphic__char {
+          font-size: 5rem;
+        }
+      }
       @media (min-width: 992px) {
         .text-henan .cc-graphic__arrow {
           transform: rotate(-90deg) translateX(15px);
