@@ -13,7 +13,7 @@ const textGraphics = {
         background: var(--bright);
         position: absolute;
         top: 50%;
-        transform: translateY(-50%) scaleX(0);
+        transform: translateY(-50%) scaleX(0.01);
         width: 100%;
         height: 12px;
         transform-origin: center left;
@@ -65,8 +65,25 @@ const textGraphics = {
   'again': {
     html: `
       <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 589 134" xml:space="preserve"><g><path xmlns="http://www.w3.org/2000/svg" d="M35.2,23l-10.8,3.3c18.3,53.9,51.3,91.7,107.2,107c1.7-3.2,5.2-8.1,7.8-10.7C85.2,109.3,51.4,72.6,35.2,23z M9.1,10v11.1  h105.6V10H9.1z M110.9,10v2.4C95.1,72.9,51.5,107.3,0.2,122.9c2.5,2.4,6.3,7.7,7.5,10.7C60,116.5,105.2,79.2,123.2,13.3l-8.1-3.9  l-2,0.6H110.9z"/></g><g><rect x="154.6" y="6.7" width="51.1" height="10.8"/><path d="M201.6,6.7v2.7c-5.7,54.3-25.2,95.5-51.4,114.6c2.8,1.9,6.4,6.3,8.2,9c28-22.5,47.8-63.4,54.1-124.8l-7.1-2.1l-2.1,0.6   H201.6z"/><path d="M155.8,39.5c19.2,22.8,40.8,54.3,49.8,73.8l9.4-7.7c-9.4-19.5-31.5-49.9-50.7-72.6L155.8,39.5z"/></g><g><rect x="218.9" y="6.7" width="56.4" height="10.8"/><path d="M271.6,6.7v2.5c-7.2,58.7-32.9,97.2-66.5,114c2.7,2.2,6,6.8,7.5,9.6c36-20,62.1-58.8,70.2-124.6l-7.4-2.1l-2,0.6H271.6z"/><path d="M233.2,15.9l-10.6,1.6c8.2,54,23.7,95.4,58.5,115.9c1.8-3.1,5.4-7.3,8.1-9.6C255.9,106,240.2,65.7,233.2,15.9z"/></g><g><rect x="318.1" y="3" width="90.9" height="9.6"/><path d="M405,3v1.7c-16.2,25.8-57.2,39.9-96.9,45.1c2,2.5,4.1,6.8,5.1,9.6c42-6.6,84.3-21.6,103.6-52.5l-7.5-4.5L407.4,3H405z"/><path d="M339.5,11.2l-9.9,4.7c20,23.9,56.4,37.8,96.9,43.1c1.4-3,4.4-7.7,6.6-10.2C393.4,44.5,356.6,32,339.5,11.2z"/></g><g><rect x="306.7" y="63.9" width="49" height="9.7"/><path d="M352.6,63.9v1.8c-7.2,28.9-28.2,49.6-51.8,58.2c2.2,2.2,4.9,6.6,6.3,9.3c25.6-10.6,47.6-32.5,56.4-67.2l-6.9-2.6l-1.9,0.5   H352.6z"/><path d="M321.7,73.9l-9.5,2.7c8.5,24.3,24.8,44.2,46.5,53.7c1.5-2.9,4.8-7.1,7.2-9.2C345.2,113.5,329.2,95.2,321.7,73.9z"/></g><g><rect x="371.6" y="63.9" width="50.9" height="9.7"/><path d="M421,63.9v1.8c-7.8,30.3-30.8,50.2-56.7,58.2c2.1,2.2,5,6.8,6.3,9.5c28.2-10.1,52-31.2,61.4-67.2l-6.9-2.7l-2.1,0.5H421z"/><path d="M386,73.9l-9.6,2.7c10.3,27,30,47.5,56.7,56.7c1.6-2.9,4.8-7.2,7.2-9.5C414.9,116.2,395.4,97.5,386,73.9z"/></g><g><rect x="458.5" y="1" width="47.2" height="9.8"/><path d="M503.2,1v1.8C496,27.6,476,45.6,454.6,53.1c2.1,1.9,4.8,5.8,6.1,8.2c23.5-9.3,44.5-27.9,53.1-58l-6.7-2.7l-2,0.5H503.2z"/><path d="M461.8,22.5c16.7,8.5,35.7,22.3,44.4,32.7l7.3-7.5c-9.1-10.5-28.6-23.7-45-32L461.8,22.5z"/></g><g><rect x="456.7" y="63.9" width="49" height="9.7"/><path d="M502.3,63.9v1.9c-7.2,29-28,50.1-51,58.8c2.2,2.1,5.1,6,6.5,8.5c25-10.8,46.8-32.7,55.5-67.2l-6.9-2.6l-2.1,0.5H502.3z"/><path d="M459,85.9c17.8,9.4,38.1,24.6,47.4,35.8l7.6-7.5c-9.9-11.4-30.5-25.8-48-34.9L459,85.9z"/></g><g><rect x="521.5" y="1" width="50.5" height="9.8"/><path d="M569.2,1v1.8c-7.7,24.6-29.2,42.5-51.6,50c2.2,2.1,4.8,5.9,6.2,8.2c24.6-9.1,47-27.8,56.2-57.8l-6.8-2.7l-2,0.5H569.2z"/><path d="M524.5,22.1c18.5,9,39.9,23.6,49.7,34.8l7.3-7.8c-10.5-11.2-32-25.2-50.2-33.9L524.5,22.1z"/></g><g><rect x="520.3" y="63.9" width="50.9" height="9.7"/><path d="M568.9,63.9v1.8c-8,30.8-31.7,50.7-57.9,58.8c2.2,2.1,5.1,6,6.3,8.7c28.5-10,53.1-30.7,62.7-67l-6.9-2.7l-2.1,0.5H568.9z"/><path d="M534.8,73.9l-9.6,2.7c10.5,26.8,30,47.4,56.5,56.5c1.7-2.7,4.8-7,7.2-9.3C563.5,116.2,544,97.5,534.8,73.9z"/></g></svg>
+      <div class="cc-graphic__phonetics"><span class="cc-graphic__phonetic">yòu</span><span class="cc-graphic__phonetic">shuāng</span><span class="cc-graphic__phonetic">ruò</span><span class="cc-graphic__phonetic">zhuó</span></div>
     `,
     style: `
+      .text-again.cc-graphic svg {
+        margin-bottom: 10px;
+      }
+      .text-again.cc-graphic .cc-graphic__phonetics {
+        display: flex;
+        justify-content: space-between;
+      }
+      .text-again.cc-graphic .cc-graphic__phonetic {
+        font-size: 1.5rem;
+        width: 20vw;
+      }
+      @media (min-width: 790px) {
+        .text-again.cc-graphic .cc-graphic__phonetic {
+          width: 16rem;
+        }
+      }
       .text-again.animating g:nth-child(1) {
         animation: first-char 3s ease infinite;
       }
@@ -96,18 +113,6 @@ const textGraphics = {
       }
       .text-again.animating g:nth-child(10) {
         animation: tenth-char 3s ease infinite;
-      }
-      .text-again .cc-graphic__char:nth-child(1)::after {
-        content: 'yòu';
-      }
-      .text-again .cc-graphic__char:nth-child(2)::after {
-        content: 'shuāng';
-      }
-      .text-again .cc-graphic__char:nth-child(3)::after {
-        content: 'ruò';
-      }
-      .text-again .cc-graphic__char:nth-child(4)::after {
-        content: 'zhuó';
       }
       @keyframes first-char {
         0% { fill: var(--bright); }
@@ -198,7 +203,7 @@ const textGraphics = {
         margin: 30px 0 0;
       }
       .text-henan > .cc-graphic__char::after {
-        top: -1.5em;
+        top: -2.5em;
         bottom: auto;
       }
       .text-henan > .cc-graphic__char:first-child::after {
