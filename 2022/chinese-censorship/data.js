@@ -237,6 +237,9 @@ const textGraphics = {
         .cc__graphic.text-henan > .cc-graphic__char > .cc-graphic__char {
           font-size: 5rem;
         }
+        .text-henan .cc-graphic__arrow {
+          transform: rotate(-90deg) translateX(-8px);
+        }
       }
       @media (min-width: 992px) {
         .text-henan .cc-graphic__arrow {
