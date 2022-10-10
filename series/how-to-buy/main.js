@@ -219,6 +219,7 @@ import ajax from '../../shared/utils/ajax'
     customMarkup() {
       this.addSeriesExplainer()
       this.addTableOfContents()
+      this.makeStatBlockInline()
       //this.addNewsletterSignup()
     },
 
@@ -283,6 +284,20 @@ import ajax from '../../shared/utils/ajax'
 
         this.tocItems = document.querySelectorAll('.h2b__toc li')
       }
+    },
+
+    makeStatBlockInline() {
+      console.log('tett')
+      const statBlocks = document.querySelectorAll('.blockquote--regular')
+      statBlocks.forEach(block => {
+        var textWrapper = document.createElement('div')
+        textWrapper.classList.add('blockquote__wrapper')
+        const quoteText = block.querySelector('p')
+        const citation = block.querySelector('cite')
+        textWrapper.appendChild(quoteText)
+        textWrapper.appendChild(citation)
+        block.appendChild(textWrapper)
+      })
     },
     /* 
     addNewsletterSignup() {

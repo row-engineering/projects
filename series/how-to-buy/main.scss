@@ -469,17 +469,22 @@
 .article--classic .blockquote {
   border: none;
   padding: 0;
-  
-  p {
+
+  .blockquote__wrapper {
+    display: block;
     overflow: auto;
-    border-color: var(--bright);
     border-style: solid;
-    border-width: 1px 0 0;
+    border-color: var(--bright);
+    border-width: 1px 0 3px;
+    padding: 20px 0 25px;
+  }
+
+  p {
     color: var(--black, black);
     font-family: $moderat;
     font-size: 2.2rem;
     line-height: 1.2;
-    padding: 20px 0 0;
+    padding: 0;
     margin-bottom: 5px;
   }
 
@@ -500,11 +505,6 @@
     font-size: 1rem;
     text-align: right;
     font-style: normal;
-    overflow: auto;
-    border-color: var(--bright);
-    border-style: solid;
-    border-width: 0 0 3px;
-    padding-bottom: 25px;
   }
 
   @media (min-width: $xlarge) {
