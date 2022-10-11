@@ -39,7 +39,7 @@ const textGraphics = {
     `,
     style: `
       .text-mi-tu .cc-graphic__char:first-child::after {
-        content: 'mí';
+        content: 'mǐ';
       }
       .text-mi-tu .cc-graphic__char:last-child::after {
         content: 'tù';
@@ -55,7 +55,7 @@ const textGraphics = {
     `,
     style: `
       .text-rice-bunny .cc-graphic__char:first-child::after {
-        content: 'mí';
+        content: 'mǐ';
       }
       .text-rice-bunny .cc-graphic__char:last-child::after {
         content: 'tù';
@@ -373,9 +373,6 @@ const textGraphics = {
       <svg class="cc-graphic__svg" viewBox="0 0 139 138" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_253_332)"><path d="M86.5 32.4H75.6V128.8H86.5V32.4Z" fill="black"/><path d="M129.4 71.7H34.2V81.6H129.4V71.7Z" fill="black"/><path d="M138.8 124.2H24.5V134.1H138.8V124.2Z" fill="black"/><path d="M51.1 31.5C48.9 45.6 43.7 56.9 34.2 64C36 65.1 39.3 67.5 40.5 68.9C50.3 60.8 56.2 48.5 58.8 32.3L51.1 31.5Z" fill="#D231A0"/><path d="M48.3 49C54 54.1 60.8 61.3 64.2 65.7L69.2 60.3C65.8 56 58.7 49.1 53 44.3L48.3 49Z" fill="#D231A0"/><path d="M107.9 84.6C105.8 98.1 100.4 108.8 90.9 115.4C92.7 116.6 95.8 119.2 96.9 120.5C106.7 112.7 113 101 115.5 85.5L107.9 84.6Z" fill="#D231A0"/><path d="M104.3 101.8C111.4 107.7 120.4 116 124.8 121.2L130 115.5C125.5 110.5 116.3 102.5 109.3 96.9L104.3 101.8Z" fill="#D231A0"/><path d="M81.1 0H69.5V23.1H81.1V0Z" fill="black"/><path d="M138.3 15.7H18.6V26.3H138.3V15.7Z" fill="black"/><path d="M12.8 15.7V57.4C12.8 79.2 11.7 109.6 0 131.2C2.7 132.4 7.5 135.4 9.6 137.5C21.8 114.6 23.7 80.4999 23.7 57.5999V15.7H12.8Z" fill="black"/></g><defs><clipPath id="clip0_253_332"><rect width="138.8" height="137.5" fill="white"/></clipPath></defs></svg>
     `,
     style: `
-      .text-sitting {
-        margin-bottom: 20px;
-      }
       .text-sitting .cc-graphic__arrow {
         transform: rotate(-90deg);
         margin: 0 25px;

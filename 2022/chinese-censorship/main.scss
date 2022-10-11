@@ -298,8 +298,8 @@
 
           svg.animating {
             .highlight--animated {
-              transition-duration: calc(var(--w) * .6ms);
-              transition-delay: calc(var(--d) * .6ms);
+              transition-duration: calc(var(--w) * .65ms);
+              transition-delay: calc(var(--d) * .65ms);
             }
           }
         }
@@ -378,7 +378,7 @@
             top: 0;
             right: 0;
             height: calc(100% - 25px);
-            border-right: 1px solid var(--ash, $ash);
+            border-right: 1px solid var(--pumice, $pumice);
           }
         }
       }
@@ -410,6 +410,10 @@
           &::after {
             content: none;
           }
+        }
+
+        &:nth-last-child(2) {
+          border-bottom: none;
         }
       }
     }
@@ -446,6 +450,11 @@
             &::after {
               content: none;
             }
+          }
+
+          &:nth-last-child(2),
+          &:nth-last-child(3) {
+            border-bottom: none;
           }
         }
       }
