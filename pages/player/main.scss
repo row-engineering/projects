@@ -10,6 +10,10 @@
   max-width: none;
   overflow-x: hidden;
 
+  header.masthead {
+    transition: opacity 500ms ease 100ms;
+  }
+
   .masthead {
     --bright: white;
     background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4) 0%, $transparent-white 100%);
@@ -63,6 +67,10 @@
 
 body.hide-tracklist {
   overflow: hidden;
+
+  header.masthead {
+    opacity: 0.5;
+  }
 }
 
 .playlist {
