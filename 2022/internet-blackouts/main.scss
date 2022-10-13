@@ -673,13 +673,6 @@ body.blackouts.dark-mode {
       }
     }
 
-    @media (min-width: $tablet) {
-      .card_container {
-        height: 300px;
-        flex-basis: 350px;
-      }
-    }
-
     @media (max-width: $tablet) {
       .step_container {
         flex-basis: 300px;
@@ -701,46 +694,28 @@ body.blackouts.dark-mode {
         }
       }
     }
+  }
 
-    @media (hover: none) {
-      .card_container {
+/* GLOSSARY */
+.blackouts__section > .glossary {
+  max-width: 1440px;
 
-        &:nth-child(odd) .curl {
-          animation: oddcards 1s infinite;
-          animation-delay: 1s;
-          animation-direction: alternate;
+  &__wrapper {
+    .card_container {
+      .card {
+        .front {
+          background: var(--body);
         }
 
-        &:nth-child(even) .curl {
-          animation: evencards 1s infinite;
-          animation-delay: 1s;
-          animation-direction: alternate;
-        }
-
-        @keyframes oddcards {
-          from {
-            width: 30px;
-            height: 30px;
-          }
-          to {
-            width: 40px;
-            height: 40px;
-          }
-        }
-
-        @keyframes evencards {
-          from {
-            width: 40px;
-            height: 40px;
-          }
-          to {
-            width: 30px;
-            height: 30px;
+        .back {
+          dd {
+            color: white;
           }
         }
       }
     }
   }
+}
 
   /* HIDE INLINE ELEMENTS AND COMPONENT ADJUSTMENTS */
   .tally-popup, 
