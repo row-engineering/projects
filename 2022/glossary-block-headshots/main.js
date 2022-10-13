@@ -14,7 +14,7 @@
           people.forEach((person, i) => {
             if (window.headshots[i] && headshots[i].match(/https:\/\/restofworld.org\/wp-content\/uploads\/[\d]{4}\/[\d]{2}\/[\w\-_]+\.(jpg|jpeg|png)$/)) {
               person.classList.add('headshot')
-              stylesheet.innerHTML += `.glossary .glossary__item:nth-child(${i}) dt::before { background-image: url(${window.headshots[i]}); }`
+              stylesheet.innerHTML += `.glossary .glossary__item:nth-child(${i + 1}) dt::before { background-image: url(${window.headshots[i]}); }`
             }
           })
           
