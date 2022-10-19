@@ -89,13 +89,6 @@ footer {
 					vertical-align: bottom;
 					margin-bottom: 8px;
 					margin-left: 15px;
-					span.dot {
-						font-size: 150%;
-						line-height: 1rem;
-					}
-					span {
-						vertical-align: middle;
-					}
 				}
 				h3 {
 					margin-top: 15px;
@@ -108,6 +101,13 @@ footer {
 					border-width: 1px 0;
 					padding: 10px 15px;
 					margin-bottom: 15px;
+
+					#place a {
+						border-bottom: none;
+						&:hover, &:focus, &:active {
+							color: var(--black, black);
+						}
+					}
 
 					img {
 						vertical-align: sub;
