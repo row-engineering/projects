@@ -75,10 +75,11 @@ import scenes from './data'
       Array.from(this.textContainer.children).forEach((child, idx) => {
         if (idx === 0) {
           this.handleIntroScene(child)
-        } else if (idx === this.textContainer.childElementCount - 1) {
-          this.handleOutroScene(child)
         } else {
           this.handleListScene(child, idx)
+          if (idx === this.textContainer.childElementCount - 1) {
+            this.appendFooter(child)
+          }
         }
 
         if (scenes[idx]) {
@@ -99,16 +100,6 @@ import scenes from './data'
       }
 
       el.classList.add('ambaniverse__text-scene--intro')
-    },
-
-    handleOutroScene(el) {
-      const postFooter = document.querySelector('.post-footer')
-      if (postFooter) {
-        el.appendChild(postFooter)
-        postFooter.style = ''
-      }
-
-      el.classList.add('ambaniverse__text-scene--outro')
     },
 
     handleListScene(el, sceneIdx) {
@@ -140,8 +131,16 @@ import scenes from './data'
       el.classList.add('ambaniverse__text-scene--list')
     },
 
+    appendFooter(el) {
+      const postFooter = document.querySelector('.post-footer')
+      if (postFooter) {
+        el.appendChild(postFooter)
+        postFooter.style = ''
+      }
+    },
+
     getImgHTML(idx) {
-      const slideType = idx === 0 ? 'intro' : (idx === this.textContainer.childElementCount - 1 ? 'outro' : 'list')
+      const slideType = idx === 0 ? 'intro' : 'list'
 
       let overlay, sizes
       if (slideType === 'list') {
@@ -187,8 +186,15 @@ import scenes from './data'
       if (orientation === 'portrait') {
         const rect = this.mainContent.getBoundingClientRect()
         if (rect.top <= 0) {
-          this.mainContent.classList.add('fixed')
-          this.setSceneState()
+          const rect2 = this.siteFooter.getBoundingClientRect()
+          if (rect2.top > this.windowHeight * .7) {
+            this.mainContent.classList.add('fixed')
+            this.mainContent.classList.remove('end-of-article')
+            this.setSceneState()
+          } else {
+            this.mainContent.classList.remove('fixed')
+            this.mainContent.classList.add('end-of-article')
+          }
         } else {
           this.mainContent.classList.remove('fixed')
         }
