@@ -35,8 +35,8 @@
     }
 
     &-image {
-      --bg1: #A7BAF4;
-      --bg2: #A7BAF4;
+      --bg1: #A0B2F1;
+      --bg2: #A0B2F1;
 
       position: relative;
       max-width: none;
@@ -65,26 +65,26 @@
         object-position: center;
       }
 
-      // &:nth-child(1) {
-      //   --bg1: lightblue;
-      //   --bg2: #fff4a9;
-      // }
-      // &:nth-child(2) {
-      //   --bg1: #fff4a9;
-      //   --bg2: pink;
-      // }
-      // &:nth-child(3) {
-      //   --bg1: pink;
-      //   --bg2: #ffc672;
-      // }
-      // &:nth-child(4) {
-      //   --bg1: #ffc672;
-      //   --bg2: #976ae7;
-      // }
-      // &:nth-child(5) {
-      //   --bg1: #976ae7;
-      //   --bg2: #ff9292;
-      // }
+      &:nth-child(1) {
+        --bg1: #0144EF;
+        --bg2: #0144EF;
+      }
+      &:nth-child(2) {
+        --bg1: #0144EF;
+        --bg2: #A7B9F6;
+      }
+      &:nth-child(3) {
+        --bg1: #A7B9F6;
+        --bg2: #A7B9F6;
+      }
+      &:nth-child(4) {
+        --bg1: #A7B9F6;
+        --bg2: #A7B9F6;
+      }
+      &:nth-child(5) {
+        --bg1: #A7B9F6;
+        --bg2: #0144EF;
+      }
 
       &--list {
         // darkened screen for spotlight

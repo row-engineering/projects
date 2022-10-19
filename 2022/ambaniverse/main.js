@@ -108,13 +108,13 @@ import scenes from './data'
       frames.forEach(frame => {
         const items = frame.querySelectorAll('li')
         items.forEach((item, itemIdx) => {
-          const parts = item.innerText.split(/ [-|–|—] /)
+          const parts = item.innerText.split(/ [-|–|—|–] /)
           const company = parts[0]
           const desc = parts[1]
           item.innerHTML = `<span class="company">${company}</span><span class="desc">${desc}</span>`
 
           if (itemIdx === 0) {
-            const key = company.replaceAll(/[^\w\s]/g, '').replaceAll(' ', '-').toLowerCase()
+            const key = company.replaceAll(/[^\w\s-]/g, '').trim().replaceAll(' ', '-').replaceAll(/[-]+/g, '-').toLowerCase()
             if (scenes[sceneIdx].items[key]) {
               frame.classList.add('ambaniverse__text-scene__frame')
               frame.dataset.clipX = scenes[sceneIdx].items[key][0]
