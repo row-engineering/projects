@@ -7,17 +7,17 @@ var labs = {
 			'id': 'dm'
 		},
 		'article-recirc': {
-			'name': '\'Featured Story\' Recirculation',
-			'description': 'New alternative recirculation treatment for bottom of Articles',
+			'name': 'Recirculation: Preload Story',
+			'description': 'New alternative recirculation treatment',
 			'status': 'development',
-			'id': 'recirc'
+			'id': 'recirc-preload'
 		},
-		'newsletter-signup': {
-			'name': 'Newsletter Inline Module',
-			'description': 'Preview inline version of the newsletter sign-up module for Articles',
-			'status': 'development',
-			'id': 'ns'
-		},
+		// 'newsletter-signup': {
+		// 	'name': 'Newsletter Inline Module',
+		// 	'description': 'Preview inline version of the newsletter sign-up module for Articles',
+		// 	'status': 'development',
+		// 	'id': 'ns'
+		// },
 		'text-to-speech': {
 			'name': 'Text to Speech',
 			'description': 'Sandbox to use browsers text-to-speech API to allow articles to be read',
