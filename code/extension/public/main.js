@@ -1,20 +1,22 @@
 /* v0.1 */
 
 var ಠ_ಠ = {
+
 	init: function() {
-		console.log("Editor Tools v1.0");
+		var msg = (window.localStorage.getItem('row-extension-local')) ? ' (Debug)' : '';
+		console.log("Editor Tools v1.0" + msg);
 		if (window.location.pathname.indexOf('/wp-admin/') === 0) {
 			return;
 		}
 		this.insertButton();
 	},
+
 	insertButton: function() {
 		var div = document.createElement( 'div' )
 		div.id = "extension-row"
 		div.innerHTML = [
 			'<div id="extension-row-menu">',
 				'<span>&Rightarrow;</span>',
-				// '<span>&#9432</span>',
 				'<div id="extension-row-links">',
 					'<span>' + this.getTemplate() + '</span>',
 					'<span>' + this.getRegion() + '</span>',
@@ -23,14 +25,6 @@ var ಠ_ಠ = {
 			'</div>'
 		].join('')
 		document.body.appendChild( div );
-		this.addEvents( div );
-	},
-
-	addEvents: function( el ) {
-		// var self = this;
-		// el.addEventListener( 'click' , function(){
-		// 	self.openEditorLink();
-		// })
 	},
 
 	openEditorLink: function(){
@@ -41,6 +35,7 @@ var ಠ_ಠ = {
 			win.focus();
 		}
 	},
+
 	getId: function(){
 		var id = false;
 		if (window._row) {
@@ -135,7 +130,7 @@ var ಠ_ಠ = {
 				v = false;
 			}
 
-			if (socialTitle !== hed) {
+			if (socialTitle == hed) {
 				socialLabel.push('OG Title matches Display Headline');
 				okSocial = false;
 			}
@@ -164,9 +159,11 @@ var ಠ_ಠ = {
 		}
 		return '';
 	},
+
 	capitalize: function(text) {
 		return text.charAt(0).toUpperCase() + text.slice(1);
 	}
+
 }
 
 ಠ_ಠ.init();
