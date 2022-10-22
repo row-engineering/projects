@@ -14,7 +14,7 @@ import scenes from './data'
         this.activeThreshold = innerWidth >= innerHeight ? .5 : .9
 
         this.insertHTMLFramework()
-
+        this.handleIntroScene(this.intro)
         this.imagesContainer = this.mainContent.querySelector('.ambaniverse__images-wrapper')
         this.textContainer = this.mainContent.querySelector('.ambaniverse__text')
 
@@ -34,6 +34,18 @@ import scenes from './data'
     insertHTMLFramework() {
       this.mainContent = document.createElement('div')
       this.mainContent.className = 'ambaniverse__content'
+      this.intro = document.createElement('div')
+      this.intro.className = 'ambaniverse__intro' 
+      this.intro.innerHTML = `
+      <div class="ambaniverse__intro-image unloaded preload">
+      <div class="image__container">
+        <div class="image__wrapper">
+          <img alt="${scenes[0].img.alt}" src="${scenes[0].img.preload}" data-src="${scenes[0].img.src}" data-srcset="${scenes[0].img.srcset}" sizes="(orientation: landscape) 80vh, 100vw">
+        </div>
+      </div>
+    </div>
+  `
+      this.container.appendChild(this.intro)
       this.container.appendChild(this.mainContent)
 
       this.mainContent.innerHTML = `
@@ -73,9 +85,7 @@ import scenes from './data'
 
     completeScenes() {
       Array.from(this.textContainer.children).forEach((child, idx) => {
-        if (idx === 0) {
-          this.handleIntroScene(child)
-        } else {
+        if (idx > 0) {
           this.handleListScene(child, idx)
           if (idx === this.textContainer.childElementCount - 1) {
             this.appendFooter(child)
@@ -90,13 +100,23 @@ import scenes from './data'
     },
 
     handleIntroScene(el) {
-      const postSubheader = document.querySelector('.post-subheader')
-      if (postSubheader) {
-        el.prepend(postSubheader)
-      }
       const postHeader = document.querySelector('.post-header')
       if (postHeader) {
-        el.prepend(postHeader)
+        el.append(postHeader)
+      }
+
+      const postSubheader = document.querySelector('.post-subheader')
+      if (postSubheader) {
+        el.append(postSubheader)
+      }
+
+      let content = this.postContent.firstElementChild
+      while (content.tagName.toLowerCase() !== 'hr' && !content.classList.contains('chapter_break')) {
+        // save the next sibling before we move the element into its new container
+        const nextEl = content.nextElementSibling
+        // chapter break = new scene delimiter
+          el.appendChild(content)
+          content = nextEl
       }
 
       el.classList.add('ambaniverse__text-scene--intro')
@@ -171,8 +191,12 @@ import scenes from './data'
     initLazyLoad() {
       if (window.LazyLoad) {
         LazyLoad.observe(this.mainContent)
+        LazyLoad.observe(this.intro)
       } else {
-        window.addEventListener('lazyloadReady', () => LazyLoad.observe(this.mainContent))
+        window.addEventListener('lazyloadReady', () => {
+          LazyLoad.observe(this.mainContent)
+          LazyLoad.observe(this.intro)
+        })
       }
     },
 
@@ -184,8 +208,8 @@ import scenes from './data'
     setScrollState() {
       const orientation = window.matchMedia('(orientation: landscape)').matches ? 'landscape' : 'portrait'
       if (orientation === 'portrait') {
-        const rect = this.mainContent.getBoundingClientRect()
-        if (rect.top <= 0) {
+        const rect = document.querySelector('.ambaniverse__intro').getBoundingClientRect().bottom
+        if (rect <= -20) { // scroll past image
           const rect2 = this.siteFooter.getBoundingClientRect()
           if (rect2.top > this.windowHeight * .7) {
             this.mainContent.classList.add('fixed')
@@ -212,7 +236,12 @@ import scenes from './data'
     setSceneState() {
       this.scenes.forEach((scene, idx) => {
         const rect = scene.getBoundingClientRect()
-        if (rect.top <= (this.windowHeight * this.activeThreshold) && rect.bottom > (this.windowHeight * this.activeThreshold)) {
+        let top = rect.top
+        if ( idx === 0 && innerWidth >= innerHeight ) {
+          // on desktop, include intro text when getting index = 0
+          top = this.intro.getBoundingClientRect().top
+        }
+        if (top <= (this.windowHeight * this.activeThreshold) && rect.bottom > (this.windowHeight * this.activeThreshold)) {
           this.imagesContainer.setAttribute('style', `--idx: ${idx}`)
 
           let foundActive = false
@@ -246,6 +275,12 @@ import scenes from './data'
     handleResize() {
       this.windowHeight = window.innerHeight
       this.activeThreshold = innerWidth >= innerHeight ? .5 : .9
+      if (innerWidth >= innerHeight) {
+        this.mainContent.classList.add('fixed') // for when resizing from mobile to desktop
+      } else if (getComputedStyle(this.imagesContainer).getPropertyValue('--idx').valueOf() === ' 0'.valueOf()) {
+        this.mainContent.classList.remove('fixed') // for when resizing from mobile to desktop
+        // remove fixed if on first image when resizing to mobile
+      }
     }
   }
 

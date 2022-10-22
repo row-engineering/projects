@@ -309,9 +309,27 @@
   }
 
   @media (orientation: portrait) {
+
+    &__intro {
+      &-image {
+        margin-bottom: 20px;
+        background: linear-gradient(180deg, #0144EF, #0144EF);
+        border-image: linear-gradient(180deg, #0144EF, #0144EF);
+        
+        .image__container {
+          width: 56vh;
+          margin: 0 auto;
+        }
+      }
+
+      .post-header, .post-subheader, p {
+        margin: 0 20px 20px;
+      }
+    }
+
     &__content {
       &.fixed {
-        .ambaniverse__text {
+        .ambaniverse__text, .ambaniverse__intro {
           padding-top: calc(125vw + 20px);
         }
       }
@@ -343,7 +361,7 @@
       overflow-y: hidden;
 
       &-wrapper {
-        transform: translate3d(0, calc(var(--idx, 0) * 125vw * -1), 0);
+        transform: translate3d(0, calc(var(--idx, 1) * 125vw * -1), 0);
       }
     }
 
@@ -351,7 +369,7 @@
       padding: 200px 0;
 
       &:first-child {
-        padding-top: 20px;
+        padding: 0;
       }
 
       &.ambaniverse__text-scene--list {
@@ -372,9 +390,13 @@
     }
 
     .masthead,
-    &__text {
+    &__text, .ambaniverse__intro {
       width: calc(100vw - 80vh);
       max-width: 600px;
+      
+      .image__container {
+        display: none;
+      }
     }
 
     .masthead {
@@ -445,8 +467,19 @@
         height: 100vh;
       }
     }
+    .ambaniverse__intro {
+      padding-top: 40px;
 
-    &__text {
+      .post-header {
+        margin: 0 20px 20px;
+      }
+
+      p {
+        margin: 0 20px 20px;
+      }
+    }
+
+    &__text, .ambaniverse__intro {
       margin-top: var(--header-height-1);
       margin-left: auto;
 
@@ -455,7 +488,8 @@
         padding: 240px 0;
 
         &:first-child {
-          padding-top: 40px;
+          padding: 0;
+          min-height: 167px;
         }
 
         &.ambaniverse__text-scene--list {
@@ -515,7 +549,7 @@
     }
 
     &__images-wrapper {
-      transform: translate3d(0, calc(var(--idx, 0) * 70vh * -1), 0);
+      transform: translate3d(0, calc(var(--idx, 1) * 70vh * -1), 0);
     }
   }
 
