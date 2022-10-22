@@ -4,7 +4,7 @@ var ಠ_ಠ = {
 
 	init: function() {
 		var msg = (window.localStorage.getItem('row-extension-local')) ? ' (Debug)' : '';
-		console.log("Editor Tools v1.0" + msg);
+		console.log("Editor Tools v0.0.1" + msg);
 		if (window.location.pathname.indexOf('/wp-admin/') === 0) {
 			return;
 		}
