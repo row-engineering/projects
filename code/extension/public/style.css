@@ -1,0 +1,76 @@
+
+#extension-row {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	z-index: 999000;
+	font-family: Arial, sans-serif;
+	border: 1px solid #666;
+	border-bottom: 0;
+	border-left: 0;
+	background-color: rgba(256, 256, 256, 0.96);
+	border-radius: 0 5px 0 0;
+}
+
+#extension-row > span {
+	line-height: 24px;
+	font-size: 18px;
+	padding: 4px 6px;
+	margin: 0;
+	position: relative;
+	cursor: pointer;
+	display: inline-block;
+	height: 30px;
+	width: 30px;
+	border-radius: 6px 0 0 0;
+	color: black;
+}
+
+#extension-row a:hover {
+	color: lightslategrey;
+	background-color: rgba(256, 256, 256, 0.9);
+}
+
+/* #extension-row span:hover {
+	background-color: rgba(256, 256, 256, 1);
+} */
+
+#extension-row-menu span {
+	cursor: pointer;
+}
+
+#extension-row-menu > span {
+	margin: 0 0 0 8px;
+}
+
+#extension-row-links {
+	display: inline-block;
+	font-size: 14px;
+	line-height: 26px;
+	/* padding: 0px 10px 0 5px; */
+	padding: 0px 4px 0 5px;
+}
+
+#extension-row-links > span {
+	padding: 0 4px;
+}
+
+.extension-row-red {
+	font-size: 12px;
+	color: white !important;
+	padding-left: 5px;
+	text-decoration: none;
+	border-bottom: none;
+}
+
+.extension-row-red span {
+	background-color: mediumvioletred;
+    padding: 3px 6px 3px 6px;
+    border-radius: 3px;
+}
+
+.extension-row-red span:hover {
+	background-color: palevioletred;
+	color: #333 !important;
+}
+
