@@ -42,7 +42,9 @@
       max-width: none;
       background: linear-gradient(180deg, var(--bg1, var(--accent)), var(--bg2, var(--accent)));
       border-image: linear-gradient(180deg, var(--bg1, var(--accent)), var(--bg2, var(--accent)));
-
+      border-style: solid;
+      border-width: 0;
+      
       .image__overlay {
         position: absolute;
         top: 0;
@@ -312,7 +314,7 @@
 
     .masthead {
       background: #0144EF;
-      
+
       &-branding__logo svg,
       &-navigation__open .icon-burger {
         fill: white;
