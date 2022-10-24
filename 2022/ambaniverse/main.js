@@ -277,9 +277,9 @@ import scenes from './data'
       this.activeThreshold = innerWidth >= innerHeight ? .5 : .9
       if (innerWidth >= innerHeight) {
         this.mainContent.classList.add('fixed') // for when resizing from mobile to desktop
-      } else if (getComputedStyle(this.imagesContainer).getPropertyValue('--idx').valueOf() === ' 0'.valueOf()) {
+      } else if (document.querySelector('.ambaniverse__intro').getBoundingClientRect().bottom > 0) {
         this.mainContent.classList.remove('fixed') // for when resizing from mobile to desktop
-        // remove fixed if on first image when resizing to mobile
+        // remove fixed if still on intro text when resizing to mobile
       }
     }
   }

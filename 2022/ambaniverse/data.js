@@ -18,11 +18,19 @@ const scenes = [
       alt: 'Hands holding a mobile phone with popular apps used in India and owned by Mukesh Ambani.'
     },
     items: {
-      'embibe': [56.7, 48, 3],
-      'voot': [56.7, 34, 3],
-      'myjio': [39.7, 31.6, 3],
-      'justdial': [65.2, 21.4, 3],
-      'jiophone': [50, 37, 23],
+      'jiophone-next': [50, 37, 23, 1],
+      'moneycontrol': [48, 19.5, 3, 1],
+      'just-dial': [65.2, 21.4, 3, 1],
+      'grab': [39.7, 25, 3, 1],
+      'altbalaji': [56.8, 27, 3, 1],
+      'jiocinema': [65, 28, 3, 1],
+      'myjio': [39.7, 32, 3, 1],
+      'voot': [56.7, 34, 3, 1],
+      'jio-haptik': [65, 34.5, 3, 1],
+      'fynd': [56.7, 41, 3, 1],
+      'reverie': [47.7, 47, 3, 1],
+      'embibe': [56.7, 48, 3, 1],
+      'jiocloud': [65, 48.8, 3, 1],
     }
   },
   {
@@ -33,15 +41,23 @@ const scenes = [
       alt: 'A room in a fictional Indian apartment, with two women standing amongst a large number of items that all relate to Mukesh Ambani’s empire.'
     },
     items: {
-      'zivame': [52, 55, 11, 1],
-      'reliance-jewels': [54, 52.2, 2, 2.5],
-      'trends-footwear': [77.1, 79.5, 5.2, 1],
-      'jiofiber': [91.7, 65.5, 2.5, 1.5],
+      'pottery-barn': [19, 48, 11, 1],
+      'r-elan': [35, 23, 7, 1],
+      'get-real': [46.5, 28.3, 3, 2],
+      'safe-life': [52.6, 25.6, 2.6, 2],
+      'dc': [68.4, 31.8, 3.2, 1.5],
+      'netmeds': [78.5, 33, 4.4, 2.5],
+      'jiofiber': [91.7, 66, 2.5, 1.5],
+      'trends-footwear': [78.1, 80.5, 5, 1],
       'jiosaavn': [65.7, 79, 2.8, 1.5],
-      'jiomeet': [52.7, 82, 5, 1.2],
-      'snactac': [39.4, 79, 6.9, 2],
-      'samvaad': [14.2, 72.5, 5, 1],
+      'reliance-jewels': [54.5, 51.7, 2, 2.5],
+      'zivame': [52, 57, 8, 1],
       'glimmer': [34.7, 67, 3.3, 1.5],
+      'samvaad': [14.2, 72.5, 5, 1],
+      'snactac': [35.4, 81, 3, 2],
+      'yeah': [39.4, 76, 2.9, 2.2],
+      'muji': [44.8, 79, 3.9, 2],
+      'jiomeet': [53, 82, 4.6, 1.2]
     }
   },
   {
@@ -52,16 +68,27 @@ const scenes = [
       alt: 'A fictional Indian apartment, with five people all engaging with products and devices that relate to Mukesh Ambani’s empire.'
     },
     items: {
-      'netmeds': [69.9, 60.3, 2.2, 2.5],
-      'puric-instasafe': [66.5, 56.8, 3, 1.5],
-      'get-real': [56.7, 57.8, 3.5, 2.5],
-      'calcident': [39.6, 64.2, 1.3, 3],
-      'petals': [34, 70.5, 1.5, 4],
-      'my-home': [22, 68, 2, 2.4],
-      'good-life': [65.9, 38.5, 3.5, 2.5],
-      'desi-kitchen': [75.5, 35, 3.7, 2.5],
-      'happy-living': [32.5, 32.9, 1.8, 3],
-      'project-eve': [22, 26.5, 7, 1],
+      'project-eve': [59.5, 74, 3.4, 2],
+      'urban-ladder': [24.3, 89.5, 7, 1.2],
+      'shieldz': [14.6, 81, 1.5, 2],
+      'relwood': [25.6, 81, 2.5, 2],
+      'enzo': [19.7, 68.3, 2.5, 2.3],
+      'petals': [20.7, 64.9, 2.2, 2.3],
+      'puric-instasafe': [18.2, 61, 1.8, 2.3],
+      'calcident': [20.1, 60.2, 1.3, 3],
+      'aarambh': [58, 59, 3.3, 2.3],
+      'my-home': [67.4, 56.4, 2.4, 3],
+      'brooks-brothers': [93, 62.5, 3, 1.7],
+      'healthy-life': [89.5, 36.5, 2, 2.5],
+      'awsoyum': [87, 38.5, 1.5, 2.5],
+      'desi-kitchen': [76.5, 29.5, 2.4, 2.5],
+      'siega': [71, 32.3, 2.1, 2.5],
+      'kaffe': [67.3, 34.9, 1.9, 2.5],
+      'good-life': [63, 37, 2.5, 2.5],
+      'best-farms': [59.5, 39.5, 1.5, 2.5],
+      'recron-certified': [35, 33, 8, 1],
+      'happy-living': [22, 31.2, 2, 2.7],
+      'ajio': [16.9, 32, 5.3, 1]
     }
   },
   {
@@ -72,11 +99,24 @@ const scenes = [
       alt: 'A fictional Indian neighborhood, highlighting items from Mukesh Ambani’s empire.'
     },
     items: {
-      'reliance-smart': [84.2, 48.5, 7],
-      'reliance-smart-point': [85.4, 15.1, 7.4],
-      '7-eleven': [13.5, 51.5, 6],
-      'milkbasket': [63.2, 30.7, 4],
-      'jio-bp-mobility-stations': [77.6, 65, 12],
+      'reliance-smart': [48, 81.5, 10, 1],
+      'milkbasket': [12.2, 90.5, 6, 1],
+      'reliance-smart-point': [33.2, 72.5, 5, 2],
+      'marks-spencer': [18.5, 65, 4, 2],
+      'reliance-gas': [13, 43, 4, 2.5],
+      'reliance-elastomers': [22.5, 42.8, 2.5, 2.5],
+      'reliance-fresh': [17.5, 30, 4.7, 2],
+      'relstar': [52.5, 28, 4.7, 2],
+      'wild-bean-cafe': [39, 40.5, 2, 3],
+      'resq': [29, 43.5, 3.2, 3],
+      'nitrofill': [38.4, 44.1, 3, 3],
+      'castrol': [46.2, 44.5, 4, 3],
+      'jio-bp-mobility-stations': [56, 45, 7.5, 3],
+      'reliance-jio': [85, 29, 7.5, 1.5],
+      '7-eleven': [87, 69, 6, 2],
+      'reliance-polymers': [80, 78, 1.5, 3],
+      'jiomart': [73.5, 82, 2.3, 3],
+      'jio-smart-monitoring': [67.5, 77.4, .8, 3],
     }
   },
   {
@@ -87,11 +127,27 @@ const scenes = [
       alt: 'A fictional Indian cityscape, highlighting items from Mukesh Ambani’s empire.'
     },
     items: {
-      'den-networks': [84.2, 48.5, 7],
-      'hathway-cable-datacom': [85.4, 15.1, 7.4],
-      'hamleys': [13.5, 51.5, 6],
-      'viacom18-studios': [63.2, 30.7, 4],
-      'jio-studios': [77.6, 65, 12],
+      'den-networks': [78.2, 73, 4.5, 3],
+      'hamleys': [17, 82, 5, 2],
+      'reliance-digital': [8.5, 89.5, 4, 2],
+      'payless': [6, 77, 2.5, 2],
+      'coach': [18.1, 61.3, 1.8, 2.5],
+      'giorgio-armani': [24, 62, 2.5, 2.3],
+      'burberry': [30.1, 62.5, 2.2, 2],
+      'mothercare': [41, 49, 2.7, 2],
+      'tiffany-co': [45.5, 44.5, 2.7, 3],
+      'tory-burch': [48, 49.7, 2, 3],
+      'reliance-mall': [58, 46, 3.5, 3],
+      'kate-spade': [77.5, 54.3, 3.5, 2.5],
+      'michael-kors': [82, 55.6, 2, 2.5],
+      'superdry': [87.5, 56, 2, 2.5],
+      'jimmy-choo': [87, 51, 3, 2.5],
+      'viacom18-studios': [70.5, 36.5, 3, 2.5],
+      'jio-studios': [24, 32, 4, 2],
+      'hugo-boss': [19, 19.5, 3, 3],
+      'eros-international': [40, 19.7, 2.5, 3],
+      'paul-smith': [76.5, 15, 2.7, 2],
+      'mumbai-indians': [50, 6, 21, 1]
     }
   },
   {
@@ -103,7 +159,8 @@ const scenes = [
     },
     items: {
       'air-bp-jio': [26.9, 16.3, 6],
-      'viacom18': [61.7, 11.5, 8]
+      'viacom18': [61.7, 11.5, 8],
+      'network18-media': [31, 77, 10]
     }
   },
 ]
