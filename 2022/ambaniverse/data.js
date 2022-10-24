@@ -12,9 +12,9 @@ const scenes = [
   },
   {
     img: {
-      preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2022/10/glennharvey_ROW_stage1-40x50.png',
-      src: '/wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1-600x750.png',
-      srcset: '/wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1-400x500.png 400w, /wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1-600x750.png 600w, /wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1-1000x1250.png 1000w, /wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1-1600x2000.jpg 1600w, /wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1-2000x2500.png 2000w, /wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1-2400x3000.png 2400w, /wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1.png 2800w',
+      preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2022/10/glennharvey_ROW_stage1-40x50.jpg',
+      src: '/wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1-600x750.jpg',
+      srcset: '/wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1-400x500.jpg 400w, /wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1-600x750.jpg 600w, /wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1-1000x1250.jpg 1000w, /wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1-1600x2000.jpg 1600w, /wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1-2000x2500.jpg 2000w, /wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1-2400x3000.jpg 2400w, /wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1.jpg 2800w',
       alt: 'Hands holding a mobile phone with popular apps used in India and owned by Mukesh Ambani.'
     },
     items: {
@@ -96,7 +96,7 @@ const scenes = [
   },
   {
     img: {
-      preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2022/10/glennharvey_ROW_stage6-40x50.png',
+      preload: '/wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6-40x50.jpg',
       src: '/wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6-600x750.jpg',
       srcset: '/wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6-400x500.jpg 400w, /wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6-600x750.jpg 600w, /wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6-1000x1250.jpg 1000w, /wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6-1600x2000.jpg 1600w, /wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6-2000x2500.jpg 2000w, /wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6-2400x3000.jpg 2400w, /wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6.jpg 2800w',
       alt: 'Zoomed-out view of a fictional world, highlighting items from Mukesh Ambani’s empire.'
