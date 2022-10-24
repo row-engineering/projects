@@ -308,7 +308,20 @@
     width: 100vw;
   }
 
-  @media (orientation: portrait) {
+  @media (orientation: portrait) {  
+
+    .masthead {
+      background: #0144EF;
+      
+      &-branding__logo svg,
+      &-navigation__open .icon-burger {
+        fill: white;
+      }
+
+      &-branding__tagline {
+        color: white;
+      }
+    }
 
     &__intro {
       &-image {
@@ -393,7 +406,7 @@
     &__text, .ambaniverse__intro {
       width: calc(100vw - 80vh);
       max-width: 600px;
-      
+
       .image__container {
         display: none;
       }
