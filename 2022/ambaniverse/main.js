@@ -164,7 +164,7 @@ import scenes from './data'
 
       let overlay, sizes
       if (slideType === 'list') {
-        sizes = '(orientation: landscape) 750vh, 750vw'
+        sizes = '(orientation: landscape) 250vh, 250vw'
         overlay = `
           <div class="image__overlay" aria-hidden="true">
             <img data-src="${scenes[idx].img.src}" data-srcset="${scenes[idx].img.srcset}" sizes="${sizes}">
