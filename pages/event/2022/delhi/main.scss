@@ -102,9 +102,12 @@ footer {
 					padding: 10px 15px;
 					margin-bottom: 15px;
 
-					#place a {
+					a {
 						border-bottom: none;
-						&:hover, &:focus, &:active {
+
+						&:hover,
+						&:focus,
+						&:active {
 							color: var(--black, black);
 						}
 					}
@@ -267,13 +270,11 @@ footer {
 			&--intro {
 				.section_content {
 					margin-top: 4%;
-					
+
 					h4 {
 						margin-bottom: 2px;
 					}
-	
 				}
-
 
 				br {
 					display: none;
