@@ -332,7 +332,6 @@
         border-image: linear-gradient(180deg, #0144EF, #0144EF);
         
         .image__container {
-          width: 56vh;
           margin: 0 auto;
         }
       }
@@ -548,6 +547,10 @@
   @media (orientation: portrait) and (min-aspect-ratio: 4/7) {
     &__content.fixed .ambaniverse__text {
       padding-top: calc(70vh + 20px);
+    }
+
+    &__images-container {
+      overflow-x: hidden;
     }
 
     &__images,
