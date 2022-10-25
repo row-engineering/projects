@@ -277,8 +277,10 @@ import scenes from './data'
       this.activeThreshold = innerWidth >= innerHeight ? .5 : .9
       if (innerWidth >= innerHeight) {
         this.mainContent.classList.add('fixed') // for when resizing from mobile to desktop
+        this.setSceneState()
       } else if (document.querySelector('.ambaniverse__intro').getBoundingClientRect().bottom > 0) {
         this.mainContent.classList.remove('fixed') // for when resizing from mobile to desktop
+        this.imagesContainer.setAttribute('style', '--idx: 1') // make sure first frame doesn't show
         // remove fixed if still on intro text when resizing to mobile
       }
     }
