@@ -9,7 +9,7 @@ import scenes from './data'
 
       if (this.container && this.postContent) {
         document.body.classList.add('ambaniverse')
-
+        document.getElementsByTagName('meta')['viewport'].content += ', user-scalable=no' // ensure users can't zoom in
         this.windowHeight = window.innerHeight
         this.activeThreshold = innerWidth >= innerHeight ? .5 : .9
 
@@ -163,8 +163,8 @@ import scenes from './data'
       const slideType = idx === 0 ? 'intro' : 'list'
 
       let overlay, sizes
-      if (slideType === 'list') {
-        sizes = '(orientation: landscape) 250vh, 250vw'
+      if (slideType === 'list') { 
+        sizes = idx === 1 ? '(orientation: landscape) 80vh, 100vw' : '(orientation: landscape) 250vh, 250vw'
         overlay = `
           <div class="image__overlay" aria-hidden="true">
             <img data-src="${scenes[idx].img.src}" data-srcset="${scenes[idx].img.srcset}" sizes="${sizes}">

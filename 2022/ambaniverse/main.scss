@@ -27,7 +27,7 @@
 
   &__images {
     // background-color: var(--accent);
-    overflow-x: visible;
+    overflow-x: hidden;
     margin-bottom: 20px;
 
     &-wrapper {
@@ -453,6 +453,10 @@
       max-width: calc(80vh + 600px);
       margin-left: auto;
 
+      .ambaniverse__images { 
+        overflow-x: visible;
+      }
+      
       &:not(.fixed) {
         .ambaniverse__images {
           position: absolute;
