@@ -57,13 +57,16 @@ body, .image__container {
         position: absolute;
         top: 0;
         opacity: 0;
-        transform: scale(var(--magnify, 1)) translate3d(0, 0, 0);
+        transform: scale(var(--magnify, 1)) translateZ(0);
         transform-origin: var(--clip-x, center) var(--clip-y, center);
         transition: transform 300ms ease, transform-origin 300ms ease;
+        backface-visibility: hidden;
         z-index: 2;
 
         img {
-          transform: translate3d(0, 0, 0);  // bugfix for blurry images on safari
+          // bugfix for blurry images on safari
+          transform: translateZ(0);
+          backface-visibility: hidden;
         }
       }
 
@@ -426,7 +429,7 @@ body, .image__container {
     }
 
     &__text-scene {
-      padding: 200px 0;
+      padding: 150px 0;
 
       &--intro {
         display: none;
@@ -437,7 +440,7 @@ body, .image__container {
       }
 
       &.ambaniverse__text-scene--list {
-        padding-bottom: 110px;
+        padding-bottom: 60px;
       }
 
       &__frame li {
