@@ -250,12 +250,7 @@ import scenes from './data'
     setSceneState() {
       this.scenes.forEach((scene, idx) => {
         const rect = scene.getBoundingClientRect()
-        let top = rect.top
-        // if ( idx === 0 && innerWidth >= innerHeight ) {
-        //   // on desktop, include intro text when getting index = 0
-        //   top = this.intro.getBoundingClientRect().top
-        // }
-        if (top <= (this.windowHeight * this.activeThreshold) && rect.bottom > (this.windowHeight * this.activeThreshold)) {
+        if (rect.top <= (this.windowHeight * this.activeThreshold) && rect.bottom > (this.windowHeight * this.activeThreshold)) {
           this.imagesContainer.setAttribute('style', `--idx: ${idx}`)
 
           let foundActive = false
