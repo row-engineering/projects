@@ -152,7 +152,7 @@ const scenes = [
   },
   {
     img: {
-      preload: '/wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6-40x50.jpg',
+      preload: 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2022/10/glennharvey_ROW_stage6-40x50.jpg',
       src: '/wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6-600x750.webp',
       srcset: '/wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6-400x500.webp 400w, /wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6-600x750.webp 600w, /wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6-1000x1250.webp 1000w, /wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6-1600x2000.webp 1600w, /wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6-2000x2500.webp 2000w, /wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6-2400x3000.webp 2400w, /wp-content/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6.webp 2800w',
       alt: 'Zoomed-out view of a fictional world, highlighting items from Mukesh Ambani’s empire.'
