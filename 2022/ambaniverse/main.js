@@ -10,19 +10,21 @@ import scenes from './data'
       if (this.container && this.postContent) {
         document.body.classList.add('ambaniverse')
         document.getElementsByTagName('meta')['viewport'].content += ', user-scalable=no' // ensure users can't zoom in
+
         this.windowHeight = window.innerHeight
         this.activeThreshold = innerWidth >= innerHeight ? .5 : .9
 
         this.insertHTMLFramework()
-        this.handleIntroScene(this.intro)
+
         this.imagesContainer = this.mainContent.querySelector('.ambaniverse__images-wrapper')
         this.textContainer = this.mainContent.querySelector('.ambaniverse__text')
 
         this.findScenes()
         this.completeScenes()
+        this.duplicateIntroForMobile()
 
-        this.images = this.container.querySelectorAll('.ambaniverse__images-image')
-        this.scenes = this.container.querySelectorAll('.ambaniverse__text-scene')
+        this.images = this.imagesContainer.querySelectorAll('.ambaniverse__images-image')
+        this.scenes = this.textContainer.querySelectorAll('.ambaniverse__text-scene')
         this.frames = Array.from(this.scenes).map(scene => scene.querySelectorAll('.ambaniverse__text-scene__frame'))
 
         this.initLazyLoad()
@@ -34,18 +36,6 @@ import scenes from './data'
     insertHTMLFramework() {
       this.mainContent = document.createElement('div')
       this.mainContent.className = 'ambaniverse__content'
-      this.intro = document.createElement('div')
-      this.intro.className = 'ambaniverse__intro' 
-      this.intro.innerHTML = `
-      <div class="ambaniverse__intro-image unloaded preload">
-      <div class="image__container">
-        <div class="image__wrapper">
-          <img alt="${scenes[0].img.alt}" src="${scenes[0].img.preload}" data-src="${scenes[0].img.src}" data-srcset="${scenes[0].img.srcset}" sizes="(orientation: landscape) 80vh, 100vw">
-        </div>
-      </div>
-    </div>
-  `
-      this.container.appendChild(this.intro)
       this.container.appendChild(this.mainContent)
 
       this.mainContent.innerHTML = `
@@ -85,7 +75,9 @@ import scenes from './data'
 
     completeScenes() {
       Array.from(this.textContainer.children).forEach((child, idx) => {
-        if (idx > 0) {
+        if (idx === 0) {
+          this.handleIntroScene(child)
+        } else {
           this.handleListScene(child, idx)
           if (idx === this.textContainer.childElementCount - 1) {
             this.appendFooter(child)
@@ -100,23 +92,14 @@ import scenes from './data'
     },
 
     handleIntroScene(el) {
-      const postHeader = document.querySelector('.post-header')
-      if (postHeader) {
-        el.append(postHeader)
-      }
-
       const postSubheader = document.querySelector('.post-subheader')
       if (postSubheader) {
-        el.append(postSubheader)
+        el.prepend(postSubheader)
       }
 
-      let content = this.postContent.firstElementChild
-      while (content.tagName.toLowerCase() !== 'hr' && !content.classList.contains('chapter_break')) {
-        // save the next sibling before we move the element into its new container
-        const nextEl = content.nextElementSibling
-        // chapter break = new scene delimiter
-          el.appendChild(content)
-          content = nextEl
+      const postHeader = document.querySelector('.post-header')
+      if (postHeader) {
+        el.prepend(postHeader)
       }
 
       el.classList.add('ambaniverse__text-scene--intro')
@@ -154,17 +137,34 @@ import scenes from './data'
     appendFooter(el) {
       const postFooter = document.querySelector('.post-footer')
       if (postFooter) {
+        this.addBackToTopBtn(postFooter)
         el.appendChild(postFooter)
         postFooter.style = ''
+      }
+    },
 
-        const backToTopBtn = `
-          <button class="post-footer__btt" href="#" aria-label="Back to top">
-            <div class="post-footer__btt-icon"><svg><use xlink:href="#chevron"></use></svg></div>
-            <span class="post-footer__btt-text">Back to top</span>
-          </button>
+    addBackToTopBtn(postFooter) {
+      const backToTopBtn = `
+        <button class="post-footer__btt" href="#" aria-label="Back to top">
+          <div class="post-footer__btt-icon"><svg><use xlink:href="#chevron"></use></svg></div>
+          <span class="post-footer__btt-text">Back to top</span>
+        </button>
+      `
+      postFooter.insertAdjacentHTML('afterbegin', backToTopBtn)
+    },
+
+    duplicateIntroForMobile() {
+      const introText = document.querySelector('.ambaniverse__text-scene--intro')
+      const introImg = document.querySelector('.ambaniverse__images-image--intro')
+      if (introText && introImg) {
+        const dupeIntroHTML = `
+          <div class="ambaniverse__intro">
+            <div class="ambaniverse__intro-image ambaniverse__images-image image unloaded">${introImg.innerHTML}</div>
+            <div class="ambaniverse__intro-text">${introText.innerHTML}</div>
+          </div>
         `
-
-        postFooter.insertAdjacentHTML('afterbegin', backToTopBtn)
+        this.mainContent.insertAdjacentHTML('beforebegin', dupeIntroHTML)
+        this.intro = document.querySelector('.ambaniverse__intro')
       }
     },
 
@@ -172,8 +172,9 @@ import scenes from './data'
       const slideType = idx === 0 ? 'intro' : 'list'
 
       let overlay, sizes
-      if (slideType === 'list') { 
-        sizes = idx === 1 ? '(orientation: landscape) 80vh, 100vw' : '(orientation: landscape) 250vh, 250vw'
+      if (slideType === 'list') {
+        const maxMag = scenes[idx].img.magnification
+        sizes = `(orientation: landscape) ${80 * maxMag}vh, ${100 * maxMag}vw`
         overlay = `
           <div class="image__overlay" aria-hidden="true">
             <img data-src="${scenes[idx].img.src}" data-srcset="${scenes[idx].img.srcset}" sizes="${sizes}">
@@ -184,7 +185,6 @@ import scenes from './data'
         overlay = ''
       }
 
-      // the sizes attributes are based on the largest zoom level
       return `
         <div class="ambaniverse__images-image ambaniverse__images-image--${slideType} image unloaded preload">
           <div class="image__container">
@@ -199,13 +199,9 @@ import scenes from './data'
 
     initLazyLoad() {
       if (window.LazyLoad) {
-        LazyLoad.observe(this.mainContent)
-        LazyLoad.observe(this.intro)
+        LazyLoad.observe()
       } else {
-        window.addEventListener('lazyloadReady', () => {
-          LazyLoad.observe(this.mainContent)
-          LazyLoad.observe(this.intro)
-        })
+        window.addEventListener('lazyloadReady', () => LazyLoad.observe())
       }
     },
 
@@ -255,10 +251,10 @@ import scenes from './data'
       this.scenes.forEach((scene, idx) => {
         const rect = scene.getBoundingClientRect()
         let top = rect.top
-        if ( idx === 0 && innerWidth >= innerHeight ) {
-          // on desktop, include intro text when getting index = 0
-          top = this.intro.getBoundingClientRect().top
-        }
+        // if ( idx === 0 && innerWidth >= innerHeight ) {
+        //   // on desktop, include intro text when getting index = 0
+        //   top = this.intro.getBoundingClientRect().top
+        // }
         if (top <= (this.windowHeight * this.activeThreshold) && rect.bottom > (this.windowHeight * this.activeThreshold)) {
           this.imagesContainer.setAttribute('style', `--idx: ${idx}`)
 
@@ -293,6 +289,7 @@ import scenes from './data'
     handleResize() {
       this.windowHeight = window.innerHeight
       this.activeThreshold = innerWidth >= innerHeight ? .5 : .9
+
       if (innerWidth >= innerHeight) {
         this.mainContent.classList.add('fixed') // for when resizing from mobile to desktop
         this.setSceneState()
