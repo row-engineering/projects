@@ -9,7 +9,7 @@ import scenes from './data'
 
       if (this.container && this.postContent) {
         document.body.classList.add('ambaniverse')
-
+        document.getElementsByTagName('meta')['viewport'].content += ', user-scalable=no' // ensure users can't zoom in
         this.windowHeight = window.innerHeight
         this.activeThreshold = innerWidth >= innerHeight ? .5 : .9
 
