@@ -1,5 +1,9 @@
 @import '../../symlinked-styles/production/variables';
 
+body, .image__container {
+  touch-action: pan-x pan-y;
+}
+
 .ambaniverse {
   .post {
     padding-bottom: 0;
@@ -456,7 +460,7 @@
       .ambaniverse__images { 
         overflow-x: visible;
       }
-      
+
       &:not(.fixed) {
         .ambaniverse__images {
           position: absolute;
