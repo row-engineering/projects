@@ -36,6 +36,10 @@ body, .image__container {
 
     &-wrapper {
       transition: transform 1s ease;
+
+      .scroll-up & {
+        transition-duration: 0s;
+      }
     }
 
     &-image {
@@ -48,7 +52,7 @@ body, .image__container {
       border-image: linear-gradient(180deg, var(--bg1, var(--accent)), var(--bg2, var(--accent)));
       border-style: solid;
       border-width: 0;
-      
+
       .image__overlay {
         position: absolute;
         top: 0;
@@ -137,7 +141,7 @@ body, .image__container {
 
             // spotlight drop-shadow
             &::before {
-              // for when spotlight extends past image edge, add a background; 
+              // for when spotlight extends past image edge, add a background;
               // TO DO: if we go with a gradient, this'll need to be changed
               background: var(--bg1);
               box-shadow: 0 0 calc(20px / var(--magnify, 1)) calc(10px / var(--magnify, 1)) rgba(0, 0, 0, 0.25);
@@ -279,7 +283,40 @@ body, .image__container {
       }
 
       .post-footer {
-        margin-top: 25vh;
+        &__btt {
+          display: flex;
+          align-items: center;
+          cursor: pointer;
+
+          &-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 30px;
+            width: 30px;
+            margin-right: 10px;
+            background-color: var(--bright);
+            border: $default-border;
+            border-radius: 50%;
+            transition: background-color 300ms ease, border-color 300ms ease;
+
+            svg {
+              display: block;
+              stroke: var(--body);
+              stroke-width: 2;
+              width: 15px;
+              height: 7px;
+              transform: rotate(180deg);
+              transition: stroke 300ms ease;
+            }
+          }
+
+          &-text {
+            font-family: $moderat;
+            font-size: 2.4rem;
+            font-weight: bold;
+          }
+        }
       }
     }
 
@@ -314,7 +351,7 @@ body, .image__container {
     width: 100vw;
   }
 
-  @media (orientation: portrait) {  
+  @media (orientation: portrait) {
 
     .masthead {
       background: #0144EF;
@@ -334,7 +371,7 @@ body, .image__container {
         margin-bottom: 20px;
         background: linear-gradient(180deg, #0144EF, #0144EF);
         border-image: linear-gradient(180deg, #0144EF, #0144EF);
-        
+
         .image__container {
           margin: 0 auto;
         }
@@ -355,7 +392,7 @@ body, .image__container {
       &.end-of-article {
         position: relative;
         padding-top: 70vh;
-        
+
         .ambaniverse__images {
           position: absolute;
           bottom: 0;
@@ -397,6 +434,10 @@ body, .image__container {
       &__frame li {
         padding-bottom: 90px;
       }
+    }
+
+    .post-footer__btt {
+      margin-bottom: 90px;
     }
   }
 
@@ -457,7 +498,7 @@ body, .image__container {
       max-width: calc(80vh + 600px);
       margin-left: auto;
 
-      .ambaniverse__images { 
+      .ambaniverse__images {
         overflow-x: visible;
       }
 
@@ -489,19 +530,9 @@ body, .image__container {
         height: 100vh;
       }
     }
-    .ambaniverse__intro {
-      padding-top: 40px;
 
-      .post-header {
-        margin: 0 20px 20px;
-      }
-
-      p {
-        margin: 0 20px 20px;
-      }
-    }
-
-    &__text, .ambaniverse__intro {
+    &__intro,
+    &__text {
       margin-top: var(--header-height-1);
       margin-left: auto;
 
@@ -528,6 +559,22 @@ body, .image__container {
           }
         }
       }
+    }
+
+    &__intro {
+      padding-top: 40px;
+
+      .post-header {
+        margin: 0 20px 20px;
+      }
+
+      p {
+        margin: 0 20px 20px;
+      }
+    }
+
+    .post-footer__btt {
+      margin-bottom: 90px;
     }
   }
 

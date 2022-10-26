@@ -156,6 +156,15 @@ import scenes from './data'
       if (postFooter) {
         el.appendChild(postFooter)
         postFooter.style = ''
+
+        const backToTopBtn = `
+          <button class="post-footer__btt" href="#" aria-label="Back to top">
+            <div class="post-footer__btt-icon"><svg><use xlink:href="#chevron"></use></svg></div>
+            <span class="post-footer__btt-text">Back to top</span>
+          </button>
+        `
+
+        postFooter.insertAdjacentHTML('afterbegin', backToTopBtn)
       }
     },
 
@@ -203,6 +212,15 @@ import scenes from './data'
     addEventListeners() {
       window.addEventListener('scroll', () => this.setScrollState())
       window.addEventListener('debouncedresize', () => this.handleResize())
+
+      const backToTopBtn = document.querySelector('.post-footer__btt')
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', () => {
+          document.body.classList.add('scroll-up')
+          window.scrollTo(0, 0)
+          setTimeout(() => document.body.classList.remove('scroll-up'), 500)
+        })
+      }
     },
 
     setScrollState() {
