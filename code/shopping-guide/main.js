@@ -4,7 +4,9 @@ import ajax from '../../shared/utils/ajax'
 (function() {
   const ShoppingGuide = {
     loadData() {
-      const data = '/wp-content/projects/data/shopping-guide/index.json'
+			let regex = '(\/[0-9]{4}\/)'
+			let year =  window.config && config.year ? config.year : window.location.href.match(regex)[0].slice(1, -1)
+      const data = `/wp-content/projects/data/shopping-guide/${year}.json`
       ajax(data, this.init.bind(this), () => console.error('Failed to fetch data') )
     },
 
