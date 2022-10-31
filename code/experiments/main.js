@@ -12,12 +12,12 @@ var labs = {
 			'status': 'development',
 			'id': 'recirc-preload'
 		},
-		// 'newsletter-signup': {
-		// 	'name': 'Newsletter Inline Module',
-		// 	'description': 'Preview inline version of the newsletter sign-up module for Articles',
-		// 	'status': 'development',
-		// 	'id': 'ns'
-		// },
+		'infinite-scroll': {
+			'name': 'Infinite Scroll',
+			'description': 'As you reach the end of the current article, we\'ll automatically load a new article underneath (active only on Reports)',
+			'status': 'development',
+			'id': 'dpv'
+		},
 		'text-to-speech': {
 			'name': 'Text to Speech',
 			'description': 'Sandbox to use browsers text-to-speech API to allow articles to be read',
