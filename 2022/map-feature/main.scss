@@ -1,10 +1,14 @@
 
 @import '../../symlinked-styles/production/variables';
 
+.hide-map-mobile {
+  display: none;
+}
+
 @media (min-width: $tablet) {
   .image--float {
-    max-width: 200px;
-    right: 0;
+    max-width: 240px;
+    right: 20px;
     top: 15px;
     position: fixed;
     z-index: -1;
@@ -14,14 +18,26 @@
     &:last-of-type {
       transition: opacity .1s ease-in-out;
     }
-    
-    &:first-of-type {
+
+    &:first-of-type, &.show {
       opacity: 1;
     }
+  }
+
+  .diacritic {
+    opacity: 0;
+  }
+
+  .mast-ahoy .masthead-navigation__open .icon-diacritic {
+    display: none;
+  }
   
-    &.show {
-      opacity: 1;
-    }
+  #most-popular {
+    background: var(--body);
+  } 
+
+  .hide-map-mobile {
+    display: block;
   }
   
   .mast-ahoy--recirc {
@@ -32,8 +48,7 @@
 }
 
 @media (min-width: $tablet) and (max-width: $desktop) {
-  .post-content > *:not(.image--float) {
-    padding-right: 15vw;
+  .post-content > *:not(.image--float):not(#most-popular-article) {
+    padding-right: 23vw;
   }
 }
-
