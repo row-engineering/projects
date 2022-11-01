@@ -47,6 +47,12 @@
   }
 }
 
+@media (min-width: $mw-plus) {
+  .image--float {
+    right: calc((100% - 1440px)/2 + 20px);
+  }
+}
+
 @media (min-width: $tablet) and (max-width: $desktop) {
   .post-content > *:not(.image--float):not(#most-popular-article) {
     padding-right: 23vw;
