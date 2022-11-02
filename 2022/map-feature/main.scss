@@ -6,6 +6,11 @@
 }
 
 @media (min-width: $tablet) {
+  
+  .hide-map-desktop {
+    display: none;
+  }
+
   .image--float {
     max-width: 240px;
     right: 20px;
