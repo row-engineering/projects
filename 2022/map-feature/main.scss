@@ -24,7 +24,7 @@
       transition: opacity .1s ease-in-out;
     }
 
-    &:first-of-type, &.show {
+    &.show {
       opacity: 1;
     }
   }
