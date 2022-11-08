@@ -175,6 +175,9 @@ import scenes from './data'
       if (slideType === 'list') {
         const maxMag = scenes[idx].img.magnification
         sizes = `(orientation: landscape) ${80 * maxMag}vh, ${100 * maxMag}vw`
+        if (navigator.userAgent.match(/(iPod|iPhone)/) && navigator.userAgent.match(/AppleWebKit/) &&  2 < idx < 6) {
+          sizes = `(orientation: landscape) ${160 * maxMag}vh, ${200 * maxMag}vw`
+        }
         overlay = `
           <div class="image__overlay" aria-hidden="true">
             <img data-src="${scenes[idx].img.src}" data-srcset="${scenes[idx].img.srcset}" sizes="${sizes}">
