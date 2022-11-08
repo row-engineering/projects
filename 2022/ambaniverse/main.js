@@ -176,7 +176,7 @@ import scenes from './data'
         const maxMag = scenes[idx].img.magnification
         sizes = `(orientation: landscape) ${80 * maxMag}vh, ${100 * maxMag}vw`
         if (navigator.userAgent.match(/(iPod|iPhone)/) && navigator.userAgent.match(/AppleWebKit/) &&  2 < idx < 6) {
-          sizes = `(orientation: landscape) ${160 * maxMag}vh, ${200 * maxMag}vw`
+          sizes = `(orientation: landscape) ${320 * maxMag}vh, ${400 * maxMag}vw`
         }
         overlay = `
           <div class="image__overlay" aria-hidden="true">
