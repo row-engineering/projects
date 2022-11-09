@@ -611,7 +611,7 @@ body, .image__container {
     }
   }
 
-  @media (orientation: portrait) and (min-aspect-ratio: 4/7) {
+  @media (orientation: portrait) and (min-aspect-ratio: 15/25) {
     &__content.fixed .ambaniverse__text {
       padding-top: calc(70vh + 20px);
     }
