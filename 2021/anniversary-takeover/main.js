@@ -89,7 +89,7 @@ var Takeover = {
 	},
 
 	isSensitive: function() {
-		const el = document.querySelector('script.schema') || false
+		const el = document.querySelector('script#schema') || false
 		if (el && el.innerText.length > 0) {
 			if (el.innerText.toLowerCase().indexOf( 'sensitive' ) > -1) {
 				return true;
