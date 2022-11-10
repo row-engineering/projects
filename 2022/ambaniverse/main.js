@@ -12,7 +12,7 @@ import scenes from './data'
         document.getElementsByTagName('meta')['viewport'].content += ', user-scalable=no' // ensure users can't zoom in
 
         this.windowHeight = window.innerHeight
-        this.activeThreshold = innerWidth >= innerHeight ? .5 : (innerWidth / innerHeight > 4 / 7 ? .6 : .9)
+        this.activeThreshold = innerWidth >= innerHeight ? .5 : (innerWidth / innerHeight >  14 / 24 ? .6 : .9)
 
         this.insertHTMLFramework()
 
