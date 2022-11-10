@@ -101,7 +101,8 @@ import scenes from './data'
       if (postHeader) {
         const byline = document.querySelector('.post-subheader__byline')
         if (byline) {
-          byline.innerHTML = byline.innerHTML.replace('and', '<br/>Illustrations by')
+          const illustratorAttribution = '<br>Illustrations by <a href="https://restofworld.org/author/glenn-harvey/" title="Posts by Glenn Harvey" class="author url fn" rel="author">Glenn Harvey</a>'
+          byline.insertAdjacentHTML('beforeend', illustratorAttribution)
         }
         el.prepend(postHeader)
       }
