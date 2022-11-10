@@ -619,7 +619,7 @@ body, .image__container {
     }
   }
 
-  @media (orientation: portrait) and (min-aspect-ratio: 13/25) {
+  @media (orientation: portrait) and (min-aspect-ratio: 15/25) {
     &__content.fixed .ambaniverse__text {
       padding-top: calc(50vh + 100px);
     }
@@ -649,7 +649,7 @@ body, .image__container {
     }
   }
 
-  @media (orientation: portrait) and (min-aspect-ratio: 13/25) and (max-width: 1024px) and (min-width: $fullwell) {
+  @media (orientation: portrait) and (min-aspect-ratio: 15/25) and (max-width: 1024px) and (min-width: $fullwell) {
     &__content.fixed .ambaniverse__text {
       padding-top: calc(50vh + 100px);
     }
