@@ -628,8 +628,32 @@
     &__images .image__wrapper,
     &__images .image__overlay {
       width: 100%;
-      height: 50vh;
+      height: 70vh;
       max-width: 100vw;
+    }
+
+    &__images {
+
+      &-wrapper {
+        transform: translate3d(0, calc(var(--idx, 1) * 70vh * -1), 0);
+      }
+
+      .image__container {
+        width: 56vh;
+        margin: 0 auto;
+      }
+    }
+  }
+
+  @media (orientation: portrait) and (min-aspect-ratio: 14/24) and (max-width: 1024px) and (min-width: $fullwell) {
+    &__content.fixed .ambaniverse__text {
+      padding-top: calc(50vh + 100px);
+    }
+
+    &__images,
+    &__images .image__wrapper,
+    &__images .image__overlay {
+      height: 50vh;
     }
 
     &__images {
@@ -641,7 +665,6 @@
 
       .image__container {
         width: 40vh;
-        margin: 0 auto;
       }
     }
 
