@@ -461,6 +461,77 @@ body, .image__container {
     }
   }
 
+  @media (orientation: portrait) and (min-aspect-ratio: 15/25) {
+    &__content {
+      &.fixed .ambaniverse__text {
+        padding-top: calc(70vh + 20px);
+      }
+
+      &.end-of-article {
+        padding-top: 70vh;
+      }
+    }
+
+    &__images-container {
+      overflow-x: hidden;
+    }
+
+    &__images,
+    &__images .image__wrapper,
+    &__images .image__overlay {
+      width: 100%;
+      height: 70vh;
+      max-width: 100vw;
+    }
+
+    &__images {
+      &-wrapper {
+        transform: translate3d(0, calc(var(--idx, 1) * 70vh * -1), 0);
+      }
+
+      .image__container {
+        width: 56vh;
+        margin: 0 auto;
+      }
+    }
+  }
+
+  @media (orientation: portrait) and (min-aspect-ratio: 15/25) and (min-width: $fullwell) and (max-width: 1024px) {
+    &__content {
+      &.fixed .ambaniverse__text {
+        padding-top: calc(50vh + 100px);
+      }
+
+      &.end-of-article {
+        padding-top: 50vh;
+      }
+    }
+
+    &__images,
+    &__images .image__wrapper,
+    &__images .image__overlay {
+      height: 50vh;
+    }
+
+    &__images {
+      margin-bottom: 100px;
+
+      &-wrapper {
+        transform: translate3d(0, calc(var(--idx, 1) * 50vh * -1), 0);
+      }
+
+      .image__container {
+        width: 40vh;
+      }
+    }
+
+    &__intro-text,
+    &__text {
+      max-width: $content-width;
+      margin: 0 auto;
+    }
+  }
+
   @media (orientation: landscape) {
     --header-height-1: 73px;
 
@@ -598,12 +669,6 @@ body, .image__container {
     }
   }
 
-  @media (min-width: $maxwidth) {
-    .footer {
-      margin-left: calc((100vw - $maxwidth) / 2 * -1);
-    }
-  }
-
   @media (orientation: landscape) and (min-width: $maxwidth) {
     .masthead {
       margin-right: calc((100vw - $maxwidth) / 2);
@@ -619,74 +684,9 @@ body, .image__container {
     }
   }
 
-  @media (orientation: portrait) and (min-aspect-ratio: 15/25) {
-    &__content {
-      &.fixed .ambaniverse__text {
-        padding-top: calc(70vh + 20px);
-      }
-
-      &.end-of-article {
-        padding-top: 70vh;
-      }
-    }
-
-    &__images-container {
-      overflow-x: hidden;
-    }
-
-    &__images,
-    &__images .image__wrapper,
-    &__images .image__overlay {
-      width: 100%;
-      height: 70vh;
-      max-width: 100vw;
-    }
-
-    &__images {
-      &-wrapper {
-        transform: translate3d(0, calc(var(--idx, 1) * 70vh * -1), 0);
-      }
-
-      .image__container {
-        width: 56vh;
-        margin: 0 auto;
-      }
-    }
-  }
-
-  @media (orientation: portrait) and (min-aspect-ratio: 15/25) and (min-width: $fullwell) and (max-width: 1024px) {
-    &__content {
-      &.fixed .ambaniverse__text {
-        padding-top: calc(50vh + 100px);
-      }
-
-      &.end-of-article {
-        padding-top: 50vh;
-      }
-    }
-
-    &__images,
-    &__images .image__wrapper,
-    &__images .image__overlay {
-      height: 50vh;
-    }
-
-    &__images {
-      margin-bottom: 100px;
-
-      &-wrapper {
-        transform: translate3d(0, calc(var(--idx, 1) * 50vh * -1), 0);
-      }
-
-      .image__container {
-        width: 40vh;
-      }
-    }
-
-    &__intro-text,
-    &__text {
-      max-width: $content-width;
-      margin: 0 auto;
+  @media (min-width: $maxwidth) {
+    .footer {
+      margin-left: calc((100vw - $maxwidth) / 2 * -1);
     }
   }
 
