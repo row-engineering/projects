@@ -682,11 +682,11 @@
       .image__overlay {
         &::before,
         &::after {
-          transform: scale(1);
+          transform: scale(.8);
         }
 
         img {
-          clip-path: circle(calc(var(--clip-r) * 10px) at var(--clip-x) var(--clip-y));
+          clip-path: circle(calc(var(--clip-r) * 8px) at var(--clip-x) var(--clip-y));
         }
       }
     }
@@ -697,11 +697,11 @@
       .image__overlay {
         &::before,
         &::after {
-          transform: scale(1.5);
+          transform: scale(1.2);
         }
 
         img {
-          clip-path: circle(calc(var(--clip-r) * 15px) at var(--clip-x) var(--clip-y));
+          clip-path: circle(calc(var(--clip-r) * 12px) at var(--clip-x) var(--clip-y));
         }
       }
     }
