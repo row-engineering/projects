@@ -406,7 +406,7 @@ body, .image__container {
 
       &.end-of-article {
         position: relative;
-        padding-top: 70vh;
+        padding-top: 125vw;
 
         .ambaniverse__images {
           position: absolute;
@@ -620,8 +620,14 @@ body, .image__container {
   }
 
   @media (orientation: portrait) and (min-aspect-ratio: 15/25) {
-    &__content.fixed .ambaniverse__text {
-      padding-top: calc(50vh + 100px);
+    &__content {
+      &.fixed .ambaniverse__text {
+        padding-top: calc(70vh + 20px);
+      }
+
+      &.end-of-article {
+        padding-top: 70vh;
+      }
     }
 
     &__images-container {
@@ -637,7 +643,6 @@ body, .image__container {
     }
 
     &__images {
-
       &-wrapper {
         transform: translate3d(0, calc(var(--idx, 1) * 70vh * -1), 0);
       }
@@ -649,9 +654,15 @@ body, .image__container {
     }
   }
 
-  @media (orientation: portrait) and (min-aspect-ratio: 15/25) and (max-width: 1024px) and (min-width: $fullwell) {
-    &__content.fixed .ambaniverse__text {
-      padding-top: calc(50vh + 100px);
+  @media (orientation: portrait) and (min-aspect-ratio: 15/25) and (min-width: $fullwell) and (max-width: 1024px) {
+    &__content {
+      &.fixed .ambaniverse__text {
+        padding-top: calc(50vh + 100px);
+      }
+
+      &.end-of-article {
+        padding-top: 50vh;
+      }
     }
 
     &__images,

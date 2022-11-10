@@ -13,6 +13,8 @@ import scenes from './data'
 
         this.windowHeight = window.innerHeight
         this.activeThreshold = innerWidth >= innerHeight ? .5 : (innerWidth / innerHeight >  15 / 25 ? .6 : .9)
+        this.orientation = window.matchMedia('(orientation: landscape)').matches ? 'landscape' : 'portrait'
+        this.imageHeight = this.getImageHeight()
 
         this.insertHTMLFramework()
 
@@ -228,12 +230,11 @@ import scenes from './data'
     },
 
     setScrollState() {
-      const orientation = window.matchMedia('(orientation: landscape)').matches ? 'landscape' : 'portrait'
-      if (orientation === 'portrait') {
+      if (this.orientation === 'portrait') {
         const rect = document.querySelector('.ambaniverse__intro').getBoundingClientRect().bottom
         if (rect <= -20) { // scroll past image
           const rect2 = this.siteFooter.getBoundingClientRect()
-          if (rect2.top > this.windowHeight * .7) {
+          if (rect2.top > this.imageHeight) {
             this.mainContent.classList.add('fixed')
             this.mainContent.classList.remove('end-of-article')
             this.setSceneState()
@@ -242,15 +243,11 @@ import scenes from './data'
             this.mainContent.classList.add('end-of-article')
           }
         } else {
-          // on portrait, sometimes may see list before image is fixed
-          if (this.textContainer.getBoundingClientRect().top < window.innerHeight) {
-            this.setSceneState()
-          }
           this.mainContent.classList.remove('fixed')
         }
       } else {
         const rect = this.siteFooter.getBoundingClientRect()
-        if (rect.top > this.windowHeight) {
+        if (rect.top > this.imageHeight) {
           this.mainContent.classList.add('fixed')
           this.setSceneState()
         } else {
@@ -293,9 +290,30 @@ import scenes from './data'
       })
     },
 
+    getImageHeight() {
+      let imageHeight
+      if (this.orientation === 'portrait') {
+        if (window.matchMedia('(min-aspect-ratio: 15/25)').matches) {
+          if (window.matchMedia('(min-width: 640px) and (max-width: 1024px)').matches) {
+            imageHeight = this.windowHeight * .5
+          } else {
+            imageHeight = this.windowHeight * .7
+          } 
+        } else {
+          imageHeight = innerWidth * 1.25
+        }
+      } else {
+        imageHeight = this.windowHeight
+      }
+
+      return imageHeight
+    },
+
     handleResize() {
       this.windowHeight = window.innerHeight
       this.activeThreshold = innerWidth >= innerHeight ? .5 : .9
+      this.orientation = window.matchMedia('(orientation: landscape)').matches ? 'landscape' : 'portrait'
+      this.imageHeight = this.getImageHeight()
 
       if (innerWidth >= innerHeight) {
         this.mainContent.classList.add('fixed') // for when resizing from mobile to desktop
