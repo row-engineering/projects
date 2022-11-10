@@ -1,8 +1,6 @@
 @import '../../symlinked-styles/production/variables';
 
 .ambaniverse {
-  --mast: white;
-
   .post {
     padding-bottom: 0;
 
@@ -11,8 +9,16 @@
       max-width: none;
     }
 
+    &-header__text__dek {
+      font-family: $gtsectra;
+    }
+
     &-subheader {
       margin-left: 20px;
+
+      &__byline {
+        padding-top: 0;
+      }
     }
   }
 
@@ -352,9 +358,9 @@
     width: 100vw;
   }
 
-  @media (orientation: portrait) {
-
+  @media (orientation: portrait) {    
     .masthead {
+      --mast: white;
       background: #0144EF;
 
       &-branding__logo svg,
