@@ -99,6 +99,10 @@ import scenes from './data'
 
       const postHeader = document.querySelector('.post-header')
       if (postHeader) {
+        const byline = document.querySelector('.post-subheader__byline')
+        if (byline) {
+          byline.innerHTML = byline.innerHTML.replace('and', '<br/>Illustrations by')
+        }
         el.prepend(postHeader)
       }
 
