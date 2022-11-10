@@ -242,6 +242,10 @@ import scenes from './data'
             this.mainContent.classList.add('end-of-article')
           }
         } else {
+          // on portrait, sometimes may see list before image is fixed
+          if (this.textContainer.getBoundingClientRect().top < window.innerHeight) {
+            this.setSceneState()
+          }
           this.mainContent.classList.remove('fixed')
         }
       } else {
