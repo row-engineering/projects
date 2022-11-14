@@ -18,11 +18,7 @@
     position: fixed;
     z-index: -1;
     opacity: 0;
-    transition: opacity 1s ease-in-out;
-
-    &:last-of-type {
-      transition: opacity .1s ease-in-out;
-    }
+    transition: opacity .1s ease-in-out;
 
     &.show {
       opacity: 1;
