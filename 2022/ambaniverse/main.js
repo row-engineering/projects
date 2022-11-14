@@ -311,7 +311,7 @@ import scenes from './data'
 
     handleResize() {
       this.windowHeight = window.innerHeight
-      this.activeThreshold = innerWidth >= innerHeight ? .5 : .9
+      this.activeThreshold = innerWidth >= innerHeight ? .5 : (innerWidth / innerHeight >  15 / 25 ? .6 : .9)
       this.orientation = window.matchMedia('(orientation: landscape)').matches ? 'landscape' : 'portrait'
       this.imageHeight = this.getImageHeight()
 
