@@ -221,7 +221,7 @@
 
 		searchForSchema() {
 			this.schema = {}
-			const el = document.querySelector('script.schema') || false
+			const el = document.querySelector('script#schema') || false
 			if (el && el.innerText.length > 0) {
 				window.schema = {}
 				const json = JSON.parse(el.innerText)
