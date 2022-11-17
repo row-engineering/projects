@@ -154,10 +154,12 @@ import ajax from '../../shared/utils/ajax'
 			let itemsHTML = '<div class="shopping-guide__items">'
 			this.data.items.forEach(item => {
 				const occasion = item['occasion-detail'] ? item['occasion-detail'] : item.occasion
+				const itemType = item['item-type-detail'] ? item['item-type-detail'] : item['item-type']
+
 				const priceCeiling = (this.year === '2021') ? 16 : 26
 				const priceRange = parseFloat(item['price-usd']) < priceCeiling ? this.priceRange[0] : this.priceRange[1]
 				itemsHTML += `
-					<div class="shopping-guide__item" data-region="${item.region}" data-occasion="${occasion}" data-region="${item.region}" data-category="${item['item-type']}" data-price="${priceRange}">
+					<div class="shopping-guide__item" data-region="${item.region}" data-occasion="${occasion}" data-region="${item.region}" data-category="${itemType}" data-price="${priceRange}">
 						<figure class="shopping-guide__item-image image">
 							<div class="image__container">
 								<div class="image__wrapper">
