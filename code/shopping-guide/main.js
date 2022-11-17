@@ -5,8 +5,8 @@ import ajax from '../../shared/utils/ajax'
   const ShoppingGuide = {
     loadData() {
 			const regex = '(\/[0-9]{4}\/)'
-			const year =  window.config && config.year ? config.year : window.location.href.match(regex)[0].slice(1, -1)
-      const data = `/wp-content/projects/data/shopping-guide/${year}.json`
+			this.year =  window.config && config.year ? config.year : window.location.href.match(regex)[0].slice(1, -1)
+      const data = `/wp-content/projects/data/shopping-guide/${this.year}.json`
       ajax(data, this.init.bind(this), () => console.error('Failed to fetch data') )
     },
 
@@ -59,11 +59,12 @@ import ajax from '../../shared/utils/ajax'
       })
 
 			this.data.items = filteredItems
+			this.priceRange = (this.year === '2021') ? ['Under $15', 'Over $15'] : ['Under $25', 'Over $25']
 			this.data.filters = {
 				region: regions,
 				occasion: occasions,
 				category: categories,
-				price: ['Under $15', 'Over $15']
+				price: this.priceRange
 			}
     },
 
@@ -153,7 +154,8 @@ import ajax from '../../shared/utils/ajax'
 			let itemsHTML = '<div class="shopping-guide__items">'
 			this.data.items.forEach(item => {
 				const occasion = item['occasion-detail'] ? item['occasion-detail'] : item.occasion
-				const priceRange = parseFloat(item['price-usd']) < 16 ? 'Under $15' : 'Over $15'
+				const priceCeiling = (this.year === '2021') ? 16 : 26
+				const priceRange = parseFloat(item['price-usd']) < priceCeiling ? this.priceRange[0] : this.priceRange[1]
 				itemsHTML += `
 					<div class="shopping-guide__item" data-region="${item.region}" data-occasion="${occasion}" data-region="${item.region}" data-category="${item['item-type']}" data-price="${priceRange}">
 						<figure class="shopping-guide__item-image image">
