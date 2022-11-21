@@ -1,0 +1,113 @@
+@import '../../symlinked-styles/production/variables';
+
+/* PASTEL PALETTE */
+
+.palette-10 { --bright: #B0C6FF; }
+.palette-20 { --bright: #78FFBB; }
+.palette-30 { --bright: #87FFE2; }
+.palette-40 { --bright: #E496FF; }
+.palette-50 { --bright: #FF9CE0; }
+.palette-60 { --bright: #FFB886; }
+.palette-70 { --bright: #FF8C85; }
+
+.article--featured {
+	background-color: $basalt;
+
+	&,
+	& a {
+		color: white;
+	}
+
+	/* HEADER */
+
+	.post-header {
+		height: calc(var(--vh, 1vh) * 100 + 100px);
+		margin-bottom: -100px;
+		z-index: 0;
+
+		&__text {
+			font-family: $monospace;
+			text-align: center;
+			width: calc(100% - 40px);
+			height: calc(var(--vh, 1vh) * 100 - var(--header-height-1));
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			top: var(--header-height-1);
+
+			&::before {
+				display: none;
+			}
+
+			&__section span {
+				color: black;
+				background: white;
+			}
+
+			&__title {
+				/* stylelint-disable-next-line declaration-no-important */
+				max-width: none !important;
+
+				.prefix {
+					display: inline-block;
+					font-size: 1.4rem;
+					line-height: 1.2;
+					max-width: 250px;
+				}
+
+				.city {
+					display: block;
+					color: var(--bright);
+					font-size: 5rem;
+
+					span {
+						display: inline-block;
+						border-bottom: 1px dashed var(--bright);
+					}
+				}
+			}
+
+			&__dek {
+				color: var(--bright);
+				font-size: 1.4rem;
+				text-transform: uppercase;
+				letter-spacing: 3px;
+			}
+
+			&:not(.unhide) {
+				.post-header__text__section,
+				.post-header__text__title,
+				.post-header__text__dek {
+					display: none;
+				}
+			}
+		}
+
+		.tech-markets__video {
+			video {
+				position: absolute;
+				object-fit: cover;
+			}
+		}
+	}
+
+	.post-image-credit {
+		display: none;
+	}
+
+	.post-subheader {
+		&,
+		& a {
+			color: white;
+		}
+
+		&::before,
+		&__byline {
+			display: none;
+		}
+
+		&__meta {
+			padding-bottom: 0;
+		}
+	}
+}
