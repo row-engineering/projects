@@ -61,7 +61,7 @@ import ajax from '../../shared/utils/ajax'
         if (article.id) {
           const city = Object.keys(this.markets).filter(k => article.link.indexOf(k) > -1)
           const kicker = city ? this.markets[city] : ''
-          this.articles.push({
+          this.articles.unshift({
             id: article.id,
             path: path,
             hed: article.title,
@@ -142,7 +142,7 @@ import ajax from '../../shared/utils/ajax'
           if (rect.top <= innerHeight * .33 && rect.bottom > innerHeight * .33) {
             this.updateCurrentArticle(article)
             this.manageReadingState(article)
-            this.updateTOC()
+            // this.updateTOC()
             break
           }
         }
