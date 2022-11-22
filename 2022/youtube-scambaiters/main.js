@@ -1,0 +1,62 @@
+(function () {
+	const YTScambait = {
+		init() {
+			this.animating = true
+
+			this.belowDek()
+			this.addSmoke()
+			this.listenForOOV()
+		},
+
+		belowDek() {
+			const dek = document.querySelector('.post-header__text__dek')
+			const subheader = document.querySelector('.post-subheader')
+			if (dek && subheader) {
+				subheader.insertAdjacentElement('afterbegin', dek)
+			}
+		},
+
+		addSmoke() {
+			const ftImg = document.querySelector('.post-header__image')
+			if (ftImg) {
+				const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
+				const path = `${base}/wp-content/projects/2022/youtube-scambaiters/assets`
+				const smokeImgs = `
+					<div class="smoke-bomb animate">
+						<img src="${path}/fog1-breeze.png" style="--i: 1;">
+						<img src="${path}/fog2-breeze.png" style="--i: 2;">
+						<img src="${path}/fog3-breeze.png" style="--i: 3;">
+						<img src="${path}/fog5-breeze.png" style="--i: 4;">
+						<img src="${path}/fog1-breeze.png" style="--i: 8;">
+						<img src="${path}/fog2-breeze.png" style="--i: 7;">
+						<img src="${path}/fog3-breeze.png" style="--i: 6;">
+						<img src="${path}/fog5-breeze.png" style="--i: 5;">
+					</div>
+				`
+				ftImg.insertAdjacentHTML('afterend', smokeImgs)
+			}
+		},
+
+		listenForOOV() {
+			const smoke = document.querySelector('.smoke-bomb')
+			if (smoke) {
+				window.addEventListener('throttledscroll', () => {
+					const inView = r.inView(smoke)
+					if (inView && !this.animating) {
+						smoke.classList.add('animate')
+						this.animating = true
+					} else if (this.animating && !inView) {
+						smoke.classList.remove('animate')
+						this.animating = false
+					}
+				})
+
+				window.addEventListener('visibilitychange', () => {
+					document.hidden ? smoke.classList.remove('animate') : smoke.classList.add('animate')
+				})
+			}
+		}
+	}
+
+	YTScambait.init()
+}())
