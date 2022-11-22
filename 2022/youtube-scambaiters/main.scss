@@ -2,7 +2,7 @@
 
 /* HEADER OVERRIDES */
 
-.article--featured .masthead.text-backdrop {
+.article--featured:not(.mast-ahoy) .masthead.text-backdrop {
 	background: transparent;
 }
 
@@ -64,7 +64,7 @@
 	@media (min-width: 940px) {
 		.post-header__text {
 			margin: 0 calc((100vw - 900px) / 2) 50vh;
-		}	
+		}
 	}
 }
 
@@ -107,4 +107,42 @@
     transform: scale(3);
     opacity: 0;
   }
+}
+
+/* TAPED IMAGES */
+
+.gallery.tape,
+.gallery.tape .gallery__images {
+	overflow: visible;
+}
+
+.gallery.tape .gallery__image,
+.image.tape {
+	position: relative;
+
+	&::before {
+		display: block;
+    content: '';
+    position: absolute;
+    width: 150px;
+    height: 30px;
+    top: -13px;
+    box-shadow: 0px 0 3px rgb(0 0 0 / 10%);
+    transform: rotateZ(2deg) translateX(-50%);
+    border-left: 1px dashed rgba(254, 254, 254, 0.6);
+    border-right: 1px dashed rgba(254, 254, 254, 0.6);
+    border-top-left-radius: 100px 2px;
+    background: linear-gradient( to right, rgba(254, 254, 254, 0.6), rgba(254, 254, 254, 0.7), rgba(254, 254, 254, 0.6) );
+    z-index: 1;
+	}
+
+	@for $i from 1 through 5 {
+		&:nth-of-type(#{$i}) {
+			&::before {
+				// random percentage between 30-60
+				$leftPosition: random(31) + 29;
+				left: calc($leftPosition / 100 * 100%);
+			}
+		}
+	}
 }
