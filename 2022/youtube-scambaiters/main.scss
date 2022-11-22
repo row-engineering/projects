@@ -1,0 +1,110 @@
+@import '../../symlinked-styles/production/variables';
+
+/* HEADER OVERRIDES */
+
+.article--featured .masthead.text-backdrop {
+	background: transparent;
+}
+
+.article--featured .post.has-gradient {
+	.post-header {
+		// // dark gradient over image
+		// &__image::after {
+		// 	content: '';
+		// 	display: block;
+		// 	position: absolute;
+		// 	top: 0;
+		// 	width: 100%;
+		// 	height: 100%;
+		// 	background: black;
+		// 	opacity: .2;
+		// }
+
+		&__text {
+			// vertically center text in header
+			width: calc(100% - 40px);
+			max-width: 900px;
+			margin-bottom: 50vh;
+			transform: translateY(50%);
+
+			&__section {
+				display: flex;
+				justify-content: center;
+			}
+
+			&__title {
+				// color: var(--bright);
+				/* stylelint-disable-next-line declaration-no-important */
+				max-width: none !important;
+				text-align: center;
+			}
+
+			&__title,
+			&__dek {
+				color: black;
+				text-shadow: none;
+			}
+		}
+
+		&::after {
+			height: 100px;
+			background: linear-gradient(to top, var(--body) 0%, $transparent-white 100%);
+		}
+	}
+
+	.post-header__text::before,
+	.post-subheader::before {
+		content: none;
+	}
+
+	.post-subheader .post-header__text__dek {
+		font-family: $gtsectra;
+	}
+
+	@media (min-width: 940px) {
+		.post-header__text {
+			margin: 0 calc((100vw - 900px) / 2) 50vh;
+		}	
+	}
+}
+
+/* SMOKE EFFECT */
+// credit to https://www.tutorjoes.in/css_tutorial/fog_effect_in_css
+
+.smoke-bomb {
+  position: absolute;
+  top: 0;
+  left: 0;
+	width: 100vw;
+	height: 100vh;
+	transform: translateY(100px);
+  overflow: hidden;
+  pointer-events: none;
+
+	img {
+		position: absolute;
+		bottom: 0;
+		max-width: 100%;
+	}
+
+	&.animate {
+		img {
+			animation: fog_effect calc(3s * var(--i)) ease-in infinite;
+		}
+	}
+}
+
+@keyframes fog_effect {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  25%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
