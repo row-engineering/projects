@@ -43,6 +43,7 @@ import ajax from '../../shared/utils/ajax'
 			playback: false
 		},
     articles: [],
+		idx: 0,
     loading: false,
     allLoaded: false,
     main: document.querySelector('main#content'),
@@ -70,21 +71,21 @@ import ajax from '../../shared/utils/ajax'
     },
 
     init(articles) {
-			this.addCustomHeader()
-			// this.addTableOfContents()
-      // this.initHistory()
-      // this.saveArticlesData(articles)
+			this.addCustomMarkup()
+      this.initHistory()
+      this.saveArticlesData(articles)
       this.addEventListeners()
 
       document.body.classList.add('tech-markets')
     },
 
     /*****************
-     * CUSTOM HEADER *
+     * CUSTOM MARKUP *
      *****************/
 
-    addCustomHeader() {
+    addCustomMarkup() {
 			this.headerMarkup()
+			// this.insertTOC()
 			this.saveSelectors()
 			this.initHeader()
     },
@@ -183,11 +184,7 @@ import ajax from '../../shared/utils/ajax'
 			}
 		},
 
-		/*********************
-     * TABLE OF CONTENTS *
-     *********************/
-
-    addTableOfContents() {
+		 insertTOC() {
       const siteMenu = document.getElementById('hamburger-menu')
       if (siteMenu) {
         let articleLinks = ''
@@ -241,24 +238,31 @@ import ajax from '../../shared/utils/ajax'
           })
         }
       })
+
+			this.articles.unshift({
+				id: _row.id,
+				path: location.pathname,
+				hed: 'Tech Markets',
+				loaded: true,
+				el: document.querySelector('article.post')
+			})
     },
 
     infiniteScroll() {
-      if (!this.loading && !this.allLoaded && this.endOfPage.getBoundingClientRect().top < innerHeight * 2) {
+      if (!this.loading && !this.allLoaded && this.endOfPage.getBoundingClientRect().top < innerHeight * 3) {
         this.loadNextArticle()
       }
       this.findCurrentArticle()
     },
 
     loadNextArticle() {
-      this.idx = this.articles[this.idx + 1] ? this.idx + 1 : 0
-
-      if (!this.articles[this.idx].loaded) {
-        this.loading = true
+			if (this.idx + 1 < this.articles.length) {
+				this.idx++
+				this.loading = true
 
         const nextArticlePath = this.articles[this.idx].path
         ajax(nextArticlePath, this.insertContent.bind(this))
-      } else {
+			} else {
         this.allLoaded = true
       }
     },
@@ -267,14 +271,30 @@ import ajax from '../../shared/utils/ajax'
       const div = document.createElement('div')
       div.innerHTML = response
       const content = div.querySelector('article.post')
+      this.articles[this.idx].el = content
+
+			this.addCustomKicker()
+			this.modifyGalleries()
 
       this.endOfPage.insertAdjacentElement('beforebegin', content)
-      this.articles[this.idx].el = content
 
       LazyLoad.observe(content)
       Sharing.customize(content)
 
       this.loading = false
+    },
+
+		addCustomKicker() {
+			const city = Object.keys(this.markets).filter(k => this.articles[this.idx].path.indexOf(k) > -1)
+			const market = city ? this.markets[city[0]].market : ''
+			const kicker = `<h5 class="post-header__text__market">${this.markets[city[0]].city}: ${market}</h5>`
+			const hed = this.articles[this.idx].el.querySelector('h1')
+			hed.insertAdjacentHTML('beforebegin', kicker)
+		},
+
+		modifyGalleries() {
+      const galleryCaptions = this.articles[this.idx].el.querySelectorAll('.gallery__caption')
+      galleryCaptions.forEach(c => c.innerHTML = `<span>${c.innerHTML}</span>`)
     },
 
     findCurrentArticle() {
@@ -293,18 +313,38 @@ import ajax from '../../shared/utils/ajax'
     },
 
     updateCurrentArticle(article) {
-      const pageTitle = `${article.hed}`
-      const navigating = this.navigating || false
+      const pageTitle = article.hed
 
-      if (!navigating) {
-        history.pushState({ article: article.hed }, '', article.path)
-        document.title = window.dataLayer.title = pageTitle
-      }
+			if (!this.navigating) {
+				history.pushState({ article: pageTitle }, '', article.path)
+				document.title = window.dataLayer.title = pageTitle
+			}
 
-      window.dataLayer.location = location.href
-      window.dataLayer.page = location.pathname
-      window.ga('send', 'pageview', window.dataLayer)
-      window.ga('send', 'event', 'DPV', 'How To Buy', (window.r.isMobile()) ? 'mobile' : 'desktop' )
+			window.dataLayer.location = location.href
+			window.dataLayer.page = location.pathname
+
+			gtag('event', 'page_view', {
+				page_title: pageTitle,
+				page_location: location.href,
+				page_path: location.pathname,
+			})
+			gtag('event', `Dynamic PV - ${r.isMobile() ? 'Mobile' : 'Desktop'}`, {
+				'event_category': 'DPV - Tech Markets',
+				'event_label': location.pathname,
+				'value': this.idx + 1
+			})
+
+			// if we're still on the same article after 10 sec, not speed-scrolling, send a 'quality pageview'
+			const prevArticle = pageTitle
+			setTimeout(() => {
+				if (prevArticle === document.title) {
+					gtag('event', `Engaged PV - ${r.isMobile() ? 'Mobile' : 'Desktop'}`, {
+						'event_category': 'DPV - Tech Markets',
+						'event_label': location.pathname,
+						'value': this.idx + 1
+					})
+				}
+			}, 10000)
     },
 
     manageHistory(event) {
@@ -375,7 +415,7 @@ import ajax from '../../shared/utils/ajax'
 
       window.addEventListener('throttledscroll', () => {
 				this.pauseOOVHeader()
-				// this.infiniteScroll()
+				this.infiniteScroll()
 			})
 
 			document.addEventListener('visibilitychange', () => {

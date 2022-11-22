@@ -3,37 +3,46 @@
 @import '../../symlinked-styles/production/variables';
 @import '../../symlinked-styles/production/helpers';
 
-.article--classic {
-  // COLOR PALETTE / DARK MODE
-  --white: #{$basalt};
-  --black: #EEE;
-  --charcoal: #DDD;
-  --basalt: #DDD;
-  --ash: #{$pumice};
-  --pumice: #{$ash};
-  --body: var(--white);
-  --mast: var(--black);
-  --bright: var(--dmb);
-  --accent: var(--pumice);
-  color: var(--black);
+/* SHARED STYLES WITH LANDING PAGE */
+.page--article {
+	// DARK MODE
+	--white: #{$basalt};
+	--black: #EEE;
+	--charcoal: #DDD;
+	--basalt: #DDD;
+	--ash: #{$pumice};
+	--pumice: #{$ash};
+	--body: var(--white);
+	--mast: var(--black);
+	--bright: var(--dmb);
+	--accent: var(--pumice);
+	color: var(--black);
+	
+	// PASTEL PALETTE
+	.palette-10 & { --bright: #B0C6FF; }
+	.palette-20 & { --bright: #78FFBB; }
+	.palette-30 & { --bright: #87FFE2; }
+	.palette-40 & { --bright: #E496FF; }
+	.palette-50 & { --bright: #FF9CE0; }
+	.palette-60 & { --bright: #FFB886; }
+	.palette-70 & { --bright: #FF8C85; }
+	
+	// ARTICLE OVERRIDES
+	.reading-header,
+	.progress-bar,
+	.post-image-credit,
+	.post-content > p .endmark__background {
+		display: none;
+	}
+}
 
-  .palette-10 & { --bright: #B0C6FF; }
-  .palette-20 & { --bright: #78FFBB; }
-  .palette-30 & { --bright: #87FFE2; }
-  .palette-40 & { --bright: #E496FF; }
-  .palette-50 & { --bright: #FF9CE0; }
-  .palette-60 & { --bright: #FFB886; }
-  .palette-70 & { --bright: #FF8C85; }
-
-  // ARTICLE OVERRIDES
-  &.mast-ahoy .masthead,
-  .reading-header,
-  .post-header__text__section,
-  .post-header__image,
-  .post-image-credit,
-  .post-content > p .endmark__background {
-    display: none;
-  }
+/* SINGLE-MARKET ARTICLE STYLES */
+.post--classic {
+	// ARTICLE OVERRIDES
+	.post-header__text__section,
+	.post-header__image {
+		display: none;
+	}
 
   // HEADER
   .post {

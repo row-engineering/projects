@@ -1,20 +1,15 @@
 @import '../../symlinked-styles/production/variables';
+@import '../tech-markets/main';
 
-/* PASTEL PALETTE */
-
-.palette-10 { --bright: #B0C6FF; }
-.palette-20 { --bright: #78FFBB; }
-.palette-30 { --bright: #87FFE2; }
-.palette-40 { --bright: #E496FF; }
-.palette-50 { --bright: #FF9CE0; }
-.palette-60 { --bright: #FFB886; }
-.palette-70 { --bright: #FF8C85; }
-
-.article--featured {
-	background-color: $basalt;
+.post--featured {
+	&,
+	&.mast-ahoy--recirc .masthead {
+		background-color: $basalt;
+	}
 
 	&,
-	& a {
+	& a,
+	& a:hover {
 		color: white;
 	}
 
@@ -153,6 +148,25 @@
 	@media (min-height: 900px) {
 		.post-header {
 			height: min(75vw, 900px);
+		}
+	}
+}
+
+/* LAZY-LOADED ARTICLES */
+.post--classic {
+	.post-header__text::before,
+	.post-subheader::before {
+		display: none;
+	}
+
+	.post-header {
+		height: auto;
+		margin: 0 auto;
+
+		&__text {
+			position: relative;
+			max-width: 100%;
+			margin: 0 auto;
 		}
 	}
 }

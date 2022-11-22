@@ -13,6 +13,7 @@ import ajax from '../../shared/utils/ajax'
       'lagos': 'Computer Village'
     },
     articles: [],
+		idx: -1,
     loading: false,
     allLoaded: false,
     main: document.querySelector('main#content'),
@@ -24,15 +25,19 @@ import ajax from '../../shared/utils/ajax'
     },
 
     getArticles(responseText) {
+      let response
       try {
-        const response = JSON.parse(responseText)
-        const articles = response.items
-        if (articles) {
-          this.init(articles)
-        }
+        response = JSON.parse(responseText)
       } catch(e) {
-        console.log('Unable to load other articles in series')
+        console.warn('Unable to load other articles in series')
       }
+
+			if (response) {
+				const articles = response.items
+				if (articles) {
+					this.init(articles)
+				}
+			}
     },
 
     init(articles) {
@@ -60,11 +65,12 @@ import ajax from '../../shared/utils/ajax'
         const path = article.link.replace(/(https?:\/\/)?(restofworld\.(test|xyz|org))/, '')
         if (article.id) {
           const city = Object.keys(this.markets).filter(k => article.link.indexOf(k) > -1)
-          const kicker = city ? this.markets[city] : ''
+          const kicker = city ? this.markets[city[0]] : ''
           this.articles.unshift({
             id: article.id,
             path: path,
             hed: article.title,
+						city: city[0],
             kicker,
             loaded: false,
             el: false
@@ -74,8 +80,6 @@ import ajax from '../../shared/utils/ajax'
     },
 
     setInitialIdx() {
-      this.idx = -1
-
       for (let i = 0, l = this.articles.length; i < l; i++) {
         if (this.articles[i].path === location.pathname) {
           this.idx = i
@@ -101,7 +105,7 @@ import ajax from '../../shared/utils/ajax'
     },
 
     onScroll() {
-      if (!this.loading && !this.allLoaded && this.endOfPage.getBoundingClientRect().top < innerHeight * 2) {
+      if (!this.loading && !this.allLoaded && this.endOfPage.getBoundingClientRect().top < innerHeight * 3) {
         this.loadNextArticle()
       }
       this.findCurrentArticle()
@@ -124,9 +128,11 @@ import ajax from '../../shared/utils/ajax'
       const div = document.createElement('div')
       div.innerHTML = response
       const content = div.querySelector('article.post')
+      this.articles[this.idx].el = content
+
+			this.addKicker(content, this.articles[this.idx].city)
 
       this.endOfPage.insertAdjacentElement('beforebegin', content)
-      this.articles[this.idx].el = content
 
       LazyLoad.observe(content)
       Sharing.customize(content)
@@ -238,18 +244,18 @@ import ajax from '../../shared/utils/ajax'
      *****************/
 
     customMarkup() {
-      this.addKicker()
+			const city = Object.keys(this.markets).filter(k => location.pathname.indexOf(k) > -1)
+      if (city) {
+      	this.addKicker(document, city[0])
+			}
       this.modifyGalleries()
       // this.addTableOfContents()
     },
 
-    addKicker() {
-      const city = Object.keys(this.markets).filter(k => location.pathname.indexOf(k) > -1)
-      if (city) {
-        const hed = document.querySelector('h1')
-        const kicker = `<h5 class="post-header__text__market">${this.getKicker(city[0])}</h5>`
-        hed.insertAdjacentHTML('beforebegin', kicker)
-      }
+    addKicker(articleEl, city) {
+			const hed = articleEl.querySelector('h1')
+			const kicker = `<h5 class="post-header__text__market">${this.getKicker(city)}</h5>`
+			hed.insertAdjacentHTML('beforebegin', kicker)
     },
 
     getKicker(city) {
