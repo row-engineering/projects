@@ -130,6 +130,21 @@
 			}
 		}
 
+		@media (hover: none) {
+
+			&.button--subtle {
+				&:not(:disabled) {
+					background: var(--white);
+					color: var(--bright);
+				}	
+			}
+
+			&:not(.button--subtle) { 
+				background-color: var(--bright);
+				color: var(--white, white);
+			}
+		}
+
 		&[data-key="region"] 		{ --bright: #{$bright-60}; }
 		&[data-key="occasion"] 	{ --bright: #{$bright-50}; }
 		&[data-key="category"] 	{ --bright: #{$bright-20}; }
@@ -316,6 +331,12 @@
 			&:hover {
 				color: white;
 			}
+
+			@media (hover: none) {
+				&.button.button--subtle:not(:disabled) {
+					color: white;
+				}
+			}	
 		}
 
 		.shopping-guide__order select {
