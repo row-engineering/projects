@@ -91,7 +91,7 @@ import ajax from '../../shared/utils/ajax'
 
 		headerMarkup() {
 			this.insertHeaderVideo()
-			this.insertCustomHed()			
+			this.insertCustomHed()
 		},
 
 		insertHeaderVideo() {
@@ -146,12 +146,10 @@ import ajax from '../../shared/utils/ajax'
 
 		headerSlideshow() {
 			if (!this.header.paused) {
-				console.log('pause header video')
 				this.headerVideo.pause()
 				this.header.paused = true
 				setTimeout(() => {
 					if (this.header.playback) {
-						console.log('update header text & play')
 						this.headerVideo.play()
 						this.header.paused = false
 						this.header.frameIdx = this.header.frameIdx === this.totalMarkets - 1 ? 0 : this.header.frameIdx + 1
@@ -170,11 +168,10 @@ import ajax from '../../shared/utils/ajax'
 		pauseOOVHeader() {
 			const inView = r.inView(this.headerVideo)
 			if (inView && !this.header.playback) {
-				console.log('start header video')
-				this.headerVideo.currentTime = Math.floor(this.headerVideo.currentTime) // reset to the beginning of the current frame to keep it aligned with the header text
+				// reset to the beginning of the current frame to keep image timed with the header text
+				this.headerVideo.currentTime = Math.floor(this.headerVideo.currentTime)
 				this.startHeaderSlideshow()
 			} else if (this.header.playback && !inView) {
-				console.log('pause header video')
 				clearInterval(this.header.playback)
 				this.headerVideo.pause()
 				this.header.paused = true
