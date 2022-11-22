@@ -75,6 +75,7 @@ import ajax from '../../shared/utils/ajax'
       this.initHistory()
       this.saveArticlesData(articles)
       this.addEventListeners()
+			this.loadNextArticle()
 
       document.body.classList.add('tech-markets')
     },
@@ -135,7 +136,11 @@ import ajax from '../../shared/utils/ajax'
 				const headerText = document.querySelector('.post-header__text')
 				headerText.classList.add('unhide')
 
-				this.startHeaderSlideshow()
+				if (this.headerVideo.readyState === 3) {
+					this.startHeaderSlideshow()
+				} else {
+					this.headerVideo.addEventListener('canplay', () => this.startHeaderSlideshow(), { once: true })
+				}
 			}
 		},
 
