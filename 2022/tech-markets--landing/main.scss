@@ -1,20 +1,15 @@
 @import '../../symlinked-styles/production/variables';
+@import '../tech-markets/main';
 
-/* PASTEL PALETTE */
-
-.palette-10 { --bright: #B0C6FF; }
-.palette-20 { --bright: #78FFBB; }
-.palette-30 { --bright: #87FFE2; }
-.palette-40 { --bright: #E496FF; }
-.palette-50 { --bright: #FF9CE0; }
-.palette-60 { --bright: #FFB886; }
-.palette-70 { --bright: #FF8C85; }
-
-.article--featured {
-	background-color: $basalt;
+.post--featured {
+	&,
+	&.mast-ahoy--recirc .masthead {
+		background-color: $basalt;
+	}
 
 	&,
-	& a {
+	& a,
+	& a:hover {
 		color: white;
 	}
 
@@ -29,7 +24,9 @@
 			font-family: $monospace;
 			text-align: center;
 			width: calc(100% - 40px);
-			height: calc(var(--vh, 1vh) * 100 - var(--header-height-1));
+			height: calc(100% - var(--header-height-1));
+			max-width: none;
+			margin: 0 20px;
 			display: flex;
 			flex-direction: column;
 			justify-content: center;
@@ -62,7 +59,9 @@
 
 					span {
 						display: inline-block;
-						border-bottom: 1px dashed var(--bright);
+						background-image: url("data:image/svg+xml,%3csvg width='100' height='10' viewBox='0 0 100 10' xmlns='http://www.w3.org/2000/svg'%3e%3cline stroke='white' stroke-dasharray='8,8' stroke-width='3' y2='10' x2='100' y1='10' x1='0'/%3e%3c/svg%3e");
+						background-position: bottom center;
+    				background-repeat: repeat-x;
 					}
 				}
 			}
@@ -91,6 +90,12 @@
 		}
 	}
 
+	.post.has-gradient .post-header::after {
+    background: black;
+		height: 100%;
+    opacity: .6;
+	}
+
 	.post-image-credit {
 		display: none;
 	}
@@ -108,6 +113,60 @@
 
 		&__meta {
 			padding-bottom: 0;
+		}
+	}
+
+	@media (min-width: $tablet) {
+		.post-header__text {
+			&__title .prefix,
+			&__dek {
+				font-size: 1.6rem;
+			}
+
+			&__title {
+				.prefix {
+					max-width: 300px;
+				}
+
+				.city {
+					font-size: 10rem;
+					margin-top: 15px;
+				}
+			}
+		}
+	}
+
+	@media (min-width: $desktop) {
+		.post-header__text__title {
+			.city {
+				font-size: 15rem;
+				margin-top: 20px;
+			}
+		}
+	}
+
+	@media (min-height: 900px) {
+		.post-header {
+			height: min(75vw, 900px);
+		}
+	}
+}
+
+/* LAZY-LOADED ARTICLES */
+.post--classic {
+	.post-header__text::before,
+	.post-subheader::before {
+		display: none;
+	}
+
+	.post-header {
+		height: auto;
+		margin: 0 auto;
+
+		&__text {
+			position: relative;
+			max-width: 100%;
+			margin: 0 auto;
 		}
 	}
 }
