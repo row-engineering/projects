@@ -139,9 +139,18 @@ import ajax from '../../shared/utils/ajax'
 		},
 
 		startHeaderSlideshow() {
+			// when we're restarting the video, reset to the beginning of the current frame to keep image timed with the text
+			this.headerVideo.currentTime = Math.floor(this.headerVideo.currentTime)
 			this.headerVideo.play()
 			this.header.paused = false
 			this.header.playback = setInterval(() => this.headerSlideshow(), 1000)
+		},
+
+		pauseHeaderSlideshow() {
+			clearInterval(this.header.playback)
+			this.headerVideo.pause()
+			this.header.paused = true
+			this.header.playback = false
 		},
 
 		headerSlideshow() {
@@ -168,14 +177,9 @@ import ajax from '../../shared/utils/ajax'
 		pauseOOVHeader() {
 			const inView = r.inView(this.headerVideo)
 			if (inView && !this.header.playback) {
-				// reset to the beginning of the current frame to keep image timed with the header text
-				this.headerVideo.currentTime = Math.floor(this.headerVideo.currentTime)
 				this.startHeaderSlideshow()
 			} else if (this.header.playback && !inView) {
-				clearInterval(this.header.playback)
-				this.headerVideo.pause()
-				this.header.paused = true
-				this.header.playback = false
+				this.pauseHeaderSlideshow()
 			}
 		},
 
@@ -372,6 +376,10 @@ import ajax from '../../shared/utils/ajax'
       window.addEventListener('throttledscroll', () => {
 				this.pauseOOVHeader()
 				// this.infiniteScroll()
+			})
+
+			document.addEventListener('visibilitychange', () => {
+				document.hidden ? this.pauseHeaderSlideshow() : this.startHeaderSlideshow()
 			})
 
       // window.addEventListener('popstate', (e) => this.manageHistory(e))
