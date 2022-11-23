@@ -23,14 +23,14 @@
 				const path = `${base}/wp-content/projects/2022/youtube-scambaiters/assets`
 				const smokeImgs = `
 					<div class="smoke-bomb animate">
-						<img src="${path}/fog1-breeze.png" style="--i: 1;">
-						<img src="${path}/fog2-breeze.png" style="--i: 2;">
-						<img src="${path}/fog3-breeze.png" style="--i: 3;">
-						<img src="${path}/fog5-breeze.png" style="--i: 4;">
-						<img src="${path}/fog1-breeze.png" style="--i: 8;">
-						<img src="${path}/fog2-breeze.png" style="--i: 7;">
-						<img src="${path}/fog3-breeze.png" style="--i: 6;">
-						<img src="${path}/fog5-breeze.png" style="--i: 5;">
+						<img src="${path}/smoke1-sm.png" srcset="${path}/smoke1.png 2000w, ${path}/smoke1-sm.png 1000w" sizes="100vw" style="--i: 1;">
+						<img src="${path}/smoke2-sm.png" srcset="${path}/smoke2.png 2000w, ${path}/smoke2-sm.png 1000w" sizes="100vw" style="--i: 2;">
+						<img src="${path}/smoke3-sm.png" srcset="${path}/smoke3.png 2000w, ${path}/smoke3-sm.png 1000w" sizes="100vw" style="--i: 3;">
+						<img src="${path}/smoke5-sm.png" srcset="${path}/smoke5.png 2000w, ${path}/smoke5-sm.png 1000w" sizes="100vw" style="--i: 4;">
+						<img src="${path}/smoke1-sm.png" srcset="${path}/smoke1.png 2000w, ${path}/smoke1-sm.png 1000w" sizes="100vw" style="--i: 8;">
+						<img src="${path}/smoke2-sm.png" srcset="${path}/smoke2.png 2000w, ${path}/smoke2-sm.png 1000w" sizes="100vw" style="--i: 7;">
+						<img src="${path}/smoke3-sm.png" srcset="${path}/smoke3.png 2000w, ${path}/smoke3-sm.png 1000w" sizes="100vw" style="--i: 6;">
+						<img src="${path}/smoke5-sm.png" srcset="${path}/smoke5.png 2000w, ${path}/smoke5-sm.png 1000w" sizes="100vw" style="--i: 5;">
 					</div>
 				`
 				ftImg.insertAdjacentHTML('afterend', smokeImgs)
