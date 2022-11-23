@@ -24,7 +24,7 @@
 			// vertically center text in header
 			width: calc(100% - 40px);
 			max-width: 900px;
-			margin-bottom: 50vh;
+			margin: 0 20px 50vh;
 			transform: translateY(50%);
 
 			&__section {
@@ -53,6 +53,7 @@
 	}
 
 	.post-header__text::before,
+	.post-image-credit::before,
 	.post-subheader::before {
 		content: none;
 	}
@@ -63,7 +64,13 @@
 
 	@media (min-width: 940px) {
 		.post-header__text {
-			margin: 0 calc((100vw - 900px) / 2) 50vh;
+			margin: 0 calc((100% - 900px) / 2) 50vh;
+		}
+	}
+
+	@media (min-height: 900px) {
+		.post-header__text {
+			margin-bottom: min(37.5vw, 450px);
 		}
 	}
 }
@@ -75,9 +82,8 @@
   position: absolute;
   top: 0;
   left: 0;
-	width: 100vw;
-	height: 100vh;
-	transform: translateY(100px);
+	width: 100%;
+	height: 100%;
   overflow: hidden;
   pointer-events: none;
 
@@ -91,6 +97,10 @@
 		img {
 			animation: fog_effect calc(3s * var(--i)) ease-in infinite;
 		}
+	}
+
+	@media (min-width: $tablet) {
+		transform: translateY(10%);
 	}
 }
 
