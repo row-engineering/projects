@@ -1,10 +1,13 @@
 @import '../../symlinked-styles/production/variables';
 @import '../tech-markets/main';
 
-.post--featured {
-	&,
-	&.mast-ahoy--recirc .masthead {
-		background-color: $basalt;
+.article--featured {
+	/* ARTICLE OVERRIDES */
+
+	background-color: $basalt;
+
+	.masthead-branding__logo svg {
+		fill: white;
 	}
 
 	&,
@@ -12,6 +15,19 @@
 	& a:hover {
 		color: white;
 	}
+
+	&.mast-ahoy {
+		.masthead-branding__logo {
+			display: none;
+		}
+
+		.masthead-navigation__open .icon-diacritic {
+			stroke: white;
+		}
+	}
+}
+
+.post--featured {
 
 	/* HEADER */
 
@@ -24,13 +40,12 @@
 			font-family: $monospace;
 			text-align: center;
 			width: calc(100% - 40px);
-			height: calc(100% - var(--header-height-1));
+			height: 100%;
 			max-width: none;
 			margin: 0 20px;
 			display: flex;
 			flex-direction: column;
 			justify-content: center;
-			top: var(--header-height-1);
 
 			&::before {
 				display: none;
@@ -49,13 +64,15 @@
 					display: inline-block;
 					font-size: 1.4rem;
 					line-height: 1.2;
-					max-width: 250px;
 				}
 
 				.city {
 					display: block;
 					color: var(--bright);
-					font-size: 5rem;
+					font-family: $moderat;
+					font-size: 7rem;
+					font-weight: normal;
+					margin-top: 5px;
 
 					span {
 						display: inline-block;
@@ -90,7 +107,7 @@
 		}
 	}
 
-	.post.has-gradient .post-header::after {
+	&.post.has-gradient .post-header::after {
     background: black;
 		height: 100%;
     opacity: .6;
@@ -116,6 +133,18 @@
 		}
 	}
 
+	@media (max-width: 400px) {
+		.post-header__text__title {
+			.prefix {
+				max-width: 250px;
+			}
+
+			.city {
+				font-size: 6rem;
+			}
+		}
+	}
+
 	@media (min-width: $tablet) {
 		.post-header__text {
 			&__title .prefix,
@@ -123,15 +152,9 @@
 				font-size: 1.6rem;
 			}
 
-			&__title {
-				.prefix {
-					max-width: 300px;
-				}
-
-				.city {
-					font-size: 10rem;
-					margin-top: 15px;
-				}
+			&__title .city {
+				font-size: 10rem;
+				margin-top: 15px;
 			}
 		}
 	}
@@ -150,9 +173,22 @@
 			height: min(75vw, 900px);
 		}
 	}
+
+	/* INTRO */
+
+	.post-content p {
+		font-size: 2.4rem;
+		line-height: 1.4;
+
+		@media (min-width: $tablet) {
+			font-size: 2.8rem;
+		}
+	}
+
 }
 
 /* LAZY-LOADED ARTICLES */
+
 .post--classic {
 	.post-header__text::before,
 	.post-subheader::before {
