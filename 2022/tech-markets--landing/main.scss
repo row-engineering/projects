@@ -75,7 +75,7 @@
 
 		&__image {
 			.image__container {
-				padding-bottom: 100%;
+				padding-bottom: calc(var(--vh, 1vh) * 100 + 100px);
 			}
 
 			.image__wrapper.parallax {
@@ -83,6 +83,8 @@
 				min-height: 100%;
 				top: 0;
 				left: 0;
+    		/* stylelint-disable-next-line declaration-no-important */
+				transform: none !important;
 			}
 		}
 	}
@@ -151,6 +153,10 @@
 	@media (min-height: 900px) {
 		.post-header {
 			height: min(75vw, 900px);
+			
+			&__image .image__container {
+				padding-bottom: min(75vw, 900px);
+			}
 		}
 	}
 

@@ -229,6 +229,8 @@ import ajax from '../../shared/utils/ajax'
 
     loadNextArticle() {
 			if (this.idx + 1 < this.articles.length) {
+				this.articles[this.idx].el.classList.add('loading-next')
+				
 				this.idx++
 				this.loading = true
 
@@ -246,11 +248,14 @@ import ajax from '../../shared/utils/ajax'
       this.articles[this.idx].el = content
 
 			this.addCustomKicker()
-			this.modifyGalleries()
+			this.photogByline()
+			this.modifyGalleryCaptions()
 			content.classList.add(`palette-${this.articles[this.idx].palette}`)
-
+			
+			this.articles[this.idx - 1].el.classList.remove('loading-next')
       this.endOfPage.insertAdjacentElement('beforebegin', content)
-
+			
+			this.fadeInImages(content)
       LazyLoad.observe(content)
       Sharing.customize(content)
 
@@ -265,10 +270,38 @@ import ajax from '../../shared/utils/ajax'
 			hed.insertAdjacentHTML('beforebegin', kicker)
 		},
 
-		modifyGalleries() {
+		photogByline() {
+			const postHeader = this.articles[this.idx].el.querySelector('.post-header')
+      if (postHeader) {
+        const byline = this.articles[this.idx].el.querySelector('.post-subheader__byline')
+        if (byline) {
+					byline.innerHTML = byline.innerHTML.replace(' and ', '<br>Photography by ')
+        }
+      }
+		},
+
+		modifyGalleryCaptions() {
       const galleryCaptions = this.articles[this.idx].el.querySelectorAll('.gallery__caption')
       galleryCaptions.forEach(c => c.innerHTML = `<span>${c.innerHTML}</span>`)
     },
+
+		fadeInImages(articleEl) {
+			const fadein = function(entries) {
+        entries.forEach((entry) => {
+          if (entry.intersectionRatio === 0) {
+            return false
+          } else {
+            const el = entry.target
+            el.classList.add('fadein')
+            observer.unobserve(el)
+          }
+        })
+      }
+      const observer = new IntersectionObserver((entries) => fadein(entries), { threshold: .25, rootMargin: '0px 0px' })
+			
+			const imgs = articleEl.querySelectorAll('.post-content .image')
+      imgs.forEach((s) => observer.observe(s))
+		},
 
     findCurrentArticle() {
       for (let i = 0, l = this.articles.length; i < l; i++) {

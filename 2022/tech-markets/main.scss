@@ -56,6 +56,11 @@
 	.post + .post .post-subheader__meta {
 		display: none;
 	}
+
+	// WHILE LAZY-LOADING
+	.post.loading-next {
+		margin-bottom: 100vh;
+	}
 }
 
 /* SINGLE-MARKET ARTICLE STYLES */
@@ -126,6 +131,16 @@
         margin-top: -70px;
       }
     }
+
+		// fade in photos
+		.image {
+			opacity: 0;
+			transition: opacity 500ms ease-in;
+
+			&.fadein {
+				opacity: 1;
+			}
+		}
 
 		// override default gallery styling
 		.gallery {

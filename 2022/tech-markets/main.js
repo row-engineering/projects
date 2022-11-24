@@ -34,6 +34,7 @@ import ajax from '../../shared/utils/ajax'
 
     init(articles) {
       this.customMarkup()
+			this.fadeInImages(document)
       this.initHistory()
       this.initArticleLazyLoading(articles)
       this.addEventListeners()
@@ -105,14 +106,15 @@ import ajax from '../../shared/utils/ajax'
     },
 
     loadNextArticle() {
-      this.idx = this.articles[this.idx + 1] ? this.idx + 1 : 0
+			if (this.idx + 1 < this.articles.length) {
+				this.articles[this.idx].el.classList.add('loading-next')
 
-      if (!this.articles[this.idx].loaded) {
-        this.loading = true
+				this.idx++
+				this.loading = true
 
         const nextArticlePath = this.articles[this.idx].path
         ajax(nextArticlePath, this.insertContent.bind(this))
-      } else {
+			} else {
         this.allLoaded = true
       }
     },
@@ -122,12 +124,16 @@ import ajax from '../../shared/utils/ajax'
       div.innerHTML = response
       const content = div.querySelector('article.post')
       this.articles[this.idx].el = content
-			
+
 			this.addKicker(content)
+			this.photogByline(content)
+			this.modifyGalleryCaptions(content)
 			content.classList.add(`palette-${this.articles[this.idx].palette}`)
 
+			this.articles[this.idx - 1].el.classList.remove('loading-next')
       this.endOfPage.insertAdjacentElement('beforebegin', content)
 
+			this.fadeInImages(content)
       LazyLoad.observe(content)
       Sharing.customize(content)
 
@@ -244,9 +250,15 @@ import ajax from '../../shared/utils/ajax'
 				const market = markets[idxMatch].market
       	this.addKicker(document, city, market)
 			}
-      this.modifyGalleries()
+			this.photogByline(document)
+      this.modifyGalleryCaptions(document)
       // this.addTableOfContents()
     },
+
+		/**
+		 * When we call the following three functions from customMarkup, this.articles hasn't been set yet,
+		 * so we can't rely on this.articles[this.idx].el and need to pass the element instead.
+		 */
 
     addKicker(articleEl, city = this.articles[this.idx].city, market = this.articles[this.idx].market) {
 			const hed = articleEl.querySelector('h1')
@@ -254,8 +266,18 @@ import ajax from '../../shared/utils/ajax'
 			hed.insertAdjacentHTML('beforebegin', kicker)
     },
 
-    modifyGalleries() {
-      const galleryCaptions = document.querySelectorAll('.gallery__caption')
+		photogByline(articleEl) {
+			const postHeader = articleEl.querySelector('.post-header')
+      if (postHeader) {
+        const byline = articleEl.querySelector('.post-subheader__byline')
+        if (byline) {
+					byline.innerHTML = byline.innerHTML.replace(' and ', '<br>Photography by ')
+        }
+      }
+		},
+
+    modifyGalleryCaptions(articleEl) {
+      const galleryCaptions = articleEl.querySelectorAll('.gallery__caption')
       galleryCaptions.forEach(c => c.innerHTML = `<span>${c.innerHTML}</span>`)
     },
 
@@ -320,7 +342,25 @@ import ajax from '../../shared/utils/ajax'
       if (navBG) {
         navBG.addEventListener('click', () => document.body.classList.remove('tech-markets-nav-open'))
       }
-    }
+    },
+
+		fadeInImages(articleEl) {
+			const fadein = function(entries) {
+        entries.forEach((entry) => {
+          if (entry.intersectionRatio === 0) {
+            return false
+          } else {
+            const el = entry.target
+            el.classList.add('fadein')
+            observer.unobserve(el)
+          }
+        })
+      }
+      const observer = new IntersectionObserver((entries) => fadein(entries), { threshold: .25, rootMargin: '0px 0px' })
+
+			const imgs = articleEl.querySelectorAll('.post-content .image')
+      imgs.forEach((s) => observer.observe(s))
+		},
   }
 
   TechMarkets.fetchFeed()
