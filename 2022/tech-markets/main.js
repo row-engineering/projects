@@ -1,17 +1,9 @@
+import markets from './data'
 import ajax from '../../shared/utils/ajax'
 
 (function() {
 
   const TechMarkets = {
-    markets: {
-      'jakarta': 'Glodok',
-      'hong-kong': 'Shan Shui Po / Golden Computer Center',
-      'mexico-city': 'El bazar de Lomas Verdes',
-      'tokyo': 'Akihabara',
-      'bangalore': 'SP Road',
-      'taipei': 'Guanghua Digital Plaza',
-      'lagos': 'Computer Village'
-    },
     articles: [],
 		idx: -1,
     loading: false,
@@ -62,20 +54,21 @@ import ajax from '../../shared/utils/ajax'
 
     saveArticlesData(articles) {
       articles.forEach(article => {
-        const path = article.link.replace(/(https?:\/\/)?(restofworld\.(test|xyz|org))/, '')
-        if (article.id) {
-          const city = Object.keys(this.markets).filter(k => article.link.indexOf(k) > -1)
-          const kicker = city ? this.markets[city[0]] : ''
-          this.articles.unshift({
-            id: article.id,
-            path: path,
-            hed: article.title,
-						city: city[0],
-            kicker,
-            loaded: false,
-            el: false
-          })
-        }
+				const matchingMarket = markets.filter((m) => m.country === article.metadata.country.label)
+				if (matchingMarket) {
+					const market = matchingMarket[0]
+					const path = article.link.replace(/(https?:\/\/)?(restofworld\.(test|xyz|org))/, '')
+					this.articles.unshift({
+						path,
+						id: article.id,
+						hed: article.title,
+						city: market.city,
+						market: market.market,
+						palette: market.palette,
+						loaded: false,
+						el: false
+					})
+				}
       })
     },
 
@@ -99,8 +92,8 @@ import ajax from '../../shared/utils/ajax'
     },
 
     reorderArticles() {
-      const rearr = this.articles.slice(this.idx).concat(this.articles.slice(0, this.idx))
-      this.articles = rearr
+			// keep the original order, but move the current one to the front
+      this.articles = this.articles.slice(this.idx).concat(this.articles.slice(0, this.idx))
       this.idx = 0
     },
 
@@ -129,8 +122,9 @@ import ajax from '../../shared/utils/ajax'
       div.innerHTML = response
       const content = div.querySelector('article.post')
       this.articles[this.idx].el = content
-
-			this.addKicker(content, this.articles[this.idx].city)
+			
+			this.addKicker(content)
+			content.classList.add(`palette-${this.articles[this.idx].palette}`)
 
       this.endOfPage.insertAdjacentElement('beforebegin', content)
 
@@ -244,26 +238,20 @@ import ajax from '../../shared/utils/ajax'
      *****************/
 
     customMarkup() {
-			const city = Object.keys(this.markets).filter(k => location.pathname.indexOf(k) > -1)
-      if (city) {
-      	this.addKicker(document, city[0])
+			const idxMatch = markets.findIndex((m) => m.country === _row.country[0])
+      if (idxMatch) {
+				const city = markets[idxMatch].city
+				const market = markets[idxMatch].market
+      	this.addKicker(document, city, market)
 			}
       this.modifyGalleries()
       // this.addTableOfContents()
     },
 
-    addKicker(articleEl, city) {
+    addKicker(articleEl, city = this.articles[this.idx].city, market = this.articles[this.idx].market) {
 			const hed = articleEl.querySelector('h1')
-			const kicker = `<h5 class="post-header__text__market">${this.getKicker(city)}</h5>`
+			const kicker = `<h5 class="post-header__text__market">${city}: ${market}</h5>`
 			hed.insertAdjacentHTML('beforebegin', kicker)
-    },
-
-    getKicker(city) {
-      const capitalize = function(string) {
-        return string.charAt(0).toUpperCase() + string.slice(1)
-      }
-      const cityDisplay = city.split('-').map(w => capitalize(w)).join(' ')
-      return `${cityDisplay}: ${this.markets[city]}`
     },
 
     modifyGalleries() {

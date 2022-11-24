@@ -1,32 +1,6 @@
 @import '../../symlinked-styles/production/variables';
 @import '../tech-markets/main';
 
-.article--featured {
-	/* ARTICLE OVERRIDES */
-
-	background-color: $basalt;
-
-	.masthead-branding__logo svg {
-		fill: white;
-	}
-
-	&,
-	& a,
-	& a:hover {
-		color: white;
-	}
-
-	&.mast-ahoy {
-		.masthead-branding__logo {
-			display: none;
-		}
-
-		.masthead-navigation__open .icon-diacritic {
-			stroke: white;
-		}
-	}
-}
-
 .post--featured {
 
 	/* HEADER */
@@ -99,10 +73,16 @@
 			}
 		}
 
-		.tech-markets__video {
-			video {
-				position: absolute;
-				object-fit: cover;
+		&__image {
+			.image__container {
+				padding-bottom: 100%;
+			}
+
+			.image__wrapper.parallax {
+				width: 100%;
+				min-height: 100%;
+				top: 0;
+				left: 0;
 			}
 		}
 	}

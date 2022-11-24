@@ -1,42 +1,9 @@
+import markets from '../tech-markets/data'
 import ajax from '../../shared/utils/ajax'
 
 (function() {
 
   const TechMarkets = {
-		markets: {
-      'tokyo': {
-				city: 'Tokyo',
-				market: 'Akihabara',
-			},
-      'jakarta': {
-				city: 'Jakarta',
-				market: 'Glodok',
-			},
-      'hong-kong': {
-				city: 'Hong Kong',
-				market: 'Shan Shui Po / Golden Computer Center',
-			},
-      'bangalore': {
-				city: 'Bangalore',
-				market: 'SP Road',
-			},
-      'mexico-city': {
-				city: 'CDMX',
-				market: 'El bazar de Lomas Verdes',
-			},
-      'sao-paulo': {
-				city: 'São Paulo',
-				market: 'Santa Ifigênia',
-			},
-      'lagos': {
-				city: 'Lagos',
-				market: 'Computer Village'
-			},
-      'taipei': {
-				city: 'Taipei',
-				market: 'Guanghua Digital Plaza',
-			},
-    },
 		header: {
 			frameIdx: 0,
 			paused: true,
@@ -92,22 +59,27 @@ import ajax from '../../shared/utils/ajax'
     },
 
 		headerMarkup() {
-			this.insertHeaderVideo()
+			this.insertHeaderSlides()
 			this.insertCustomHed()
 		},
 
-		insertHeaderVideo() {
+		insertHeaderSlides() {
 			// NOTE: header video images need to be cropped to 16:9 to match header image (so the content doesn't shift)
-			const headerMedia = document.querySelector('.post-header__image')
-			if (headerMedia) {
+			const headerMediaContainer = document.querySelector('.post-header__image .image__wrapper')
+			if (headerMediaContainer) {
 				const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
-				const videoPath = `${base}/wp-content/uploads/2022/11/tech-markets-header-vid.mp4`
-				const videoHTML = `
-					<div class="tech-markets__video" id="featured-video-player">
-						<video width="100%" height="100%" muted loop src="${videoPath}"></video>
-					</div>
-				`
-				headerMedia.insertAdjacentHTML('beforeend', videoHTML)
+				const imagesPath = `${base}/wp-content/uploads/2022/11`
+
+				let imagesHTML = ''
+				markets.forEach(m => {
+					const src = `${imagesPath}/${m.image}-768x432.jpg`
+					const srcset = `${imagesPath}/${m.image}-768x432.jpg 768w, ${imagesPath}/${m.image}-1600x900.jpg 1600w, ${imagesPath}/${m.image}-2800x1575.jpg 2800w`
+					imagesHTML += `
+						<img class="tech-markets__header-image hidden" src="${src}" srcset="${srcset}" sizes="100vw" alt="Photo of ${m.market} in ${m.city}">
+					`
+				})
+
+				headerMediaContainer.innerHTML = imagesHTML
 			}
 		},
 
@@ -122,66 +94,53 @@ import ajax from '../../shared/utils/ajax'
 		},
 
 		saveSelectors() {
-			this.headerVideo = document.querySelector('.tech-markets__video video')
+			this.headerMedia = document.querySelector('.post-header__image')
+			this.headerImages = this.headerMedia.querySelectorAll('.tech-markets__header-image')
 			this.city = document.querySelector('.post-header__text__title .city span')
 			this.dek = document.querySelector('.post-header__text__dek')
 		},
 
 		initHeader() {
-			this.totalMarkets = Object.keys(this.markets).length
+			this.totalMarkets = markets.length
 
-			if (this.headerVideo && this.city && this.dek) {
+			if (this.headerImages && this.city && this.dek) {
 				this.updateHeaderText()
 
 				const headerText = document.querySelector('.post-header__text')
 				headerText.classList.add('unhide')
 
-				if (this.headerVideo.readyState === 3) {
-					this.startHeaderSlideshow()
-				} else {
-					this.headerVideo.addEventListener('canplay', () => this.startHeaderSlideshow(), { once: true })
-				}
+				this.headerImages[0].classList.remove('hidden')
+
+				this.startHeaderSlideshow()
 			}
 		},
 
 		startHeaderSlideshow() {
-			// when we're restarting the video, reset to the beginning of the current frame to keep image timed with the text
-			this.headerVideo.currentTime = Math.floor(this.headerVideo.currentTime)
-			this.headerVideo.play()
-			this.header.paused = false
-			this.header.playback = setInterval(() => this.headerSlideshow(), 1000)
+			this.header.playback = setInterval(() => this.headerSlideshow(), 2000)
 		},
 
 		pauseHeaderSlideshow() {
 			clearInterval(this.header.playback)
-			this.headerVideo.pause()
-			this.header.paused = true
 			this.header.playback = false
 		},
 
 		headerSlideshow() {
-			if (!this.header.paused) {
-				this.headerVideo.pause()
-				this.header.paused = true
-				setTimeout(() => {
-					if (this.header.playback) {
-						this.headerVideo.play()
-						this.header.paused = false
-						this.header.frameIdx = this.header.frameIdx === this.totalMarkets - 1 ? 0 : this.header.frameIdx + 1
-						this.updateHeaderText()
-					}
-				}, 3000)
+			if (this.header.playback) {
+				this.headerImages[this.header.frameIdx].classList.add('hidden')
+				this.header.frameIdx = this.header.frameIdx === this.totalMarkets - 1 ? 0 : this.header.frameIdx + 1
+				this.headerImages[this.header.frameIdx].classList.remove('hidden')
+				this.updateHeaderText()
 			}
 		},
 
 		updateHeaderText() {
-			const frame = Object.keys(this.markets)[this.header.frameIdx]
-			this.city.innerText = this.markets[frame].city
-			this.dek.innerText = this.markets[frame].market
+			const frame = markets[this.header.frameIdx]
+			this.city.innerText = frame.city
+			this.dek.innerText = frame.market
 		},
 
 		pauseOOVHeader() {
-			const inView = r.inView(this.headerVideo)
+			const inView = r.inView(this.headerMedia)
 			if (inView && !this.header.playback) {
 				this.startHeaderSlideshow()
 			} else if (this.header.playback && !inView) {
@@ -232,22 +191,30 @@ import ajax from '../../shared/utils/ajax'
 
     saveArticlesData(articles) {
       articles.forEach(article => {
-        const path = article.link.replace(/(https?:\/\/)?(restofworld\.(test|xyz|org))/, '')
-        if (article.id) {
-          this.articles.unshift({
-            id: article.id,
-            path: path,
-            hed: article.title,
-            loaded: false,
-            el: false
-          })
-        }
+				const matchingMarket = markets.filter((m) => m.country === article.metadata.country.label)
+				if (matchingMarket) {
+					const market = matchingMarket[0]
+					const path = article.link.replace(/(https?:\/\/)?(restofworld\.(test|xyz|org))/, '')
+					this.articles.unshift({
+						path,
+						id: article.id,
+						hed: article.title,
+						city: market.city,
+						market: market.market,
+						palette: market.palette,
+						loaded: false,
+						el: false
+					})
+				}
       })
 
 			this.articles.unshift({
-				id: _row.id,
 				path: location.pathname,
+				id: _row.id,
 				hed: 'Tech Markets',
+				city: false,
+				market: false,
+				palette: '20',
 				loaded: true,
 				el: document.querySelector('article.post')
 			})
@@ -280,6 +247,7 @@ import ajax from '../../shared/utils/ajax'
 
 			this.addCustomKicker()
 			this.modifyGalleries()
+			content.classList.add(`palette-${this.articles[this.idx].palette}`)
 
       this.endOfPage.insertAdjacentElement('beforebegin', content)
 
@@ -290,9 +258,9 @@ import ajax from '../../shared/utils/ajax'
     },
 
 		addCustomKicker() {
-			const city = Object.keys(this.markets).filter(k => this.articles[this.idx].path.indexOf(k) > -1)
-			const market = city ? this.markets[city[0]].market : ''
-			const kicker = `<h5 class="post-header__text__market">${this.markets[city[0]].city}: ${market}</h5>`
+			const city = this.articles[this.idx].city
+			const market = this.articles[this.idx].market
+			const kicker = `<h5 class="post-header__text__market">${city}: ${market}</h5>`
 			const hed = this.articles[this.idx].el.querySelector('h1')
 			hed.insertAdjacentHTML('beforebegin', kicker)
 		},
@@ -418,16 +386,16 @@ import ajax from '../../shared/utils/ajax'
 
     addEventListeners() {
 
+			document.addEventListener('visibilitychange', () => {
+				document.hidden ? this.pauseHeaderSlideshow() : this.startHeaderSlideshow()
+			})
+
       window.addEventListener('throttledscroll', () => {
 				this.pauseOOVHeader()
 				this.infiniteScroll()
 			})
 
-			document.addEventListener('visibilitychange', () => {
-				document.hidden ? this.pauseHeaderSlideshow() : this.startHeaderSlideshow()
-			})
-
-      // window.addEventListener('popstate', (e) => this.manageHistory(e))
+      window.addEventListener('popstate', (e) => this.manageHistory(e))
 
       // const navToggle = document.querySelector('.tech-markets__nav-toggle')
       // if (navToggle) {
