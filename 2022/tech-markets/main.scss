@@ -18,20 +18,37 @@
 	--mast: var(--black);
 	--bright: var(--dmb);
 	--accent: var(--pumice);
+	
 	color: var(--black);
+	background-color: $basalt;
+
+	.masthead-branding__logo svg {
+		fill: white;
+	}
+
+	.masthead-navigation__open .icon-diacritic {
+		stroke: white;
+	}
+
+	&,
+	& a,
+	& a:hover {
+		color: white;
+	}
 
 	// PASTEL PALETTE
-	.palette-10 & { --bright: #B0C6FF; }
-	.palette-20 & { --bright: #78FFBB; }
-	.palette-30 & { --bright: #87FFE2; }
-	.palette-40 & { --bright: #E496FF; }
-	.palette-50 & { --bright: #FF9CE0; }
-	.palette-60 & { --bright: #FFB886; }
-	.palette-70 & { --bright: #FF8C85; }
+	.palette-10 &, .palette-10 { --bright: #B0C6FF; }
+	.palette-20 &, .palette-20 { --bright: #78FFBB; }
+	.palette-30 &, .palette-30 { --bright: #87FFE2; }
+	.palette-40 &, .palette-40 { --bright: #E496FF; }
+	.palette-50 &, .palette-50 { --bright: #FF9CE0; }
+	.palette-60 &, .palette-60 { --bright: #FFB886; }
+	.palette-70 &, .palette-70 { --bright: #FF8C85; }
 
 	// ARTICLE OVERRIDES
 	.reading-header,
 	.progress-bar,
+	&.mast-ahoy .masthead-branding__logo,
 	.post-header__text__section,
 	.post-image-credit,
 	.post-content > p .endmark__background,
