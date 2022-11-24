@@ -249,12 +249,13 @@ import ajax from '../../shared/utils/ajax'
 
 			this.addCustomKicker()
 			this.photogByline()
-			this.modifyGalleries()
+			this.modifyGalleryCaptions()
 			content.classList.add(`palette-${this.articles[this.idx].palette}`)
-
+			
 			this.articles[this.idx - 1].el.classList.remove('loading-next')
       this.endOfPage.insertAdjacentElement('beforebegin', content)
-
+			
+			this.fadeInImages(content)
       LazyLoad.observe(content)
       Sharing.customize(content)
 
@@ -269,11 +270,6 @@ import ajax from '../../shared/utils/ajax'
 			hed.insertAdjacentHTML('beforebegin', kicker)
 		},
 
-		modifyGalleries() {
-      const galleryCaptions = this.articles[this.idx].el.querySelectorAll('.gallery__caption')
-      galleryCaptions.forEach(c => c.innerHTML = `<span>${c.innerHTML}</span>`)
-    },
-
 		photogByline() {
 			const postHeader = this.articles[this.idx].el.querySelector('.post-header')
       if (postHeader) {
@@ -282,6 +278,29 @@ import ajax from '../../shared/utils/ajax'
 					byline.innerHTML = byline.innerHTML.replace(' and ', '<br>Photography by ')
         }
       }
+		},
+
+		modifyGalleryCaptions() {
+      const galleryCaptions = this.articles[this.idx].el.querySelectorAll('.gallery__caption')
+      galleryCaptions.forEach(c => c.innerHTML = `<span>${c.innerHTML}</span>`)
+    },
+
+		fadeInImages(articleEl) {
+			const fadein = function(entries) {
+        entries.forEach((entry) => {
+          if (entry.intersectionRatio === 0) {
+            return false
+          } else {
+            const el = entry.target
+            el.classList.add('fadein')
+            observer.unobserve(el)
+          }
+        })
+      }
+      const observer = new IntersectionObserver((entries) => fadein(entries), { threshold: .25, rootMargin: '0px 0px' })
+			
+			const imgs = articleEl.querySelectorAll('.post-content .image')
+      imgs.forEach((s) => observer.observe(s))
 		},
 
     findCurrentArticle() {

@@ -132,6 +132,16 @@
       }
     }
 
+		// fade in photos
+		.image {
+			opacity: 0;
+			transition: opacity 500ms ease-in;
+
+			&.fadein {
+				opacity: 1;
+			}
+		}
+
 		// override default gallery styling
 		.gallery {
       background-color: transparent;
