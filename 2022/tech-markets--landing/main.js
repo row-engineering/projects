@@ -246,6 +246,7 @@ import ajax from '../../shared/utils/ajax'
       this.articles[this.idx].el = content
 
 			this.addCustomKicker()
+			this.photogByline()
 			this.modifyGalleries()
 			content.classList.add(`palette-${this.articles[this.idx].palette}`)
 
@@ -269,6 +270,16 @@ import ajax from '../../shared/utils/ajax'
       const galleryCaptions = this.articles[this.idx].el.querySelectorAll('.gallery__caption')
       galleryCaptions.forEach(c => c.innerHTML = `<span>${c.innerHTML}</span>`)
     },
+
+		photogByline() {
+			const postHeader = this.articles[this.idx].el.querySelector('.post-header')
+      if (postHeader) {
+        const byline = this.articles[this.idx].el.querySelector('.post-subheader__byline')
+        if (byline) {
+					byline.innerHTML = byline.innerHTML.replace(' and ', '<br>Photography by ')
+        }
+      }
+		},
 
     findCurrentArticle() {
       for (let i = 0, l = this.articles.length; i < l; i++) {

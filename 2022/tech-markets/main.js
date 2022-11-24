@@ -124,6 +124,8 @@ import ajax from '../../shared/utils/ajax'
       this.articles[this.idx].el = content
 			
 			this.addKicker(content)
+			this.photogByline(content)
+			this.modifyGalleries(content)
 			content.classList.add(`palette-${this.articles[this.idx].palette}`)
 
       this.endOfPage.insertAdjacentElement('beforebegin', content)
@@ -244,9 +246,15 @@ import ajax from '../../shared/utils/ajax'
 				const market = markets[idxMatch].market
       	this.addKicker(document, city, market)
 			}
-      this.modifyGalleries()
+			this.photogByline(document)
+      this.modifyGalleries(document)
       // this.addTableOfContents()
     },
+
+		/**
+		 * When we call the following three functions from customMarkup, this.articles hasn't been set yet,
+		 * so we can't rely on this.articles[this.idx].el and need to pass the element instead. 
+		 */
 
     addKicker(articleEl, city = this.articles[this.idx].city, market = this.articles[this.idx].market) {
 			const hed = articleEl.querySelector('h1')
@@ -254,8 +262,18 @@ import ajax from '../../shared/utils/ajax'
 			hed.insertAdjacentHTML('beforebegin', kicker)
     },
 
-    modifyGalleries() {
-      const galleryCaptions = document.querySelectorAll('.gallery__caption')
+		photogByline(articleEl) {
+			const postHeader = articleEl.querySelector('.post-header')
+      if (postHeader) {
+        const byline = articleEl.querySelector('.post-subheader__byline')
+        if (byline) {
+					byline.innerHTML = byline.innerHTML.replace(' and ', '<br>Photography by ')
+        }
+      }
+		},
+
+    modifyGalleries(articleEl) {
+      const galleryCaptions = articleEl.querySelectorAll('.gallery__caption')
       galleryCaptions.forEach(c => c.innerHTML = `<span>${c.innerHTML}</span>`)
     },
 
