@@ -105,14 +105,15 @@ import ajax from '../../shared/utils/ajax'
     },
 
     loadNextArticle() {
-      this.idx = this.articles[this.idx + 1] ? this.idx + 1 : 0
-
-      if (!this.articles[this.idx].loaded) {
-        this.loading = true
+			if (this.idx + 1 < this.articles.length) {
+				this.articles[this.idx].el.classList.add('loading-next')
+				
+				this.idx++
+				this.loading = true
 
         const nextArticlePath = this.articles[this.idx].path
         ajax(nextArticlePath, this.insertContent.bind(this))
-      } else {
+			} else {
         this.allLoaded = true
       }
     },
@@ -128,6 +129,7 @@ import ajax from '../../shared/utils/ajax'
 			this.modifyGalleries(content)
 			content.classList.add(`palette-${this.articles[this.idx].palette}`)
 
+			this.articles[this.idx - 1].el.classList.remove('loading-next')
       this.endOfPage.insertAdjacentElement('beforebegin', content)
 
       LazyLoad.observe(content)

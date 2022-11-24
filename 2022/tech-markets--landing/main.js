@@ -229,6 +229,8 @@ import ajax from '../../shared/utils/ajax'
 
     loadNextArticle() {
 			if (this.idx + 1 < this.articles.length) {
+				this.articles[this.idx].el.classList.add('loading-next')
+				
 				this.idx++
 				this.loading = true
 
@@ -250,6 +252,7 @@ import ajax from '../../shared/utils/ajax'
 			this.modifyGalleries()
 			content.classList.add(`palette-${this.articles[this.idx].palette}`)
 
+			this.articles[this.idx - 1].el.classList.remove('loading-next')
       this.endOfPage.insertAdjacentElement('beforebegin', content)
 
       LazyLoad.observe(content)

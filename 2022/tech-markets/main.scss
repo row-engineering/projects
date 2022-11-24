@@ -56,6 +56,11 @@
 	.post + .post .post-subheader__meta {
 		display: none;
 	}
+
+	// WHILE LAZY-LOADING
+	.post.loading-next {
+		margin-bottom: 100vh;
+	}
 }
 
 /* SINGLE-MARKET ARTICLE STYLES */
