@@ -1,5 +1,6 @@
 import markets from '../tech-markets/data'
 import ajax from '../../shared/utils/ajax'
+import social from '../../shared/social'
 
 (function() {
 
@@ -10,7 +11,8 @@ import ajax from '../../shared/utils/ajax'
 			playback: false
 		},
     articles: [],
-		idx: 0,
+		loadedIdx: 0,		// to track the articles we've lazy-loaded
+		currentIdx: 0,	// to track the article the reader is currently on
     loading: false,
     allLoaded: false,
     main: document.querySelector('main#content'),
@@ -38,29 +40,33 @@ import ajax from '../../shared/utils/ajax'
     },
 
     init(articles) {
-			this.addCustomMarkup()
+			this.addCustomHeader()
       this.initHistory()
       this.saveArticlesData(articles)
+      this.addCustomNav()
       this.addEventListeners()
 			this.loadNextArticle()
 
       document.body.classList.add('tech-markets')
     },
 
-    /*****************
-     * CUSTOM MARKUP *
-     *****************/
+    /**********
+     * HEADER *
+     **********/
 
-    addCustomMarkup() {
+    addCustomHeader() {
 			this.headerMarkup()
-			// this.insertTOC()
-			this.saveSelectors()
 			this.initHeader()
     },
 
 		headerMarkup() {
 			this.insertHeaderSlides()
 			this.insertCustomHed()
+
+			this.headerMedia = document.querySelector('.post-header__image')
+			this.headerImages = this.headerMedia.querySelectorAll('.tech-markets__header-image')
+			this.city = document.querySelector('.post-header__text__title .city span')
+			this.dek = document.querySelector('.post-header__text__dek')
 		},
 
 		insertHeaderSlides() {
@@ -91,13 +97,6 @@ import ajax from '../../shared/utils/ajax'
 					<span class="city"><span></span></span>
 				`
 			}
-		},
-
-		saveSelectors() {
-			this.headerMedia = document.querySelector('.post-header__image')
-			this.headerImages = this.headerMedia.querySelectorAll('.tech-markets__header-image')
-			this.city = document.querySelector('.post-header__text__title .city span')
-			this.dek = document.querySelector('.post-header__text__dek')
 		},
 
 		initHeader() {
@@ -148,42 +147,92 @@ import ajax from '../../shared/utils/ajax'
 			}
 		},
 
-		 insertTOC() {
-      const siteMenu = document.getElementById('hamburger-menu')
-      if (siteMenu) {
-        let articleLinks = ''
-        this.articles.forEach(a => {
-          const selectedClass = a.path === location.pathname ? 'selected' : ''
-          articleLinks += `<li class="tech-markets__toc-item ${selectedClass}"><a href="${a.path}">${a.hed}</a></li>`
-        })
+    /**************
+     * NAVIGATION *
+     **************/
 
-        const nav = `
-          <div class="tech-markets__nav">
-            <div class="tech-markets__nav-header">
-              <div class="tech-markets__nav-header__wrapper">
-                <button class="tech-markets__nav-toggle meta" aria-label="Toggle Table of Contents">
-                  How to Buy
-                  <svg><use xlink:href='#chevron'></use></svg>
-                </button>
-                <button class="tech-markets__nav-close" aria-label="Close Table of Contents">
-                  <svg><use xlink:href="#X"></use></svg>
-                </button>
-              </div>
-            </div>
-            <div class="tech-markets__nav-menu">
-              <div class="tech-markets__toc">
-                <ul>
-                  ${articleLinks}
-                </ul>
-              </div>
-            </div>
-          </div>
-        `
-        siteMenu.insertAdjacentHTML('afterend', nav)
+		addCustomNav() {
+			const siteMenu = document.getElementById('hamburger-menu')
+			if (siteMenu) {
+      	const nav = `
+					<div class="tech-markets__nav">
+						<div class="tech-markets__nav-header">
+							<div class="tech-markets__nav-header__wrapper">
+								<button class="tech-markets__nav-toggle meta" aria-label="Toggle Table of Contents">
+									<span class="market">${this.getTOCHeader(this.articles[this.currentIdx])}</span>
+									<svg><use xlink:href='#chevron'></use></svg>
+								</button>
+								<div class="tech-markets__nav-social">
+									<span class="meta">Share this story:</span>
+									<div>
+										${this.getShareTools()}
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="tech-markets__nav-menu">
+							<div class="tech-markets__toc">
+								<ul>
+								${this.getNavigation()}
+								</ul>
+							</div>
+						</div>
+					</div>
+				`
+				siteMenu.insertAdjacentHTML('afterend', nav)
 
-        this.tocItems = document.querySelectorAll('.tech-markets__toc li')
-      }
+				if (window.Sharing) {
+					Sharing.customize()
+				} else {
+					window.addEventListener('sharingReady', () => Sharing.customize())
+				}
+
+				this.tocHeading = document.querySelector('.tech-markets__nav .market')
+				this.tocItems = document.querySelectorAll('.tech-markets__toc li')
+				this.shareBtnsContainer = document.querySelector('.tech-markets__nav-social div')
+			}
+		},
+
+		getTOCHeader(article) {
+			let header
+			if (article.city && article.country) {
+				const loc = article.city !== article.country ? `${article.city}, ${article.country}` : article.city
+				header = `<strong>${loc}</strong>: ${article.market}`
+			} else {
+				header = `<strong>${article.hed}</strong>`
+			}
+			return header
+		},
+
+    getNavigation() {
+			let articleLinks = ''
+			this.articles.forEach(a => {
+				const text = this.getTOCHeader(a)
+				const selectedClass = a.path.indexOf(location.pathname) > -1 ? 'selected' : ''
+				articleLinks += `<li class="tech-markets__toc-item ${selectedClass}"><a class="market" href="${a.path}">${text}</a></li>`
+			})
+			return articleLinks
     },
+
+		getShareTools() {
+      const link = location.href + '?utm-source=sharing'
+      const linkEncoded = encodeURIComponent(link)
+
+      let socialLinks = ''
+      social.forEach(platform => {
+        let link = platform.link
+        link = link.replace(/_LINK_/g, link)
+        link = link.replace(/_ENCODEDLINK_/g, linkEncoded)
+        link = link.replace(/_HEAD_/g, this.articles[this.currentIdx].hed)
+
+        socialLinks += `
+					<a href="${link}" title="Share on ${platform.medium}" data-platform="${platform.medium}" target="_blank" rel="noopener noreferrer" class="share-btns__btn share-icon share-icon--${platform.medium}">
+						<svg><use xlink:href="#${platform.medium}"></use></svg>
+					</a>
+        `
+      })
+			return socialLinks
+		},
 
     /****************
      * LAZY-LOADING *
@@ -200,6 +249,7 @@ import ajax from '../../shared/utils/ajax'
 						id: article.id,
 						hed: article.title,
 						city: market.city,
+						country: market.country,
 						market: market.market,
 						palette: market.palette,
 						loaded: false,
@@ -211,8 +261,9 @@ import ajax from '../../shared/utils/ajax'
 			this.articles.unshift({
 				path: location.pathname,
 				id: _row.id,
-				hed: 'Tech Markets',
+				hed: 'Introduction',
 				city: false,
+				country: false,
 				market: false,
 				palette: '20',
 				loaded: true,
@@ -228,13 +279,14 @@ import ajax from '../../shared/utils/ajax'
     },
 
     loadNextArticle() {
-			if (this.idx + 1 < this.articles.length) {
-				this.articles[this.idx].el.classList.add('loading-next')
-				
-				this.idx++
+			if (this.loadedIdx + 1 < this.articles.length) {
+				this.articles[this.loadedIdx].el.classList.add('loading-next')
+
+				this.currentIdx++
+				this.loadedIdx++
 				this.loading = true
 
-        const nextArticlePath = this.articles[this.idx].path
+        const nextArticlePath = this.articles[this.loadedIdx].path
         ajax(nextArticlePath, this.insertContent.bind(this))
 			} else {
         this.allLoaded = true
@@ -245,16 +297,16 @@ import ajax from '../../shared/utils/ajax'
       const div = document.createElement('div')
       div.innerHTML = response
       const content = div.querySelector('article.post')
-      this.articles[this.idx].el = content
+      this.articles[this.loadedIdx].el = content
 
 			this.addCustomKicker()
 			this.photogByline()
 			this.modifyGalleryCaptions()
-			content.classList.add(`palette-${this.articles[this.idx].palette}`)
-			
-			this.articles[this.idx - 1].el.classList.remove('loading-next')
+			content.classList.add(`palette-${this.articles[this.loadedIdx].palette}`)
+
+			this.articles[this.loadedIdx - 1].el.classList.remove('loading-next')
       this.endOfPage.insertAdjacentElement('beforebegin', content)
-			
+
 			this.fadeInImages(content)
       LazyLoad.observe(content)
       Sharing.customize(content)
@@ -263,17 +315,17 @@ import ajax from '../../shared/utils/ajax'
     },
 
 		addCustomKicker() {
-			const city = this.articles[this.idx].city
-			const market = this.articles[this.idx].market
+			const city = this.articles[this.loadedIdx].city
+			const market = this.articles[this.loadedIdx].market
 			const kicker = `<h5 class="post-header__text__market">${city}: ${market}</h5>`
-			const hed = this.articles[this.idx].el.querySelector('h1')
+			const hed = this.articles[this.loadedIdx].el.querySelector('h1')
 			hed.insertAdjacentHTML('beforebegin', kicker)
 		},
 
 		photogByline() {
-			const postHeader = this.articles[this.idx].el.querySelector('.post-header')
+			const postHeader = this.articles[this.loadedIdx].el.querySelector('.post-header')
       if (postHeader) {
-        const byline = this.articles[this.idx].el.querySelector('.post-subheader__byline')
+        const byline = this.articles[this.loadedIdx].el.querySelector('.post-subheader__byline')
         if (byline) {
 					byline.innerHTML = byline.innerHTML.replace(' and ', '<br>Photography by ')
         }
@@ -281,7 +333,7 @@ import ajax from '../../shared/utils/ajax'
 		},
 
 		modifyGalleryCaptions() {
-      const galleryCaptions = this.articles[this.idx].el.querySelectorAll('.gallery__caption')
+      const galleryCaptions = this.articles[this.loadedIdx].el.querySelectorAll('.gallery__caption')
       galleryCaptions.forEach(c => c.innerHTML = `<span>${c.innerHTML}</span>`)
     },
 
@@ -298,7 +350,7 @@ import ajax from '../../shared/utils/ajax'
         })
       }
       const observer = new IntersectionObserver((entries) => fadein(entries), { threshold: .25, rootMargin: '0px 0px' })
-			
+
 			const imgs = articleEl.querySelectorAll('.post-content .image')
       imgs.forEach((s) => observer.observe(s))
 		},
@@ -309,9 +361,10 @@ import ajax from '../../shared/utils/ajax'
         if (article.el && this.articles[i].path !== location.pathname) {
           const rect = article.el.getBoundingClientRect()
           if (rect.top <= innerHeight * .33 && rect.bottom > innerHeight * .33) {
+						this.currentIdx = i
             this.updateCurrentArticle(article)
             this.manageReadingState(article)
-            // this.updateTOC()
+						this.updateNav()
             break
           }
         }
@@ -337,7 +390,7 @@ import ajax from '../../shared/utils/ajax'
 			gtag('event', `Dynamic PV - ${r.isMobile() ? 'Mobile' : 'Desktop'}`, {
 				'event_category': 'DPV - Tech Markets',
 				'event_label': location.pathname,
-				'value': this.idx + 1
+				'value': this.currentIdx + 1
 			})
 
 			// if we're still on the same article after 10 sec, not speed-scrolling, send a 'quality pageview'
@@ -347,7 +400,7 @@ import ajax from '../../shared/utils/ajax'
 					gtag('event', `Engaged PV - ${r.isMobile() ? 'Mobile' : 'Desktop'}`, {
 						'event_category': 'DPV - Tech Markets',
 						'event_label': location.pathname,
-						'value': this.idx + 1
+						'value': this.currentIdx + 1
 					})
 				}
 			}, 10000)
@@ -374,7 +427,7 @@ import ajax from '../../shared/utils/ajax'
           }, 52)
         }, 26)
         this.manageReadingState(article)
-        this.updateTOC()
+        this.updateNav()
       } else {
         this.navigating = false
       }
@@ -400,17 +453,19 @@ import ajax from '../../shared/utils/ajax'
       const articleBod = article.el.querySelector('.post-content')
       ReadingState.setCurrentContentEl(articleBod)
 
+			document.documentElement.className = `palette-${article.palette}`
       article.el.classList.add('post--active')
     },
 
-    updateTOC() {
+    updateNav() {
+      this.tocHeading.innerHTML = this.getTOCHeader(this.articles[this.currentIdx])
       this.tocItems.forEach(item => {
         const link = item.querySelector('a')
-        if (item.classList.contains('selected')) {
-          item.classList.add('visited')
-        }
         link.href.indexOf(location.pathname) > -1 ? item.classList.add('selected') : item.classList.remove('selected')
       })
+
+			this.shareBtnsContainer.innerHTML = this.getShareTools()
+			Sharing.customize()
     },
 
     /*******************
@@ -430,20 +485,20 @@ import ajax from '../../shared/utils/ajax'
 
       window.addEventListener('popstate', (e) => this.manageHistory(e))
 
-      // const navToggle = document.querySelector('.tech-markets__nav-toggle')
-      // if (navToggle) {
-      //   navToggle.addEventListener('click', () => document.body.classList.toggle('tech-markets-nav-open'))
-      // }
+      const navToggle = document.querySelector('.tech-markets__nav-toggle')
+      if (navToggle) {
+        navToggle.addEventListener('click', () => document.body.classList.toggle('tech-markets--nav-open'))
+      }
 
-      // const navClose = document.querySelector('.tech-markets__nav-close')
-      // if (navClose) {
-      //   navClose.addEventListener('click', () => document.body.classList.remove('tech-markets-nav-open'))
-      // }
+      const navClose = document.querySelector('.tech-markets__nav-close')
+      if (navClose) {
+        navClose.addEventListener('click', () => document.body.classList.remove('tech-markets--nav-open'))
+      }
 
-      // const navBG = document.querySelector('.nav__background')
-      // if (navBG) {
-      //   navBG.addEventListener('click', () => document.body.classList.remove('tech-markets-nav-open'))
-      // }
+      const navBG = document.querySelector('.nav__background')
+      if (navBG) {
+        navBG.addEventListener('click', () => document.body.classList.remove('tech-markets--nav-open'))
+      }
     }
   }
 

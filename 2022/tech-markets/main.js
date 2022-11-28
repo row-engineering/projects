@@ -1,11 +1,13 @@
 import markets from './data'
 import ajax from '../../shared/utils/ajax'
+import social from '../../shared/social'
 
 (function() {
 
   const TechMarkets = {
     articles: [],
-		idx: -1,
+		loadedIdx: -1,	// to track the articles we've lazy-loaded
+		currentIdx: -1,	// to track the article the reader is currently on
     loading: false,
     allLoaded: false,
     main: document.querySelector('main#content'),
@@ -50,7 +52,7 @@ import ajax from '../../shared/utils/ajax'
       this.saveArticlesData(articles)
       this.setInitialIdx()
       this.setInitialArticleData()
-      this.reorderArticles()
+      this.addCustomNav()
     },
 
     saveArticlesData(articles) {
@@ -64,6 +66,7 @@ import ajax from '../../shared/utils/ajax'
 						id: article.id,
 						hed: article.title,
 						city: market.city,
+						country: market.country,
 						market: market.market,
 						palette: market.palette,
 						loaded: false,
@@ -76,26 +79,21 @@ import ajax from '../../shared/utils/ajax'
     setInitialIdx() {
       for (let i = 0, l = this.articles.length; i < l; i++) {
         if (this.articles[i].path === location.pathname) {
-          this.idx = i
+          this.loadedIdx = i
+          this.currentIdx = i
           break
         }
       }
 
-      if (this.idx < 0) {
+      if (this.currentIdx < 0) {
         throw 'Could not find current article within collection'
       }
     },
 
     setInitialArticleData() {
-      this.articles[this.idx].loaded = true
-      this.articles[this.idx].el = document.getElementById(`post-${this.articles[this.idx].id}`)
-      this.articles[this.idx].el.classList.add('post--active')
-    },
-
-    reorderArticles() {
-			// keep the original order, but move the current one to the front
-      this.articles = this.articles.slice(this.idx).concat(this.articles.slice(0, this.idx))
-      this.idx = 0
+      this.articles[this.currentIdx].loaded = true
+      this.articles[this.currentIdx].el = document.getElementById(`post-${this.articles[this.currentIdx].id}`)
+      this.articles[this.currentIdx].el.classList.add('post--active')
     },
 
     onScroll() {
@@ -106,13 +104,15 @@ import ajax from '../../shared/utils/ajax'
     },
 
     loadNextArticle() {
-			if (this.idx + 1 < this.articles.length) {
-				this.articles[this.idx].el.classList.add('loading-next')
+			const nextIdx = this.articles[this.currentIdx + 1] ? this.currentIdx + 1 : 0
+			if (!this.articles[nextIdx].loaded) {
+				this.articles[this.currentIdx].el.classList.add('loading-next')
 
-				this.idx++
+				this.currentIdx = nextIdx
+				this.loadedIdx = nextIdx
 				this.loading = true
 
-        const nextArticlePath = this.articles[this.idx].path
+        const nextArticlePath = this.articles[this.currentIdx].path
         ajax(nextArticlePath, this.insertContent.bind(this))
 			} else {
         this.allLoaded = true
@@ -123,14 +123,15 @@ import ajax from '../../shared/utils/ajax'
       const div = document.createElement('div')
       div.innerHTML = response
       const content = div.querySelector('article.post')
-      this.articles[this.idx].el = content
+      this.articles[this.loadedIdx].el = content
 
 			this.addKicker(content)
 			this.photogByline(content)
 			this.modifyGalleryCaptions(content)
-			content.classList.add(`palette-${this.articles[this.idx].palette}`)
+			content.classList.add(`palette-${this.articles[this.loadedIdx].palette}`)
 
-			this.articles[this.idx - 1].el.classList.remove('loading-next')
+			const prevIdx = this.loadedIdx > 0 ? this.loadedIdx - 1 : this.articles.length - 1
+			this.articles[prevIdx].el.classList.remove('loading-next')
       this.endOfPage.insertAdjacentElement('beforebegin', content)
 
 			this.fadeInImages(content)
@@ -146,9 +147,10 @@ import ajax from '../../shared/utils/ajax'
         if (article.el && this.articles[i].path !== location.pathname) {
           const rect = article.el.getBoundingClientRect()
           if (rect.top <= innerHeight * .33 && rect.bottom > innerHeight * .33) {
+						this.currentIdx = i
             this.updateCurrentArticle(article)
             this.manageReadingState(article)
-            // this.updateTOC()
+            this.updateNav()
             break
           }
         }
@@ -175,7 +177,7 @@ import ajax from '../../shared/utils/ajax'
       gtag('event', `Dynamic PV - ${r.isMobile() ? 'Mobile' : 'Desktop'}`, {
         'event_category': 'Tech Markets',
         'event_label': location.pathname,
-        'value': this.idx + 1
+        'value': this.currentIdx + 1
       })
     },
 
@@ -200,7 +202,7 @@ import ajax from '../../shared/utils/ajax'
           }, 52)
         }, 26)
         this.manageReadingState(article)
-        this.updateTOC()
+        this.updateNav()
       } else {
         this.navigating = false
       }
@@ -226,17 +228,19 @@ import ajax from '../../shared/utils/ajax'
       const articleBod = article.el.querySelector('.post-content')
       ReadingState.setCurrentContentEl(articleBod)
 
+			document.documentElement.className = `palette-${article.palette}`
       article.el.classList.add('post--active')
     },
 
-    updateTOC() {
+    updateNav() {
+			this.tocHeading.innerHTML = this.getTOCHeader(this.articles[this.currentIdx])
       this.tocItems.forEach(item => {
         const link = item.querySelector('a')
-        if (item.classList.contains('selected')) {
-          item.classList.add('visited')
-        }
         link.href.indexOf(location.pathname) > -1 ? item.classList.add('selected') : item.classList.remove('selected')
       })
+
+			this.shareBtnsContainer.innerHTML = this.getShareTools()
+			Sharing.customize()
     },
 
     /*****************
@@ -252,15 +256,14 @@ import ajax from '../../shared/utils/ajax'
 			}
 			this.photogByline(document)
       this.modifyGalleryCaptions(document)
-      // this.addTableOfContents()
     },
 
 		/**
 		 * When we call the following three functions from customMarkup, this.articles hasn't been set yet,
-		 * so we can't rely on this.articles[this.idx].el and need to pass the element instead.
+		 * so we can't rely on this.articles[this.loadedIdx].el and need to pass the element instead.
 		 */
 
-    addKicker(articleEl, city = this.articles[this.idx].city, market = this.articles[this.idx].market) {
+    addKicker(articleEl, city = this.articles[this.loadedIdx].city, market = this.articles[this.loadedIdx].market) {
 			const hed = articleEl.querySelector('h1')
 			const kicker = `<h5 class="post-header__text__market">${city}: ${market}</h5>`
 			hed.insertAdjacentHTML('beforebegin', kicker)
@@ -281,42 +284,82 @@ import ajax from '../../shared/utils/ajax'
       galleryCaptions.forEach(c => c.innerHTML = `<span>${c.innerHTML}</span>`)
     },
 
-    addTableOfContents() {
-      const siteMenu = document.getElementById('hamburger-menu')
-      if (siteMenu) {
-        let articleLinks = ''
-        this.articles.forEach(a => {
-          const selectedClass = a.path === location.pathname ? 'selected' : ''
-          articleLinks += `<li class="tech-markets__toc-item ${selectedClass}"><a href="${a.path}">${a.hed}</a></li>`
-        })
+    addCustomNav() {
+			const siteMenu = document.getElementById('hamburger-menu')
+			if (siteMenu) {
+      	const nav = `
+					<div class="tech-markets__nav">
+						<div class="tech-markets__nav-header">
+							<div class="tech-markets__nav-header__wrapper">
+								<button class="tech-markets__nav-toggle meta" aria-label="Toggle Table of Contents">
+									<span class="market">${this.getTOCHeader(this.articles[this.currentIdx])}</span>
+									<svg><use xlink:href='#chevron'></use></svg>
+								</button>
+								<div class="tech-markets__nav-social">
+									<span class="meta">Share this story:</span>
+									<div>
+										${this.getShareTools()}
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="tech-markets__nav-menu">
+							<div class="tech-markets__toc">
+								<ul>
+								${this.getNavigation()}
+								</ul>
+							</div>
+						</div>
+					</div>
+				`
+				siteMenu.insertAdjacentHTML('afterend', nav)
 
-        const nav = `
-          <div class="tech-markets__nav">
-            <div class="tech-markets__nav-header">
-              <div class="tech-markets__nav-header__wrapper">
-                <button class="tech-markets__nav-toggle meta" aria-label="Toggle Table of Contents">
-                  Tech Markets
-                  <svg><use xlink:href='#chevron'></use></svg>
-                </button>
-                <button class="tech-markets__nav-close" aria-label="Close Table of Contents">
-                  <svg><use xlink:href="#X"></use></svg>
-                </button>
-              </div>
-            </div>
-            <div class="tech-markets__nav-menu">
-              <div class="tech-markets__toc">
-                <ul>
-                  ${articleLinks}
-                </ul>
-              </div>
-            </div>
-          </div>
-        `
-        siteMenu.insertAdjacentHTML('afterend', nav)
+				if (window.Sharing) {
+					Sharing.customize()
+				} else {
+					window.addEventListener('sharingReady', () => Sharing.customize())
+				}
 
-        this.tocItems = document.querySelectorAll('.tech-markets__toc li')
-      }
+				this.tocHeading = document.querySelector('.tech-markets__nav .market')
+				this.tocItems = document.querySelectorAll('.tech-markets__toc li')
+				this.shareBtnsContainer = document.querySelector('.tech-markets__nav-social div')
+			}
+		},
+
+		getTOCHeader(article) {
+			const loc = article.city !== article.country ? `${article.city}, ${article.country}` : article.city
+			return `<strong>${loc}</strong>: ${article.market}`
+		},
+
+    getNavigation() {
+			let articleLinks = ''
+			this.articles.forEach(a => {
+				const text = this.getTOCHeader(a)
+				const selectedClass = a.path.indexOf(location.pathname) > -1 ? 'selected' : ''
+				articleLinks += `<li class="tech-markets__toc-item ${selectedClass}"><a class="market" href="${a.path}">${text}</a></li>`
+			})
+			return articleLinks
     },
+
+		getShareTools() {
+      const link = location.href + '?utm-source=sharing'
+      const linkEncoded = encodeURIComponent(link)
+
+      let socialLinks = ''
+      social.forEach(platform => {
+        let link = platform.link
+        link = link.replace(/_LINK_/g, link)
+        link = link.replace(/_ENCODEDLINK_/g, linkEncoded)
+        link = link.replace(/_HEAD_/g, this.articles[this.currentIdx].hed)
+
+        socialLinks += `
+					<a href="${link}" title="Share on ${platform.medium}" data-platform="${platform.medium}" target="_blank" rel="noopener noreferrer" class="share-btns__btn share-icon share-icon--${platform.medium}">
+						<svg><use xlink:href="#${platform.medium}"></use></svg>
+					</a>
+        `
+      })
+			return socialLinks
+		},
 
     /*******************
      * EVENT LISTENERS *
@@ -330,17 +373,17 @@ import ajax from '../../shared/utils/ajax'
 
       const navToggle = document.querySelector('.tech-markets__nav-toggle')
       if (navToggle) {
-        navToggle.addEventListener('click', () => document.body.classList.toggle('tech-markets-nav-open'))
+        navToggle.addEventListener('click', () => document.body.classList.toggle('tech-markets--nav-open'))
       }
 
       const navClose = document.querySelector('.tech-markets__nav-close')
       if (navClose) {
-        navClose.addEventListener('click', () => document.body.classList.remove('tech-markets-nav-open'))
+        navClose.addEventListener('click', () => document.body.classList.remove('tech-markets--nav-open'))
       }
 
       const navBG = document.querySelector('.nav__background')
       if (navBG) {
-        navBG.addEventListener('click', () => document.body.classList.remove('tech-markets-nav-open'))
+        navBG.addEventListener('click', () => document.body.classList.remove('tech-markets--nav-open'))
       }
     },
 
