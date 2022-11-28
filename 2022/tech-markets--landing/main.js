@@ -74,12 +74,14 @@ import social from '../../shared/social'
 			const headerMediaContainer = document.querySelector('.post-header__image .image__wrapper')
 			if (headerMediaContainer) {
 				const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
-				const imagesPath = `${base}/wp-content/uploads/2022/11`
 
 				let imagesHTML = ''
 				markets.forEach(m => {
-					const src = `${imagesPath}/${m.image}-768x432.jpg`
-					const srcset = `${imagesPath}/${m.image}-768x432.jpg 768w, ${imagesPath}/${m.image}-1600x900.jpg 1600w, ${imagesPath}/${m.image}-2800x1575.jpg 2800w`
+					const parts = m.image.split('.')
+					const path = base + '/' + parts.slice(0, -1).join('.')
+					const ext = parts[parts.length - 1]
+					const src = `${path}-768x432.${ext}`
+					const srcset = `${path}-768x432.${ext} 768w, ${path}-1600x900.${ext} 1600w, ${path}-2800x1575.${ext} 2800w`
 					imagesHTML += `
 						<img class="tech-markets__header-image hidden" src="${src}" srcset="${srcset}" sizes="100vw" alt="Photo of ${m.market} in ${m.city}">
 					`
