@@ -83,7 +83,7 @@ import social from '../../shared/social'
 					const src = `${path}-768x432.${ext}`
 					const srcset = `${path}-768x432.${ext} 768w, ${path}-1600x900.${ext} 1600w, ${path}-2800x1575.${ext} 2800w`
 					imagesHTML += `
-						<img class="tech-markets__header-image hidden" src="${src}" srcset="${srcset}" sizes="100vw" alt="Photo of ${m.market} in ${m.city}">
+						<img class="tech-markets__header-image hidden" data-src="${src}" data-srcset="${srcset}" sizes="100vw" alt="Photo of ${m.market} in ${m.city}">
 					`
 				})
 
@@ -110,8 +110,7 @@ import social from '../../shared/social'
 				const headerText = document.querySelector('.post-header__text')
 				headerText.classList.add('unhide')
 
-				this.headerImages[0].classList.remove('hidden')
-
+				this.showHeaderImg()
 				this.startHeaderSlideshow()
 			}
 		},
@@ -129,9 +128,20 @@ import social from '../../shared/social'
 			if (this.header.playback) {
 				this.headerImages[this.header.frameIdx].classList.add('hidden')
 				this.header.frameIdx = this.header.frameIdx === this.totalMarkets - 1 ? 0 : this.header.frameIdx + 1
-				this.headerImages[this.header.frameIdx].classList.remove('hidden')
+				this.showHeaderImg()
 				this.updateHeaderText()
 			}
+		},
+
+		showHeaderImg() {
+			const img = this.headerImages[this.header.frameIdx]
+			if (!img.src) {
+				img.src = img.dataset.src
+				img.srcset = img.dataset.srcset
+				img.removeAttribute('data-src')
+				img.removeAttribute('data-srcset')
+			}
+			img.classList.remove('hidden')
 		},
 
 		updateHeaderText() {
@@ -390,7 +400,7 @@ import social from '../../shared/social'
 				page_path: location.pathname,
 			})
 			gtag('event', `Dynamic PV - ${r.isMobile() ? 'Mobile' : 'Desktop'}`, {
-				'event_category': 'DPV - Tech Markets',
+				'event_category': 'Infinite Scroll - Tech Markets',
 				'event_label': location.pathname,
 				'value': this.currentIdx + 1
 			})
@@ -400,7 +410,7 @@ import social from '../../shared/social'
 			setTimeout(() => {
 				if (prevArticle === document.title) {
 					gtag('event', `Engaged PV - ${r.isMobile() ? 'Mobile' : 'Desktop'}`, {
-						'event_category': 'DPV - Tech Markets',
+						'event_category': 'Infinite Scroll - Tech Markets',
 						'event_label': location.pathname,
 						'value': this.currentIdx + 1
 					})
