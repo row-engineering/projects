@@ -158,7 +158,7 @@ import social from '../../shared/social'
 					<div class="tech-markets__nav">
 						<div class="tech-markets__nav-header">
 							<div class="tech-markets__nav-header__wrapper">
-								<button class="tech-markets__nav-toggle meta" aria-label="Toggle Table of Contents">
+								<button class="tech-markets__nav-toggle" aria-label="Toggle Table of Contents">
 									<span class="market">${this.getTOCHeader(this.articles[this.currentIdx])}</span>
 									<svg><use xlink:href='#chevron'></use></svg>
 								</button>
