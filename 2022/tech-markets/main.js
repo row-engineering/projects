@@ -306,7 +306,8 @@ import social from '../../shared/social'
 						<div class="tech-markets__nav-menu">
 							<div class="tech-markets__toc">
 								<ul>
-								${this.getNavigation()}
+									<li class="tech-markets__toc-item"><a class="market" href="/2022/tech-markets"><strong>Introduction</strong></a></li>
+									${this.getNavigation()}
 								</ul>
 							</div>
 						</div>
