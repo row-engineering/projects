@@ -4,7 +4,7 @@ var ಠ_ಠ = {
 
 	init: function() {
 		var msg = (window.localStorage.getItem('row-extension-local')) ? ' (Debug)' : '';
-		console.log("Editor Tools v0.0.1" + msg);
+		console.log('Editor Tools v0.0.1' + msg);
 		if (window.location.pathname.indexOf('/wp-admin/') === 0) {
 			return;
 		}
@@ -13,7 +13,7 @@ var ಠ_ಠ = {
 
 	insertButton: function() {
 		var div = document.createElement( 'div' )
-		div.id = "extension-row"
+		div.id = 'extension-row'
 		div.innerHTML = [
 			'<div id="extension-row-menu">',
 				'<span>&Rightarrow;</span>',
@@ -121,20 +121,20 @@ var ಠ_ಠ = {
 				socialDesc  = socialDescEl.getAttribute('content');
 			}
 
-			if (seoTitle == hed) {
+			if (seoTitle === hed) {
 				seoLabel.push('SEO Title matches Display Headline');
 				okSeo = false;
 			}
-			if (seoDesc == dek) {
+			if (seoDesc === dek) {
 				seoLabel.push('Description matches Dek');
 				v = false;
 			}
 
-			if (socialTitle == hed) {
+			if (socialTitle === hed) {
 				socialLabel.push('OG Title matches Display Headline');
 				okSocial = false;
 			}
-			if (socialDesc == dek) {
+			if (socialDesc === dek) {
 				socialLabel.push('OG Description matches Dek');
 				okSocial = false;
 			}
