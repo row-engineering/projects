@@ -16,7 +16,7 @@ import shuffle from '../../shared/utils/shuffle'
         desc: '',
         credits: ''
       }
-      this.playlist = window.config && config.playlist ? config.playlist : '2022'
+      this.playlist = window.config && config.playlist ? config.playlist : 'favoritesof2022'
       this.path = '/wp-content/projects/pages/player/'
       this.selectedMedia = 'gif'
       this.tracklistHidden = false
@@ -24,6 +24,22 @@ import shuffle from '../../shared/utils/shuffle'
       this.trackNumber = 0
       this.mediaInfo = { title: '', artist: '', artwork: this.getMediaSessionArtwork() }
       this.gif = ''
+      this.gifDefaults = [
+        { 'file': 'stream.gif', 'label': '', 'link': '' },
+        { 'file': 'road.gif', 'label': '', 'link': '' },
+        { 'file': 'drive-glare.gif', 'label': '', 'link': '' },
+        { 'file': 'drive-night.gif', 'label': '', 'link': '' },
+        { 'file': 'pixel-castle.gif', 'label': '', 'link': '' },
+        { 'file': 'newwave-god.gif', 'label': '', 'link': '' },
+        { 'file': 'newwave-mountains-2.gif', 'label': '', 'link': '' },
+        { 'file': 'newwave-mountains.gif', 'label': '', 'link': '' },
+        { 'file': 'china-1.gif', 'label': '', 'link': '' },
+        { 'file': 'city.gif', 'label': '', 'link': '' },
+        { 'file': 'flower-rain-portrait.gif', 'label': '', 'link': '' },
+        { 'file': 'neon-port.gif', 'label': '', 'link': '' },
+        { 'file': 'umbrella.gif', 'label': '', 'link': '' },
+        { 'file': 'windmill.gif', 'label': '', 'link': '' }
+      ]
       this.tracks = []
 
       this.loadPlaylist()
@@ -437,6 +453,10 @@ import shuffle from '../../shared/utils/shuffle'
 
     setBackground(staticTransition = true, shuffleGifs = true) {
       const track = this.tracks[this.trackNumber]
+
+      if (track.gifs.length === 0) {
+        track.gifs = this.gifDefaults
+      }
 
       if (shuffleGifs) {
         track.gifs = shuffle(track.gifs)
