@@ -6,6 +6,29 @@
 	--body: #{$basalt};
 	--black: white;
 
+	#confetti {
+		position: absolute;
+		width: 100vw;
+		height: 100vh;
+		top: 0;
+		left: 0;
+		z-index: -1;
+
+		&::after {
+			content: "";
+			display: block;
+			position: absolute;
+			width: 100vw;
+			max-width: 100vw;
+			height: 800px;
+			top: 50vh;
+			left: 50%;
+			transform: translateX(-50%);
+			background-image: linear-gradient(0deg,rgba(255,255,255,0),var(--body),rgba(255,255,255,0));
+			z-index: 10;
+		}
+	}
+
 	.page-heading {
 		max-width: 800px;
 
@@ -32,7 +55,7 @@
 			text-align: center;
 		}
 
-		h3 {
+		h2 {
 			padding-bottom: 20px;
 			font-size: 2.6rem;
 			font-family: $monospace;
@@ -79,7 +102,7 @@
 					color: var(--white);
 				}
 
-				h5 {
+				h3 {
 					margin: 0;
 					margin-bottom: 15px;
 					font-size: 2.2rem;
@@ -127,13 +150,13 @@
 				font-size: 2.8rem;
 				padding-bottom: 25px;
 			}
-			
+
 			ul {
 				li {
 					align-items: baseline;
 					flex-direction: row;
 
-					h5 {
+					h3 {
 						min-width: 230px;
 						max-width: 230px;
 						font-size: 2rem;
