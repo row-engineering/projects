@@ -26,19 +26,38 @@ import shuffle from '../../shared/utils/shuffle'
       this.gif = ''
       this.gifDefaults = [
         { 'file': 'stream.gif', 'label': '', 'link': '' },
-        { 'file': 'road.gif', 'label': '', 'link': '' },
+        { 'file': 'road.gif', 'label': 'dualvoidanima', 'link': 'https://giphy.com/dualvoidanima/' },
         { 'file': 'drive-glare.gif', 'label': '', 'link': '' },
         { 'file': 'drive-night.gif', 'label': '', 'link': '' },
         { 'file': 'pixel-castle.gif', 'label': '', 'link': '' },
         { 'file': 'newwave-god.gif', 'label': '', 'link': '' },
-        { 'file': 'newwave-mountains-2.gif', 'label': '', 'link': '' },
-        { 'file': 'newwave-mountains.gif', 'label': '', 'link': '' },
+        { 'file': 'newwave-mountains.gif', 'label': 'dualvoidanima', 'link': 'https://giphy.com/dualvoidanima/' },
+        { 'file': 'newwave-mountains-2.gif', 'label': 'dualvoidanima', 'link': 'https://giphy.com/dualvoidanima/' },
         { 'file': 'china-1.gif', 'label': '', 'link': '' },
+        { 'file': 'city-curl.gif', 'label': '', 'link': '' },
+        { 'file': 'earthj.gif', 'label': '', 'link': '' },
+        { 'file': 'sky.gif', 'label': '', 'link': '' },
+        { 'file': 'pixelart-waterfall.gif', 'label': '', 'link': '' },
+        { 'file': 'everyday-japan-1.gif', 'label': '', 'link': '' },
+        { 'file': 'everyday-japan.gif', 'label': '', 'link': '' },
+        { 'file': 'newwave-drive.gif', 'label': '', 'link': '' },
         { 'file': 'city.gif', 'label': '', 'link': '' },
+        { 'file': 'colors.gif', 'label': '', 'link': '' },
+        { 'file': 'drive-3.gif', 'label': '', 'link': '' },
+        { 'file': 'drive.gif', 'label': '', 'link': '' },
         { 'file': 'flower-rain-portrait.gif', 'label': '', 'link': '' },
         { 'file': 'neon-port.gif', 'label': '', 'link': '' },
         { 'file': 'umbrella.gif', 'label': '', 'link': '' },
-        { 'file': 'windmill.gif', 'label': '', 'link': '' }
+        { 'file': 'windmill.gif', 'label': '', 'link': '' },
+        { 'file': 'dream-surreal.gif', 'label': 'Shira Inbar', 'link': 'https://shira-inbar.com/' },
+        { 'file': 'delhi-rickshaw-tuk-tuk.gif', 'label': 'Xinanimodelacra', 'link': 'https://www.instagram.com/xinanimodelacra/' },
+        { 'file': 'loop-njorg-light-reverse.gif', 'label': '@njorg', 'link': 'https://islandinthesetosea.tumblr.com/' },
+        { 'file': 'air-traffic-global.gif', 'label': '', 'link': 'https://www.reddit.com/r/gifs/comments/6c70rc/global_air_traffic/' },
+        { 'file': 'bypriyashah-bollywood-shaandaar.gif', 'label': '@bypriyashah', 'link': 'https://giphy.com/bypriyashah' },
+        { 'file': 'kpop-k-pop-k-pop.gif', 'label': '', 'link': '' },
+        { 'file': 'retro-cars-neon.gif', 'label': '', 'link': 'https://www.reddit.com/r/perfectloops/comments/9hroz5/a_vaporwave_a_e_s_t_h_e_t_h_i_c/' },
+        { 'file': 'road-tokyo.gif', 'label': '', 'link': ''
+        }
       ]
       this.tracks = []
 
