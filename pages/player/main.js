@@ -24,7 +24,7 @@ import shuffle from '../../shared/utils/shuffle'
       this.trackNumber = 0
       this.mediaInfo = { title: '', artist: '', artwork: this.getMediaSessionArtwork() }
       this.gif = ''
-      this.gifDefaults = [
+      this.gifDefaults = shuffle([
         { 'file': 'stream.gif', 'label': '', 'link': '' },
         { 'file': 'road.gif', 'label': 'dualvoidanima', 'link': 'https://giphy.com/dualvoidanima/' },
         { 'file': 'drive-glare.gif', 'label': '', 'link': '' },
@@ -58,7 +58,7 @@ import shuffle from '../../shared/utils/shuffle'
         { 'file': 'retro-cars-neon.gif', 'label': '', 'link': 'https://www.reddit.com/r/perfectloops/comments/9hroz5/a_vaporwave_a_e_s_t_h_e_t_h_i_c/' },
         { 'file': 'road-tokyo.gif', 'label': '', 'link': ''
         }
-      ]
+      ])
       this.tracks = []
 
       this.loadPlaylist()
