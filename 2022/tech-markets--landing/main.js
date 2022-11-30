@@ -400,7 +400,7 @@ import social from '../../shared/social'
 				page_path: location.pathname,
 			})
 			gtag('event', `Dynamic PV - ${r.isMobile() ? 'Mobile' : 'Desktop'}`, {
-				'event_category': 'Infinite Scroll - Tech Markets',
+				'event_category': 'Infinite Scroll - Package',
 				'event_label': location.pathname,
 				'value': this.currentIdx + 1
 			})
@@ -410,7 +410,7 @@ import social from '../../shared/social'
 			setTimeout(() => {
 				if (prevArticle === document.title) {
 					gtag('event', `Engaged PV - ${r.isMobile() ? 'Mobile' : 'Desktop'}`, {
-						'event_category': 'Infinite Scroll - Tech Markets',
+						'event_category': 'Infinite Scroll - Package',
 						'event_label': location.pathname,
 						'value': this.currentIdx + 1
 					})

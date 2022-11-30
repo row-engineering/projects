@@ -158,11 +158,10 @@ import social from '../../shared/social'
     },
 
     updateCurrentArticle(article) {
-      const pageTitle = `${article.hed}`
-      const navigating = this.navigating || false
+      const pageTitle = article.hed
 
-      if (!navigating) {
-        history.pushState({ article: article.hed }, '', article.path)
+			if (!this.navigating) {
+        history.pushState({ article: pageTitle }, '', article.path)
         document.title = window.dataLayer.title = pageTitle
       }
 
@@ -175,10 +174,22 @@ import social from '../../shared/social'
         page_path: location.pathname,
       })
       gtag('event', `Dynamic PV - ${r.isMobile() ? 'Mobile' : 'Desktop'}`, {
-        'event_category': 'Tech Markets',
+        'event_category': 'Infinite Scroll - Package',
         'event_label': location.pathname,
         'value': this.currentIdx + 1
       })
+
+			// if we're still on the same article after 10 sec, not speed-scrolling, send a 'quality pageview'
+			const prevArticle = pageTitle
+			setTimeout(() => {
+				if (prevArticle === document.title) {
+					gtag('event', `Engaged PV - ${r.isMobile() ? 'Mobile' : 'Desktop'}`, {
+						'event_category': 'Infinite Scroll - Package',
+						'event_label': location.pathname,
+						'value': this.currentIdx + 1
+					})
+				}
+			}, 10000)
     },
 
     manageHistory(event) {
