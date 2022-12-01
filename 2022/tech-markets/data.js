@@ -5,8 +5,8 @@ const markets = [
 		country: 'Japan',
 		palette: '20',
 		image: {
-			portrait: 'tokyo-mobile-1000.webp',
-			landscape: 'tokyo-desktop-2800.webp'
+			portrait: 'tokyo-portrait.webp',
+			landscape: 'tokyo-landscape.webp'
 		}
 	},
 	{
@@ -15,8 +15,8 @@ const markets = [
 		country: 'Indonesia',
 		palette: '10',
 		image: {
-			portrait: 'jakarta-mobile-1000.webp',
-			landscape: 'jakarta-desktop-2800.webp'
+			portrait: 'jakarta-portrait.webp',
+			landscape: 'jakarta-landscape.webp'
 		}
 	},
 	{
@@ -25,8 +25,8 @@ const markets = [
 		country: 'Hong Kong',
 		palette: '30',
 		image: {
-			portrait: 'hk-mobile-1000.webp',
-			landscape: 'hk-desktop-2800.webp'
+			portrait: 'hk-portrait.webp',
+			landscape: 'hk-landscape.webp'
 		}
 	},
 	{
@@ -35,8 +35,8 @@ const markets = [
 		country: 'India',
 		palette: '40',
 		image: {
-			portrait: 'bangalore-mobile-1000.webp',
-			landscape: 'bangalore-desktop-2800.webp'
+			portrait: 'bangalore-portrait.webp',
+			landscape: 'bangalore-landscape.webp'
 		}
 	},
 	{
@@ -45,8 +45,8 @@ const markets = [
 		country: 'Mexico',
 		palette: '50',
 		image: {
-			portrait: 'cdmx-mobile-1000.webp',
-			landscape: 'cdmx-desktop-2800.webp'
+			portrait: 'cdmx-portrait.webp',
+			landscape: 'cdmx-landscape.webp'
 		}
 	},
 	{
@@ -55,8 +55,8 @@ const markets = [
 		country: 'Brazil',
 		palette: '60',
 		image: {
-			portrait: 'sao-paulo-mobile-1000.webp',
-			landscape: 'sao-paulo-desktop-2800.webp'
+			portrait: 'sao-paulo-portrait.webp',
+			landscape: 'sao-paulo-landscape.webp'
 		}
 	},
 	{
@@ -65,8 +65,8 @@ const markets = [
 		country: 'Taiwan',
 		palette: '70',
 		image: {
-			portrait: 'taipei-mobile-1000.webp',
-			landscape: 'taipei-desktop-2800.webp'
+			portrait: 'taipei-portrait.webp',
+			landscape: 'taipei-landscape.webp'
 		}
 	},
 	{
@@ -75,8 +75,8 @@ const markets = [
 		country: 'Nigeria',
 		palette: '30',
 		image: {
-			portrait: 'lagos-mobile-1000.webp',
-			landscape: 'lagos-desktop-2800.webp'
+			portrait: 'lagos-portrait.webp',
+			landscape: 'lagos-landscape.webp'
 		}
 	},
 ]
