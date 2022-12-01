@@ -74,6 +74,10 @@
 		}
 
 		&__image {
+			&:not(.unhide) {
+				display: none;
+			}
+
 			.image__container {
 				padding-bottom: calc(var(--vh, 1vh) * 100 + 100px);
 			}
@@ -153,7 +157,7 @@
 	@media (min-height: 900px) {
 		.post-header {
 			height: min(75vw, 900px);
-			
+
 			&__image .image__container {
 				padding-bottom: min(75vw, 900px);
 			}

@@ -75,17 +75,17 @@ import social from '../../shared/social'
 			const headerMediaContainer = document.querySelector('.post-header__image .image__wrapper')
 			if (headerMediaContainer) {
 				const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
+				const path = `${base}/wp-content/projects/2022/tech-markets--landing/assets`
 
 				let imagesHTML = ''
 				markets.forEach(m => {
-					const parts = m.image.split('.')
-					const path = base + '/' + parts.slice(0, -1).join('.')
-					const ext = parts[parts.length - 1]
-					const src = `${path}-768x432.${ext}`
-					const srcset = `${path}-768x432.${ext} 768w, ${path}-1600x900.${ext} 1600w, ${path}-2800x1575.${ext} 2800w`
 					imagesHTML += `
-						<img class="tech-markets__header-image hidden" data-src="${src}" data-srcset="${srcset}" sizes="100vw" alt="Photo of ${m.market} in ${m.city}">
-					`
+						<picture class="tech-markets__header-image hidden">
+							<source media="(orientation: portrait)" data-srcset="${path}/${m.image.portrait}">
+							<source media="(orientation: landscape)" data-srcset="${path}/${m.image.landscape}">
+							<img data-src="${path}/${m.image.landscape}" alt="Photo of ${m.market} in ${m.city}">
+						</picture>
+						`
 				})
 
 				headerMediaContainer.innerHTML = imagesHTML
@@ -112,6 +112,7 @@ import social from '../../shared/social'
 				headerText.classList.add('unhide')
 
 				this.showHeaderImg()
+				this.headerMedia.classList.add('unhide')
 				this.startHeaderSlideshow()
 			}
 		},
@@ -136,11 +137,18 @@ import social from '../../shared/social'
 
 		showHeaderImg() {
 			const img = this.headerImages[this.header.frameIdx]
-			if (!img.src) {
-				img.src = img.dataset.src
-				img.srcset = img.dataset.srcset
-				img.removeAttribute('data-src')
-				img.removeAttribute('data-srcset')
+			const unsetSrcs = img.querySelectorAll('[data-src], [data-srcset]')
+			if (unsetSrcs) {
+				unsetSrcs.forEach(srcEl => {
+					if (srcEl.dataset.src) {
+						srcEl.src = srcEl.dataset.src
+						srcEl.removeAttribute('data-src')
+					}
+					if (srcEl.dataset.srcset) {
+						srcEl.srcset = srcEl.dataset.srcset
+						srcEl.removeAttribute('data-srcset')
+					}
+				})
 			}
 			img.classList.remove('hidden')
 		},
