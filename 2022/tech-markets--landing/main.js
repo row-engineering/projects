@@ -130,8 +130,8 @@ import social from '../../shared/social'
 			if (this.header.playback) {
 				this.headerImages[this.header.frameIdx].classList.add('hidden')
 				this.header.frameIdx = this.header.frameIdx === this.totalMarkets - 1 ? 0 : this.header.frameIdx + 1
-				this.showHeaderImg()
 				this.updateHeaderText()
+				this.showHeaderImg()
 			}
 		},
 
