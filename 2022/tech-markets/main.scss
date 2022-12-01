@@ -354,11 +354,11 @@
 
 		// fade in photos
 		.image {
-			opacity: 0;
+			opacity: 1;
 			transition: opacity 500ms ease-in;
 
-			&.fadein {
-				opacity: 1;
+			&.invisible {
+				opacity: 0;
 			}
 		}
 
