@@ -6,12 +6,6 @@ var labs = {
 			'status': 'active',
 			'id': 'dm'
 		},
-		'article-recirc': {
-			'name': 'Recirculation: Preload Story',
-			'description': 'New alternative recirculation treatment',
-			'status': 'development',
-			'id': 'recirc-preload'
-		},
 		'text-to-speech': {
 			'name': 'Text to Speech',
 			'description': 'Sandbox to use browsers text-to-speech API to allow articles to be read',
