@@ -48,7 +48,7 @@ import shuffle from '../../shared/utils/shuffle'
         // { 'file': 'neon-port.gif', 'label': '', 'link': '' },
         // { 'file': 'umbrella.gif', 'label': '', 'link': '' },
         { 'file': 'windmill.gif', 'label': '', 'link': '' },
-        { 'file': 'dream-surreal.gif', 'label': 'Shira Inbar', 'link': 'https://shira-inbar.com/' },
+        // { 'file': 'dream-surreal.gif', 'label': 'Shira Inbar', 'link': 'https://shira-inbar.com/' },
         { 'file': 'delhi-rickshaw-tuk-tuk.gif', 'label': 'Xinanimodelacra', 'link': 'https://www.instagram.com/xinanimodelacra/' },
         { 'file': 'loop-njorg-light-reverse.gif', 'label': '@njorg', 'link': 'https://islandinthesetosea.tumblr.com/' },
         { 'file': 'air-traffic-global.gif', 'label': '', 'link': 'https://www.reddit.com/r/gifs/comments/6c70rc/global_air_traffic/' },
