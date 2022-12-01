@@ -11,6 +11,7 @@ import social from '../../shared/social'
     loading: false,
     allLoaded: false,
     main: document.querySelector('main#content'),
+		topHeader: document.querySelector('.post-header'),
     endOfPage: document.getElementById('bottom-article-recirc'),
 
     fetchFeed() {
@@ -101,6 +102,7 @@ import social from '../../shared/social'
         this.loadNextArticle()
       }
       this.findCurrentArticle()
+			this.navState()
     },
 
     loadNextArticle() {
@@ -254,6 +256,10 @@ import social from '../../shared/social'
 			Sharing.customize()
     },
 
+		navState() {
+			!r.inView(this.topHeader) ? document.body.classList.add('show-nav') : document.body.classList.remove('show-nav')
+		},
+
     /*****************
      * CUSTOM MARKUP *
      *****************/
@@ -307,7 +313,7 @@ import social from '../../shared/social'
 									<svg><use xlink:href='#chevron'></use></svg>
 								</button>
 								<div class="tech-markets__nav-social">
-									<span class="meta">Share this story:</span>
+									<span>Share this story:</span>
 									<div>
 										${this.getShareTools()}
 									</div>

@@ -16,6 +16,7 @@ import social from '../../shared/social'
     loading: false,
     allLoaded: false,
     main: document.querySelector('main#content'),
+		headerContainer: document.querySelector('.post-header'),
     endOfPage: document.getElementById('bottom-article-recirc'),
 
     fetchFeed() {
@@ -63,10 +64,10 @@ import social from '../../shared/social'
 			this.insertHeaderSlides()
 			this.insertCustomHed()
 
-			this.headerMedia = document.querySelector('.post-header__image')
+			this.headerMedia = this.headerContainer.querySelector('.post-header__image')
 			this.headerImages = this.headerMedia.querySelectorAll('.tech-markets__header-image')
-			this.city = document.querySelector('.post-header__text__title .city span')
-			this.dek = document.querySelector('.post-header__text__dek')
+			this.city = this.headerContainer.querySelector('.post-header__text__title .city span')
+			this.dek = this.headerContainer.querySelector('.post-header__text__dek')
 		},
 
 		insertHeaderSlides() {
@@ -146,6 +147,7 @@ import social from '../../shared/social'
 
 		updateHeaderText() {
 			const frame = markets[this.header.frameIdx]
+			this.headerContainer.className = `post-header palette-${frame.palette}`
 			this.city.innerText = frame.city
 			this.dek.innerText = frame.market
 		},
@@ -175,7 +177,7 @@ import social from '../../shared/social'
 									<svg><use xlink:href='#chevron'></use></svg>
 								</button>
 								<div class="tech-markets__nav-social">
-									<span class="meta">Share this story:</span>
+									<span>Share this story:</span>
 									<div>
 										${this.getShareTools()}
 									</div>
@@ -480,6 +482,10 @@ import social from '../../shared/social'
 			Sharing.customize()
     },
 
+		navState() {
+			!r.inView(this.headerContainer) ? document.body.classList.add('show-nav') : document.body.classList.remove('show-nav')
+		},
+
     /*******************
      * EVENT LISTENERS *
      *******************/
@@ -492,6 +498,7 @@ import social from '../../shared/social'
 
       window.addEventListener('throttledscroll', () => {
 				this.pauseOOVHeader()
+				this.navState()
 				this.infiniteScroll()
 			})
 
