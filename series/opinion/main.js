@@ -165,6 +165,13 @@
 
 			let headerText = document.querySelector('.post-header__text')
 			headerText.insertAdjacentHTML('afterend', html)
+			let translations = document.querySelector('.post-subheader__meta-translation')
+			if (translations) {
+				let subheader = document.querySelector('.opinion-header__meta')
+				if (subheader) {
+					subheader.appendChild(translations)
+				}
+			}
 		},
 
 		editReadingHeader(bylineHTML, headshotsHTML) {
