@@ -192,10 +192,10 @@
 
 		insertCalloutBox() {
 			const seriesConfig = this.config[this.series]
-			const firstTextBlock = document.querySelector('.post-content p')
+			const firstTextBlock = document.querySelector('.post-content #mt_disclaimer_before') || document.querySelector('.post-content p')
 			const div = document.createElement( 'div' )
 
-			div.className = 'image--right-rail opinion-explainer'
+			div.className = `image--right-rail opinion-explainer ${(document.querySelector('#mt_disclaimer_before')) ? 'translated' : ''}`
 			div.id = 'opinion-explainer'
 			div.innerHTML = `
 				<div class="image__container">

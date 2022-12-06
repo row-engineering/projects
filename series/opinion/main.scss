@@ -352,7 +352,7 @@
 			}
 		}
 
-		.opinion-explainer.image--right-rail {
+		.opinion-explainer.image--right-rail:not(.translated) {
 			float: right;
 			margin: 5px 20px 20px 20px;
 			width: 100%;
@@ -370,6 +370,14 @@
 	@media (min-width: $mw-plus) {
 		.opinion-header {
 			margin-left: calc((100vw - 1400px) / 2);
+		}
+
+		.opinion-explainer.image--right-rail {
+			float: right;
+			margin: 5px 20px 20px 20px;
+			width: 100%;
+			min-width: 330px;
+			max-width: 340px;
 		}
 	}
 }
