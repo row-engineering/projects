@@ -36,6 +36,10 @@
 			if (!window.schema.NewsArticle) {
 				this.searchForSchema()
 			}
+			
+			if (window.schema.NewsArticle.translationOfWork) {
+				window.schema.NewsArticle = window.schema.NewsArticle.translationOfWork
+			}
 
 			this.isMobile = !r.isDesktop()
 			this.series = this.getSeries()
