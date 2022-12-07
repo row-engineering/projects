@@ -313,7 +313,7 @@ import social from '../../shared/social'
 									<svg><use xlink:href='#chevron'></use></svg>
 								</button>
 								<div class="tech-markets__nav-social">
-									<span>Share this story:</span>
+									<span>Share:</span>
 									<div>
 										${this.getShareTools()}
 									</div>

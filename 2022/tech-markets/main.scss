@@ -898,6 +898,15 @@
       }
     }
   }
+  &:last-of-type {
+    .post-footer {
+      display: block;
+
+      .post-footer__authors {
+        display: none;
+      }
+    }
+  }
 }
 
 /* stylelint-enable */
