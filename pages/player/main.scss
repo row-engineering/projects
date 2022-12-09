@@ -326,6 +326,11 @@ body.hide-tracklist {
 
       .song-meta {
         white-space: nowrap;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: inline-block;
+        vertical-align: bottom;
       }
     }
 
