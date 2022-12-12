@@ -28,13 +28,13 @@ import sprite from './assets/sprite.svg.js'
 			switch (this.lang) {
 				case 'ko':
 					this.source = [
-						{ 'x-m4a': 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/06/South_Korea_Accessible_Tech_KR.m4a' }
+						{ 'x-m4a': _row.cdn + '/wp-content/uploads/2021/06/South_Korea_Accessible_Tech_KR.m4a' }
 					]
 					break
 				default:
 					this.source = [
-						{ 'x-m4a': 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/06/Korea-Blind-Digital-Equality.m4a' }, 
-						{ 'mp3': 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/06/Korea-Blind-Digital-Equality.mp3' }
+						{ 'x-m4a': _row.cdn + '/wp-content/uploads/2021/06/Korea-Blind-Digital-Equality.m4a' }, 
+						{ 'mp3': _row.cdn + '/wp-content/uploads/2021/06/Korea-Blind-Digital-Equality.mp3' }
 					]
 					break
 			}
