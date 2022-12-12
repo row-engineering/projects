@@ -3,7 +3,7 @@ const markets = [
 		market: 'Akihabara',
 		city: 'Tokyo',
 		country: 'Japan',
-		palette: '20',
+		palette: '70',
 		image: {
 			portrait: 'tokyo-portrait.webp',
 			landscape: 'tokyo-landscape.webp'
@@ -13,14 +13,14 @@ const markets = [
 		market: 'Glodok',
 		city: 'Jakarta',
 		country: 'Indonesia',
-		palette: '10',
+		palette: '20',
 		image: {
 			portrait: 'jakarta-portrait.webp',
 			landscape: 'jakarta-landscape.webp'
 		}
 	},
 	{
-		market: 'Shan Shui Po / Golden Computer Center',
+		market: 'Sham Shui Po / Golden Computer Center',
 		city: 'Hong Kong',
 		country: 'Hong Kong',
 		palette: '30',
@@ -33,7 +33,7 @@ const markets = [
 		market: 'SP Road',
 		city: 'Bangalore',
 		country: 'India',
-		palette: '40',
+		palette: '60',
 		image: {
 			portrait: 'bangalore-portrait.webp',
 			landscape: 'bangalore-landscape.webp'
@@ -43,7 +43,7 @@ const markets = [
 		market: 'El bazar de Lomas Verdes',
 		city: 'Mexico City',
 		country: 'Mexico',
-		palette: '50',
+		palette: '70',
 		image: {
 			portrait: 'cdmx-portrait.webp',
 			landscape: 'cdmx-landscape.webp'
@@ -53,7 +53,7 @@ const markets = [
 		market: 'Santa Ifigênia',
 		city: 'São Paulo',
 		country: 'Brazil',
-		palette: '60',
+		palette: '10',
 		image: {
 			portrait: 'sao-paulo-portrait.webp',
 			landscape: 'sao-paulo-landscape.webp'
@@ -63,7 +63,7 @@ const markets = [
 		market: 'Guanghua Digital Plaza',
 		city: 'Taipei',
 		country: 'Taiwan',
-		palette: '70',
+		palette: '50',
 		image: {
 			portrait: 'taipei-portrait.webp',
 			landscape: 'taipei-landscape.webp'
@@ -73,7 +73,7 @@ const markets = [
 		market: 'Computer Village',
 		city: 'Lagos',
 		country: 'Nigeria',
-		palette: '30',
+		palette: '40',
 		image: {
 			portrait: 'lagos-portrait.webp',
 			landscape: 'lagos-landscape.webp'
