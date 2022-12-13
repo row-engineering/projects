@@ -4,238 +4,238 @@ import social from '../../shared/social'
 
 (function() {
 
-  const TechMarkets = {
-		header: {
-			frameIdx: 0,
-			paused: true,
-			playback: false
-		},
-    articles: [],
-		loadedIdx: 0,		// to track the articles we've lazy-loaded
-		currentIdx: 0,	// to track the article the reader is currently on
-    loading: false,
-    allLoaded: false,
-    main: document.querySelector('main#content'),
-		headerContainer: document.querySelector('.post-header'),
-    endOfPage: document.getElementById('bottom-article-recirc'),
+const TechMarkets = {
+	header: {
+		frameIdx: 0,
+		paused: true,
+		playback: false
+	},
+	articles: [],
+	loadedIdx: 0,		// to track the articles we've lazy-loaded
+	currentIdx: 0,	// to track the article the reader is currently on
+	loading: false,
+	allLoaded: false,
+	main: document.querySelector('main#content'),
+	headerContainer: document.querySelector('.post-header'),
+	endOfPage: document.getElementById('bottom-article-recirc'),
 
 	fetchFeed() {
 		let feedPath = '/feed/series/tech-markets/json'
 		const env = window._row.env
 		if (env) {
-		  feedPath = '/wp-content/projects/2022/tech-markets/articles.' + env + '.json'
+			feedPath = '/wp-content/projects/2022/tech-markets/articles.' + env + '.json'
 		}
 		ajax(feedPath, this.getArticles.bind(this), () => { console.log('Unable to load other articles in series') } )
-	  },
+	},
 
     // fetchFeed() {
     //   const feedPath = '/feed/series/tech-markets/json'
     //   ajax(feedPath, this.getArticles.bind(this), () => { console.warn('Unable to load articles in series') } )
     // },
 
-    getArticles(responseText) {
-			let response
-      try {
-        response = JSON.parse(responseText)
-      } catch(e) {
-        console.warn('Unable to load articles in series')
-      }
+	getArticles(responseText) {
+		let response
+		try {
+			response = JSON.parse(responseText)
+		} catch(e) {
+			console.warn('Unable to load articles in series')
+		}
 
-			if (response) {
-				const articles = response.items
-				if (articles) {
-					this.init(articles)
-				}
+		if (response) {
+			const articles = response.items
+			if (articles) {
+				this.init(articles)
 			}
-    },
+		}
+	},
 
-    init(articles) {
-			this.addCustomHeader()
-      this.initHistory()
-      this.saveArticlesData(articles)
-      this.addCustomNav()
-      this.addEventListeners()
-			this.loadNextArticle()
+	init(articles) {
+		this.addCustomHeader()
+		this.initHistory()
+		this.saveArticlesData(articles)
+		this.addCustomNav()
+		this.addEventListeners()
+		this.loadNextArticle()
 
-      document.body.classList.add('tech-markets')
-    },
+		document.body.classList.add('tech-markets')
+	},
 
     /**********
      * HEADER *
      **********/
 
     addCustomHeader() {
-			this.headerMarkup()
-			this.initHeader()
+		this.headerMarkup()
+		this.initHeader()
     },
 
-		headerMarkup() {
-			this.insertHeaderSlides()
-			this.insertCustomHed()
+	headerMarkup() {
+		this.insertHeaderSlides()
+		this.insertCustomHed()
 
-			this.headerMedia = this.headerContainer.querySelector('.post-header__image')
-			this.headerImages = this.headerMedia.querySelectorAll('.tech-markets__header-image')
-			this.city = this.headerContainer.querySelector('.post-header__text__title .city span')
-			this.dek = this.headerContainer.querySelector('.post-header__text__dek')
-		},
+		this.headerMedia = this.headerContainer.querySelector('.post-header__image')
+		this.headerImages = this.headerMedia.querySelectorAll('.tech-markets__header-image')
+		this.city = this.headerContainer.querySelector('.post-header__text__title .city span')
+		this.dek = this.headerContainer.querySelector('.post-header__text__dek')
+	},
 
-		insertHeaderSlides() {
-			// NOTE: header video images need to be cropped to 16:9 to match header image (so the content doesn't shift)
-			const headerMediaContainer = document.querySelector('.post-header__image .image__wrapper')
-			if (headerMediaContainer) {
-				const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
-				const path = `${base}/wp-content/projects/2022/tech-markets--landing/assets`
+	insertHeaderSlides() {
+		const headerMediaContainer = document.querySelector('.post-header__image .image__wrapper')
+		if (headerMediaContainer) {
+			const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
+			const path = `${base}/wp-content/projects/2022/tech-markets--landing/assets`
 
-				let imagesHTML = ''
-				markets.forEach(m => {
-					imagesHTML += `
-						<picture class="tech-markets__header-image hidden">
-							<source media="(orientation: portrait)" data-srcset="${path}/${m.image.portrait}">
-							<source media="(orientation: landscape)" data-srcset="${path}/${m.image.landscape}">
-							<img data-src="${path}/${m.image.landscape}" alt="Photo of ${m.market} in ${m.city}">
-						</picture>
-						`
-				})
+			let imagesHTML = ''
+			markets.forEach(m => {
+				imagesHTML += `
+					<picture class="tech-markets__header-image hidden">
+						<source media="(orientation: portrait)" data-srcset="${path}/${m.image.portrait}">
+						<source media="(orientation: landscape)" data-srcset="${path}/${m.image.landscape}">
+						<img data-src="${path}/${m.image.landscape}" alt="Photo of ${m.market} in ${m.city}">
+					</picture>
+					`
+			})
 
-				headerMediaContainer.innerHTML = imagesHTML
-			}
-		},
+			headerMediaContainer.innerHTML = imagesHTML
+		}
+	},
 
-		insertCustomHed() {
-			const hed = document.querySelector('.post-header__text__title')
-			if (hed) {
-				hed.innerHTML = `
-					<span class="prefix">This is what a tech market looks like in</span>
-					<span class="city"><span></span></span>
-				`
-			}
-		},
+	insertCustomHed() {
+		const hed = document.querySelector('.post-header__text__title')
+		if (hed) {
+			hed.innerHTML = `
+				<span class="prefix">This is what a tech market looks like in</span>
+				<span class="city"><span></span></span>
+			`
+		}
+	},
 
-		initHeader() {
-			this.totalMarkets = markets.length
+	initHeader() {
+		this.totalMarkets = markets.length
 
-			if (this.headerImages && this.city && this.dek) {
-				this.updateHeaderText()
+		if (this.headerImages && this.city && this.dek) {
+			this.updateHeaderText()
 
-				const headerText = document.querySelector('.post-header__text')
-				headerText.classList.add('unhide')
+			const headerText = document.querySelector('.post-header__text')
+			headerText.classList.add('unhide')
 
-				this.showHeaderImg()
-				this.headerMedia.classList.add('unhide')
-				this.startHeaderSlideshow()
-			}
-		},
+			this.showHeaderImg()
+			this.headerMedia.classList.add('unhide')
+			this.startHeaderSlideshow()
+		}
+	},
 
-		startHeaderSlideshow() {
-			this.header.playback = setInterval(() => this.headerSlideshow(), 2000)
-		},
+	startHeaderSlideshow() {
+		this.header.playback = setInterval(() => this.headerSlideshow(), 2000)
+	},
 
-		pauseHeaderSlideshow() {
-			clearInterval(this.header.playback)
-			this.header.playback = false
-		},
+	pauseHeaderSlideshow() {
+		clearInterval(this.header.playback)
+		this.header.playback = false
+	},
 
-		headerSlideshow() {
-			if (this.header.playback) {
-				this.headerImages[this.header.frameIdx].classList.add('hidden')
-				this.header.frameIdx = this.header.frameIdx === this.totalMarkets - 1 ? 0 : this.header.frameIdx + 1
-				this.updateHeaderText()
-				this.showHeaderImg()
-			}
-		},
+	headerSlideshow() {
+		if (this.header.playback) {
+			this.headerImages[this.header.frameIdx].classList.add('hidden')
+			this.header.frameIdx = this.header.frameIdx === this.totalMarkets - 1 ? 0 : this.header.frameIdx + 1
+			this.updateHeaderText()
+			this.showHeaderImg()
+		}
+	},
 
-		showHeaderImg() {
-			const img = this.headerImages[this.header.frameIdx]
-			const unsetSrcs = img.querySelectorAll('[data-src], [data-srcset]')
-			if (unsetSrcs) {
-				unsetSrcs.forEach(srcEl => {
-					if (srcEl.dataset.src) {
-						srcEl.src = srcEl.dataset.src
-						srcEl.removeAttribute('data-src')
-					}
-					if (srcEl.dataset.srcset) {
-						srcEl.srcset = srcEl.dataset.srcset
-						srcEl.removeAttribute('data-srcset')
-					}
-				})
-			}
-			img.classList.remove('hidden')
-		},
+	showHeaderImg() {
+		const img = this.headerImages[this.header.frameIdx]
+		const unsetSrcs = img.querySelectorAll('[data-src], [data-srcset]')
+		if (unsetSrcs) {
+			unsetSrcs.forEach(srcEl => {
+				if (srcEl.dataset.src) {
+					srcEl.src = srcEl.dataset.src
+					srcEl.removeAttribute('data-src')
+				}
+				if (srcEl.dataset.srcset) {
+					srcEl.srcset = srcEl.dataset.srcset
+					srcEl.removeAttribute('data-srcset')
+				}
+			})
+		}
+		img.classList.remove('hidden')
+	},
 
-		updateHeaderText() {
-			const frame = markets[this.header.frameIdx]
-			this.headerContainer.className = `post-header palette-${frame.palette}`
-			this.city.innerText = frame.city
-			this.dek.innerText = frame.market
-		},
+	updateHeaderText() {
+		const frame = markets[this.header.frameIdx]
+		this.headerContainer.className = `post-header palette-${frame.palette}`
+		this.headerContainer.querySelector('.post-header__text__title .city span').innerText = frame.city
+		// this.city.innerText = frame.city
+		this.dek.innerText = frame.market
+	},
 
-		pauseOOVHeader() {
-			const inView = r.inView(this.headerMedia)
-			if (inView && !this.header.playback) {
-				this.startHeaderSlideshow()
-			} else if (this.header.playback && !inView) {
-				this.pauseHeaderSlideshow()
-			}
-		},
+	pauseOOVHeader() {
+		const inView = r.inView(this.headerMedia)
+		if (inView && !this.header.playback) {
+			this.startHeaderSlideshow()
+		} else if (this.header.playback && !inView) {
+			this.pauseHeaderSlideshow()
+		}
+	},
 
-    /**************
-     * NAVIGATION *
-     **************/
+/**************
+ * NAVIGATION *
+ **************/
 
-		addCustomNav() {
-			const siteMenu = document.getElementById('hamburger-menu')
-			if (siteMenu) {
-      	const nav = `
-					<div class="tech-markets__nav">
-						<div class="tech-markets__nav-header">
-							<div class="tech-markets__nav-header__wrapper">
-								<button class="tech-markets__nav-toggle" aria-label="Toggle Table of Contents">
-									<span class="market">${this.getTOCHeader(this.articles[this.currentIdx])}</span>
-									<svg><use xlink:href='#chevron'></use></svg>
-								</button>
-								<div class="tech-markets__nav-social">
-									<span>Share</span>
-									<div>
-										${this.getShareTools()}
-									</div>
+	addCustomNav() {
+		const siteMenu = document.getElementById('hamburger-menu')
+		if (siteMenu) {
+			const nav = `
+				<div class="tech-markets__nav">
+					<div class="tech-markets__nav-header">
+						<div class="tech-markets__nav-header__wrapper">
+							<button class="tech-markets__nav-toggle" aria-label="Toggle Table of Contents">
+								<span class="market">${this.getTOCHeader(this.articles[this.currentIdx])}</span>
+								<svg><use xlink:href='#chevron'></use></svg>
+							</button>
+							<div class="tech-markets__nav-social">
+								<span>Share</span>
+								<div>
+									${this.getShareTools()}
 								</div>
 							</div>
 						</div>
-						<div class="tech-markets__nav-menu">
-							<div class="tech-markets__toc">
-								<ul>
-								${this.getNavigation()}
-								</ul>
-							</div>
+					</div>
+					<div class="tech-markets__nav-menu">
+						<div class="tech-markets__toc">
+							<ul>
+							${this.getNavigation()}
+							</ul>
 						</div>
 					</div>
-				`
-				siteMenu.insertAdjacentHTML('afterend', nav)
+				</div>
+			`
+			siteMenu.insertAdjacentHTML('afterend', nav)
 
-				if (window.Sharing) {
-					Sharing.customize()
-				} else {
-					window.addEventListener('sharingReady', () => Sharing.customize())
-				}
-
-				this.tocHeading = document.querySelector('.tech-markets__nav .market')
-				this.tocItems = document.querySelectorAll('.tech-markets__toc li')
-				this.shareBtnsContainer = document.querySelector('.tech-markets__nav-social div')
-			}
-		},
-
-		getTOCHeader(article) {
-			let header
-			if (article.city && article.country) {
-				const loc = article.city !== article.country ? `${article.city}, ${article.country}` : article.city
-				header = `<strong>${loc}</strong>: ${article.market}`
+			if (window.Sharing) {
+				Sharing.customize()
 			} else {
-				header = `<strong>${article.hed}</strong>`
+				window.addEventListener('sharingReady', () => Sharing.customize())
 			}
-			return header
-		},
 
-    getNavigation() {
+			this.tocHeading = document.querySelector('.tech-markets__nav .market')
+			this.tocItems = document.querySelectorAll('.tech-markets__toc li')
+			this.shareBtnsContainer = document.querySelector('.tech-markets__nav-social div')
+		}
+	},
+
+	getTOCHeader(article) {
+		let header
+		if (article.city && article.country) {
+			const loc = article.city !== article.country ? `${article.city}, ${article.country}` : article.city
+			header = `<strong>${loc}</strong>: ${article.market}`
+		} else {
+			header = `<strong>${article.hed}</strong>`
+		}
+		return header
+	},
+
+	getNavigation() {
 			let articleLinks = ''
 			this.articles.forEach(a => {
 				const text = this.getTOCHeader(a)
@@ -245,25 +245,24 @@ import social from '../../shared/social'
 			return articleLinks
     },
 
-		getShareTools() {
-      const link = location.href + '?utm-source=sharing'
-      const linkEncoded = encodeURIComponent(link)
+	getShareTools() {
+		const link = location.href + '?utm-source=sharing'
+		const linkEncoded = encodeURIComponent(link)
 
-      let socialLinks = ''
-      social.forEach(platform => {
-        let link = platform.link
-        link = link.replace(/_LINK_/g, link)
-        link = link.replace(/_ENCODEDLINK_/g, linkEncoded)
-        link = link.replace(/_HEAD_/g, this.articles[this.currentIdx].hed)
-
-        socialLinks += `
-					<a href="${link}" title="Share on ${platform.medium}" data-platform="${platform.medium}" target="_blank" rel="noopener noreferrer" class="share-btns__btn share-icon share-icon--${platform.medium}">
-						<svg><use xlink:href="#${platform.medium}"></use></svg>
-					</a>
-        `
-      })
-			return socialLinks
-		},
+		let socialLinks = ''
+		social.forEach(platform => {
+			let link = platform.link
+			link = link.replace(/_LINK_/g, link)
+			link = link.replace(/_ENCODEDLINK_/g, linkEncoded)
+			link = link.replace(/_HEAD_/g, this.articles[this.currentIdx].hed)
+			socialLinks += `
+				<a href="${link}" title="Share on ${platform.medium}" data-platform="${platform.medium}" target="_blank" rel="noopener noreferrer" class="share-btns__btn share-icon share-icon--${platform.medium}">
+					<svg><use xlink:href="#${platform.medium}"></use></svg>
+				</a>
+			`
+		})
+		return socialLinks
+	},
 
     /****************
      * LAZY-LOADING *
