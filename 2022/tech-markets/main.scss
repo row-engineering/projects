@@ -195,7 +195,7 @@
 	
 		.tech-markets__nav {
 			&-toggle svg {
-				transform: rotate(180deg);
+				transform: rotate(180deg) scaleX(0.8);
 			}
 	
 			&-menu {
