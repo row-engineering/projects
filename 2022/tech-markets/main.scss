@@ -210,6 +210,10 @@
 			}
 		}
 	}
+
+  .post-content>p.has-drop-cap>span:first-child {
+    color: $basalt;
+  }
 	
 	@media (min-width: $desktop) {
 		.tech-markets__nav {
