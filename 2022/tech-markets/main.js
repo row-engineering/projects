@@ -102,6 +102,7 @@ import social from '../../shared/social'
       this.articles[this.currentIdx].loaded = true
       this.articles[this.currentIdx].el = document.getElementById(`post-${this.articles[this.currentIdx].id}`)
       this.articles[this.currentIdx].el.classList.add('post--active')
+      document.documentElement.className = `palette-${this.articles[this.loadedIdx].palette}`
     },
 
     onScroll() {
