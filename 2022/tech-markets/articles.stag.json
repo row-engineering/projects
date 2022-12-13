@@ -1,0 +1,143 @@
+{
+	"title": "Tech Markets",
+	"link": "https:\/\/restofworld.org",
+	"description": "Reporting Global Tech Stories",
+	"items": [
+		{
+			"id": 36085,
+			"title": "Along avenue Santa Ifig\u00eania, Brazil&#8217;s home for electronics",
+			"link": "/2022/tech-markets-sao-paulo-brazil/",
+			"metadata": {
+				"keywords": "",
+				"sections": "Global",
+				"country": {
+					"label": "Brazil",
+					"slug": "brazil"
+				},
+				"region": {
+					"label": "Latin America",
+					"slug": "latin-america"
+				}
+			}
+		},
+		{
+			"id": 36011,
+			"title": "Akihabara &#8211; Tokyo, Japan",
+			"link": "/2022/tech-markets-tokyo-japan/",
+			"metadata": {
+				"keywords": "",
+				"sections": "Global",
+				"country": {
+					"label": "Japan",
+					"slug": "japan"
+				},
+				"region": {
+					"label": "Asia",
+					"slug": "asia"
+				}
+			}
+		},
+		{
+			"id": 36104,
+			"title": "Guanghua Digital Plaza &#8211; Taipei, Taiwan",
+			"link": "/2022/tech-markets-taipei-taiwan/",
+			"metadata": {
+				"keywords": "",
+				"sections": "Global",
+				"country": {
+					"label": "Taiwan",
+					"slug": "taiwan"
+				},
+				"region": {
+					"label": "Asia",
+					"slug": "asia"
+				}
+			}
+		},
+		{
+			"id": 36146,
+			"title": "A two-kilometer walk along SP Road, Bengaluru\u2019s electronic\u2019s hub",
+			"link": "/2022/tech-markets-bengaluru/",
+			"metadata": {
+				"keywords": "",
+				"sections": "Global",
+				"country": {
+					"label": "India",
+					"slug": "india"
+				},
+				"region": {
+					"label": "South Asia",
+					"slug": "south-asia"
+				}
+			}
+		},
+		{
+			"id": 35906,
+			"title": "Inside Mexico City\u2019s El bazar de Lomas Verdes",
+			"link": "/2022/tech-markets-mexico-city-mexico/",
+			"metadata": {
+				"keywords": "",
+				"sections": "Global",
+				"country": {
+					"label": "Mexico",
+					"slug": "mexico"
+				},
+				"region": {
+					"label": "Latin America",
+					"slug": "latin-america"
+				}
+			}
+		},
+		{
+			"id": 36125,
+			"title": "The infamous Computer Village, a Lagos institution",
+			"link": "/2022/tech-markets-lagos-nigeria/",
+			"metadata": {
+				"keywords": "",
+				"sections": "Global",
+				"country": {
+					"label": "Nigeria",
+					"slug": "nigeria"
+				},
+				"region": {
+					"label": "Africa",
+					"slug": "africa"
+				}
+			}
+		},
+		{
+			"id": 35893,
+			"title": "Inside Jakarta&#8217;s Glodok Market",
+			"link": "/2022/tech-markets-jakarta-indonesia/",
+			"metadata": {
+				"keywords": "",
+				"sections": "Global",
+				"country": {
+					"label": "Indonesia",
+					"slug": "indonesia"
+				},
+				"region": {
+					"label": "Asia",
+					"slug": "asia"
+				}
+			}
+		},
+		{
+			"id": 35788,
+			"title": "Hong Kong\u2019s wonderland for gadget crazes",
+			"link": "/2022/tech-markets-hong-kong/",
+			"metadata": {
+				"keywords": "",
+				"sections": "Global",
+				"country": {
+					"label": "Hong Kong",
+					"slug": "hong-kong"
+				},
+				"region": {
+					"label": "China",
+					"slug": "china"
+				}
+			}
+		}
+	]
+}

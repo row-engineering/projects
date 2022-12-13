@@ -4,7 +4,10 @@ import social from '../../shared/social'
 
 (function() {
 
+  console.log('TechMarkets')
+
   const TechMarkets = {
+    
     articles: [],
 		loadedIdx: -1,	// to track the articles we've lazy-loaded
 		currentIdx: -1,	// to track the article the reader is currently on
@@ -15,11 +18,17 @@ import social from '../../shared/social'
     endOfPage: document.getElementById('bottom-article-recirc'),
 
     fetchFeed() {
-      const feedPath = '/feed/series/tech-markets/json'
+      let feedPath = '/feed/series/tech-markets/json'
+      const env = window._row.env
+      if (env) {
+        feedPath = '/wp-content/projects/2022/tech-markets/articles.' + env + '.json'
+      }
+      console.log('feedPath', feedPath)
       ajax(feedPath, this.getArticles.bind(this), () => { console.log('Unable to load other articles in series') } )
     },
 
     getArticles(responseText) {
+      console.log('responseText', responseText)
       let response
       try {
         response = JSON.parse(responseText)
@@ -175,7 +184,8 @@ import social from '../../shared/social'
         page_location: location.href,
         page_path: location.pathname,
       })
-      gtag('event', `Dynamic PV - ${r.isMobile() ? 'Mobile' : 'Desktop'}`, {
+
+      gtag('event', 'Dynamic PV', {
         'event_category': 'Infinite Scroll - Package',
         'event_label': location.pathname,
         'value': this.currentIdx + 1
@@ -185,7 +195,7 @@ import social from '../../shared/social'
 			const prevArticle = pageTitle
 			setTimeout(() => {
 				if (prevArticle === document.title) {
-					gtag('event', `Engaged PV - ${r.isMobile() ? 'Mobile' : 'Desktop'}`, {
+					gtag('event', 'Engaged PV', {
 						'event_category': 'Infinite Scroll - Package',
 						'event_label': location.pathname,
 						'value': this.currentIdx + 1

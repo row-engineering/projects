@@ -19,10 +19,20 @@ import social from '../../shared/social'
 		headerContainer: document.querySelector('.post-header'),
     endOfPage: document.getElementById('bottom-article-recirc'),
 
-    fetchFeed() {
-      const feedPath = '/feed/series/tech-markets/json'
-      ajax(feedPath, this.getArticles.bind(this), () => { console.warn('Unable to load articles in series') } )
-    },
+	fetchFeed() {
+		let feedPath = '/feed/series/tech-markets/json'
+		const env = window._row.env
+		if (env) {
+		  feedPath = '/wp-content/projects/2022/tech-markets/articles.' + env + '.json'
+		}
+		console.log('feedPath', feedPath)
+		ajax(feedPath, this.getArticles.bind(this), () => { console.log('Unable to load other articles in series') } )
+	  },
+
+    // fetchFeed() {
+    //   const feedPath = '/feed/series/tech-markets/json'
+    //   ajax(feedPath, this.getArticles.bind(this), () => { console.warn('Unable to load articles in series') } )
+    // },
 
     getArticles(responseText) {
 			let response
