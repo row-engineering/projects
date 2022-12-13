@@ -25,7 +25,6 @@ import social from '../../shared/social'
 		if (env) {
 		  feedPath = '/wp-content/projects/2022/tech-markets/articles.' + env + '.json'
 		}
-		console.log('feedPath', feedPath)
 		ajax(feedPath, this.getArticles.bind(this), () => { console.log('Unable to load other articles in series') } )
 	  },
 
