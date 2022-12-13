@@ -623,8 +623,22 @@
   @media (min-width: $fullwell) {
     .post-header__text__market,
     .post-header__text__title {
-      font-size: 6rem;
       text-align: center;
+    }
+    
+    .post-header__text__title {
+      font-size: 6rem;
+    }
+
+    .post {
+      &-header {
+        margin: auto;
+
+        &__text {
+          max-width: 600px;
+          margin: auto;
+        }
+      }  
     }
   }
 
@@ -688,6 +702,18 @@
       .gallery__caption {
         margin-top: -25px;
       }
+    }
+  }
+
+  @media (min-width: 840px) {
+    .post {
+      &-header {
+        &__text {
+          max-width: unset;
+          margin: 0;
+          margin-left: 0;
+        }
+      }  
     }
   }
 
