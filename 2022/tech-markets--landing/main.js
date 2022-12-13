@@ -273,7 +273,8 @@ const TechMarkets = {
 				const matchingMarket = markets.filter((m) => m.country === article.metadata.country.label)
 				if (matchingMarket) {
 					const market = matchingMarket[0]
-					const path = article.link.replace(/(https?:\/\/)?(restofworld\.(test|xyz|org))/, '')
+					const top_level_domain = window.location.href.match('.([a-z]+)\/')[0].slice(1, -1);
+          const path = article.link.replace(new RegExp('(http(s)?:\/\/)?restofworld.' + `(${top_level_domain})`), '')
 					this.articles.unshift({
 						path,
 						id: article.id,
