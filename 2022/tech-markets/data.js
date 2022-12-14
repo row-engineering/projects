@@ -31,7 +31,7 @@ const markets = [
 	},
 	{
 		market: 'SP Road',
-		city: 'Bangalore',
+		city: 'Bengaluru',
 		country: 'India',
 		palette: '60',
 		image: {
