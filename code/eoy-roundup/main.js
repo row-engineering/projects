@@ -5,7 +5,9 @@
 			document.body.classList.add('dark-mode')
 
 			this.switchRubric()
+		},
 
+		run() {
 			if (document.readyState !== 'loading') {
 				this.setFallbackImg()
 				this.insertFeaturedVideo()
@@ -74,6 +76,7 @@
 		},
 
 		getVideoID() {
+			console.log('ok')
 			let videoID
 			if (typeof eoy.videoId === 'number') {
 				videoID = eoy.videoId
@@ -101,4 +104,9 @@
 	}
 
 	EOYRoundup.init()
+
+	window.addEventListener('DOMContentLoaded', () => {
+		EOYRoundup.run()
+	})
+
 }())
