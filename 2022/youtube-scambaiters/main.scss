@@ -2,10 +2,6 @@
 
 /* HEADER OVERRIDES */
 
-.article--featured:not(.mast-ahoy) .masthead.text-backdrop {
-	background: transparent;
-}
-
 .article--featured .post.has-gradient {
 	.post-header {
 		// // dark gradient over image
@@ -72,6 +68,13 @@
 			content: none;
 			// height: 100px;
 			// background: linear-gradient(to top, var(--body) 0%, $transparent-white 100%);
+		}
+
+		&__image {
+			.image__wrapper.parallax img {
+				/* stylelint-disable-next-line declaration-no-important */
+				transform: none !important;
+			}
 		}
 	}
 
