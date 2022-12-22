@@ -13,11 +13,17 @@
       }
     }
 
-    + .post .post-header {
-      padding-top: 60px;
-      margin-top: 30px;
-      border-top: 3px solid var(--bright);
-    }
+    + .post {
+			&::before {
+				content: none;
+			}
+
+			.post-header {
+				padding-top: 60px;
+				margin-top: 30px;
+				border-top: 3px solid var(--bright);
+			}
+		}
   }
 
   @media (min-width: $fullwell) {
@@ -247,14 +253,6 @@
   }
 
   &__toc {
-    &-heading {
-      color: var(--bright);
-      font-size: 1.2rem;
-      padding: 25px 0 15px;
-      margin-top: 10px;
-      border-top: 1px solid $pumice;
-    }
-
     ul {
       margin: 0;
       padding: 0;
