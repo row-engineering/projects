@@ -1,3 +1,4 @@
+/* stylelint-disable declaration-no-important */
 @import "../../symlinked-styles/production/variables";
 
 .photo-contest {
@@ -43,11 +44,11 @@
         display: inline-block;
         margin: 0;
         width: auto;
-        font-size: 1rem;
+        font-size: 1rem!important;
         white-space: nowrap;
 
         &:hover {
-          color: black;
+          color: var(--black, black);
         }
       }
     }
