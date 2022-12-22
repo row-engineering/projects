@@ -24,6 +24,11 @@
       link.classList += 'button'
       let galleryArrows = '<div class="gallery__nav"><button class="gallery__arrow gallery__arrow--prev hidden" data-dir="prev"><svg><use xlink:href="#chevron"></use></svg></button><button class="gallery__arrow gallery__arrow--next" data-dir="next"><svg><use xlink:href="#chevron"></use></svg></button></div>'
       document.querySelector('figure.gallery').insertAdjacentHTML('afterbegin', galleryArrows)
+      // center gallery on mobile
+      if (r.isMobile()) {
+        let firstImage = document.querySelector('.gallery__images .gallery__image').clientWidth
+        document.querySelector('.gallery__images').style.paddingLeft = `calc((100vw - ${firstImage}px)/2)`
+      }
     },
 
     addGallery() {
