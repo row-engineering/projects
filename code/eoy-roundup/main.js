@@ -96,12 +96,21 @@
 
 	EOYRoundup.init()
 
-	if (document.readyState === 'complete') {
+	if (window.eoy) {
 		EOYRoundup.run()
 	} else {
-		window.addEventListener('DOMContentLoaded', () => {
-			EOYRoundup.run()
-		})
+		let count = 0
+		const interval = setInterval(() => {
+			if (window.eoy) {
+				EOYRoundup.run()
+				clearInterval(interval)
+			} else {
+				count++
+				if (count >= 10) {
+					clearInterval(interval)
+				}
+			}
+		}, 150)
 	}
 
 }())
