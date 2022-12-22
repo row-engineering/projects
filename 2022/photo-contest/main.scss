@@ -100,10 +100,10 @@
           position: absolute;
           top: 0;
           height: 100%;
-          width: 100px;
+          width: 50px;
 
           svg {
-            stroke: var(--white, white);
+            stroke: var(--black, black);
             stroke-width: 2px;
             width: 30px;
             height: 15px;
@@ -162,6 +162,24 @@
         .gallery__images {
           .gallery__image {
             max-width: $content-width;
+          }
+        }
+      }
+
+      .gallery__nav {
+        .gallery__arrow {
+          width: 100px;
+
+          &--prev {
+            svg {
+              margin-right: 50px;
+            }
+          }
+
+          &--next {
+            svg {
+              margin-left: 50px;
+            }
           }
         }
       }
