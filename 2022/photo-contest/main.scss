@@ -55,7 +55,7 @@
     .gallery {
       position: relative;
       display: grid;
-      width: 100vw;
+      width: calc(100vw - 40px);
       max-width: 1400px;
       grid-template-columns: 0 repeat(6, 1fr) 0;
       margin-top: 60px;
@@ -108,9 +108,8 @@
           }
 
           &--prev {
-            left: -10px;
-            padding-left: 20px;
-            background: linear-gradient(to right, var(--body) 0%, rgba(243, 255, 249, 0) 100%);
+            left: 0;
+            background: linear-gradient(to right, var(--body) 0%, rgba(243, 255, 249, 0) 70%);
 
             svg {
               transform: rotate(90deg) translate(-15px, 50%);
@@ -118,9 +117,8 @@
           }
 
           &--next {
-            right: 10px;
-            padding-right: 20px;
-            background: linear-gradient(to left, var(--body) 0%, rgba(243, 255, 249, 0) 100%);
+            right: 0; 
+            background: linear-gradient(to left, var(--body) 0%, rgba(243, 255, 249, 0) 70%);
 
             svg {
               transform: rotate(-90deg) translate(15px, 50%);
@@ -143,8 +141,8 @@
 
   @media (min-width: $tablet) {
     h1.page-heading__title {
-      font-size: 8rem;
-      line-height: 84px;
+      font-size: 7rem;
+      line-height: 74px;
     }
 
     .page-content {
@@ -158,14 +156,12 @@
     }
   }
 
-  @media (min-width: $mw-minus) {
+  @media (min-width: $maxwidth) {
     .page-content {
-      .gallery__nav {
-        .gallery__arrow--next {
-          right: -10px;
-          padding-right: 80px;
-        }
-      }
+      .gallery {
+        max-width: 1440px;
+        margin-left: -20px ;
+      }  
     }
   }
 }
