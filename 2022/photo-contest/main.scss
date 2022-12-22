@@ -47,17 +47,7 @@
         white-space: nowrap;
 
         &:hover {
-          a {
-            border-bottom: none;
-            color: var(--black, black);
-          }
-        }
-
-        a {
-          font-size: 1rem;
-          font-family: $monospace;
-          color: var(--white, white);
-          border-bottom: none;
+          color: black;
         }
       }
     }
