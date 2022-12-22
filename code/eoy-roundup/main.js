@@ -68,7 +68,6 @@
 		},
 
 		getVideoID() {
-			console.log('ok')
 			let videoID
 			if (typeof eoy.videoId === 'number') {
 				videoID = eoy.videoId
@@ -97,7 +96,7 @@
 
 	EOYRoundup.init()
 
-	if (document.readyState !== 'loading') {
+	if (document.readyState === 'complete') {
 		EOYRoundup.run()
 	} else {
 		window.addEventListener('DOMContentLoaded', () => {
