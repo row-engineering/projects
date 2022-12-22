@@ -46,14 +46,18 @@
         font-size: 1rem;
         white-space: nowrap;
 
+        &:hover {
+          a {
+            border-bottom: none;
+            color: var(--black, black);
+          }
+        }
+
         a {
           font-size: 1rem;
           font-family: $monospace;
           color: var(--white, white);
-
-          &:hover {
-            border-bottom: none;
-          }
+          border-bottom: none;
         }
       }
     }
@@ -91,6 +95,10 @@
             &::before {
               content: none;
             }
+
+            .figcaption {
+              margin-top: 15px;
+            }
           }
         }
       }
@@ -103,7 +111,7 @@
           width: 50px;
 
           svg {
-            stroke: var(--black, black);
+            stroke: var(--white, white);
             stroke-width: 2px;
             width: 30px;
             height: 15px;
@@ -112,7 +120,7 @@
           &--prev {
             left: -10px;
             padding-left: 20px;
-            background: linear-gradient(to right, var(--accent) 0%, rgba(243, 255, 249, 0) 100%);
+            background: linear-gradient(to right, var(--body) 0%, rgba(243, 255, 249, 0) 100%);
 
             svg {
               transform: rotate(90deg) translate(-15px, 50%);
@@ -122,7 +130,7 @@
           &--next {
             right: 10px;
             padding-right: 20px;
-            background: linear-gradient(to left, var(--accent) 0%, rgba(243, 255, 249, 0) 100%);
+            background: linear-gradient(to left, var(--body) 0%, rgba(243, 255, 249, 0) 100%);
 
             svg {
               transform: rotate(-90deg) translate(15px, 50%);
