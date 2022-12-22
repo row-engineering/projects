@@ -8,17 +8,9 @@
 		},
 
 		run() {
-			if (document.readyState !== 'loading') {
-				this.setFallbackImg()
-				this.insertFeaturedVideo()
-				this.insertMediaCredit()
-			} else {
-				window.addEventListener('DOMContentLoaded', () => {
-					this.setFallbackImg()
-					this.insertFeaturedVideo()
-					this.insertMediaCredit()
-				})
-			}
+			this.setFallbackImg()
+			this.insertFeaturedVideo()
+			this.insertMediaCredit()
 		},
 
 		switchRubric() {
@@ -105,8 +97,12 @@
 
 	EOYRoundup.init()
 
-	window.addEventListener('DOMContentLoaded', () => {
+	if (document.readyState !== 'loading') {
 		EOYRoundup.run()
-	})
+	} else {
+		window.addEventListener('DOMContentLoaded', () => {
+			EOYRoundup.run()
+		})
+	}
 
 }())
