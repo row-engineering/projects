@@ -20,11 +20,8 @@
         dividers[1].insertAdjacentElement('afterend', div)
         dividers[1].remove()
       }
-      let button = div.querySelector('.button')
-      let newButton = document.createElement('button')
-      newButton.className = 'button'
-      newButton.innerHTML = button.innerHTML
-      button.parentNode.replaceChild(newButton, button)
+      let link = document.querySelector('.submission-instructions p:last-of-type a')
+      link.classList += 'button'
       let galleryArrows = '<div class="gallery__nav"><button class="gallery__arrow gallery__arrow--prev hidden" data-dir="prev"><svg><use xlink:href="#chevron"></use></svg></button><button class="gallery__arrow gallery__arrow--next" data-dir="next"><svg><use xlink:href="#chevron"></use></svg></button></div>'
       document.querySelector('figure.gallery').insertAdjacentHTML('afterbegin', galleryArrows)
     },
