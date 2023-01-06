@@ -48,7 +48,8 @@ import ajax from '../../shared/utils/ajax'
 
     saveArticlesData(articles) {
       articles.forEach(article => {
-        const path = article.link.replace(/(https?:\/\/)?(restofworld\.(test|xyz|org))/, '')
+        const top_level_domain = window.location.href.match('.([a-z]+)\/')[0].slice(1, -1);
+        const path = article.link.replace(new RegExp('(http(s)?:\/\/)?restofworld.' + `(${top_level_domain})`), '')
         if (article.id) {
           this.articles.push({
             id: article.id,

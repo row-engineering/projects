@@ -23,7 +23,7 @@
 			if (target) {
 				target.innerHTML = [
 					'<video width="100%" height="100%" autoplay loop muted>',
-						  '<source src="https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/01/group-buying-video-1k.mp4" type="video/mp4" />',
+						  `<source src="${_row.cdn}/wp-content/uploads/2021/01/group-buying-video-1k.mp4" type="video/mp4" />`,
 					'</video>'
 				].join('');
 			}
