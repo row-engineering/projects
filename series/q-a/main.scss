@@ -4,7 +4,10 @@
 .article--classic {
 	--mast: var(--bright);
 
-	.masthead { visibility: hidden; }	// hide until style class is updated
+	.masthead { 
+		visibility: hidden; // hide until style class is updated
+		z-index: 101;
+	}	
 
 	main { padding-top: 0; }
 
