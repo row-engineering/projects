@@ -47,10 +47,21 @@
 			&__section {
 				display: flex;
 				justify-content: center;
+
+				a {
+					background: var(--dmb);
+    			color: white;
+				}
+			}
+
+			&__title,
+			&__dek {
+				text-shadow: none;
 			}
 
 			&__title {
 				// color: var(--bright);
+				color: black;
 				font-size: 2.7rem;
 				text-align: center;
 				/* stylelint-disable-next-line declaration-no-important */
@@ -58,10 +69,8 @@
 				margin-top: 20px;
 			}
 
-			&__title,
 			&__dek {
-				color: black;
-				text-shadow: none;
+				color: var(--black, black);
 			}
 		}
 
