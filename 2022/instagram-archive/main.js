@@ -194,7 +194,11 @@ import config from './config'
             if (deltaY) {
               section.scrollLeft = section.scrollLeft || 0
               section.scrollLeft += deltaY
-              section.wrapper.style.transform = `translate3d(-${section.scrollLeft}px, 0, 0)`
+              if (section.scrollLeft < 0) {
+                section.scrollLeft = 0
+              } else {
+                section.wrapper.style.transform = `translate3d(-${section.scrollLeft}px, 0, 0)`
+              }
             }
           }
         } else {
