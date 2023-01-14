@@ -1,4 +1,4 @@
-// import '../../vendor/d3/d3.v3.min.js';
+// TO DO: update dependencies to latest D3, remove jQuery, etc
 
 (function() {
   const ClusterMap = {

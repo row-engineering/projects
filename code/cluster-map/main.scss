@@ -2,10 +2,14 @@
 
 #map {
 	max-width: calc(100vw - 40px);
+	display: flex;
+	justify-content: center;
 
 	svg {
 		width: calc(100vw - 40px);
 		height: calc((100vw - 40px) * .6);
+		max-height: calc(100vh - var(--header-height-1));
+    max-width: calc((100vh - var(--header-height-1)) / .6);
 	}
 }
 
