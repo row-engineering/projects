@@ -45,10 +45,14 @@
 			// create a new <g> group element
 			var g = svg.append('g');
 
-			// var projection = d3.geo.albers();
-			// var path = d3.geo.path().projection(projection).pointRadius(1);
-			
-			var quadtree;
+			// create, scale & translate the map projection
+			var projection = d3.geo.albers()
+					.scale(1000)
+					.translate([420, 250]);
+
+			// Create a path generator.
+			var path = d3.geo.path()
+					.projection(projection);
 
 			d3.json('/wp-content/projects/code/cluster-map/shipwrecks-geo.json', (error, geoData) => {
 				// debugger;
@@ -57,23 +61,11 @@
 				var points = geoData.points
 				var states = geoData.states
 
-				// create an original projection to compute scale
-				var projection = d3.geo.albers()
-						.scale(1)
-						.translate([0, 0]);
-	
-				// Create a path generator.
-				var path = d3.geo.path()
-						.projection(projection);
-	
-				// Update the projection to use computed scale & translate.
-				projection.scale(1000).translate([500, 250]);
-
 				// create the states
 				g.selectAll('.state')
 					.data(states.features)
 					.enter().append('path')
-					.attr('class', function (d) { return 'state state-' + d.properties.postal; })
+					.attr('class', function (d) { return 'state state-' + d.properties.NAME; })
 					.attr('d', path);
 
 				var pointsRaw = points.features.map(function (d, i) {
@@ -82,7 +74,7 @@
 					return point;
 				});
 
-				quadtree = d3.geom.quadtree()(pointsRaw);
+				var quadtree = d3.geom.quadtree()(pointsRaw);
 
 				// Find the nodes within the specified rectangle.
 				function search(quadtree, x0, y0, x3, y3) {
