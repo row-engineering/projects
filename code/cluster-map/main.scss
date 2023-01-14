@@ -1,0 +1,32 @@
+@import '../../symlinked-styles/production/variables';
+
+#map {
+	max-width: calc(100vw - 40px);
+
+	svg {
+		width: calc(100vw - 40px);
+		height: calc((100vw - 40px) * .6);
+	}
+}
+
+.state {
+  stroke: var(--bright);
+	stroke-opacity: 0.3;
+	fill: var(--accent);
+}
+
+.point {
+	circle {
+		fill: var(--bright);
+		opacity: 0.6;
+		cursor: pointer;
+	}
+
+	text {
+		fill: white;
+		font-family: $moderat;
+		font-size: 1.2rem;
+		text-anchor: middle;
+		opacity: 0;
+	}
+}
