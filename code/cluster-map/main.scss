@@ -1,3 +1,5 @@
+@import '../../symlinked-styles/production/variables';
+
 #map {
 	max-width: calc(100vw - 40px);
 
@@ -13,7 +15,18 @@
 	fill: var(--accent);
 }
 
-.centerPoint {
-	fill: var(--bright);
-	stroke: white;
+.point {
+	circle {
+		fill: var(--bright);
+		opacity: 0.6;
+		cursor: pointer;
+	}
+
+	text {
+		fill: white;
+		font-family: $moderat;
+		font-size: 1.2rem;
+		text-anchor: middle;
+		opacity: 0;
+	}
 }

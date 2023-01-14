@@ -48,7 +48,7 @@
 			// create, scale & translate the map projection
 			var projection = d3.geo.albers()
 					.scale(1200)
-					.translate([420, 250]);
+					.translate([450, 300]);
 
 			// Create a path generator.
 			var path = d3.geo.path()
@@ -70,7 +70,7 @@
 
 				var pointsRaw = points.features.map(function (d, i) {
 					var point = path.centroid(d);
-					point.push(i);
+					point.push(d.properties.name);
 					return point;
 				});
 
@@ -121,18 +121,30 @@
 						d3.min(clusterPoints, function (d) { return d[2].length; }),
 						d3.max(clusterPoints, function (d) { return d[2].length; })
 					])
-					.rangeRound([1, 50]);
+					.rangeRound([1, 75]);
 
-				g.selectAll('.centerPoint')
+				// create <g> with .point class for each cluster point
+				var point = g.selectAll('.point')
 					.data(clusterPoints)
-					.enter().append('circle')
-					.attr('class', function (d) { return 'centerPoint' })
+					.enter().append('g')
+					.attr('class', function (d) { return 'point'; })
+					
+				// append a scaled circle
+				point.append('circle')
 					.attr('cx', function (d) { return d[0]; })
 					.attr('cy', function (d) { return d[1]; })
 					.attr('r', function (d, i) { return pointSizeScale(d[2].length); })
 					.on('click', function (d, i) {
-						console.log(d, pointSizeScale(d[2].length));
+						var clusterCount = d[2].length
+						console.log(clusterCount);
 					})
+
+				// append text conditionally showing the cluster count of each point
+				point.append('text')
+					.attr('x', function (d) { return d[0]; })
+					.attr('y', function (d) { return d[1]; })
+					.attr('dy', function (d) { return '.3em'; })
+					.text(function (d) { return d[2].length > 100 ? d[2].length : '' })
 			});
 		},
 	}
