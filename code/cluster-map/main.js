@@ -36,7 +36,7 @@
 
 		buildMap() {
 			var width = 1000,
-				height = 500;
+				height = 600;
 
 			// create the <svg> element
 			var svg = d3.select('#map').append('svg')
@@ -47,7 +47,7 @@
 
 			// create, scale & translate the map projection
 			var projection = d3.geo.albers()
-					.scale(1000)
+					.scale(1200)
 					.translate([420, 250]);
 
 			// Create a path generator.
@@ -65,7 +65,7 @@
 				g.selectAll('.state')
 					.data(states.features)
 					.enter().append('path')
-					.attr('class', function (d) { return 'state state-' + d.properties.NAME; })
+					.attr('class', function (d) { return `state state-${d.properties.NAME}`; })
 					.attr('d', path);
 
 				var pointsRaw = points.features.map(function (d, i) {
@@ -95,7 +95,7 @@
 				}
 
 				var clusterPoints = [];
-				var clusterRange = 15;
+				var clusterRange = 25;
 
 				for (var x = 0; x <= width; x += clusterRange) {
 					for (var y = 0; y <= height; y += clusterRange) {
@@ -121,17 +121,14 @@
 						d3.min(clusterPoints, function (d) { return d[2].length; }),
 						d3.max(clusterPoints, function (d) { return d[2].length; })
 					])
-					.rangeRound([1, 15]);
+					.rangeRound([1, 50]);
 
 				g.selectAll('.centerPoint')
-					// .data(pointsRaw)
 					.data(clusterPoints)
 					.enter().append('circle')
 					.attr('class', function (d) { return 'centerPoint' })
 					.attr('cx', function (d) { return d[0]; })
 					.attr('cy', function (d) { return d[1]; })
-					.attr('fill', '#FFA500')
-					// .attr('r', function (d, i) { return 1; })
 					.attr('r', function (d, i) { return pointSizeScale(d[2].length); })
 					.on('click', function (d, i) {
 						console.log(d, pointSizeScale(d[2].length));

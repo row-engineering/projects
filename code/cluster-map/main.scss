@@ -3,7 +3,7 @@
 
 	svg {
 		width: calc(100vw - 40px);
-		height: calc((100vw - 40px) / 2);
+		height: calc((100vw - 40px) * .6);
 	}
 }
 
@@ -15,4 +15,5 @@
 
 .centerPoint {
 	fill: var(--bright);
+	stroke: white;
 }
