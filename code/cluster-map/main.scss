@@ -1,0 +1,31 @@
+#map {
+	max-width: calc(100vw - 40px);
+  border: 1px solid #000;
+
+	svg {
+		width: calc(100vw - 40px);
+		height: calc((100vw - 40px) / 2);
+	}
+}
+
+.state {
+  fill: #EEE;
+  stroke: #DDD;
+}
+
+.point {
+  fill: #F00;
+  stroke: #f00;
+}
+
+.node {
+  fill: none;
+  stroke: #ccc;
+  shape-rendering: crispEdges;
+}
+
+.brush .extent {
+  stroke: #fff;
+  fill-opacity: .125;
+  shape-rendering: crispEdges;
+}
