@@ -24,12 +24,15 @@
  *
  * IMPORTANT NOTES
  * `gulp` looks only for files named main.scss and main.js. then it compiles them into style.css and script.js
- *    This means if you have named your primary SCSS/JS files something different, they won't be compiled
+ *    - This means if you have named your primary SCSS/JS files something different, they won't be compiled
  * `gulp build` is automatically run on every deployment to staging and production
  *
  * TAKEAWAYS
  * always name your primary style/script files main.scss and main.js
  * always run `gulp` while developing
+ * 
+ * DOCS
+ * Primer on blobs: https://github.com/isaacs/node-glob#glob-primer
  *
  * Go forth and prosper!
 ************************************/
@@ -79,7 +82,7 @@ const resolveSymlinks = () => {
   })
 }
 const compileCSS = () => {
-  return gulp.src(['code/*/main.scss', '20**/*/main.scss', 'series/*/main.scss', 'pages/**/main.scss'], {base: './'})
+  return gulp.src(['@(code|20**|series|pages)/**/main.scss', '!**/node_modules/**/main.scss'], {base: './'})
     .pipe(scss())
     .on('error', streamError)
     .pipe(stylelint({ reporters: [{formatter: 'string', console: true }] }))
@@ -88,7 +91,7 @@ const compileCSS = () => {
     .pipe(gulp.dest('.'))
 }
 const minifyCSS = () => {
-  return gulp.src(['code/*/style.css', '20**/*/style.css', 'series/*/style.css', 'pages/**/style.css'], {base: './'})
+  return gulp.src(['@(code|20**|series|pages)/**/style.css', '!**/node_modules/**/style.css'], {base: './'})
     .pipe(cleanCSS())
     .on('error', streamError)
     .pipe(rename({ suffix: '.min' }))
@@ -99,7 +102,7 @@ const minifyCSS = () => {
   Scripts
 */
 const compileJS = (done) => {
-  glob('*(code|20**|series|pages)/**/main.js', (err, entries) => {
+  glob('@(code|20**|series|pages)/**/main.js', { ignore: '**/node_modules/**/main.js' }, (err, entries) => {
     if (err) done(err)
 
     const streams = entries.map((entry) => {
@@ -116,7 +119,7 @@ const compileJS = (done) => {
   })
 }
 const minifyJS = (done) => {
-  glob('*(code|20**|series|pages)/**/script.js', (err, entries) => {
+  glob('@(code|20**|series|pages)/**/script.js', { ignore: '**/node_modules/**/script.js' }, (err, entries) => {
     if (err) done(err)
 
     const streams = entries.map((entry) => {
@@ -135,9 +138,9 @@ const minifyJS = (done) => {
   Watch for Changes
 */
 const watch = () => {
-  gulp.watch(['code/*/main.js', '20**/*/main.js', 'series/*/main.js', 'pages/**/main.js', 'shared/**/*.js'], compileJS)
-  gulp.watch(['symlinked-styles/*.scss', '!symlinked-styles/production/*.scss'], resolveSymlinks)
-  gulp.watch(['code/*/main.scss', '20**/*/main.scss', 'series/*/main.scss', 'pages/**/main.scss', 'shared/**/*.scss'], compileCSS)
+  gulp.watch(['(code|20**|series|pages)/**/main.js', 'shared/**/*.js'], compileJS)
+  gulp.watch('symlinked-styles/*.scss', resolveSymlinks)
+  gulp.watch(['(code|20**|series|pages)/**/main.scss', 'shared/**/*.scss'], compileCSS)
 }
 
 /***************************** Exported Tasks *****************************/

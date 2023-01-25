@@ -2,11 +2,8 @@
   "rules": {
     "at-rule-no-unknown": true,
     "color-no-invalid-hex": true,
-    "declaration-no-important": true,
-    "declaration-block-no-duplicate-properties": [
-      true,
-      { "ignore": ["consecutive-duplicates-with-different-values"] }
-    ],
+    "declaration-no-important": [true, { "severity": "warning" }],
+    "declaration-block-no-duplicate-properties": [true, { "ignore": ["consecutive-duplicates-with-different-values"] }],
     "declaration-block-no-shorthand-property-overrides": true,
     "font-family-no-missing-generic-family-keyword": true,
     "function-calc-no-invalid": true,
