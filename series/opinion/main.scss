@@ -137,6 +137,11 @@
 		&__meta {
 			padding-top: 0;
 			border: none;
+
+			.post-subheader__meta-translation  {
+				margin-top: 5px;
+			}
+
 		}
 
 		&__translations {
