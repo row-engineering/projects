@@ -166,6 +166,11 @@ import config from './config'
             window.addEventListener('scroll', scrollCB, {passive: true})
           } else {
             window.removeEventListener('scroll', scrollCB, {passive: true})
+            if (entry.target.getBoundingClientRect().top < 0) { // scroll below section 
+              this.resetPosition(entry.target, false)
+            } else { // scroll above section
+              this.resetPosition(entry.target, true)
+            }
           }
         })
       }, { rootMargin: '-50%' })
@@ -199,6 +204,22 @@ import config from './config'
           }
         } else {
           section.scrollTop = false
+        }
+      })
+    },
+
+    resetPosition(breakoutSection, isAbove) {
+      this.sections.forEach(section => {
+        if (section.container.isEqualNode(breakoutSection)) {
+          const container = section.container.querySelector('.breakout-section__wrapper div')
+          if (isAbove) {
+            section.scrollLeft = 0
+            container.style.transform = 'translate3d(0, 0, 0)'
+          } else {
+            let scrollRightTransform = parseInt(breakoutSection.style.height) - innerHeight;
+            container.style.transform = `translate3d(-${scrollRightTransform}, 0, 0)`
+            section.scrollLeft = scrollRightTransform
+          }
         }
       })
     },
