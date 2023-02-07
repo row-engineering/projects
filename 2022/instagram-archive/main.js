@@ -166,11 +166,11 @@ import config from './config'
             window.addEventListener('scroll', scrollCB, {passive: true})
           } else {
             window.removeEventListener('scroll', scrollCB, {passive: true})
-            if (entry.target.getBoundingClientRect().top < 0) { // scroll below section 
-              this.resetPosition(entry.target, false)
-            } else { // scroll above section
-              this.resetPosition(entry.target, true)
-            }
+            this.sections.forEach(section => { 
+              const container = section.container
+              const isPlaceHolderBelowBottom = this.offsetTop(container) + container.offsetHeight > document.documentElement.scrollTop + innerHeight
+              this.resetPosition(section, isPlaceHolderBelowBottom)
+            })
           }
         })
       }, { rootMargin: '-50%' })
@@ -181,9 +181,9 @@ import config from './config'
     horizontalScroll(e) {
       this.sections.forEach(section => {
         const container = section.container
+        const isPlaceHolderBelowBottom = this.offsetTop(container) + container.offsetHeight > document.documentElement.scrollTop + innerHeight
         if (this.inFullView(container)) {
           const isPlaceHolderAboveTop = this.offsetTop(container) < document.documentElement.scrollTop
-          const isPlaceHolderBelowBottom = this.offsetTop(container) + container.offsetHeight > document.documentElement.scrollTop + innerHeight
           const scrollHorizontally = isPlaceHolderAboveTop && isPlaceHolderBelowBottom
 
           if (scrollHorizontally) {
@@ -204,24 +204,21 @@ import config from './config'
           }
         } else {
           section.scrollTop = false
+          this.resetPosition(section, isPlaceHolderBelowBottom)
         }
       })
     },
 
-    resetPosition(breakoutSection, isAbove) {
-      this.sections.forEach(section => {
-        if (section.container.isEqualNode(breakoutSection)) {
-          const container = section.container.querySelector('.breakout-section__wrapper div')
-          if (isAbove) {
-            section.scrollLeft = 0
-            container.style.transform = 'translate3d(0, 0, 0)'
-          } else {
-            let scrollRightTransform = parseInt(breakoutSection.style.height) - innerHeight;
-            container.style.transform = `translate3d(-${scrollRightTransform}, 0, 0)`
-            section.scrollLeft = scrollRightTransform
-          }
-        }
-      })
+    resetPosition(section, isAbove) {
+      const container = section.container.querySelector('.breakout-section__wrapper div')
+      if (isAbove) {
+        section.scrollLeft = 0
+        container.style.transform = 'translate3d(0, 0, 0)'
+      } else {
+        let scrollRightTransform = parseInt(section.container.style.height) - innerHeight
+        container.style.transform = `translate3d(-${scrollRightTransform}px, 0, 0)`
+        section.scrollLeft = scrollRightTransform
+      }
     },
 
     inFullView(el) {
