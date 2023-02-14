@@ -14,7 +14,7 @@
 			if (!this.container) return
 
 			const min = location.host.split('.')[1] === 'org' ? '.min' : ''
-			this.loadScript( `rellax/rellax${min}.js`, this.run )
+			this.loadScript( `rellax/rellax.row${min}.js`, this.run )
 		},
 
 		run() {

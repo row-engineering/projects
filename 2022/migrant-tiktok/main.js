@@ -24,7 +24,7 @@ import loadScript from '../../shared/utils/load-script'
 			if (this.isMobile) {
 				this.experienceForMobile()
 			} else {
-				loadScript( 'rellax/rellax.min.js', () => this.experienceForDesktop() )
+				loadScript( 'rellax/rellax.row.min.js', () => this.experienceForDesktop() )
 			}
 	
 			window.addEventListener('debouncedresize', () => this.checkRes())
@@ -141,7 +141,7 @@ import loadScript from '../../shared/utils/load-script'
 		checkRes() {
 			if (this.isMobile && !r.isMobile()) {
 				this.isMobile = false
-				loadScript( 'rellax/rellax.min.js', () => this.experienceForDesktop() )
+				loadScript( 'rellax/rellax.row.min.js', () => this.experienceForDesktop() )
 			} else if (!this.isMobile && r.isMobile()) {
 				if (this.rellax) this.rellax.destroy()
 				this.isMobile = true

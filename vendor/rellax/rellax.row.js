@@ -7,6 +7,9 @@
 //
 // Thanks to Paraxify.js and Jaime Cabllero
 // for parallax concepts
+//
+// ROW NOTE: This has been slightly modified so that it works with a custom wrapper that doesn't scroll internally
+// but rather should be tracked relative to the viewport (check git history).
 // ------------------------------------------
 
 (function (root, factory) {
@@ -371,8 +374,8 @@
     var deferredUpdate = function() {
       window.removeEventListener('resize', deferredUpdate);
       window.removeEventListener('orientationchange', deferredUpdate);
-      (self.options.wrapper ? self.options.wrapper : window).removeEventListener('scroll', deferredUpdate);
-      (self.options.wrapper ? self.options.wrapper : document).removeEventListener('touchmove', deferredUpdate);
+      (self.options.wrapper && !self.options.relativeToWrapper ? self.options.wrapper : window).removeEventListener('scroll', deferredUpdate);
+      (self.options.wrapper && !self.options.relativeToWrapper ? self.options.wrapper : document).removeEventListener('touchmove', deferredUpdate);
 
       // loop again
       loopId = loop(update);
@@ -391,8 +394,8 @@
         // Don't animate until we get a position updating event
         window.addEventListener('resize', deferredUpdate);
         window.addEventListener('orientationchange', deferredUpdate);
-        (self.options.wrapper ? self.options.wrapper : window).addEventListener('scroll', deferredUpdate, supportsPassive ? { passive: true } : false);
-        (self.options.wrapper ? self.options.wrapper : document).addEventListener('touchmove', deferredUpdate, supportsPassive ? { passive: true } : false);
+        (self.options.wrapper && !self.options.relativeToWrapper ? self.options.wrapper : window).addEventListener('scroll', deferredUpdate, supportsPassive ? { passive: true } : false);
+        (self.options.wrapper && !self.options.relativeToWrapper ? self.options.wrapper : document).addEventListener('touchmove', deferredUpdate, supportsPassive ? { passive: true } : false);
       }
     };
 

@@ -80,7 +80,7 @@ import loadScript from '../../shared/utils/load-script'
 				}
 			}
 			if (!this.isMobile && !is2G) {
-        loadScript('rellax/rellax.min.js', () => this.justRellax())
+        loadScript('rellax/rellax.row.min.js', () => this.justRellax())
       }
     },
 
@@ -147,7 +147,7 @@ import loadScript from '../../shared/utils/load-script'
         if (this.isMobile !== r.isMobile()) {
     			this.isMobile = r.isMobile()
           if (!this.rellax && !this.isMobile) {
-            loadScript('rellax/rellax.min.js', () => this.justRellax())
+            loadScript('rellax/rellax.row.min.js', () => this.justRellax())
           } else if (this.isMobile && this.rellax) {
             this.rellax.destroy()
             this.rellax = false

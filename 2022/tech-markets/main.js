@@ -4,8 +4,6 @@ import social from '../../shared/social'
 
 (function() {
 
-  console.log('TechMarkets')
-
   const TechMarkets = {
     
     articles: [],
