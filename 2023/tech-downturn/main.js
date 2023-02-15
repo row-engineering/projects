@@ -9,16 +9,16 @@ import social from '../../shared/social'
 			{
 				path: '/2023/foxconn-iphone-factory-china/',
 				id: false,
-				shortHed: 'Three word slug',
+				shortHed: '"iPhones are made in Hell"',
 				fullHed: '',
 				headerImg: false,
 				loaded: false,
 				el: false
 			},
 			{
-				path: '/2023/iphones-made-hell-4-months-inside/',
+				path: '/2023/sex-scam-village-india/',
 				id: false,
-				shortHed: 'Lorem ipsum dolor',
+				shortHed: 'Sextortion scammers',
 				fullHed: '',
 				headerImg: false,
 				loaded: false,
