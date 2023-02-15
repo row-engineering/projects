@@ -1,0 +1,449 @@
+import ajax from '../../shared/utils/ajax'
+import loadScript from '../../shared/utils/load-script'
+import social from '../../shared/social'
+
+(function() {
+
+  const TechDownturns = {
+    articles: [
+			{
+				path: '/2023/foxconn-iphone-factory-china/',
+				id: false,
+				shortHed: 'Three word slug',
+				fullHed: '',
+				headerImg: false,
+				loaded: false,
+				el: false
+			},
+			{
+				path: '/2023/iphones-made-hell-4-months-inside/',
+				id: false,
+				shortHed: 'Lorem ipsum dolor',
+				fullHed: '',
+				headerImg: false,
+				loaded: false,
+				el: false
+			},
+		],
+		loadedIdx: -1,	// to track the articles we've lazy-loaded
+		currentIdx: -1,	// to track the article the reader is currently on
+    loading: false,
+    allLoaded: false,
+    main: document.querySelector('main#content'),
+		topHeader: document.querySelector('.post-header'),
+    endOfPage: document.getElementById('bottom-article-recirc'),
+		isMobile: r.isMobile(),
+
+    init() {
+			document.body.classList.remove('masthead-state-1')
+      document.body.classList.add('masthead-state-2')
+      document.body.classList.add('downturns')
+
+      this.setInitialArticle()
+			this.initHeader()
+      this.initHistory()
+      this.initNavs()
+      this.addEventListeners()
+    },
+
+    /****************
+     * LAZY-LOADING *
+     ****************/
+
+    setInitialArticle() {
+      this.setInitialIdx()
+      this.setInitialData()
+      this.reorderArticles()
+    },
+
+    setInitialIdx() {
+      for (let i = 0, l = this.articles.length; i < l; i++) {
+        if (this.articles[i].path === location.pathname) {
+          this.loadedIdx = i
+          this.currentIdx = i
+          break
+        }
+      }
+
+      if (this.currentIdx < 0) {
+        throw 'Could not find current article within collection'
+      }
+    },
+
+    setInitialData() {
+      this.articles[this.currentIdx].loaded = true
+      this.articles[this.currentIdx].el = document.querySelector('main > article')
+      this.articles[this.currentIdx].id = _row.id
+      this.articles[this.currentIdx].fullHed = document.title
+      this.articles[this.currentIdx].headerImg = document.querySelector('.post-header__image')
+      this.articles[this.currentIdx].el.classList.add('post--active')
+    },
+
+		reorderArticles() {
+      const rearr = this.articles.slice(this.currentIdx).concat(this.articles.slice(0, this.currentIdx))
+      this.articles = rearr
+      this.currentIdx = 0
+    },
+
+    onScroll() {
+      if (!this.loading && !this.allLoaded && this.endOfPage.getBoundingClientRect().top < innerHeight * 3) {
+        this.loadNextArticle()
+      }
+      this.findCurrentArticle()
+    },
+
+    loadNextArticle() {
+			const nextIdx = this.articles[this.currentIdx + 1] ? this.currentIdx + 1 : 0
+			if (!this.articles[nextIdx].loaded) {
+				this.articles[this.currentIdx].el.classList.add('loading-next')
+
+				this.currentIdx = nextIdx
+				this.loadedIdx = nextIdx
+				this.loading = true
+
+        const nextArticlePath = this.articles[this.currentIdx].path
+        ajax(nextArticlePath, this.insertContent.bind(this))
+			} else {
+        this.allLoaded = true
+      }
+    },
+
+    insertContent(response) {
+      const div = document.createElement('div')
+      div.innerHTML = response
+      const content = div.querySelector('article.post')
+
+      this.articles[this.loadedIdx].id = parseInt(content.id.replace('post-', ''))
+      this.articles[this.loadedIdx].fullHed = div.querySelector('title').innerText
+      this.articles[this.loadedIdx].el = content
+      this.articles[this.loadedIdx].headerImg = content.querySelector('.post-header__image')
+
+			const prevIdx = this.loadedIdx > 0 ? this.loadedIdx - 1 : this.articles.length - 1
+			this.articles[prevIdx].el.classList.remove('loading-next')
+      this.endOfPage.insertAdjacentElement('beforebegin', content)
+			this.customHeader()
+
+      LazyLoad.observe(content)
+      Sharing.customize(content)
+
+      this.loading = false
+    },
+
+    findCurrentArticle() {
+      for (let i = 0, l = this.articles.length; i < l; i++) {
+        const article = this.articles[i]
+        if (article.el && this.articles[i].path !== location.pathname) {
+          const rect = article.el.getBoundingClientRect()
+          if (rect.top <= innerHeight * .33 && rect.bottom > innerHeight * .33) {
+						this.currentIdx = i
+            this.updateCurrentArticle(article)
+						this.manageReadingState(article)
+						this.justRellax()
+						this.updateNavs()
+            break
+          }
+        }
+      }
+    },
+
+    updateCurrentArticle(article) {
+      const pageTitle = article.fullHed
+
+			if (!this.navigating) {
+        history.pushState({ article: pageTitle }, '', article.path)
+        document.title = window.dataLayer.title = pageTitle
+      }
+
+      window.dataLayer.location = location.href
+      window.dataLayer.page = location.pathname
+
+      gtag('event', 'page_view', {
+        page_title: pageTitle,
+        page_location: location.href,
+        page_path: location.pathname,
+      })
+
+      gtag('event', 'Dynamic PV', {
+        'event_category': 'Infinite Scroll - Package',
+        'event_label': location.pathname,
+        'value': this.currentIdx + 1
+      })
+
+			// if we're still on the same article after 10 sec, not speed-scrolling, send a 'quality pageview'
+			const prevArticle = pageTitle
+			setTimeout(() => {
+				if (prevArticle === document.title) {
+					gtag('event', 'Engaged PV', {
+						'event_category': 'Infinite Scroll - Package',
+						'event_label': location.pathname,
+						'value': this.currentIdx + 1
+					})
+				}
+			}, 10000)
+    },
+
+    manageHistory(event) {
+      this.navigating = true
+
+      const path = location.pathname
+      let article = this.articles.filter(a => a.path === path)
+      article = article.length ? article[0] : false
+
+      if (article) {
+        const isFirst = (event.state.first_story) ? true : false
+        const self = this
+        setTimeout(function(){
+          if (isFirst) {
+            window.scrollTo(0, 0);
+          } else {
+            article.el.scrollIntoView()
+          }
+          setTimeout(function(){
+            self.navigating = false /* This timeout might not be needed, keeping for now */
+          }, 52)
+        }, 26)
+        this.manageReadingState(article)
+      } else {
+        this.navigating = false
+      }
+    },
+
+    initHistory() {
+      if (history.scrollRestoration) {
+        history.scrollRestoration = 'manual';
+      }
+      history.replaceState( { 'first_story': 1 }, document.title, location.path)
+
+      if (!window.dataLayer) {
+        window.dataLayer = {}
+      }
+    },
+
+    manageReadingState(article) {
+      const oldActive = document.querySelector('.post--active')
+      if (oldActive) {
+        oldActive.classList.remove('post--active')
+      }
+
+      const articleBod = article.el.querySelector('.post-content')
+      ReadingState.setCurrentContentEl(articleBod)
+
+      article.el.classList.add('post--active')
+    },
+
+    /**************
+     * NAVIGATION *
+     **************/
+    
+		initNavs() {
+      this.createNavs()
+
+      this.mobileNav = document.querySelector('.downturns__nav--mobile')
+      this.mobileNavItems = document.querySelectorAll('.downturns__nav--mobile li')
+      this.mobileNavLinks = document.querySelectorAll('.downturns__nav--mobile a')
+      this.desktopNavItems = document.querySelectorAll('.downturns__nav--desktop li')
+      this.mobileNavHeader = document.querySelector('.downturns__nav__header span')
+
+      this.updateNavs()
+    },
+
+		createNavs() {
+      let markup = '<ul>'
+      this.articles.forEach(article => {
+        markup += `<a href="${article.path}"><li>${article.shortHed}</li></a>`
+      })
+      markup += '</ul>'
+
+      const postContainer = document.querySelector('.post-container')
+      if (postContainer) {
+        const mobileNav = `
+          <div class="downturns__nav downturns__nav--mobile">
+            <button class="downturns__nav__header" aria-label="Toggle package table of contents">
+              <span></span>
+              <svg class="chevron"><use xlink:href='#chevron'></use></svg>
+              <svg class="x"><use xlink:href='#X'></use></svg>
+            </button>
+            ${markup}
+          </div>
+        `
+        postContainer.insertAdjacentHTML('afterbegin', mobileNav)
+      }
+
+      const readingHeadline = document.querySelector('.reading-header__headline')
+      if (readingHeadline) {
+        const desktopNav = `
+          <div class="downturns__nav downturns__nav--desktop">
+            ${markup}
+          </div>
+        `
+        readingHeadline.insertAdjacentHTML('afterend', desktopNav)
+      }
+    },
+
+		updateNavs() {
+      this.articles.forEach((article, idx) => {
+        if (this.currentIdx === idx) {
+          this.setNavItem(idx, true)
+					this.moveDesktopNav(article.el)
+        } else {
+          this.setNavItem(idx, false)
+        }
+      })
+    },
+
+    setNavItem(idx, active) {
+      if (active) {
+        this.mobileNavItems[idx].classList.add('active')
+        this.desktopNavItems[idx].classList.add('active')
+        this.mobileNavHeader.innerText = this.mobileNavItems[idx].innerText
+      } else {
+        this.mobileNavItems[idx].classList.remove('active')
+        this.desktopNavItems[idx].classList.remove('active')
+      }
+    },
+
+		toggleMobileNav() {
+			this.mobileNav.classList.toggle('open')
+			if (this.mobileNav.classList.contains('open')) {
+				document.body.classList.add('downturns--nav-open')
+			} else {
+				document.body.classList.remove('downturns--nav-open')
+			}
+		},
+
+		moveDesktopNav(articleEl) {
+			const readingHeadline = articleEl.querySelector('.reading-header__headline')
+			const desktopNav = document.querySelector('.downturns__nav--desktop')
+			if (readingHeadline && desktopNav) {
+				readingHeadline.insertAdjacentElement('afterend', desktopNav)
+			}
+		},
+
+    /********************
+     * PARALLAX HEADERS *
+     ********************/
+
+		initHeader() {
+			// if the connection is slow or the user has selected that they prefer reduced motion, skip parallax
+      const connection = navigator.connection || false;
+      const slowNetwork = connection && (connection.effectiveType.indexOf('3g') > -1 || connection.effectiveType.indexOf('2g') > -1)
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (slowNetwork || reducedMotion) {
+        return
+      }
+
+      const min = location.host.split('.')[1] === 'org' ? '.min' : ''
+			loadScript(`rellax/rellax.row${min}.js`, () => { this.customHeader(true) })
+		},
+
+		customHeader(initParallax = false) {
+			const currentArticle = this.articles[this.currentIdx]
+			const headerImg = currentArticle.headerImg
+
+			if (!headerImg) {
+				return
+			}
+
+			this.modifyHeaderImg(headerImg)
+
+			const img = headerImg.querySelector('img')
+			if (img.complete) {
+				this.addImgPanels(img, headerImg)
+				if (initParallax) {
+					this.justRellax()
+				}
+			} else {
+				img.addEventListener('load', () => {
+					this.addImgPanels(img, headerImg)
+					if (initParallax) {
+						this.justRellax()
+					}
+				}, { once: true })
+			}
+		},
+
+		modifyHeaderImg(headerImg) {
+			// we expect these articles to have two featured images set: a landscape crop and a portrait crop
+			// normally, we use the portrait crop on mobile and the landscape on desktop, but in this header, we actually want to reverse that
+			const headerImgSrcs = headerImg.querySelectorAll('source')
+			if (headerImgSrcs && headerImgSrcs.length === 2) {
+				const placeholder = headerImgSrcs[0].srcset
+				headerImgSrcs[0].srcset = headerImgSrcs[1].srcset
+				headerImgSrcs[1].srcset = placeholder
+			}
+
+			const imgWrapper = headerImg.querySelector('.image__wrapper.parallax')
+			if (imgWrapper) {
+				imgWrapper.classList.remove('parallax')
+			}
+
+			const img = headerImg.querySelector('img')
+			if (img) {
+				img.classList.add(`rellax-${this.currentIdx}-mobile`)
+				img.dataset.rellaxSpeed = 8
+				img.dataset.rellaxMin = -1000
+				img.dataset.rellaxMax = 0
+			}
+
+			headerImg.classList.add('show')
+		},
+
+		addImgPanels(img, container) {
+			const src = img.currentSrc
+
+			const speeds = [-12, 15, -7, 8, -11, 9]
+			let imgPanelsHTML = ''
+			for (let i = 0, n = speeds.length; i < n; i++) {
+				const s = speeds[i]
+				const rellaxAttrs = `data-rellax-speed="${s}" data-rellax-min="${s < 0 ? 0 : -1000}" data-rellax-max="${s < 0 ? 1000 : 0}"`
+				imgPanelsHTML += `<div class="downturns__img-panel rellax-${this.currentIdx}-desktop" ${rellaxAttrs}><span></span></div>`
+			}
+
+			container.setAttribute('style', `--bg: url(${src})`)
+			img.parentElement.insertAdjacentHTML('afterend', imgPanelsHTML)
+		},
+
+		justRellax() {
+			const currentArticle = this.articles[this.currentIdx]
+			const breakpoint = r.isMobile() ? 'mobile' : 'desktop'
+
+			this.articles.forEach(a => {
+				if (a.rellax) {
+					a.rellax.destroy()
+				}
+			})
+
+			currentArticle.rellax = new Rellax(`.rellax-${this.currentIdx}-${breakpoint}`, { wrapper: `#post-${currentArticle.id}`, relativeToWrapper: true })
+		},
+
+		checkRellax() {
+			if (this.isMobile !== r.isMobile()) {
+				this.isMobile = r.isMobile()
+				this.justRellax()
+			}
+		},
+
+    /*******************
+     * EVENT LISTENERS *
+     *******************/
+
+    addEventListeners() {
+
+      window.addEventListener('throttledscroll', () => this.onScroll())
+
+      window.addEventListener('popstate', (e) => this.manageHistory(e))
+      
+			window.addEventListener('debouncedresize', () => this.checkRellax())
+
+      this.mobileNavHeader.addEventListener('click', () => this.toggleMobileNav())
+
+      const navBG = document.querySelector('.nav__background')
+      if (navBG) {
+        navBG.addEventListener('click', () => this.toggleMobileNav())
+      }
+    },
+  }
+
+  TechDownturns.init()
+
+}())
