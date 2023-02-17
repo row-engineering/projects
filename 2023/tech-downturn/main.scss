@@ -15,8 +15,20 @@
 				fill: white;
 			}
 
-			&-navigation__open .icon-diacritic {
-				stroke: white;
+			&-navigation__open {
+				.icon-diacritic {
+					stroke: white;
+				}
+
+				&:hover .icon-diacritic {
+					fill: var(--accent);
+				}
+			}
+
+			@media (min-width: $desktop) {
+				&-branding__logo svg {
+					fill: var(--white);
+				}
 			}
 		}
 	}
@@ -42,6 +54,7 @@
 
 	/* HEADER */
 	.post.left .post-header {
+		color: var(--white);
 		background: var(--bright);
 
 		&__text {
@@ -70,8 +83,10 @@
 
 			&__dek {
 				font-family: $gtsectra;
-				padding-bottom: 50px;
-				border-bottom: 1px solid var(--accent);
+				// text-shadow: none;
+				max-width: $content-width;
+				padding-bottom: 30px;
+				border-bottom: 3px solid var(--accent);
 			}
 		}
 
@@ -93,6 +108,7 @@
 			}
 
 			img {
+				filter: brightness(.6);
 				min-width: 150vw;
 				min-height: 50vh;
 				object-fit: cover;
@@ -109,10 +125,19 @@
 		}
 	}
 
-	@media (min-width: $fullwell) {
+	// dark mode
+	&.dark-mode .post.left {
 		.post-header {
-			&__dek {
-				max-width: 600px;
+			&__text__title,
+			&__text__dek {
+				text-shadow: 0 0 20px rgb(255, 255, 255, 50%);
+			}
+
+			&__image {
+				img,
+				.downturns__img-panel {
+					filter: none;
+				}
 			}
 		}
 	}
@@ -128,6 +153,10 @@
 				&__title {
 					max-width: 70vw;
 					font-size: 5.5rem;
+				}
+
+				&__dek {
+					padding-bottom: 50px;
 				}
 			}
 
@@ -168,6 +197,7 @@
 						height: 100%;
 						min-width: 20vw;
 						transform: translate3d(0, 0, 0);
+						filter: brightness(.6);
 
 						span {
 							background: var(--bg);
@@ -256,7 +286,7 @@
         width: 10px;
         height: 10px;
         display: block;
-        background: var(--dmb);
+        background: var(--bright);
         position: absolute;
         top: 3px;
         left: 0;
@@ -303,7 +333,7 @@
           line-height: 1.25;
           padding: 20px 40px 15px 0;
           margin: 0 20px;
-          border-bottom: 2px solid var(--dmb);
+          border-bottom: 2px solid var(--bright);
         }
 
         svg {
@@ -316,12 +346,12 @@
           pointer-events: none;
 
           &.chevron {
-            stroke: var(--dmb);
+            stroke: var(--bright);
             opacity: 1;
           }
 
           &.x {
-            fill: var(--dmb);
+            fill: var(--bright);
             opacity: 0;
           }
         }
