@@ -1,32 +1,17 @@
 import ajax from '../../shared/utils/ajax'
 import loadScript from '../../shared/utils/load-script'
-import social from '../../shared/social'
 
 (function() {
 
   const TechDownturns = {
-    articles: [
-			{
-				path: '/2023/foxconn-iphone-factory-china/',
-				id: false,
-				shortHed: '"iPhones are made in Hell"',
-				fullHed: '',
-				headerImg: false,
-				loaded: false,
-				el: false
-			},
-			{
-				path: '/2023/sex-scam-village-india/',
-				id: false,
-				shortHed: 'Sextortion scammers',
-				fullHed: '',
-				headerImg: false,
-				loaded: false,
-				el: false
-			},
-		],
+    navHeds: {
+			'/foxconn-iphone-factory-china/': '"iPhones are made in Hell"',
+			'/sex-scam-village-india/': 'Sextortion scammers',
+		},
+		articles: [],
 		loadedIdx: -1,	// to track the articles we've lazy-loaded
 		currentIdx: -1,	// to track the article the reader is currently on
+		enableNavs: false,
     loading: false,
     allLoaded: false,
     main: document.querySelector('main#content'),
@@ -34,12 +19,36 @@ import social from '../../shared/social'
     endOfPage: document.getElementById('bottom-article-recirc'),
 		isMobile: r.isMobile(),
 
+		fetchFeed() {
+      const feedPath = '/feed/series/tech-downturns/json'
+      ajax(feedPath, (r) => this.getPublishedArticles(r), () => {
+				console.warn('Unable to fetch series feed')
+				this.init()
+			})
+    },
+
+    getPublishedArticles(responseText) {
+      let response
+      try {
+        response = JSON.parse(responseText)
+      } catch(e) {
+				console.warn('Unable to load series feed')
+      }
+
+			if (response && response.items) {
+				this.articles = response.items
+			}
+
+			this.init()
+    },
+
     init() {
 			document.body.classList.remove('masthead-state-1')
       document.body.classList.add('masthead-state-2')
       document.body.classList.add('downturns')
 
-      this.setInitialArticle()
+      this.saveArticlesData()
+			this.setInitialArticle()
 			this.initHeader()
       this.initHistory()
       this.initNavs()
@@ -50,10 +59,44 @@ import social from '../../shared/social'
      * LAZY-LOADING *
      ****************/
 
+    saveArticlesData() {
+      this.articles = this.articles.map(article => {
+				const domain = location.href.match('.([a-z]+)\/')[0].slice(1)
+				const path = article.link.replace(`/(http(s)?:\/\/)?restofworld.(${domain})/`, '')
+
+				const articleSlug = article.link.match(/\/2023\/([\w\-]+)/)
+				let navHed = false
+				if (articleSlug && articleSlug[1]) {
+					navHed = this.navHeds[`/${articleSlug[1]}/`]
+				}
+
+				return {
+					path,
+					id: article.id,
+					hed: article.title,
+					navHed,
+					socialHed: '',
+					headerImg: false,
+					el: false,
+					loaded: false,
+				}
+      })
+
+			if (this.articles.length > 1) {
+				this.enableNavs = true
+			}
+    },
+
     setInitialArticle() {
       this.setInitialIdx()
-      this.setInitialData()
-      this.reorderArticles()
+
+			if (this.currentIdx >= 0) {
+				this.setInitialData()
+				this.reorderArticles()
+			} else {
+				console.warn('Unable to find current article in published series')
+				this.seriesFailFallback()
+			}
     },
 
     setInitialIdx() {
@@ -64,18 +107,29 @@ import social from '../../shared/social'
           break
         }
       }
-
-      if (this.currentIdx < 0) {
-        throw 'Could not find current article within collection'
-      }
     },
+
+		seriesFailFallback() {
+			let hed = document.querySelector('.post-header__text__title')
+			hed = hed ? hed.innerHTML : document.title
+
+			this.articles = [{
+				hed,
+				navHed: false,
+				path: location.pathname,
+			}]
+			this.currentIdx = 0
+			this.loadedIdx = 0
+
+			this.setInitialData()
+		},
 
     setInitialData() {
       this.articles[this.currentIdx].loaded = true
-      this.articles[this.currentIdx].el = document.querySelector('main > article')
       this.articles[this.currentIdx].id = _row.id
-      this.articles[this.currentIdx].fullHed = document.title
+      this.articles[this.currentIdx].socialHed = document.title
       this.articles[this.currentIdx].headerImg = document.querySelector('.post-header__image')
+      this.articles[this.currentIdx].el = document.querySelector('main > article')
       this.articles[this.currentIdx].el.classList.add('post--active')
     },
 
@@ -114,7 +168,7 @@ import social from '../../shared/social'
       const content = div.querySelector('article.post')
 
       this.articles[this.loadedIdx].id = parseInt(content.id.replace('post-', ''))
-      this.articles[this.loadedIdx].fullHed = div.querySelector('title').innerText
+      this.articles[this.loadedIdx].socialHed = div.querySelector('title').innerText
       this.articles[this.loadedIdx].el = content
       this.articles[this.loadedIdx].headerImg = content.querySelector('.post-header__image')
 
@@ -123,6 +177,7 @@ import social from '../../shared/social'
       this.endOfPage.insertAdjacentElement('beforebegin', content)
 			this.customHeader()
 
+			new Article(content)
       LazyLoad.observe(content)
       Sharing.customize(content)
 
@@ -147,7 +202,7 @@ import social from '../../shared/social'
     },
 
     updateCurrentArticle(article) {
-      const pageTitle = article.fullHed
+      const pageTitle = article.socialHed
 
 			if (!this.navigating) {
         history.pushState({ article: pageTitle }, '', article.path)
@@ -234,8 +289,12 @@ import social from '../../shared/social'
     /**************
      * NAVIGATION *
      **************/
-    
+
 		initNavs() {
+			if (!this.enableNavs) {
+				return
+			}
+
       this.createNavs()
 
       this.mobileNav = document.querySelector('.downturns__nav--mobile')
@@ -250,7 +309,7 @@ import social from '../../shared/social'
 		createNavs() {
       let markup = '<ul>'
       this.articles.forEach(article => {
-        markup += `<a href="${article.path}"><li>${article.shortHed}</li></a>`
+        markup += `<a href="${article.path}"><li>${article.navHed ? article.navHed : article.hed}</li></a>`
       })
       markup += '</ul>'
 
@@ -432,18 +491,20 @@ import social from '../../shared/social'
       window.addEventListener('throttledscroll', () => this.onScroll())
 
       window.addEventListener('popstate', (e) => this.manageHistory(e))
-      
+
 			window.addEventListener('debouncedresize', () => this.checkRellax())
 
-      this.mobileNavHeader.addEventListener('click', () => this.toggleMobileNav())
+			if (this.enableNavs) {
+				const navBG = document.querySelector('.nav__background')
+				if (navBG) {
+					navBG.addEventListener('click', () => this.toggleMobileNav())
+				}
 
-      const navBG = document.querySelector('.nav__background')
-      if (navBG) {
-        navBG.addEventListener('click', () => this.toggleMobileNav())
-      }
+				this.mobileNavHeader.addEventListener('click', () => this.toggleMobileNav())
+			}
     },
   }
 
-  TechDownturns.init()
+  TechDownturns.fetchFeed()
 
 }())
