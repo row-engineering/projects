@@ -130,20 +130,15 @@ import loadScript from '../../shared/utils/load-script'
       this.articles[this.currentIdx].socialHed = document.title
       this.articles[this.currentIdx].headerImg = document.querySelector('.post-header__image')
       this.articles[this.currentIdx].el = document.querySelector('main > article')
+      this.articles[this.currentIdx].height = this.articles[this.currentIdx].el.clientHeight
       this.articles[this.currentIdx].el.classList.add('post--active')
     },
 
 		reorderArticles() {
       const rearr = this.articles.slice(this.currentIdx).concat(this.articles.slice(0, this.currentIdx))
       this.articles = rearr
+      this.loadedIdx = 0
       this.currentIdx = 0
-    },
-
-    onScroll() {
-      if (!this.loading && !this.allLoaded && this.endOfPage.getBoundingClientRect().top < innerHeight * 3) {
-        this.loadNextArticle()
-      }
-      this.findCurrentArticle()
     },
 
     loadNextArticle() {
@@ -151,11 +146,10 @@ import loadScript from '../../shared/utils/load-script'
 			if (!this.articles[nextIdx].loaded) {
 				this.articles[this.currentIdx].el.classList.add('loading-next')
 
-				this.currentIdx = nextIdx
 				this.loadedIdx = nextIdx
 				this.loading = true
 
-        const nextArticlePath = this.articles[this.currentIdx].path
+        const nextArticlePath = this.articles[this.loadedIdx].path
         ajax(nextArticlePath, this.insertContent.bind(this))
 			} else {
         this.allLoaded = true
@@ -167,15 +161,18 @@ import loadScript from '../../shared/utils/load-script'
       div.innerHTML = response
       const content = div.querySelector('article.post')
 
-      this.articles[this.loadedIdx].id = parseInt(content.id.replace('post-', ''))
-      this.articles[this.loadedIdx].socialHed = div.querySelector('title').innerText
-      this.articles[this.loadedIdx].el = content
-      this.articles[this.loadedIdx].headerImg = content.querySelector('.post-header__image')
-
 			const prevIdx = this.loadedIdx > 0 ? this.loadedIdx - 1 : this.articles.length - 1
 			this.articles[prevIdx].el.classList.remove('loading-next')
       this.endOfPage.insertAdjacentElement('beforebegin', content)
-			this.customHeader()
+
+      this.articles[this.loadedIdx].id = parseInt(content.id.replace('post-', ''))
+      this.articles[this.loadedIdx].socialHed = div.querySelector('title').innerText
+      this.articles[this.loadedIdx].el = content
+      this.articles[this.loadedIdx].height = content.clientHeight
+      this.articles[this.loadedIdx].headerImg = content.querySelector('.post-header__image')
+      this.articles[this.loadedIdx].loaded = true
+
+			this.customHeader(true)
 
 			new Article(content)
       LazyLoad.observe(content)
@@ -189,7 +186,7 @@ import loadScript from '../../shared/utils/load-script'
         const article = this.articles[i]
         if (article.el && this.articles[i].path !== location.pathname) {
           const rect = article.el.getBoundingClientRect()
-          if (rect.top <= innerHeight * .33 && rect.bottom > innerHeight * .33) {
+          if (rect.top <= innerHeight && rect.bottom > innerHeight) {
 						this.currentIdx = i
             this.updateCurrentArticle(article)
 						this.manageReadingState(article)
@@ -361,6 +358,22 @@ import loadScript from '../../shared/utils/load-script'
       }
     },
 
+    updateNavProgressBar() {
+      this.articles.forEach((article, i) => {
+        if (i === this.currentIdx) {
+          if (article.el) {
+            let portionRead = Math.abs(article.el.getBoundingClientRect().top) / article.height
+            if (portionRead > 1) portionRead = 1
+            this.mobileNavItems[i].style = `--complete: ${portionRead}`
+            this.desktopNavItems[i].style = `--complete: ${portionRead}`
+          }
+        } else {
+          this.mobileNavItems[i].style = '--complete: 0'
+          this.desktopNavItems[i].style = '--complete: 0'
+        }
+      })
+    },
+
 		toggleMobileNav() {
 			this.mobileNav.classList.toggle('open')
 			if (this.mobileNav.classList.contains('open')) {
@@ -376,6 +389,14 @@ import loadScript from '../../shared/utils/load-script'
 			if (readingHeadline && desktopNav) {
 				readingHeadline.insertAdjacentElement('afterend', desktopNav)
 			}
+		},
+
+		updateArticleHeights() {
+			this.articles.forEach(article => {
+				if (article.el) {
+					article.height = article.el.clientHeight
+				}
+			})
 		},
 
     /********************
@@ -396,7 +417,7 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		customHeader(initParallax = false) {
-			const currentArticle = this.articles[this.currentIdx]
+			const currentArticle = this.articles[this.loadedIdx]
 			const headerImg = currentArticle.headerImg
 
 			if (!headerImg) {
@@ -438,7 +459,7 @@ import loadScript from '../../shared/utils/load-script'
 
 			const img = headerImg.querySelector('img')
 			if (img) {
-				img.classList.add(`rellax-${this.currentIdx}-mobile`)
+				img.classList.add(`rellax-${this.loadedIdx}-mobile`)
 				img.dataset.rellaxSpeed = 8
 				img.dataset.rellaxMin = -1000
 				img.dataset.rellaxMax = 0
@@ -455,7 +476,7 @@ import loadScript from '../../shared/utils/load-script'
 			for (let i = 0, n = speeds.length; i < n; i++) {
 				const s = speeds[i]
 				const rellaxAttrs = `data-rellax-speed="${s}" data-rellax-min="${s < 0 ? 0 : -1000}" data-rellax-max="${s < 0 ? 1000 : 0}"`
-				imgPanelsHTML += `<div class="downturns__img-panel rellax-${this.currentIdx}-desktop" ${rellaxAttrs}><span></span></div>`
+				imgPanelsHTML += `<div class="downturns__img-panel rellax-${this.loadedIdx}-desktop" ${rellaxAttrs}><span></span></div>`
 			}
 
 			container.setAttribute('style', `--bg: url(${src})`)
@@ -469,15 +490,22 @@ import loadScript from '../../shared/utils/load-script'
 			this.articles.forEach(a => {
 				if (a.rellax) {
 					a.rellax.destroy()
+					a.rellax = false
 				}
 			})
 
 			currentArticle.rellax = new Rellax(`.rellax-${this.currentIdx}-${breakpoint}`, { wrapper: `#post-${currentArticle.id}`, relativeToWrapper: true })
 		},
 
-		checkRellax() {
+		checkHeaderImg() {
 			if (this.isMobile !== r.isMobile()) {
 				this.isMobile = r.isMobile()
+
+				const headerImg = this.articles[this.currentIdx].headerImg
+				const img = headerImg.querySelector('img')
+				const src = img.currentSrc
+				headerImg.setAttribute('style', `--bg: url(${src})`)
+
 				this.justRellax()
 			}
 		},
@@ -492,7 +520,7 @@ import loadScript from '../../shared/utils/load-script'
 
       window.addEventListener('popstate', (e) => this.manageHistory(e))
 
-			window.addEventListener('debouncedresize', () => this.checkRellax())
+			window.addEventListener('debouncedresize', () => this.onResize())
 
 			if (this.enableNavs) {
 				const navBG = document.querySelector('.nav__background')
@@ -503,6 +531,19 @@ import loadScript from '../../shared/utils/load-script'
 				this.mobileNavHeader.addEventListener('click', () => this.toggleMobileNav())
 			}
     },
+
+    onScroll() {
+      if (!this.loading && !this.allLoaded && this.endOfPage.getBoundingClientRect().top < innerHeight * 3) {
+        this.loadNextArticle()
+      }
+      this.findCurrentArticle()
+			this.updateNavProgressBar()
+    },
+
+		onResize() {
+			this.checkHeaderImg()
+			this.updateArticleHeights()
+		}
   }
 
   TechDownturns.fetchFeed()

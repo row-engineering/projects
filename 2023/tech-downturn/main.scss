@@ -254,6 +254,26 @@
 }
 
 /* NAV */
+
+.progress-bar {
+	z-index: 210;
+}
+
+.reading-header__sharing {
+	position: fixed;
+	bottom: 20px;
+	transition: opacity 150ms ease-in;
+
+	.sharing-header {
+		border-top: none;
+	}
+
+	.recirc-in-view & {
+		opacity: 0;
+		pointer-events: none;
+	}
+}
+
 .nav__background {
 	background-color: black;
 }
@@ -269,6 +289,11 @@
 	}
 
 	&__nav {
+		a {
+			border-bottom: none;
+			cursor: pointer;
+		}
+
     li {
       --complete: 0;
 
@@ -278,7 +303,7 @@
       font-weight: bold;
       position: relative;
       padding-left: 20px;
-      margin-bottom: 20px;
+      margin-bottom: 30px;
 
       // bullet points
       &::before {
@@ -291,10 +316,6 @@
         top: 3px;
         left: 0;
         opacity: 0.25;
-      }
-
-      a {
-        border-bottom: none;
       }
 
       &.active {
@@ -392,10 +413,31 @@
       }
     }
 
-    @media (min-width: $desktop) {
-      &--mobile {
-        display: none;
+		&--desktop {
+      li {
+        // nav progress bars
+        &::after {
+          content: '';
+          height: 1px;
+          background: var(--bright);
+          width: calc(100% - 20px);
+          position: absolute;
+          bottom: -10px;
+          left: 20px;
+          will-change: transform;
+          transform-origin: 0% 50%;
+          transform-style: preserve-3d;
+          transform: scale3d(var(--complete), 1, 1);
+          transition: transform 100ms ease;
+        }
       }
     }
   }
+}
+
+@media (min-width: $desktop) {
+	.progress-bar,
+	.downturns__nav--mobile {
+		display: none;
+	}
 }
