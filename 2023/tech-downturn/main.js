@@ -190,7 +190,6 @@ import loadScript from '../../shared/utils/load-script'
 						this.currentIdx = i
             this.updateCurrentArticle(article)
 						this.manageReadingState(article)
-						this.justRellax()
 						this.updateNavs()
             break
           }
@@ -414,6 +413,28 @@ import loadScript from '../../shared/utils/load-script'
 
       const min = location.host.split('.')[1] === 'org' ? '.min' : ''
 			loadScript(`rellax/rellax.row${min}.js`, () => { this.customHeader(true) })
+
+			this.setHeaderObserver()
+		},
+
+		setHeaderObserver() {
+			const options = { root: null, rootMargin: '34%', threshold: 0.01 }
+			this.headerObserver = new IntersectionObserver(entries => {
+				// when transitioning from one article to another, the intersection observer isn't perfectly in sync with
+				// the update to this.currentIdx. so we use entries[0].target to determine which header we're working with here.
+				// TO DO: would it make sense to use this header observer to also update this.currentIdx?
+				const headerImg = entries[0].target
+				const inView = entries[0].intersectionRatio > 0.01
+				if (inView) {
+					this.justRellax(headerImg)
+				} else {
+					const currentArticle = this.articles.find(a => a.headerImg === headerImg)
+					if (currentArticle.rellax && currentArticle.rellax.elems) {
+						currentArticle.rellax.destroy()
+						currentArticle.rellax = false
+					}
+				}
+			}, options)
 		},
 
 		customHeader(initParallax = false) {
@@ -430,13 +451,13 @@ import loadScript from '../../shared/utils/load-script'
 			if (img.complete) {
 				this.addImgPanels(img, headerImg)
 				if (initParallax) {
-					this.justRellax()
+					this.headerObserver.observe(headerImg)
 				}
 			} else {
 				img.addEventListener('load', () => {
 					this.addImgPanels(img, headerImg)
 					if (initParallax) {
-						this.justRellax()
+						this.headerObserver.observe(headerImg)
 					}
 				}, { once: true })
 			}
@@ -459,7 +480,8 @@ import loadScript from '../../shared/utils/load-script'
 
 			const img = headerImg.querySelector('img')
 			if (img) {
-				img.classList.add(`rellax-${this.loadedIdx}-mobile`)
+				img.classList.add('rellax-mobile')
+				img.dataset.idx = this.loadedIdx
 				img.dataset.rellaxSpeed = 8
 				img.dataset.rellaxMin = -1000
 				img.dataset.rellaxMax = 0
@@ -476,25 +498,21 @@ import loadScript from '../../shared/utils/load-script'
 			for (let i = 0, n = speeds.length; i < n; i++) {
 				const s = speeds[i]
 				const rellaxAttrs = `data-rellax-speed="${s}" data-rellax-min="${s < 0 ? 0 : -1000}" data-rellax-max="${s < 0 ? 1000 : 0}"`
-				imgPanelsHTML += `<div class="downturns__img-panel rellax-${this.loadedIdx}-desktop" ${rellaxAttrs}><span></span></div>`
+				imgPanelsHTML += `<div class="downturns__img-panel rellax-desktop" data-idx="${this.loadedIdx}" ${rellaxAttrs}><span></span></div>`
 			}
 
 			container.setAttribute('style', `--bg: url(${src})`)
 			img.parentElement.insertAdjacentHTML('afterend', imgPanelsHTML)
 		},
 
-		justRellax() {
-			const currentArticle = this.articles[this.currentIdx]
+		justRellax(headerImg) {
 			const breakpoint = r.isMobile() ? 'mobile' : 'desktop'
+			const rellaxLayer = headerImg.querySelector(`.rellax-${breakpoint}`)
+			const idx = rellaxLayer.dataset.idx
+			const rellaxSelector = `.rellax-${breakpoint}[data-idx="${idx}"]`
+			const wrapperID = this.articles[idx].el.id
 
-			this.articles.forEach(a => {
-				if (a.rellax) {
-					a.rellax.destroy()
-					a.rellax = false
-				}
-			})
-
-			currentArticle.rellax = new Rellax(`.rellax-${this.currentIdx}-${breakpoint}`, { wrapper: `#post-${currentArticle.id}`, relativeToWrapper: true })
+			this.articles[idx].rellax = new Rellax(rellaxSelector, { wrapper: `#${wrapperID}`, relativeToWrapper: true })
 		},
 
 		checkHeaderImg() {
@@ -506,7 +524,7 @@ import loadScript from '../../shared/utils/load-script'
 				const src = img.currentSrc
 				headerImg.setAttribute('style', `--bg: url(${src})`)
 
-				this.justRellax()
+				this.justRellax(headerImg)
 			}
 		},
 

@@ -92,6 +92,8 @@
 
 		&__image {
 			display: none; // hide until we switch the image
+			max-height: calc(var(--vh, 1vh) * 100);
+			max-width: $maxwidth;
 			transform: rotate(19deg) translate(-15%, -25%);
 
 			&,
