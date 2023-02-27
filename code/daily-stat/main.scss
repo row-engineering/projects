@@ -98,23 +98,20 @@
       font-family: $moderat;
       color: var(--bright);
       height: 34px;
-      width: 34px;
+      width: 25px;
       font-size: 22px;
       line-height: 1;
       position: relative;
       bottom: 13px;
       cursor: pointer;
-
-      &--prev { margin-right: 15px; }
-      &--next { margin-left: 15px; }
     }
 
     &__list {
       display: flex;
       flex-wrap: nowrap;
-      justify-content: space-around;
+      justify-content: space-evenly;
       align-items: center;
-      width: 100%;
+      width: 34%;
 
       li { transform: translateY(-15%); }
 
