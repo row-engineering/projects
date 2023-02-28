@@ -17,7 +17,7 @@ import loadScript from '../../shared/utils/load-script'
     main: document.querySelector('main#content'),
 		topHeader: document.querySelector('.post-header'),
     endOfPage: document.getElementById('bottom-article-recirc'),
-		isMobile: r.isMobile(),
+		isDesktop: r.isDesktop(),
 
 		fetchFeed() {
       const feedPath = '/feed/series/tech-downturns/json'
@@ -506,7 +506,7 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		justRellax(headerImg) {
-			const breakpoint = r.isMobile() ? 'mobile' : 'desktop'
+			const breakpoint = r.isDesktop() ? 'desktop' : 'mobile'
 			const rellaxLayer = headerImg.querySelector(`.rellax-${breakpoint}`)
 			const idx = rellaxLayer.dataset.idx
 			const rellaxSelector = `.rellax-${breakpoint}[data-idx="${idx}"]`
@@ -516,8 +516,8 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		checkHeaderImg() {
-			if (this.isMobile !== r.isMobile()) {
-				this.isMobile = r.isMobile()
+			if (this.isDesktop !== r.isDesktop()) {
+				this.isDesktop = r.isDesktop()
 
 				const headerImg = this.articles[this.currentIdx].headerImg
 				const img = headerImg.querySelector('img')

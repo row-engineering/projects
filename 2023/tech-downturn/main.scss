@@ -94,7 +94,8 @@
 			display: none; // hide until we switch the image
 			max-height: calc(var(--vh, 1vh) * 100);
 			max-width: $maxwidth;
-			transform: rotate(19deg) translate(-15%, -25%);
+			transform: rotate(19deg);
+    	transform-origin: top right;
 
 			&,
 			.image__container,
@@ -144,16 +145,22 @@
 		}
 	}
 
+	@media (min-height: 900px) {
+		.post.left .post-header__image {
+			transform: rotate(19deg) translateY(-24vh);
+		}
+	}
+
 	@media (min-width: $desktop) {
 		.post.left .post-header {
 			&__text {
-				max-width: 50vw;
+				max-width: min(50vw, $maxwidth * .5);
 				left: 20px;
 				bottom: 50%;
     		transform: translateY(50%);
 
 				&__title {
-					max-width: 70vw;
+					max-width: min(70vw, $maxwidth * .7);
 					font-size: 5.5rem;
 				}
 
@@ -165,23 +172,13 @@
 			&__image {
 				width: 60%;
 				height: auto;
-				transform: rotate(15deg) scale(1.2) translate(48%, -25%);
-				// transform: rotate(21deg) scale(1.4) translate(53%, -3%);
+				transform: rotate(15deg) scale(1.2) translate(55%, -20%);
+    		transform-origin: bottom right;
 
 				.image__container {
 					height: 0;
 					padding-bottom: 177.78%;
 				}
-
-				// .image__wrapper {
-				// 	height: 100%;
-				// 	width: 100%;
-				// }
-
-				// img {
-				// 	min-width: 60vw;
-				// 	min-height: 100vh;
-				// }
 
 				.image__wrapper {
 					width: 100%;
@@ -195,15 +192,15 @@
 
 					.downturns__img-panel {
 						display: block;
-						width: 20vw;
+						width: min(20vw, $maxwidth * .2);
 						height: 100%;
-						min-width: 20vw;
+						min-width: min(20vw, $maxwidth * .2);
 						transform: translate3d(0, 0, 0);
 						filter: brightness(.6);
 
 						span {
 							background: var(--bg);
-							background-size: 60vw;
+							background-size: min(60vw, $maxwidth * .6);
 							background-repeat: no-repeat;
 							position: absolute;
 							top: 0;
@@ -226,27 +223,27 @@
 
 						&:nth-of-type(2) span {
 							transform: translateX(-50%);
-							background-position: -10vw;
+							background-position: max(-10vw, calc($maxwidth * -.1));
 						}
 
 						&:nth-of-type(3) span {
 							transform: translateX(-100%);
-							background-position: -20vw;
+							background-position: max(-20vw, calc($maxwidth * -.2));
 						}
 
 						&:nth-of-type(4) span {
 							transform: translateX(-150%);
-							background-position: -30vw;
+							background-position: max(-30vw, calc($maxwidth * -.3));
 						}
 
 						&:nth-of-type(5) span {
 							transform: translateX(-200%);
-							background-position: -40vw;
+							background-position: max(-40vw, calc($maxwidth * -.4));
 						}
 
 						&:nth-of-type(6) span {
 							transform: translateX(-250%);
-							background-position: -50vw;
+							background-position: max(-50vw, calc($maxwidth * -.5));
 						}
 					}
 				}
