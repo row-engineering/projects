@@ -21,6 +21,7 @@ import loadScript from '../../shared/utils/load-script'
     endOfPage: document.getElementById('bottom-article-recirc'),
     embeds: document.getElementsByClassName('embed--restofworld'),
 		isDesktop: r.isDesktop(),
+		useParallax: true,
 
 		fetchFeed() {
       const feedPath = '/feed/series/global-tech-bad-year/json'
@@ -175,7 +176,7 @@ import loadScript from '../../shared/utils/load-script'
       this.articles[this.loadedIdx].headerImg = content.querySelector('.post-header__image')
       this.articles[this.loadedIdx].loaded = true
 
-			this.customHeader(true)
+			this.customHeader()
 
 			new Article(content)
       LazyLoad.observe(content)
@@ -406,18 +407,20 @@ import loadScript from '../../shared/utils/load-script'
      ********************/
 
 		initHeader() {
-			// if the connection is slow or the user has selected that they prefer reduced motion, skip parallax
-      const connection = navigator.connection || false;
+			const connection = navigator.connection || false;
       const slowNetwork = connection && (connection.effectiveType.indexOf('3g') > -1 || connection.effectiveType.indexOf('2g') > -1)
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      if (slowNetwork || reducedMotion) {
-        return
-      }
-
-      const min = location.host.split('.')[1] === 'org' ? '.min' : ''
-			loadScript(`rellax/rellax.row${min}.js`, () => { this.customHeader(true) })
-
-			this.setHeaderObserver()
+      
+			// if the connection is slow or the user has selected that they prefer reduced motion, skip parallax
+			if (slowNetwork || reducedMotion) {
+				this.useParallax = false
+				this.customHeader()
+      } else {
+				const min = location.host.split('.')[1] === 'org' ? '.min' : ''
+				loadScript(`rellax/rellax.row${min}.js`, () => { this.customHeader() })
+	
+				this.setHeaderObserver()
+			}
 		},
 
 		setHeaderObserver() {
@@ -440,7 +443,7 @@ import loadScript from '../../shared/utils/load-script'
 			}, options)
 		},
 
-		customHeader(initParallax = false) {
+		customHeader() {
 			const currentArticle = this.articles[this.loadedIdx]
 			const headerImg = currentArticle.headerImg
 
@@ -453,13 +456,13 @@ import loadScript from '../../shared/utils/load-script'
 			const img = headerImg.querySelector('img')
 			if (img.complete) {
 				this.addImgPanels(img, headerImg)
-				if (initParallax) {
+				if (this.useParallax) {
 					this.headerObserver.observe(headerImg)
 				}
 			} else {
 				img.addEventListener('load', () => {
 					this.addImgPanels(img, headerImg)
-					if (initParallax) {
+					if (this.useParallax) {
 						this.headerObserver.observe(headerImg)
 					}
 				}, { once: true })
