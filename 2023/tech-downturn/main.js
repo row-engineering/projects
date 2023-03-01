@@ -17,6 +17,7 @@ import loadScript from '../../shared/utils/load-script'
     main: document.querySelector('main#content'),
 		topHeader: document.querySelector('.post-header'),
     endOfPage: document.getElementById('bottom-article-recirc'),
+    embeds: document.getElementsByClassName('embed--restofworld'),
 		isDesktop: r.isDesktop(),
 
 		fetchFeed() {
@@ -548,6 +549,21 @@ import loadScript from '../../shared/utils/load-script'
 
 				this.mobileNavHeader.addEventListener('click', () => this.toggleMobileNav())
 			}
+
+      window.addEventListener('message', e => {
+				// TO DO: remove data viz demo URL
+        if (e.origin === location.origin || e.origin === 'https://row-tech-downturn-demo.netlify.app') {
+          [...this.embeds].forEach(embed => {
+						console.log('✉︎', e)
+            const iframe = embed.querySelector('iframe')
+            if (iframe.contentWindow === e.source) {
+              if (typeof e.data === 'number') {
+								iframe.height = `${e.data}px`
+							}
+            }
+          })
+        }
+      })
     },
 
     onScroll() {
