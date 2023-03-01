@@ -4,6 +4,7 @@ import loadScript from '../../shared/utils/load-script'
 (function() {
 
   const TechDownturns = {
+		projectTitle: 'Global tech’s very bad year',
     navHeds: {
 			'/global-tech-layoffs-data/': false,
 			'/h1b-visa-status-affected-by-tech-layoffs/': false,
@@ -330,6 +331,7 @@ import loadScript from '../../shared/utils/load-script'
 
       const readingHeadline = document.querySelector('.reading-header__headline')
       if (readingHeadline) {
+				readingHeadline.innerText = this.projectTitle
         const desktopNav = `
           <div class="downturns__nav downturns__nav--desktop">
             ${markup}
@@ -410,7 +412,7 @@ import loadScript from '../../shared/utils/load-script'
 			const connection = navigator.connection || false;
       const slowNetwork = connection && (connection.effectiveType.indexOf('3g') > -1 || connection.effectiveType.indexOf('2g') > -1)
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      
+
 			// if the connection is slow or the user has selected that they prefer reduced motion, skip parallax
 			if (slowNetwork || reducedMotion) {
 				this.useParallax = false
@@ -418,7 +420,7 @@ import loadScript from '../../shared/utils/load-script'
       } else {
 				const min = location.host.split('.')[1] === 'org' ? '.min' : ''
 				loadScript(`rellax/rellax.row${min}.js`, () => { this.customHeader() })
-	
+
 				this.setHeaderObserver()
 			}
 		},
