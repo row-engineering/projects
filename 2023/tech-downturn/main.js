@@ -23,7 +23,7 @@ import loadScript from '../../shared/utils/load-script'
 		isDesktop: r.isDesktop(),
 
 		fetchFeed() {
-      const feedPath = '/feed/series/tech-downturns/json'
+      const feedPath = '/feed/series/global-tech-bad-year/json'
       ajax(feedPath, (r) => this.getPublishedArticles(r), () => {
 				console.warn('Unable to fetch series feed')
 				this.init()
