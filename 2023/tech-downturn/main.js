@@ -41,7 +41,7 @@ import loadScript from '../../shared/utils/load-script'
       }
 
 			if (response && response.items) {
-				this.articles = response.items
+				this.articles = response.items.reverse()	// JSON feed is reverse-chron but we want chron
 			}
 
 			this.init()
@@ -57,7 +57,14 @@ import loadScript from '../../shared/utils/load-script'
 			this.initHeader()
       this.initHistory()
       this.initNavs()
+			this.setEmbedFallbackImgs()
       this.addEventListeners()
+
+      if (window.LazyLoad) {
+        LazyLoad.observe()
+      } else {
+        window.addEventListener('lazyloadReady', () => LazyLoad.observe())
+      }
     },
 
     /****************
@@ -178,6 +185,7 @@ import loadScript from '../../shared/utils/load-script'
       this.articles[this.loadedIdx].loaded = true
 
 			this.customHeader()
+			this.setEmbedFallbackImgs()
 
 			new Article(content)
       LazyLoad.observe(content)
@@ -535,6 +543,48 @@ import loadScript from '../../shared/utils/load-script'
 				this.justRellax(headerImg)
 			}
 		},
+
+    /**********
+     * EMBEDS *
+     **********/
+
+    setEmbedFallbackImgs() {
+			const articleEl = this.articles[this.currentIdx].el
+			const embeds = articleEl.querySelectorAll('.embed--restofworld.embed--fallback')
+
+			embeds.forEach(embed => {
+				this.setEmbedFallbackImg(embed)
+      })
+    },
+
+    setEmbedFallbackImg(embed) {
+      const image = embed.querySelector('.image')
+      if (image) {
+        const imageWrapper = image.querySelector('.image__wrapper')
+        const embedWrapper = embed.querySelector('.embed__wrapper')
+        const embedId = embedWrapper.id.replace('row-tech-downturn-demo.netlify.app-', '')
+        const img = imageWrapper.querySelector('img')
+        const loaded = !image.classList.contains('unloaded')
+        const imgDir = `/wp-content/projects/2023/tech-downturn/embeds/${embedId}`
+
+        let src, srcset
+        if (!loaded) {
+          src = 'data-src'
+          srcset = 'data-srcset'
+        } else {
+          src = 'src'
+          srcset = 'srcset'
+        }
+
+        imageWrapper.innerHTML = `
+          <picture>
+            <source ${srcset}="${imgDir}/desktop.png" media="(min-width: 768px)">
+            <source ${srcset}="${imgDir}/mobile.png" media="(max-width: 768px)">
+            <img sizes="${img.sizes}" ${src}="${imgDir}/mobile.png">
+          </picture>
+        `
+      }
+    },
 
     /*******************
      * EVENT LISTENERS *
