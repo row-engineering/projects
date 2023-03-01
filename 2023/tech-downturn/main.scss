@@ -48,7 +48,7 @@
     &.mast-ahoy:not(.mast-ahoy--recirc) .post--active .reading-header {
       opacity: 1;
       pointer-events: all;
-      transition: opacity 150ms ease 150ms;
+      // transition: opacity 150ms ease 150ms;
     }
   }
 
