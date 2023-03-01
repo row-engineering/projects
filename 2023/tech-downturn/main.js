@@ -5,8 +5,10 @@ import loadScript from '../../shared/utils/load-script'
 
   const TechDownturns = {
     navHeds: {
-			'/foxconn-iphone-factory-china/': '"iPhones are made in Hell"',
+			'/global-tech-layoffs-data/': false,
+			'/h1b-visa-status-affected-by-tech-layoffs/': false,
 			'/sex-scam-village-india/': 'Sextortion scammers',
+			'/foxconn-iphone-factory-china/': '"iPhones are made in Hell"',
 		},
 		articles: [],
 		loadedIdx: -1,	// to track the articles we've lazy-loaded
