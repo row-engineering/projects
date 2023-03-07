@@ -1,8 +1,9 @@
 /* v0.1 */
 
-var ಠ_ಠ = {
+var EXT = {
 
 	init: function() {
+		console.log('RoW Editorial Tools');
 		if (window.location.pathname.indexOf('/wp-admin/') === 0) {
 			return;
 		}
@@ -19,8 +20,6 @@ var ಠ_ಠ = {
 			href = '//restofworld.test' + href;
 		}
 
-		console.log(src);
-
 		var s = document.createElement('script');
 		s.setAttribute('type', 'text/javascript');
 		s.setAttribute('src', src);
@@ -36,8 +35,8 @@ var ಠ_ಠ = {
 	debug: function(){
 		// localStorage.setItem('row-extension-local', '1');
 		// localStorage.removeItem('row-extension-local');
-		return window.localStorage.getItem('row-extension-local') || false;
+		return window.localStorage.getItem('row-extension-local') ? true : false;
 	}
 }
 
-ಠ_ಠ.init();
+EXT.init();

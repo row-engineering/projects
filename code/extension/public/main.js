@@ -4,8 +4,8 @@ var ಠ_ಠ = {
 
 	init: function() {
 		var msg = (window.localStorage.getItem('row-extension-local')) ? ' (Debug)' : '';
-		console.log('Editor Tools v0.0.1' + msg);
-		if (window.location.pathname.indexOf('/wp-admin/') === 0) {
+		console.log('Editor Tools v0.0.2' + msg);
+		if (!window._row || window.location.pathname.indexOf('/wp-admin/') === 0) {
 			return;
 		}
 		this.insertButton();
@@ -57,9 +57,12 @@ var ಠ_ಠ = {
 		}
 
 		var postId = this.getId();
-		var link = '/wp-admin/post.php?post=' + postId + '&action=edit';
-		var text = '<a href="' + link + '" target="_blank">' + this.capitalize(pt) + '</a>';
+		var link = '/wp-admin/';
+		if (postId) {
+			link = '/wp-admin/post.php?post=' + postId + '&action=edit';
+		}
 
+		var text = '<a href="' + link + '" target="_blank">' + this.capitalize(pt) + '</a>';
 		if (tpl){
 			text += '&thinsp;/&thinsp;' + this.capitalize(tpl);
 		}
@@ -74,14 +77,6 @@ var ಠ_ಠ = {
 			html = '<a href="/region/' + region[1] + '/" target="_blank">' + region[0] + '</a>';
 		}
 		return html;
-	},
-
-	getWordCount: function(){
-		var t = document.body.getAttribute('data-template') || false;
-		if (t) {
-			return this.capitalize(t);
-		}
-		return 'Unknown'
 	},
 
 	getCopyStatus: function(){
@@ -161,9 +156,11 @@ var ಠ_ಠ = {
 	},
 
 	capitalize: function(text) {
-		return text.charAt(0).toUpperCase() + text.slice(1);
+		if (text.length > 1) {
+			return text.charAt(0).toUpperCase() + text.slice(1);
+		}
+		return text;
 	}
-
 }
 
 ಠ_ಠ.init();

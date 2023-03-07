@@ -10,6 +10,7 @@
 	border-left: 0;
 	background-color: rgba(256, 256, 256, 0.96);
 	border-radius: 0 5px 0 0;
+	color: black;
 }
 
 #extension-row > span {
@@ -24,6 +25,12 @@
 	width: 30px;
 	border-radius: 6px 0 0 0;
 	color: black;
+}
+
+#extension-row a {
+	color: black;
+	border-bottom-color: #D74E45;
+	text-decoration: none;
 }
 
 #extension-row a:hover {
@@ -73,4 +80,3 @@
 	background-color: palevioletred;
 	color: #333 !important;
 }
-
