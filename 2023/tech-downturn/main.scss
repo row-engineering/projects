@@ -112,7 +112,7 @@
 			}
 
 			img {
-				filter: brightness(.6);
+				// filter: brightness(.6);
 				min-width: 150vw;
 				min-height: 50vh;
 				object-fit: cover;
@@ -202,7 +202,7 @@
 						height: 100%;
 						min-width: min(20vw, $maxwidth * .2);
 						transform: translate3d(0, 0, 0);
-						filter: brightness(.6);
+						// filter: brightness(.6);
 
 						span {
 							background: var(--bg);
