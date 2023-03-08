@@ -95,7 +95,7 @@
 			display: none; // hide until we switch the image
 			max-height: calc(var(--vh, 1vh) * 100);
 			max-width: $maxwidth;
-			transform: rotate(19deg);
+			transform: rotate(19deg) translate(-8%, 5%);
     	transform-origin: top right;
 
 			&,
@@ -153,7 +153,7 @@
 
 	@media (min-height: 900px) {
 		.post.left .post-header__image {
-			transform: rotate(19deg) translateY(-24vh);
+			transform: rotate(19deg);
 		}
 	}
 
@@ -178,7 +178,7 @@
 			&__image {
 				width: 60%;
 				height: auto;
-				transform: rotate(15deg) scale(1.2) translate(55%, -20%);
+				transform: rotate(15deg) translate(55%, -45%);
     		transform-origin: bottom right;
 
 				.image__container {
