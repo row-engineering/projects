@@ -129,6 +129,11 @@
 		}
 	}
 
+	.post-image-credit::before,
+	.post-subheader::before {
+		display: none;
+	}
+
 	// dark mode
 	&.dark-mode .post.left {
 		.post-header {
