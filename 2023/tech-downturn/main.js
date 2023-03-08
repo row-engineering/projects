@@ -6,10 +6,11 @@ import loadScript from '../../shared/utils/load-script'
   const TechDownturns = {
 		projectTitle: 'Global tech’s very bad year',
     navHeds: {
-			'/global-tech-layoffs-data/': false,
-			'/h1b-visa-status-affected-by-tech-layoffs/': false,
-			'/sex-scam-village-india/': 'Sextortion scammers',
+			'/techs-bad-year-global-layoffs-data/': false,
+			'/techs-bad-year-h1b-visa-layoffs/': false,
+			'/techs-bad-year-nigeria-layoffs/': false,
 			'/foxconn-iphone-factory-china/': '"iPhones are made in Hell"',
+			'/sextortion-scammers-rural-india/': false,
 		},
 		articles: [],
 		loadedIdx: -1,	// to track the articles we've lazy-loaded
