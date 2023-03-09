@@ -628,7 +628,9 @@ import loadScript from '../../shared/utils/load-script'
         this.loadNextArticle()
       }
       this.findCurrentArticle()
-			this.updateNavProgressBar()
+			if (this.enableNavs) {
+				this.updateNavProgressBar()
+			}
     },
 
 		onResize() {
