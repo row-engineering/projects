@@ -113,13 +113,15 @@ import loadScript from '../../shared/utils/load-script'
     },
 
     setInitialIdx() {
-      for (let i = 0, l = this.articles.length; i < l; i++) {
-        if (this.articles[i].path.indexOf(location.pathname) > -1) {
-          this.loadedIdx = i
-          this.currentIdx = i
-          break
-        }
-      }
+			if (location.pathname.length > 1) {
+				for (let i = 0, l = this.articles.length; i < l; i++) {
+					if (this.articles[i].path.indexOf(location.pathname) > -1) {
+						this.loadedIdx = i
+						this.currentIdx = i
+						break
+					}
+				}
+			}
     },
 
 		seriesFailFallback() {
