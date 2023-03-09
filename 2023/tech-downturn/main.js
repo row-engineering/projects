@@ -313,7 +313,7 @@ import loadScript from '../../shared/utils/load-script'
       this.mobileNavItems = document.querySelectorAll('.downturns__nav--mobile li')
       this.mobileNavLinks = document.querySelectorAll('.downturns__nav--mobile a')
       this.desktopNavItems = document.querySelectorAll('.downturns__nav--desktop li')
-      this.mobileNavHeader = document.querySelector('.downturns__nav__header span')
+      this.mobileNavHeader = document.querySelector('.downturns__nav__header span span')
 
       this.updateNavs()
     },
@@ -330,7 +330,7 @@ import loadScript from '../../shared/utils/load-script'
         const mobileNav = `
           <div class="downturns__nav downturns__nav--mobile">
             <button class="downturns__nav__header" aria-label="Toggle package table of contents">
-              <span></span>
+              <span><span></span></span>
               <svg class="chevron"><use xlink:href='#chevron'></use></svg>
               <svg class="x"><use xlink:href='#X'></use></svg>
             </button>
