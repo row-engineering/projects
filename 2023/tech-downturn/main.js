@@ -439,7 +439,6 @@ import loadScript from '../../shared/utils/load-script'
 			this.headerObserver = new IntersectionObserver(entries => {
 				// when transitioning from one article to another, the intersection observer isn't perfectly in sync with
 				// the update to this.currentIdx. so we use entries[0].target to determine which header we're working with here.
-				// TO DO: would it make sense to use this header observer to also update this.currentIdx?
 				const headerImg = entries[0].target
 				const inView = entries[0].intersectionRatio > 0.01
 				if (inView) {
@@ -563,7 +562,7 @@ import loadScript from '../../shared/utils/load-script'
       if (image) {
         const imageWrapper = image.querySelector('.image__wrapper')
         const embedWrapper = embed.querySelector('.embed__wrapper')
-        const embedId = embedWrapper.id.replace('row-tech-downturn-demo.netlify.app-', '')
+        const embedId = embedWrapper.id.replace('-index', '')
         const img = imageWrapper.querySelector('img')
         const loaded = !image.classList.contains('unloaded')
         const imgDir = `/wp-content/projects/2023/tech-downturn/embeds/${embedId}`
@@ -609,10 +608,8 @@ import loadScript from '../../shared/utils/load-script'
 			}
 
       window.addEventListener('message', e => {
-				// TO DO: remove data viz demo URL
-        if (e.origin === location.origin || e.origin === 'https://row-tech-downturn-demo.netlify.app') {
+        if (e.origin === location.origin) {
           [...this.embeds].forEach(embed => {
-						console.log('✉︎', e)
             const iframe = embed.querySelector('iframe')
             if (iframe.contentWindow === e.source) {
               if (typeof e.data === 'number') {
