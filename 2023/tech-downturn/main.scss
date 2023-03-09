@@ -3,6 +3,10 @@
 
 .article {
 	/* MASTHEAD */
+	&:not(.downturns) .masthead {
+		display: none; 	// hide until after we switch the masthead state
+	}
+
 	&:not(.mast-ahoy) {
 		.masthead {
 			position: absolute;
