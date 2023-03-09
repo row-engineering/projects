@@ -565,7 +565,7 @@ import loadScript from '../../shared/utils/load-script'
         const embedId = embedWrapper.id.replace('-index', '')
         const img = imageWrapper.querySelector('img')
         const loaded = !image.classList.contains('unloaded')
-        const imgDir = `/wp-content/projects/2023/tech-downturn/embeds/${embedId}`
+        const imgDir = `/wp-content/projects/2023/tech-downturn/embeds/${embedId}/fallbacks`
 
         let src, srcset
         if (!loaded) {
@@ -578,9 +578,9 @@ import loadScript from '../../shared/utils/load-script'
 
         imageWrapper.innerHTML = `
           <picture>
-            <source ${srcset}="${imgDir}/desktop.png" media="(min-width: 768px)">
-            <source ${srcset}="${imgDir}/mobile.png" media="(max-width: 768px)">
-            <img sizes="${img.sizes}" ${src}="${imgDir}/mobile.png">
+            <source ${srcset}="${imgDir}/desktop.jpg" media="(min-width: 768px)">
+            <source ${srcset}="${imgDir}/mobile.jpg" media="(max-width: 768px)">
+            <img sizes="${img.sizes}" ${src}="${imgDir}/mobile.jpg">
           </picture>
         `
       }
