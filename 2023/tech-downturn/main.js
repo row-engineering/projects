@@ -22,7 +22,7 @@ import loadScript from '../../shared/utils/load-script'
 		topHeader: document.querySelector('.post-header'),
     endOfPage: document.getElementById('bottom-article-recirc'),
     embeds: document.getElementsByClassName('embed--restofworld'),
-		isDesktop: r.isDesktop(),
+		isMobile: r.isMobile(),
 		useParallax: true,
 
 		fetchFeed() {
@@ -522,7 +522,7 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		justRellax(headerImg) {
-			const breakpoint = r.isDesktop() ? 'desktop' : 'mobile'
+			const breakpoint = r.isMobile() ? 'mobile' : 'desktop'
 			const rellaxLayer = headerImg.querySelector(`.rellax-${breakpoint}`)
 			const idx = rellaxLayer.dataset.idx
 			const rellaxSelector = `.rellax-${breakpoint}[data-idx="${idx}"]`
@@ -532,8 +532,8 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		checkHeaderImg() {
-			if (this.isDesktop !== r.isDesktop()) {
-				this.isDesktop = r.isDesktop()
+			if (this.isMobile !== r.isMobile()) {
+				this.isMobile = r.isMobile()
 
 				const headerImg = this.articles[this.currentIdx].headerImg
 				const img = headerImg.querySelector('img')
