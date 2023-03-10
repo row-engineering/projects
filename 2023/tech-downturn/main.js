@@ -58,7 +58,7 @@ import loadScript from '../../shared/utils/load-script'
 			this.initHeader()
       this.initHistory()
       this.initNavs()
-			this.setEmbedFallbackImgs()
+			this.modifyEmbeds()
       this.addEventListeners()
 
       if (window.LazyLoad) {
@@ -188,7 +188,7 @@ import loadScript from '../../shared/utils/load-script'
       this.articles[this.loadedIdx].loaded = true
 
 			this.customHeader()
-			this.setEmbedFallbackImgs()
+			this.modifyEmbeds()
 
 			new Article(content)
       LazyLoad.observe(content)
@@ -550,14 +550,31 @@ import loadScript from '../../shared/utils/load-script'
      * EMBEDS *
      **********/
 
-    setEmbedFallbackImgs() {
+		modifyEmbeds() {
 			const articleEl = this.articles[this.currentIdx].el
 			const embeds = articleEl.querySelectorAll('.embed--restofworld.embed--fallback')
 
 			embeds.forEach(embed => {
+				this.setDarkModeParam(embed)
 				this.setEmbedFallbackImg(embed)
-      })
-    },
+			})
+		},
+
+		setDarkModeParam(embed) {
+			if (document.body.classList.contains('dark-mode')) {
+				const iframe = embed.querySelector('iframe')
+				if (iframe) {
+					const src = iframe.src
+					const dataSrc = iframe.dataset.src
+					if (src) {
+						iframe.src = src + '?dark=true'
+					}
+					if (dataSrc) {
+						iframe.dataset.src = dataSrc + '?dark=true'
+					}
+				}
+			}
+		},
 
     setEmbedFallbackImg(embed) {
       const image = embed.querySelector('.image')
