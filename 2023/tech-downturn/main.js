@@ -499,6 +499,13 @@ import loadScript from '../../shared/utils/load-script'
 				const placeholder = headerImgSrcs[0].srcset
 				headerImgSrcs[0].srcset = headerImgSrcs[1].srcset
 				headerImgSrcs[1].srcset = placeholder
+				headerImgSrcs.forEach(src => {
+					if (src.media === '(orientation: portrait) and (max-height: 900px)') {
+						src.sizes = '80vw'
+					} else {
+						src.sizes = '50vw'
+					}
+				})
 			}
 
 			const imgWrapper = headerImg.querySelector('.image__wrapper.parallax')
@@ -534,13 +541,15 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		justRellax(headerImg) {
-			const breakpoint = r.isMobile() ? 'mobile' : 'desktop'
-			const rellaxLayer = headerImg.querySelector(`.rellax-${breakpoint}`)
-			const idx = rellaxLayer.dataset.idx
-			const rellaxSelector = `.rellax-${breakpoint}[data-idx="${idx}"]`
-			const wrapperID = this.articles[idx].el.id
-
-			this.articles[idx].rellax = new Rellax(rellaxSelector, { wrapper: `#${wrapperID}`, relativeToWrapper: true })
+			if (useParallax) {
+				const breakpoint = r.isMobile() ? 'mobile' : 'desktop'
+				const rellaxLayer = headerImg.querySelector(`.rellax-${breakpoint}`)
+				const idx = rellaxLayer.dataset.idx
+				const rellaxSelector = `.rellax-${breakpoint}[data-idx="${idx}"]`
+				const wrapperID = this.articles[idx].el.id
+	
+				this.articles[idx].rellax = new Rellax(rellaxSelector, { wrapper: `#${wrapperID}`, relativeToWrapper: true })
+			}
 		},
 
 		checkHeaderImg() {
