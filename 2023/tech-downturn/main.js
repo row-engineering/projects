@@ -8,7 +8,7 @@ import loadScript from '../../shared/utils/load-script'
     navHeds: {
 			'/techs-bad-year-global-layoffs-data/': false,
 			'/techs-bad-year-h1b-visa-layoffs/': false,
-			'/techs-bad-year-nigeria-layoffs/': false,
+			'/techs-bad-year-nigeria-layoffs/': 'Laid-off Nigerian tech workers face a brutal job search',
 			'/foxconn-iphone-factory-china/': '"iPhones are made in Hell"',
 			'/sextortion-scammers-rural-india/': false,
 		},
@@ -321,7 +321,7 @@ import loadScript from '../../shared/utils/load-script'
 		createNavs() {
       let markup = '<ul>'
       this.articles.forEach(article => {
-        markup += `<a href="${article.path}"><li>${article.navHed ? article.navHed : article.hed}</li></a>`
+        markup += `<a href="${article.path}"><li><span>${article.navHed ? article.navHed : article.hed}</span></li></a>`
       })
       markup += '</ul>'
 

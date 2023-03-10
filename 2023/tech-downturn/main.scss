@@ -374,7 +374,6 @@
     li {
       --complete: 0;
 
-			@include overflow-line-ellipsis(3);
       font-family: $moderat;
       font-size: 1.6rem;
       line-height: 1.125;
@@ -382,6 +381,10 @@
       position: relative;
       padding-left: 20px;
       margin-bottom: 30px;
+
+			span {
+				@include overflow-line-ellipsis(3);
+			}
 
       // bullet points
       &::before {
