@@ -96,6 +96,10 @@ import loadScript from '../../shared/utils/load-script'
 
 			if (this.articles.length > 1) {
 				this.enableNavs = true
+				const readingHeader = document.querySelector('.reading-header')
+				if (readingHeader) {
+					readingHeader.classList.add('nav-enabled')
+				}
 			}
     },
 
