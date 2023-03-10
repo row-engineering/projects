@@ -33,12 +33,6 @@
 					fill: var(--accent);
 				}
 			}
-
-			@media (min-width: $desktop) {
-				&-branding__logo svg {
-					fill: var(--white);
-				}
-			}
 		}
 	}
 
@@ -86,15 +80,17 @@
 			}
 
 			&__section a {
+				color: white;
 				letter-spacing: 2px;
 				padding: 10px 0;
 				background: transparent;
-				border-top: 1px solid var(--accent);
+				border-top: 1px solid var(--dma);
     		border-bottom: none;
 			}
 
 			&__title,
 			&__dek {
+				color: white;
 				text-shadow: none;
 			}
 
@@ -109,7 +105,7 @@
 				// text-shadow: none;
 				max-width: $content-width;
 				padding-bottom: 30px;
-				border-bottom: 3px solid var(--accent);
+				border-bottom: 3px solid var(--dma);
 			}
 		}
 
@@ -149,23 +145,6 @@
 	.post-image-credit::before,
 	.post-subheader::before {
 		display: none;
-	}
-
-	// dark mode
-	&.dark-mode .post.left {
-		.post-header {
-			&__text__title,
-			&__text__dek {
-				text-shadow: 0 0 20px rgb(255, 255, 255, 50%);
-			}
-
-			&__image {
-				img,
-				.downturns__img-panel {
-					filter: none;
-				}
-			}
-		}
 	}
 
 	@media (min-height: 900px) {
