@@ -174,8 +174,15 @@ import loadScript from '../../shared/utils/load-script'
     insertContent(response) {
       const div = document.createElement('div')
       div.innerHTML = response
-      const content = div.querySelector('article.post')
 
+			const customStyles = div.querySelectorAll('style')
+			customStyles.forEach(style => {
+				if (style.innerHTML.indexOf('--bg') > -1) {
+					document.head.appendChild(style)
+				}
+			})
+			
+      const content = div.querySelector('article.post')
 			const prevIdx = this.loadedIdx > 0 ? this.loadedIdx - 1 : this.articles.length - 1
 			this.articles[prevIdx].el.classList.remove('loading-next')
       this.endOfPage.insertAdjacentElement('beforebegin', content)
