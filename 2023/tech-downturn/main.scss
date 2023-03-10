@@ -3,6 +3,10 @@
 
 .article {
 	/* MASTHEAD */
+	.masthead-branding__logo svg {
+		transition: none;
+	}
+
 	&:not(.downturns) .masthead {
 		display: none; 	// hide until after we switch the masthead state
 	}
