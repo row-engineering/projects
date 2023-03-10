@@ -73,8 +73,8 @@ import loadScript from '../../shared/utils/load-script'
 
     saveArticlesData() {
       this.articles = this.articles.map(article => {
-				const domain = location.href.match('.([a-z]+)\/')[0].slice(1)
-				const path = article.link.replace(`/(http(s)?:\/\/)?restofworld.(${domain})/`, '')
+				const domain = location.href.match('.([a-z]+)\/')[1]
+				const path = article.link.replace(new RegExp(`(https?:\/\/)?restofworld\.${domain}`), '')
 
 				const articleSlug = article.link.match(/\/2023\/([\w\-]+)/)
 				let navHed = false
@@ -180,7 +180,7 @@ import loadScript from '../../shared/utils/load-script'
 					document.head.appendChild(style)
 				}
 			})
-			
+
       const content = div.querySelector('article.post')
 			const prevIdx = this.loadedIdx > 0 ? this.loadedIdx - 1 : this.articles.length - 1
 			this.articles[prevIdx].el.classList.remove('loading-next')
