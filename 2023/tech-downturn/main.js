@@ -9,8 +9,7 @@ import loadScript from '../../shared/utils/load-script'
 			'/techs-bad-year-global-layoffs-data/': false,
 			'/techs-bad-year-h1b-visa-layoffs/': false,
 			'/techs-bad-year-nigeria-layoffs/': 'Laid-off Nigerian tech workers face a brutal job search',
-			'/foxconn-iphone-factory-china/': '"iPhones are made in Hell"',
-			'/sextortion-scammers-rural-india/': false,
+			'/techs-bad-year-global-companies/': false,
 		},
 		articles: [],
 		loadedIdx: -1,	// to track the articles we've lazy-loaded
