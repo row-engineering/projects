@@ -207,7 +207,7 @@ import loadScript from '../../shared/utils/load-script'
     findCurrentArticle() {
       for (let i = 0, l = this.articles.length; i < l; i++) {
         const article = this.articles[i]
-        if (article.el && this.articles[i].path !== location.pathname) {
+        if (article.el && location.pathname.indexOf(this.articles[i].path) < 0) {
           const rect = article.el.getBoundingClientRect()
           if (rect.top <= innerHeight && rect.bottom > innerHeight) {
 						this.currentIdx = i
