@@ -92,9 +92,9 @@ Templates.relatedStat = `
 
 /********************************* SOCIAL *********************************/
 Templates.socialBtn = `
-  <a href="<% this.link %>" title="Share on <% this.medium %>" data-platform="<% this.medium %>" target="_blank" rel="noopener noreferrer" class="share-btns__btn share-icon share-icon--<% this.medium %>">
-    <svg><use xlink:href="#<% this.medium %>"></use></svg>
-  </a>
+	<a href="<% this.link %>" title="Share on <% this.medium %>" data-platform="<% this.medium %>" target="_blank" rel="noopener noreferrer" class="share-btns__btn share-icon share-icon--<% this.medium %>">
+		<svg><use xlink:href="#<% this.medium %>"></use></svg>
+	</a>
 `
 
 export default Templates

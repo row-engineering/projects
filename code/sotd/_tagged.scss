@@ -9,13 +9,13 @@
 
 	&--empty {
 		opacity: 0;
-    pointer-events: none;
-    height: 40px;
-    overflow: hidden;
+		pointer-events: none;
+		height: 40px;
+		overflow: hidden;
 	}
 
 	.sotd-tagged__header {
-    font-size: 2rem;
+		font-size: 2rem;
 		text-align: center;
 		padding-bottom: 20px;
 		border-bottom: 1px solid black;
@@ -45,12 +45,12 @@
 			}
 
 			&__desc {
-        font-size: 1.6rem;
+				font-size: 1.6rem;
 
 				.no-relation {
 					font-style: italic;
 
-          span {
+					span {
 						display: block;
 						font-style: normal;
 						margin-top: 7px;
@@ -63,9 +63,9 @@
 	}
 
 	@media (min-width: $tablet) {
-    .sotd-tagged__header {
-      font-size: 2.2rem;
-    }
+		.sotd-tagged__header {
+			font-size: 2.2rem;
+		}
 
 		&__list {
 			&-item {
