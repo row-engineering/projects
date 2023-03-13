@@ -541,7 +541,7 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		justRellax(headerImg) {
-			if (useParallax) {
+			if (this.useParallax) {
 				const breakpoint = r.isMobile() ? 'mobile' : 'desktop'
 				const rellaxLayer = headerImg.querySelector(`.rellax-${breakpoint}`)
 				const idx = rellaxLayer.dataset.idx
