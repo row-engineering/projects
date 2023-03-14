@@ -96,6 +96,12 @@ import loadScript from '../../shared/utils/load-script'
 
 			if (this.articles.length > 1) {
 				this.enableNavs = true
+
+				const main = document.querySelector('main#content')
+				if (main) {
+					main.classList.add('infinite-scroll')
+				}
+
 				const readingHeader = document.querySelector('.reading-header')
 				if (readingHeader) {
 					readingHeader.classList.add('nav-enabled')
@@ -413,6 +419,7 @@ import loadScript from '../../shared/utils/load-script'
 			const readingHeadline = articleEl.querySelector('.reading-header__headline')
 			const desktopNav = document.querySelector('.downturns__nav--desktop')
 			if (readingHeadline && desktopNav) {
+				readingHeadline.innerText = this.projectTitle
 				readingHeadline.insertAdjacentElement('afterend', desktopNav)
 			}
 		},
@@ -547,7 +554,7 @@ import loadScript from '../../shared/utils/load-script'
 				const idx = rellaxLayer.dataset.idx
 				const rellaxSelector = `.rellax-${breakpoint}[data-idx="${idx}"]`
 				const wrapperID = this.articles[idx].el.id
-	
+
 				this.articles[idx].rellax = new Rellax(rellaxSelector, { wrapper: `#${wrapperID}`, relativeToWrapper: true })
 			}
 		},
