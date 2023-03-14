@@ -1,4 +1,4 @@
-@import '../../symlinked-styles/production/variables';
+@import "../../symlinked-styles/production/variables";
 
 .post {
 	&-header__image {
@@ -10,34 +10,43 @@
 		}
 	}
 
-	&-image-credit { display: none; }
+	&-image-credit {
+		display: none;
+	}
 
 	&-subheader__byline {
 		font-weight: normal;
-		a { font-weight: bold; }
+
+		a {
+			font-weight: bold;
+		}
+	}
+
+	.reading-header__headshot {
+		margin-bottom: 20px;
 	}
 
 	.page--article &-content > p:first-child {
 		font-family: $gtsectra;
 	}
 
-	.btbt-image img {
-		border-radius: 50%;
-		border: $default-border;
-		max-width: 120px;
-		margin-bottom: 20px;
-	}
-
 	@media (min-width: $tablet) {
-		&-header__text { border-bottom: 3px solid var(--bright); }
+		&-header {
+			&__text {
+				border-bottom: 3px solid var(--bright);
+			}
 
-		&-header__image.image {
-			float: right;
-			max-width: 265px;
-			margin-right: 40px;
-			margin-top: 60px;
-			margin-left: 30px;
-			img { border-radius: 30px; }
+			&__image.image {
+				float: right;
+				max-width: 265px;
+				margin-right: 40px;
+				margin-top: 60px;
+				margin-left: 30px;
+				
+				img {
+					border-radius: 30px;
+				}
+			}
 		}
 
 		.article--classic &-subheader__meta {
@@ -45,11 +54,15 @@
 			border-bottom: 0;
 		}
 
-		&-content { margin-top: 0; }
+		&-content {
+			margin-top: 0;
+		}
 	}
 
 	@media (min-width: $desktop) {
-		&-header__image.image { margin-right: 0; }
+		&-header__image.image {
+			margin-right: 0;
+		}
 	}
 
 	@media (min-width: $xlarge) {
@@ -57,11 +70,15 @@
 			margin-right: -150px;
 		}
 
-		.article--classic &-subheader__meta { max-width: 500px; }
+		.article--classic &-subheader__meta {
+			max-width: 500px;
+		}
 	}
 }
 
-/* 3 Minutes With */
+/******************
+ * 3 MINUTES WITH *
+ ******************/
 .btbt--3-minutes-with {
 	.post {
 		&-subheader__byline,

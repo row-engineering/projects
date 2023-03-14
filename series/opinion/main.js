@@ -48,7 +48,8 @@
 			this.authors = window.schema.NewsArticle.author || false
 
 			if (this.authors) {
-				this.editMasthead()
+				document.body.classList.add('series-opinion')
+
 				this.editImage()
 				this.customHeaders()
 				this.insertExplainers()
@@ -63,12 +64,6 @@
 				series = seriesSlug ? seriesSlug[1] : false
 			}
 			return series
-		},
-
-		editMasthead() {
-			document.body.classList.remove('masthead-state-1')
-			document.body.classList.add('masthead-state-2')
-			document.body.classList.add('series-opinion')
 		},
 
 		editImage() {
@@ -183,13 +178,13 @@
 					const hed = document.querySelector('.post-header h1')
 					const rubric = document.querySelector('.post-header h5')
 					if (hed && rubric) {
-						const rubricHTML = `<h5 class="section">${rubric.innerHTML}</h5>`
+						const rubricHTML = `<h5 class="reading-header__section section">${rubric.innerHTML}</h5>`
 						const hedHTML =	`<h2 class="reading-header__headline">${hed.innerHTML}</h2>`
 						readingHeader.insertAdjacentHTML('beforeend', rubricHTML + hedHTML)
 					}
 
-					bylineHTML = `<h2 class="opinion-byline">${bylineHTML}</h2>`
-					headshotsHTML = `<div class="opinion-headshots">${headshotsHTML}</div>`
+					bylineHTML = `<h3 class="reading-header__byline">${bylineHTML}</h3>`
+					headshotsHTML = `<div class="reading-header__headshot">${headshotsHTML}</div>`
 					readingHeader.insertAdjacentHTML('beforeend', bylineHTML + headshotsHTML)
 				}
 			}

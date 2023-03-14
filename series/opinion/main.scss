@@ -3,24 +3,6 @@
 
 .article--classic {
 
-	--mast: var(--bright);
-
-	&.masthead-state-1 {
-		.masthead {
-			visibility: hidden;
-		}
-	}
-
-	&.masthead-state-2 {
-		.masthead {
-			visibility: visible;
-		}
-
-		&:not(.mast-ahoy) .masthead {
-			z-index: 20;
-		}
-	}
-
 	main {
 		padding-top: 30px;
 	}
@@ -29,7 +11,9 @@
 		margin-top: 18px;
 	}
 
-	/* Header Modifications */
+	/************************
+	 * HEADER MODIFICATIONS *
+	 ************************/
 	.post {
 		&-header {
 			&__text {
@@ -85,14 +69,52 @@
 				max-width: calc(100vw - 40px);
 			}
 		}
+
+		@media (min-width: $tablet) {
+			&-header {
+				max-width: unset;
+				margin: 0 auto;
+
+				figcaption {
+					max-width: unset;
+				}
+			}
+
+			&-subheader__byline {
+				font-weight: normal;
+
+				a {
+					font-weight: bold;
+				}
+			}
+
+			&-image-credit {
+				display: none;
+			}
+		}
+
+		@media (min-width: $desktop) {
+			&-header__text {
+				margin-left: auto;
+				max-width: calc(100% - 290px);
+			}
+		}
+
+		@media (min-width: 1140px) {
+			&-header__text {
+				max-width: calc(100% - (50% - 280px));
+			}
+		}
 	}
 
-	/* Opinion Header + Reading Header */
+	/******************
+	 * OPINION HEADER *
+	 ******************/
 	.opinion-byline {
 		font-family: $moderat;
 		margin-top: 6px;
 		font-size: 1.8rem;
-		line-height: 1.15em;
+		line-height: 1.15;
 
 		a {
 			text-transform: uppercase;
@@ -178,9 +200,48 @@
 				}
 			}
 		}
+
+		@media (min-width: $desktop) {
+			display: block;
+			position: absolute;
+			left: 0px;
+			top: 0px;
+			width: 220px;
+			margin: 100px 30px 0 20px;
+
+			.opinion-headshots {
+				width: auto;
+				float: none;
+
+				&__img {
+					width: 140px;
+				}
+			}
+
+			.opinion-byline {
+				margin-top: 20px;
+			}
+
+			&__info {
+				width: auto;
+				float: none;
+			}
+
+			&--multiple {
+				.opinion-headshots__img {
+					max-width: 100px;
+				}
+			}
+		}
+
+		@media (min-width: $mw-plus) {
+			margin-left: calc((100vw - 1400px) / 2);
+		}
 	}
 
-	/* Opinion Explainer */
+	/*********************
+	 * OPINION EXPLAINER *
+	 *********************/
 	.opinion-explainer.image--right-rail {
 		float: none;
 		width: calc(100vw - 40px);
@@ -244,135 +305,36 @@
 				height: calc(90% - 15px);
 			}
 		}
-	}
 
-	@media (min-width: $fullwell) {
-		.post-header__text {
-			margin-right: 20px;
-			margin-left: 20px;
-			max-width: calc(100vw - 40px);
+		@media (min-width: $desktop) {
+			&:not(.translated) {
+				float: right;
+				margin: 5px 20px 20px 20px;
+				width: 100%;
+				min-width: 330px;
+				max-width: 340px;
+			}
+		}
+
+		@media (min-width: $mw-plus) {
+			float: right;
+			margin: 5px 20px 20px 20px;
+			width: 100%;
+			min-width: 330px;
+			max-width: 340px;
 		}
 	}
 
-	@media (min-width: $tablet) {
-		.masthead-branding__logo {
-			margin: 0;
-		}
-
-		.post {
-			&-header {
-				max-width: unset;
-				margin: 0 auto;
-
-				figcaption {
-					max-width: unset;
-				}
-			}
-
-			&-subheader__byline {
-				font-weight: normal;
-
-				a {
-					font-weight: bold;
-				}
-			}
-
-			&-image-credit {
-				display: none;
-			}
-		}
-	}
-
+	/******************
+	 * READING HEADER *
+	 ******************/
 	@media (min-width: $desktop) {
-		.post-header__text {
-			margin-left: auto;
-    	max-width: calc(100% - 290px);
-		}
-
 		&:not(.mast-ahoy) .reading-header {
 			top: -440px;
 		}
 
-		.reading-header {
-			a {
-				text-decoration: none;
-				border-bottom: 0;
-			}
-
-			.section a {
-				color: var(--bright);
-			}
-
-			h2 {
-				font-size: 2.2rem;
-				line-height: 1.15;
-			}
-
-			.opinion-byline {
-				font-size: 1.4rem;
-				margin-bottom: 20px;
-			}
-		}
-
-		.opinion-header {
-			display: block;
-			position: absolute;
-			left: 0px;
-			top: 0px;
-			width: 220px;
-			margin: 100px 30px 0 20px;
-
-			.opinion-headshots {
-				width: auto;
-				float: none;
-
-				&__img {
-					width: 140px;
-				}
-			}
-
-			.opinion-byline {
-				margin-top: 20px;
-			}
-
-			&__info {
-				width: auto;
-				float: none;
-			}
-
-			&--multiple {
-				.opinion-headshots__img {
-					max-width: 100px;
-				}
-			}
-		}
-
-		.opinion-explainer.image--right-rail:not(.translated) {
-			float: right;
-			margin: 5px 20px 20px 20px;
-			width: 100%;
-			min-width: 330px;
-			max-width: 340px;
-		}
-	}
-
-	@media (min-width: 1140px) {
-		.post-header__text {
-			max-width: calc(100% - (50% - 280px));
-		}
-	}
-
-	@media (min-width: $mw-plus) {
-		.opinion-header {
-			margin-left: calc((100vw - 1400px) / 2);
-		}
-
-		.opinion-explainer.image--right-rail {
-			float: right;
-			margin: 5px 20px 20px 20px;
-			width: 100%;
-			min-width: 330px;
-			max-width: 340px;
+		.reading-header__byline {
+			margin-bottom: 20px;
 		}
 	}
 }

@@ -5,13 +5,13 @@
 (function() {
 	const BTBT = {
 		init() {
-			this.img = this.getImg()
+			this.img = document.querySelector('.post-header__image img')
 			if (!this.img) return
 
 			this.getSeries()
 			this.getImgSrcset()
 			this.amendImage()
-			this.amendReadingHeader()
+			this.addReadingHeader()
 		},
 
 		getSeries() {
@@ -24,11 +24,6 @@
 			if (series) {
 				document.body.classList.add(`btbt--${series}`)
 			}
-		},
-
-		getImg() {
-			const img = document.querySelector('.post-header__image img') || false
-			return img
 		},
 
 		getImgSrcset() {
@@ -63,33 +58,36 @@
 			imgContainer.style.display = 'block'
 		},
 
-		amendReadingHeader(){
-			const readingHeader = document.querySelector('div.reading-header h2') || false
+		addReadingHeader(){
+			const readingHeader = document.querySelector('div.reading-header')
 			if (readingHeader) {
-
-				const headerImg = document.querySelector('figure.post-header__image img') || false
+				const headerImg = document.querySelector('figure.post-header__image img')
 				if (headerImg) {
-
 					let imgUrl = ''
-					const interval = window.setInterval(function() {
+					const interval = window.setInterval(() => {
 						try {
 							imgUrl = window.schema.NewsArticle.image.url
 							clearInterval(interval)
-							BTBT.addImage(readingHeader, imgUrl)
+							this.insertReadingHeaderHTML(readingHeader, imgUrl)
 						} catch(e) {}
 					}, 300)
 				}
 			}
 		},
 
-		addImage(el, imgUrl) {
-			const div = document.createElement( 'div' )
-			div.id = 'btbt-image'
-			div.className = 'btbt-image'
-			div.innerHTML = `<img src="${imgUrl}" srcset="${this.srcset}" sizes="(min-width: 992px) 120px, 0px"/>`
+		insertReadingHeaderHTML(readingHeader, imgUrl) {
+			const imgHTML = `<div class="reading-header__headshot"><img src="${imgUrl}" srcset="${this.srcset}" sizes="(min-width: 992px) 120px, 0px"/></div>`
 
-			el.parentNode.insertBefore( div, el )
-		}
+			let rubricHTML, hedHTML
+			const hed = document.querySelector('.post-header h1')
+			const rubric = document.querySelector('.post-header h5')
+			if (hed && rubric) {
+				rubricHTML = `<h5 class="reading-header__section section">${rubric.innerHTML}</h5>`
+				hedHTML =	`<h2 class="reading-header__headline">${hed.innerHTML}</h2>`
+			}
+
+			readingHeader.insertAdjacentHTML('beforeend', imgHTML + rubricHTML + hedHTML)
+		},
 	}
 
 	BTBT.init()
