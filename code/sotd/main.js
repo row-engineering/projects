@@ -145,7 +145,7 @@ const SOTD = {
 		},
 
 		updateURL() {
-			history.pushState({}, 'Stat of the Day', `/stat-of-the-day/${this.currentStat.slug}`)
+			history.pushState({}, 'Stat of the Day', `/stat-of-the-day/${this.currentStat.slug}/`)
 		},
 
 		sendPageView() {
@@ -217,7 +217,7 @@ const SOTD = {
 		},
 
 		updateSocialLinks(slug, headline, explanation) {
-			const link = `${location.origin}/stat-of-the-day/${slug}?utm-source=sharing`
+			const link = `${location.origin}/stat-of-the-day/${slug}/?utm-source=sharing`
 			const linkEncoded = encodeURIComponent(link)
 			const headEncoded = encodeURIComponent(headline)
 			const social = []

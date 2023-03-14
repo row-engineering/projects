@@ -81,7 +81,7 @@ Templates.related = `
 `
 
 Templates.relatedStat = `
-	<a class="sotd-tagged__list-item <% this.palette %>" href="/stat-of-the-day/<% this.slug %>">
+	<a class="sotd-tagged__list-item <% this.palette %>" href="/stat-of-the-day/<% this.slug %>/">
 		<div class="sotd-tagged__list-item__stat sotd-stat sotd-tagged__list-item__stat--<% this.fontSize %>"><% this.statistic %></div>
 		<div class="sotd-tagged__list-item__info">
 			<div class="sotd-tagged__list-item__desc sotd-desc"><% this.description %></div>
