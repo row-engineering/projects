@@ -8,19 +8,10 @@ $skyblue: #AFDDFF;
 .page--article {
 	--mast: var(--bright);
 
-	.masthead {
-		visibility: hidden;	// hide until style class is updated
-	}
-
-	&:not(.mast-ahoy) .masthead {
-		position: absolute;
-		background: transparent;
-	}
-
 	.post-header {
 		display: flex;
     flex-direction: column-reverse;
-    padding-top: var(--header-height-2);
+    padding-top: var(--masthead-height);
 		height: auto;
 		background: $skyblue;
 

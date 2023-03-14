@@ -1,3 +1,5 @@
+// https://restofworld.org/2020/the-slang-heard-round-the-world/
+
 (function() {
 	const Lingo = {
 		init() {
@@ -9,7 +11,6 @@
 
 			// other customizations
 			this.moveFeaturedImage()
-			this.switchMasthead()
 			this.moveMeta()
 
 			// init intersection listeners for desktop scroll
@@ -31,15 +32,9 @@
 			this.headerImg.insertAdjacentElement('afterbegin', img)
 		},
 
-		switchMasthead() {
-			document.body.classList.remove('masthead-state-1')
-			document.body.classList.add('masthead-state-2')
-			document.querySelector('.masthead').style.visibility = 'visible'
-		},
-
 		moveMeta() {
 			const meta = document.querySelector('.post-subheader')
-			const introEnd = document.querySelector('.chapter_break')
+			const introEnd = document.querySelector('.chapter_break') || document.querySelector('hr')
 			introEnd.insertAdjacentElement('beforebegin', meta)
 		},
 

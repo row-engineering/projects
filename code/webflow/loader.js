@@ -1,6 +1,7 @@
+// https://restofworld.org/2020/whats-on-your-homescreen/
+
 var WF_Loader = {
 	init: function() {
-
 
 		if (location.hash === '#/original') {
 			console.log('Displaying original post');
@@ -83,7 +84,6 @@ var WF_Loader = {
 		}
 
 		// Catch BODY class
-		var currentClass = document.body.className.replace('masthead-state-1', '');
 		document.body.className = currentClass + ' ' + sandbox.querySelector('body').className;
 
 		// Disable SCRIPTS

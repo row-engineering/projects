@@ -8,11 +8,6 @@
 	padding: 20px;
 }
 
-.masthead {
-	--mast: var(--bright);
-	visibility: hidden;		// display once the style has been updated via JS
-}
-
 .sotd {
 	&-header {
 		margin-bottom: 20px;

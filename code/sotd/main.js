@@ -1,3 +1,5 @@
+// https://restofworld.org/stat-of-the-day/
+
 import ElastiStack from '../../vendor/elastistack/elastistack.row';
 import Templates from './template'
 import social from '../../shared/social'
@@ -15,7 +17,6 @@ const SOTD = {
 			if (!this.container || !window._items) return
 
 			document.documentElement.scrollTop = 0
-			this.adjustMasthead()
 			this.adjustRecirc()
 
 			this.socialBtns = social
@@ -28,12 +29,6 @@ const SOTD = {
 			this.insertHTML()
 			this.saveSelectors()
 			this.addEventListeners()
-		},
-
-		adjustMasthead() {
-			document.body.classList.remove('masthead-state-1')
-			document.body.classList.add('masthead-state-2')
-			document.querySelector('.masthead').style.visibility = 'visible'
 		},
 
 		adjustRecirc() {

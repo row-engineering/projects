@@ -1,12 +1,10 @@
-@import '../../symlinked-styles/production/variables';
-@import '../../symlinked-styles/production/helpers';
+@import "../../symlinked-styles/production/variables";
+@import "../../symlinked-styles/production/helpers";
 
 .article--classic {
-	--mast: var(--bright);
-
-	.masthead { visibility: hidden; }	// hide until style class is updated
-
-	main { padding-top: 0; }
+	main {
+		padding-top: 0;
+	}
 
 	.post {
 		&-header {
@@ -18,9 +16,17 @@
 				padding-bottom: 30px;
 				border-bottom: 3px solid var(--bright);
 
-				&__section { margin: 0; }
-				&__title { margin: 20px 0 0; }
-				&__dek { margin: 10px 0 0; }
+				&__section {
+					margin: 0;
+				}
+
+				&__title {
+					margin: 20px 0 0;
+				}
+
+				&__dek {
+					margin: 10px 0 0;
+				}
 			}
 
 			&__image {
@@ -28,7 +34,7 @@
 
 				#featured-video-player {
 					height: calc(100% - 20px);
-					
+
 					iframe {
 						height: 100%;
 					}
@@ -43,13 +49,19 @@
 			}
 		}
 
-		&-subheader__meta { border-bottom: 0; }
+		&-subheader__meta {
+			border-bottom: 0;
+		}
 
-		&-image-credit { display: none; }
+		&-image-credit {
+			display: none;
+		}
 	}
 
 	@media (min-width: $tablet) {
-		main { padding-top: 20px; }
+		main {
+			padding-top: 20px;
+		}
 
 		.post {
 			&-header {
@@ -67,7 +79,7 @@
 					flex-direction: column;
 					justify-content: center;
 					height: calc(50vw - 20px);
-					max-height: calc(100vh - var(--header-height-1) - 25px);
+					max-height: calc(100vh - var(--masthead-height) - 25px);
 					margin: 0 20px 0 0;
 					padding: 0;
 					border: 0;
@@ -76,25 +88,37 @@
 				&__image {
 					flex-basis: 50%;
 					flex-shrink: 1;
-					max-width: calc(100vh - var(--header-height-1) - 20px);
-					figcaption { font-size: 1rem; }
+					max-width: calc(100vh - var(--masthead-height) - 20px);
+
+					figcaption {
+						font-size: 1rem;
+					}
 				}
 			}
 
-			&-content { margin-top: 0; }
+			&-content {
+				margin-top: 0;
+			}
 		}
 	}
 
 	@media (min-width: $tablet) and (max-width: $desktop) {
 		.post {
 			&-header__text {
-				&__title { font-size: 3.6rem; }
-				&__dek { font-size: 2.4rem; }
+				&__title {
+					font-size: 3.6rem;
+				}
+
+				&__dek {
+					font-size: 2.4rem;
+				}
 			}
 		}
 	}
 
 	@media (min-width: $desktop) {
-		.post-header__text { margin: 0 40px 0 60px; }
+		.post-header__text {
+			margin: 0 40px 0 60px;
+		}
 	}
 }

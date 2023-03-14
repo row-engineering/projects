@@ -10,16 +10,11 @@ html {
 
 	/* Article Overrides */
 
-	.masthead {
-		visibility: hidden;
-	}
+	&:not(.mast-ahoy) .masthead {
+		--bright: white;
 
-	&:not(.mast-ahoy) {
-		.masthead {
-			--bright: white;
-
-			position: absolute;
-			background: transparent;
+		&-eyebrow {
+			color: white;
 		}
 	}
 

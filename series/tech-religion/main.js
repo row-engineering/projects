@@ -1,3 +1,5 @@
+// https://restofworld.org/series/tech-religion/
+
 (function techrelSeriesPage() {
 	const header = document.querySelector('.archive-header')
 	const hed = document.querySelector('.archive-header__title')

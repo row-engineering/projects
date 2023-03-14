@@ -7,17 +7,10 @@
 
 			if (!this.container) return
 
-			this.switchMasthead()
 			this.parallax()
 			this.arrangeHeader()
 			this.formatQuestioneer()
 			this.amendReadingHeader()
-		},
-
-		switchMasthead() {
-			document.body.classList.remove('masthead-state-1')
-			document.body.classList.add('masthead-state-2')
-			document.querySelector('.masthead').style.visibility = 'visible'
 		},
 
 		parallax() {

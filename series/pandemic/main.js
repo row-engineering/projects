@@ -1,3 +1,5 @@
+// https://restofworld.org/series/year-of-the-pandemic/
+
 (function pandemicSeriesPage() {
 	const header = document.querySelector('.archive-header')
 	const hed = document.querySelector('.archive-header__title')
