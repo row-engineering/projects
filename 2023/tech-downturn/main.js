@@ -632,7 +632,10 @@ import loadScript from '../../shared/utils/load-script'
 					navBG.addEventListener('click', () => this.toggleMobileNav())
 				}
 
-				this.mobileNavHeader.addEventListener('click', () => this.toggleMobileNav())
+				const navBtn = document.querySelector('.downturns__nav__header')
+				if (navBtn) {
+					navBtn.addEventListener('click', () => this.toggleMobileNav())
+				}
 			}
 
       window.addEventListener('message', e => {
