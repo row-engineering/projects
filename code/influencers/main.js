@@ -1,3 +1,5 @@
+// https://restofworld.org/2020/meet-the-influencers/
+
 import Templates from './templates'
 import social from '../../shared/social'
 

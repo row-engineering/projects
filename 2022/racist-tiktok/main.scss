@@ -2,32 +2,6 @@
 
 .article--classic {
 
-	/* Masthead */
-
-	.masthead {
-		z-index: 25;
-
-		&-content {
-			justify-content: space-between;
-		}
-
-		&-branding {
-			position: relative;
-			width: auto;
-
-			&__tagline {
-				display: none;
-			}
-		}
-
-		&-navigation {
-			&__search,
-			&__open {
-				top: 0;
-			}
-		}
-	}
-
 	/* Article Header */
 
 	.post-header {

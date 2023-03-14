@@ -1,3 +1,5 @@
+// https://restofworld.org/2023/youtube-scam-call-vigilantes/
+
 (function () {
 	const YTScambait = {
 		init() {

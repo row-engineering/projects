@@ -40,13 +40,18 @@
   .progress-bar { display: none; }
 
   .masthead {
-    --header-height-1: var(--header-height-2);
     --mast: var(--white, white);
 
     position: fixed;
     background: var(--bright);
 
-    &-content { padding: 10px 0; }
+    &-content {
+			padding: 10px 0;
+		}
+
+		&-eyebrow {
+			color: var(--white, white);
+		}
 
     &-branding {
       &__logo svg { fill: var(--white, white); }

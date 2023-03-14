@@ -7,31 +7,14 @@
 		transition: none;
 	}
 
-	&:not(.downturns) .masthead {
-		display: none; 	// hide until after we switch the masthead state
-	}
-
 	&:not(.mast-ahoy) {
 		.masthead {
-			position: absolute;
-			background: transparent;
-
-			&-content {
-				border: none;
-			}
-
 			&-branding__logo svg {
 				fill: white;
 			}
 
-			&-navigation__open {
-				.icon-diacritic {
-					stroke: white;
-				}
-
-				&:hover .icon-diacritic {
-					fill: var(--accent);
-				}
+			&-eyebrow {
+				color: white;
 			}
 		}
 	}

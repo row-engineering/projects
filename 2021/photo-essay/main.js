@@ -1,3 +1,5 @@
+// https://restofworld.org/2021/heres-what-working-from-home-looks-like/
+
 import Lightbox from '../lightbox/main'
 
 (function() {

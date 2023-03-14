@@ -372,7 +372,7 @@ footer {
 .events-landing__bg {
 	display: block;
 	position: absolute;
-	top: calc(var(--header-height-2) * -1);
+	top: calc(var(--masthead-height) * -1);
 	left: 0;
 	height: 50%;
 	width: 100%;

@@ -1,3 +1,5 @@
+// https://restofworld.org/2022/reading-guide/
+
 (function () {
 	const ReadingList = {
 		init() {

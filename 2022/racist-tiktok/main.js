@@ -1,3 +1,5 @@
+// https://restofworld.org/2022/china-racist-livestreams-africa/
+
 import config from './config'
 import loadScript from '../../shared/utils/load-script'
 

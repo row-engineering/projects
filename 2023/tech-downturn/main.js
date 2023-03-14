@@ -1,3 +1,5 @@
+// https://restofworld.org/2023/techs-bad-year-global-layoffs-data/
+
 import ajax from '../../shared/utils/ajax'
 import loadScript from '../../shared/utils/load-script'
 
@@ -48,9 +50,7 @@ import loadScript from '../../shared/utils/load-script'
     },
 
     init() {
-			document.body.classList.remove('masthead-state-1')
-      document.body.classList.add('masthead-state-2')
-      document.body.classList.add('downturns')
+			document.body.classList.add('downturns')
 
       this.saveArticlesData()
 			this.setInitialArticle()
