@@ -9,9 +9,9 @@ import '../../shared/utils/template'
 (function () {
 const SOTD = {
 		init() {
-			this.callWhenReady('LazyLoad')
+			// this.callWhenReady('LazyLoad')
 
-			this.container = document.getElementById('blue-sky')
+			this.container = document.querySelector('article.sotd')
 			if (!this.container || !window._items) return
 
 			document.documentElement.scrollTop = 0
@@ -64,7 +64,7 @@ const SOTD = {
 
 		setStats() {
 			const path = location.pathname.replace(/^\/|\/$/g, '')	// trim leading & trailing slash
-			const pathParts = path.split('/')											 // ['2020', 'stat-of-the-day', 'bitcoin-argentina-high']
+			const pathParts = path.split('/')											 // ['stat-of-the-day', 'bitcoin-argentina-high']
 			const theSlug = pathParts[pathParts.length - 1]
 
 			this.isLanding = theSlug === 'stat-of-the-day'
@@ -145,7 +145,7 @@ const SOTD = {
 		},
 
 		updateURL() {
-			history.pushState({}, 'Stat of the Day', `/2020/stat-of-the-day/${this.currentStat.slug}`)
+			history.pushState({}, 'Stat of the Day', `/stat-of-the-day/${this.currentStat.slug}`)
 		},
 
 		sendPageView() {
@@ -217,7 +217,7 @@ const SOTD = {
 		},
 
 		updateSocialLinks(slug, headline, explanation) {
-			const link = `${location.origin}/2020/stat-of-the-day/${slug}?utm-source=sharing`
+			const link = `${location.origin}/stat-of-the-day/${slug}?utm-source=sharing`
 			const linkEncoded = encodeURIComponent(link)
 			const headEncoded = encodeURIComponent(headline)
 			const social = []
@@ -275,7 +275,6 @@ const SOTD = {
 
 				const newCard = this.stack.querySelector(`[data-slug="${cardData.slug}"]`)
 				const explanation = newCard.querySelector('.sotd-cards__card-expl')
-				const tags = newCard.querySelector('.sotd-cards__card-expl')
 				Sharing.customize(newCard)
 				explanation.addEventListener('click', (e) => this.toggleExpl(e.currentTarget))
 			}, 300)

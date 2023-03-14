@@ -18,8 +18,8 @@
 		background: var(--white, white);
 		padding: 25px 20px 10px;
 		display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+		flex-direction: column;
+		justify-content: space-between;
 		border: 2px solid var(--bright);
 		cursor: pointer;
 
@@ -50,19 +50,24 @@
 
 		&-stat {
 			&--sm { font-size: 4.5rem; }
-      &--md { font-size: 5rem; }
-      &--lg { font-size: 8rem; }
+			&--md { font-size: 5rem; }
+			&--lg { font-size: 8rem; }
 		}
 
-		.post &-desc {
+		.page &-desc {
 			font-size: 2rem;
-			margin-bottom: 10px;
+			text-align: left;
+			margin: 0 0 10px;
 		}
 
 		&-expl {
 			@include overflow-line-ellipsis(4);
+			font-family: $gtsectra;
 			font-size: 1.4rem;
-			&.expanded { display: block; }
+
+			&.expanded {
+				display: block;
+			}
 		}
 
 		&-meta {
@@ -79,6 +84,7 @@
 
 			.sotd-src {
 				@include overflow-width-ellipsis();
+				font-family: $gtsectra;
 				font-style: italic;
 				font-size: 1.2rem;
 				max-width: 60%;
@@ -109,18 +115,18 @@
 		display: none;
 	}
 
-  @media (max-width: 375px) {
+	@media (max-width: 375px) {
 		&__card {
 			&-stat {
 				&--sm { font-size: 3.2rem; }
 				&--md { font-size: 4.2rem; }
 				&--lg { font-size: 6rem; }
 			}
-			.post &-desc { font-size: 1.6rem; }
+			.page &-desc { font-size: 1.6rem; }
 		}
 	}
 
-  @media (min-width: $tablet) {
+	@media (min-width: $tablet) {
 		width: 500px;
 		height: 500px;
 		max-height: 500px;
@@ -136,11 +142,11 @@
 
 			&-stat {
 				&--sm { font-size: 7rem; }
-        &--md { font-size: 8rem; }
-        &--lg { font-size: 11rem; }
+				&--md { font-size: 8rem; }
+				&--lg { font-size: 11rem; }
 			}
 
-			.post &-desc {
+			.page &-desc {
 				font-size: 2.2rem;
 				margin-bottom: 20px;
 			}
@@ -158,21 +164,21 @@
 				padding-top: 20px;
 				border-top: 1px solid var(--pumice, $pumice);
 
-        &__social {
-          flex-shrink: 0;
-        }
+				&__social {
+					flex-shrink: 0;
+				}
 
 				&__tags {
-          display: flex;
-          flex-wrap: wrap;
-          justify-content: flex-end;
+					display: flex;
+					flex-wrap: wrap;
+					justify-content: flex-end;
 					padding: 0;
 					margin: 0;
 					border: none;
 
 					button {
-            font-size: 1.3rem;
-          }
+						font-size: 1.3rem;
+					}
 				}
 			}
 		}
