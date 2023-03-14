@@ -356,15 +356,15 @@ import loadScript from '../../shared/utils/load-script'
         postContainer.insertAdjacentHTML('afterbegin', mobileNav)
       }
 
-      const readingHeadline = document.querySelector('.reading-header__headline')
-      if (readingHeadline) {
-				readingHeadline.innerText = this.projectTitle
+      const readingHeader = document.querySelector('.reading-header')
+      if (readingHeader) {
         const desktopNav = `
+					<h2 class="reading-header__headline">${this.projectTitle}</h2>
           <div class="downturns__nav downturns__nav--desktop">
             ${markup}
           </div>
         `
-        readingHeadline.insertAdjacentHTML('afterend', desktopNav)
+        readingHeader.insertAdjacentHTML('afterbegin', desktopNav)
       }
     },
 

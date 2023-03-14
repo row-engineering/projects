@@ -4,23 +4,6 @@
   display: none;
 }
 
-// give reading header a background for the left-aligned stickers to scroll under
-.reading-header {
-  &::before {
-    content: '';
-    display: block;
-    position: absolute;
-    top: -100px;
-    left: -20px;
-    background: linear-gradient(180deg, var(--body) 50%, $transparent-white);
-    height: calc(100% + 120px);
-    width: calc(50vw - 300px);
-    min-width: calc(100% + 50px);
-    max-width: 420px;
-    z-index: -1;
-  }
-}
-
 // set animation on all stickers
 .image--float .image__container {
   max-width: 200px;

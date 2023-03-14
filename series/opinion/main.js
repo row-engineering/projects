@@ -178,16 +178,19 @@
 
 		editReadingHeader(bylineHTML, headshotsHTML) {
 			if (!this.isMobile) {
-				const headlineEl = document.querySelector('.reading-header__headline') || false
-				if (headlineEl) {
-					const originalRubric = document.querySelector('.post-header h5') || false
-					if (originalRubric) {
-						headlineEl.insertAdjacentHTML('beforebegin', `<h5 class="section">${originalRubric.innerHTML}</h5>`)
+				const readingHeader = document.querySelector('.reading-header')
+				if (readingHeader) {
+					const hed = document.querySelector('.post-header h1')
+					const rubric = document.querySelector('.post-header h5')
+					if (hed && rubric) {
+						const rubricHTML = `<h5 class="section">${rubric.innerHTML}</h5>`
+						const hedHTML =	`<h2 class="reading-header__headline">${hed.innerHTML}</h2>`
+						readingHeader.insertAdjacentHTML('beforeend', rubricHTML + hedHTML)
 					}
 
 					bylineHTML = `<h2 class="opinion-byline">${bylineHTML}</h2>`
 					headshotsHTML = `<div class="opinion-headshots">${headshotsHTML}</div>`
-					headlineEl.insertAdjacentHTML('afterend', bylineHTML + headshotsHTML)
+					readingHeader.insertAdjacentHTML('beforeend', bylineHTML + headshotsHTML)
 				}
 			}
 		},

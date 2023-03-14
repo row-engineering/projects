@@ -37,26 +37,9 @@
 	}
 
 	/* READING HEADER */
-	.reading-header.nav-enabled {
-		.reading-header__headline {
-			text-transform: capitalize;
-			margin-bottom: 20px;
-		}
-
-		.reading-header__sharing {
-			position: fixed;
-			bottom: 20px;
-			transition: opacity 150ms ease-in;
-
-			.sharing-header {
-				border-top: none;
-			}
-
-			.recirc-in-view & {
-				opacity: 0;
-				pointer-events: none;
-			}
-		}
+	.reading-header.nav-enabled .reading-header__headline {
+		text-transform: capitalize;
+		margin-bottom: 20px;
 	}
 
 	@media (min-width: $desktop) {

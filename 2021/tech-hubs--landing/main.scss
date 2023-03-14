@@ -35,8 +35,8 @@ html {
 		&__text {
 			text-align: center;
 			width: calc(100% - 40px);
-			height: calc(100% - var(--header-height-2) - 20px);
-			top: calc(var(--header-height-2) + 20px);
+			height: calc(100% - var(--masthead-height) - 20px);
+			top: calc(var(--masthead-height) + 20px);
 			max-width: none;
 			margin: 0 20px;
 

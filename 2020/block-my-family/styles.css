@@ -6,8 +6,7 @@ header h1,
 header h5,
 .post-content h2,
 .chapter_break,
-.endmark__background,
-.masthead-branding__tagline {
+.endmark__background {
 	display: none !important;
 }
 
