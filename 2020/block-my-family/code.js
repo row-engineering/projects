@@ -1,3 +1,5 @@
+// https://restofworld.org/2020/why-i-had-to-block-my-family-online/
+
 var BlockMyFamily = {
 
 	init: function() {

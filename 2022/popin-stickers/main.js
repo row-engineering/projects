@@ -1,3 +1,5 @@
+// https://restofworld.org/2022/artists-dream-of-becoming-digital-sticker-millionaires/
+
 (function() {
   const Stickers = {
     init() {

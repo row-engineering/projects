@@ -1,3 +1,5 @@
+// https://restofworld.xyz/series/ideas/
+
 /*
 	Opinion
 

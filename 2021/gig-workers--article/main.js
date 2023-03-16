@@ -1,5 +1,6 @@
-(function() {
+// https://restofworld.org/2021/global-gig-workers-ride-hailing-driver-ethiopia/
 
+(function() {
 	const GWArticle = {
 		config: {
 			group: '',

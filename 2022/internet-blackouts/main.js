@@ -1,3 +1,5 @@
+// https://restofworld.org/2022/blackouts/
+
 (function () {
   window.Blackouts = {
     init() {

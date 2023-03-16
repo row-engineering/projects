@@ -1,3 +1,5 @@
+// https://restofworld.org/series/q-and-a/
+
 (function() {
 	const QA = {
 		init: function() {

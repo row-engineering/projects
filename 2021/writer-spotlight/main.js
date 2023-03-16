@@ -1,3 +1,5 @@
+// https://restofworld.org/2021/writer-spotlight/
+
 import Templates from './templates'
 import social from '../../shared/social'
 

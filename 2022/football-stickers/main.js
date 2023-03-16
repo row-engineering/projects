@@ -1,3 +1,5 @@
+// https://restofworld.org/2022/football-shirt-tech-sponsorship/
+
 (function () {
   const FootballStickers = {
     stacks: false,

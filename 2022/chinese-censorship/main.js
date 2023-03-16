@@ -1,10 +1,4 @@
-/**
- *
- * TO DO
- *  - switch out images for SVGs (including header img)
- *  - make the SVG header accessible/SEO-friendly
- *
- */
+// https://restofworld.org/2022/china-social-media-censorship/
 
 import textGraphics from './data'
 import svgs from './svgs'

@@ -1,3 +1,5 @@
+// https://restofworld.org/2022/tech-markets/
+
 import markets from './data'
 import ajax from '../../shared/utils/ajax'
 import social from '../../shared/social'

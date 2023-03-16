@@ -1,3 +1,5 @@
+// https://restofworld.org/series/how-to-buy/
+
 import ajax from '../../shared/utils/ajax'
 
 (function() {

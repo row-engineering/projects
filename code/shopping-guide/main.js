@@ -1,3 +1,5 @@
+// https://restofworld.org/2021/2021-holiday-gift-guide/
+
 import '../../vendor/isotope/isotope.row.min'
 import ajax from '../../shared/utils/ajax'
 

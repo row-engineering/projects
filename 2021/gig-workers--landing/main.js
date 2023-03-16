@@ -1,3 +1,5 @@
+// https://restofworld.org/2021/the-global-gig-workers/
+
 (function() {
 	const GWLanding = {
 		init() {

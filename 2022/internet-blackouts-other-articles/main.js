@@ -1,5 +1,6 @@
-(function () {
+// https://restofworld.org/2022/blackouts-myanmar-atrocities/
 
+(function () {
   window.BlackoutsArticle = {
     init() {
       document.body.classList.add('blackouts'),

@@ -1,3 +1,5 @@
+// https://restofworld.org/2022/global-tech-company-pronunciation-guide/
+
 import loadScript from '../../shared/utils/load-script'
 
 (function() {
