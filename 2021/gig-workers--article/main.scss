@@ -34,7 +34,7 @@ html {
 		}
 	}
 
-	.masthead-branding__kicker,
+	.masthead-branding__tagline,
 	.inline-newsletter,
 	#most-popular-article,
 	#bottom-article-recirc > * {	// can't hide the recirc container itself b/c that breaks the reading state
@@ -51,14 +51,6 @@ html {
 	}
 
 	@media (min-width: $desktop) {
-		&.mast-ahoy:not(.mast-ahoy--recirc) .masthead {
-			background: var(--body);
-
-			.masthead-content {
-				border-bottom: $default-border;
-			}
-		}
-
 		&.mast-ahoy--recirc .masthead {
 			transition: top 0s ease;
 		}

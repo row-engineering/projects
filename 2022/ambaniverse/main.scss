@@ -365,13 +365,13 @@ body,
 
   @media (orientation: portrait) {
     .masthead {
-      --mast: white;
+      --mast-color: white;
+      --mast-accent: white;
       background: #0144EF;
 
-      &-branding__logo svg,
-      &-navigation__open .icon-burger {
-        fill: white;
-      }
+			&-content {
+				border-bottom: none;
+			}
     }
 
     &__intro {

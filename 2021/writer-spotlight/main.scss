@@ -40,17 +40,15 @@
   .progress-bar { display: none; }
 
   .masthead {
-    --mast: var(--white, white);
+    --mast-color: var(--white, white);
+    --mast-accent: var(--white, white);
 
     position: fixed;
     background: var(--bright);
 
     &-content { padding: 10px 0; }
 
-    &-branding {
-      &__logo svg { fill: var(--white, white); }
-      &__tagline { display: none; }
-    }
+    &-branding__tagline { display: none; }
 
     &-navigation {
       &__search {

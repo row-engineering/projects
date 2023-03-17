@@ -61,22 +61,19 @@
 	/* Masthead */
 
 	.masthead {
-		--mast: white;
-		--bright: white;
+		--mast-color: white;
+		--mast-accent: white;
 
 		z-index: 25;
 
 		&-content {
 			justify-content: space-between;
+			border-color: white;
 		}
 
 		&-branding {
 			position: relative;
 			width: auto;
-
-			&__kicker {
-				display: none;
-			}
 		}
 
 		&-navigation {

@@ -12,7 +12,7 @@ body.blackouts.dark-mode {
   --ash: #{$pumice};
   --pumice: #{$ash};
   --body: var(--white);
-  --mast: var(--black);
+  --mast-color: var(--black);
   --bright: var(--dmb);
   --accent: var(--pumice);
   color: var(--black);

@@ -3,7 +3,6 @@
 .article--featured {
   // masthead gradient
   &:not(.mast-ahoy):not(.mast-ahoy--recirc) .masthead {
-    --mast: black;
     background: transparent;
   }
 

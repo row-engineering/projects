@@ -15,19 +15,16 @@
 	--ash: #{$pumice};
 	--pumice: #{$ash};
 	--body: var(--white);
-	--mast: var(--black);
 	--bright: var(--dmb);
 	--accent: var(--pumice);
+	--mast-color: var(--black);
+	--mast-accent: var(--black);
 
 	color: var(--black);
 	background-color: $basalt;
 
-	.masthead-branding__logo svg {
-		fill: white;
-	}
-
-	.masthead-navigation__open .icon-diacritic {
-		stroke: white;
+	.masthead-eyebrow {
+		display: none;
 	}
 
 	&,

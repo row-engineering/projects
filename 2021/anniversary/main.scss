@@ -41,7 +41,8 @@ html {
 	/*** COLOR PALETTE ***/
 	--bright: #{$bright-20};
 	--bright2: #{$bright-10};
-	--mast: #{$bright-20};
+	--mast-color: white;
+	--mast-accent: #{$bright-20};
 
 	/*** DEFAULT PAGE STYLE OVERRIDES ***/
 	.masthead {

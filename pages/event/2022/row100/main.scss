@@ -84,12 +84,12 @@
 
 .page,
 body.dark-mode.page {
-	--bright: #0043ef;
-	--accent: #ffe0e0;
-	--body: #fff3f3;
-	--dma: #ffe0e0;
-	--dmb: #0043ef;
-	--mast: #0043ef;
+	--bright: #{$bright-10};
+	--accent: #{$accent-10};
+	--body: #{$body-10};
+	--dma: #{$accent-10};
+	--dmb: #{$bright-10};
+	--mast-accent: #{$bright-10};
 	--white: white;
 	--black: black;
 
