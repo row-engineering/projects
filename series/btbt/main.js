@@ -1,4 +1,6 @@
 // https://restofworld.org/series/been-there-built-that
+// https://restofworld.org/series/3-minutes-with/
+// https://restofworld.org/series/meet-the-influencer
 
 (function() {
 	const BTBT = {

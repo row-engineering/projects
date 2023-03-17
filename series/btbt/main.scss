@@ -80,3 +80,21 @@
 		}
 	}
 }
+
+/***********************
+ * MEET THE INFLUENCER *
+ ***********************/
+.btbt--meet-the-influencer {
+	.post-header__image.image img {
+		border: 5px solid var(--bright);
+		border-radius: 50%;
+		overflow: hidden;
+	}
+	
+	@media (max-width: 767px) {
+		.post-header__image.image {
+			width: calc(100% - 40px);
+			margin: 0 20px;
+		}
+	}
+}
