@@ -1,7 +1,7 @@
 @import '../../symlinked-styles/production/variables';
 
 .article {
-	.masthead-eyebrow {
+	&:not(.mast-ahoy) .masthead-eyebrow {
 		color: white;
 	}
 

@@ -1,7 +1,7 @@
 @import '../../symlinked-styles/production/variables';
 
 /* MASTHEAD */
-.masthead-eyebrow {
+article:not(.mast-ahoy) .masthead-eyebrow {
 	color: white;
 }
 
