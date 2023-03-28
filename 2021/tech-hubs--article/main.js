@@ -1,5 +1,6 @@
-(function() {
+// https://restofworld.org/series/tech-hubs/
 
+(function() {
 	const TechHubs = {
 		config: {
 			seriesArticles: [

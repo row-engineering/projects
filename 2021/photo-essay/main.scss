@@ -35,15 +35,21 @@ html {
 		background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 0%, $transparent-black 100%);
 
 		&-content {
-			border-bottom-color: var(--body);
+			border-bottom-color: var(--dmo);
 		}
 
-		&-branding__logo svg {
-			fill: var(--body);
+		&-branding {
+			&__logo svg {
+				fill: var(--dmo);
+			}
+
+			&__tagline {
+				display: none;
+			}
 		}
 
-		&-navigation__open .icon-diacritic {
-			stroke: var(--body);
+		&-navigation__open svg {
+			stroke: var(--dmo);
 		}
 	}
 
@@ -442,11 +448,11 @@ html {
 
 	@media (min-width: $tablet) {
 		.masthead {
-			height: var(--header-height-1);
+			height: var(--masthead-height);
 			background: transparent;
 
 			&-content {
-				height: var(--header-height-1);
+				height: var(--masthead-height);
 				padding: 16px 0;
 				border-bottom: none;
 			}
@@ -459,23 +465,16 @@ html {
 				&__logo svg {
 					fill: var(--bright);
 				}
-
-				&__tagline {
-					display: block;
-					color: var(--black, black);
-				}
 			}
 
+			&-eyebrow,
 			&-navigation {
 				display: none;
 			}
 		}
 
-		&.mast-ahoy {
-			.masthead,
-			.reading-header {
-				display: none;
-			}
+		&.mast-ahoy .masthead {
+			display: none;
 		}
 
 		.post {

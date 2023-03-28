@@ -4,7 +4,6 @@
 	--body: black;
 
 	.masthead {
-		--bright: white;
 		background: transparent;
 		position: absolute;
 	}
@@ -44,7 +43,7 @@
 
 			&__container {
 				position: absolute;
-				top: calc(var(--header-height-2) + 25px);
+				top: calc(var(--masthead-height) + 25px);
 			}
 
 			&__figure {
@@ -146,7 +145,7 @@
 					position: relative;
 					top: initial;
 					grid-row: 1;
-					margin-top: calc(var(--header-height-2) + 30px);
+					margin-top: calc(var(--masthead-height) + 30px);
 				}
 
 				&__notch {

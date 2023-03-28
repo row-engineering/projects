@@ -8,6 +8,19 @@
 		display: none;
 	}
 
+	&.mast-ahoy .masthead {
+		background-color: $transparent;
+		
+		&-content {
+			border: none;
+		}
+
+		&-eyebrow,
+		&-navigation__cta {
+			display: none;
+		}
+	}
+
 	.post-subheader__meta {
 		border-bottom: none;
 	}
@@ -101,7 +114,6 @@
 
 		.reading-header & {
 			width: 100%;
-			margin-top: 35px;
 		}
 
 		&-wrapper {

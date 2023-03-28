@@ -2,12 +2,12 @@
 
 .page,
 body.dark-mode.page {
-	--bright: #d74e45;
-	--accent: #e3eeff;
-	--body: #f3f7ff;
-	--dma: #e3eeff;
-	--dmb: #d74e45;
-	--mast: #d74e45;
+	--bright: #{$bright-70};
+	--accent: #{$accent-70};
+	--body: #{$body-70};
+	--dma: #{$accent-70};
+	--dmb: #{$bright-70};
+	--mast-accent: #{$bright-70};
 	--white: white;
 	--black: black;
 
@@ -371,7 +371,7 @@ footer {
 .events-landing__bg {
 	display: block;
 	position: absolute;
-	top: calc(var(--header-height-2) * -1);
+	top: calc(var(--masthead-height) * -1);
 	left: 0;
 	height: 50%;
 	width: 100%;

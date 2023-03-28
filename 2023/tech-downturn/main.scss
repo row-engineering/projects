@@ -7,56 +7,22 @@
 		transition: none;
 	}
 
-	&:not(.downturns) .masthead {
-		display: none; 	// hide until after we switch the masthead state
-	}
-
 	&:not(.mast-ahoy) {
 		.masthead {
-			position: absolute;
-			background: transparent;
-
-			&-content {
-				border: none;
-			}
-
 			&-branding__logo svg {
 				fill: white;
 			}
 
-			&-navigation__open {
-				.icon-diacritic {
-					stroke: white;
-				}
-
-				&:hover .icon-diacritic {
-					fill: var(--accent);
-				}
+			&-eyebrow {
+				color: white;
 			}
 		}
 	}
 
 	/* READING HEADER */
-	.reading-header.nav-enabled {
-		.reading-header__headline {
-			text-transform: capitalize;
-			margin-bottom: 20px;
-		}
-
-		.reading-header__sharing {
-			position: fixed;
-			bottom: 20px;
-			transition: opacity 150ms ease-in;
-
-			.sharing-header {
-				border-top: none;
-			}
-
-			.recirc-in-view & {
-				opacity: 0;
-				pointer-events: none;
-			}
-		}
+	.reading-header.nav-enabled .reading-header__headline {
+		text-transform: capitalize;
+		margin-bottom: 20px;
 	}
 
 	@media (min-width: $desktop) {

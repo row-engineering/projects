@@ -19,7 +19,7 @@
       }
 
       .mast-ahoy & {
-        top: calc(var(--header-height-2) + 20px);
+        top: calc(var(--masthead-height) + 20px);
       }
     }
   }

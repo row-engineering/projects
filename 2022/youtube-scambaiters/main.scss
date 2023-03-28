@@ -1,21 +1,13 @@
 @import '../../symlinked-styles/production/variables';
 
-/* HEADER OVERRIDES */
+/* MASTHEAD */
+article:not(.mast-ahoy) .masthead-eyebrow {
+	color: white;
+}
 
+/* HEADER OVERRIDES */
 .article--featured .post.has-gradient {
 	.post-header {
-		// // dark gradient over image
-		// &__image::after {
-		// 	content: '';
-		// 	display: block;
-		// 	position: absolute;
-		// 	top: 0;
-		// 	width: 100%;
-		// 	height: 100%;
-		// 	background: black;
-		// 	opacity: .2;
-		// }
-
 		&__text {
 			display: flex;
 			flex-direction: column;
@@ -29,6 +21,7 @@
 			right: 50px;
 			bottom: 50px;
 			margin: 0;
+			z-index: 14;
 
 			&::after {
 				content: '';

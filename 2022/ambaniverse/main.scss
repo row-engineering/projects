@@ -1,10 +1,16 @@
 @import '../../symlinked-styles/production/variables';
 
-body, .image__container {
+body,
+.image__container {
   touch-action: pan-x pan-y;
 }
 
 .ambaniverse {
+	.masthead-eyebrow,
+	.masthead-navigation__cta {
+		display: none;
+	}
+
   .post {
     padding-bottom: 0;
 
@@ -27,14 +33,12 @@ body, .image__container {
   }
 
   &__content.fixed {
-    .ambaniverse {
-      &__images {
-        position: fixed;
-        top: 0;
-        left: 0;
-        z-index: 1;
-      }
-    }
+    .ambaniverse__images {
+			position: fixed;
+			top: 0;
+			left: 0;
+			z-index: 1;
+		}
   }
 
   &__images {
@@ -361,17 +365,13 @@ body, .image__container {
 
   @media (orientation: portrait) {
     .masthead {
-      --mast: white;
+      --mast-color: white;
+      --mast-accent: white;
       background: #0144EF;
 
-      &-branding__logo svg,
-      &-navigation__open .icon-burger {
-        fill: white;
-      }
-
-      &-branding__tagline {
-        color: white;
-      }
+			&-content {
+				border-bottom: none;
+			}
     }
 
     &__intro {
@@ -530,8 +530,6 @@ body, .image__container {
   }
 
   @media (orientation: landscape) {
-    --header-height-1: 73px;
-
     .main {
       margin-top: 0;
     }
@@ -547,7 +545,8 @@ body, .image__container {
       margin-left: auto;
 
       &-content {
-        align-items: flex-start;
+				align-items: flex-start;
+				padding-top: 15px;
         border-bottom: $default-border;
       }
 
@@ -563,11 +562,11 @@ body, .image__container {
 
       &-navigation {
         &__search {
-          top: -2px;
+          top: -10px;
         }
 
-        &__open {
-          height: 40px;
+        &__open svg {
+          top: 9px;
         }
       }
     }
@@ -622,7 +621,7 @@ body, .image__container {
 
     &__intro,
     &__text {
-      margin-top: var(--header-height-1);
+      margin-top: var(--masthead-height);
       margin-left: auto;
 
       &-scene {

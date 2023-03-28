@@ -102,14 +102,15 @@
         postContainer.insertAdjacentHTML('afterbegin', mobileNav)
       }
 
-      const readingHeadline = document.querySelector('.reading-header__headline')
-      if (readingHeadline) {
+      const readingHeader = document.querySelector('.reading-header')
+      if (readingHeader) {
         const desktopNav = `
+					<h2 class="reading-header__headline">Blackouts</h2>
           <div class="blackouts__nav blackouts__nav--desktop">
             ${markup}
           </div>
         `
-        readingHeadline.insertAdjacentHTML('afterend', desktopNav)
+        readingHeader.insertAdjacentHTML('afterbegin', desktopNav)
       }
     },
 

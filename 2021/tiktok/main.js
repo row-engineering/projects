@@ -1,3 +1,5 @@
+// https://restofworld.org/2021/the-chinese-content-farms-behind-factory-tiktok/
+
 import config from './config'
 import loadScript from '../../shared/utils/load-script'
 

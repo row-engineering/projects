@@ -1,3 +1,5 @@
+// https://restofworld.org/collection/rest-of-worlds-21-most-engaging-and-popular-stories-in-2021/
+
 (function() {
 	const EOYRoundup = {
 		init() {

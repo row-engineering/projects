@@ -19,15 +19,29 @@
 		background: var(--white);
 	}
 
-	.masthead-navigation__open {
-		.icon-diacritic {
-			fill: var(--white);
-			filter: drop-shadow(-2px -2px 0px $bright-30) drop-shadow(2px 2px 0px $bright-50);
-			transition: fill 150ms ease;
+	.masthead {
+		&-eyebrow {
+			color: white;
 		}
 
-		&:hover .icon-diacritic {
-			fill: transparent;
+		&-navigation {
+			&__search {
+				.search-form__field input {
+					color: white;
+				}
+			}
+
+			&__open {
+				svg {
+					fill: var(--white);
+					filter: drop-shadow(-2px -2px 0px $bright-30) drop-shadow(2px 2px 0px $bright-50);
+					transition: fill 150ms ease;
+				}
+
+				&:hover svg {
+					fill: var(--dmb);
+				}
+			}
 		}
 	}
 
@@ -47,22 +61,19 @@
 	/* Masthead */
 
 	.masthead {
-		--mast: white;
-		--bright: white;
+		--mast-color: white;
+		--mast-accent: white;
 
 		z-index: 25;
 
 		&-content {
 			justify-content: space-between;
+			border-color: white;
 		}
 
 		&-branding {
 			position: relative;
 			width: auto;
-
-			&__tagline {
-				display: none;
-			}
 		}
 
 		&-navigation {

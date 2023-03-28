@@ -1,13 +1,17 @@
 @import '../../symlinked-styles/production/variables';
 
 .article {
+	&:not(.mast-ahoy) .masthead-eyebrow {
+		color: white;
+	}
+
 	.reading-list__item {
 		margin-top: 40px;
 		padding-bottom: 15px;
 		border-bottom: 2px solid var(--bright);
 		position: relative;
 
-		&:last-of-type, 
+		&:last-of-type,
 		&:nth-last-of-type(2) {
 			margin-bottom: 40px;
 
@@ -39,7 +43,7 @@
 					font-family: $monospace;
 					text-transform: uppercase;
 					letter-spacing: 1px;
-					font-size: 1.4rem;	
+					font-size: 1.4rem;
 				}
 
 				&:nth-child(3) {
@@ -89,7 +93,7 @@
 		}
 
 		.image + p + p,
-		p:nth-last-of-type(2), 
+		p:nth-last-of-type(2),
 		& + p {
 			color: var(--ash, ash);
 			font-family: $moderat;
@@ -175,15 +179,6 @@
 	}
 
 	@media (min-width: $xlarge) {
-		.masthead-navigation__open .icon-diacritic {
-			fill: var(--bright);
-			transition: fill 150ms ease;
-
-			&:hover {
-				fill: transparent;
-			}
-		}
-
 		.post.center .post-header__text,
 		.post-subheader {
 			width: calc((100vw - 290px) / 2);

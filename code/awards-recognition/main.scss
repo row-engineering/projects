@@ -2,9 +2,9 @@
 
 .awards {
 	--bright: #{$bright-30};
-	--mast: #{$bright-30};
 	--body: #{$basalt};
 	--black: white;
+	--mast-accent: #{$bright-30};
 
 	#confetti {
 		position: absolute;

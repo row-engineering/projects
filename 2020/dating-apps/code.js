@@ -1,3 +1,5 @@
+// https://restofworld.org/2020/muslim-dating-apps/
+
 var DatingApps = {
 
 	init: function() {

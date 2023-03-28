@@ -4,7 +4,7 @@
 
 	#related-list {
 		position: absolute;
-		top: calc(-1 * var(--header-height-2) - 30px);
+		top: calc(-1 * var(--masthead-height) - 30px);
 	}
 
 	&--empty {

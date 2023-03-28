@@ -89,7 +89,6 @@
 
   .reading-header & {
     width: 100%;
-    margin-top: 35px;
   }
 
   &-wrapper {
@@ -347,7 +346,7 @@
 
       &-header {
         right: 0;
-        height: var(--header-height-2);
+        height: var(--masthead-height);
         background: transparent;
         transition: background-color 150ms ease 300ms, top 1s $outexpo;
         pointer-events: none;
@@ -377,8 +376,8 @@
       }
 
       &-menu {
-        top: var(--header-height-2);
-        height: calc(100vh - var(--header-height-2));
+        top: var(--masthead-height);
+        height: calc(100vh - var(--masthead-height));
       }
     }
 

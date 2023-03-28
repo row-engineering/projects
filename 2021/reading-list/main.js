@@ -1,3 +1,5 @@
+// https://restofworld.org/2021/rest-of-world-2021-reading-guide/
+
 (function() {
 	const ReadingList = {
 		init() {

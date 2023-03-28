@@ -5,7 +5,7 @@ html {
   overflow-x: hidden;
 }
 
-.blackouts, 
+.blackouts,
 body.blackouts.dark-mode {
   // always dark mode
   --white: #{$basalt};
@@ -15,7 +15,7 @@ body.blackouts.dark-mode {
   --ash: #{$pumice};
   --pumice: #{$ash};
   --body: var(--white);
-  --mast: var(--black);
+  --mast-color: var(--black);
   --bright: var(--dmb);
   --accent: var(--pumice);
   color: var(--black);
@@ -27,6 +27,12 @@ body.blackouts.dark-mode {
       background: var(--dmb);
     }
   }
+
+  /* MASTHEAD ADJUSTMENTS */
+	.masthead-eyebrow,
+	.masthead-navigation__cta {
+		display: none;
+	}
 
   /* HEADER ADJUSTMENTS */
   .post.has-gradient .post-header::after {
@@ -49,7 +55,7 @@ body.blackouts.dark-mode {
       position: relative;
       left: auto;
       bottom: auto;
-      padding: calc(var(--header-height-1) + 25vh) 0 40px;
+      padding: calc(var(--masthead-height) + 25vh) 0 40px;
       z-index: 5;
 
       &__section {
@@ -210,22 +216,6 @@ body.blackouts.dark-mode {
           }
         }
       }
-    }
-  }
-
-  /* READING HEADER */
-  &.recirc-in-view .reading-header__sharing {
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .reading-header__sharing {
-    position: fixed;
-    bottom: 20px;
-    transition: opacity 150ms ease-in;
-
-    .sharing-header {
-      border-top: none;
     }
   }
 
@@ -718,16 +708,16 @@ body.blackouts.dark-mode {
 }
 
   /* HIDE INLINE ELEMENTS AND COMPONENT ADJUSTMENTS */
-  .tally-popup, 
-  .tally-loading-indicator, 
-  #most-popular-article, 
+  .tally-popup,
+  .tally-loading-indicator,
+  #most-popular-article,
   #recirc-inline {
     /* stylelint-disable-next-line declaration-no-important */
-    display: none!important;  
+    display: none!important;
   }
 
   &:not(.list-js) .post {
-    .pullquote--right-rail, 
+    .pullquote--right-rail,
     .image--right-rail {
       @media (max-width: $fullwell) {
         margin-left: auto;
@@ -767,7 +757,7 @@ body.blackouts.dark-mode {
     top: 0;
     left: 0;
     position: absolute;
-  
+
     &:nth-child(n + 2) {
       opacity: 0;
       animation-duration: var(--time-anim);
@@ -775,30 +765,30 @@ body.blackouts.dark-mode {
       animation-timing-function: linear;
       animation-iteration-count: infinite;
     }
-  
+
     &:nth-child(2) {
       background-color: var(--blend-color-2);
       background-blend-mode: var(--blend-mode-2);
       animation-name: glitch-anim-2;
     }
-  
+
     &:nth-child(3) {
       background-color: var(--blend-color-3);
       background-blend-mode: var(--blend-mode-3);
       animation-name: glitch-anim-3;
     }
-  
+
     &:nth-child(4) {
       background-color: var(--blend-color-4);
       background-blend-mode: var(--blend-mode-4);
       animation-name: glitch-anim-4;
     }
-  
+
     &:nth-child(5) {
       background-color: var(--blend-color-5);
       background-blend-mode: var(--blend-mode-5);
       animation-name: glitch-anim-flash;
-  
+
       @keyframes glitch-anim-flash {
         0%,
         5% {

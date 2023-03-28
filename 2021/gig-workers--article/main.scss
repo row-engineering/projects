@@ -14,16 +14,12 @@ html {
 	.masthead,
 	.gig-workers__nav,
 	.sift {
-		z-index: 16;	// sift > nav > pullquotes
+		z-index: 16;	// conveyor > nav > pullquotes
 	}
 
 	.progress-bar,
 	.nav {
 		z-index: 215;	// sit over gig workers nav
-	}
-
-	.inline-newsletter {
-		display: none;
 	}
 
 	&.article .post {
@@ -38,6 +34,8 @@ html {
 		}
 	}
 
+	.masthead-branding__tagline,
+	.inline-newsletter,
 	#most-popular-article,
 	#bottom-article-recirc > * {	// can't hide the recirc container itself b/c that breaks the reading state
 		display: none !important;
@@ -53,14 +51,6 @@ html {
 	}
 
 	@media (min-width: $desktop) {
-		&.mast-ahoy:not(.mast-ahoy--recirc) .masthead {
-			background: var(--body);
-
-			.masthead-content {
-				border-bottom: $default-border;
-			}
-		}
-
 		&.mast-ahoy--recirc .masthead {
 			transition: top 0s ease;
 		}
@@ -278,7 +268,7 @@ html {
 
 			&-header {
 				right: 0;
-				height: var(--header-height-2);
+				height: var(--masthead-height);
     		background: transparent;
 				transition: background-color 150ms ease 300ms, top 1s $outexpo;
 				pointer-events: none;
@@ -299,9 +289,9 @@ html {
 			}
 
 			&-menu {
-				top: var(--header-height-2);
+				top: var(--masthead-height);
 				height: auto;
-    		max-height: calc(100vh - var(--header-height-2));
+    		max-height: calc(100vh - var(--masthead-height));
 			}
 		}
 
@@ -341,7 +331,6 @@ html {
 
 		.reading-header & {
 			width: 100%;
-			margin-top: 35px;
 		}
 
 		&-wrapper {
@@ -529,18 +518,6 @@ html {
 			}
 		}
 
-		.reading-header {
-			&__headline {
-				display: none;
-			}
-
-			&__sharing-header {
-				border-top: none;
-				padding-top: 0;
-				margin-top: 0;
-			}
-		}
-
 		@media (max-width: 370px) {
 			.post-header__text {
 				&__title {
@@ -590,7 +567,7 @@ html {
 					display: flex;
 					flex-direction: column;
 					justify-content: center;
-					margin: var(--header-height-1) 0;
+					margin: var(--masthead-height) 0;
 					padding: 30px 40px;
 				}
 			}
