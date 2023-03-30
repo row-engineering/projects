@@ -27,7 +27,11 @@ var BlockMyFamily = {
 		this.updateImage();
 		this.addEvents();
 
-		LazyLoad.observe();
+		if (window.LazyLoad) {
+			LazyLoad.observe()
+		} else {
+			window.addEventListener('lazyloadReady', function() { LazyLoad.observe() })
+		}
 	},
 
 	addEvents: function(){
