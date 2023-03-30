@@ -11,7 +11,7 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
+    transform: translate3d(-50%, -50%, 0);
     min-width: 100%;
     min-height: 100%;
     object-fit: cover;
@@ -90,7 +90,6 @@
 
 @mixin wide-right {
   position: relative;
-  z-index: 15;
 
   @media (min-width: $fullwell) {
     margin-right: 20px;
@@ -125,147 +124,13 @@
 }
 
 /*--------------------------------------------------------------
-# Masthead
---------------------------------------------------------------*/
-/*
-* Masthead State 1:
-* tagline, centered logo, hamburger icon
-* - used on homepage and top of article page
-*/
-@mixin masthead-state-1 {
-  position: absolute;
-  height: var(--header-height-1);
-  top: -100px;
-  margin-top: 100px;
-  background: transparent;
-
-  &-content {
-    height: auto;
-    padding: 16px 0;
-    justify-content: flex-end;
-    border-bottom: 0;
-  }
-
-  &-branding {
-    position: absolute;
-    width: 100%;
-    left: 0;
-    pointer-events: none;
-
-    &__logo { pointer-events: all; }
-
-    &__tagline {
-      display: block;
-      color: var(--mast);
-      font-size: 1.2rem;
-      line-height: 1;
-      text-align: center;
-      margin-top: 4px;
-    }
-  }
-
-  &-navigation__open {
-    top: -8px;
-    right: -12px;
-
-    .icon-burger {
-      display: block;
-      fill: var(--mast);
-      width: 20px;
-      height: 12px;
-      top: 18px;
-    }
-
-    .icon-diacritic { display: none; }
-  }
-
-  @media (min-width: $tablet) {
-    &-navigation__search {
-      position: relative;
-      top: -7px;
-      right: -20px;
-    }
-  }
-
-  @media (min-width: $desktop) {
-    &-branding__tagline {
-      font-size: 1.3rem;
-      margin-top: 5px;
-    }
-  }
-}
-
-/*
-* Masthead State 2:
-* left-aligned logo, no tagline, diacritic icon
-* - used on pages (static, search, author) and article reading state
-*/
-@mixin masthead-state-2 {
-  position: fixed;
-  height: var(--header-height-2);
-  top: 0;
-  margin-top: 0;
-  background: var(--body);
-  transition: top 1s $outexpo 250ms;
-
-  &-content {
-    height: 65px;
-    padding: 20px 0;
-    justify-content: space-between;
-    border-bottom: $default-border;
-  }
-
-  &-branding {
-    position: relative;
-    width: auto;
-    &__tagline { display: none; }
-  }
-
-  &-navigation__open {
-    top: 0;
-    right: -5px;
-
-    .icon-burger { display: none; }
-
-    .icon-diacritic {
-      position: relative;
-      display: block;
-      fill: transparent;
-      stroke: var(--bright);
-
-      &--square {
-        height: 25px;
-        width: 32px;
-        right: 6px;
-        margin: 0 0 0 auto;
-      }
-
-      &--wide {
-        height: 20px;
-        width: 40px;
-        right: -4px;
-      }
-    }
-
-    &:hover .icon-diacritic { fill: var(--bright); }
-  }
-
-  @media (min-width: $tablet) {
-    &-navigation__search {
-      position: relative;
-      top: 2px;
-      right: 0;
-    }
-  }
-}
-
-/*--------------------------------------------------------------
 # Etc
 --------------------------------------------------------------*/
 @mixin logo($height) {
   height: $height;
   width: calc(#{$height} * 4.45);
-  svg {
+  
+	svg {
     display: block;
     height: 100%;
     width: calc(#{$height} * 4.45);
