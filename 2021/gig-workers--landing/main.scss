@@ -493,7 +493,7 @@ html {
 			svg {
 				width: 15px;
 				height: 15px;
-				fill: white;
+				fill: var(--white, white);
 				margin-left: 10px;
 				transition: fill 150ms ease;
 			}
