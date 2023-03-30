@@ -35,10 +35,6 @@ html {
 	}
 
 	@media (min-width: $desktop) {
-		&.mast-ahoy:not(.mast-ahoy--recirc) .masthead-content {
-			padding-top: 20px;
-		}
-
 		.post-content {
 			margin-top: 75px;
 		}
