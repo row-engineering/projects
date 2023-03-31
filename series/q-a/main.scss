@@ -45,11 +45,13 @@
 			font-family: $gtsectra;
 		}
 
-		.qa-image img {
+		.qa-image {
 			border-radius: 50%;
 			border: $default-border;
 			max-width: 120px;
+			max-height: 120px;
 			margin-bottom: 20px;
+			overflow: hidden;
 		}
 	}
 
