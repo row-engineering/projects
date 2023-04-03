@@ -416,11 +416,11 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		moveDesktopNav(articleEl) {
-			const readingHeadline = articleEl.querySelector('.reading-header__headline')
+			const readingHeader = articleEl.querySelector('.reading-header')
 			const desktopNav = document.querySelector('.downturns__nav--desktop')
-			if (readingHeadline && desktopNav) {
-				readingHeadline.innerText = this.projectTitle
-				readingHeadline.insertAdjacentElement('afterend', desktopNav)
+			if (readingHeader && desktopNav) {
+				readingHeader.innerHTML = `<h2 class="reading-header__headline">${this.projectTitle}</h2>`
+				readingHeader.insertAdjacentElement('beforeend', desktopNav)
 			}
 		},
 
