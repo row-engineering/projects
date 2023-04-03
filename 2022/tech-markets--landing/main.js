@@ -16,6 +16,7 @@ const TechMarkets = {
 	loading: false,
 	allLoaded: false,
 	main: document.querySelector('main#content'),
+	mastHed: document.querySelector('.masthead-eyebrow .story-headline'),
 	headerContainer: document.querySelector('.post-header'),
 	endOfPage: document.getElementById('bottom-article-recirc'),
 
@@ -27,11 +28,6 @@ const TechMarkets = {
 		}
 		ajax(feedPath, this.getArticles.bind(this), () => { console.log('Unable to load other articles in series') } )
 	},
-
-    // fetchFeed() {
-    //   const feedPath = '/feed/series/tech-markets/json'
-    //   ajax(feedPath, this.getArticles.bind(this), () => { console.warn('Unable to load articles in series') } )
-    // },
 
 	getArticles(responseText) {
 		let response
@@ -60,14 +56,14 @@ const TechMarkets = {
 		document.body.classList.add('tech-markets')
 	},
 
-    /**********
-     * HEADER *
-     **********/
+	/**********
+	 * HEADER *
+	 **********/
 
-    addCustomHeader() {
+	addCustomHeader() {
 		this.headerMarkup()
 		this.initHeader()
-    },
+	},
 
 	headerMarkup() {
 		this.insertHeaderSlides()
@@ -404,6 +400,7 @@ const TechMarkets = {
 
     updateCurrentArticle(article) {
       const pageTitle = article.hed
+			this.mastHed.innerHTML = article.hed
 
 			if (!this.navigating) {
 				history.pushState({ article: pageTitle }, '', article.path)

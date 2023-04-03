@@ -20,6 +20,7 @@ import loadScript from '../../shared/utils/load-script'
     loading: false,
     allLoaded: false,
     main: document.querySelector('main#content'),
+		mastHed: document.querySelector('.masthead-eyebrow .story-headline'),
 		topHeader: document.querySelector('.post-header'),
     endOfPage: document.getElementById('bottom-article-recirc'),
     embeds: document.getElementsByClassName('embed--restofworld'),
@@ -231,6 +232,7 @@ import loadScript from '../../shared/utils/load-script'
 
     updateCurrentArticle(article) {
       const pageTitle = article.socialHed
+			this.mastHed.innerHTML = article.hed
 
 			if (!this.navigating) {
         history.pushState({ article: pageTitle }, '', article.path)
@@ -642,7 +644,7 @@ import loadScript from '../../shared/utils/load-script'
         if (e.origin === location.origin) {
           [...this.embeds].forEach(embed => {
             const iframe = embed.querySelector('iframe')
-            if (iframe.contentWindow === e.source) {
+            if (iframe && iframe.contentWindow === e.source) {
               if (typeof e.data === 'number') {
 								iframe.height = `${e.data}px`
 							}

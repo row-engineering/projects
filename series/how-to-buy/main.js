@@ -8,7 +8,8 @@ import ajax from '../../shared/utils/ajax'
     articles: [],
     loading: false,
     allLoaded: false,
-    main: document.querySelector('main#content'),
+		main: document.querySelector('main#content'),
+		mastHed: document.querySelector('.masthead-eyebrow .story-headline'),
     endOfPage: document.getElementById('bottom-article-recirc'),
 
     fetchFeed() {
@@ -141,10 +142,10 @@ import ajax from '../../shared/utils/ajax'
     },
 
     updateCurrentArticle(article) {
-      const pageTitle = `${article.hed}`
-      const navigating = this.navigating || false
+      const pageTitle = article.hed
+			this.mastHed.innerHTML = article.hed
 
-      if (!navigating) {
+			if (!this.navigating) {
         history.pushState({ article: article.hed }, '', article.path)
         document.title = window.dataLayer.title = pageTitle
       }
