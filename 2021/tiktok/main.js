@@ -6,8 +6,10 @@ import loadScript from '../../shared/utils/load-script'
 (function() {
 
 	const TKTK = {
-	
+
 		init() {
+			document.body.classList.add('shadow-ban')
+
 			this.isMobile = r.isMobile()
 			this.is2G = false
 			var connection = navigator.connection || false
@@ -18,27 +20,27 @@ import loadScript from '../../shared/utils/load-script'
 			}
 			this.run()
 		},
-	
+
 		run() {
 			this.articleHeader = document.querySelector('header.post-header') || false
 			if (!this.articleHeader) return
-	
+
 			if (this.isMobile) {
 				this.experienceForMobile()
 			} else {
 				loadScript( 'rellax/rellax.row.min.js', () => this.experienceForDesktop() )
 			}
-	
+
 			window.addEventListener('debouncedresize', () => this.checkRes())
 		},
-	
+
 		experienceForMobile() {
 			this.insertVideoHeader()
 		},
-	
+
 		insertVideoHeader() {
 			if (document.querySelector('.video-header')) return
-	
+
 			const video = `
 				<div id="tiktok-header" class="video-header">
 					<iframe width="100%" height="100%" frameborder="0" src="https://player.vimeo.com/video/566205362?autoplay=1&amp;loop=1&amp;autopause=0&amp;background=1"></iframe>
@@ -46,49 +48,49 @@ import loadScript from '../../shared/utils/load-script'
 			`
 			this.articleHeader.insertAdjacentHTML('afterbegin', video)
 		},
-	
+
 		experienceForDesktop() {
 			this.initParallaxHeader()
 			this.initParallaxRails()
 			this.watchHeader()
-	
+
 			this.rellax = new Rellax('.rellax')
 		},
-	
+
 		initParallaxHeader() {
 			if (document.querySelector('.parallax-header')) return
-	
+
 			const headerText = document.querySelector('.post-header__text')
 			const [headerTop, headerBottom] = this.getHeaderPosition(headerText)
-	
+
 			this.stickyHeader(headerText, headerTop)
 			this.insertParallaxHeader(headerBottom)
 		},
-	
+
 		getHeaderPosition(headerText) {
 			let top = '159px'
 			let bottom = '65vw'
-	
+
 			if (headerText) {
 				top = `${window.pageYOffset + headerText.getBoundingClientRect().top}px`
 				bottom = `${window.pageYOffset + headerText.getBoundingClientRect().bottom + 40}px`
 			}
-	
+
 			return [top, bottom]
 		},
-	
+
 		stickyHeader(headerText, pos) {
 			headerText.classList.add('sticky')
 			headerText.style.top = pos
 		},
-	
+
 		insertParallaxHeader(pos) {
 			let html = `<div id="tiktok-header" class="parallax-header" style="top:${pos}">`
 			config.videos.header.forEach(video => {
 				const path = video.path
 				const id = path.replace('.', '-')
 				const src = `${_row.cdn}/${config.base}/${path}`
-	
+
 				html += `
 					<div class="parallax-header__video rellax" data-rellax-speed="${video.speed}">
 						<video id="${id}" autoplay disablepictureinpicture muted loop width="250">
@@ -98,10 +100,10 @@ import loadScript from '../../shared/utils/load-script'
 				`
 			})
 			html += '</div>'
-	
+
 			this.articleHeader.insertAdjacentHTML('afterend', html)
 		},
-	
+
 		initParallaxRails() {
 			if (r.isDesktop()) {
 				const inlineVideos = document.querySelectorAll('.embed--video')
@@ -111,35 +113,35 @@ import loadScript from '../../shared/utils/load-script'
 				})
 			}
 		},
-	
+
 		watchHeader() {
 			this.playing = true
 			this.parallaxHeader = document.querySelector('.parallax-header')
 			this.parallaxVideos = this.parallaxHeader.querySelectorAll('.parallax-header__video video')
-	
+
 			window.addEventListener('throttledscroll', () => this.pauseOOV())
 		},
-	
+
 		pauseOOV() {
 			const rect = this.parallaxHeader.getBoundingClientRect()
 			const inView = (rect.top >= 0 && rect.top < window.innerHeight) || (rect.bottom >= 0 && rect.bottom < window.innerHeight)
 			inView ? this.playVideos() : this.pauseVideos()
 		},
-	
+
 		pauseVideos() {
 			if (this.playing) {
 				this.parallaxVideos.forEach(v => v.pause())
 				this.playing = false
 			}
 		},
-	
+
 		playVideos() {
 			if (!this.playing) {
 				this.parallaxVideos.forEach(v => v.play())
 				this.playing = true
 			}
 		},
-	
+
 		checkRes() {
 			if (this.isMobile && !r.isMobile()) {
 				this.isMobile = false
@@ -150,13 +152,13 @@ import loadScript from '../../shared/utils/load-script'
 				this.experienceForMobile()
 			}
 		},
-	
+
 		getSpeed() {
 			const min = 17
 			const max = 42
 			return Math.floor(Math.random() * (max - min + 1)) + min
 		}
 	}
-	
+
 	TKTK.init()
 }())
