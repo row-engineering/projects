@@ -84,7 +84,7 @@ var WF_Loader = {
 		}
 
 		// Catch BODY class
-		document.body.className = currentClass + ' ' + sandbox.querySelector('body').className;
+		document.body.className += ' ' + sandbox.querySelector('body').className;
 
 		// Disable SCRIPTS
 		var scripts = sandbox.querySelectorAll('script');
