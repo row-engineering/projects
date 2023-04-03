@@ -14,7 +14,6 @@ import social from '../../shared/social'
     loading: false,
     allLoaded: false,
     main: document.querySelector('main#content'),
-		mastHed: document.querySelector('.masthead-eyebrow .story-headline'),
 		topHeader: document.querySelector('.post-header'),
     endOfPage: document.getElementById('bottom-article-recirc'),
 
@@ -171,7 +170,6 @@ import social from '../../shared/social'
 
     updateCurrentArticle(article) {
       const pageTitle = article.hed
-			this.mastHed.innerHTML = article.hed
 
 			if (!this.navigating) {
         history.pushState({ article: pageTitle }, '', article.path)
