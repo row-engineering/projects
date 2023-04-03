@@ -4,6 +4,10 @@
 /* Article Overrides */
 
 .article--classic {
+	.masthead-navigation__cta {
+		display: none;
+	}
+
   .post {
     &-header {
       @include article-width;
