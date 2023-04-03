@@ -560,15 +560,9 @@ body,
         }
       }
 
-      &-navigation {
-        &__search {
-          top: -10px;
-        }
-
-        &__open svg {
-          top: 9px;
-        }
-      }
+      &-navigation__open svg {
+				top: 11px;
+			}
     }
 
     .post-subheader {

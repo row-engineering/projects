@@ -290,7 +290,6 @@ ul:not(.pronunciation-guide__items),   // hide list before it's styled
       width: calc(100vw - 40px);
       max-width: $maxwidth;
       margin-top: 100px;
-      z-index: 15;
     }
 
     li.pronunciation-guide__item {

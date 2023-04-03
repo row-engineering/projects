@@ -49,7 +49,7 @@ import social from '../../shared/social'
       this.initArticleLazyLoading(articles)
       this.addEventListeners()
 
-      document.body.classList.add('tech-markets')
+      document.body.classList.add('tech-markets', 'shadow-ban')
     },
 
     /****************

@@ -10,6 +10,7 @@
 		&-header {
 			display: flex;
 			flex-direction: column-reverse;
+			max-height: 900px;
 
 			&__text {
 				margin-top: 20px;
@@ -119,6 +120,18 @@
 	@media (min-width: $desktop) {
 		.post-header__text {
 			margin: 0 40px 0 60px;
+		}
+	}
+
+	@media (min-width: $mw-plus) {
+		.post-header,
+		.post-header__text {
+			max-height: 760px;
+		}
+
+		.post-header {
+			max-width: $maxwidth;
+			margin: 0;
 		}
 	}
 }

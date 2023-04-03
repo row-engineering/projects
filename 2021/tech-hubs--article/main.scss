@@ -56,10 +56,11 @@
 		position: fixed;
 		top: -60px;
 		width: 100%;
+		max-width: $maxwidth;
 		background: var(--body);
 		border-bottom: 2px solid var(--bright);
 		z-index: 10;
-		transition: top 500ms $outexpo;
+		transition: top 150ms $outexpo;
 
 		.show-progress & {
 			top: 0;
