@@ -3,6 +3,41 @@
 body {
 	margin-bottom: 0 !important;
 }
+main {
+	margin-top: 0;
+}
 header {
 	display: none;
+}
+.homescreen-header a {
+	border-bottom: 0;
+}
+#content {
+	visibility: hidden;
+}
+.author a {
+	text-transform: uppercase;
+	text-decoration: none;
+}
+#Introduction,
+.interview-wrapper {
+	max-width: 1060px;
+	margin-right: auto;
+	margin-left: auto;
+}
+.chapter-list a {
+	border-bottom: 0;
+}
+div.contributors {
+	max-width: 620px;
+	margin: 0 auto 40px auto;
+	font-family: sans-serif;
+	display: block;
+	text-align: center;
+}
+.publish-date {
+	text-transform: uppercase;
+}
+.post-recirc h2 {
+	margin-top: 2px;
 }
