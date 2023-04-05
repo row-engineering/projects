@@ -14,13 +14,13 @@
   .image--float {
     max-width: 240px;
     right: 20px;
-    top: 15px;
+    top: calc(var(--masthead-height) + 15px);
     position: fixed;
     z-index: -1;
     opacity: 0;
     transition: opacity .1s ease-in-out;
 
-    &.show {
+    .mast-ahoy &.show {
       opacity: 1;
     }
   }
