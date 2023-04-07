@@ -2,7 +2,8 @@
 @import '../../symlinked-styles/production/helpers';
 
 /* article overrides */
-.article--classic .post-header {
+.article--classic .post-header,	// TPLRN
+.article--regular .post-header {
 	display: flex;
 	flex-direction: column-reverse;
 

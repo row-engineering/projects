@@ -1,7 +1,8 @@
 @import '../../symlinked-styles/production/variables';
 @import '../tech-markets/main';
 
-.post--featured {
+.post--featured,	// TPLRN
+.post--full {
 
 	/* HEADER */
 
@@ -179,7 +180,8 @@
 
 /* LAZY-LOADED ARTICLES */
 
-.post--classic {
+.post--classic,	// TPLRN
+.post--regular {
 	.post-header__text::before,
 	.post-subheader::before {
 		display: none;

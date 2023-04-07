@@ -3,7 +3,8 @@
 
 /* Article Overrides */
 
-.article--classic {
+.article--classic,	// TPLRN
+.article--regular {
 	.masthead-navigation__cta {
 		display: none;
 	}
@@ -67,13 +68,14 @@
 
 /* Explainer */
 
-.article--classic {
+.article--classic,	// TPLRN
+.article--regular {
   .post-subheader__meta {
     border-bottom: none;
   }
 
   @media (min-width: $desktop) {
-    .footer-recirc--featured {
+    .footer-recirc--full {
       position: relative;
       z-index: 10;	// sit above reading header callout box
     }
@@ -145,7 +147,8 @@
 
 /* Table of Contents */
 
-.article--classic {
+.article--classic,	// TPLRN
+.article--regular {
   .progress-bar,
   .nav {
     z-index: 215;	// sit over TOC
@@ -467,7 +470,8 @@
 
 /* Stat */
 
-.article--classic .blockquote {
+.article--classic .blockquote,	// TPLRN
+.article--regular .blockquote {
   padding: 20px 0 25px;
   border-color: var(--bright);
   border-style: solid;
