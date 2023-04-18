@@ -1,0 +1,43 @@
+@import "../../symlinked-styles/production/variables";
+
+/***********************
+ * MEET THE INFLUENCER *
+ ***********************/
+ .interview--meet-the-influencer {
+	.post-header__image.image img {
+		border: 5px solid var(--bright);
+		border-radius: 50%;
+		overflow: hidden;
+	}
+	
+	@media (max-width: 767px) {
+		.post-header__image.image {
+			width: calc(100% - 40px);
+			margin: 0 20px;
+		}
+	}
+}
+
+/**************************
+ * BEEN THERE, BUILT THAT *
+ **************************/
+.interview--been-there-built-that {
+	.post-subheader {
+		&__byline {
+			display: block;
+			font-weight: normal;
+		
+			a {
+				font-weight: bold;
+			}
+		}
+
+		&__meta {
+			padding-top: 5px;
+		}
+	}
+
+	.reading-header__byline {
+		display: none;
+	}
+}
