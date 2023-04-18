@@ -456,7 +456,8 @@
 
 /* Header-Related Adjustments */
 .article--audio-player {
-	.post--featured {
+	.post--featured,	// TPLRN
+	.post--full {
 		.post-subheader::before {
 			height: calc(100% - 107px);
 		}
@@ -467,22 +468,4 @@
 			}
 		}
 	}
-
-	// .post--classic {
-	// 	.post-subheader {
-	// 		.audio-player {
-	// 			padding: 30px 0;
-	// 		}
-
-	// 		.post-subheader__meta + .audio-player {
-	// 			border-top: none;
-	// 		}
-	// 	}
-
-	// 	@media (min-width: $tablet) {
-	// 		.post-content {
-	// 			margin-top: 40px;
-	// 		}
-	// 	}
-	// }
 }
