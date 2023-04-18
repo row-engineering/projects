@@ -49,7 +49,8 @@
 			}
 		}
 
-		.article--classic &-subheader__meta {
+		.article--classic &-subheader__meta, // TPLRN
+		.article--regular &-subheader__meta {
 			max-width: 375px;
 			border-bottom: 0;
 		}
@@ -70,7 +71,8 @@
 			margin-right: -150px;
 		}
 
-		.article--classic &-subheader__meta {
+		.article--classic &-subheader__meta, // TPLRN
+		.article--regular &-subheader__meta {
 			max-width: 500px;
 		}
 	}
