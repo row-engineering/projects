@@ -3,7 +3,6 @@
 
 /* Article Overrides */
 
-.article--classic,	// TPLRN
 .article--regular {
 	.masthead-navigation__cta {
 		display: none;
@@ -68,7 +67,6 @@
 
 /* Explainer */
 
-.article--classic,	// TPLRN
 .article--regular {
   .post-subheader__meta {
     border-bottom: none;
@@ -147,7 +145,6 @@
 
 /* Table of Contents */
 
-.article--classic,	// TPLRN
 .article--regular {
   .progress-bar,
   .nav {
@@ -470,7 +467,6 @@
 
 /* Stat */
 
-.article--classic .blockquote,	// TPLRN
 .article--regular .blockquote {
   padding: 20px 0 25px;
   border-color: var(--bright);
