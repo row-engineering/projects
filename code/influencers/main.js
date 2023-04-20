@@ -134,16 +134,49 @@ import '../../shared/utils/template'
       document.querySelector(`.influencer-nav__list-item[data-id="${influencer}"]`).classList.add('active')
     },
 
+    removeMastheadElements() {
+        // remove masthead logo on influencer page
+        let a = document.getElementsByClassName('masthead-branding')
+        if (a.length >= 1) {
+          a[0].style='display:none;'
+        } 
+        // remove masthead eyebrow mobile
+        if (r.isMobile() === true) { 
+          let a = document.getElementsByClassName('masthead-eyebrow');
+            if (a.length >= 1) {
+            a[0].style='display:none;'
+          }
+        }
+      },
+
+    displayMastheadElements() {
+        //Display masthead logo  
+        let a = document.getElementsByClassName('masthead-branding')
+        if (a.length >= 1) {
+          a[0].style='display:true;'
+        } 
+        // Display masthead eyebrow mobile
+        if (r.isMobile() === true) { 
+          let a = document.getElementsByClassName('masthead-eyebrow');
+            if (a.length >= 1) {
+            a[0].style='display:true;'
+          }
+        }
+      },  
+
     initPage(pageType, linksSelector) {
       if (pageType === 'landing') {
         // initiate newsletter signup form
         const newsletterForm = document.querySelector('.landing-footer__newsletter-form')
+
+        this.displayMastheadElements()
         if (window.NewsletterSignup) {
           new NewsletterSignup(newsletterForm)
         } else {
           window.addEventListener('newslettersReady', () => new NewsletterSignup(newsletterForm))
         }
       } else if (pageType === 'influencer') {
+        this.removeMastheadElements()
         // add event listener for link back to landing page
         document.querySelector('.influencer__landing-link').addEventListener('click', () => this.showLanding(true))
       }
