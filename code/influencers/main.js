@@ -134,35 +134,39 @@ import '../../shared/utils/template'
       document.querySelector(`.influencer-nav__list-item[data-id="${influencer}"]`).classList.add('active')
     },
 
-    removeMastheadElements() {
-        // remove masthead logo on influencer page
-        let a = document.getElementsByClassName('masthead-branding')
-        if (a.length >= 1) {
-          a[0].style='display:none;'
-        } 
-        // remove masthead eyebrow mobile
-        if (r.isMobile() === true) { 
-          let a = document.getElementsByClassName('masthead-eyebrow');
-            if (a.length >= 1) {
-            a[0].style='display:none;'
+    hideMastheadElements() {
+        // hide masthead logo on influencer page
+      const stylesheet = document.createElement('style')
+      stylesheet.innerText = `
+        .page--article .masthead-content {
+            .masthead-branding {
+            display: none;
+          }
+            @media (max-width: 1000px) {
+           .masthead-eyebrow {
+            display: none;
           }
         }
+      `
+      document.head.appendChild(stylesheet)
       },
 
     displayMastheadElements() {
         //Display masthead logo  
-        let a = document.getElementsByClassName('masthead-branding')
-        if (a.length >= 1) {
-          a[0].style='display:true;'
-        } 
-        // Display masthead eyebrow mobile
-        if (r.isMobile() === true) { 
-          let a = document.getElementsByClassName('masthead-eyebrow');
-            if (a.length >= 1) {
-            a[0].style='display:true;'
+        const stylesheet = document.createElement('style')
+      stylesheet.innerText = `
+        .page--article .masthead-content {
+            .masthead-branding {
+            display: block;
+          }
+            @media (max-width: 1000px) {
+           .masthead-eyebrow {
+            display: block;
           }
         }
-      },  
+      `
+      document.head.appendChild(stylesheet)
+      }, 
 
     initPage(pageType, linksSelector) {
       if (pageType === 'landing') {
@@ -176,7 +180,7 @@ import '../../shared/utils/template'
           window.addEventListener('newslettersReady', () => new NewsletterSignup(newsletterForm))
         }
       } else if (pageType === 'influencer') {
-        this.removeMastheadElements()
+        this.hideMastheadElements()
         // add event listener for link back to landing page
         document.querySelector('.influencer__landing-link').addEventListener('click', () => this.showLanding(true))
       }
