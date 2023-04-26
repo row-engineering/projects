@@ -1,0 +1,4810 @@
+[
+	{
+		"id": 25565711,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from INDONESIA: Ministry of Communication and Information Technology",
+		"date_received": "2021-10-27T00:00:00.000Z",
+		"topics": [
+			"Government Requests",
+			"International"
+		],
+		"sender_name": "Ministry of Communication and Information Technology of Indonesia",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Indonesia"
+	},
+	{
+		"id": 25568991,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Turkey - Ardahan Criminal Judgeship of Peace ",
+		"date_received": "2021-10-27T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Ardahan Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 25572245,
+		"type": "CourtOrder",
+		"title": "Kahramanmaras 2nd Criminal Judgeship of Peace 2021/5184 Misc.",
+		"date_received": "2021-10-27T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Kahramanmaras 2nd Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "TWITTER",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 25573464,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Turkey - Ankara 2nd Criminal Judgeship of Peace ",
+		"date_received": "2021-10-27T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Ankara 2nd Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 25610387,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Turkey - Ardahan Criminal Judgeship of Peace",
+		"date_received": "2021-10-27T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Ardahan Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 25572158,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey/Bursa 5th Criminal Judgeship of Peace 2021-5345 Misc",
+		"date_received": "2021-10-28T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Bursa 5th Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 25751909,
+		"type": "LawEnforcementRequest",
+		"title": " Legal Request to TWITTER from Taiwan - Criminal Investigation Bureau",
+		"date_received": "2021-10-28T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Criminal Investigation Bureau",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Taiwan"
+	},
+	{
+		"id": 25639209,
+		"type": "CourtOrder",
+		"title": " Legal Request to TWITTER",
+		"date_received": "2021-10-29T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "REGISTRAR GENERAL",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": ""
+	},
+	{
+		"id": 25735296,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER",
+		"date_received": "2021-10-29T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "High Court Delhi",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": ""
+	},
+	{
+		"id": 25619169,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey- Erzurum 2nd Criminal Judgeship of Peace 2021-4117 Misc.",
+		"date_received": "2021-11-01T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Erzurum 2nd Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 25619739,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Brazil - Small Claims Court of São Sepé, State of Rio Grande do Sul",
+		"date_received": "2021-11-01T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Small Claims Court of São Sepé, State of Rio Grande do Sul",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Brazil"
+	},
+	{
+		"id": 25657730,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Hon'able High Court of Andhra Pradesh",
+		"date_received": "2021-11-01T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Registrar General, High Court of Andhra Pradesh",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 25729332,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request for Twitter from India",
+		"date_received": "2021-11-02T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Tripura Police Crime Branch, Agartala",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 25729924,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request for Twitter from India",
+		"date_received": "2021-11-03T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Tripura Police Crime Branch, Agartala",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 25786354,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from India - Government of Tripura",
+		"date_received": "2021-11-03T00:00:00.000Z",
+		"topics": [
+			"Government Requests",
+			"International"
+		],
+		"sender_name": "Government of Tripura",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter Inc.",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 26338623,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2021-11-03T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision of Communications, Information Technology and Mass Media",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 26338700,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2021-11-03T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision of Communications, Information Technology and Mass Media",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 26338747,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2021-11-03T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision of Communications, Information Technology and Mass Media",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 25654961,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey-Diyarbakır 1st Criminal Judgeship of Peace 2021-4403 Misc.",
+		"date_received": "2021-11-04T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Diyarbakır 1st Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27211986,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2021-11-04T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision in the Sphere of Telecom, Information Technologies and Mass Communications",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 27211987,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2021-11-04T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision in the Sphere of Telecom, Information Technologies and Mass Communications",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 25664997,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to TWITTER from France - OCLCTIC",
+		"date_received": "2021-11-05T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests",
+			"International"
+		],
+		"sender_name": "OCLCTIC",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 25665020,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to TWITTER from FR LE - OCLCTIC",
+		"date_received": "2021-11-05T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests",
+			"International"
+		],
+		"sender_name": "OCLCTIC",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 25729852,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request for Twitter from India",
+		"date_received": "2021-11-05T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Tripura Police Crime Branch, Agartala",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 25729608,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request for Twitter from India",
+		"date_received": "2021-11-06T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Tripura Police Crime Branch, Agartala",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 25729684,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request for Twitter from India",
+		"date_received": "2021-11-06T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Tripura Police Crime Branch, Agartala",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 25729471,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request for Twitter from India",
+		"date_received": "2021-11-07T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Tripura Police Crime Branch, Agartala",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 25704676,
+		"type": "LawEnforcementRequest",
+		"title": "Leal Request to Twitter from FR-Pharos",
+		"date_received": "2021-11-09T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests",
+			"International"
+		],
+		"sender_name": "Pharos ",
+		"principal_name": "n/a",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 25713044,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER from Turkey - OFFICE",
+		"date_received": "2021-11-10T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Ankara 2nd Criminal Judgeship of Peace 2021/11611 Misc.",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 25713136,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER from Turkey - OFFICE",
+		"date_received": "2021-11-10T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Ankara 2nd Criminal Judgeship of Peace 2021/11612 Misc.",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 25719715,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey/IDenizli 2nd Criminal Judgeship of Peace 2021-7457 Misc.",
+		"date_received": "2021-11-11T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Denizli 2nd Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 25719717,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey/Denizli 2nd Criminal Judgeship of Peace 2021-7454 Misc",
+		"date_received": "2021-11-11T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Denizli 2nd Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 25722596,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from INDONESIA: Ministry of Communication and Information Technology",
+		"date_received": "2021-11-11T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Ministry of Communication and Information Technology",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 25742311,
+		"type": "CourtOrder",
+		"title": "Ankara 2nd Criminal Judgeship of Peace 2021/12208 Misc.",
+		"date_received": "2021-11-11T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Ankara 2nd Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "TWITTER",
+		"action_taken": "Partial",
+		"autogenCountry": ""
+	},
+	{
+		"id": 25798137,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from India - Government of Tripura",
+		"date_received": "2021-11-12T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Government of Tripura",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter Inc.",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 25806742,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to Twitter from India",
+		"date_received": "2021-11-16T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Law Enforcement India",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 26338789,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2021-11-17T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision of Communications, Information Technology and Mass Media",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 26338855,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2021-11-17T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision of Communications, Information Technology and Mass Media",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 25755053,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER from Brazil -1st Lower Civil Court of São Mateus, State of Espírito Santo",
+		"date_received": "2021-11-18T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "1st Lower Civil Court of São Mateus, State of Espírito Santo",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Brazil"
+	},
+	{
+		"id": 27211988,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2021-11-18T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision in the Sphere of Telecom, Information Technologies and Mass Communications",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 27235563,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2021-11-18T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision in the Sphere of Telecom, Information Technologies and Mass Communications",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 27235754,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from Roskomnadzor",
+		"date_received": "2021-11-18T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision in the Sphere of Telecom, Information Technologies and Mass Communications",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 25758756,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER from Turkey - OFFICE",
+		"date_received": "2021-11-20T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Erzurum 2nd Criminal Judgeship of Peace 2021/4419 Misc.",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 25759513,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to TWITTER from France- PHAROS",
+		"date_received": "2021-11-20T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests",
+			"International"
+		],
+		"sender_name": "PHAROS",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 25759520,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to Twitter from France- PHAROS",
+		"date_received": "2021-11-20T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Twitter",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 25762124,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from Republic of Korea - Central Election Commission Cyber ​​Election Crime Response Center ",
+		"date_received": "2021-11-22T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Central Election Commission Cyber ​​Election Crime Response Center ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 25762129,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey-Kahramanmaras 1st Criminal Judgeship of Peace 2021-5120 Misc",
+		"date_received": "2021-11-22T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Kahramanmaras 1st Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 25786660,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Turkey - Ankara 5th Criminal Judgeship of Peace",
+		"date_received": "2021-11-25T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Ankara 5th Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 25781378,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from India - Hon'able High Court of Andhra Pradesh",
+		"date_received": "2021-11-26T00:00:00.000Z",
+		"topics": [
+			"Government Requests",
+			"International"
+		],
+		"sender_name": "Hon'able High Court of Andhra Pradesh",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter Inc.",
+		"action_taken": "Yes",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 25781393,
+		"type": "CourtOrder",
+		"title": "egal Request to Twitter from India - Hon'able High Court of Andhra Pradesh",
+		"date_received": "2021-11-26T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Hon'able High Court of Andhra Pradesh",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter Inc.",
+		"action_taken": "Yes",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 25781402,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Hon'able High Court of Andhra Pradesh",
+		"date_received": "2021-11-26T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Hon'able High Court of Andhra Pradesh",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter Inc.",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 25773847,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER from Turkey - OFFICE",
+		"date_received": "2021-11-27T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Istanbul 5th Criminal Judgeship of Peace 2021/6640 Misc.",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 25802609,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from the Government of India",
+		"date_received": "2021-12-01T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Government of India",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 26339052,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2021-12-01T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision of Communications, Information Technology and Mass Media",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 26339243,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2021-12-01T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision of Communications, Information Technology and Mass Media",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 25800525,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER from Brazil - 12nd Small Claims Court of Manaus, State of Amazonas",
+		"date_received": "2021-12-07T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "12nd Small Claims Court of Manaus, State of Amazonas",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Brazil"
+	},
+	{
+		"id": 26417486,
+		"type": "CourtOrder",
+		"title": "Legal Request from Turkey to Twitter:  Ankara 3rd Criminal Judgeship of Peace 2021-13353",
+		"date_received": "2021-12-07T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": " Ankara 3rd Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 25801471,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkley - Gaziantep 5th Criminal Judgeship of Peace 2021/11351 Misc. ",
+		"date_received": "2021-12-08T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Gaziantep 5th Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "TWITTER",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 25801559,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey/Ardahan Criminal Judgeship of Peace 2021/2165 Misc.",
+		"date_received": "2021-12-08T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Ardahan Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 25801890,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey- Erzurum 2nd Criminal Judgeship of Peace 2021-4664 Misc.",
+		"date_received": "2021-12-08T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Erzurum 2nd Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 25803642,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER from Japan - Tokyo District Court, 9th Division",
+		"date_received": "2021-12-09T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Tokyo District Court, 9th Division",
+		"principal_name": "n/a",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": "Japan"
+	},
+	{
+		"id": 25803785,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER from Japan - Sapporo District Court, 4th Division",
+		"date_received": "2021-12-09T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Sapporo District Court, 4th Division",
+		"principal_name": "n/a",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": "Japan"
+	},
+	{
+		"id": 25810601,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from the Government of India",
+		"date_received": "2021-12-09T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Government of India",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 25810683,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from the Government of India",
+		"date_received": "2021-12-09T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Government of India",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 25813894,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER from Japan - Tokyo District Court, 9th Division",
+		"date_received": "2021-12-15T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Tokyo District Court, 9th Division",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Japan"
+	},
+	{
+		"id": 25821117,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from Government of India",
+		"date_received": "2021-12-15T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Government of India",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 26339396,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2021-12-15T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision of Communications, Information Technology and Mass Media",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 26339680,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2021-12-15T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision of Communications, Information Technology and Mass Media",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 26339684,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2021-12-15T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision of Communications, Information Technology and Mass Media",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 27282441,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from South Korea - Korea Communications Standards Commission",
+		"date_received": "2021-12-15T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Korea Communications Standards Commission",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "South Korea"
+	},
+	{
+		"id": 25815358,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER from Japan - Saitama District Court, Koshigaya Division",
+		"date_received": "2021-12-16T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Saitama District Court, Koshigaya Division",
+		"principal_name": "n/a",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": "Japan"
+	},
+	{
+		"id": 25825174,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey",
+		"date_received": "2021-12-17T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Istanbul Anadolu 7th Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 25825184,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey",
+		"date_received": "2021-12-17T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Istanbul Anadolu 7th Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 25827958,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER from Japan - Hiroshima District Court, 4th Division",
+		"date_received": "2021-12-22T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Hiroshima District Court, 4th Division",
+		"principal_name": "Hiroshima District Court, 4th Division",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Japan"
+	},
+	{
+		"id": 25838334,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER from Turkey - OFFICE",
+		"date_received": "2021-12-24T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Istanbul 10th Criminal Judgeship of Peace 2021/8443 Misc.",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26407714,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Hon'able High Court of Andhra Pradesh",
+		"date_received": "2021-12-25T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": " Central Bureau of Investigation",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter, Inc. ",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 27015816,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from PepsiCo.",
+		"date_received": "2021-12-27T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "PepsiCo. India",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter, Inc.",
+		"action_taken": "",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 26295709,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey",
+		"date_received": "2021-12-28T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Beykoz Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26482311,
+		"type": "GovernmentRequest",
+		"title": " Legal Request to Twitter from Government of India",
+		"date_received": "2021-12-29T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "The Government of India",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 26561090,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from India",
+		"date_received": "2021-12-29T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Government of India",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 26298402,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey/Ankara 2nd Criminal Judgeship of Peace 2021-14709 Misc",
+		"date_received": "2021-12-30T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Ankara 2nd Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26948466,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from India - Metropolitan Magistrate, Patiala House Courts, New Delhi",
+		"date_received": "2022-01-01T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Metropolitan Magistrate, Patiala House Courts, New Delhi",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 26387274,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Turkey: Antalya 4th Criminal Judgeship of Peace",
+		"date_received": "2022-01-05T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Antalya 4th Criminal Judgeship of Peace",
+		"principal_name": "n/a",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26394709,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER from Japan - Tokyo District Court, 46th Division",
+		"date_received": "2022-01-06T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Tokyo District Court, 46th Division",
+		"principal_name": "n/a",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": "Japan"
+	},
+	{
+		"id": 26368475,
+		"type": "GovernmentRequest",
+		"title": "Legal Request from India's Ministry of Electronics and Information Technology",
+		"date_received": "2022-01-06T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "MeitY",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 30207220,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Japan - Tokyo District Court, 9th Division",
+		"date_received": "2022-01-06T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Tokyo District Court, 9th Division",
+		"principal_name": "N/A",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Japan"
+	},
+	{
+		"id": 30207272,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Japan - Sendai District Court, 1st Division",
+		"date_received": "2022-01-06T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Sendai District Court, 1st Division",
+		"principal_name": "N/A",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Japan"
+	},
+	{
+		"id": 26505723,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from India - Court of Chief Judicial Magistrate, Haridwar (Uttarakhand)",
+		"date_received": "2022-01-07T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Court of Chief Judicial Magistrate, Haridwar, Uttarakhand",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 26380571,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from INDONESIA: Ministry of Communication and Information Technology",
+		"date_received": "2022-01-08T00:00:00.000Z",
+		"topics": [
+			"Government Requests",
+			"International"
+		],
+		"sender_name": "Ministry of Communication and Information Technology",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 26504746,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to Twitter from India - Uttarakhand Police ",
+		"date_received": "2022-01-08T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Uttarakhand Police",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 30259537,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Japan - Tokyo District Court, 9th Division",
+		"date_received": "2022-01-11T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Tokyo District Court, 9th Division",
+		"principal_name": "N/A",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Japan"
+	},
+	{
+		"id": 30259571,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Japan - Tokyo District Court, 9th Division",
+		"date_received": "2022-01-11T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Tokyo District Court, 9th Division",
+		"principal_name": "N/A",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Japan"
+	},
+	{
+		"id": 26417990,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from the UNITED ARAB EMIRATES - Telecommunication Regulatory Authority",
+		"date_received": "2022-01-12T00:00:00.000Z",
+		"topics": [
+			"Government Requests",
+			"International"
+		],
+		"sender_name": "Telecommunication Regulatory Authority",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 26463833,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from the Government of India",
+		"date_received": "2022-01-12T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Government of India",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 26839834,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2022-01-12T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision of Communications, Information Technology and Mass Media",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 26419999,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from Republic of Korea - Korea Communications Standards Commission",
+		"date_received": "2022-01-13T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Korea Communications Standards Commission",
+		"principal_name": "n/a",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 26425543,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey-Istanbul Anadolu 7th Criminal Judgeship of Peace 2022-601 Misc",
+		"date_received": "2022-01-13T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Istanbul Anadolu 7th Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26475035,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from India",
+		"date_received": "2022-01-13T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "High Court of Delhi",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter, Inc.",
+		"action_taken": "Yes",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 27295614,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2022-01-13T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision in the Sphere of Telecom, Information Technologies and Mass Communications",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 26472330,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2022-01-17T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision in the Sphere of Telecom, Information Technologies and Mass Communications",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": ""
+	},
+	{
+		"id": 26472575,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor.",
+		"date_received": "2022-01-17T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision in the Sphere of Telecom, Information Technologies and Mass Communications",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 26472656,
+		"type": "GovernmentRequest",
+		"title": " Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2022-01-17T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision in the Sphere of Telecom, Information Technologies and Mass Communications",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 26472673,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2022-01-17T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision in the Sphere of Telecom, Information Technologies and Mass Communications",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 26494647,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from India",
+		"date_received": "2022-01-17T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Government of India\t",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 26498072,
+		"type": "GovernmentRequest",
+		"title": "Legal request to Twitter from India",
+		"date_received": "2022-01-17T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Government of India ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 26505861,
+		"type": "CourtOrder",
+		"title": "Legal Request from Turkey to Twitter: Mersin 4th Criminal Judgeship of Peace ",
+		"date_received": "2022-01-17T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Mersin 4th Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26505904,
+		"type": "CourtOrder",
+		"title": "Legal Request from Turkey to Twitter: Ardahan Criminal Judgeship of Peace",
+		"date_received": "2022-01-17T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Ardahan Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26474789,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey-Gaziantep 5th Criminal Judgeship of Peace 2021-11673 Misc",
+		"date_received": "2022-01-18T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Gaziantep 5th Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26474872,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey-Gaziantep 5th Criminal Judgeship of Peace 2021-11697 Misc.",
+		"date_received": "2022-01-18T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Gaziantep 5th Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26475943,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey/Erzincan Criminal Judgeship of Peace 2022-168 Misc.",
+		"date_received": "2022-01-18T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Erzincan Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26476464,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey-Diyarbakir 5th Criminal Judgeship of Peace 2022-198 Misc",
+		"date_received": "2022-01-18T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Diyarbakir 5th Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26476576,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey- Erzurum 1st Criminal Judgeship of Peace 2021-4057",
+		"date_received": "2022-01-18T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Erzurum 1st Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26695404,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from Government of India",
+		"date_received": "2022-01-18T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Government of India",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 26494735,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2022-01-19T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision in the Sphere of Telecom, Information Technologies and Mass Communications",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 26495011,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2022-01-19T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision in the Sphere of Telecom, Information Technologies and Mass Communications",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 30356937,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Japan - Tokyo District Court, 9th Division",
+		"date_received": "2022-01-19T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Tokyo District Court, 9th Division",
+		"principal_name": "N/A",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Japan"
+	},
+	{
+		"id": 26504903,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2022-01-20T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision in the Sphere of Telecom, Information Technologies and Mass Communications",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 26504908,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2022-01-20T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision in the Sphere of Telecom, Information Technologies and Mass Communications",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 26520081,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from India",
+		"date_received": "2022-01-21T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Government Request India",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 26550774,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from the Government of India",
+		"date_received": "2022-01-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Government of India",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 26553467,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from India",
+		"date_received": "2022-01-25T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Government of India",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 26566362,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Turkey",
+		"date_received": "2022-01-25T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Burdur Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26564119,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from India",
+		"date_received": "2022-01-26T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Government of India ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter, Inc. ",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 26840283,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2022-01-26T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision of Communications, Information Technology and Mass Media",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 26840348,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2022-01-26T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision of Communications, Information Technology and Mass Media",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 26567184,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey-Aydin 1st Criminal Judgeship of Peace 2022-420 Misc",
+		"date_received": "2022-01-27T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Aydin 1st Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 30481854,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Japan - Tokyo District Court, 9th Division",
+		"date_received": "2022-01-28T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Tokyo District Court, 9th Division",
+		"principal_name": "N/A",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Japan"
+	},
+	{
+		"id": 26617136,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER from Japan - Osaka District Court, 2nd Division",
+		"date_received": "2022-02-01T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Osaka District Court, 2nd Division",
+		"principal_name": "n/a",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": "Japan"
+	},
+	{
+		"id": 26622402,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Turkey",
+		"date_received": "2022-02-01T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Ankara 1st Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26622490,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Turkey",
+		"date_received": "2022-02-01T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Ankara 7th Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26816737,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from India - High Court of Delhi at New Delhi",
+		"date_received": "2022-02-01T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "High Court of Delhi at New Delhi",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter, Inc.",
+		"action_taken": "Yes",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 26840352,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2022-02-02T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision of Communications, Information Technology and Mass Media",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 26840357,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2022-02-02T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision of Communications, Information Technology and Mass Media",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 26841219,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2022-02-02T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision of Communications, Information Technology and Mass Media",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 26841298,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2022-02-02T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision of Communications, Information Technology and Mass Media",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 30543001,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Japan - Osaka District Court",
+		"date_received": "2022-02-02T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Osaka District Court",
+		"principal_name": "N/A",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Japan"
+	},
+	{
+		"id": 26631664,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey/Adiyaman 2nd Criminal Judgeship of Peace 2022-378 Misc",
+		"date_received": "2022-02-03T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Adiyaman 2nd Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26650593,
+		"type": "GovernmentRequest",
+		"title": "Government Request notice to Twitter",
+		"date_received": "2022-02-04T00:00:00.000Z",
+		"topics": [
+			"Government Requests",
+			"International"
+		],
+		"sender_name": "Ministry of Communication and Information Technology",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": ""
+	},
+	{
+		"id": 26687563,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from INDIA - ELECTION COMMISSION OF INDIA",
+		"date_received": "2022-02-07T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Election Commission of India",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter, Inc.",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 26689046,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER from Japan - Sapporo District Court, 4th Division",
+		"date_received": "2022-02-08T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Sapporo District Court, 4th Division",
+		"principal_name": "n/a",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": "Japan"
+	},
+	{
+		"id": 26728632,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to Twitter from India",
+		"date_received": "2022-02-08T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Law Enforcement India",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 26819584,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from the Netherlands - Rotterdam District Court ",
+		"date_received": "2022-02-09T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Rotterdam District Court",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Netherlands"
+	},
+	{
+		"id": 26839772,
+		"type": "GovernmentRequest",
+		"title": "Legal Requests to Twitter from Roskomnadzor",
+		"date_received": "2022-02-12T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Federal Service for Supervision of Communications, Information Technology and Mass Media",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 26744405,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from INDIA - ELECTION COMMISSION OF INDIA",
+		"date_received": "2022-02-13T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Election Commission of India",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter, Inc.",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 26747090,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter - Election Commission of India",
+		"date_received": "2022-02-13T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Election Commission of India",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 26811310,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Turkey",
+		"date_received": "2022-02-17T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Burdur Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26797503,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from INDONESIA: Ministry of Communication and Information Technology",
+		"date_received": "2022-02-18T00:00:00.000Z",
+		"topics": [
+			"Government Requests",
+			"International"
+		],
+		"sender_name": "Ministry of Communication and Information Technology",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 26916405,
+		"type": "GovernmentRequest",
+		"title": "Legal Request for Twitter",
+		"date_received": "2022-02-18T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Ministry of Electronics and Information Technology",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": ""
+	},
+	{
+		"id": 27907496,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from Government of India",
+		"date_received": "2022-02-18T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Government of India",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter Inc. ",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 26845620,
+		"type": "CourtOrder",
+		"title": "Legal Request for Twitter",
+		"date_received": "2022-02-19T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "[REDACTED]",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 26855492,
+		"type": "CourtOrder",
+		"title": "Legal Request from Turkey to Twitter: Erzurum 1st Criminal Judgeship of Peace ",
+		"date_received": "2022-02-22T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Erzurum 1st Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26840382,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey/Ardahan Criminal Judgeship of Peace 2022-435 Misc.",
+		"date_received": "2022-02-23T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Ardahan Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26841970,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey/Istanbul 10th Criminal Judgeship of Peace 2022-862 Misc",
+		"date_received": "2022-02-23T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Istanbul 10th Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26842188,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey- Istanbul 6th Criminal Judgeship of Peace 2022-1211",
+		"date_received": "2022-02-23T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": " Istanbul 6th Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26844620,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Turkey-Sirnak Criminal Judgeship of Peace 2022/194 Misc",
+		"date_received": "2022-02-23T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Sirnak Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26855501,
+		"type": "CourtOrder",
+		"title": "Legal Request from Turkey to Twitter: Diyarbakir 5th Criminal Judgeship of Peace 2022/199",
+		"date_received": "2022-02-23T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Diyarbakir 5th Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26856010,
+		"type": "CourtOrder",
+		"title": "Legal Request from Turkey to Twitter: Kahramanmaras 2nd Criminal Judgeship of Peace 2022/492 Misc.",
+		"date_received": "2022-02-23T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Kahramanmaras 2nd Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26867862,
+		"type": "CourtOrder",
+		"title": "Legal Request for Twitter",
+		"date_received": "2022-02-24T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "[REDACTED]",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 26887992,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey-Ankara 3rd Criminal Judgeship of Peace 2022-2085 Misc. ",
+		"date_received": "2022-02-28T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Ankara 3rd Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26904133,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Turkey",
+		"date_received": "2022-02-28T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Aydin 1st Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27037390,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from PepsiCo",
+		"date_received": "2022-02-28T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "PepsiCo India",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 26907876,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER from the UK - The Family Court at Bournemouth and Poole",
+		"date_received": "2022-03-02T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "The Family Court at Bournemouth and Poole",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": ""
+	},
+	{
+		"id": 26916897,
+		"type": "GovernmentRequest",
+		"title": " Legal Request to TWITTER from INDIA - MINISTRY OF ELECTRONICS AND INFORMATION TECHNOLOGY",
+		"date_received": "2022-03-02T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Government of India, Ministry of Electronics and Information Technology",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 26920986,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from Government of India ",
+		"date_received": "2022-03-02T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Government of India",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 26916060,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER from Japan - Tokyo District Court 44th division ",
+		"date_received": "2022-03-03T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Tokyo District Court 44th division ",
+		"principal_name": "Tokyo District Court 44th division ",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Japan"
+	},
+	{
+		"id": 26963205,
+		"type": "GovernmentRequest",
+		"title": "Request to Twitter from Germany Based on Local Laws (NetzDG) - Landesanstalt für Medien NRW",
+		"date_received": "2022-03-04T00:00:00.000Z",
+		"topics": [
+			"Government Requests",
+			"International"
+		],
+		"sender_name": "Landesanstalt für Medien NRW",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Germany"
+	},
+	{
+		"id": 26930415,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey/IstanAydin 1st Criminal Judgeship of Peace 2022-1100 Misc",
+		"date_received": "2022-03-05T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Aydin 1st Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26952112,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from Republic of Korea - Chungcheongnam-do Election Commission Guidance Division",
+		"date_received": "2022-03-08T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Chungcheongnam-do Election Commission Guidance Division",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 26952153,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from the Republic of Korea - Gwangju Metropolitan City Election Commission Guidance Division",
+		"date_received": "2022-03-08T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Gwangju Metropolitan City Election Commission Guidance Division",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 26952290,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from the Republic of Korea - Busan Metropolitan City Election Commission Guidance Division",
+		"date_received": "2022-03-08T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Busan Metropolitan City Election Commission Guidance Division",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 26952540,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from the Republic of Korea - Central Election Commission Cyber Election Crime Response Center",
+		"date_received": "2022-03-08T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Central Election Commission Cyber Election Crime Response Center",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter ",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 26952548,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from the Republic of Korea - Jeju Election Commission Cyber General Election Support Team",
+		"date_received": "2022-03-08T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Jeju Election Commission Cyber General Election Support Team",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 26952549,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from the Republic of Korea - Jeollanam-do Election Commission Cyber Fair Election Support Team",
+		"date_received": "2022-03-08T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Jeollanam-do Election Commission Cyber Fair Election Support Team",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 26952550,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from the Republic of Korea - Seoul Metropolitan Election Commission Guidance Division Cyber Team",
+		"date_received": "2022-03-08T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Seoul Metropolitan Election Commission Guidance Division Cyber Team",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 26952551,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from the Republic of Korea - Chungcheongnam-do Election Commission Guidance Division",
+		"date_received": "2022-03-08T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Chungcheongnam-do Election Commission Guidance Division",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 26952610,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from the Republic of Korea - Chungcheongbuk-do Election Commission Guidance Division",
+		"date_received": "2022-03-08T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Chungcheongbuk-do Election Commission Guidance Division",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 26953118,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from the Republic of Korea - Seoul Metropolitan Election Commission Guidance Division Cyber Team",
+		"date_received": "2022-03-08T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Seoul Metropolitan Election Commission Guidance Division Cyber Team",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 26953162,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from the Republic of Korea - Jeollabuk-do Election Commission Guidance Division",
+		"date_received": "2022-03-08T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Jeollabuk-do Election Commission Guidance Division",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 26965076,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from the Republic of Korea - Busan Metropolitan City Election Commission Guidance Division",
+		"date_received": "2022-03-08T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Busan Metropolitan City Election Commission Guidance Division",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27259149,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from Government of India",
+		"date_received": "2022-03-08T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Government of India",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 26958931,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from the Republic of Korea - Seoul Metropolitan Election Commission Guidance Division Cyber Team",
+		"date_received": "2022-03-09T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Seoul Metropolitan Election Commission Guidance Division Cyber Team",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 26958968,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from Republic of Korea - Busan Metropolitan City Election Commission Guidance Division",
+		"date_received": "2022-03-09T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Busan Metropolitan City Election Commission Guidance Division",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 26959051,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from Republic of Korea - Central Election Commission Cyber Election Crime Response Center",
+		"date_received": "2022-03-09T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Central Election Commission Cyber Election Crime Response Center",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 26959118,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from Republic of Korea - Chungcheongbuk-do Election Commission Guidance Division",
+		"date_received": "2022-03-09T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Chungcheongbuk-do Election Commission Guidance Division",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 26959187,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from Republic of Korea - Chungcheongnam-do Election Commission Guidance Division",
+		"date_received": "2022-03-09T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Chungcheongnam-do Election Commission Guidance Division",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 26959278,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from Republic of Korea - Gwangju Metropolitan City Election Commission Guidance Division",
+		"date_received": "2022-03-09T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Gwangju Metropolitan City Election Commission Guidance Division",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 26959293,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from Republic of Korea - Jeju Election Commission Cyber General Election Support Team",
+		"date_received": "2022-03-09T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Jeju Election Commission Cyber General Election Support Team",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 26959345,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from Republic of Korea - Jeollabuk-do Election Commission Guidance Division",
+		"date_received": "2022-03-09T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Jeollabuk-do Election Commission Guidance Division",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 26964318,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Turkey-Van 2nd Criminal Judgeship of Peace 2022/489 Misc.",
+		"date_received": "2022-03-09T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Van 2nd Criminal Judgeship of Peace 2022/489 Misc.",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26964321,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Turkey-Van 3rd Criminal Judgeship of Peace 2022/818 Misc",
+		"date_received": "2022-03-09T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Van 3rd Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26964324,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Turkey-Van 1st Criminal Judgeship of Peace 2021-3280 Misc.",
+		"date_received": "2022-03-09T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Van 1st Criminal Judgeship of Peace 2021-3280 Misc.",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26964818,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from the Republic of Korea - Busan Metropolitan City Election Commission Guidance Division",
+		"date_received": "2022-03-09T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Busan Metropolitan City Election Commission Guidance Division",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 26964859,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from the Republic of Korea - Central Election Commission Cyber Election Crime Response Center",
+		"date_received": "2022-03-09T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Central Election Commission Cyber Election Crime Response Center",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 26964892,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from the Republic of Korea - Incheon Metropolitan City Election Commission",
+		"date_received": "2022-03-09T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Incheon Metropolitan City Election Commission",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 26964899,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from the Republic of Korea - Jeollabuk-do Election Commission Guidance Division",
+		"date_received": "2022-03-09T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Jeollabuk-do Election Commission Guidance Division",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27052495,
+		"type": "GovernmentRequest",
+		"title": "Request to Twitter from Germany Based on Local Laws (NetzDG) - Medienanstalt Mecklenburg-Vorpommern",
+		"date_received": "2022-03-09T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Medienanstalt Mecklenburg-Vorpommern",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Germany"
+	},
+	{
+		"id": 26970500,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey-Burdur Criminal Judgeship of Peace 2022-693 Misc",
+		"date_received": "2022-03-10T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Burdur Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 26984226,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER from Japan - Tokyo District Court, 9th Division",
+		"date_received": "2022-03-12T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Tokyo District Court, 9th Division",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Japan"
+	},
+	{
+		"id": 26984307,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER from Japan - Tokyo District Court, 9th Division",
+		"date_received": "2022-03-12T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Tokyo District Court, 9th Division",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Japan"
+	},
+	{
+		"id": 27011529,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from India",
+		"date_received": "2022-03-14T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Government Request India",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 27012574,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from India ",
+		"date_received": "2022-03-14T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Government Request India ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 27011281,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Turkey",
+		"date_received": "2022-03-15T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Istanbul 10th Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27038383,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER from Japan - Tokyo District Court, 9th Division",
+		"date_received": "2022-03-16T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Tokyo District Court, 9th Division",
+		"principal_name": "n/a",
+		"recipient_name": "Twitter",
+		"action_taken": "Unspecified",
+		"autogenCountry": "Japan"
+	},
+	{
+		"id": 27031564,
+		"type": "CourtOrder",
+		"title": "Legal Request for Twitter",
+		"date_received": "2022-03-16T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "[REDACTED]",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 27117079,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from GERMANY - Medienanstalt Hamburg/Schleswig-Holstein (MA HSH)",
+		"date_received": "2022-03-16T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Medienanstalt Hamburg/Schleswig-Holstein (MA HSH)",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter, Inc.",
+		"action_taken": "Partial",
+		"autogenCountry": ""
+	},
+	{
+		"id": 27043095,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Turkey",
+		"date_received": "2022-03-17T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Aydin 1st Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27043155,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Turkey",
+		"date_received": "2022-03-17T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Aydin 1st Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27052603,
+		"type": "GovernmentRequest",
+		"title": "Request to Twitter from Germany Based on Local Laws (NetzDG) - Landesmedienanstalt Saarland",
+		"date_received": "2022-03-17T00:00:00.000Z",
+		"topics": [
+			"Government Requests",
+			"International"
+		],
+		"sender_name": "Landesmedienanstalt Saarland",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Germany"
+	},
+	{
+		"id": 27045951,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Turkey",
+		"date_received": "2022-03-18T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Istanbul 6th Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27152850,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Turkey: Bodrum 2nd Criminal Judgeship of Peace 2022-1137 Misc.",
+		"date_received": "2022-03-18T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Bodrum 2nd Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27047212,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER from Japan - Chiba District Court, 4th Division",
+		"date_received": "2022-03-20T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Chiba District Court, 4th Division",
+		"principal_name": "n/a",
+		"recipient_name": "Twitter",
+		"action_taken": "Unspecified",
+		"autogenCountry": "Japan"
+	},
+	{
+		"id": 27058999,
+		"type": "LawEnforcementRequest",
+		"title": "Request to Twitter from Germany Based on Local Laws (NetzDG) - Bundeskriminalamt (Federal Criminal Police Office)",
+		"date_received": "2022-03-21T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests",
+			"International"
+		],
+		"sender_name": "Bundeskriminalamt (Federal Criminal Police Office)",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Germany"
+	},
+	{
+		"id": 27060099,
+		"type": "GovernmentRequest",
+		"title": "Request to Twitter from Germany Based on Local Laws (NetzDG) - Landesanstalt für Medien NRW",
+		"date_received": "2022-03-22T00:00:00.000Z",
+		"topics": [
+			"Government Requests",
+			"International"
+		],
+		"sender_name": " Landesanstalt für Medien NRW",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Germany"
+	},
+	{
+		"id": 27064302,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER from Japan - Chiba District Court, 4th Division",
+		"date_received": "2022-03-23T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Chiba District Court, 4th Division",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Japan"
+	},
+	{
+		"id": 27064825,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER from Colombia - JUZGADO SÉPTIMO LABORAL DEL CIRCUITO DE BOGOTÁ D.C",
+		"date_received": "2022-03-23T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "JUZGADO SÉPTIMO LABORAL DEL CIRCUITO DE BOGOTÁ D.C",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Colombia"
+	},
+	{
+		"id": 27066310,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from Republic of Korea - Daegu Metropolitan City Election Commission",
+		"date_received": "2022-03-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Daegu Metropolitan City Election Commission",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27069208,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey/Istanbul Anadolu 7th Criminal Judgeship of Peace 2022-2628 Misc",
+		"date_received": "2022-03-24T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Istanbul Anadolu 7th Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27081620,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER from Brazil -6th Small Claims Court of Manaus, State of Amazonas",
+		"date_received": "2022-03-25T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "6th Small Claims Court of Manaus, State of Amazonas",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Brazil"
+	},
+	{
+		"id": 27087624,
+		"type": "LawEnforcementRequest",
+		"title": "Request to Twitter from Germany Based on Local Laws (NetzDG) - Monitoring Landesanstalt für Medien NRW",
+		"date_received": "2022-03-25T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests",
+			"International"
+		],
+		"sender_name": "Monitoring Landesanstalt für Medien NRW",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Germany"
+	},
+	{
+		"id": 27526926,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to Twitter from India ",
+		"date_received": "2022-03-28T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Law Enforcement India",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 27614633,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to TWITTER from India - OFFICE",
+		"date_received": "2022-03-28T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Law Enforcement ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 27153906,
+		"type": "CourtOrder",
+		"title": "Legal Request from Turkey to Twitter: Erzurum 2nd Criminal Judgeship of Peace ",
+		"date_received": "2022-03-29T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Erzurum 2nd Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27114619,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER from Japan - Utsunomiya District Court, Civil Affairs Division",
+		"date_received": "2022-03-30T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Utsunomiya District Court, Civil Affairs Division",
+		"principal_name": "n/a",
+		"recipient_name": "Twitter",
+		"action_taken": "Unspecified",
+		"autogenCountry": "Japan"
+	},
+	{
+		"id": 27114892,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey/Hakkari Criminal Judgeship of Peace 2022-603 Misc",
+		"date_received": "2022-03-30T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Hakkari Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27115814,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey/Erzurum 2nd Criminal Judgeship of Peace 2022-1076 Misc",
+		"date_received": "2022-03-30T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Erzurum 2nd Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27116386,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey/ Usak 1st Criminal Judgeship of Peace 2022-683 Misc.",
+		"date_received": "2022-03-30T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": " Usak 1st Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27116769,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey/Mersin 3rd Criminal Judgeship of Peace 2022-1411 Misc",
+		"date_received": "2022-03-30T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Mersin 3rd Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27123461,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from COUNTRY - Cumbria County Council",
+		"date_received": "2022-03-30T00:00:00.000Z",
+		"topics": [
+			"Government Requests",
+			"International"
+		],
+		"sender_name": "Cumbria County Council",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 27122559,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from Republic of Korea - Busan Metropolitan City Election Commission Guidance Division ",
+		"date_received": "2022-03-31T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Busan Metropolitan City Election Commission Guidance Division",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27125801,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey/Ankara 2nd Criminal Judgeship of Peace 2022-3860 Misc",
+		"date_received": "2022-03-31T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Ankara 2nd Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27129255,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from INDONESIA: Ministry of Communication and Information Technology",
+		"date_received": "2022-04-01T00:00:00.000Z",
+		"topics": [
+			"Government Requests",
+			"International"
+		],
+		"sender_name": "Ministry of Communication and Information Technology",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 27144951,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER from Japan - Nagoya District Court, 2nd Division",
+		"date_received": "2022-04-02T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Nagoya District Court, 2nd Division",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Japan"
+	},
+	{
+		"id": 27166296,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Turkey",
+		"date_received": "2022-04-04T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Burdur Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27179130,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from Government of India",
+		"date_received": "2022-04-04T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Government of India",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 27186419,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER from Japan - Takamatsu District Court",
+		"date_received": "2022-04-05T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Takamatsu District Court",
+		"principal_name": "n/a",
+		"recipient_name": "Twitter",
+		"action_taken": "Unspecified",
+		"autogenCountry": "Japan"
+	},
+	{
+		"id": 27172308,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey/Ankara 2nd Criminal Judgeship of Peace 2022-4302 Misc",
+		"date_received": "2022-04-05T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Ankara 2nd Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27179788,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey/Ankara 3rd Criminal Judgeship of Peace 2022-4043 Misc",
+		"date_received": "2022-04-06T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Ankara 3rd Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27199894,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to Twitter from South Korea - Incheon Metropolitan City Election Commission",
+		"date_received": "2022-04-07T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests",
+			"International"
+		],
+		"sender_name": "Incheon Metropolitan City Election Commission",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "South Korea"
+	},
+	{
+		"id": 27200424,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to TWITTER from S.Korea - Incheon Metropolitan City Election Commission",
+		"date_received": "2022-04-07T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Incheon Metropolitan City Election Commission",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27200529,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to TWITTER from S.Korea - Incheon Metropolitan City Election Commission",
+		"date_received": "2022-04-07T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Incheon Metropolitan City Election Commission",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27200689,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to TWITTER from S.Korea - Incheon Metropolitan City Election Commission",
+		"date_received": "2022-04-07T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Incheon Metropolitan City Election Commission",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27200818,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to TWITTER from S.Korea - Incheon Metropolitan City Election Commission",
+		"date_received": "2022-04-07T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Incheon Metropolitan City Election Commission",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27200889,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to TWITTER from S.Korea - Gwangju Metropolitan City Election Commission Guidance Division",
+		"date_received": "2022-04-07T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Gwangju Metropolitan City Election Commission Guidance Division",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27201028,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to TWITTER from S.Korea - Busan Metropolitan City Election Commission Guidance Division",
+		"date_received": "2022-04-07T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Busan Metropolitan City Election Commission Guidance Division",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27201116,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to TWITTER from S.Korea - Incheon Metropolitan City Election Commission",
+		"date_received": "2022-04-07T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Incheon Metropolitan City Election Commission",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27219016,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from Republic of Korea - Central Election Commission Cyber ​​Election Crime Response Center",
+		"date_received": "2022-04-07T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Central Election Commission Cyber ​​Election Crime Response Center",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27220701,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to Twitter from Germany - Monitoring Landesanstalt für Medien NRW",
+		"date_received": "2022-04-07T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests",
+			"International"
+		],
+		"sender_name": "Monitoring Landesanstalt für Medien NRW",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Germany"
+	},
+	{
+		"id": 27222545,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to Twitter from Germany - Monitoring Landesanstalt für Medien NRW",
+		"date_received": "2022-04-07T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests",
+			"International"
+		],
+		"sender_name": "Monitoring Landesanstalt für Medien NRW",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Germany"
+	},
+	{
+		"id": 27250957,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to TWITTER from EUROPOL - SPAIN",
+		"date_received": "2022-04-07T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Europol",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter, Inc.",
+		"action_taken": "Partial",
+		"autogenCountry": ""
+	},
+	{
+		"id": 27518855,
+		"type": "GovernmentRequest",
+		"title": "Legal Request for Twitter",
+		"date_received": "2022-04-07T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Indian Law Enforcement",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 27228090,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from France - Commission nationale de contrôle de la campagne électorale",
+		"date_received": "2022-04-11T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27228353,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from France - Commission nationale de contrôle de la campagne électorale",
+		"date_received": "2022-04-11T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27228437,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from France - Commission nationale de contrôle de la campagne électorale",
+		"date_received": "2022-04-11T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27238632,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from Republic of Korea - Seoul Metropolitan Election Commission Guidance Division Cyber Team",
+		"date_received": "2022-04-12T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Seoul Metropolitan Election Commission Guidance Division Cyber Team",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27245712,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to TWITTER from S.Korea - Guidance Department, Daegu Metropolitan City Election Commission",
+		"date_received": "2022-04-12T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Guidance Department, Daegu Metropolitan City Election Commission",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27245900,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to TWITTER from S.Korea - Daegu Metropolitan City Election Commission",
+		"date_received": "2022-04-12T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Daegu Metropolitan City Election Commission",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27246027,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to TWITTER from S.Korea - Daegu Metropolitan City Election Commission",
+		"date_received": "2022-04-12T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Daegu Metropolitan City Election Commission",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27246069,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to TWITTER from S.Korea - Daegu Metropolitan City Election Commission",
+		"date_received": "2022-04-12T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Daegu Metropolitan City Election Commission",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27246071,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to TWITTER from S.Korea - Daegu Metropolitan City Election Commissione",
+		"date_received": "2022-04-12T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Daegu Metropolitan City Election Commission",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27246149,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to TWITTER from S.Korea - Daegu Metropolitan City Election Commission",
+		"date_received": "2022-04-12T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Daegu Metropolitan City Election Commission",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27246311,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to TWITTER from S.Korea - Daegu Metropolitan City Election Commission",
+		"date_received": "2022-04-12T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Daegu Metropolitan City Election Commission",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27246373,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to TWITTER from S.Korea - Daegu Metropolitan City Election Commission",
+		"date_received": "2022-04-12T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Daegu Metropolitan City Election Commission",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27246442,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to TWITTER from S.Korea - Daegu Metropolitan City Election Commission",
+		"date_received": "2022-04-12T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Daegu Metropolitan City Election Commission",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27255417,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from S.Korea - Busan Metropolitan City Election Commission Guidance Division",
+		"date_received": "2022-04-13T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Busan Metropolitan City Election Commission Guidance Division",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27340560,
+		"type": "GovernmentRequest",
+		"title": "Legal Request for Twitter",
+		"date_received": "2022-04-13T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Ministry of Electronics and Information Technology",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": ""
+	},
+	{
+		"id": 27280046,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from PepsiCo",
+		"date_received": "2022-04-14T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "PepsiCo India",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 27289176,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Turkey - Silivri Criminal Judgeship of Peace ",
+		"date_received": "2022-04-14T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Silivri Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27272612,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from Republic of Korea - Daegu Metropolitan City Election Commission",
+		"date_received": "2022-04-16T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Daegu Metropolitan City Election Commission",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27286468,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from Republic of Korea - Incheon Metropolitan City Election Commission",
+		"date_received": "2022-04-17T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Incheon Metropolitan City Election Commission",
+		"principal_name": "n/a",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27286470,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from Republic of Korea - Busan Metropolitan City Election Commission Guidance Division",
+		"date_received": "2022-04-17T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Busan Metropolitan City Election Commission Guidance Division",
+		"principal_name": "n/a",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27286472,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from Republic of Korea - Gwangju Metropolitan City Election Commission Guidance Division",
+		"date_received": "2022-04-18T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Gwangju Metropolitan City Election Commission Guidance Division",
+		"principal_name": "n/a",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27286479,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from Republic of Korea - Seoul Metropolitan Election Commission Guidance Division Cyber Team",
+		"date_received": "2022-04-18T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Seoul Metropolitan Election Commission Guidance Division Cyber Team",
+		"principal_name": "n/a",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27295041,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from S.Korea",
+		"date_received": "2022-04-18T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Gwangju Metropolitan City Election Commission Guidance Division",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27507511,
+		"type": "CourtOrder",
+		"title": "Legal Request for Twitter from Hon'able High Court of Delhi",
+		"date_received": "2022-04-18T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Anand and Anand, Law Offices",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 27571891,
+		"type": "CourtOrder",
+		"title": "Legal Request for Twitter from Hon'able High Court of Delhi",
+		"date_received": "2022-04-18T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Anand and Anand, Law Offices",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 27295840,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from Republic of Korea - Central Election Commission Cyber Election Crime Response Center",
+		"date_received": "2022-04-19T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Central Election Commission Cyber Election Crime Response Center",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27300524,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey- Adana 3rd Criminal Judgeship of Peace 2022-2398 Misc.",
+		"date_received": "2022-04-19T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Adana 3rd Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27300958,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey-Tokat 2nd Criminal Judgeship of Peace 2022-598 Misc",
+		"date_received": "2022-04-19T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Tokat 2nd Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27302008,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey-Erzurum 2nd Criminal Judgeship of Peace 2022-1766 Misc",
+		"date_received": "2022-04-19T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Erzurum 2nd Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27302087,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey-Istanbul 10th Criminal Judgeship of Peace 2022-1925 Misc",
+		"date_received": "2022-04-19T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Istanbul 10th Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27302565,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Turkey-Erzurum 2nd Criminal Judgeship of Peace 2022/1768 Misc",
+		"date_received": "2022-04-19T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Erzurum 2nd Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27303194,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey/Erzurum 2nd Criminal Judgeship of Peace 2022-1473 Misc",
+		"date_received": "2022-04-19T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Erzurum 2nd Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27304072,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER from Brazil - 17th Lower Civil Court of São Paulo, State of São Paulo",
+		"date_received": "2022-04-19T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "17th Lower Civil Court of São Paulo, State of São Paulo",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Brazil"
+	},
+	{
+		"id": 27306412,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Turkey",
+		"date_received": "2022-04-19T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Erzurum 2nd Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27306667,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Turkey",
+		"date_received": "2022-04-19T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Erzurum 2nd Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27306677,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter from Turkey",
+		"date_received": "2022-04-19T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Erzurum 2nd Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27318416,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to Twitter from Germany - Jugendschutz BLM",
+		"date_received": "2022-04-19T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests",
+			"International"
+		],
+		"sender_name": "Jugendschutz BLM",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Germany"
+	},
+	{
+		"id": 27305161,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from Republic of Korea - Seoul Metropolitan Election Commission Guidance Division Cyber Team",
+		"date_received": "2022-04-20T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Seoul Metropolitan Election Commission Guidance Division Cyber Team",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27305208,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from India",
+		"date_received": "2022-04-20T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Government of India ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter,Inc.",
+		"action_taken": "Yes",
+		"autogenCountry": "India"
+	},
+	{
+		"id": 27306807,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey/Erzurum 2nd Criminal Judgeship of Peace 2022-1475 Misc",
+		"date_received": "2022-04-20T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Erzurum 2nd Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27364594,
+		"type": "LawEnforcementRequest",
+		"title": "Legal Request to Twitter from Germany - Jugendschutz ",
+		"date_received": "2022-04-20T00:00:00.000Z",
+		"topics": [
+			"Law Enforcement Requests"
+		],
+		"sender_name": "Jugendschutz ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "Germany"
+	},
+	{
+		"id": 27316382,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from Republic of Korea - Daejeon Metropolitan City Election Commission",
+		"date_received": "2022-04-21T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Daejeon Metropolitan City Election Commission Cyber ​​Election Crime Response Center",
+		"principal_name": "n/a",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27429233,
+		"type": "CourtOrder",
+		"title": "Legal Request to TWITTER from Japan - Tokyo District Court, 49th Division",
+		"date_received": "2022-04-21T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Tokyo District Court, 49th Division",
+		"principal_name": "Hiroshima District Court, 4th Division",
+		"recipient_name": "Twitter",
+		"action_taken": "Unspecified",
+		"autogenCountry": "Japan"
+	},
+	{
+		"id": 27315388,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from Republic of Korea - Busan Metropolitan City Election Commission Guidance Division ",
+		"date_received": "2022-04-21T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Busan Metropolitan City Election Commission Guidance Division",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27315461,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from Republic of Korea - Daegu Metropolitan City Election Commission",
+		"date_received": "2022-04-21T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Daegu Metropolitan City Election Commission",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27315523,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from Republic of Korea - Seoul Metropolitan Election Commission Guidance Division Cyber Team",
+		"date_received": "2022-04-21T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Seoul Metropolitan Election Commission Guidance Division Cyber Team",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27315596,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from Republic of Korea - Jeollabuk-do Election Commission Guidance Division",
+		"date_received": "2022-04-21T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Jeollabuk-do Election Commission Guidance Division",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27317784,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey/Ankara 2nd Criminal Judgeship of Peace 2022-4879 Misc..",
+		"date_received": "2022-04-21T00:00:00.000Z",
+		"topics": [
+			"Court Orders",
+			"International"
+		],
+		"sender_name": "Ankara 2nd Criminal Judgeship of Peace",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27317793,
+		"type": "CourtOrder",
+		"title": "Legal request to Twitter from Turkey-Silivri Criminal Judgeship of Peace 2022-1823 Misc",
+		"date_received": "2022-04-21T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "Silivri Criminal Judgeship of Peace ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Turkey"
+	},
+	{
+		"id": 27336007,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from Singapore",
+		"date_received": "2022-04-22T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "POFMA Admin Office",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter Inc.",
+		"action_taken": "Unspecified",
+		"autogenCountry": "Singapore"
+	},
+	{
+		"id": 27335347,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from Republic of Korea - Seoul Metropolitan Election Commission Guidance Division Cyber Team",
+		"date_received": "2022-04-23T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Seoul Metropolitan Election Commission Guidance Division Cyber Team",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27335554,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to TWITTER from Republic of Korea - Seoul Metropolitan Election Commission Guidance Division Cyber Team",
+		"date_received": "2022-04-23T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Seoul Metropolitan Election Commission Guidance Division Cyber Team",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "Korea"
+	},
+	{
+		"id": 27338661,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from French Electoral Commission",
+		"date_received": "2022-04-23T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "French Electoral Commission  ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 27340833,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from French Electoral Commission",
+		"date_received": "2022-04-23T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "French Electoral Commission  ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	},
+	{
+		"id": 27368727,
+		"type": "GovernmentRequest",
+		"title": " Twitter Content Restored in France for Expiration of Procedure",
+		"date_received": "2022-04-23T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "French Electoral Commission  ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "No",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27368729,
+		"type": "GovernmentRequest",
+		"title": " Twitter Content Restored in France for Expiration of Procedure",
+		"date_received": "2022-04-23T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "French Electoral Commission  ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "No",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27343725,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from France - Commission nationale de contrôle de la campagne électorale (CNCCEP) ",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP) ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27343751,
+		"type": "GovernmentRequest",
+		"title": "Government Request to Twitter from France - Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27344080,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from France - Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27344119,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from France - Commission nationale de contrôle de la campagne électorale (CNCCEP) ",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27344275,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from France - Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27344441,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from France - Commission nationale de contrôle de la campagne électorale (CNCCEP) ",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP) ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27344469,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter to France - Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27344787,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from France - Secrétaire de la Commission nationale de contrôle ",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Secrétaire de la Commission nationale de contrôle ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27344826,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from France - Commission nationale de contrôle de la campagne électorale (CNCCEP) ",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP) ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27345255,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from France - Commission nationale de contrôle de la campagne électorale (CNCCEP) ",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP) ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27345579,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from France - Commission nationale de contrôle de la campagne électorale (CNCCEP) ",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP) ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Partial",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27345839,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from France - Commission nationale de contrôle de la campagne électorale (CNCCEP) ",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP) ",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27345848,
+		"type": "GovernmentRequest",
+		"title": "Legal Request to Twitter from France - Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27346207,
+		"type": "GovernmentRequest",
+		"title": "Legal request to Twitter from France - Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27362022,
+		"type": "GovernmentRequest",
+		"title": "Content Restored in France for Expiration of Procedure",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27362387,
+		"type": "GovernmentRequest",
+		"title": "Content Restored in France for Expiration of Procedure",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27362534,
+		"type": "GovernmentRequest",
+		"title": "Content Restored in France for Expiration of Procedure",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27362714,
+		"type": "GovernmentRequest",
+		"title": "Content Restored in France for Expiration of Procedure",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27362807,
+		"type": "GovernmentRequest",
+		"title": "Content Restored in France for Expiration of Procedure",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27362865,
+		"type": "GovernmentRequest",
+		"title": "Content Restored in France for Expiration of Procedure",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27362897,
+		"type": "GovernmentRequest",
+		"title": "Content Restored in France for Expiration of Procedure",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27362899,
+		"type": "GovernmentRequest",
+		"title": "Content Restored in France for Expiration of Procedure",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27362902,
+		"type": "GovernmentRequest",
+		"title": "Content Restored in France for Expiration of Procedure",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27362905,
+		"type": "GovernmentRequest",
+		"title": "Content Restored in France for Expiration of Procedure",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27362909,
+		"type": "GovernmentRequest",
+		"title": "Content Restored in France for Expiration of Procedure",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27362960,
+		"type": "GovernmentRequest",
+		"title": "Content Restored in France for Expiration of Procedure",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27363970,
+		"type": "GovernmentRequest",
+		"title": "Content Restored in France for Expiration of Procedure",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27364129,
+		"type": "GovernmentRequest",
+		"title": "Content Restored in France for Expiration of Procedure",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27369552,
+		"type": "GovernmentRequest",
+		"title": "Twitter Content Restored in France for Expiration of Procedure",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "No",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27369559,
+		"type": "GovernmentRequest",
+		"title": "Twitter Content Restored in France for Expiration of Procedure",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": "Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "No",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27369563,
+		"type": "GovernmentRequest",
+		"title": "Twitter Content Restored in France for Expiration of Procedure",
+		"date_received": "2022-04-24T00:00:00.000Z",
+		"topics": [
+			"Government Requests"
+		],
+		"sender_name": " Commission nationale de contrôle de la campagne électorale (CNCCEP)",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "No",
+		"autogenCountry": "France"
+	},
+	{
+		"id": 27595633,
+		"type": "CourtOrder",
+		"title": "Legal Request to Twitter",
+		"date_received": "2022-04-26T00:00:00.000Z",
+		"topics": [
+			"Court Orders"
+		],
+		"sender_name": "High Court of Delhi",
+		"principal_name": "[REDACTED]",
+		"recipient_name": "Twitter",
+		"action_taken": "Yes",
+		"autogenCountry": ""
+	}
+]
