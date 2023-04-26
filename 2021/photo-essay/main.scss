@@ -194,6 +194,11 @@ html {
 	}
 
 	.list-item {
+		background-color: var(--background);
+		color: var(--text);
+		position: relative;
+		padding-bottom: 10rem;
+
 		&:nth-child(odd) {
 			--background: var(--body);
 			--headline: var(--bright);
@@ -206,10 +211,9 @@ html {
 			--text: var(--body);
 		}
 
-		background-color: var(--background);
-		color: var(--text);
-		position: relative;
-		padding-bottom: 10rem;
+		> *:nth-last-child(3) {
+			padding-bottom: initial;
+		}
 
 		h2,
 		h3,
@@ -331,9 +335,11 @@ html {
 				}
 
 				&__button {
+					position: relative;
 					height: 50px;
 					width: 60px;
 					transform: translateX(calc(100vw - 60px));
+					z-index: 1;	// overlay the first menu option
 					cursor: pointer;
 
 					span {
@@ -349,6 +355,7 @@ html {
 
 				&__nav {
 					position: absolute;
+					top: 0;
 					height: 0;
 					width: 100%;
 					overflow: hidden;
@@ -368,10 +375,6 @@ html {
 						border-bottom: 1px solid var(--headline);
 						cursor: pointer;
 
-						&:first-child {
-							border-top: 1px solid var(--headline);
-						}
-
 						&.current {
 							a {
 								opacity: 1;
@@ -390,7 +393,7 @@ html {
 
 				&.open {
 					.chapter-menu__nav {
-						height: 450px;
+						height: 500px;
 					}
 				}
 			}
@@ -437,6 +440,16 @@ html {
 		.list-item h2 {
 			font-size: 3.7rem;
 			margin-bottom: 20px;
+		}
+	}
+
+	@media (max-width: 767px) {
+		.list-item[data-slug="intro"] {
+			padding-top: 0;
+
+			> p:first-of-type {
+				padding-top: 40px;
+			}
 		}
 	}
 
@@ -1137,9 +1150,6 @@ html {
 			max-width: calc(100vw - 540px);
 		}
 	}
-
-	// override default list template style
-	.list-item > *:nth-last-child(3) { padding-bottom: initial; }
 }
 
 /* stylelint-enable */
