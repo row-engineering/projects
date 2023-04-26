@@ -144,10 +144,10 @@ import '../../shared/utils/template'
 
     initPage(pageType, linksSelector) {
       if (pageType === 'landing') {
+         // ensure landing page displays logo in masthead
+        this.removeInfluencerStyleClass()
         // initiate newsletter signup form
         const newsletterForm = document.querySelector('.landing-footer__newsletter-form')
-        // ensure landing page displays logo in masthead
-        this.removeInfluencerStyleClass()
         if (window.NewsletterSignup) {
           new NewsletterSignup(newsletterForm)
         } else {

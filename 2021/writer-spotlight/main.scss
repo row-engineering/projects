@@ -35,6 +35,21 @@
 /***************** DEFAULT ARTICLE OVERRIDES *****************/
 
 .page--article {
+
+&.mti--influencer { 
+
+  .masthead-content {
+            .masthead-branding {
+            display: none;
+          }
+            @media (max-width: 1000px) {
+           .masthead-eyebrow {
+            display: none;
+          }
+        }
+      }
+    }
+    
   main { margin-top: 65px; }
 
   .progress-bar { display: none; }
