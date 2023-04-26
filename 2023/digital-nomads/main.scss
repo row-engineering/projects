@@ -1,0 +1,177 @@
+@import '../../symlinked-styles/production/variables';
+
+#most-popular {
+  display: none;
+}
+
+// set animation on all stickers
+.image--float {
+  .figcaption {
+    max-width: 225px;
+  }
+
+  .image__container {
+    max-width: 200px;
+    min-width: 0;
+    transform: scale(0);
+  }
+}
+
+.image--float.popin {
+  .image__container,
+  .figcaption {
+    animation-name: popin;
+    animation-timing-function: ease-in;
+    transform: scale(1);
+  }
+
+  // vary animation lengths
+  @for $i from 1 through 20 {
+    &:nth-of-type(#{$i}) {
+      .image__container,
+      .figcaption {
+        $transition-length: calc((random(5) + 6) / 10); // random number b/w .7 & 1.1
+        animation-duration: #{$transition-length}s;
+      }
+    }
+  }
+}
+
+// center-align left- & right-floating stickers on mobile
+.image--float.float--left,
+.image--float.float--right {
+  margin: 0 auto 20px;
+
+  .image__container {
+		float: none;
+		margin: 0 auto;
+	}
+
+  // vary rotation angles
+  @for $i from 1 through 20 {
+    &:nth-of-type(#{$i}) {
+      $angle: (random(21) - 11); // random number b/w -10 & 10
+      transform: rotate(#{$angle}deg);
+    }
+  }
+}
+
+// center-floated stickers are grouped together
+.popin__group {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  clear: both;
+
+  .image--float.float--center {
+    margin: 0 10px;
+
+    .image__container {
+      width: calc((100vw - 120px) / 2);
+    }
+
+    &.popin--first,
+    &.popin--last {
+      .image__container {
+        width: calc((100vw - 120px) / 4); // 40px page margin + 40px center sticker margin + 40px extra
+      }
+    }
+
+    &.popin--first {
+      transform: translateY(-30px) rotate(-3deg);
+    }
+
+    &.popin--last {
+      transform: translateY(-70px) rotate(9deg);
+    }
+  }
+}
+
+@media (min-width: 500px) {
+  .popin__group {
+    .image--float.float--center {
+      .image__container {
+        width: 200px;
+      }
+
+      &.popin--first,
+      &.popin--last {
+        .image__container {
+          width: 100px;
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: $desktop) {
+  .image--float.float--right {
+    float: right;
+    margin: 10px 20px 20px;
+  }
+
+  .image--float.float--left {
+    float: left;
+    margin: 10px 20px 20px;
+  }
+}
+
+@media (min-width: $xlarge) {
+	.image--float.float--left {
+		margin-left: calc((50vw - #{$half-content-width} - 200px) / 2);
+  }
+
+	.image--float.float--right {
+		margin-right: calc((50vw - #{$half-content-width} - 200px) / 2);
+	}
+}
+
+@media (min-width: $maxwidth) {
+  .image--float.float--left {
+    margin-left: 110px;
+  }
+
+  .image--float.float--right {
+    margin-right: 110px;
+  }
+}
+
+@keyframes popin {
+  0% { transform: scale(0); }
+  30% { transform: scale(.7); }
+  50% { transform: scale(1); }
+  70% { transform: scale(.75); }
+  100% { transform: scale(1); }
+}
+
+.glossary {
+  dt.glossary-map {
+    display: flex;
+    align-items: center;
+
+    &::before {
+      content: '';
+      background-size: contain;
+      display: inline-block;
+      width: 80px;
+      height: 80px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1px solid var(--bright);
+      margin: 0 20px 20px 0;
+    }
+
+    dfn {
+      flex-shrink: 0;
+      width: calc(100% - 100px);
+
+      h3 {
+        line-height: 1.1;
+      }
+    }
+  }
+  
+  .glossary__wrapper .card_container .card {
+    pointer-events: auto;
+  }
+}
