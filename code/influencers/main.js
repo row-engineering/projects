@@ -134,53 +134,28 @@ import '../../shared/utils/template'
       document.querySelector(`.influencer-nav__list-item[data-id="${influencer}"]`).classList.add('active')
     },
 
-    hideMastheadElements() {
-        // hide masthead logo on influencer page
-      const stylesheet = document.createElement('style')
-      stylesheet.innerText = `
-        .page--article .masthead-content {
-            .masthead-branding {
-            display: none;
-          }
-            @media (max-width: 1000px) {
-           .masthead-eyebrow {
-            display: none;
-          }
-        }
-      `
-      document.head.appendChild(stylesheet)
-      },
+    applyInfluencerStyleClass() {
+      document.body.classList.add('mti--influencer');
+    },
 
-    displayMastheadElements() {
-        //Display masthead logo  
-        const stylesheet = document.createElement('style')
-      stylesheet.innerText = `
-        .page--article .masthead-content {
-            .masthead-branding {
-            display: block;
-          }
-            @media (max-width: 1000px) {
-           .masthead-eyebrow {
-            display: block;
-          }
-        }
-      `
-      document.head.appendChild(stylesheet)
-      }, 
+    removeInfluencerStyleClass() { 
+      document.body.classList.remove('mti--influencer');
+    }, 
 
     initPage(pageType, linksSelector) {
       if (pageType === 'landing') {
         // initiate newsletter signup form
         const newsletterForm = document.querySelector('.landing-footer__newsletter-form')
-
-        this.displayMastheadElements()
+        // ensure landing page displays logo in masthead
+        this.removeInfluencerStyleClass()
         if (window.NewsletterSignup) {
           new NewsletterSignup(newsletterForm)
         } else {
           window.addEventListener('newslettersReady', () => new NewsletterSignup(newsletterForm))
         }
       } else if (pageType === 'influencer') {
-        this.hideMastheadElements()
+        // remove logo in masthead
+        this.applyInfluencerStyleClass()
         // add event listener for link back to landing page
         document.querySelector('.influencer__landing-link').addEventListener('click', () => this.showLanding(true))
       }
