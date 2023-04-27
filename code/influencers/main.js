@@ -135,11 +135,11 @@ import '../../shared/utils/template'
     },
 
     applyInfluencerStyleClass() {
-      document.body.classList.add('influencer');
+      document.body.classList.add('mti-influencer');
     },
 
     removeInfluencerStyleClass() { 
-      document.body.classList.remove('influencer');
+      document.body.classList.remove('mti-influencer');
     }, 
 
     initPage(pageType, linksSelector) {
