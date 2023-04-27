@@ -535,7 +535,7 @@ import Lightbox from '../lightbox/main'
 			const chapters = document.querySelectorAll('.list-item:not([data-slug="intro"]) h2')
 
 			if (chapters) {
-				let navItems = ''
+				let navItems = '<li data-slug="intro"><a data-idx="1">Introduction</a></li>'
 
 				chapters.forEach((heading, idx) => {
 					const title = heading.innerText
