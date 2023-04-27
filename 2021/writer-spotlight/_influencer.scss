@@ -1,3 +1,20 @@
+.page--article {
+
+  &.influencer {
+    .masthead-content {
+      .masthead-branding {
+        display: none;
+      }
+
+      @media (max-width: $desktop) {
+        .masthead-eyebrow {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
 #blue-sky .influencer {
   &__landing-link {
     position: fixed;
