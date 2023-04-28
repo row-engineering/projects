@@ -134,8 +134,18 @@ import '../../shared/utils/template'
       document.querySelector(`.influencer-nav__list-item[data-id="${influencer}"]`).classList.add('active')
     },
 
+    applyInfluencerStyleClass() {
+      document.body.classList.add('mti-influencer');
+    },
+
+    removeInfluencerStyleClass() { 
+      document.body.classList.remove('mti-influencer');
+    }, 
+
     initPage(pageType, linksSelector) {
       if (pageType === 'landing') {
+         // ensure landing page displays logo in masthead
+        this.removeInfluencerStyleClass()
         // initiate newsletter signup form
         const newsletterForm = document.querySelector('.landing-footer__newsletter-form')
         if (window.NewsletterSignup) {
@@ -144,6 +154,8 @@ import '../../shared/utils/template'
           window.addEventListener('newslettersReady', () => new NewsletterSignup(newsletterForm))
         }
       } else if (pageType === 'influencer') {
+        // remove logo in masthead
+        this.applyInfluencerStyleClass()
         // add event listener for link back to landing page
         document.querySelector('.influencer__landing-link').addEventListener('click', () => this.showLanding(true))
       }

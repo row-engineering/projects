@@ -1,9 +1,25 @@
+ .page--article {
+  &.mti-influencer {
+    .masthead-content {
+      .masthead-branding {
+        display: none;
+      }
+
+      @media (max-width: $desktop) {
+        .masthead-eyebrow {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
 #blue-sky .influencer {
   &__landing-link {
     position: fixed;
     top: 14px;
     left: 20px;
-    line-height: 40px;
+    line-height: 30px;
     border-bottom: 0;
     z-index: 15;
     &--desktop { display: none; }
