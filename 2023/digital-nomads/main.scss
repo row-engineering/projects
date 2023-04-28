@@ -8,6 +8,15 @@
 .image--float {
   .figcaption {
     max-width: 225px;
+
+    strong {
+      display: block;
+      font-family: $monospace;
+      font-size: 3rem;
+      line-height: 1;
+      color: var(--bright);
+      text-align: center;
+    }
   }
 
   .image__container {
@@ -173,5 +182,9 @@
   
   .glossary__wrapper .card_container .card {
     pointer-events: auto;
+
+    &.flipCard .front .curl {
+      display: none;
+    }
   }
 }
