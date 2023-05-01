@@ -23,8 +23,6 @@ import chatData from './data'
 		},
 
 		insertChat(container, content) {
-			console.log(container, content)
-
 			const senderColor = content.config.sender.color ? content.config.sender.color : 'var(--accent)'
 			const recipientColor = content.config.recipient.color ? content.config.recipient.color : 'var(--bright)'
 			const senderTextColor = content.config.sender.textColor ? content.config.sender.textColor : 'black'
