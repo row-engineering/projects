@@ -8,7 +8,7 @@ const chats = [
 				avatar: false
 			},
 			recipient: {
-				color: 'var(--accent)',
+				color: 'var(--dma)',
 				textColor: 'black',
 				name: 'Dwarkadhish',
 				avatar: false
@@ -34,7 +34,7 @@ const chats = [
 				avatar: 'https://avatars.githubusercontent.com/u/4021481?s=200&u=f1737bd98aaafd18bb2c70c245a8c1cc5f86ef4c&v=4'
 			},
 			recipient: {
-				color: 'var(--accent)',
+				color: 'var(--dma)',
 				textColor: 'black',
 				name: 'Gita GPT',
 				avatar: 'https://cdn2.momjunction.com/wp-content/uploads/2015/05/The-Story-Of-The-Birth-Of-Lord-Krishna-For-Your-Kid-624x702.jpg'
