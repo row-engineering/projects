@@ -13,12 +13,12 @@
 
 		&:last-of-type,
 		&:nth-last-of-type(2) {
-			margin-bottom: 40px;
 
 			& + p {
 				line-height: 1.4;
 				font-size: 1.6rem;
 				margin-bottom: 0;
+				margin-top: 40px;
 			}
 		}
 
