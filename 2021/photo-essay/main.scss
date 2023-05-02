@@ -585,6 +585,10 @@ html {
 
 				&.open {
 					width: auto;
+
+					.chapter-menu__nav {
+						height: 450px;
+					}
 				}
 
 				&__button {
@@ -617,6 +621,7 @@ html {
 				&__nav {
 					background: var(--headline);
 					width: 350px;
+					top: auto;
 					border-left: 1px solid var(--headline);
 					border-right: 1px solid var(--headline);
 
@@ -625,6 +630,10 @@ html {
 
 						a {
 							color: var(--background);
+						}
+
+						&[data-slug="intro"] {
+							display: none;
 						}
 					}
 				}
