@@ -5,6 +5,12 @@ import chatData from './data'
     init() {
 			this.insertChats()
       this.addObserver()
+
+			if (window.LazyLoad) {
+        LazyLoad.observe()
+      } else {
+        window.addEventListener('lazyloadReady', () => LazyLoad.observe())
+			}
     },
 
 		insertChats() {

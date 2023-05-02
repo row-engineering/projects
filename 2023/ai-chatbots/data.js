@@ -30,7 +30,7 @@ const chats = [
 			sender: {
 				color: '#78FFBB',
 				textColor: 'black',
-				name: 'Anna',
+				name: 'Arjuna',
 				avatar: 'https://avatars.githubusercontent.com/u/4021481?s=200&u=f1737bd98aaafd18bb2c70c245a8c1cc5f86ef4c&v=4'
 			},
 			recipient: {
