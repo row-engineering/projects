@@ -1,21 +1,9 @@
 @import '../../symlinked-styles/production/variables';
 @import '../../symlinked-styles/production/helpers';
 
-@mixin left-arrow($color) {
-	border-top: 10px solid transparent;
-	border-bottom: 10px solid transparent;
-	border-right: 15px solid $color;
-}
-
-@mixin right-arrow($color) {
-	border-top: 10px solid transparent;
-	border-bottom: 10px solid transparent;
-	border-left: 15px solid $color;
-}
-
 .chat-msg {
 	position: relative;
-	width: calc(100% - 40px);
+	width: auto;
 	max-width: 400px;
 	opacity: 0;
 	transform: translateY(30px);
@@ -23,7 +11,7 @@
 
 	p {
 		font-family: $moderat;
-		font-size: 1.8rem;
+		font-size: 1.6rem;
 		line-height: 1.4;
 
 		&:last-child {
@@ -33,17 +21,19 @@
 
 	&__user {
 		&-name {
+			display: block;
 			color: var(--ash);
 			font-size: 1.4rem;
-			margin-left: 20px;
+			line-height: 2.1rem;
+			min-height: 2.1rem;
 		}
 
 		&-avatar {
-			@include center-image(50px);
+			@include center-image(42px);
 			/* stylelint-disable-next-line declaration-block-no-duplicate-properties */
 			position: absolute;
-			width: 50px;
-			bottom: 0;
+			width: 42px;
+			top: 0;
 			border-radius: 50%;
 		}
 	}
@@ -52,7 +42,7 @@
 		position: relative;
 		padding: 15px 20px;
 		margin-bottom: 20px;
-		border-radius: 10px;
+		border-radius: 30px;
 	}
 
 	&.appear {
@@ -60,36 +50,27 @@
 		opacity: 1;
 	}
 
-	&.has-avatar {
-		width: calc(100% - 120px);
-
-		.chat-msg__content::before {
-			content: '';
-			display: block;
-			position: absolute;
-			bottom: 15px;
-		}
-	}
-
 	&--sender {
 		margin-left: auto;
 		margin-right: 0;
 
-		.chat-msg__content {
-			color: var(--senderTextColor);
-			background: var(--senderColor);
+		.chat-msg {
+			&__user-name {
+				text-align: right;
+			}
+
+			&__content {
+				color: var(--senderTextColor);
+				background: var(--senderColor);
+				border-top-right-radius: 0;
+			}
 		}
 
 		&.has-avatar {
-			margin-right: 80px;
+			margin-right: 52px;
 
 			.chat-msg__user-avatar {
-				right: -80px;
-			}
-
-			.chat-msg__content::before {
-				@include right-arrow(var(--senderColor));
-				right: -14px;
+				right: -52px;
 			}
 		}
 	}
@@ -98,18 +79,45 @@
 		.chat-msg__content {
 			color: var(--recipientTextColor);
 			background: var(--recipientColor);
+			border-top-left-radius: 0;
 		}
 
 		&.has-avatar {
-			margin-left: 80px;
+			margin-left: 52px;
 
 			.chat-msg__user-avatar {
-				left: -80px;
+				left: -52px;
 			}
+		}
+	}
+}
 
-			.chat-msg__content::before {
-				@include left-arrow(var(--recipientColor));
-				left: -14px;
+@media (min-width: $tablet) {
+	.chat-msg {
+		p {
+			font-size: 1.8rem;
+		}
+
+		&__user {
+			&-avatar {
+				width: 55px;
+				padding-bottom: 55px;
+			}
+		}
+
+		&--sender.has-avatar {
+			margin-right: 65px;
+
+			.chat-msg__user-avatar {
+				right: -65px;
+			}
+		}
+
+		&--recipient.has-avatar {
+			margin-left: 65px;
+
+			.chat-msg__user-avatar {
+				left: -65px;
 			}
 		}
 	}

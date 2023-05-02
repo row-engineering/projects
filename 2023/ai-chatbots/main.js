@@ -35,23 +35,27 @@ import chatData from './data'
 			content.convo.forEach(msg => {
 				const msgClass = msg.sender ? 'chat-msg--sender' : 'chat-msg--recipient'
 				const user = msg.sender ? content.config.sender : content.config.recipient
-
-				let avatar = '', avatarClass = ''
-				if (user.avatar) {
-					avatar = `<figure class="chat-msg__user-avatar unloaded"><img data-src="${user.avatar}" alt="Avatar for ${user.name}"></figure>`
-					avatarClass = 'has-avatar'
-				}
+				const useName = content.config.sender.name || content.config.recipient.name
+				const useAvatar = content.config.sender.avatar || content.config.recipient.avatar
 
 				let username = ''
-				if (user.name) {
-					username = `<span class="chat-msg__user-name">${user.name}</span>`
+				if (useName) {
+					username = user.name ? user.name : 'User'
+				}
+
+				let avatarHTML = '', avatarClass = ''
+				if (useAvatar) {
+					const avatarSrc = user.avatar ? user.avatar : '/wp-content/projects/2023/ai-chatbots/default-avatar.jpg'
+					const avatarName = username ? username : 'User'
+					avatarHTML = `<figure class="chat-msg__user-avatar unloaded"><img data-src="${avatarSrc}" alt="Avatar for ${avatarName}"></figure>`
+					avatarClass = 'has-avatar'
 				}
 
 				chatHTML += `
 					<div class="chat-msg ${msgClass} ${avatarClass}">
 						<div class="chat-msg__user">
-							${username}
-							${avatar}
+							<span class="chat-msg__user-name">${username}</span>
+							${avatarHTML}
 						</div>
 						<div class="chat-msg__content">
 							<p>${msg.message}</p>
