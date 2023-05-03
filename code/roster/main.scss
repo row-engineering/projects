@@ -1,0 +1,44 @@
+@import '../../symlinked-styles/production/variables';
+
+.people {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+	align-items: start;
+	gap: 2.5rem;
+	width: 100%;
+	max-width: 100%;
+	/* stylelint-disable-next-line declaration-no-important */
+	margin-bottom: 80px !important;
+}
+
+.person {
+	.name {
+		margin: 0;
+	}
+
+	.city,
+	.contact {
+		display: block;
+		margin-top: 5px;
+	}
+
+	p.title {
+		display: block;
+		margin-top: 6px;
+		line-height: 1.1;
+	}
+
+	.city {
+		font-size: 1.2rem;
+		line-height: 1.5;
+		letter-spacing: 0.1em;
+	}
+
+	.contact {
+		margin-top: -3px;
+		
+		&-btn svg {
+			fill: var(--ash, $ash);
+		}
+	}
+}
