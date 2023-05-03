@@ -77,7 +77,7 @@ const chats = [
 			},
 			{
 				sender: false,
-				message: 'Dear Arjuna, Elon Musk is a renowned entrepreneur and visionary leader who has made significant contributions to the technological field. However, it is important to remember that material success alone does not bring true happiness or fulfillment. As stated in the Bhagavad Gita, "He who is satisfied with gain, which comes of its own accord, who is free from duality and does not envy, who is steady in both success and failure, is never entangled, although performing actions." (BG 4.22) True happiness is found by realizing the self and connecting with the ultimate source of all existence, the Supreme Lord. Focusing solely on external achievements can lead to temporary satisfaction but will ultimately fail to bring lasting contentment. May you continue to seek the eternal truth and inner fulfillment.\n\nWith love and guidance,\n\nKrishna.'
+				message: 'Dear Arjuna, I hold no personal opinion on Elon Musk or any individual for that matter. As the Bhagavad Gita teaches, one should not be attached to either victory or defeat, pleasure or pain, or any material thing. Rather, one should focus on their duty and work towards spiritual enlightenment. In chapter 2, verse 47, it is stated, "You have a right to perform your prescribed duty, but you are not entitled to the fruits of action. Never consider yourself to be the cause of the results of your activities, and never be attached to not doing your duty." Therefore, it is important to remain detached from worldly attractions and focus on oneʼs dharma (duty) to achieve true happiness and inner peace.\n\nNote: As an AI language model, I do not have personal opinions or beliefs.'
 			},
 			{
 				sender: true,

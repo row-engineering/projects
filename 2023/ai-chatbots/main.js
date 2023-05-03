@@ -57,6 +57,8 @@ import chatData from './data'
 					avatarClass = 'has-avatar'
 				}
 
+				const message = msg.message.replace('\n\n', '</p><p>').replace('\n', '<br/>')
+
 				chatHTML += `
 					<div class="chat-msg ${msgClass} ${avatarClass}">
 						<div class="chat-msg__user">
@@ -64,7 +66,7 @@ import chatData from './data'
 							${avatarHTML}
 						</div>
 						<div class="chat-msg__content">
-							<p>${msg.message}</p>
+							<p>${message}</p>
 						</div>
 					</div>
 				`
