@@ -51,7 +51,7 @@ import chatData from './data'
 
 				let avatarHTML = '', avatarClass = ''
 				if (useAvatar) {
-					const avatarSrc = user.avatar ? user.avatar : '/wp-content/projects/2023/ai-chatbots/default-avatar.jpg'
+					const avatarSrc = user.avatar ? user.avatar : 'https://secure.gravatar.com/avatar/?s=120&d=mm&r=g'
 					const avatarName = username ? username : 'User'
 					avatarHTML = `<figure class="chat-msg__user-avatar unloaded"><img data-src="${avatarSrc}" alt="Avatar for ${avatarName}"></figure>`
 					avatarClass = 'has-avatar'

@@ -31,13 +31,13 @@ const chats = [
 				color: '#78FFBB',
 				textColor: 'black',
 				name: 'Arjuna',
-				avatar: 'https://avatars.githubusercontent.com/u/4021481?s=200&u=f1737bd98aaafd18bb2c70c245a8c1cc5f86ef4c&v=4'
+				avatar: ' /wp-content/projects/2023/ai-chatbots/assets/arjuna.jpg'
 			},
 			recipient: {
 				color: 'var(--dma)',
 				textColor: 'black',
-				name: 'Gita GPT',
-				avatar: 'https://cdn2.momjunction.com/wp-content/uploads/2015/05/The-Story-Of-The-Birth-Of-Lord-Krishna-For-Your-Kid-624x702.jpg'
+				name: 'Gita AI',
+				avatar: '/wp-content/projects/2023/ai-chatbots/assets/gita-ai.jpg'
 			},
 		},
 		convo: [
@@ -67,7 +67,7 @@ const chats = [
 				color: '#F4E3FF',
 				textColor: 'black',
 				name: false,
-				avatar: 'https://cdn2.momjunction.com/wp-content/uploads/2015/05/The-Story-Of-The-Birth-Of-Lord-Krishna-For-Your-Kid-624x702.jpg'
+				avatar: '/wp-content/projects/2023/ai-chatbots/assets/gita-gpt.jpg'
 			},
 		},
 		convo: [
