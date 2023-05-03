@@ -34,7 +34,10 @@
 			position: absolute;
 			width: 42px;
 			top: 0;
-			border-radius: 50%;
+
+			img {
+				border-radius: 50%;
+			}
 		}
 	}
 
