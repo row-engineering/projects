@@ -4,8 +4,6 @@
 			this.content = document.querySelector('.page-content')
 			this.insertTeam()
 			this.addSocialListeners()
-			this.createNav()
-			this.createTeamContainer()
 		},
 
 		insertTeam() {
@@ -19,7 +17,7 @@
 					div.insertAdjacentElement('beforeend', markup)
 				})
 
-				div.className = 'team'
+				div.className = 'people'
 				c.parentElement.replaceChild(div, c)
 			})
 		},
@@ -102,23 +100,6 @@
 				}
 			}
 		},
-
-		createNav() {
-			if (this.content) {
-				this.content.insertAdjacentElement('afterbegin', document.querySelector('.about-nav'))
-			}
-		},
-
-		createTeamContainer() {
-			if (this.content) {
-				const divider = document.querySelector('hr')
-				divider.insertAdjacentHTML('afterend', '<div class="team-container"></div>')
-				const container = document.querySelector('.team-container')
-				while (container.nextElementSibling && container.nextElementSibling.tagName !== 'DIV') {
-					container.insertAdjacentElement('beforeend', container.nextElementSibling)
-				}
-			}
-		}
 	}
 
 	AboutUs.init()
