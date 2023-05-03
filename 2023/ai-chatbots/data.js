@@ -2,14 +2,14 @@ const chats = [
 	{
 		config: {
 			sender: {
-				color: '#0043EF',
-				textColor: 'white',
+				color: '',
+				textColor: '',
 				name: false,
 				avatar: false
 			},
 			recipient: {
-				color: 'var(--dma)',
-				textColor: 'black',
+				color: '',
+				textColor: '',
 				name: 'Dwarkadhish',
 				avatar: false
 			},
@@ -28,14 +28,14 @@ const chats = [
 	{
 		config: {
 			sender: {
-				color: '#78FFBB',
-				textColor: 'black',
+				color: '',
+				textColor: '',
 				name: 'Arjuna',
 				avatar: ' /wp-content/projects/2023/ai-chatbots/assets/arjuna.jpg'
 			},
 			recipient: {
-				color: 'var(--dma)',
-				textColor: 'black',
+				color: '',
+				textColor: '',
 				name: 'Gita AI',
 				avatar: '/wp-content/projects/2023/ai-chatbots/assets/gita-ai.jpg'
 			},
@@ -58,14 +58,14 @@ const chats = [
 	{
 		config: {
 			sender: {
-				color: '#3AB091',
-				textColor: 'white',
+				color: '',
+				textColor: '',
 				name: false,
 				avatar: false
 			},
 			recipient: {
-				color: '#F4E3FF',
-				textColor: 'black',
+				color: '',
+				textColor: '',
 				name: false,
 				avatar: '/wp-content/projects/2023/ai-chatbots/assets/gita-gpt.jpg'
 			},
