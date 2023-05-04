@@ -1,0 +1,163 @@
+@import '../../symlinked-styles/production/variables';
+
+.breakout-section {
+	position: relative;
+	background: $basalt;
+	width: 100vw;
+	height: 100vh;
+	max-width: 100vw;
+	z-index: 15;
+
+	&__wrapper {
+		position: sticky;
+		top: 0;
+		width: 100%;
+		height: 100vh;
+		overflow: hidden;
+
+		> div {
+			color: white;
+			display: flex;
+			align-items: center;
+			height: 100vh;
+			padding: 40px 10vw;
+
+			> .breakout-section__item {
+				width: calc(100vw - 40px);
+				height: auto;
+				max-width: none;
+				flex-shrink: 0;
+
+				&:first-child {
+					margin-left: 0;
+				}
+
+				&:last-child {
+					position: relative;
+					margin-right: 0;
+
+					// scrollWidth is ignoring padding, so add this spacer
+					&::after {
+						content: '';
+						display: block;
+						width: 10vw;
+						height: 100%;
+						position: absolute;
+						top: 0;
+						right: -10vw;
+					}
+				}
+
+				&--media {
+					position: relative;
+					margin: 0 10px;
+
+					.breakout-section__image-handle {
+						font-family: $monospace;
+						font-size: 1.4rem;
+						color: black;
+						background: var(--body);
+						position: absolute;
+						top: -10px;
+						left: 10px;
+						padding: 3px 8px;
+						z-index: 1;
+					}
+
+					.image__container,
+					.embed__wrapper {
+						height: 100%;
+					}
+
+					.figcaption {
+						position: absolute;
+						top: 100%;
+						max-width: none;
+
+						&__credit,
+						&__credit a {
+							color: $pumice;
+						}
+					}
+				}
+
+				&--text,
+				&--pullquote {
+					justify-self: center;
+					align-self: center;
+					height: auto;
+					width: 70vw;
+					max-width: 450px;
+					margin: 0 10vw;
+				}
+
+				&--text {
+					font-size: 2.2rem;
+				}
+
+				&--pullquote {
+					background-color: transparent;
+					border-top-color: white;
+					border-bottom-color: white;
+
+					p {
+						color: white;
+						font-size: 2.4rem;
+					}
+				}
+			}
+		}
+
+	}
+
+	@media (orientation: portrait) {
+		&__wrapper > div > .breakout-section__item {
+			&--media--tall {
+				height: 100%;
+				width: auto;
+
+				img,
+				video {
+					height: 100%;
+					width: auto;
+				}
+			}
+		}
+	}
+
+	@media (orientation: landscape) {
+		&__wrapper > div > .breakout-section__item {
+			&--media {
+				width: auto;
+				height: 100%;
+				margin: 0 7.5px;
+
+				img,
+				video {
+					height: 100%;
+					width: auto;
+				}
+			}
+		}
+	}
+
+	@media (min-width: $tablet) {
+		&__wrapper > div {
+			padding: 60px 10vw;
+
+			> .breakout-section__item {
+				&--text {
+					font-size: 2.4rem;
+				}
+
+				&--pullquote p {
+					font-size: 3rem;
+				}
+			}
+		}
+	}
+
+	@media (min-width: $maxwidth) {
+		margin-left: calc((100vw - $maxwidth) / 2 * -1);
+	}
+}
