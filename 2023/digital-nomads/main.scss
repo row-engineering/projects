@@ -30,15 +30,6 @@ html {
   }
 }
 
-.dark-mode {
-  .image--float.popin {
-    img {
-      background: var(--dmo);
-      border-radius: 50%;
-    }  
-  }
-} 
-
 .image--float.popin { 
   .image__container,
   .figcaption {
