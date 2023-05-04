@@ -12,10 +12,12 @@ html {
 .image--float {
   .figcaption {
     max-width: 225px;
+    text-align: center;
+    transform: scale(0);
 
     strong {
       display: block;
-      font-family: $monospace;
+      font-family: $moderat;
       font-size: 3rem;
       line-height: 1;
       color: var(--bright);
