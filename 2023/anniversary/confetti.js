@@ -18,13 +18,21 @@ custom CSS:
 
 var Confetti = {
 	init() {
-		this.active = true;
+		if (localStorage.getItem('confetti')) {
+			return;
+		}
+
 		document.body.className += ' celebrate';
+
+		this.active = true;
 		this.celebrate();
+
 		setTimeout(function() {
 			document.body.className = document.body.className.replace(' celebrate', '')
 			setTimeout(function() { Confetti.active = false; }, 3000);
 		}, 5000);
+
+		localStorage.setItem('confetti', '1');
 	},
 
 	celebrate() {
@@ -63,7 +71,7 @@ var Confetti = {
 			'#FFB886',
 			'#FF8C85',
 		];
-		
+
 		canvas.width = W;
 		canvas.height = H;
 
@@ -133,7 +141,7 @@ var Confetti = {
 		for (var i = 0; i < maxConfettis; i++) {
 			particles.push(new confettiParticle());
 		}
-		
+
 		drawConfetti();
 	}
 };
