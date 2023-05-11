@@ -30,7 +30,7 @@ var Confetti = {
 		setTimeout(function() {
 			document.body.className = document.body.className.replace(' celebrate', '')
 			setTimeout(function() { Confetti.active = false; }, 3000);
-		}, 10000);
+		}, 5000);
 
 		localStorage.setItem('confetti', '1');
 	},
