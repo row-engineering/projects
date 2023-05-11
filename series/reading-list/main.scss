@@ -1,8 +1,14 @@
 @import "../../symlinked-styles/production/variables";
+/* stylelint-disable declaration-no-important */
 
 .article {
 	&:not(.mast-ahoy) .masthead-eyebrow {
 		color: white;
+	}
+
+	#placement-2,
+	#placement-3 { // hide telegram and newsletter promos
+		display: none!important;
 	}
 
 	.reading-list__item {
