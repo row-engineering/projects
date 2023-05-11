@@ -58,6 +58,9 @@
 							cover.addEventListener('load', () => {
 								top = cover.clientHeight + 15
 								bookInfo.style.top = `${top}px`
+								if (bookInfo.getBoundingClientRect().bottom > item.getBoundingClientRect().bottom) {
+									item.style.paddingBottom = parseInt(window.getComputedStyle(item).paddingBottom) + (bookInfo.getBoundingClientRect().bottom - item.getBoundingClientRect().bottom) + 'px'
+								}			
 							})
 						}
 					}
