@@ -52,7 +52,7 @@
         this.addTypeClass(item)
         section.wrapper.appendChild(item)
 
-        if (item.classList.contains('image') || item.classList.contains('embed--video')) {
+        if (item.classList.contains('image') || item.classList.contains('embed--video') || item.classList.contains('embed--vimeo')) {
           const handleClass = item.className.match(/credit--([\w_]+)/)
           if (handleClass) {
             const handle = handleClass[1]
@@ -67,7 +67,7 @@
     },
 
     addTypeClass(item) {
-      if (item.classList.contains('image') || item.classList.contains('embed--video')) {
+      if (item.classList.contains('image') || item.classList.contains('embed--video') || item.classList.contains('embed--vimeo')) {
         item.classList.add('breakout-section__item--media')
         if (item.clientHeight / item.clientWidth > 1.66) {
           item.classList.add('breakout-section__item--media--tall')
