@@ -1,182 +1,179 @@
-(function () {
+const HorizontalGalleries = {
+	sections: [],
 
-  const HorizontalGallery = {
-    sections: [],
+	init() {
+		this.findSectionItems()
+		this.groupContent()
+		this.setSectionSizes()
+		this.addHorizontalScrollListener()
 
-    init() {
-      this.findSectionItems()
-			this.groupContent()
-			this.setSectionSizes()
-			this.addHorizontalScrollListener()
-	
-			window.addEventListener('debouncedresize', () => this.setSectionSizes())
-    },
+		window.addEventListener('debouncedresize', () => this.setSectionSizes())
+	},
 
-    findSectionItems() {
-      let sectionIdx = -1
-      const sectionItems = document.querySelectorAll('.breakout-section__item')
-      sectionItems.forEach(item => {
-        if (!item.previousElementSibling || !item.previousElementSibling.classList.contains('breakout-section__item')) {
-          this.sections.push({ items: [] })
-          sectionIdx++
-        }
-        this.sections[sectionIdx].items.push(item)
-      })
-    },
+	findSectionItems() {
+		let sectionIdx = -1
+		const sectionItems = document.querySelectorAll('.breakout-section__item')
+		sectionItems.forEach(item => {
+			if (!item.previousElementSibling || !item.previousElementSibling.classList.contains('breakout-section__item')) {
+				this.sections.push({ items: [] })
+				sectionIdx++
+			}
+			this.sections[sectionIdx].items.push(item)
+		})
+	},
 
-    groupContent() {
-      this.sections.forEach(section => {
-        this.createSectionContainer(section)
-        this.moveItemsIntoContainer(section)
-      })
-    },
+	groupContent() {
+		this.sections.forEach(section => {
+			this.createSectionContainer(section)
+			this.moveItemsIntoContainer(section)
+		})
+	},
 
-    createSectionContainer(section) {
-      const container = document.createElement('div')
-      const wrapper = document.createElement('div')
-      const innerWrapper = document.createElement('div')
+	createSectionContainer(section) {
+		const container = document.createElement('div')
+		const wrapper = document.createElement('div')
+		const innerWrapper = document.createElement('div')
 
-      container.className = 'breakout-section'
-      wrapper.className = 'breakout-section__wrapper'
+		container.className = 'breakout-section'
+		wrapper.className = 'breakout-section__wrapper'
 
-      section.items[0].insertAdjacentElement('beforebegin', container)
-      container.appendChild(wrapper)
-      wrapper.appendChild(innerWrapper)
+		section.items[0].insertAdjacentElement('beforebegin', container)
+		container.appendChild(wrapper)
+		wrapper.appendChild(innerWrapper)
 
-      section.container = container
-      section.wrapper = innerWrapper
-    },
+		section.container = container
+		section.wrapper = innerWrapper
+	},
 
-    moveItemsIntoContainer(section) {
-      section.items.forEach(item => {
-        this.addTypeClass(item)
-        section.wrapper.appendChild(item)
+	moveItemsIntoContainer(section) {
+		section.items.forEach(item => {
+			this.addTypeClass(item)
+			section.wrapper.appendChild(item)
 
-        if (item.classList.contains('image') || item.classList.contains('embed--video') || item.classList.contains('embed--vimeo')) {
-          const handleClass = item.className.match(/credit--([\w_]+)/)
-          if (handleClass) {
-            const handle = handleClass[1]
-            const handleHTML = `<span class="breakout-section__image-handle">@${handle}</span>`
-            item.insertAdjacentHTML('afterbegin', handleHTML)
-          }
-          if (item.querySelector('.figcaption__caption')) {
-            this.prependTextBlock(item)
-          }
-        }
-      })
-    },
+			if (item.classList.contains('image') || item.classList.contains('embed--video') || item.classList.contains('embed--vimeo')) {
+				const handleClass = item.className.match(/credit--([\w_]+)/)
+				if (handleClass) {
+					const handle = handleClass[1]
+					const handleHTML = `<span class="breakout-section__image-handle">@${handle}</span>`
+					item.insertAdjacentHTML('afterbegin', handleHTML)
+				}
+				if (item.querySelector('.figcaption__caption')) {
+					this.prependTextBlock(item)
+				}
+			}
+		})
+	},
 
-    addTypeClass(item) {
-      if (item.classList.contains('image') || item.classList.contains('embed--video') || item.classList.contains('embed--vimeo')) {
-        item.classList.add('breakout-section__item--media')
-        if (item.clientHeight / item.clientWidth > 1.66) {
-          item.classList.add('breakout-section__item--media--tall')
-        }
-      } else if (item.tagName.toLowerCase() === 'p') {
-        item.classList.add('breakout-section__item--text')
-      } else if (item.classList.contains('pullquote')) {
-        item.classList.add('breakout-section__item--pullquote')
-      } else {
-        item.classList.add('breakout-section__item--unknown')
-      }
-    },
+	addTypeClass(item) {
+		if (item.classList.contains('image') || item.classList.contains('embed--video') || item.classList.contains('embed--vimeo')) {
+			item.classList.add('breakout-section__item--media')
+			if (item.clientHeight / item.clientWidth > 1.66) {
+				item.classList.add('breakout-section__item--media--tall')
+			}
+		} else if (item.tagName.toLowerCase() === 'p') {
+			item.classList.add('breakout-section__item--text')
+		} else if (item.classList.contains('pullquote')) {
+			item.classList.add('breakout-section__item--pullquote')
+		} else {
+			item.classList.add('breakout-section__item--unknown')
+		}
+	},
 
-    prependTextBlock(item) {
-      const caption = item.querySelector('.figcaption__caption')
-      const p = document.createElement('p')
-      p.innerHTML = caption.innerHTML
-      p.className = 'breakout-section__item breakout-section__item--text'
-      item.insertAdjacentElement('beforebegin', p)
-      caption.parentElement.removeChild(caption)
-    },
+	prependTextBlock(item) {
+		const caption = item.querySelector('.figcaption__caption')
+		const p = document.createElement('p')
+		p.innerHTML = caption.innerHTML
+		p.className = 'breakout-section__item breakout-section__item--text'
+		item.insertAdjacentElement('beforebegin', p)
+		caption.parentElement.removeChild(caption)
+	},
 
-    setSectionSizes() {
-      this.sections.forEach(section => {
-        const scrollWidth = section.wrapper.scrollWidth - section.wrapper.clientWidth + window.innerHeight
-        section.container.style.height = `${scrollWidth}px`
-      })
-    },
+	setSectionSizes() {
+		this.sections.forEach(section => {
+			const scrollWidth = section.wrapper.scrollWidth - section.wrapper.clientWidth + window.innerHeight
+			section.container.style.height = `${scrollWidth}px`
+		})
+	},
 
-    addHorizontalScrollListener() {
-      this.currentY = false
-      this.deltaY = false
+	addHorizontalScrollListener() {
+		this.currentY = false
+		this.deltaY = false
 
-      // https://alvarotrigo.com/blog/scroll-horizontally-with-mouse-wheel-vanilla-java/
-      const scrollCB = (e) => this.horizontalScroll(e)
+		// https://alvarotrigo.com/blog/scroll-horizontally-with-mouse-wheel-vanilla-java/
+		const scrollCB = (e) => this.horizontalScroll(e)
 
-      // only use the scroll callback when a section is actually in view
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            window.addEventListener('scroll', scrollCB, {passive: true})
-          } else {
-            window.removeEventListener('scroll', scrollCB, {passive: true})
-            this.sections.forEach(section => {
-              const container = section.container
-              const isPlaceHolderBelowBottom = this.offsetTop(container) + container.offsetHeight > document.documentElement.scrollTop + innerHeight
-              this.resetPosition(section, isPlaceHolderBelowBottom)
-            })
-          }
-        })
-      }, { rootMargin: '-50%' })
+		// only use the scroll callback when a section is actually in view
+		const observer = new IntersectionObserver((entries) => {
+			entries.forEach((entry) => {
+				if (entry.isIntersecting) {
+					window.addEventListener('scroll', scrollCB, {passive: true})
+				} else {
+					window.removeEventListener('scroll', scrollCB, {passive: true})
+					this.sections.forEach(section => {
+						const container = section.container
+						const isPlaceHolderBelowBottom = this.offsetTop(container) + container.offsetHeight > document.documentElement.scrollTop + innerHeight
+						this.resetPosition(section, isPlaceHolderBelowBottom)
+					})
+				}
+			})
+		}, { rootMargin: '-50%' })
 
-      this.sections.forEach(section => observer.observe(section.container))
-    },
+		this.sections.forEach(section => observer.observe(section.container))
+	},
 
-    horizontalScroll(e) {
-      this.sections.forEach(section => {
-        const container = section.container
-        const isPlaceHolderBelowBottom = this.offsetTop(container) + container.offsetHeight > document.documentElement.scrollTop + innerHeight
-        if (this.inFullView(container)) {
-          const isPlaceHolderAboveTop = this.offsetTop(container) < document.documentElement.scrollTop
-          const scrollHorizontally = isPlaceHolderAboveTop && isPlaceHolderBelowBottom
+	horizontalScroll(e) {
+		this.sections.forEach(section => {
+			const container = section.container
+			const isPlaceHolderBelowBottom = this.offsetTop(container) + container.offsetHeight > document.documentElement.scrollTop + innerHeight
+			if (this.inFullView(container)) {
+				const isPlaceHolderAboveTop = this.offsetTop(container) < document.documentElement.scrollTop
+				const scrollHorizontally = isPlaceHolderAboveTop && isPlaceHolderBelowBottom
 
-          if (scrollHorizontally) {
-            let deltaY = false
-            if (e.deltaY) {
-              deltaY = e.deltaY
-            } else {
-              section.scrollTop = section.scrollTop || document.documentElement.scrollTop
-              deltaY = document.documentElement.scrollTop - section.scrollTop
-              section.scrollTop = document.documentElement.scrollTop
-            }
+				if (scrollHorizontally) {
+					let deltaY = false
+					if (e.deltaY) {
+						deltaY = e.deltaY
+					} else {
+						section.scrollTop = section.scrollTop || document.documentElement.scrollTop
+						deltaY = document.documentElement.scrollTop - section.scrollTop
+						section.scrollTop = document.documentElement.scrollTop
+					}
 
-            if (deltaY) {
-              section.scrollLeft = section.scrollLeft || 0
-              section.scrollLeft += deltaY
-              section.wrapper.style.transform = `translate3d(-${section.scrollLeft}px, 0, 0)`
-            }
-          }
-        } else {
-          section.scrollTop = false
-          this.resetPosition(section, isPlaceHolderBelowBottom)
-        }
-      })
-    },
+					if (deltaY) {
+						section.scrollLeft = section.scrollLeft || 0
+						section.scrollLeft += deltaY
+						section.wrapper.style.transform = `translate3d(-${section.scrollLeft}px, 0, 0)`
+					}
+				}
+			} else {
+				section.scrollTop = false
+				this.resetPosition(section, isPlaceHolderBelowBottom)
+			}
+		})
+	},
 
-    resetPosition(section, isAbove) {
-      const container = section.container.querySelector('.breakout-section__wrapper div')
-      if (isAbove) {
-        section.scrollLeft = 0
-        container.style.transform = 'translate3d(0, 0, 0)'
-      } else {
-        let scrollRightTransform = parseInt(section.container.style.height) - innerHeight
-        container.style.transform = `translate3d(-${scrollRightTransform}px, 0, 0)`
-        section.scrollLeft = scrollRightTransform
-      }
-    },
+	resetPosition(section, isAbove) {
+		const container = section.container.querySelector('.breakout-section__wrapper div')
+		if (isAbove) {
+			section.scrollLeft = 0
+			container.style.transform = 'translate3d(0, 0, 0)'
+		} else {
+			let scrollRightTransform = parseInt(section.container.style.height) - innerHeight
+			container.style.transform = `translate3d(-${scrollRightTransform}px, 0, 0)`
+			section.scrollLeft = scrollRightTransform
+		}
+	},
 
-    inFullView(el) {
-      const rect = el.getBoundingClientRect()
-      return rect.top <= 0 && rect.bottom > document.documentElement.clientHeight
-    },
+	inFullView(el) {
+		const rect = el.getBoundingClientRect()
+		return rect.top <= 0 && rect.bottom > document.documentElement.clientHeight
+	},
 
-    offsetTop(el) {
-      const rect = el.getBoundingClientRect()
-      const scrollTop = window.pageYOffset || document.documentElement.scrollTop
-      return Math.round(rect.top + scrollTop)
-    }
-  }
+	offsetTop(el) {
+		const rect = el.getBoundingClientRect()
+		const scrollTop = window.pageYOffset || document.documentElement.scrollTop
+		return Math.round(rect.top + scrollTop)
+	}
+}
 
-  HorizontalGallery.init()
-}())
+export default HorizontalGalleries
