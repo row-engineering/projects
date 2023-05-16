@@ -4,11 +4,9 @@
   &.tk-alt-hist {
     /* DEFAULT ARTICLE OVERRIDES */
 
-    &:not(.mast-ahoy) {
-      .masthead {
-        background: $basalt;
-      }
-    }
+    &:not(.mast-ahoy) .masthead-content {
+			background: $basalt;
+		}
 
     .post-image-credit {
       display: none;
