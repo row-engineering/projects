@@ -55,22 +55,7 @@ var Confetti = {
 		var context = canvas.getContext('2d');
 		var maxConfettis = 150;
 		var particles = [];
-		var possibleColors = [
-			'#0043EF',
-			'#0DCC6C',
-			'#3AB091',
-			'#A732D0',
-			'#D231A0',
-			'#EF7F31',
-			'#D74E45',
-			'#B0C6FF',
-			'#78FFBB',
-			'#87FFE2',
-			'#E496FF',
-			'#FF9CE0',
-			'#FFB886',
-			'#FF8C85',
-		];
+		var possibleColors = ['#0043EF', '#0DCC6C', '#3AB091', '#A732D0', '#D231A0', '#EF7F31', '#D74E45', '#B0C6FF', '#78FFBB', '#87FFE2', '#E496FF', '#FF9CE0', '#FFB886', '#FF8C85'];
 
 		canvas.width = W;
 		canvas.height = H;
