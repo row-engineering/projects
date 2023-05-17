@@ -102,55 +102,6 @@ html {
   }
 }
 
-@media (min-width: 500px) {
-  .popin__group {
-    .image--float.float--center {
-      .image__container {
-        width: 200px;
-      }
-
-      &.popin--first,
-      &.popin--last {
-        .image__container {
-          width: 100px;
-        }
-      }
-    }
-  }
-}
-
-@media (min-width: $desktop) {
-  .image--float.float--right {
-    float: right;
-    margin: 10px 20px 20px;
-  }
-
-  .image--float.float--left {
-    float: left;
-    margin: 10px 20px 20px;
-  }
-}
-
-@media (min-width: $xlarge) {
-	.image--float.float--left {
-		margin-left: calc((50vw - #{$half-content-width} - 200px) / 2);
-  }
-
-	.image--float.float--right {
-		margin-right: calc((50vw - #{$half-content-width} - 200px) / 2);
-	}
-}
-
-@media (min-width: $maxwidth) {
-  .image--float.float--left {
-    margin-left: 110px;
-  }
-
-  .image--float.float--right {
-    margin-right: 110px;
-  }
-}
-
 @keyframes popin {
   0% { transform: scale(0); }
   30% { transform: scale(.7); }
@@ -191,8 +142,77 @@ html {
       transition: all .8s ease;
     }
 
-    &.flipCard .front {
-      opacity: 0;
+    dd strong {
+      font-weight: 600;
+      font-family: $moderat;
+      font-size: 1.7rem;  
     }
+
+    .back dd {
+      color: var(--white);
+      font-size: 1.2rem;
+      font-family: $monospace;
+      
+      a {
+        border-color: var(--accent);
+      }
+    }
+  }
+}
+
+@media (min-width: 500px) {
+  .popin__group {
+    .image--float.float--center {
+      .image__container {
+        width: 200px;
+      }
+
+      &.popin--first,
+      &.popin--last {
+        .image__container {
+          width: 100px;
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: $tablet) {
+  .glossary {
+    .glossary__wrapper .card_container .card .back dd {
+      font-size: 1.2rem;
+    }
+  }
+}
+
+@media (min-width: $desktop) {
+  .image--float.float--right {
+    float: right;
+    margin: 10px 20px 20px;
+  }
+
+  .image--float.float--left {
+    float: left;
+    margin: 10px 20px 20px;
+  }
+}
+
+@media (min-width: $xlarge) {
+	.image--float.float--left {
+		margin-left: calc((50vw - #{$half-content-width} - 200px) / 2);
+  }
+
+	.image--float.float--right {
+		margin-right: calc((50vw - #{$half-content-width} - 200px) / 2);
+	}
+}
+
+@media (min-width: $maxwidth) {
+  .image--float.float--left {
+    margin-left: 110px;
+  }
+
+  .image--float.float--right {
+    margin-right: 110px;
   }
 }
