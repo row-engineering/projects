@@ -357,6 +357,11 @@ $batches = array(
 		'date_received_facet' => '1661990400000..1672531199999',	// September 1, 2022 GMT - December 31, 2022 GMT
 		'pages' => 81
 	),
+	array(
+		'range' => '1-1-23_5-1-23',
+		'date_received_facet' => '1672531200000..1682985599999',	// January 1, 2023 GMT - May 1, 2023 GMT
+		'pages' => 71
+	),
 );
 
 $full_response = array();
