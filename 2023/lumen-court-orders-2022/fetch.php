@@ -312,9 +312,9 @@ function get_country ($row) {
 	foreach ( $countries as $country_name => $variations ) {
 		foreach ( $variations as $country ) {
 			if ( 
-				strpos( strtolower($row['title']), strtolower($country) ) > -1 || 
-				strpos( strtolower($row['sender_name']), strtolower($country) ) > -1 || 
-				strpos( strtolower($row['principal_name']), strtolower($country) ) > -1 
+				preg_match( "/(?:^|\b|$)$country(?:^|\b|$)/i", $row['title'] ) || 
+				preg_match( "/(?:^|\b|$)$country(?:^|\b|$)/i", $row['sender_name'] ) || 
+				preg_match( "/(?:^|\b|$)$country(?:^|\b|$)/i", $row['principal_name'] ) 
 			) {
 				$autogen_country = $country_name;
 				break;
