@@ -8,6 +8,10 @@ html {
   display: none;
 }
 
+.article--full:not(.mast-ahoy) .masthead.white-palette {
+  --mast-accent: var(--bright);
+}
+
 // set animation on all stickers
 .image--float {
   .figcaption {
@@ -17,6 +21,7 @@ html {
 
     strong {
       display: block;
+      padding-bottom: 5px;
       font-family: $moderat;
       font-size: 3rem;
       line-height: 1;
@@ -135,26 +140,30 @@ html {
     }
   }
   
-  .glossary__wrapper .card_container .card {
-    pointer-events: auto;
+  .glossary__wrapper .card_container {
+    height: 380px;
 
-    .front {
-      transition: all .8s ease;
-    }
-
-    dd strong {
-      font-weight: 600;
-      font-family: $moderat;
-      font-size: 1.7rem;  
-    }
-
-    .back dd {
-      color: var(--white);
-      font-size: 1.2rem;
-      font-family: $monospace;
-      
-      a {
-        border-color: var(--accent);
+    .card {
+      pointer-events: auto;
+  
+      .front {
+        transition: all .8s ease;
+      }
+  
+      dd strong {
+        font-weight: 600;
+        font-family: $moderat;
+        font-size: 1.7rem;  
+      }
+  
+      .back dd {
+        color: var(--white);
+        font-size: 1.2rem;
+        font-family: $monospace;
+        
+        a {
+          border-color: var(--accent);
+        }
       }
     }
   }
@@ -179,8 +188,12 @@ html {
 
 @media (min-width: $tablet) {
   .glossary {
-    .glossary__wrapper .card_container .card .back dd {
-      font-size: 1.2rem;
+    .glossary__wrapper .card_container {
+      height: 360px;
+
+      .card .back dd {
+        font-size: 1.2rem;
+      }
     }
   }
 }
