@@ -141,8 +141,6 @@ html {
   }
   
   .glossary__wrapper .card_container {
-    height: 380px;
-
     .card {
       pointer-events: auto;
   
@@ -189,8 +187,6 @@ html {
 @media (min-width: $tablet) {
   .glossary {
     .glossary__wrapper .card_container {
-      height: 360px;
-
       .card .back dd {
         font-size: 1.2rem;
       }
