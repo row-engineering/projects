@@ -61,6 +61,17 @@
           })
         }
       })
+
+			document.body.addEventListener('click', e => {
+				if ( !e.target.closest('.embed--restofworld') ) {
+					this.embeds.forEach(e => {
+						const iframe = e.querySelector('iframe')
+						if (iframe) {
+							iframe.contentWindow.postMessage('outside-click')
+						}
+					})
+				}
+			})
     }
   }
 
