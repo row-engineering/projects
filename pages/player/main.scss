@@ -1,6 +1,12 @@
 @import '../../symlinked-styles/production/variables';
 @import '../../symlinked-styles/production/helpers';
 
+html,
+body.dark-mode:not(.shadow-ban) {
+  --mast-accent: white;
+  --mast-color: white;
+}
+
 .page--static {
 
   /* Default Overrides */
@@ -25,6 +31,14 @@
 
     &-navigation__search {
       display: none;
+    }
+
+    &-navigation__cta .button {
+      color: white;
+
+      &:hover {
+        color: black;
+      }
     }
   }
 
