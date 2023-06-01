@@ -1,0 +1,31 @@
+@import '../../symlinked-styles/production/variables';
+
+.comparison {
+	display: flex;
+	width: calc(100vw - 40px);
+	max-width: none;
+	gap: 30px;
+
+	&__item {
+		flex: calc(50% - 15px) 0 0;
+    padding: 10px;
+    border: $default-border;
+
+		h2 {
+			font-size: 1.8rem;
+		}
+
+		h3 {
+			font-size: 1.6rem;
+		}
+
+		h5 {
+			font-size: 1.4rem;
+			font-weight: normal;
+		}
+
+		p {
+			font-size: 1.2rem;
+		}
+	}
+}
