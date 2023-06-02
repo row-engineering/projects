@@ -73,7 +73,7 @@ import ajax from '../../shared/utils/ajax'
 			let chunkIdx = 0
 			let charIdx = 0
 			const totalChunks = txt.length
-			const speed = pacing === 'human' ? 70 : 100
+			const speed = pacing === 'human' ? 35 : 50
 			const tapTapTap = setInterval(() => {
 				const pause = Math.random() < (txt[chunkIdx].isHuman ? .3 : .6)
 				if (pause) {
@@ -94,7 +94,10 @@ import ajax from '../../shared/utils/ajax'
 					charIdx = 0
 				}
 
+				container.scrollTo(0, container.scrollHeight)
+
 				if (chunkIdx === totalChunks) {
+					container.classList.add('complete')
 					clearInterval(tapTapTap)
 				}
 			}, speed)
