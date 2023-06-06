@@ -1,9 +1,18 @@
 (function () {
   const InternetLangs = {
     init() {
+			this.fixEmbedWidth()
       this.setEmbedFallbackImgs()
       this.addEventListeners()
     },
+
+		fixEmbedWidth() {
+			// wordpress bug resets the embed to inline every time the article is saved; this is a failsafe
+			const embed = document.querySelector('.embed--restofworld')
+			if (embed && !embed.classList.contains('embed--fullwidth')) {
+				embed.classList.add('embed--fullwidth')
+			}
+		},
 
     setEmbedFallbackImgs() {
       this.embeds = document.querySelectorAll('.embed--restofworld')
