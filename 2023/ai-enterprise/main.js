@@ -49,29 +49,29 @@ import ajax from '../../shared/utils/ajax'
 				},
 			}
 
+			config.human.totalBlocks = config.human.textBlocks.length
+			config.bot.totalBlocks = config.bot.textBlocks.length
+
 			this.type(config)
 		},
 
 		parseTxtFile(content) {
 			let humanTxt = content.match(/---HUMAN---((.|\s)+?)---AI---/)
 			let botTxt = content.match(/---AI---((.|\s)+)/)
-			if (humanTxt && botTxt) {
-				humanTxt = this.tidyText(humanTxt[1])
-				botTxt = this.tidyText(botTxt[1])
-			}
+
+			if (humanTxt) humanTxt = humanTxt[1]
+			if (botTxt) botTxt = botTxt[1]
 
 			return [humanTxt, botTxt]
 		},
 
-		tidyText(txt) {
-			return txt.trim().split('\n').filter(i => i.trim().length)
-		},
-
 		prepText(pacing, txt) {
-			return txt.map(chunk => {
+			const blocks = txt.trim().split('\n').filter(i => i.trim().length)
+
+			return blocks.map(block => {
 				let tag = 'p'
 
-				const typeIndicator = chunk.match(/::([\w]+)::/)
+				const typeIndicator = block.match(/::([\w]+)::/)
 				if (typeIndicator) {
 					switch (typeIndicator[1]) {
 						case 'title':
@@ -84,12 +84,12 @@ import ajax from '../../shared/utils/ajax'
 							tag = 'h5'
 							break;
 					}
-					chunk = chunk.replace(typeIndicator[0], '')
-					chunk = chunk.trim()
+					block = block.replace(typeIndicator[0], '')
+					block = block.trim()
 				}
 
 				const isHuman = pacing === 'human' || tag === 'h5'
-				const chars = isHuman ? chunk.split('') : chunk.split(' ')
+				const chars = isHuman ? block.split('') : block.split(' ')
 				const length = chars.length
 
 				return {
@@ -118,67 +118,45 @@ import ajax from '../../shared/utils/ajax'
 		},
 
 		type(config) {
-			const human = config.human
-			const bot = config.bot
-			const totalHumanBlocks = human.textBlocks.length
-			const totalBotBlocks = bot.textBlocks.length
+			let human = config.human
+			let bot = config.bot
 
 			let interval = 0
 			const tapTapTap = setInterval(() => {
-				// TO DO: human prompt should run in this part of the loop
+				let tapHuman = false, tapBot = false
 				// human typing
-				if (interval % 15 === 0 && !human.complete) {
-					const pause = Math.random() < .3
-					if (pause) {
-						return
+				if (interval % 15 === 0) {
+					// human interval is shorter b/c it's per character
+					if (!human.complete) {
+						tapHuman = true
 					}
-
-					if (human.chunkIdx === 0) {
-						const blockEl = document.createElement(human.textBlocks[human.blockIdx].tag)
-						human.container.insertAdjacentElement('beforeend', blockEl);
-					}
-	
-					human.container.lastElementChild.innerHTML += human.textBlocks[human.blockIdx].chars[human.chunkIdx]
-					human.chunkIdx++
-	
-					if (human.chunkIdx === human.textBlocks[human.blockIdx].length) {
-						human.blockIdx++
-						human.chunkIdx = 0
-					}
-	
-					human.container.scrollTo(0, human.container.scrollHeight)
-	
-					if (human.blockIdx === totalHumanBlocks) {
-						human.container.classList.add('complete')
-						human.complete = true
+					// some blocks in the bot text are human-entered prompts
+					if (bot.textBlocks[bot.blockIdx].isHuman) {
+						tapBot = true
 					}
 				}
 				// bot generating
-				if (interval % 25 === 0 && !bot.complete) {
-					const pause = Math.random() < (bot.textBlocks[bot.blockIdx].isHuman ? .3 : .6)
-					if (pause) {
+				if (interval % 25 === 0) {
+					if (!bot.complete) {
+						tapBot = true
+					}
+				}
+
+				if (tapHuman) {
+					const updatedConfig = this.typeChunk(human)
+					if (updatedConfig) {
+						human = updatedConfig
+					} else {
 						return
 					}
-
-					if (bot.chunkIdx === 0) {
-						const blockEl = document.createElement(bot.textBlocks[bot.blockIdx].tag)
-						bot.container.insertAdjacentElement('beforeend', blockEl);
-					}
-	
-					bot.container.lastElementChild.innerHTML += bot.textBlocks[bot.blockIdx].chars[bot.chunkIdx]
-					if (!bot.textBlocks[bot.blockIdx].isHuman) bot.container.lastElementChild.innerHTML += ' '
-					bot.chunkIdx++
-	
-					if (bot.chunkIdx === bot.textBlocks[bot.blockIdx].length) {
-						bot.blockIdx++
-						bot.chunkIdx = 0
-					}
-	
-					bot.container.scrollTo(0, bot.container.scrollHeight)
-	
-					if (bot.blockIdx === totalBotBlocks) {
-						bot.container.classList.add('complete')
-						bot.complete = true
+				}
+				// bot generating
+				if (tapBot) {
+					const updatedConfig = this.typeChunk(bot)
+					if (updatedConfig) {
+						bot = updatedConfig
+					} else {
+						return
 					}
 				}
 
@@ -189,9 +167,37 @@ import ajax from '../../shared/utils/ajax'
 				}
 			}, 5)
 		},
-		
+
 		typeChunk(config) {
-			
+			let { textBlocks, container, blockIdx, chunkIdx, totalBlocks, complete } = config
+
+			const pause = Math.random() < (textBlocks[blockIdx].isHuman ? .3 : .6)
+			if (pause) {
+				return false
+			}
+
+			if (chunkIdx === 0) {
+				const blockEl = document.createElement(textBlocks[blockIdx].tag)
+				container.insertAdjacentElement('beforeend', blockEl);
+			}
+
+			container.lastElementChild.innerHTML += textBlocks[blockIdx].chars[chunkIdx]
+			if (!textBlocks[blockIdx].isHuman) container.lastElementChild.innerHTML += ' '
+			chunkIdx++
+
+			if (chunkIdx === textBlocks[blockIdx].length) {
+				blockIdx++
+				chunkIdx = 0
+			}
+
+			container.scrollTo(0, container.scrollHeight)
+
+			if (blockIdx === totalBlocks) {
+				container.classList.add('complete')
+				complete = true
+			}
+
+			return { textBlocks, container, blockIdx, chunkIdx, totalBlocks, complete }
 		}
   }
 
