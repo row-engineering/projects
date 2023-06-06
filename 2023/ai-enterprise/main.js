@@ -127,7 +127,7 @@ import ajax from '../../shared/utils/ajax'
 			const tapTapTap = setInterval(() => {
 				// TO DO: human prompt should run in this part of the loop
 				// human typing
-				if (interval % 15 === 0) {
+				if (interval % 15 === 0 && !human.complete) {
 					const pause = Math.random() < .3
 					if (pause) {
 						return
@@ -154,7 +154,7 @@ import ajax from '../../shared/utils/ajax'
 					}
 				}
 				// bot generating
-				if (interval % 25 === 0) {
+				if (interval % 25 === 0 && !bot.complete) {
 					const pause = Math.random() < (bot.textBlocks[bot.blockIdx].isHuman ? .3 : .6)
 					if (pause) {
 						return
