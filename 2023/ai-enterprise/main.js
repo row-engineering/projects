@@ -52,7 +52,10 @@ import ajax from '../../shared/utils/ajax'
 			config.human.totalBlocks = config.human.textBlocks.length
 			config.bot.totalBlocks = config.bot.textBlocks.length
 
-			this.type(config)
+			config.human.totalChunks = config.human.textBlocks.reduce((t, b) => t + b.length, 0)
+			config.bot.totalChunks = config.bot.textBlocks.reduce((t, b) => t + b.length, 0)
+
+			this.type(config, c.relativePace)
 		},
 
 		parseTxtFile(content) {
@@ -103,30 +106,41 @@ import ajax from '../../shared/utils/ajax'
 
 		insertContainer(c) {
 			const containerHTML = `
-				<figure class="comparison comparison--${c.type}">
-					<div class="comparison__item comparison__item--human"></div>
-					<div class="comparison__item comparison__item--bot"></div>
+				<figure class="breakout breakout--${c.type}">
+					<div class="breakout__bio">
+					</div>
+					<div class="breakout__comparison">
+						<div class="breakout__comparison-item breakout__comparison-item--human"></div>
+						<div class="breakout__comparison-item breakout__comparison-item--bot"></div>
+					</div>
+					<div class="breakout__breakdown">
+						<div class="breakout__breakdown-item breakout__breakdown-item--human"></div>
+						<div class="breakout__breakdown-item breakout__breakdown-item--bot"></div>
+					</div>
 				</figure>
 			`
 			c.insertionPoint.insertAdjacentHTML('afterend', containerHTML)
 
 			const container = c.insertionPoint.nextElementSibling
-			const humanCont = container.querySelector('.comparison__item--human')
-			const botCont = container.querySelector('.comparison__item--bot')
+			const humanCont = container.querySelector('.breakout__comparison-item--human')
+			const botCont = container.querySelector('.breakout__comparison-item--bot')
 
 			return [humanCont, botCont]
 		},
 
-		type(config) {
+		type(config, relativePace) {
 			let human = config.human
 			let bot = config.bot
+
+			const humanInterval = Math.round((10000 * relativePace) / human.totalChunks)
+			const botInterval = Math.round(10000 / bot.totalChunks)
+			const commonInterval = this.getGreatestDivisor(humanInterval, botInterval)
 
 			let interval = 0
 			const tapTapTap = setInterval(() => {
 				let tapHuman = false, tapBot = false
 				// human typing
-				if (interval % 15 === 0) {
-					// human interval is shorter b/c it's per character
+				if (interval % humanInterval === 0) {
 					if (!human.complete) {
 						tapHuman = true
 					}
@@ -136,7 +150,7 @@ import ajax from '../../shared/utils/ajax'
 					}
 				}
 				// bot generating
-				if (interval % 25 === 0) {
+				if (interval % botInterval === 0) {
 					if (!bot.complete) {
 						tapBot = true
 					}
@@ -163,9 +177,9 @@ import ajax from '../../shared/utils/ajax'
 				if (human.complete && bot.complete) {
 					clearInterval(tapTapTap)
 				} else {
-					interval += 5
+					interval += commonInterval
 				}
-			}, 5)
+			}, commonInterval)
 		},
 
 		typeChunk(config) {
@@ -192,12 +206,21 @@ import ajax from '../../shared/utils/ajax'
 
 			container.scrollTo(0, container.scrollHeight)
 
-			if (blockIdx === totalBlocks) {
+			if (blockIdx === totalBlocks - 1) {
 				container.classList.add('complete')
 				complete = true
 			}
 
 			return { textBlocks, container, blockIdx, chunkIdx, totalBlocks, complete }
+		},
+
+		getGreatestDivisor(x, y) {
+			while (y) {
+				let t = y
+				y = x % y
+				x = t
+			}
+			return x
 		}
   }
 
