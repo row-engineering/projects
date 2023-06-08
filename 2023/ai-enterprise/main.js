@@ -15,6 +15,7 @@ import ajax from '../../shared/utils/ajax'
 
 			if (insertionPoint) {
 				c.insertionPoint = insertionPoint
+				c.container = this.insertBreakoutSection(c)
 
 				switch (c.type) {
 					case 'text':
@@ -24,25 +25,46 @@ import ajax from '../../shared/utils/ajax'
 			}
 		},
 
+		insertBreakoutSection(c) {
+			const sectionHTML = `
+				<figure class="breakout breakout--${c.type}">
+					<div class="breakout__bio">
+					</div>
+					<div class="breakout__comparison">
+						<div class="breakout__comparison-item breakout__comparison-item--human"></div>
+						<div class="breakout__comparison-item breakout__comparison-item--bot"></div>
+					</div>
+					<div class="breakout__breakdown">
+						<div class="breakout__breakdown-item breakout__breakdown-item--human">
+						</div>
+						<div class="breakout__breakdown-item breakout__breakdown-item--bot">
+						</div>
+					</div>
+				</figure>
+			`
+			c.insertionPoint.insertAdjacentHTML('afterend', sectionHTML)
+
+			return c.insertionPoint.nextElementSibling
+		},
+
 		loadTextFile(c) {
       ajax(`/wp-content/projects/2023/ai-enterprise/assets/${c.asset}`, this.insertText.bind(this, c))
 		},
 
 		insertText(c, response) {
 			const [humanTxt, botTxt] = this.parseTxtFile(response)
-			const [humanCont, botCont] = this.insertContainer(c)
 
 			const config = {
 				human: {
 					textBlocks: this.prepText('human', humanTxt),
-					container: humanCont,
+					container: c.container.querySelector('.breakout__comparison-item--human'),
 					blockIdx: 0,
 					chunkIdx: 0,
 					complete: false
 				},
 				bot: {
 					textBlocks: this.prepText('bot', botTxt),
-					container: botCont,
+					container: c.container.querySelector('.breakout__comparison-item--bot'),
 					blockIdx: 0,
 					chunkIdx: 0,
 					complete: false
@@ -102,30 +124,6 @@ import ajax from '../../shared/utils/ajax'
 					isHuman
 				}
 			})
-		},
-
-		insertContainer(c) {
-			const containerHTML = `
-				<figure class="breakout breakout--${c.type}">
-					<div class="breakout__bio">
-					</div>
-					<div class="breakout__comparison">
-						<div class="breakout__comparison-item breakout__comparison-item--human"></div>
-						<div class="breakout__comparison-item breakout__comparison-item--bot"></div>
-					</div>
-					<div class="breakout__breakdown">
-						<div class="breakout__breakdown-item breakout__breakdown-item--human"></div>
-						<div class="breakout__breakdown-item breakout__breakdown-item--bot"></div>
-					</div>
-				</figure>
-			`
-			c.insertionPoint.insertAdjacentHTML('afterend', containerHTML)
-
-			const container = c.insertionPoint.nextElementSibling
-			const humanCont = container.querySelector('.breakout__comparison-item--human')
-			const botCont = container.querySelector('.breakout__comparison-item--bot')
-
-			return [humanCont, botCont]
 		},
 
 		type(config, relativePace) {

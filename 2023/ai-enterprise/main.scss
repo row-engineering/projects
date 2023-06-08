@@ -1,55 +1,63 @@
 @import '../../symlinked-styles/production/variables';
 
-.comparison {
-	display: flex;
-	width: calc(100vw - 40px);
-	max-width: 1000px;
-	gap: 30px;
+.breakout {
+	background: var(--accent);
+	width: 100vw;
+	max-width: none;
+	padding: 20px;
 
-	&__item {
-		flex: calc(50% - 15px) 0 0;
-		height: 300px;
-		max-height: calc(100vh - 200px);
-    padding: 10px;
-    border: $default-border;
-		overflow: scroll;
-		scroll-behavior: smooth;
+	&__comparison {
+		display: flex;
+		width: calc(100vw - 40px);
+		max-width: 1000px;
+		margin: 0 auto;
+		gap: 30px;
 
-		h2 {
-			font-size: 1.4rem;
-		}
-
-		h3 {
-			font-size: 1.2rem;
-		}
-
-		h5 {
-			font-size: 1.1rem;
-			font-weight: normal;
-		}
-
-		p {
-			font-size: 1rem;
-		}
-
-		h2,
-		h3,
-		h5,
-		p {
-			&:last-child::after {
-				content: '|';
-				display: inline-block;
-				transform: translateY(-2px);
+		&-item {
+			flex: calc(50% - 15px) 0 0;
+			height: 300px;
+			max-height: calc(100vh - 200px);
+			padding: 10px;
+			border: $default-border;
+			overflow: scroll;
+			scroll-behavior: smooth;
+	
+			h2 {
+				font-size: 1.4rem;
 			}
-		}
-
-		&.complete {
+	
+			h3 {
+				font-size: 1.2rem;
+			}
+	
+			h5 {
+				font-size: 1.1rem;
+				font-weight: normal;
+			}
+	
+			p {
+				font-size: 1rem;
+			}
+	
 			h2,
 			h3,
 			h5,
 			p {
 				&:last-child::after {
-					animation: blink 1s step-end infinite;
+					content: '|';
+					display: inline-block;
+					transform: translateY(-2px);
+				}
+			}
+	
+			&.complete {
+				h2,
+				h3,
+				h5,
+				p {
+					&:last-child::after {
+						animation: blink 1s step-end infinite;
+					}
 				}
 			}
 		}
