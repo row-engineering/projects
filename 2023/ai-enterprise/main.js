@@ -1,70 +1,28 @@
-import comparisons from './config'
 import ajax from '../../shared/utils/ajax'
 
 (function() {
-  const StarshipEnterprise = {
-    init() {
-			comparisons.forEach(c => this.insertComparison(c))
+	/*********************
+	 * TYPING COMPARISON *
+	 *********************/
+	const TypeComparison = {
+		init(humanCont, botCont) {
+      ajax('/wp-content/projects/2023/ai-enterprise/assets/copy.txt', this.insertText.bind(this, humanCont, botCont))
 		},
 
-		insertComparison(c) {
-			let insertionPoint = false
-			if (c.selector) {
-				insertionPoint = document.querySelector(`.post-content > ${c.selector}`)
-			}
-
-			if (insertionPoint) {
-				c.insertionPoint = insertionPoint
-				c.container = this.insertBreakoutSection(c)
-
-				switch (c.type) {
-					case 'text':
-						this.loadTextFile(c)
-						break;
-				}
-			}
-		},
-
-		insertBreakoutSection(c) {
-			const sectionHTML = `
-				<figure class="breakout breakout--${c.type}">
-					<div class="breakout__bio">
-					</div>
-					<div class="breakout__comparison">
-						<div class="breakout__comparison-item breakout__comparison-item--human"></div>
-						<div class="breakout__comparison-item breakout__comparison-item--bot"></div>
-					</div>
-					<div class="breakout__breakdown">
-						<div class="breakout__breakdown-item breakout__breakdown-item--human">
-						</div>
-						<div class="breakout__breakdown-item breakout__breakdown-item--bot">
-						</div>
-					</div>
-				</figure>
-			`
-			c.insertionPoint.insertAdjacentHTML('afterend', sectionHTML)
-
-			return c.insertionPoint.nextElementSibling
-		},
-
-		loadTextFile(c) {
-      ajax(`/wp-content/projects/2023/ai-enterprise/assets/${c.asset}`, this.insertText.bind(this, c))
-		},
-
-		insertText(c, response) {
+		insertText(humanCont, botCont, response) {
 			const [humanTxt, botTxt] = this.parseTxtFile(response)
 
 			const config = {
 				human: {
 					textBlocks: this.prepText('human', humanTxt),
-					container: c.container.querySelector('.breakout__comparison-item--human'),
+					container: humanCont,
 					blockIdx: 0,
 					chunkIdx: 0,
 					complete: false
 				},
 				bot: {
 					textBlocks: this.prepText('bot', botTxt),
-					container: c.container.querySelector('.breakout__comparison-item--bot'),
+					container: botCont,
 					blockIdx: 0,
 					chunkIdx: 0,
 					complete: false
@@ -77,7 +35,7 @@ import ajax from '../../shared/utils/ajax'
 			config.human.totalChunks = config.human.textBlocks.reduce((t, b) => t + b.length, 0)
 			config.bot.totalChunks = config.bot.textBlocks.reduce((t, b) => t + b.length, 0)
 
-			this.type(config, c.relativePace)
+			this.type(config)
 		},
 
 		parseTxtFile(content) {
@@ -126,10 +84,11 @@ import ajax from '../../shared/utils/ajax'
 			})
 		},
 
-		type(config, relativePace) {
+		type(config) {
 			let human = config.human
 			let bot = config.bot
 
+			const relativePace = 12
 			const humanInterval = Math.round((10000 * relativePace) / human.totalChunks)
 			const botInterval = Math.round(10000 / bot.totalChunks)
 			const commonInterval = this.getGreatestDivisor(humanInterval, botInterval)
@@ -219,6 +178,168 @@ import ajax from '../../shared/utils/ajax'
 				x = t
 			}
 			return x
+		}
+	}
+
+	/*********************
+	 * BREAKOUT SECTIONS *
+	 *********************/
+  const StarshipEnterprise = {
+    init() {
+			this.createBreakoutSections()
+		},
+
+		createBreakoutSections() {
+			const bios = document.querySelectorAll('.post-content > h4')
+			bios.forEach(bio => {
+				const container = this.groupIntoContainer(bio)
+				this.structureBreakoutMarkup(container)
+			})
+		},
+
+		groupIntoContainer(bio) {
+			// create the breakout container
+			const container = document.createElement('div')
+			container.classList.add('breakout')
+			bio.insertAdjacentElement('beforebegin', container)
+
+			const name = bio.querySelector('strong')
+			if (name) {
+				container.id = name.innerHTML.toLowerCase().split(' ').join('-')
+			}
+
+			let nextEl = bio
+			while (nextEl && !this.isChapterBreak(nextEl)) {
+				// move next element into container
+				const next = nextEl.nextElementSibling
+				container.insertAdjacentElement('beforeend', nextEl)
+				nextEl = next
+			}
+
+			const prevSibling = container.previousElementSibling
+			const nextSibling = container.nextElementSibling
+			if (prevSibling && this.isChapterBreak(prevSibling)) {
+				prevSibling.parentElement.removeChild(prevSibling)
+			}
+			if (nextSibling && this.isChapterBreak(nextSibling)) {
+				nextSibling.parentElement.removeChild(nextSibling)
+			}
+
+			return container
+		},
+
+		structureBreakoutMarkup(section) {
+			this.groupSummary(section)
+			this.structureComparison(section)
+		},
+
+		groupSummary(section) {
+			const container = document.createElement('div')
+			container.classList.add('breakout__summary')
+			section.insertAdjacentElement('afterbegin', container)
+
+			const bio = section.querySelector('h4')
+			bio.className = 'breakout__summary-bio'
+			container.insertAdjacentElement('beforeend', bio)
+
+			const writeup = this.groupWriteup(section)
+			container.insertAdjacentElement('beforeend', writeup)
+		},
+
+		groupWriteup(section) {
+			const paragraphs = section.querySelectorAll('p')
+
+			if (!paragraphs) {
+				return
+			}
+
+			const container = document.createElement('div')
+			container.classList.add('breakout__summary-writeup')
+			paragraphs[0].insertAdjacentElement('beforebegin', container)
+
+			paragraphs.forEach(p => {
+				container.insertAdjacentElement('beforeend', p)
+			})
+
+			return container
+		},
+
+		structureComparison(section) {
+			const gallery = section.querySelector('.gallery--double')
+			if (!gallery) {
+				return
+			}
+
+			const isTypingComparison = gallery.classList.contains('typing-comparison')
+
+			const typeClass = isTypingComparison ? 'typing-comparison' : ''
+			const markup = `
+				<div class="breakout__comparison ${typeClass}">
+					<div class="breakout__comparison-item item-human">
+						<div class="breakout__comparison-item__visual"></div>
+						<div class="breakout__comparison-item__stats"></div>
+					</div>
+					<div class="breakout__comparison-item item-bot">
+						<div class="breakout__comparison-item__visual"></div>
+						<div class="breakout__comparison-item__stats"></div>
+					</div>
+				</div>
+			`
+			section.insertAdjacentHTML('beforeend', markup)
+
+			const humanViz = section.querySelector('.item-human .breakout__comparison-item__visual')
+			const botViz = section.querySelector('.item-bot .breakout__comparison-item__visual')
+
+			const images = gallery.querySelectorAll('figure')
+			images.forEach((image, idx) => {
+				// TO DO: insert the info
+				const info = this.getComparisonInfo(image)
+
+				if (isTypingComparison) {
+					image.parentElement.removeChild(image)
+				} else {
+					if (idx === 0) {
+						humanViz.insertAdjacentElement('afterbegin', image)
+					} else {
+						botViz.insertAdjacentElement('afterbegin', image)
+					}
+				}
+			})
+
+			// TO DO: insert the info
+			const galleryCaption = gallery.querySelector('.gallery__caption')
+
+			if (isTypingComparison) {
+				TypeComparison.init(humanViz, botViz)
+			}
+
+			gallery.parentElement.removeChild(gallery)
+		},
+
+		getComparisonInfo(figure) {
+			const caption = figure.querySelector('figcaption')
+			const parts = caption.innerText.split(' | ')
+			const statText = parts[0]
+			const notes = parts[1]
+
+			let stats = statText.split(' · ')
+			stats = stats.map(stat => {
+				const parts = stat.split(': ')
+				if (parts && parts.length === 2) {
+					return {
+						key: parts[0],
+						value: parts[1]
+					}
+				}
+			})
+
+			caption.parentElement.removeChild(caption)
+
+			return { stats, notes }
+		},
+
+		isChapterBreak(el) {
+			return el.tagName.toLowerCase() === 'hr' || el.className === 'chapter_break'
 		}
   }
 
