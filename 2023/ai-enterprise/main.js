@@ -229,17 +229,81 @@ import ajax from '../../shared/utils/ajax'
 		},
 
 		structureBreakoutMarkup(section) {
-			this.groupSummary(section)
-			this.structureComparison(section)
+			const gallery = section.querySelector('.gallery--double')
+			if (!gallery) {
+				return
+			}
+
+			const info = this.getComparisonInfo(gallery)
+
+			this.groupIntro(section)
+			this.groupComparison(section, gallery, info.stats)
+			this.groupSummary(section, info.tools)
 		},
 
-		groupSummary(section) {
+		getComparisonInfo(gallery) {
+			let info = {
+				stats: {
+					human: [],
+					bot: []
+				},
+				tools: []
+			}
+
+			const imageCaptions = gallery.querySelectorAll('.figcaption')
+			imageCaptions.forEach((caption, idx) => {
+				if (idx === 0) {
+					info.stats.human = this.getStatsInfo(caption)
+				} else {
+					info.stats.bot = this.getStatsInfo(caption)
+				}
+			})
+
+			info.tools = this.getToolsInfo(gallery)
+
+			return info
+		},
+
+		getStatsInfo(caption) {
+			let statsInfo = []
+
+			let stats = caption.innerText.split(' · ')
+			statsInfo = stats.map(stat => {
+				const parts = stat.split(': ')
+				if (parts && parts.length === 2) {
+					return {
+						key: parts[0],
+						value: parts[1]
+					}
+				}
+			})
+
+			caption.parentElement.removeChild(caption)
+
+			return statsInfo
+		},
+
+		getToolsInfo(gallery) {
+			let toolsInfo = []
+
+			const galleryCaption = gallery.querySelector('.gallery__caption')
+			if (galleryCaption) {
+				const captionText = galleryCaption.innerText
+				const parts = captionText.split(': ')
+				const toolsList = parts.length > 1 ? parts[1] : parts[0]
+				toolsInfo = toolsList.split(', ')
+			}
+
+			return toolsInfo
+		},
+
+		groupIntro(section) {
 			const container = document.createElement('div')
-			container.classList.add('breakout__summary')
+			container.classList.add('breakout__intro')
 			section.insertAdjacentElement('afterbegin', container)
 
 			const bio = section.querySelector('h4')
-			bio.className = 'breakout__summary-bio'
+			bio.className = 'breakout__intro-bio'
 			container.insertAdjacentElement('beforeend', bio)
 
 			const writeup = this.groupWriteup(section)
@@ -254,60 +318,69 @@ import ajax from '../../shared/utils/ajax'
 			}
 
 			const container = document.createElement('div')
-			container.classList.add('breakout__summary-writeup')
+			container.classList.add('breakout__intro-writeup')
 			paragraphs[0].insertAdjacentElement('beforebegin', container)
 
-			paragraphs.forEach(p => {
-				container.insertAdjacentElement('beforeend', p)
-			})
+			for (let i = 0, l = paragraphs.length; i < l; i++) {
+				const p = paragraphs[i]
+				// the paragraph(s) after the gallery are the comparison annotations
+				if (p.previousElementSibling && p.previousElementSibling.classList.contains('gallery')) {
+					break
+				} else {
+					container.insertAdjacentElement('beforeend', p)
+				}
+			}
 
 			return container
 		},
 
-		structureComparison(section) {
-			const gallery = section.querySelector('.gallery--double')
-			if (!gallery) {
-				return
-			}
-
+		groupComparison(section, gallery, stats) {
 			const isTypingComparison = gallery.classList.contains('typing-comparison')
 
 			const typeClass = isTypingComparison ? 'typing-comparison' : ''
 			const markup = `
 				<div class="breakout__comparison ${typeClass}">
-					<div class="breakout__comparison-item item-human">
-						<div class="breakout__comparison-item__visual"></div>
-						<div class="breakout__comparison-item__stats"></div>
-					</div>
-					<div class="breakout__comparison-item item-bot">
-						<div class="breakout__comparison-item__visual"></div>
-						<div class="breakout__comparison-item__stats"></div>
+					<div class="breakout__comparison-wrapper">
+						<div class="breakout__comparison-item item-human">
+							<div class="breakout__comparison-item__visual"></div>
+							<div class="breakout__comparison-item__stats"></div>
+						</div>
+						<div class="breakout__comparison-item item-bot">
+							<div class="breakout__comparison-item__visual"></div>
+							<div class="breakout__comparison-item__stats"></div>
+						</div>
 					</div>
 				</div>
 			`
-			section.insertAdjacentHTML('beforeend', markup)
+			const summary = section.querySelector('.breakout__intro')
+			if (summary) {
+				summary.insertAdjacentHTML('afterend', markup)
+			}
 
 			const humanViz = section.querySelector('.item-human .breakout__comparison-item__visual')
+			const humanStats = section.querySelector('.item-human .breakout__comparison-item__stats')
 			const botViz = section.querySelector('.item-bot .breakout__comparison-item__visual')
+			const botStats = section.querySelector('.item-bot .breakout__comparison-item__stats')
 
 			const images = gallery.querySelectorAll('figure')
 			images.forEach((image, idx) => {
-				// TO DO: insert the info
-				const info = this.getComparisonInfo(image)
+				let compKey, vizEl, statsEl
+				if (idx === 0) {
+					compKey = 'human', vizEl = humanViz, statsEl = humanStats
+				} else {
+					compKey = 'bot', vizEl = botViz, statsEl = botStats
+				}
 
 				if (isTypingComparison) {
 					image.parentElement.removeChild(image)
 				} else {
-					if (idx === 0) {
-						humanViz.insertAdjacentElement('afterbegin', image)
-					} else {
-						botViz.insertAdjacentElement('afterbegin', image)
-					}
+					const img = image.querySelector('img')
+					img.style = ''	// unset the height/width set by the gallery JS
+					vizEl.insertAdjacentElement('afterbegin', image)
 				}
-			})
 
-			// TO DO: insert the info
-			const galleryCaption = gallery.querySelector('.gallery__caption')
+				statsEl.innerHTML = this.generateStatsHTML(stats[compKey])
+			})
 
 			if (isTypingComparison) {
 				TypeComparison.init(humanViz, botViz)
@@ -316,26 +389,59 @@ import ajax from '../../shared/utils/ajax'
 			gallery.parentElement.removeChild(gallery)
 		},
 
-		getComparisonInfo(figure) {
-			const caption = figure.querySelector('figcaption')
-			const parts = caption.innerText.split(' | ')
-			const statText = parts[0]
-			const notes = parts[1]
+		generateStatsHTML(stats) {
+			let markup = ''
 
-			let stats = statText.split(' · ')
-			stats = stats.map(stat => {
-				const parts = stat.split(': ')
-				if (parts && parts.length === 2) {
-					return {
-						key: parts[0],
-						value: parts[1]
-					}
+			stats.forEach(stat => {
+				let iconClass = 'unknown'
+				const words = stat.key.toLowerCase().split(' ')
+				if (words.indexOf('time') > -1) {
+					iconClass = 'time'
+				} else if (words.indexOf('money') > -1 || words.indexOf('cost') > -1) {
+					iconClass = 'money'
 				}
+
+				markup += `
+					<div class="comparison-stat">
+						<i class="comparison-stat__icon icon--${iconClass}"></i>
+						<div class="comparison-stat__stat">
+							<span class="comparison-stat__stat-number">${stat.value}</span>
+							<span class="comparison-stat__stat-label">${stat.key}</span>
+						</div>
+					</div>
+				`
 			})
 
-			caption.parentElement.removeChild(caption)
+			return markup
+		},
 
-			return { stats, notes }
+		groupSummary(section, tools) {
+			const markup = `
+				<div class="breakout__summary">
+					<div class="breakout__summary-annotation"></div>
+					<div class="breakout__summary-tools">
+						<h5>AI Tools Used</h5>
+						<ul></ul>
+					</div>
+				</div>
+			`
+			section.insertAdjacentHTML('beforeend', markup)
+
+			const annotationEl = section.querySelector('.breakout__summary-annotation')
+			const toolsEl = section.querySelector('.breakout__summary-tools ul')
+
+			const annotationGrafs = section.querySelectorAll('.breakout__comparison ~ p')
+			annotationGrafs.forEach(p => annotationEl.insertAdjacentElement('beforeend', p))
+
+			tools.forEach(tool => {
+				const toolSlug = tool.toLowerCase().split(' ').join('-')
+				toolsEl.innerHTML += `
+					<li>
+						<i class="icon--${toolSlug}"></i>
+						${tool}
+					</li>
+				`
+			})
 		},
 
 		isChapterBreak(el) {
