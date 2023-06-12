@@ -1,0 +1,18 @@
+@import '../../symlinked-styles/production/variables';
+
+.donate-mod {
+	background: var(--accent);
+	padding: 20px 15px;
+	border-radius: 10px;
+
+	h4,
+	p {
+		margin-bottom: 20px;
+	}
+
+	p {
+		font-family: $moderat;
+		font-size: 1.6rem;
+		line-height: 1.2;
+	}
+}
