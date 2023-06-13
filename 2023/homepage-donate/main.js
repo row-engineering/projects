@@ -5,11 +5,12 @@
 			if (mainCC) {
 				const stub = mainCC.querySelector('.cc-story:nth-child(2)')
 				if (stub) {
+					stub.classList.add('donate-mod__container')
 					stub.innerHTML = `
 						<a class="cc-story__link" href="/donate/">
 							<div class="donate-mod">
-								<h4>Take a moment to contribute to real impact</h4>
-								<p>Help us help you change the world. Rest of World relies on donations to power our work. Give today and let's change the world together.</p>
+								<h2>Take a moment to contribute to <strong>real impact</strong></h2>
+								<p>Help us help you change the world. <em>Rest of World</em> relies on donations to power our work.</p>
 								<button class="button button--subtle">Donate today</button>
 							</div>
 						</a>
