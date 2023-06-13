@@ -9,7 +9,7 @@
 					stub.innerHTML = `
 						<a class="cc-story__link" href="/donate/">
 							<div class="donate-mod">
-								<h2>Take a moment to contribute to <strong>real impact</strong></h2>
+								<h2 class="cc-story__hed">Take a moment to contribute to <strong>real impact</strong></h2>
 								<p>Help us help you change the world. <em>Rest of World</em> relies on donations to power our work.</p>
 								<button class="button button--subtle">Donate today</button>
 							</div>

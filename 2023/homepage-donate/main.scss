@@ -22,12 +22,26 @@
 
 	p {
 		font-family: $moderat;
-		font-size: 1.9rem;
+		font-size: 1.8rem;
 		line-height: 1.2;
 		margin-bottom: 30px;
 	}
 
 	button {
     width: auto;
+	}
+
+	@media (min-width: $tablet) and (max-width: 991px) {
+		padding: 25px 20px;
+
+		h2 {
+			font-size: 2rem;
+    	margin-bottom: 10px;
+		}
+	
+		p {
+			font-size: 1.6rem;
+    	margin-bottom: 20px;
+		}
 	}
 }
