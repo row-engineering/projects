@@ -1,18 +1,33 @@
 @import '../../symlinked-styles/production/variables';
 
 .donate-mod {
+	padding: 35px 25px;
 	background: var(--accent);
-	padding: 20px 15px;
-	border-radius: 10px;
+	border: 1px solid var(--black);
+	border-radius: 12px;
+	box-shadow: 8px 8px 0px 0px var(--bright);
 
-	h4,
-	p {
-		margin-bottom: 20px;
+	&__container {
+		padding-bottom: 30px;
+		border-bottom: 1px solid var(--pumice);
+	}
+
+	h2 {
+		margin-bottom: 15px;
+
+		strong {
+			color: var(--bright);
+		}
 	}
 
 	p {
 		font-family: $moderat;
-		font-size: 1.6rem;
+		font-size: 1.9rem;
 		line-height: 1.2;
+		margin-bottom: 30px;
+	}
+
+	button {
+    width: auto;
 	}
 }
