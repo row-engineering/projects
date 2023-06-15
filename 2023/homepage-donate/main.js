@@ -16,7 +16,7 @@
 									</svg>
 								</div>
 								<h2 class="cc-story__hed">Take a moment to contribute to <strong>real impact</strong></h2>
-								<button class="button button--donate">Donate</button>
+								<button class="button button--donate">Donate now</button>
 							</div>
 						</a>
 					`
