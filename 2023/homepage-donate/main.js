@@ -7,7 +7,7 @@
 				if (stub) {
 					stub.classList.add('donate-mod__container')
 					stub.innerHTML = `
-						<a class="cc-story__link" href="/donate/">
+						<a class="cc-story__link" href="/go/donate/400/">
 							<div class="donate-mod">
 								<div class="donate-mod__bg">
 									<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2542.33 1890.73" preserveAspectRatio="xMinYMin slice">
