@@ -49,6 +49,24 @@
 		&.button--donate {
 			font-size: 1.6rem;
 			min-width: 180px;
+
+			&:hover {
+				color: var(--bright);
+				background-color: var(--white);
+				border: $default-border;
+			}
+		}
+	}
+
+	&__container:hover {
+		a {
+			color: var(--black);
+		}
+
+		button.button--donate {
+			color: var(--bright);
+			background-color: var(--white);
+			border: $default-border;
 		}
 	}
 
