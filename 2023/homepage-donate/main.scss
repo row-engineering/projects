@@ -1,34 +1,55 @@
 @import '../../symlinked-styles/production/variables';
 
 .donate-mod {
+	position: relative;
 	padding: 35px 25px;
 	background: var(--accent);
 	border: 1px solid var(--black);
 	border-radius: 12px;
-	box-shadow: 8px 8px 0px 0px var(--bright);
+	box-shadow: 8px 8px 0px 0px var(--brights);
+	overflow: hidden;
 
 	&__container {
 		padding-bottom: 30px;
 		border-bottom: 1px solid var(--pumice);
 	}
 
-	h2 {
-		margin-bottom: 15px;
+	&__bg {
+		svg {
+			position: absolute;
+			width: 120%;
+			height: 120%;
+			top: -10%;
+			left: -10%;
+			fill: var(--bright);
+		}
 
-		strong {
-			color: var(--bright);
+		&::after {
+			content: '';
+			position: absolute;
+			width: 100%;
+			height: 100%;
+			top: 0;
+			left: 0;
+			background: radial-gradient(ellipse, $transparent-white 32%, var(--body) 95%);
+		}
+
+		~ * {
+			position: relative;
 		}
 	}
 
-	p {
-		font-family: $moderat;
-		font-size: 1.8rem;
-		line-height: 1.2;
-		margin-bottom: 30px;
+	h2 {
+		margin-bottom: 15px;
 	}
 
 	button {
     width: auto;
+
+		&.button--donate {
+			font-size: 1.6rem;
+			min-width: 180px;
+		}
 	}
 
 	@media (min-width: $tablet) and (max-width: 991px) {
@@ -37,11 +58,6 @@
 		h2 {
 			font-size: 2rem;
     	margin-bottom: 10px;
-		}
-	
-		p {
-			font-size: 1.6rem;
-    	margin-bottom: 20px;
 		}
 	}
 }
