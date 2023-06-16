@@ -20,14 +20,16 @@ import ajax from '../../shared/utils/ajax'
 					container: humanCont,
 					blockIdx: 0,
 					chunkIdx: 0,
-					complete: false
+					complete: false,
+					typo: false
 				},
 				bot: {
 					textBlocks: this.prepText('bot', botTxt),
 					container: botCont,
 					blockIdx: 0,
 					chunkIdx: 0,
-					complete: false
+					complete: false,
+					typo: false
 				},
 			}
 
@@ -142,7 +144,7 @@ import ajax from '../../shared/utils/ajax'
 		},
 
 		typeChunk(config, interval) {
-			let { textBlocks, container, blockIdx, chunkIdx, totalBlocks, complete } = config
+			let { textBlocks, container, blockIdx, chunkIdx, totalBlocks, complete, typo } = config
 			const isHuman = textBlocks[blockIdx].isHuman
 
 			const pause = Math.random() < (isHuman ? .3 : .6)
@@ -155,19 +157,23 @@ import ajax from '../../shared/utils/ajax'
 				container.insertAdjacentElement('beforeend', blockEl);
 			}
 
-			const typo = isHuman ? Math.random() < .1 : false
-			let nextChunk = textBlocks[blockIdx].chars[chunkIdx]
 			if (typo) {
-				const alphabet = 'abcdefghijklmnopqrstuvwxyz'
-				nextChunk = alphabet[Math.floor(Math.random() * alphabet.length)]
-				setTimeout(() => { 
-					container.lastElementChild.innerHTML = container.lastElementChild.innerHTML.slice(0, -1)
-				}, Math.ceil(interval * .75))
-			}
+				container.lastElementChild.innerHTML = container.lastElementChild.innerHTML.slice(0, -1)
+				typo = false
+			} else {
 
-			container.lastElementChild.innerHTML += textBlocks[blockIdx].chars[chunkIdx]
-			if (!isHuman) container.lastElementChild.innerHTML += ' '
-			if (!typo) chunkIdx++
+				let nextChunk = textBlocks[blockIdx].chars[chunkIdx]
+
+				typo = isHuman ? Math.random() < .1 : false
+				if (typo) {
+					const alphabet = 'abcdefghijklmnopqrstuvwxyz'
+					nextChunk = alphabet[Math.floor(Math.random() * alphabet.length)]
+				}
+
+				container.lastElementChild.innerHTML += nextChunk
+				if (!isHuman) container.lastElementChild.innerHTML += ' '	
+				if (!typo) chunkIdx++
+			}			
 
 			if (chunkIdx === textBlocks[blockIdx].length) {
 				blockIdx++
@@ -181,7 +187,7 @@ import ajax from '../../shared/utils/ajax'
 				complete = true
 			}
 
-			return { textBlocks, container, blockIdx, chunkIdx, totalBlocks, complete }
+			return { textBlocks, container, blockIdx, chunkIdx, totalBlocks, complete, typo }
 		},
 
 		getGreatestDivisor(x, y) {
@@ -473,10 +479,10 @@ import ajax from '../../shared/utils/ajax'
 			this.watchList.forEach(item => {
 				let callback
 				switch (item.type) {
-					case 'typing': 
+					case 'typing':
 						callback = TypeComparison.init.bind(TypeComparison)
 						break;
-					case 'countup': 
+					case 'countup':
 						callback = this.countupTime
 						break;
 				}
