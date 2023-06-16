@@ -5,7 +5,9 @@ import ajax from '../../shared/utils/ajax'
 	 * TYPING COMPARISON *
 	 *********************/
 	const TypeComparison = {
-		init(humanCont, botCont) {
+		init(container) {
+			const humanCont = container.querySelector('.item-human .breakout__comparison-item__visual')
+			const botCont = container.querySelector('.item-bot .breakout__comparison-item__visual')
       ajax('/wp-content/projects/2023/ai-enterprise/assets/copy.txt', this.insertText.bind(this, humanCont, botCont))
 		},
 
@@ -186,7 +188,10 @@ import ajax from '../../shared/utils/ajax'
 	 *********************/
   const StarshipEnterprise = {
     init() {
+			this.watchList = []
+
 			this.createBreakoutSections()
+			this.setObservers()
 		},
 
 		createBreakoutSections() {
@@ -205,7 +210,7 @@ import ajax from '../../shared/utils/ajax'
 
 			const name = bio.querySelector('strong')
 			if (name) {
-				container.id = name.innerHTML.toLowerCase().split(' ').join('-')
+				container.id = name.innerText.toLowerCase().split(' ').join('-')
 			}
 
 			let nextEl = bio
@@ -379,20 +384,18 @@ import ajax from '../../shared/utils/ajax'
 					vizEl.insertAdjacentElement('afterbegin', image)
 				}
 
-				statsEl.innerHTML = this.generateStatsHTML(stats[compKey])
+				this.generateStatsHTML(stats[compKey], statsEl)
 			})
 
 			if (isTypingComparison) {
-				TypeComparison.init(humanViz, botViz)
+				this.watchList.push({ type: 'typing', el: section })
 			}
 
 			gallery.parentElement.removeChild(gallery)
 		},
 
-		generateStatsHTML(stats) {
-			let markup = ''
-
-			stats.forEach(stat => {
+		generateStatsHTML(stats, el) {
+			stats.forEach((stat, idx) => {
 				let iconClass = 'unknown'
 				const words = stat.key.toLowerCase().split(' ')
 				if (words.indexOf('time') > -1) {
@@ -401,18 +404,28 @@ import ajax from '../../shared/utils/ajax'
 					iconClass = 'money'
 				}
 
-				markup += `
+				let countupClass = ''
+				const countup = stat.key.toLowerCase().indexOf('time') > -1 && stat.value.indexOf(':') > -1
+				const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+				if (countup && !reducedMotion) {
+					countupClass = `countup-${idx}`
+				}
+
+				el.innerHTML += `
 					<div class="comparison-stat">
 						<i class="comparison-stat__icon icon--${iconClass}"></i>
 						<div class="comparison-stat__stat">
-							<span class="comparison-stat__stat-number">${stat.value}</span>
+							<span class="comparison-stat__stat-number ${countupClass}">${stat.value}</span>
 							<span class="comparison-stat__stat-label">${stat.key}</span>
 						</div>
 					</div>
 				`
-			})
 
-			return markup
+				if (countup) {
+					const countupEl = el.querySelector(`.countup-${idx}`)
+					this.watchList.push({ type: 'countup', el: countupEl })
+				}
+			})
 		},
 
 		groupSummary(section, tools) {
@@ -442,6 +455,72 @@ import ajax from '../../shared/utils/ajax'
 					</li>
 				`
 			})
+		},
+
+		setObservers() {
+			this.watchList.forEach(item => {
+				let callback
+				switch (item.type) {
+					case 'typing': 
+						callback = TypeComparison.init.bind(TypeComparison)
+						break;
+					case 'countup': 
+						callback = this.countupTime
+						break;
+				}
+
+				const observer = new IntersectionObserver(entries => {
+					entries.forEach((entry) => {
+						if (entry.intersectionRatio === 0) {
+							return false
+						} else {
+							const el = entry.target
+							callback(el)
+							observer.unobserve(el)
+						}
+					})
+				}, { threshold: 1, rootMargin: '0px 50%' })
+				observer.observe(item.el)
+			})
+		},
+
+		countupTime(el) {
+			const time = el.innerText
+			el.innerText = '0:00'
+
+			// RANDOM NUMBERS
+			// let i = 0
+			// const countup = setInterval(() => {
+			// 	if (i < 3000) {
+			// 		const h = Math.floor(Math.random() * 24)
+			// 		const m = Math.floor(Math.random() * 60)
+			// 		el.innerText = `${h}:${m < 10 ? '0' + m : m}`
+			// 		i += 100
+			// 	} else {
+			// 		el.innerText = time
+			// 		clearInterval(countup)
+			// 	}
+			// }, 100)
+			// COUNT UP
+			const parts = time.split(':')
+			const hour = parseInt(parts[0])
+			const min = parseInt(parts[1])
+
+			let h = 0, m = 0, i = 0
+			const countup = setInterval(() => {
+				m += 1
+				if (i % 600 === 0 && i !== 0) {
+					h += 1
+					m = 0
+				}
+
+				el.innerText = `${h}:${m < 10 ? '0' + m : m}`
+				i += 10
+
+				if (h === hour & m === min) {
+					clearInterval(countup)
+				}
+			}, 10)
 		},
 
 		isChapterBreak(el) {
