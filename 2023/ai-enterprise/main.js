@@ -116,7 +116,7 @@ import ajax from '../../shared/utils/ajax'
 				}
 
 				if (tapHuman) {
-					const updatedConfig = this.typeChunk(human)
+					const updatedConfig = this.typeChunk(human, commonInterval)
 					if (updatedConfig) {
 						human = updatedConfig
 					} else {
@@ -125,7 +125,7 @@ import ajax from '../../shared/utils/ajax'
 				}
 				// bot generating
 				if (tapBot) {
-					const updatedConfig = this.typeChunk(bot)
+					const updatedConfig = this.typeChunk(bot, commonInterval)
 					if (updatedConfig) {
 						bot = updatedConfig
 					} else {
@@ -141,10 +141,11 @@ import ajax from '../../shared/utils/ajax'
 			}, commonInterval)
 		},
 
-		typeChunk(config) {
+		typeChunk(config, interval) {
 			let { textBlocks, container, blockIdx, chunkIdx, totalBlocks, complete } = config
+			const isHuman = textBlocks[blockIdx].isHuman
 
-			const pause = Math.random() < (textBlocks[blockIdx].isHuman ? .3 : .6)
+			const pause = Math.random() < (isHuman ? .3 : .6)
 			if (pause) {
 				return false
 			}
@@ -154,9 +155,19 @@ import ajax from '../../shared/utils/ajax'
 				container.insertAdjacentElement('beforeend', blockEl);
 			}
 
+			const typo = isHuman ? Math.random() < .1 : false
+			let nextChunk = textBlocks[blockIdx].chars[chunkIdx]
+			if (typo) {
+				const alphabet = 'abcdefghijklmnopqrstuvwxyz'
+				nextChunk = alphabet[Math.floor(Math.random() * alphabet.length)]
+				setTimeout(() => { 
+					container.lastElementChild.innerHTML = container.lastElementChild.innerHTML.slice(0, -1)
+				}, Math.ceil(interval * .75))
+			}
+
 			container.lastElementChild.innerHTML += textBlocks[blockIdx].chars[chunkIdx]
-			if (!textBlocks[blockIdx].isHuman) container.lastElementChild.innerHTML += ' '
-			chunkIdx++
+			if (!isHuman) container.lastElementChild.innerHTML += ' '
+			if (!typo) chunkIdx++
 
 			if (chunkIdx === textBlocks[blockIdx].length) {
 				blockIdx++
@@ -490,38 +501,38 @@ import ajax from '../../shared/utils/ajax'
 			el.innerText = '0:00'
 
 			// RANDOM NUMBERS
-			// let i = 0
-			// const countup = setInterval(() => {
-			// 	if (i < 3000) {
-			// 		const h = Math.floor(Math.random() * 24)
-			// 		const m = Math.floor(Math.random() * 60)
-			// 		el.innerText = `${h}:${m < 10 ? '0' + m : m}`
-			// 		i += 100
-			// 	} else {
-			// 		el.innerText = time
-			// 		clearInterval(countup)
-			// 	}
-			// }, 100)
-			// COUNT UP
-			const parts = time.split(':')
-			const hour = parseInt(parts[0])
-			const min = parseInt(parts[1])
-
-			let h = 0, m = 0, i = 0
+			let i = 0
 			const countup = setInterval(() => {
-				m += 1
-				if (i % 600 === 0 && i !== 0) {
-					h += 1
-					m = 0
-				}
-
-				el.innerText = `${h}:${m < 10 ? '0' + m : m}`
-				i += 10
-
-				if (h === hour & m === min) {
+				if (i < 2000) {
+					const h = Math.floor(Math.random() * 12)
+					const m = Math.floor(Math.random() * 60)
+					el.innerText = `${h}:${m < 10 ? '0' + m : m}`
+					i += 100
+				} else {
+					el.innerText = time
 					clearInterval(countup)
 				}
-			}, 10)
+			}, 50)
+			// COUNT UP
+			// const parts = time.split(':')
+			// const hour = parseInt(parts[0])
+			// const min = parseInt(parts[1])
+
+			// let h = 0, m = 0, i = 0
+			// const countup = setInterval(() => {
+			// 	m += 1
+			// 	if (i % 600 === 0 && i !== 0) {
+			// 		h += 1
+			// 		m = 0
+			// 	}
+
+			// 	el.innerText = `${h}:${m < 10 ? '0' + m : m}`
+			// 	i += 10
+
+			// 	if (h === hour & m === min) {
+			// 		clearInterval(countup)
+			// 	}
+			// }, 10)
 		},
 
 		isChapterBreak(el) {
