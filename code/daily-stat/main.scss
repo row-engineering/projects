@@ -1,7 +1,8 @@
 @import '../../symlinked-styles/production/variables';
 
 .sotd {
-  padding-bottom: 20px;
+  padding: 20px 0;
+	border-top: 2px solid var(--black, black);
 
   &-header {
     font-family: $moderat;
@@ -148,7 +149,7 @@
   }
 
   @media (min-width: $tablet) {
-    padding-bottom: 40px;
+    padding: 40px 0;
 
     &-content { display: flex; }
 
@@ -191,6 +192,8 @@
   }
 
   @media (min-width: $desktop) {
+		border-top-width: 1px;
+
     &-header {
       font-size: 3.4rem;
       margin-bottom: 20px;
@@ -272,7 +275,7 @@
         width: calc(50% - 12.5px);
         flex-basis: calc(50% - 12.5px);
       }
-      
+
       &__desc {
         margin-right: 25px;
       }
