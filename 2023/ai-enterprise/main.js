@@ -362,10 +362,11 @@ import ajax from '../../shared/utils/ajax'
 				summary.insertAdjacentHTML('afterend', markup)
 			}
 
-			const humanViz = section.querySelector('.item-human .breakout__comparison-item__visual')
-			const humanStats = section.querySelector('.item-human .breakout__comparison-item__stats')
-			const botViz = section.querySelector('.item-bot .breakout__comparison-item__visual')
-			const botStats = section.querySelector('.item-bot .breakout__comparison-item__stats')
+			const comparisonEl = section.querySelector('.breakout__comparison-wrapper')
+			const humanViz = comparisonEl.querySelector('.item-human .breakout__comparison-item__visual')
+			const humanStats = comparisonEl.querySelector('.item-human .breakout__comparison-item__stats')
+			const botViz = comparisonEl.querySelector('.item-bot .breakout__comparison-item__visual')
+			const botStats = comparisonEl.querySelector('.item-bot .breakout__comparison-item__stats')
 
 			const images = gallery.querySelectorAll('figure')
 			images.forEach((image, idx) => {
@@ -388,7 +389,7 @@ import ajax from '../../shared/utils/ajax'
 			})
 
 			if (isTypingComparison) {
-				this.watchList.push({ type: 'typing', el: section })
+				this.watchList.push({ type: 'typing', el: comparisonEl })
 			}
 
 			gallery.parentElement.removeChild(gallery)
