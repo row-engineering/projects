@@ -9,6 +9,22 @@ import shuffle from '../../shared/utils/shuffle'
 
     /* INITIAL SETUP */
 
+    config() {
+			this.defaultPlaylist = '2022'
+
+			let count = 0
+			const interval = setInterval(() => {
+				count++
+				if (window.playlist || count > 10) {
+					if (!window.playlist) {
+						window.playlist = this.defaultPlaylist
+					}
+					this.init()
+					clearInterval(interval)
+				}
+			}, 100)
+		},
+
     init() {
       window.onYouTubeIframeAPIReady = this.onYouTubeIframeAPIReady
       window.Playlist = this
@@ -18,7 +34,7 @@ import shuffle from '../../shared/utils/shuffle'
         desc: '',
         credits: ''
       }
-      this.playlist = window.config && config.playlist ? config.playlist : 'favoritesof2022'
+      this.playlist = window.playlist
       this.path = '/wp-content/projects/pages/player/'
       this.selectedMedia = 'gif'
       this.tracklistHidden = false
@@ -79,7 +95,11 @@ import shuffle from '../../shared/utils/shuffle'
         this.saveSelectors()
         this.setBackground(false)
         this.loadYouTube()
-      })
+      }, e => {
+				console.log(e)
+				this.playlist = this.defaultPlaylist
+				this.loadPlaylist()
+			})
     },
 
     loadYouTube() {
@@ -561,5 +581,5 @@ import shuffle from '../../shared/utils/shuffle'
     }
   }
 
-  Playlist.init()
+  Playlist.config()
 }())
