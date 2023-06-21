@@ -157,23 +157,23 @@ import ajax from '../../shared/utils/ajax'
 				container.insertAdjacentElement('beforeend', blockEl);
 			}
 
-			if (typo) {
-				container.lastElementChild.innerHTML = container.lastElementChild.innerHTML.slice(0, -1)
-				typo = false
-			} else {
+			// if (typo) {
+			// 	container.lastElementChild.innerHTML = container.lastElementChild.innerHTML.slice(0, -1)
+			// 	typo = false
+			// } else {
 
 				let nextChunk = textBlocks[blockIdx].chars[chunkIdx]
 
-				typo = isHuman ? Math.random() < .1 : false
-				if (typo) {
-					const alphabet = 'abcdefghijklmnopqrstuvwxyz'
-					nextChunk = alphabet[Math.floor(Math.random() * alphabet.length)]
-				}
+				// typo = isHuman ? Math.random() < .1 : false
+				// if (typo) {
+				// 	const alphabet = 'abcdefghijklmnopqrstuvwxyz'
+				// 	nextChunk = alphabet[Math.floor(Math.random() * alphabet.length)]
+				// }
 
 				container.lastElementChild.innerHTML += nextChunk
-				if (!isHuman) container.lastElementChild.innerHTML += ' '	
+				if (!isHuman) container.lastElementChild.innerHTML += ' '
 				if (!typo) chunkIdx++
-			}			
+			// }
 
 			if (chunkIdx === textBlocks[blockIdx].length) {
 				blockIdx++
