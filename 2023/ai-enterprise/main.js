@@ -212,25 +212,23 @@ import ajax from '../../shared/utils/ajax'
 		},
 
 		createBreakoutSections() {
-			const bios = document.querySelectorAll('.post-content > h4')
+			const bios = document.querySelectorAll('.post-content > h2')
 			bios.forEach(bio => {
 				const container = this.groupIntoContainer(bio)
 				this.structureBreakoutMarkup(container)
 			})
 		},
 
-		groupIntoContainer(bio) {
+		groupIntoContainer(name) {
 			// create the breakout container
 			const container = document.createElement('div')
 			container.classList.add('breakout')
-			bio.insertAdjacentElement('beforebegin', container)
+			name.insertAdjacentElement('beforebegin', container)
+			
+			container.id = name.id
+			name.removeAttribute('id')
 
-			const name = bio.querySelector('strong')
-			if (name) {
-				container.id = name.innerText.toLowerCase().split(' ').join('-')
-			}
-
-			let nextEl = bio
+			let nextEl = name
 			while (nextEl && !this.isChapterBreak(nextEl)) {
 				// move next element into container
 				const next = nextEl.nextElementSibling
@@ -324,12 +322,31 @@ import ajax from '../../shared/utils/ajax'
 			container.classList.add('breakout__intro')
 			section.insertAdjacentElement('afterbegin', container)
 
-			const bio = section.querySelector('h4')
-			bio.className = 'breakout__intro-bio'
+			const bio = this.groupBio(section)
 			container.insertAdjacentElement('beforeend', bio)
 
 			const writeup = this.groupWriteup(section)
 			container.insertAdjacentElement('beforeend', writeup)
+		},
+
+		groupBio(section) {
+			const container = document.createElement('div')
+			container.classList.add('breakout__intro-bio')
+
+			const name = section.querySelector('h2')
+			container.insertAdjacentElement('beforeend', name)
+
+			const bio = section.querySelector('h4')
+			if (bio) {
+				container.insertAdjacentElement('beforeend', bio)
+			}
+			
+			const image = section.querySelector('.breakout__intro + .image')
+			if (image) {
+				container.insertAdjacentElement('beforeend', image)
+			}
+
+			return container
 		},
 
 		groupWriteup(section) {
@@ -431,11 +448,8 @@ import ajax from '../../shared/utils/ajax'
 
 				el.innerHTML += `
 					<div class="comparison-stat">
-						<i class="comparison-stat__icon icon--${iconClass}"></i>
-						<div class="comparison-stat__stat">
-							<span class="comparison-stat__stat-number ${countupClass}">${stat.value}</span>
-							<span class="comparison-stat__stat-label">${stat.key}</span>
-						</div>
+						<span class="comparison-stat__number ${countupClass}">${stat.value}</span>
+						<span class="comparison-stat__label ${iconClass}">${stat.key}</span>
 					</div>
 				`
 
@@ -449,20 +463,17 @@ import ajax from '../../shared/utils/ajax'
 		groupSummary(section, tools) {
 			const markup = `
 				<div class="breakout__summary">
-					<div class="breakout__summary-annotation"></div>
 					<div class="breakout__summary-tools">
 						<h5>AI Tools Used</h5>
 						<ul></ul>
 					</div>
+					<div class="breakout__summary-annotation"></div>
 				</div>
 			`
 			section.insertAdjacentHTML('beforeend', markup)
 
-			const annotationEl = section.querySelector('.breakout__summary-annotation')
 			const toolsEl = section.querySelector('.breakout__summary-tools ul')
-
-			const annotationGrafs = section.querySelectorAll('.breakout__comparison ~ p')
-			annotationGrafs.forEach(p => annotationEl.insertAdjacentElement('beforeend', p))
+			const annotationEl = section.querySelector('.breakout__summary-annotation')
 
 			tools.forEach(tool => {
 				const toolSlug = tool.toLowerCase().split(' ').join('-')
@@ -473,6 +484,9 @@ import ajax from '../../shared/utils/ajax'
 					</li>
 				`
 			})
+
+			const annotationGrafs = section.querySelectorAll('.breakout__comparison ~ p')
+			annotationGrafs.forEach(p => annotationEl.insertAdjacentElement('beforeend', p))
 		},
 
 		setObservers() {
