@@ -26,7 +26,7 @@ $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
 
 			h4 {
 				font-family: $monospace;
-				font-size: 1.8rem;
+				font-size: 1.6rem;
 				line-height: 1.2;
 				font-weight: normal;
 				margin-bottom: 40px;
@@ -39,7 +39,7 @@ $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
 
 				&.has-text-align-right {
 					font-family: $monospace;
-					font-size: 1.8rem;
+					font-size: 1.6rem;
 
 					em {
 						font-style: normal;
@@ -52,7 +52,7 @@ $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
 	&__comparison {
 		margin: 0 auto;
 		padding: 45px 0;
-    border-top: 4px solid var(--white, white);
+    border-top: 3px solid var(--white, white);
     border-bottom: 1px solid var(--white, white);
 
 		// &-wrapper {
@@ -64,7 +64,7 @@ $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
 			&::before {
 				display: inline-block;
 				position: relative;
-				font-size: 3rem;
+				font-size: 2rem;
 				font-weight: bold;
 				background: var(--bright);
 				padding: 0 10px;
@@ -111,14 +111,14 @@ $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
 					}
 
 					&__number {
-						font-size: 3.2rem;
+						font-size: 3rem;
 						line-height: 1.2;
 						font-weight: bold;
 					}
 
 					&__label {
 						font-family: $monospace;
-						text-transform: capitalize;
+						text-transform: uppercase;
 						font-size: 1.4rem;
 						line-height: 2.2rem;
 
@@ -246,6 +246,8 @@ $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
 	}
 
 	@media (min-width: $tablet) {
+		padding-top: 100px;
+
 		&__intro,
 		&__summary {
 			display: grid;
@@ -279,22 +281,8 @@ $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
 			}
 		}
 
-		&__comparison-item {
-			&:first-child {
-				margin-bottom: 0;
-			}
-
-			&__stats {
-				.comparison-stat {
-					&__number {
-						font-size: 4.2rem;
-					}
-
-					&__label {
-						font-size: 1.8rem;
-					}
-				}
-			}
+		&__comparison-item:first-child {
+			margin-bottom: 0;
 		}
 
 		&__summary {
