@@ -33,19 +33,8 @@ $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
 			}
 		}
 
-		&-writeup {
-			p {
-				font-family: $moderat;
-
-				&.has-text-align-right {
-					font-family: $monospace;
-					font-size: 1.6rem;
-
-					em {
-						font-style: normal;
-					}
-				}
-			}
+		&-writeup p {
+			font-family: $moderat;
 		}
 	}
 
@@ -117,6 +106,8 @@ $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
 					}
 
 					&__label {
+						display: flex;
+						align-items: center;
 						font-family: $monospace;
 						text-transform: uppercase;
 						font-size: 1.4rem;
@@ -128,7 +119,6 @@ $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
 							height: 2.6rem;
 							width: 2.6rem;
 							margin-right: 5px;
-							transform: translateY(7px);
 							background-size: contain;
 							background-repeat: no-repeat;
 						}
@@ -149,8 +139,7 @@ $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
 			.breakout__comparison-item__visual {
 				background: white;
 				color: black;
-				height: $fullscreen-height;
-				max-height: calc(100vh - 200px);
+				height: calc(var(--vh, 1vh) * 50 - 150px);
 				padding: 60px 40px;
 				border: $default-border;
 				overflow: scroll;
@@ -277,6 +266,10 @@ $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
 				.breakout__comparison-wrapper {
 					display: grid;
     			grid-template-columns: 1fr 1fr;
+
+					.breakout__comparison-item__visual {
+						height: $fullscreen-height;
+					}
 				}
 			}
 		}
