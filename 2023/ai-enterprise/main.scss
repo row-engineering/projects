@@ -44,10 +44,10 @@ $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
     border-top: 3px solid var(--white, white);
     border-bottom: 1px solid var(--white, white);
 
-		// &-wrapper {
-		// 	max-width: 1000px;
-		// 	margin: 0 auto;
-		// }
+		&-wrapper {
+			max-width: 1000px;
+			margin: 0 auto;
+		}
 
 		&-item {
 			&::before {
@@ -259,6 +259,7 @@ $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
 				img {
     			width: auto;
 					height: $fullscreen-height;
+					max-height: calc(60vw - 50px);
 				}
 			}
 
@@ -266,10 +267,11 @@ $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
 				.breakout__comparison-wrapper {
 					display: grid;
     			grid-template-columns: 1fr 1fr;
+				}
 
-					.breakout__comparison-item__visual {
-						height: $fullscreen-height;
-					}
+				.breakout__comparison-item__visual {
+					height: $fullscreen-height;
+					max-height: calc(60vw - 50px);
 				}
 			}
 		}
@@ -295,6 +297,19 @@ $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
 					font-size: 1.8rem;
 				}
 			}
+		}
+	}
+
+	@media (min-width: $tablet) and (max-width: 991px) {
+		&__intro-writeup p {
+			font-size: 1.9rem;
+		}
+	}
+
+	@media (min-width: $maxwidth) {
+		&__comparison-item img,
+		&__comparison.typing-comparison .breakout__comparison-item__visual {
+			max-height: 815px;
 		}
 	}
 }
