@@ -33,11 +33,13 @@ body.dark-mode:not(.shadow-ban) {
       display: none;
     }
 
-    &-navigation__cta .button {
-      color: black;
+    &-navigation__cta  {
+      .campaign {
+        color: black;
 
-      &:hover {
-        color: var(--body);
+        &:hover {
+          color: var(--mast-color);
+        }
       }
     }
   }
