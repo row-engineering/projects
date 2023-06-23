@@ -1,0 +1,143 @@
+{
+	"title": "Internet Cafes",
+	"link": "https:\/\/restofworld.org",
+	"description": "Reporting Global Tech Stories",
+	"items": [
+		{
+			"id": 42173,
+			"title": "The steadily slipping reputation of Santa Ifigênia, once São Paulo's top tech bazaar",
+			"link": "/2022/tech-markets-sao-paulo-brazil/",
+			"metadata": {
+				"keywords": "",
+				"sections": "Global",
+				"country": {
+					"label": "Brazil",
+					"slug": "brazil"
+				},
+				"region": {
+					"label": "Latin America",
+					"slug": "latin-america"
+				}
+			}
+		},
+		{
+			"id": 42177,
+			"title": "Games, high-end audio equipment, maid cafés: Inside Akihabara, Tokyo's geek paradise",
+			"link": "/2022/tech-markets-tokyo-japan/",
+			"metadata": {
+				"keywords": "",
+				"sections": "Global",
+				"country": {
+					"label": "Japan",
+					"slug": "japan"
+				},
+				"region": {
+					"label": "Asia",
+					"slug": "asia"
+				}
+			}
+		},
+		{
+			"id": 42187,
+			"title": "Taiwan's hottest devices are in one of its oldest malls",
+			"link": "/2022/tech-markets-taipei-taiwan/",
+			"metadata": {
+				"keywords": "",
+				"sections": "Global",
+				"country": {
+					"label": "Taiwan",
+					"slug": "taiwan"
+				},
+				"region": {
+					"label": "Asia",
+					"slug": "asia"
+				}
+			}
+		},
+		{
+			"id": 42181,
+			"title": "Bengaluru's tech market has one foot in the radio age, another in the drone era",
+			"link": "/2022/tech-markets-bengaluru-india/",
+			"metadata": {
+				"keywords": "",
+				"sections": "Global",
+				"country": {
+					"label": "India",
+					"slug": "india"
+				},
+				"region": {
+					"label": "South Asia",
+					"slug": "south-asia"
+				}
+			}
+		},
+		{
+			"id": 42167,
+			"title": "Boozing your way through Mexico City's electronics flea market",
+			"link": "/2022/tech-markets-mexico-city-mexico/",
+			"metadata": {
+				"keywords": "",
+				"sections": "Global",
+				"country": {
+					"label": "Mexico",
+					"slug": "mexico"
+				},
+				"region": {
+					"label": "Latin America",
+					"slug": "latin-america"
+				}
+			}
+		},
+		{
+			"id": 42184,
+			"title": "Inside Lagos's bustling Computer Village",
+			"link": "/2022/tech-markets-lagos-nigeria/",
+			"metadata": {
+				"keywords": "",
+				"sections": "Global",
+				"country": {
+					"label": "Nigeria",
+					"slug": "nigeria"
+				},
+				"region": {
+					"label": "Africa",
+					"slug": "africa"
+				}
+			}
+		},
+		{
+			"id": 42170,
+			"title": "Jakarta's once-booming electronics market is a ghost town",
+			"link": "/2022/tech-markets-jakarta-indonesia/",
+			"metadata": {
+				"keywords": "",
+				"sections": "Global",
+				"country": {
+					"label": "Indonesia",
+					"slug": "indonesia"
+				},
+				"region": {
+					"label": "Asia",
+					"slug": "asia"
+				}
+			}
+		},
+		{
+			"id": 42164,
+			"title": "Enter the maze of Hong Kong's tech wonderland",
+			"link": "/2022/tech-markets-hong-kong/",
+			"metadata": {
+				"keywords": "",
+				"sections": "Global",
+				"country": {
+					"label": "Hong Kong",
+					"slug": "hong-kong"
+				},
+				"region": {
+					"label": "China",
+					"slug": "china"
+				}
+			}
+		}
+	]
+}
