@@ -24,7 +24,7 @@ const InternetCafes = {
 		let feedPath = '/feed/series/internet-cafes/json'
 		const env = window._row.env
 		if (env) {
-			feedPath = '/wp-content/projects/2022/internet-cafes/articles.' + env + '.json'
+			feedPath = '/wp-content/projects/2023/internet-cafes/articles.' + env + '.json'
 		}
 		ajax(feedPath, this.getArticles.bind(this), () => { console.log('Unable to load other articles in series') } )
 	},
@@ -79,7 +79,7 @@ const InternetCafes = {
 		const headerMediaContainer = document.querySelector('.post-header__image .image__wrapper')
 		if (headerMediaContainer) {
 			const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
-			const path = `${base}/wp-content/projects/2022/internet-cafes--landing/assets`
+			const path = `${base}/wp-content/projects/2023/internet-cafes--landing/assets`
 
 			let imagesHTML = ''
 			cafes.forEach(m => {
