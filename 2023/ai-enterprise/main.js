@@ -72,8 +72,8 @@ import ajax from '../../shared/utils/ajax'
 							break;
 					}
 					block = block.replace(typeIndicator[0], '')
-					block = block.trim()
 				}
+				block = block.trim()
 
 				const isHuman = pacing === 'human' || tag === 'h5'
 				const chars = isHuman ? block.split('') : block.split(' ')
@@ -200,6 +200,73 @@ import ajax from '../../shared/utils/ajax'
 		}
 	}
 
+	/********************
+	 * EMAIL COMPARISON *
+	 ********************/
+  const EmailComparison = {
+		init(container) {
+			const humanCont = container.querySelector('.item-human .breakout__comparison-item__visual')
+			const botCont = container.querySelector('.item-bot .breakout__comparison-item__visual')
+      ajax('/wp-content/projects/2023/ai-enterprise/assets/email.txt', this.insertText.bind(this, humanCont, botCont))
+		},
+
+		insertText(humanCont, botCont, response) {
+			let [humanTxt, botTxt] = this.parseTxtFile(response)
+			humanTxt = this.prepText(humanTxt)
+			botTxt = this.prepText(botTxt)
+
+			this.printText(humanTxt, humanCont)
+			this.printText(botTxt, botCont)
+		},
+
+		parseTxtFile(content) {
+			let humanTxt = content.match(/---HUMAN---((.|\s)+?)---AI---/)
+			let botTxt = content.match(/---AI---((.|\s)+)/)
+
+			if (humanTxt) humanTxt = humanTxt[1]
+			if (botTxt) botTxt = botTxt[1]
+
+			return [humanTxt, botTxt]
+		},
+
+		prepText(txt) {
+			const blocks = txt.trim().split('\n').filter(i => i.trim().length)
+
+			return blocks.map(block => {
+				let tag = 'p', text = ''
+
+				const typeIndicator = block.match(/::([\w]+)::/)
+				if (typeIndicator) {
+					switch (typeIndicator[1]) {
+						case 'subject':
+							tag = 'h3'
+							break;
+					}
+					block = block.replace(typeIndicator[0], '')
+				}
+				text = block.trim()
+				text = text.replaceAll('<<','<strong>')
+				text = text.replaceAll('>>','</strong>')
+
+				return {
+					tag,
+					text
+				}
+			})
+		},
+
+		printText(blocks, container) {
+			blocks.forEach(block => {
+				const blockMarkup = `
+					<${block.tag}>
+						${block.text}
+					</${block.tag}>
+				`
+				container.insertAdjacentHTML('beforeend', blockMarkup)
+			})
+		}
+	}
+
 	/*********************
 	 * BREAKOUT SECTIONS *
 	 *********************/
@@ -224,7 +291,7 @@ import ajax from '../../shared/utils/ajax'
 			const container = document.createElement('div')
 			container.classList.add('breakout')
 			name.insertAdjacentElement('beforebegin', container)
-			
+
 			container.id = name.id
 			name.removeAttribute('id')
 
@@ -340,7 +407,7 @@ import ajax from '../../shared/utils/ajax'
 			if (bio) {
 				container.insertAdjacentElement('beforeend', bio)
 			}
-			
+
 			const image = section.querySelector('.breakout__intro + .image')
 			if (image) {
 				container.insertAdjacentElement('beforeend', image)
@@ -374,9 +441,16 @@ import ajax from '../../shared/utils/ajax'
 		},
 
 		groupComparison(section, gallery, stats) {
-			const isTypingComparison = gallery.classList.contains('typing-comparison')
+			let typeClass = '', isTypingComparison = false, isEmailComparison = false
+			
+			if (gallery.classList.contains('typing-comparison')) {
+				typeClass = 'typing-comparison'
+				isTypingComparison = true
+			} else if (gallery.classList.contains('email-comparison')) {
+				typeClass = 'email-comparison'
+				isEmailComparison = true
+			}
 
-			const typeClass = isTypingComparison ? 'typing-comparison' : ''
 			const markup = `
 				<div class="breakout__comparison ${typeClass}">
 					<div class="breakout__comparison-wrapper">
@@ -411,7 +485,7 @@ import ajax from '../../shared/utils/ajax'
 					compKey = 'bot', vizEl = botViz, statsEl = botStats
 				}
 
-				if (isTypingComparison) {
+				if (isTypingComparison || isEmailComparison) {
 					image.parentElement.removeChild(image)
 				} else {
 					const img = image.querySelector('img')
@@ -424,6 +498,8 @@ import ajax from '../../shared/utils/ajax'
 
 			if (isTypingComparison) {
 				this.watchList.push({ type: 'typing', el: comparisonEl })
+			} else if (isEmailComparison) {
+				EmailComparison.init(comparisonEl)
 			}
 
 			gallery.parentElement.removeChild(gallery)

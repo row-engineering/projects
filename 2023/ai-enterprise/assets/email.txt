@@ -1,0 +1,61 @@
+---HUMAN---
+
+::subject:: Subject: [Feedback Requested] [Company X Dinner Series] Join us at the Big Apple!
+
+Dear {first_name},
+
+I hope you’ve had a great weekend! My name is Jess, John Doe’s assistant.
+
+I’m reaching out on behalf of John as we organize a small, intimate, salon style dinner for 8-10 guests.
+
+Company X Dinner Series has allowed founders/investors to network and get to know more people inside and outside of their industry. We curate a specific theme for each dinner which lets our guests engage in a free flow discussion about general topics.
+
+This year, we’ve held dinners in 5 cities (San Francisco, Boston, Nashville, Miami, and Atlanta). And now we are heading to New York! This is the last leg of 2023 Company X Dinner Series so we would really love for you to join us.
+
+We would like to gauge your interest and availability. Details are as follows:
+
+Tentative Dates: November 15/16, 2023
+Time: 7:00PM
+Location: TBA
+Theme: TBA
+
+John believes that you’d be a phenomenal addition to the group.
+
+Please reply with “I’m in!” if the idea interests you and the timeline fits your availability. We will wait for your response until EOW as we are anticipating a high level of interest and spots will be filled quickly.
+
+Let me know if you have any questions.
+
+Thank you,
+Jess
+
+
+---AI---
+
+::subject:: Subject: [Feedback Requested] [Company X Dinner Series] Join us at the Big Apple!
+
+Dear {first_name},
+
+I hope you’ve had a great weekend! My name is Jess, John Doe’s assistant.
+
+I’m reaching out on behalf of John as we organize a small, intimate, salon style dinner for 8-10 guests.
+
+<<The >>Company X Dinner Series <<provides a valuable opportunity for>> founders <<and>> investors to network <<and connect with individuals from various industries. Each dinner is thoughtfully curated around a >>specific theme, which <<allows>> our guests <<to>> engage in a free flow discussion <<on diverse>> topics.
+
+This year, we <<have successfully hosted>> dinners in <<five>> cities<<:>> San Francisco, Boston, Nashville, Miami, and Atlanta. Now, we are <<thrilled to announce that >>the <<final>> leg of <<the>> 2023 Company X Dinner Series <<will take place in>> New York<< City>>. We would <<be honored to have you>> join us <<for this special event>>.
+
+We would like to gauge your interest and availability. <<Here are the event details:>>
+
+
+Tentative Dates: November 15/16, 2023
+Time: 7:00 PM
+Location: <<To be announced>>
+Theme: <<To be announced>>
+
+John <<strongly>> believes that you’d be a phenomenal addition to the group.
+
+If <<this>> idea interests you and the <<proposed>> timeline <<aligns with>> your availability, please reply with "I'm in!" <<We kindly request >>your response <<by the end of the week>>, as we <<anticipate>> a high level of interest and <<limited>> spots <<available>>.
+
+<<Please don't hesitate to reach out >>if you have any questions<< or require further information>>.
+
+<<Thanks>>,
+Jess
