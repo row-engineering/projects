@@ -4,16 +4,18 @@ $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
 
 @mixin mono-highlight {
 	font-family: $monospace;
-	color: var(--basalt, $basalt);
+	color: $basalt;
 	background: var(--bright);
 	text-transform: uppercase;
 	padding: 2px 4px 0;
 }
 
 @mixin mono-label {
+	/* stylelint-disable declaration-block-no-duplicate-properties */	// for when this is paired with mono-highlight
 	font-family: $monospace;
 	font-size: 1.4rem;
 	text-transform: uppercase;
+	/* stylelint-enable */
 }
 
 .breakout {
