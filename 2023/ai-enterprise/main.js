@@ -405,6 +405,7 @@ import ajax from '../../shared/utils/ajax'
 
 			const bio = section.querySelector('h4')
 			if (bio) {
+				bio.innerHTML = `<span>${bio.innerText}</span>`
 				container.insertAdjacentElement('beforeend', bio)
 			}
 
@@ -509,17 +510,19 @@ import ajax from '../../shared/utils/ajax'
 			stats.forEach((stat, idx) => {
 				let iconClass = 'unknown'
 				const words = stat.key.toLowerCase().split(' ')
-				if (words.indexOf('time') > -1) {
+				if (words.indexOf('time') > -1 || words.indexOf('days') > -1) {
 					iconClass = 'time'
 				} else if (words.indexOf('money') > -1 || words.indexOf('cost') > -1) {
 					iconClass = 'money'
+				} else if (words.indexOf('words') > -1 || words.indexOf('edits') > -1) {
+					iconClass = 'words'
 				}
 
 				let countupClass = ''
 				const countup = stat.key.toLowerCase().indexOf('time') > -1 && stat.value.indexOf(':') > -1
 				const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 				if (countup && !reducedMotion) {
-					countupClass = `countup-${idx}`
+					countupClass = 'countup'
 				}
 
 				el.innerHTML += `
@@ -530,7 +533,7 @@ import ajax from '../../shared/utils/ajax'
 				`
 
 				if (countup) {
-					const countupEl = el.querySelector(`.countup-${idx}`)
+					const countupEl = el.querySelector('.countup')
 					this.watchList.push({ type: 'countup', el: countupEl })
 				}
 			})
