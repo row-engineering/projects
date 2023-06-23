@@ -525,12 +525,13 @@ import ajax from '../../shared/utils/ajax'
 					countupClass = 'countup'
 				}
 
-				el.innerHTML += `
+				const statMarkup = `
 					<div class="comparison-stat">
 						<span class="comparison-stat__number ${countupClass}">${stat.value}</span>
 						<span class="comparison-stat__label ${iconClass}">${stat.key}</span>
 					</div>
 				`
+				el.insertAdjacentHTML('beforeend', statMarkup)
 
 				if (countup) {
 					const countupEl = el.querySelector('.countup')
