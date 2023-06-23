@@ -1,4 +1,4 @@
-// https://restofworld.org/2022/internet-cafes/
+// https://restofworld.org/2023/internet-cafes/
 
 import cafes from './data'
 import ajax from '../../shared/utils/ajax'
@@ -21,7 +21,7 @@ import social from '../../shared/social'
       let feedPath = '/feed/series/internet-cafes/json'
       const env = window._row.env
       if (env) {
-        feedPath = '/wp-content/projects/2022/internet-cafes/articles.' + env + '.json'
+        feedPath = '/wp-content/projects/2023/internet-cafes/articles.' + env + '.json'
       }
       ajax(feedPath, this.getArticles.bind(this), () => { console.log('Unable to load other articles in series') } )
     },
@@ -333,7 +333,7 @@ import social from '../../shared/social'
 						<div class="internet-cafes__nav-menu">
 							<div class="internet-cafes__toc">
 								<ul>
-									<li class="internet-cafes__toc-item"><a class="cafe" href="/2022/internet-cafes"><strong>Introduction</strong></a></li>
+									<li class="internet-cafes__toc-item"><a class="cafe" href="/2023/internet-cafes"><strong>Introduction</strong></a></li>
 									${this.getNavigation()}
 								</ul>
 							</div>
