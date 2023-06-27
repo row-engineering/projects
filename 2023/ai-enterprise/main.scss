@@ -35,6 +35,16 @@ $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
 		color: var(--white, white);
 	}
 
+	&-lead {
+		font-family: $moderat;
+		font-size: 2.2rem;
+		margin: 100px auto 80px;
+
+		strong {
+			font-weight: normal;
+		}
+	}
+
 	&__intro {
 		padding-bottom: 20px;
 
@@ -274,8 +284,18 @@ $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
 		}
 	}
 
+	@media (min-width: $fullwell) {
+		&-lead {
+			max-width: 700px;
+		}
+	}
+
 	@media (min-width: $tablet) {
 		padding-top: 100px;
+
+		&-lead {
+			font-size: 2.6rem;
+		}
 
 		&__intro,
 		&__summary {

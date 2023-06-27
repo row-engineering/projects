@@ -275,6 +275,7 @@ import ajax from '../../shared/utils/ajax'
 			this.watchList = []
 
 			this.createBreakoutSections()
+			this.styleIntroGraf()
 			this.setObservers()
 		},
 
@@ -570,6 +571,19 @@ import ajax from '../../shared/utils/ajax'
 
 			const annotationGrafs = section.querySelectorAll('.breakout__comparison ~ p')
 			annotationGrafs.forEach(p => annotationEl.insertAdjacentElement('beforeend', p))
+		},
+
+		styleIntroGraf() {
+			const firstSection = document.querySelector('.breakout')
+			if (firstSection) {
+				const prevBlock = firstSection.previousElementSibling
+				if (prevBlock && prevBlock.tagName === 'P') {
+					const bold = prevBlock.querySelector('strong')
+					if (bold && bold.innerText === prevBlock.innerText) {
+						prevBlock.classList.add('breakout-lead')
+					}
+				}
+			}
 		},
 
 		setObservers() {
