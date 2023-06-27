@@ -547,7 +547,7 @@ import ajax from '../../shared/utils/ajax'
 			const markup = `
 				<div class="breakout__summary">
 					<div class="breakout__summary-tools">
-						<h5>AI Tools Used</h5>
+						<h5>AI Tool Used</h5>
 						<ul></ul>
 					</div>
 					<div class="breakout__summary-annotation"></div>
