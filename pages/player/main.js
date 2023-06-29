@@ -444,7 +444,15 @@ import shuffle from '../../shared/utils/shuffle'
         this.trackNumber = trackIndex
 
         const playingStates = [0, 1, 3]
-        forcePlay || playingStates.indexOf(this.playState) > -1 ? this.player.loadVideoById(videoId) : this.player.cueVideoById(videoId)
+
+				if (forcePlay || playingStates.indexOf(this.playState) > -1) {
+					this.player.loadVideoById(videoId)
+					if (forcePlay) {
+						this.managePlayBackState('playing')
+					}
+				} else {
+					this.player.cueVideoById(videoId)
+				}
         this.setBackground()
         this.updateTrackInformation()
         this.setMediaSessionMetadata()
