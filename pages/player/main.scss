@@ -473,10 +473,6 @@ body.hide-tracklist {
       border-radius: 10px 10px 0 0;
       overflow: hidden;
 
-			a {
-				color: white;
-			}
-
       &__wrapper {
         padding: 20px;
       }
@@ -540,6 +536,10 @@ body.hide-tracklist {
     &-credits {
       font-family: $monospace;
       font-size: 1.2rem;
+
+			a {
+				color: var(--bright);
+			}
     }
   }
 }

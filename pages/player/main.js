@@ -10,7 +10,7 @@ import shuffle from '../../shared/utils/shuffle'
     /* INITIAL SETUP */
 
     config() {
-			this.defaultPlaylist = '2022'
+			this.defaultPlaylist = '2023-turn-it-up'
 
 			let count = 0
 			const interval = setInterval(() => {
