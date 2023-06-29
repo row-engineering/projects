@@ -54,6 +54,10 @@ body.dark-mode:not(.shadow-ban) {
     margin-bottom: 0;
   }
 
+	.post-thumbnail {
+		display: none;
+	}
+
   a {
     border-bottom: 0;
   }
@@ -468,6 +472,10 @@ body.hide-tracklist {
       margin-bottom: 40px;
       border-radius: 10px 10px 0 0;
       overflow: hidden;
+
+			a {
+				color: white;
+			}
 
       &__wrapper {
         padding: 20px;
