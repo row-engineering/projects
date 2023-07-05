@@ -115,7 +115,7 @@ $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
     		overflow: hidden;
 
 				.image {
-					max-width: none;
+					max-width: 470px;	// (1000px gallery width - 60px gap) / 2
 				}
 			}
 
@@ -321,12 +321,6 @@ $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
 
 				&__stats .comparison-stat__number {
 					font-size: 3.8rem;
-				}
-
-				img {
-    			width: auto;
-					height: $fullscreen-height;
-					max-height: calc(60vw - 50px);
 				}
 			}
 
