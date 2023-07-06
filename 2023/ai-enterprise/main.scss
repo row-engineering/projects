@@ -285,7 +285,7 @@ $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
 				@include mono-label();
 				display: inline-block;
 				font-size: 1.8rem;
-				
+
 				&:not(:first-child) {
 					margin-top: 1em;
 				}
@@ -389,6 +389,15 @@ $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
 		&__comparison.typing-comparison {
 			.breakout__comparison-item__visual {
 				max-height: 815px;
+			}
+		}
+	}
+
+	@media (orientation: portrait) {
+		&__comparison.email-comparison {
+			.breakout__comparison-item__visual {
+				max-height: 700px;
+				overflow: scroll;
 			}
 		}
 	}
