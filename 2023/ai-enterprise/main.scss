@@ -4,6 +4,12 @@
 
 $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
 
+@media (min-width: $desktop) {
+	.article--full .post.has-gradient .post-header::after {
+		display: none;
+	}
+}
+
 @mixin mono-highlight {
 	font-family: $monospace;
 	color: $basalt;
