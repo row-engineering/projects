@@ -323,9 +323,7 @@ $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
 			}
 
 			&-item {
-				display: inline-flex;
-				flex-direction: column;
-    		justify-content: space-between;
+				display: inline-block;
 
 				&__stats .comparison-stat__number {
 					font-size: 3.8rem;
