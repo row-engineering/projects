@@ -1,6 +1,6 @@
 @import '../../symlinked-styles/production/variables';
 
-/* stylelint-disable declaration-block-no-duplicate-properties */
+/* stylelint-disable declaration-block-no-duplicate-properties, declaration-no-important */
 
 $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
 
@@ -122,6 +122,12 @@ $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
 
 				.image {
 					max-width: 470px;	// (1000px gallery width - 60px gap) / 2
+
+					img {
+						// override the height/width set by the gallery JS
+    				width: 100% !important;
+						height: auto !important;
+					}
 				}
 			}
 

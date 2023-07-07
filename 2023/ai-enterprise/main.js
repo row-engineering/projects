@@ -490,8 +490,6 @@ import ajax from '../../shared/utils/ajax'
 				if (isTypingComparison || isEmailComparison) {
 					image.parentElement.removeChild(image)
 				} else {
-					const img = image.querySelector('img')
-					img.style = ''	// unset the height/width set by the gallery JS
 					vizEl.insertAdjacentElement('afterbegin', image)
 				}
 
