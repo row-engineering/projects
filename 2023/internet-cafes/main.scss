@@ -207,10 +207,62 @@
 		}
 	}
 
-  .post-content>p.has-drop-cap>span:first-child {
-    color: $basalt;
+  // content 
+  .post-content {
+    >p.has-drop-cap {
+      font-family: $gtsectra;
+      font-size: 2.4rem;
+
+      &>span:first-child {
+        font-family: $moderat;
+        text-align: left;
+        min-width: fit-content;
+        color: transparent;
+        -webkit-text-stroke-color: var(--bright);
+        -webkit-text-stroke-width: 1px;
+        background: none;
+        font-size: 7.5rem;
+        line-height: 4.5rem;
+      }  
+    }
+
+    h3 {
+      font-size: 2.5rem;
+      text-align: center;  
+    }
+
+    h6 {
+      font-size: 1rem;
+      text-align: center;
+      margin-bottom: 30px;
+      color: var(--bright);
+      font-family: $monospace;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
   }
-	
+  
+  @media (min-width: $tablet) {
+    .post-content {
+      &>p.has-drop-cap {
+        font-size: 2.6rem;
+
+        &>span:first-child {
+          font-size: 12.5rem;
+          line-height: 8.5rem;
+        }
+      }
+      
+      h3 {
+        font-size: 4rem;
+      }
+
+      h6 {
+        font-size: 1.4rem;
+      }
+    }
+  }
+
 	@media (min-width: $desktop) {
 		.internet-cafes__nav {
 			&-header {
@@ -290,38 +342,45 @@
 .post--regular {
 
 	// ARTICLE OVERRIDES
-	.post-header__image {
-		display: none;
-	}
-
   // HEADER
   .post {
     &-header {
+      display: flex;
+      flex-direction: column;
+      padding-top: 40px;
       width: calc(100vw - 40px);
+      margin: 0 20px;
       max-width: $xlarge;
 
       &__text {
+        order: 1;
+        margin: 0;
+
         &__cafe {
-          font-family: $monospace;
-          font-size: 1.2rem;
+          text-align: right;
+          font-family: $moderat;
+          font-size: 6rem;
+          z-index: 10;
+          color: transparent;
+          -webkit-text-stroke: 1px var(--bright);
           line-height: 1.2;
-          text-transform: uppercase;
           letter-spacing: 3px;
-          margin-bottom: 15px;
+          margin-bottom: -3rem;
+          margin-right: 5px;      
         }
 
         &__title {
-          font-size: 4rem;
+          font-size: 3rem;
           line-height: 1;
-          font-weight: normal;
+          font-weight: bold;
           color: var(--bright);
           max-width: none !important;
-          margin: 0 0 15px;
+          margin: 20px 0 15px;
         }
 
         &__dek {
           @include article-width;
-					font-family: $gtsectra;
+					font-family: $moderat;
           margin-top: 0;
           margin-bottom: 0;
         }
@@ -335,6 +394,13 @@
 
     &-subheader__byline {
       padding-top: 0;
+      font-weight: normal;
+      font-size: 2.1rem;
+
+      a {
+        letter-spacing: 1px;
+        border-bottom: 1px solid;
+      }
     }
   }
 
@@ -347,7 +413,7 @@
     .gallery,
     .image--fullwidth {
       margin: 0 auto 50px;
-			overflow: hidden;
+			overflow: visible;
 
       &.bump-up {
         margin-top: -70px;
@@ -372,7 +438,7 @@
 				display: block;
 				white-space: normal;
 				padding: 0;
-				overflow: hidden;
+				overflow: visible;
 
 				&-wrapper::before,
 				&-wrapper::after {
@@ -621,7 +687,6 @@
   }
 
   @media (min-width: $fullwell) {
-    .post-header__text__cafe,
     .post-header__text__title {
       text-align: center;
     }
@@ -644,17 +709,16 @@
 
   @media (min-width: $tablet) {
     .post-header__text {
-      &__cafe,
-      &__title {
-        margin-bottom: 30px;
-      }
 
       &__cafe {
-        font-size: 1.4rem;
+        font-size: 8rem;
+        margin-right: 50px;
+        margin-bottom: -5rem;
       }
 
       &__title {
-        font-size: 7rem;
+        font-size: 6rem;
+        margin-bottom: 30px;
       }
 
       .post-header__text__section + .post-header__text__title {
@@ -720,6 +784,7 @@
   @media (min-width: $desktop) {
     .post-header__text__title {
       font-size: 8rem;
+      margin-top: 50px;
     }
 
     .post-content {

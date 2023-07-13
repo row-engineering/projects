@@ -1,83 +1,43 @@
 const cafes = [
 	{
-		cafe: 'Akihabara',
-		city: 'Tokyo',
+		place: 'Tokyo',
 		country: 'Japan',
-		palette: '70',
-		image: {
-			portrait: 'tokyo-portrait.webp',
-			landscape: 'tokyo-landscape.webp'
-		}
+		palette: '70'
 	},
 	{
-		cafe: 'Glodok',
-		city: 'Jakarta',
+		place: 'Jakarta',
 		country: 'Indonesia',
-		palette: '20',
-		image: {
-			portrait: 'jakarta-portrait.webp',
-			landscape: 'jakarta-landscape.webp'
-		}
+		palette: '20'		
 	},
 	{
-		cafe: 'Sham Shui Po / Golden Computer Center',
-		city: 'Hong Kong',
+		place: 'Hong Kong',
 		country: 'Hong Kong',
-		palette: '30',
-		image: {
-			portrait: 'hk-portrait.webp',
-			landscape: 'hk-landscape.webp'
-		}
+		palette: '30'
 	},
 	{
-		cafe: 'SP Road',
-		city: 'Bengaluru',
+		place: 'Bengaluru',
 		country: 'India',
-		palette: '60',
-		image: {
-			portrait: 'bangalore-portrait.webp',
-			landscape: 'bangalore-landscape.webp'
-		}
+		palette: '60'
 	},
 	{
-		cafe: 'El bazar de Lomas Verdes',
-		city: 'Mexico City',
+		place: 'Mexico',
 		country: 'Mexico',
-		palette: '70',
-		image: {
-			portrait: 'cdmx-portrait.webp',
-			landscape: 'cdmx-landscape.webp'
-		}
+		palette: '70'
 	},
 	{
-		cafe: 'Santa Ifigênia',
-		city: 'São Paulo',
+		place: 'São Paulo',
 		country: 'Brazil',
-		palette: '10',
-		image: {
-			portrait: 'sao-paulo-portrait.webp',
-			landscape: 'sao-paulo-landscape.webp'
-		}
+		palette: '10'
 	},
 	{
-		cafe: 'Guanghua Digital Plaza',
-		city: 'Taipei',
-		country: 'Taiwan',
-		palette: '50',
-		image: {
-			portrait: 'taipei-portrait.webp',
-			landscape: 'taipei-landscape.webp'
-		}
+		place: 'Uganda',
+		country: 'uganda',
+		palette: '50'
 	},
 	{
-		cafe: 'Computer Village',
-		city: 'Lagos',
+		place: 'Lagos',
 		country: 'Nigeria',
-		palette: '40',
-		image: {
-			portrait: 'lagos-portrait.webp',
-			landscape: 'lagos-landscape.webp'
-		}
-	},
+		palette: '40'
+	}
 ]
-export default cafes
+export default cafes;
