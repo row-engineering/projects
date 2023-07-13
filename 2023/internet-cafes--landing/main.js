@@ -1,187 +1,155 @@
 import cafes from '../internet-cafes/data'
+import headerImages from './header-images'
 import ajax from '../../shared/utils/ajax'
 import social from '../../shared/social'
 
-(function() {
+(function () {
 
-const InternetCafes = {
-	header: {
-		frameIdx: 0,
-		paused: true,
-		playback: false
-	},
-	articles: [],
-	loadedIdx: 0,		// to track the articles we've lazy-loaded
-	currentIdx: 0,	// to track the article the reader is currently on
-	loading: false,
-	allLoaded: false,
-	main: document.querySelector('main#content'),
-	mastHed: document.querySelector('.masthead-eyebrow .story-headline'),
-	headerContainer: document.querySelector('.post-header'),
-	endOfPage: document.getElementById('bottom-article-recirc'),
+	const InternetCafes = {
+		articles: [],
+		loadedIdx: 0,		// to track the articles we've lazy-loaded
+		currentIdx: 0,	// to track the article the reader is currently on
+		loading: false,
+		allLoaded: false,
+		main: document.querySelector('main#content'),
+		mastHed: document.querySelector('.masthead-eyebrow .story-headline'),
+		headerContainer: document.querySelector('.post-header'),
+		endOfPage: document.getElementById('bottom-article-recirc'),
 
-	fetchFeed() {
-		let feedPath = '/feed/series/internet-cafes/json'
-		const env = window._row.env
-		if (env) {
-			feedPath = '/wp-content/projects/2023/internet-cafes/articles.' + env + '.json'
-		}
-		ajax(feedPath, this.getArticles.bind(this), () => { console.log('Unable to load other articles in series') } )
-	},
-
-	getArticles(responseText) {
-		let response
-		try {
-			response = JSON.parse(responseText)
-		} catch(e) {
-			console.warn('Unable to load articles in series')
-		}
-
-		if (response) {
-			const articles = response.items
-			if (articles) {
-				this.init(articles)
+		fetchFeed() {
+			let feedPath = '/feed/series/internet-cafes/json'
+			const env = window._row.env
+			if (env) {
+				feedPath = '/wp-content/projects/2023/internet-cafes/articles.' + env + '.json'
 			}
-		}
-	},
+			ajax(feedPath, this.getArticles.bind(this), () => { console.log('Unable to load other articles in series') })
+		},
 
-	init(articles) {
-		this.addCustomHeader()
-		this.initHistory()
-		this.saveArticlesData(articles)
-		this.addCustomNav()
-		this.addEventListeners()
-		this.loadNextArticle()
+		getArticles(responseText) {
+			let response
+			try {
+				response = JSON.parse(responseText)
+			} catch (e) {
+				console.warn('Unable to load articles in series')
+			}
 
-		document.body.classList.add('internet-cafes')
-	},
+			if (response) {
+				const articles = response.items
+				if (articles) {
+					this.init(articles)
+				}
+			}
+		},
 
-	/**********
-	 * HEADER *
-	 **********/
+		init(articles) {
+			this.addCustomHeader()
+			this.initHistory()
+			this.saveArticlesData(articles)
+			this.addCustomNav()
+			this.addEventListeners()
+			this.loadNextArticle()
 
-	addCustomHeader() {
-		this.headerMarkup()
-		this.initHeader()
-	},
+			document.body.classList.add('internet-cafes')
+		},
 
-	headerMarkup() {
-		this.insertHeaderSlides()
-		this.insertCustomHed()
+		/**********
+		 * HEADER *
+		 **********/
 
-		this.headerMedia = this.headerContainer.querySelector('.post-header__image')
-		this.headerImages = this.headerMedia.querySelectorAll('.internet-cafes__header-image')
-		this.city = this.headerContainer.querySelector('.post-header__text__title .city span')
-		this.dek = this.headerContainer.querySelector('.post-header__text__dek')
-	},
+		addCustomHeader() {
+			this.insertHeaderPhotos()
+			this.insertCustomHed()
+			//window.addEventListener('throttledscroll', () => )
+			//window.addEventListener('load', () => this.loadImages())
+			this.headerMedia = this.headerContainer.querySelector('.post-header__image')
+			this.headerImages = this.headerMedia.querySelectorAll('.internet-cafes__header-image, .internet-cafes__header-text')
+			this.unblurImages()
+		},
 
-	insertHeaderSlides() {
-		const headerMediaContainer = document.querySelector('.post-header__image .image__wrapper')
-		if (headerMediaContainer) {
-			const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
-			const path = `${base}/wp-content/projects/2023/internet-cafes--landing/assets`
+		insertHeaderPhotos() {
+			const headerMediaContainer = document.querySelector('.post-header__image .image__wrapper')
+			if (headerMediaContainer) {
+				const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
+				const path = `${base}/wp-content/projects/2023/internet-cafes--landing/assets`
 
-			let imagesHTML = ''
-			cafes.forEach(m => {
-				imagesHTML += `
-					<picture class="internet-cafes__header-image hidden">
-						<source media="(orientation: portrait)" data-srcset="${path}/${m.image.portrait}">
-						<source media="(orientation: landscape)" data-srcset="${path}/${m.image.landscape}">
-						<img data-src="${path}/${m.image.landscape}" alt="Photo of ${m.cafe} in ${m.city}">
-					</picture>
+				let imagesHTML = ''
+				headerImages.forEach((m, i) => {
+					imagesHTML += `
+					<div class="internet-cafes__header-image" data-order=${m.order}>
+						<img src="${path}/${m.path}">
+					</div>
 					`
+					if (i < cafes.length) {
+						imagesHTML += `
+						<h3 class="internet-cafes__header-text palette-${cafes[i].palette}" data-order=${i}>${cafes[i].place}</h3>
+						`
+					}
+				})
+
+				headerMediaContainer.innerHTML = imagesHTML
+			}
+		},
+
+		unblurImages() {
+			const fadein = function(entries) {
+				entries.forEach((entry) => {
+					const el = entry.target
+				  if (entry.intersectionRatio !== 1) {
+					el.style.opacity = 0
+					el.style.filter = 'blur(1.5rem)' 
+				  } else if (entry.intersectionRatio){
+					el.style.opacity = 1
+					el.style.filter = 'blur(0)' 
+				  }
+				})
+			  }
+			  const observer = new IntersectionObserver((entries) => fadein(entries), { rootMargin: '10% 0px -20%', threshold: 1 })
+
+			  this.headerImages.forEach((img) => {
+						observer.observe(img)
+					})
+				/*	
+			const size = Math.abs(this.headerMedia.getBoundingClientRect().bottom)
+			const increment = size / 240
+			this.headerImages.forEach(image => {
+				const order = image.getAttribute('data-order') || (Math.random() * 10)
+				if (order === '0' || Math.abs(this.headerMedia.getBoundingClientRect().top) > (increment * order)) {
+					image.style.opacity = 1
+					image.style.filter = 'blur(0)' 
+				} else {
+					image.style.opacity = 0
+					image.style.filter = 'blur(1.5rem)'
+				}
+			})*/
+		},
+
+		loadImages() {
+			this.headerImages.forEach(image => {
+				const order = image.getAttribute('data-order') || (Math.random() * 10)
+				if (order === '0') {
+					image.style.opacity = 1
+					image.style.filter = 'blur(0)' 
+				} 
 			})
+		},
 
-			headerMediaContainer.innerHTML = imagesHTML
-		}
-	},
-
-	insertCustomHed() {
-		const hed = document.querySelector('.post-header__text__title')
-		if (hed) {
-			hed.innerHTML = `
-				<span class="prefix">This is what a internet cafe looks like in</span>
-				<span class="city"><span></span></span>
+		insertCustomHed() {
+			const hed = document.querySelector('.post-header__text__title')
+			if (hed) {
+				hed.innerHTML = `
+				<span class="prefix">Take a trip around the world's</span>
+				<span>internet cafes</span>
 			`
-		}
-	},
+			}
+		},
+		/**************
+		 * NAVIGATION *
+		 **************/
 
-	initHeader() {
-		this.totalCafess = cafes.length
-
-		if (this.headerImages && this.city && this.dek) {
-			this.updateHeaderText()
-
-			const headerText = document.querySelector('.post-header__text')
-			headerText.classList.add('unhide')
-
-			this.showHeaderImg()
-			this.headerMedia.classList.add('unhide')
-			this.startHeaderSlideshow()
-		}
-	},
-
-	startHeaderSlideshow() {
-		this.header.playback = setInterval(() => this.headerSlideshow(), 2000)
-	},
-
-	pauseHeaderSlideshow() {
-		clearInterval(this.header.playback)
-		this.header.playback = false
-	},
-
-	headerSlideshow() {
-		if (this.header.playback) {
-			this.headerImages[this.header.frameIdx].classList.add('hidden')
-			this.header.frameIdx = this.header.frameIdx === this.totalCafes - 1 ? 0 : this.header.frameIdx + 1
-			this.updateHeaderText()
-			this.showHeaderImg()
-		}
-	},
-
-	showHeaderImg() {
-		const img = this.headerImages[this.header.frameIdx]
-		const unsetSrcs = img.querySelectorAll('[data-src], [data-srcset]')
-		if (unsetSrcs) {
-			unsetSrcs.forEach(srcEl => {
-				if (srcEl.dataset.src) {
-					srcEl.src = srcEl.dataset.src
-					srcEl.removeAttribute('data-src')
-				}
-				if (srcEl.dataset.srcset) {
-					srcEl.srcset = srcEl.dataset.srcset
-					srcEl.removeAttribute('data-srcset')
-				}
-			})
-		}
-		img.classList.remove('hidden')
-	},
-
-	updateHeaderText() {
-		const frame = cafes[this.header.frameIdx]
-		this.headerContainer.className = `post-header palette-${frame.palette}`
-		this.headerContainer.querySelector('.post-header__text__title .city span').innerText = frame.city
-		// this.city.innerText = frame.city
-		this.dek.innerText = frame.cafe
-	},
-
-	pauseOOVHeader() {
-		const inView = r.inView(this.headerMedia)
-		if (inView && !this.header.playback) {
-			this.startHeaderSlideshow()
-		} else if (this.header.playback && !inView) {
-			this.pauseHeaderSlideshow()
-		}
-	},
-
-/**************
- * NAVIGATION *
- **************/
-
-	addCustomNav() {
-		const siteMenu = document.getElementById('hamburger-menu')
-		if (siteMenu) {
-			const nav = `
+		addCustomNav() {
+			const siteMenu = document.getElementById('hamburger-menu')
+			if (siteMenu) {
+				const nav = `
 				<div class="internet-cafes__nav">
 					<div class="internet-cafes__nav-header">
 						<div class="internet-cafes__nav-header__wrapper">
@@ -206,32 +174,32 @@ const InternetCafes = {
 					</div>
 				</div>
 			`
-			siteMenu.insertAdjacentHTML('afterend', nav)
+				siteMenu.insertAdjacentHTML('afterend', nav)
 
-			if (window.Sharing) {
-				Sharing.customize()
-			} else {
-				window.addEventListener('sharingReady', () => Sharing.customize())
+				if (window.Sharing) {
+					Sharing.customize()
+				} else {
+					window.addEventListener('sharingReady', () => Sharing.customize())
+				}
+
+				this.tocHeading = document.querySelector('.internet-cafes__nav .cafe')
+				this.tocItems = document.querySelectorAll('.internet-cafes__toc li')
+				this.shareBtnsContainer = document.querySelector('.internet-cafes__nav-social div')
 			}
+		},
 
-			this.tocHeading = document.querySelector('.internet-cafes__nav .cafe')
-			this.tocItems = document.querySelectorAll('.internet-cafes__toc li')
-			this.shareBtnsContainer = document.querySelector('.internet-cafes__nav-social div')
-		}
-	},
+		getTOCHeader(article) {
+			let header
+			if (article.place && article.country) {
+				const loc = article.place
+				header = `<strong>${loc}</strong>`
+			} else {
+				header = `<strong>${article.hed}</strong>`
+			}
+			return header
+		},
 
-	getTOCHeader(article) {
-		let header
-		if (article.city && article.country) {
-			const loc = article.city !== article.country ? `${article.city}, ${article.country}` : article.city
-			header = `<strong>${loc}</strong>: ${article.cafe}`
-		} else {
-			header = `<strong>${article.hed}</strong>`
-		}
-		return header
-	},
-
-	getNavigation() {
+		getNavigation() {
 			let articleLinks = ''
 			this.articles.forEach(a => {
 				const text = this.getTOCHeader(a)
@@ -239,43 +207,44 @@ const InternetCafes = {
 				articleLinks += `<li class="internet-cafes__toc-item ${selectedClass}"><a class="cafe" href="${a.path}">${text}</a></li>`
 			})
 			return articleLinks
-    },
+		},
 
-	getShareTools() {
-		const link = location.href + '?utm-source=sharing'
-		const linkEncoded = encodeURIComponent(link)
+		getShareTools() {
+			const link = location.href + '?utm-source=sharing'
+			const linkEncoded = encodeURIComponent(link)
 
-		let socialLinks = ''
-		social.forEach(platform => {
-			let link = platform.link
-			link = link.replace(/_LINK_/g, link)
-			link = link.replace(/_ENCODEDLINK_/g, linkEncoded)
-			link = link.replace(/_HEAD_/g, this.articles[this.currentIdx].hed)
-			socialLinks += `
+			let socialLinks = ''
+			social.forEach(platform => {
+				let link = platform.link
+				link = link.replace(/_LINK_/g, link)
+				link = link.replace(/_ENCODEDLINK_/g, linkEncoded)
+				link = link.replace(/_HEAD_/g, this.articles[this.currentIdx].hed)
+				socialLinks += `
 				<a href="${link}" title="Share on ${platform.medium}" data-platform="${platform.medium}" target="_blank" rel="noopener noreferrer" class="share-btns__btn share-icon share-icon--${platform.medium}">
 					<svg><use xlink:href="#${platform.medium}"></use></svg>
 				</a>
 			`
-		})
-		return socialLinks
-	},
+			})
+			return socialLinks
+		},
 
-    /****************
-     * LAZY-LOADING *
-     ****************/
+		/****************
+		 * LAZY-LOADING *
+		 ****************/
 
-    saveArticlesData(articles) {
-      articles.forEach(article => {
+		saveArticlesData(articles) {
+			articles.forEach(article => {
 				const matchingCafe = cafes.filter((m) => m.country === article.metadata.country.label)
-				if (matchingCafe) {
-					const cafe = matchingCafe[0]
+				
+				if (matchingCafe && matchingCafe.length > 0) {
+					const cafe = matchingCafe[0]					
 					const domain = location.href.match('.([a-z]+)\/')[1];
-          const path = article.link.replace(new RegExp('(http(s)?:\/\/)?restofworld.' + `(${domain})`), '')
+					const path = article.link.replace(new RegExp('(http(s)?:\/\/)?restofworld.' + `(${domain})`), '')
 					this.articles.unshift({
 						path,
 						id: article.id,
 						hed: article.title,
-						city: cafe.city,
+						place: cafe.place,
 						country: cafe.country,
 						cafe: cafe.cafe,
 						palette: cafe.palette,
@@ -283,29 +252,29 @@ const InternetCafes = {
 						el: false
 					})
 				}
-      })
+			})
 
 			this.articles.unshift({
 				path: location.pathname,
 				id: _row.id,
 				hed: 'Introduction',
-				city: false,
+				place: false,
 				country: false,
 				cafe: false,
 				palette: '20',
 				loaded: true,
 				el: document.querySelector('article.post')
 			})
-    },
+		},
 
-    infiniteScroll() {
-      if (!this.loading && !this.allLoaded && this.endOfPage.getBoundingClientRect().top < innerHeight * 3) {
-        this.loadNextArticle()
-      }
-      this.findCurrentArticle()
-    },
+		infiniteScroll() {
+			if (!this.loading && !this.allLoaded && this.endOfPage.getBoundingClientRect().top < innerHeight * 3) {
+				this.loadNextArticle()
+			}
+			this.findCurrentArticle()
+		},
 
-    loadNextArticle() {
+		loadNextArticle() {
 			if (this.loadedIdx + 1 < this.articles.length) {
 				this.articles[this.loadedIdx].el.classList.add('loading-next')
 
@@ -313,18 +282,18 @@ const InternetCafes = {
 				this.loadedIdx++
 				this.loading = true
 
-        const nextArticlePath = this.articles[this.loadedIdx].path
-        ajax(nextArticlePath, this.insertContent.bind(this))
+				const nextArticlePath = this.articles[this.loadedIdx].path
+				ajax(nextArticlePath, this.insertContent.bind(this))
 			} else {
-        this.allLoaded = true
-      }
-    },
+				this.allLoaded = true
+			}
+		},
 
-    insertContent(response) {
-      const div = document.createElement('div')
-      div.innerHTML = response
-      const content = div.querySelector('article.post')
-      this.articles[this.loadedIdx].el = content
+		insertContent(response) {
+			const div = document.createElement('div')
+			div.innerHTML = response
+			const content = div.querySelector('article.post')
+			this.articles[this.loadedIdx].el = content
 
 			this.addCustomKicker()
 			this.photogByline()
@@ -332,74 +301,73 @@ const InternetCafes = {
 			content.classList.add(`palette-${this.articles[this.loadedIdx].palette}`)
 
 			this.articles[this.loadedIdx - 1].el.classList.remove('loading-next')
-      this.endOfPage.insertAdjacentElement('beforebegin', content)
+			this.endOfPage.insertAdjacentElement('beforebegin', content)
 
 			this.fadeInImages(content)
-      LazyLoad.observe(content)
-      Sharing.customize(content)
+			LazyLoad.observe(content)
+			Sharing.customize(content)
 
-      this.loading = false
-    },
+			this.loading = false
+		},
 
 		addCustomKicker() {
-			const city = this.articles[this.loadedIdx].city
-			const cafe = this.articles[this.loadedIdx].cafe
-			const kicker = `<h5 class="post-header__text__cafe">${city}: ${cafe}</h5>`
-			const hed = this.articles[this.loadedIdx].el.querySelector('h1')
-			hed.insertAdjacentHTML('beforebegin', kicker)
+			const place = this.articles[this.loadedIdx].place
+			const kicker = `<h5 class="post-header__text__cafe">${place}</h5>`
+			const hed = this.articles[this.loadedIdx].el.querySelector('.post-header')
+			hed.insertAdjacentHTML('afterbegin', kicker)
 		},
 
 		photogByline() {
 			const postHeader = this.articles[this.loadedIdx].el.querySelector('.post-header')
-      if (postHeader) {
-        const byline = this.articles[this.loadedIdx].el.querySelector('.post-subheader__byline')
-        if (byline) {
+			if (postHeader) {
+				const byline = this.articles[this.loadedIdx].el.querySelector('.post-subheader__byline')
+				if (byline) {
 					byline.innerHTML = byline.innerHTML.replace(' and ', '<br>Photography by ')
-        }
-      }
+				}
+			}
 		},
 
 		modifyGalleryCaptions() {
-      const galleryCaptions = this.articles[this.loadedIdx].el.querySelectorAll('.gallery__caption')
-      galleryCaptions.forEach(c => c.innerHTML = `<span>${c.innerHTML}</span>`)
-    },
-
-		fadeInImages(articleEl) {
-			const fadein = function(entries) {
-        entries.forEach((entry) => {
-          if (entry.intersectionRatio === 0) {
-            return false
-          } else {
-            const el = entry.target
-            el.classList.add('fadein')
-            observer.unobserve(el)
-          }
-        })
-      }
-      const observer = new IntersectionObserver((entries) => fadein(entries), { threshold: .25, rootMargin: '0px 0px' })
-
-			const imgs = articleEl.querySelectorAll('.post-content .image')
-      imgs.forEach((s) => observer.observe(s))
+			const galleryCaptions = this.articles[this.loadedIdx].el.querySelectorAll('.gallery__caption')
+			galleryCaptions.forEach(c => c.innerHTML = `<span>${c.innerHTML}</span>`)
 		},
 
-    findCurrentArticle() {
-      for (let i = 0, l = this.articles.length; i < l; i++) {
-        const article = this.articles[i]
-        if (article.el && this.articles[i].path !== location.pathname) {
-          const rect = article.el.getBoundingClientRect()
-          if (rect.top <= innerHeight * .33 && rect.bottom > innerHeight * .33) {
-						this.currentIdx = i
-            this.updateCurrentArticle(article)
-            this.manageReadingState(article)
-						this.updateNav()
-            break
-          }
-        }
-      }
-    },
+		fadeInImages(articleEl) {
+			const fadein = function (entries) {
+				entries.forEach((entry) => {
+					if (entry.intersectionRatio === 0) {
+						return false
+					} else {
+						const el = entry.target
+						el.classList.add('fadein')
+						observer.unobserve(el)
+					}
+				})
+			}
+			const observer = new IntersectionObserver((entries) => fadein(entries), { threshold: .25, rootMargin: '0px 0px' })
 
-    updateCurrentArticle(article) {
-      const pageTitle = article.hed
+			const imgs = articleEl.querySelectorAll('.post-content .image')
+			imgs.forEach((s) => observer.observe(s))
+		},
+
+		findCurrentArticle() {
+			for (let i = 0, l = this.articles.length; i < l; i++) {
+				const article = this.articles[i]
+				if (article.el && this.articles[i].path !== location.pathname) {
+					const rect = article.el.getBoundingClientRect()
+					if (rect.top <= innerHeight * .33 && rect.bottom > innerHeight * .33) {
+						this.currentIdx = i
+						this.updateCurrentArticle(article)
+						this.manageReadingState(article)
+						this.updateNav()
+						break
+					}
+				}
+			}
+		},
+
+		updateCurrentArticle(article) {
+			const pageTitle = article.hed
 			this.mastHed.innerHTML = article.hed
 
 			if (!this.navigating) {
@@ -432,109 +400,104 @@ const InternetCafes = {
 					})
 				}
 			}, 10000)
-    },
+		},
 
-    manageHistory(event) {
-      this.navigating = true
+		manageHistory(event) {
+			this.navigating = true
 
-      const path = location.pathname
-      let article = this.articles.filter(a => a.path === path)
-      article = article.length ? article[0] : false
+			const path = location.pathname
+			let article = this.articles.filter(a => a.path === path)
+			article = article.length ? article[0] : false
 
-      if (article) {
-        const isFirst = (event.state.first_story) ? true : false
-        const self = this
-        setTimeout(function(){
-          if (isFirst) {
-            window.scrollTo(0, 0);
-          } else {
-            article.el.scrollIntoView()
-          }
-          setTimeout(function(){
-            self.navigating = false /* This timeout might not be needed, keeping for now */
-          }, 52)
-        }, 26)
-        this.manageReadingState(article)
-        this.updateNav()
-      } else {
-        this.navigating = false
-      }
-    },
+			if (article) {
+				const isFirst = (event.state.first_story) ? true : false
+				const self = this
+				setTimeout(function () {
+					if (isFirst) {
+						window.scrollTo(0, 0);
+					} else {
+						article.el.scrollIntoView()
+					}
+					setTimeout(function () {
+						self.navigating = false /* This timeout might not be needed, keeping for now */
+					}, 52)
+				}, 26)
+				this.manageReadingState(article)
+				this.updateNav()
+			} else {
+				this.navigating = false
+			}
+		},
 
-    initHistory() {
-      if (history.scrollRestoration) {
-        history.scrollRestoration = 'manual';
-      }
-      history.replaceState( { 'first_story': 1 }, document.title, location.path)
+		initHistory() {
+			if (history.scrollRestoration) {
+				history.scrollRestoration = 'manual';
+			}
+			history.replaceState({ 'first_story': 1 }, document.title, location.path)
 
-      if (!window.dataLayer) {
-        window.dataLayer = {}
-      }
-    },
+			if (!window.dataLayer) {
+				window.dataLayer = {}
+			}
+		},
 
-    manageReadingState(article) {
-      const oldActive = document.querySelector('.post--active')
-      if (oldActive) {
-        oldActive.classList.remove('post--active')
-      }
+		manageReadingState(article) {
+			const oldActive = document.querySelector('.post--active')
+			if (oldActive) {
+				oldActive.classList.remove('post--active')
+			}
 
-      const articleBod = article.el.querySelector('.post-content')
-      ReadingState.setCurrentContentEl(articleBod)
+			const articleBod = article.el.querySelector('.post-content')
+			ReadingState.setCurrentContentEl(articleBod)
 
 			document.documentElement.className = `palette-${article.palette}`
-      article.el.classList.add('post--active')
-    },
+			article.el.classList.add('post--active')
+		},
 
-    updateNav() {
-      this.tocHeading.innerHTML = this.getTOCHeader(this.articles[this.currentIdx])
-      this.tocItems.forEach(item => {
-        const link = item.querySelector('a')
-        link.href.indexOf(location.pathname) > -1 ? item.classList.add('selected') : item.classList.remove('selected')
-      })
+		updateNav() {
+			this.tocHeading.innerHTML = this.getTOCHeader(this.articles[this.currentIdx])
+			this.tocItems.forEach(item => {
+				const link = item.querySelector('a')
+				link.href.indexOf(location.pathname) > -1 ? item.classList.add('selected') : item.classList.remove('selected')
+			})
 
 			this.shareBtnsContainer.innerHTML = this.getShareTools()
 			Sharing.customize()
-    },
+		},
 
 		navState() {
 			!r.inView(this.headerContainer) ? document.body.classList.add('show-nav') : document.body.classList.remove('show-nav')
 		},
 
-    /*******************
-     * EVENT LISTENERS *
-     *******************/
+		/*******************
+		 * EVENT LISTENERS *
+		 *******************/
 
-    addEventListeners() {
+		addEventListeners() {
 
-			document.addEventListener('visibilitychange', () => {
-				document.hidden ? this.pauseHeaderSlideshow() : this.startHeaderSlideshow()
-			})
-
-      window.addEventListener('throttledscroll', () => {
-				this.pauseOOVHeader()
+			window.addEventListener('throttledscroll', () => {
 				this.navState()
 				this.infiniteScroll()
 			})
 
-      window.addEventListener('popstate', (e) => this.manageHistory(e))
+			window.addEventListener('popstate', (e) => this.manageHistory(e))
 
-      const navToggle = document.querySelector('.internet-cafes__nav-toggle')
-      if (navToggle) {
-        navToggle.addEventListener('click', () => document.body.classList.toggle('internet-cafes--nav-open'))
-      }
+			const navToggle = document.querySelector('.internet-cafes__nav-toggle')
+			if (navToggle) {
+				navToggle.addEventListener('click', () => document.body.classList.toggle('internet-cafes--nav-open'))
+			}
 
-      const navClose = document.querySelector('.internet-cafes__nav-close')
-      if (navClose) {
-        navClose.addEventListener('click', () => document.body.classList.remove('internet-cafes--nav-open'))
-      }
+			const navClose = document.querySelector('.internet-cafes__nav-close')
+			if (navClose) {
+				navClose.addEventListener('click', () => document.body.classList.remove('internet-cafes--nav-open'))
+			}
 
-      const navBG = document.querySelector('.nav__background')
-      if (navBG) {
-        navBG.addEventListener('click', () => document.body.classList.remove('internet-cafes--nav-open'))
-      }
-    }
-  }
+			const navBG = document.querySelector('.nav__background')
+			if (navBG) {
+				navBG.addEventListener('click', () => document.body.classList.remove('internet-cafes--nav-open'))
+			}
+		}
+	}
 
-  InternetCafes.fetchFeed()
+	InternetCafes.fetchFeed()
 
 }())

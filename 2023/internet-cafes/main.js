@@ -48,7 +48,7 @@ import social from '../../shared/social'
       this.initHistory()
       this.initArticleLazyLoading(articles)
       this.addEventListeners()
-
+      
       document.body.classList.add('internet-cafes', 'shadow-ban')
     },
 
@@ -66,7 +66,7 @@ import social from '../../shared/social'
     saveArticlesData(articles) {
       articles.forEach(article => {
 				const matchingCafe = cafes.filter((m) => m.country === article.metadata.country.label)
-				if (matchingCafe) {
+				if (matchingCafe && matchingCafe.length > 0) {        
 					const cafe = matchingCafe[0]
           const domain = location.href.match('.([a-z]+)\/')[1];
           const path = article.link.replace(new RegExp('(http(s)?:\/\/)?restofworld.' + `(${domain})`), '')
@@ -74,9 +74,8 @@ import social from '../../shared/social'
 						path,
 						id: article.id,
 						hed: article.title,
-						city: cafe.city,
+						place: cafe.place,
 						country: cafe.country,
-						cafe: cafe.cafe,
 						palette: cafe.palette,
 						loaded: false,
 						el: false
@@ -275,12 +274,6 @@ import social from '../../shared/social'
      *****************/
 
     customMarkup() {
-			const idxMatch = cafes.findIndex((m) => m.country === _row.country[0])
-      if (idxMatch) {
-				const city = cafes[idxMatch].city
-				const cafe = cafes[idxMatch].cafe
-      	this.addKicker(document, city, cafe)
-			}
 			this.photogByline(document)
       this.modifyGalleryCaptions(document)
     },
@@ -290,10 +283,10 @@ import social from '../../shared/social'
 		 * so we can't rely on this.articles[this.loadedIdx].el and need to pass the element instead.
 		 */
 
-    addKicker(articleEl, city = this.articles[this.loadedIdx].city, cafe = this.articles[this.loadedIdx].cafe) {
-			const hed = articleEl.querySelector('h1')
-			const kicker = `<h5 class="post-header__text__cafe">${city}: ${cafe}</h5>`
-			hed.insertAdjacentHTML('beforebegin', kicker)
+    addKicker(articleEl, place = this.articles[this.loadedIdx].place) {
+			const hed = articleEl.querySelector('.post-header')
+			const kicker = `<h5 class="post-header__text__cafe">${place}</h5>`
+			hed.insertAdjacentHTML('afterbegin', kicker)
     },
 
 		photogByline(articleEl) {
@@ -355,8 +348,8 @@ import social from '../../shared/social'
 		},
 
 		getTOCHeader(article) {
-			const loc = article.city !== article.country ? `${article.city}, ${article.country}` : article.city
-			return `<strong>${loc}</strong>: ${article.cafe}`
+			const loc = article.place
+			return `<strong>${loc}</strong>`
 		},
 
     getNavigation() {
