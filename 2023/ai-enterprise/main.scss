@@ -400,7 +400,7 @@ $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
 	@media (orientation: portrait) {
 		&__comparison.email-comparison {
 			.breakout__comparison-item__visual {
-				max-height: 700px;
+				max-height: min(700px, calc(var(--vh, 1vh) * 100 - 150px));
 				overflow: scroll;
 			}
 		}
