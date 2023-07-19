@@ -124,9 +124,9 @@
 
 					.internet-cafes__header-image,
 					.internet-cafes__header-text {
-						//filter: blur(1.5rem);
-						//opacity: 0;
-						//transition: opacity 2s ease, filter 2s ease;
+						filter: blur(1.5rem);
+						opacity: 0;
+						transition: opacity .5s ease, filter .5s ease;
 
 						img {
 							position: relative;
@@ -137,6 +137,7 @@
 							grid-column: 2/span 5;
 							z-index: -1;
 							border: 1px solid $pastel-40;
+							transition-delay: .15s;
 						}
 
 						&:nth-child(2) {
@@ -145,6 +146,7 @@
 							margin-left: -35px;
 							margin-top: 130%;
 							border: 1px solid $pastel-30;
+							transition-delay: .25s;
 						}
 
 						&:nth-child(3) {
@@ -159,6 +161,7 @@
 							margin-top: 50%;
 							margin-left: -25px;
 							border: 1px solid $pastel-40;
+							transition-delay: .37s;
 						}
 
 						&:nth-child(5) {
@@ -172,6 +175,7 @@
 							grid-row: 4;
 							margin-top: -525%;
 							z-index: 1;
+							transition-delay: .2s;
 						}
 
 						&:nth-child(7) {
@@ -180,11 +184,13 @@
 							margin-top: -5%;
 							margin-left: -30px;
 							border: 1px solid $pastel-60;
+							transition-delay: .45s;
 						}
 
 						&:nth-child(8) {
 							display: none;
 							border: 1px solid $pastel-60;
+							transition-delay: .18s;
 						}
 
 						&:nth-child(9) {
@@ -192,6 +198,7 @@
 							margin-top: -80%;
 							padding-left: 25px;
 							z-index: 1;
+							transition-delay: .7s;
 						}
 
 						&:nth-child(10) {
