@@ -1,43 +1,33 @@
 const cafes = [
 	{
-		place: 'Tokyo',
-		country: 'Japan',
-		palette: '70'
+		place: 'Kampala',
+		country: 'Uganda',
+		palette: '40'
 	},
 	{
-		place: 'Jakarta',
-		country: 'Indonesia',
-		palette: '20'		
-	},
-	{
-		place: 'Hong Kong',
-		country: 'Hong Kong',
+		place: 'Kathmandu',
+		country: 'Nepal',
 		palette: '30'
-	},
-	{
-		place: 'Bengaluru',
-		country: 'India',
-		palette: '60'
-	},
-	{
-		place: 'Mexico',
-		country: 'Mexico',
-		palette: '70'
-	},
-	{
-		place: 'São Paulo',
-		country: 'Brazil',
-		palette: '10'
-	},
-	{
-		place: 'Uganda',
-		country: 'uganda',
-		palette: '50'
 	},
 	{
 		place: 'Lagos',
 		country: 'Nigeria',
-		palette: '40'
+		palette: '60'
+	},
+	{
+		place: 'Mexico City',
+		country: 'Mexico',
+		palette: '50'
+	},
+	{
+		place: 'Salta',
+		country: 'Argentina',
+		palette: '70'		
+	},
+	{
+		place: 'Hong Kong',
+		country: 'China',
+		palette: '20'
 	}
 ]
 export default cafes;

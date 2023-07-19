@@ -63,7 +63,7 @@ import social from '../../shared/social'
 			//window.addEventListener('load', () => this.loadImages())
 			this.headerMedia = this.headerContainer.querySelector('.post-header__image')
 			this.headerImages = this.headerMedia.querySelectorAll('.internet-cafes__header-image, .internet-cafes__header-text')
-			this.unblurImages()
+			//this.unblurImages()
 		},
 
 		insertHeaderPhotos() {
@@ -79,9 +79,11 @@ import social from '../../shared/social'
 						<img src="${path}/${m.path}">
 					</div>
 					`
-					if (i < cafes.length) {
+					if (i/2 < cafes.length && i % 2 === 1) {
+						let x = Math.round(i / 2) - 1
+						console.log(x)
 						imagesHTML += `
-						<h3 class="internet-cafes__header-text palette-${cafes[i].palette}" data-order=${i}>${cafes[i].place}</h3>
+						<h3 class="internet-cafes__header-text palette-${cafes[x].palette}" data-order=${x}>${cafes[x].place}</h3>
 						`
 					}
 				})
@@ -137,7 +139,7 @@ import social from '../../shared/social'
 			const hed = document.querySelector('.post-header__text__title')
 			if (hed) {
 				hed.innerHTML = `
-				<span class="prefix">Take a trip around the world's</span>
+				<span class="prefix">A look at the world's last</span>
 				<span>internet cafes</span>
 			`
 			}
@@ -191,11 +193,12 @@ import social from '../../shared/social'
 		getTOCHeader(article) {
 			let header
 			if (article.place && article.country) {
-				const loc = article.place
+				const loc = article.place + ', ' + article.country
 				header = `<strong>${loc}</strong>`
 			} else {
 				header = `<strong>${article.hed}</strong>`
 			}
+			
 			return header
 		},
 
