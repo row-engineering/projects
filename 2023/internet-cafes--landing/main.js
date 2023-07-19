@@ -42,14 +42,14 @@ import social from '../../shared/social'
 		},
 
 		init(articles) {
+			window.addEventListener('imagesloaded', () => document.body.classList.add('internet-cafes'))
+			
 			this.addCustomHeader()
 			this.initHistory()
 			this.saveArticlesData(articles)
 			this.addCustomNav()
 			this.addEventListeners()
 			this.loadNextArticle()
-
-			document.body.classList.add('internet-cafes')
 		},
 
 		/**********
@@ -72,6 +72,7 @@ import social from '../../shared/social'
 				const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
 				const path = `${base}/wp-content/projects/2023/internet-cafes--landing/assets`
 
+				let totalImgs = 0
 				let imagesHTML = ''
 				headerImages.forEach((m, i) => {
 					imagesHTML += `
@@ -79,6 +80,7 @@ import social from '../../shared/social'
 						<img src="${path}/${m.path}">
 					</div>
 					`
+
 					if (i/2 < cafes.length && i % 2 === 1) {
 						let x = Math.round(i / 2) - 1
 						console.log(x)
@@ -86,9 +88,32 @@ import social from '../../shared/social'
 						<h3 class="internet-cafes__header-text palette-${cafes[x].palette}" data-order=${x}>${cafes[x].place}</h3>
 						`
 					}
+
+					totalImgs++
 				})
 
 				headerMediaContainer.innerHTML = imagesHTML
+
+				let totalLoaded = 0
+				const images = headerMediaContainer.querySelectorAll('img')
+				images.forEach(img => {
+					if (img.complete) {
+						totalLoaded++
+					} else {
+						img.addEventListener('load', () => {
+							totalLoaded++
+							if (totalLoaded === totalImgs) {
+								const customEvent = new Event('imagesloaded')
+								window.dispatchEvent(customEvent)
+							}
+						})
+					}
+				})
+
+				if (totalLoaded === totalImgs) {
+					const customEvent = new Event('imagesloaded')
+					window.dispatchEvent(customEvent)
+				}
 			}
 		},
 
@@ -96,28 +121,28 @@ import social from '../../shared/social'
 			const fadein = function(entries) {
 				entries.forEach((entry) => {
 					const el = entry.target
-				  if (entry.intersectionRatio !== 1) {
+					if (entry.intersectionRatio !== 1) {
 					el.style.opacity = 0
-					el.style.filter = 'blur(1.5rem)' 
-				  } else if (entry.intersectionRatio){
+					el.style.filter = 'blur(1.5rem)'
+					} else if (entry.intersectionRatio){
 					el.style.opacity = 1
-					el.style.filter = 'blur(0)' 
-				  }
+					el.style.filter = 'blur(0)'
+					}
 				})
-			  }
-			  const observer = new IntersectionObserver((entries) => fadein(entries), { rootMargin: '10% 0px -20%', threshold: 1 })
+				}
+				const observer = new IntersectionObserver((entries) => fadein(entries), { rootMargin: '10% 0px -20%', threshold: 1 })
 
-			  this.headerImages.forEach((img) => {
+				this.headerImages.forEach((img) => {
 						observer.observe(img)
 					})
-				/*	
+				/*
 			const size = Math.abs(this.headerMedia.getBoundingClientRect().bottom)
 			const increment = size / 240
 			this.headerImages.forEach(image => {
 				const order = image.getAttribute('data-order') || (Math.random() * 10)
 				if (order === '0' || Math.abs(this.headerMedia.getBoundingClientRect().top) > (increment * order)) {
 					image.style.opacity = 1
-					image.style.filter = 'blur(0)' 
+					image.style.filter = 'blur(0)'
 				} else {
 					image.style.opacity = 0
 					image.style.filter = 'blur(1.5rem)'
@@ -130,8 +155,8 @@ import social from '../../shared/social'
 				const order = image.getAttribute('data-order') || (Math.random() * 10)
 				if (order === '0') {
 					image.style.opacity = 1
-					image.style.filter = 'blur(0)' 
-				} 
+					image.style.filter = 'blur(0)'
+				}
 			})
 		},
 
@@ -238,9 +263,9 @@ import social from '../../shared/social'
 		saveArticlesData(articles) {
 			articles.forEach(article => {
 				const matchingCafe = cafes.filter((m) => m.country === article.metadata.country.label)
-				
+
 				if (matchingCafe && matchingCafe.length > 0) {
-					const cafe = matchingCafe[0]					
+					const cafe = matchingCafe[0]
 					const domain = location.href.match('.([a-z]+)\/')[1];
 					const path = article.link.replace(new RegExp('(http(s)?:\/\/)?restofworld.' + `(${domain})`), '')
 					this.articles.unshift({

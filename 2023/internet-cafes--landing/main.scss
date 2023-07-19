@@ -1,45 +1,34 @@
 @import '../../symlinked-styles/production/variables';
 @import '../internet-cafes/main';
 
-.page--article.internet-cafes .masthead {
-	--mast-color: white;
-	--mast-accent: white;
-}
-
-.post--full {
-
-	/* HEADER */
-
-	.post-header {
-		height: max-content;
-		margin-bottom: -100px;
-		z-index: 0;
-		overflow: visible;
-
+// styles that should apply ASAP, before custom class is added
+.page--article {
+	.post--full .post-header {
 		&__text {
 			font-family: $moderat;
 			text-align: center;
-			width: calc(100% - 40px);
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-start;
 			align-items: center;
+			width: calc(100% - 40px);
 			height: 100%;
 			max-width: none;
 			margin: 0 20px;
-			display: flex;
-			flex-direction: column;
-			justify-content: start;
-			padding-top: 35%;
+			padding-top: 42%;
 
 			&::before {
 				display: none;
 			}
 
 			&__title {
-				/* stylelint-disable-next-line declaration-no-important */
-				max-width: 500px !important;
 				display: flex;
 				flex-direction: column;
 				font-size: 9rem;
 				line-height: 8rem;
+				text-transform: lowercase;
+				/* stylelint-disable-next-line declaration-no-important */
+				max-width: 500px !important;
 
 				.prefix {
 					font-family: $monospace;
@@ -55,12 +44,58 @@
 		}
 
 		&__image {
+			img,
+			.internet-cafes__header-text {
+				visibility: hidden;
+			}
+		}
+	}
 
+	@media (min-width: 400px) {
+		.post--full .post-header__text {
+			padding-top: 42%;
+		}
+	}
+
+	@media (min-width: $tablet) {
+		.post--full .post-header__text {
+			&__title {
+				font-size: 16rem;
+				line-height: 14.4rem;
+				/* stylelint-disable-next-line declaration-no-important */
+				max-width: 1000px !important;
+
+				.prefix {
+					font-size: 2.7rem;
+				}
+			}
+		}
+	}
+
+	@media (min-width: $xlarge) {
+		.post--full .post-header__text {
+			padding-top: 15%;
+		}
+	}
+}
+
+.page--article.internet-cafes .post--full {
+
+	/* HEADER */
+
+	.post-header {
+		height: max-content;
+		margin-bottom: -100px;
+		z-index: 0;
+		overflow: visible;
+
+		&__image {
 			z-index: -1;
 
 			.image__container {
 				overflow: visible;
-				height: auto;
+				height: fit-content;
+				padding-bottom: 0;
 
 				&.image__container--parallax {
 					height: fit-content;
@@ -82,8 +117,9 @@
 
 					.internet-cafes__header-text {
 						color: transparent;
-						-webkit-text-stroke: 1px var(--pastel);
 						font-size: 4rem;
+						-webkit-text-stroke: 1px var(--pastel);
+						visibility: visible;
 					}
 
 					.internet-cafes__header-image,
@@ -94,6 +130,7 @@
 
 						img {
 							position: relative;
+							visibility: visible;
 						}
 
 						&:nth-child(1) {
@@ -188,9 +225,9 @@
 						&:nth-child(14) {
 							grid-column: 8 / span 4;
 							margin-top: -100%;
-							z-index: 1;
 							margin-left: -20%;
 							border: 1px solid $pastel-70;
+							z-index: 1;
 						}
 
 						&:nth-child(15) {
@@ -220,9 +257,9 @@
 
 						&:nth-child(18) {
 							grid-column: 5 / span 6;
-							z-index: 1;
 							grid-row: 10;
 							margin-top: -10%;
+							z-index: 1;
 						}
 					}
 				}
@@ -230,17 +267,7 @@
 		}
 	}
 
-	&.post.has-gradient .post-header::after {
-		background: transparent;
-		height: 100%;
-	}
-
-	.post-image-credit {
-		display: none;
-	}
-
 	.post-subheader {
-
 		&,
 		& a {
 			color: white;
@@ -259,10 +286,6 @@
 
 	@media (min-width: 400px) {
 		.post-header {
-			&__text {
-				padding-top: 42%;
-			}
-
 			&__image .image__container .image__wrapper .internet-cafes__header-image {
 				&:nth-child(5) {
 					margin-top: 100%;
@@ -273,36 +296,31 @@
 	}
 
 	@media (min-width: 600px) {
-		.post-header {
-			&__image .image__container .image__wrapper .internet-cafes__header-image {
-				&:nth-child(5) {
-					margin-top: 80%;
-				}
-
+		.post-header__image .image__container .image__wrapper .internet-cafes__header-image {
+			&:nth-child(5) {
+				margin-top: 80%;
 			}
 		}
 	}
 
 	@media (min-width: $tablet) {
 		.post-header {
-			margin-bottom: -100px;
-
 			&__text {
+				padding-top: 14%;
+
 				&__title {
-					font-size: 16rem;
-					line-height: 14.4rem;
+					font-size: 12rem;
+					line-height: 10.4rem;
 					/* stylelint-disable-next-line declaration-no-important */
-					max-width: 1000px !important;
+					max-width: 600px !important;
 
 					.prefix {
-						font-size: 2.7rem;
+						font-size: 2rem;
 					}
 				}
 			}
 
-
 			&__image .image__container {
-
 				.image__wrapper {
 					grid-template-columns: repeat(24, 1fr);
 
@@ -402,8 +420,8 @@
 						}
 
 						&:nth-child(15) {
-							grid-column: 17 / span 5;
-							margin-top: -120%;
+							grid-column: 16 / span 5;
+							margin-top: -160%;
 							grid-row: auto;
 						}
 
@@ -427,7 +445,6 @@
 					}
 				}
 			}
-
 		}
 
 		.post-subheader {
@@ -441,6 +458,17 @@
 		.post-header {
 			&__text {
 				padding-top: 15%;
+
+				&__title {
+					font-size: 16rem;
+					line-height: 14.4rem;
+					/* stylelint-disable-next-line declaration-no-important */
+					max-width: 1000px !important;
+
+					.prefix {
+						font-size: 2.7rem;
+					}
+				}
 			}
 		}
 	}
@@ -478,17 +506,11 @@
 			}
 		}
 	}
-
-}
-
-.article--full .post--regular .post-header__image .image__container {
-	padding-bottom: 0;
-	height: fit-content;
 }
 
 /* LAZY-LOADED ARTICLES */
 
-.post--regular {
+.article--full .post--regular {
 
 	.post-header__text::before,
 	.post-subheader::before {
@@ -498,11 +520,39 @@
 	.post-header {
 		height: auto;
 		margin: 0 auto;
-
+		display: flex;
+		flex-direction: column;
+		padding-top: 40px;
+		width: calc(100vw - 40px);
+		max-width: 1200px;
+	
 		&__text {
 			position: relative;
 			max-width: 100%;
 			margin: 0 auto;
+			order: 1;
+		}
+
+		&__image {
+			padding-bottom: 0;
+			height: fit-content;
+			height: 100%;
+
+			&.image {
+				position: relative;
+				width: 100%;
+				max-width: none;
+				margin: 0;
+			}
+						
+			.image__container {
+				position: relative;
+				overflow: hidden;
+
+				.image__wrapper {
+					overflow: visible;
+				}
+			}
 		}
 	}
 
