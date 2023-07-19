@@ -75,7 +75,7 @@ import social from '../../shared/social'
 				let imagesHTML = ''
 				headerImages.forEach((m, i) => {
 					imagesHTML += `
-					<div class="internet-cafes__header-image" data-order=${m.order}>
+					<div class="internet-cafes__header-image">
 						<img src="${path}/${m.path}">
 					</div>
 					`
@@ -198,7 +198,7 @@ import social from '../../shared/social'
 			} else {
 				header = `<strong>${article.hed}</strong>`
 			}
-			
+
 			return header
 		},
 
