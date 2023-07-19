@@ -83,7 +83,6 @@ import social from '../../shared/social'
 
 					if (i/2 < cafes.length && i % 2 === 1) {
 						let x = Math.round(i / 2) - 1
-						console.log(x)
 						imagesHTML += `
 						<h3 class="internet-cafes__header-text palette-${cafes[x].palette}" data-order=${x}>${cafes[x].place}</h3>
 						`
@@ -164,7 +163,7 @@ import social from '../../shared/social'
 			const hed = document.querySelector('.post-header__text__title')
 			if (hed) {
 				hed.innerHTML = `
-				<span class="prefix">A look at the world's last</span>
+				<span class="prefix">The world's last</span>
 				<span>internet cafes</span>
 			`
 			}
