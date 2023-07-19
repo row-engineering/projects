@@ -27,7 +27,7 @@
 			display: flex;
 			flex-direction: column;
 			justify-content: start;
-			padding-top: 30vh;
+			padding-top: 35%;
 
 			&::before {
 				display: none;
@@ -39,7 +39,7 @@
 				display: flex;
 				flex-direction: column;
 				font-size: 9rem;
-
+				line-height: 8rem;
 
 				.prefix {
 					font-family: $monospace;
@@ -106,41 +106,41 @@
 							grid-row: 3;
 							grid-column: 8 / span 4;
 							margin-left: -35px;
-							margin-top: 16vh;
+							margin-top: 130%;
 							border: 1px solid $pastel-30;
 						}
 
 						&:nth-child(3) {
 							grid-column: 3 / span 2;
-							margin-top: -10vh;
+							margin-top: -70%;
 							z-index: 1;
 						}
 
 						&:nth-child(4) {
 							grid-column: 7 / span 5;
 							grid-row: 1;
-							margin-top: 13vh;
+							margin-top: 50%;
 							margin-left: -25px;
 							border: 1px solid $pastel-40;
 						}
 
 						&:nth-child(5) {
 							grid-column: 1 / span 5;
-							margin-top: 25vh;
+							margin-top: 130%;
 							border: 1px solid $pastel-30;
 						}
 
 						&:nth-child(6) {
 							grid-column: 5 / span 3;
 							grid-row: 4;
-							margin-top: -70vh;
+							margin-top: -525%;
 							z-index: 1;
 						}
 
 						&:nth-child(7) {
 							grid-column: 6 / span 7;
 							grid-row: 4;
-							margin-top: -8vh;
+							margin-top: -5%;
 							margin-left: -30px;
 							border: 1px solid $pastel-60;
 						}
@@ -152,7 +152,7 @@
 
 						&:nth-child(9) {
 							grid-column: 3 / span 3;
-							margin-top: -20vh;
+							margin-top: -80%;
 							padding-left: 25px;
 							z-index: 1;
 						}
@@ -171,7 +171,7 @@
 
 						&:nth-child(12) {
 							grid-column: 2 / span 3;
-							margin-top: -3vh;
+							margin-top: -15%;
 							z-index: 1;
 							text-align: center;
 						}
@@ -187,7 +187,7 @@
 
 						&:nth-child(14) {
 							grid-column: 8 / span 4;
-							margin-top: -16vh;
+							margin-top: -100%;
 							z-index: 1;
 							margin-left: -20%;
 							border: 1px solid $pastel-70;
@@ -196,7 +196,7 @@
 						&:nth-child(15) {
 							grid-column: 8 / span 3;
 							grid-row: 7;
-							margin-top: -33vh;
+							margin-top: -250%;
 							z-index: 1;
 						}
 
@@ -213,15 +213,16 @@
 
 						&:nth-child(17) {
 							grid-column: 2 / span 6;
-							margin-top: -10vw;
+							margin-top: -20%;
 							z-index: 1;
 							border: 1px solid $pastel-20;
 						}
 
 						&:nth-child(18) {
-							grid-column: 7 / span 6;
+							grid-column: 5 / span 6;
 							z-index: 1;
 							grid-row: 10;
+							margin-top: -10%;
 						}
 					}
 				}
@@ -256,18 +257,43 @@
 		}
 	}
 
+	@media (min-width: 400px) {
+		.post-header {
+			&__text {
+				padding-top: 42%;
+			}
+
+			&__image .image__container .image__wrapper .internet-cafes__header-image {
+				&:nth-child(5) {
+					margin-top: 100%;
+				}
+
+			}
+		}
+	}
+
+	@media (min-width: 600px) {
+		.post-header {
+			&__image .image__container .image__wrapper .internet-cafes__header-image {
+				&:nth-child(5) {
+					margin-top: 80%;
+				}
+
+			}
+		}
+	}
+
 	@media (min-width: $tablet) {
 		.post-header {
 			margin-bottom: -100px;
 
 			&__text {
-				padding-top: 20vh;
-
 				&__title {
 					font-size: 16rem;
+					line-height: 14.4rem;
 					/* stylelint-disable-next-line declaration-no-important */
-					max-width: 1000px!important;
-	
+					max-width: 1000px !important;
+
 					.prefix {
 						font-size: 2.7rem;
 					}
@@ -300,13 +326,13 @@
 
 						&:nth-child(3) {
 							grid-column: 16 / span 3;
-							margin-top: -150%;
+							margin-top: -200%;
 						}
 
 						&:nth-child(4) {
 							grid-row: auto;
 							grid-column: 19 / span 6;
-							margin-top: -75%;
+							margin-top: -30%;
 							margin-left: 0;
 						}
 
@@ -317,7 +343,7 @@
 
 						&:nth-child(6) {
 							grid-column: 2 / span 5;
-							margin-top: -400%;
+							margin-top: -260%;
 							grid-row: auto;
 						}
 
@@ -351,21 +377,21 @@
 
 						&:nth-child(11) {
 							grid-column: 5 / span 5;
-							margin-top: 100px;
+							margin-top: -20%;
 							margin-left: -20%;
 						}
 
 						&:nth-child(12) {
 							grid-column: 10 / span 6;
-							margin-top: -35%;
+							margin-top: -85%;
 							margin-left: -150%;
 						}
 
 						&:nth-child(13) {
 							display: inherit;
 							grid-column: 16 / span 4;
-							margin-top: -30%;
-							margin-left: -125%;
+							margin-top: -40%;
+							margin-left: -90%;
 							padding-right: 50%;
 						}
 
@@ -377,7 +403,7 @@
 
 						&:nth-child(15) {
 							grid-column: 17 / span 5;
-							margin-top: -200%;
+							margin-top: -120%;
 							grid-row: auto;
 						}
 
@@ -388,15 +414,15 @@
 
 						&:nth-child(17) {
 							grid-column: 11 / span 7;
-							margin-top: -15%;
+							margin-top: -40%;
 							margin-bottom: 10%;
 						}
 
 						&:nth-child(18) {
 							grid-column: 7 / span 7;
 							grid-row: auto;
-							margin-top: -100%;
-							margin-left: -5%;
+							margin-top: -80%;
+							margin-left: -10%;
 						}
 					}
 				}
@@ -415,15 +441,6 @@
 		.post-header {
 			&__text {
 				padding-top: 15%;
-			}
-
-			&__image .image__container .image__wrapper {
-				.internet-cafes__header-image,
-				.internet-cafes__header-text {
-					&:nth-child(12) {
-						margin-left: -200px;
-					}
-				}
 			}
 		}
 	}
