@@ -43,7 +43,7 @@ import social from '../../shared/social'
 
 		init(articles) {
 			window.addEventListener('imagesloaded', () => document.body.classList.add('internet-cafes'))
-			
+
 			this.addCustomHeader()
 			this.initHistory()
 			this.saveArticlesData(articles)
@@ -59,11 +59,6 @@ import social from '../../shared/social'
 		addCustomHeader() {
 			this.insertHeaderPhotos()
 			this.insertCustomHed()
-			//window.addEventListener('throttledscroll', () => )
-			//window.addEventListener('load', () => this.loadImages())
-			this.headerMedia = this.headerContainer.querySelector('.post-header__image')
-			this.headerImages = this.headerMedia.querySelectorAll('.internet-cafes__header-image, .internet-cafes__header-text')
-			//this.unblurImages()
 		},
 
 		insertHeaderPhotos() {
@@ -81,7 +76,7 @@ import social from '../../shared/social'
 					</div>
 					`
 
-					if (i/2 < cafes.length && i % 2 === 1) {
+					if (i / 2 < cafes.length && i % 2 === 1) {
 						let x = Math.round(i / 2) - 1
 						imagesHTML += `
 						<h3 class="internet-cafes__header-text palette-${cafes[x].palette}" data-order=${x}>${cafes[x].place}</h3>
@@ -112,50 +107,33 @@ import social from '../../shared/social'
 				if (totalLoaded === totalImgs) {
 					const customEvent = new Event('imagesloaded')
 					window.dispatchEvent(customEvent)
+					this.headerMedia = this.headerContainer.querySelector('.post-header__image')
+					this.headerImages = this.headerMedia.querySelectorAll('.internet-cafes__header-image, .internet-cafes__header-text')
+					this.unblurImages()
 				}
 			}
 		},
 
 		unblurImages() {
-			const fadein = function(entries) {
+			const fadein = function (entries) {
 				entries.forEach((entry) => {
-					const el = entry.target
-					if (entry.intersectionRatio !== 1) {
-					el.style.opacity = 0
-					el.style.filter = 'blur(1.5rem)'
-					} else if (entry.intersectionRatio){
-					el.style.opacity = 1
-					el.style.filter = 'blur(0)'
+					if (entry.isIntersecting) {
+						const el = entry.target
+						if (entry.intersectionRatio < .5) {
+							el.style.opacity = 0
+							el.style.filter = 'blur(1.5rem)'
+							el.style.transitionDelay = '0s'
+						} else if (entry.intersectionRatio) {
+							el.style.opacity = 1
+							el.style.filter = 'blur(0)'
+						}	
 					}
 				})
-				}
-				const observer = new IntersectionObserver((entries) => fadein(entries), { rootMargin: '10% 0px -20%', threshold: 1 })
+			}
+			const observer = new IntersectionObserver((entries) => fadein(entries), { threshold: [0, .85, 1] })
 
-				this.headerImages.forEach((img) => {
-						observer.observe(img)
-					})
-				/*
-			const size = Math.abs(this.headerMedia.getBoundingClientRect().bottom)
-			const increment = size / 240
-			this.headerImages.forEach(image => {
-				const order = image.getAttribute('data-order') || (Math.random() * 10)
-				if (order === '0' || Math.abs(this.headerMedia.getBoundingClientRect().top) > (increment * order)) {
-					image.style.opacity = 1
-					image.style.filter = 'blur(0)'
-				} else {
-					image.style.opacity = 0
-					image.style.filter = 'blur(1.5rem)'
-				}
-			})*/
-		},
-
-		loadImages() {
-			this.headerImages.forEach(image => {
-				const order = image.getAttribute('data-order') || (Math.random() * 10)
-				if (order === '0') {
-					image.style.opacity = 1
-					image.style.filter = 'blur(0)'
-				}
+			this.headerImages.forEach((img) => {
+				observer.observe(img)
 			})
 		},
 
