@@ -276,6 +276,10 @@ import social from '../../shared/social'
     customMarkup() {
 			this.photogByline(document)
       this.modifyGalleryCaptions(document)
+      let city = cafes.filter((m) => m.country === _row.country[0])
+      if (city[0]) {
+        this.addKicker(document, city[0].place)
+      }
     },
 
 		/**

@@ -1,96 +1,45 @@
 {
-	"title": "Interneet Cafes",
+	"title": "Internet Cafes",
 	"link": "https:\/\/restofworld.org",
 	"description": "Reporting Global Tech Stories",
 	"items": [
 		{
+			"id": 48599,
+			"title": "Internet Cafes in Kampala, Uganda",
+			"link": "/2023/internet-cafes-kampala-uganda/",
+			"metadata": {
+				"keywords": "",
+				"sections": "Global",
+				"country": {
+					"label": "Uganda",
+					"slug": "uganda"
+				},
+				"region": {
+					"label": "Africa",
+					"slug": "africa"
+				}
+			}
+		},
+		{
+			"id": 48597,
+			"title": "Internet Cafes in Kathmandu, Nepal",
+			"link": "/2023/internet-cafes-kathmandu-nepal/",
+			"metadata": {
+				"keywords": "",
+				"sections": "Global",
+				"country": {
+					"label": "Nepal",
+					"slug": "nepal"
+				},
+				"region": {
+					"label": "Asia",
+					"slug": "asia"
+				}
+			}
+		},
+		{
 			"id": 48585,
-			"title": "Along avenue Santa Ifig\u00eania, Brazil&#8217;s home for electronics",
-			"link": "/2023/internet-cafes-sao-paulo-brazil/",
-			"metadata": {
-				"keywords": "",
-				"sections": "Global",
-				"country": {
-					"label": "Brazil",
-					"slug": "brazil"
-				},
-				"region": {
-					"label": "Latin America",
-					"slug": "latin-america"
-				}
-			}
-		},
-		{
-			"id": 48587,
-			"title": "Akihabara &#8211; Tokyo, Japan",
-			"link": "/2023/internet-cafes-tokyo-japan/",
-			"metadata": {
-				"keywords": "",
-				"sections": "Global",
-				"country": {
-					"label": "Japan",
-					"slug": "japan"
-				},
-				"region": {
-					"label": "Asia",
-					"slug": "asia"
-				}
-			}
-		},
-		{
-			"id": 48589,
-			"title": "Guanghua Digital Plaza &#8211; Taipei, Taiwan",
-			"link": "/2023/internet-cafes-taipei-taiwan/",
-			"metadata": {
-				"keywords": "",
-				"sections": "Global",
-				"country": {
-					"label": "Taiwan",
-					"slug": "taiwan"
-				},
-				"region": {
-					"label": "Asia",
-					"slug": "asia"
-				}
-			}
-		},
-		{
-			"id": 48591,
-			"title": "A two-kilometer walk along SP Road, Bengaluru\u2019s electronic\u2019s hub",
-			"link": "/2023/internet-cafes-bengaluru-india/",
-			"metadata": {
-				"keywords": "",
-				"sections": "Global",
-				"country": {
-					"label": "India",
-					"slug": "india"
-				},
-				"region": {
-					"label": "South Asia",
-					"slug": "south-asia"
-				}
-			}
-		},
-		{
-			"id": 48591,
-			"title": "Inside Mexico City\u2019s El bazar de Lomas Verdes",
-			"link": "/2023/internet-cafes-mexico-city-mexico/",
-			"metadata": {
-				"keywords": "",
-				"sections": "Global",
-				"country": {
-					"label": "Mexico",
-					"slug": "mexico"
-				},
-				"region": {
-					"label": "Latin America",
-					"slug": "latin-america"
-				}
-			}
-		},
-		{
-			"id": 48595,
-			"title": "The infamous Computer Village, a Lagos institution",
+			"title": "Internet Cafes in Lagos, Nigeria",
 			"link": "/2023/internet-cafes-lagos-nigeria/",
 			"metadata": {
 				"keywords": "",
@@ -106,36 +55,53 @@
 			}
 		},
 		{
-			"id": 35893,
-			"title": "Inside Jakarta&#8217;s Glodok Market",
-			"link": "/2023/internet-cafes-jakarta-indonesia/",
+			"id": 48551,
+			"title": "Internet Cafes in Mexico City, Mexico",
+			"link": "/2023/internet-cafes-mexico-city-mexico/",
 			"metadata": {
 				"keywords": "",
 				"sections": "Global",
 				"country": {
-					"label": "Indonesia",
-					"slug": "indonesia"
+					"label": "Mexico",
+					"slug": "mexico"
 				},
 				"region": {
-					"label": "Asia",
-					"slug": "asia"
+					"label": "Latin America",
+					"slug": "latin-america"
 				}
 			}
 		},
 		{
 			"id": 48599,
-			"title": "Hong Kong\u2019s wonderland for gadget crazes",
-			"link": "/2023/internet-cafes-hong-kong/",
+			"title": "Salta, Argentina",
+			"link": "/2023/internet-cafes-salta-argentina/",
 			"metadata": {
 				"keywords": "",
 				"sections": "Global",
 				"country": {
-					"label": "Hong Kong",
-					"slug": "hong-kong"
+					"label": "Argentina",
+					"slug": "argentina"
 				},
 				"region": {
+					"label": "Latin America",
+					"slug": "latin-america"
+				}
+			}
+		},
+		{
+			"id": 48591,
+			"title": "Hong Kong, China",
+			"link": "/2023/internet-cafes-lagos-nigeria/",
+			"metadata": {
+				"keywords": "",
+				"sections": "Global",
+				"country": {
 					"label": "China",
 					"slug": "china"
+				},
+				"region": {
+					"label": "Asia",
+					"slug": "asia"
 				}
 			}
 		}

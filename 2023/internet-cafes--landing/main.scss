@@ -12,7 +12,6 @@
 
 	.post-header {
 		height: max-content;
-		margin-bottom: -100px;
 		z-index: 0;
 		overflow: visible;
 
@@ -27,7 +26,7 @@
 			display: flex;
 			flex-direction: column;
 			justify-content: start;
-			padding-top: 35%;
+			padding-top: 42%;
 
 			&::before {
 				display: none;
@@ -259,10 +258,6 @@
 
 	@media (min-width: 400px) {
 		.post-header {
-			&__text {
-				padding-top: 42%;
-			}
-
 			&__image .image__container .image__wrapper .internet-cafes__header-image {
 				&:nth-child(5) {
 					margin-top: 100%;
@@ -285,21 +280,20 @@
 
 	@media (min-width: $tablet) {
 		.post-header {
-			margin-bottom: -100px;
-
 			&__text {
+				padding-top: 14%;
+
 				&__title {
-					font-size: 16rem;
-					line-height: 14.4rem;
+					font-size: 12rem;
+					line-height: 10.4rem;
 					/* stylelint-disable-next-line declaration-no-important */
-					max-width: 1000px !important;
+					max-width: 600px !important;
 
 					.prefix {
-						font-size: 2.7rem;
+						font-size: 2rem;
 					}
 				}
 			}
-
 
 			&__image .image__container {
 
@@ -402,8 +396,8 @@
 						}
 
 						&:nth-child(15) {
-							grid-column: 17 / span 5;
-							margin-top: -120%;
+							grid-column: 16 / span 5;
+							margin-top: -160%;
 							grid-row: auto;
 						}
 
@@ -441,6 +435,17 @@
 		.post-header {
 			&__text {
 				padding-top: 15%;
+
+				&__title {
+					font-size: 16rem;
+					line-height: 14.4rem;
+					/* stylelint-disable-next-line declaration-no-important */
+					max-width: 1000px !important;
+
+					.prefix {
+						font-size: 2.7rem;
+					}
+				}
 			}
 		}
 	}
