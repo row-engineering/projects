@@ -548,7 +548,9 @@
 			.image__container {
 				position: relative;
 				overflow: hidden;
-
+				height: auto;
+				padding-bottom: 0;
+			
 				.image__wrapper {
 					overflow: visible;
 				}
