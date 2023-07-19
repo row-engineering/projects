@@ -348,7 +348,7 @@ import social from '../../shared/social'
 		},
 
 		getTOCHeader(article) {
-			const loc = article.place
+			const loc = article.place + ', ' + article.country
 			return `<strong>${loc}</strong>`
 		},
 
