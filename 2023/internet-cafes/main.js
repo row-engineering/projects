@@ -43,13 +43,12 @@ import social from '../../shared/social'
     },
 
     init(articles) {
+      document.body.classList.add('internet-cafes', 'shadow-ban')
       this.customMarkup()
 			this.fadeInImages(document)
       this.initHistory()
       this.initArticleLazyLoading(articles)
-      this.addEventListeners()
-      
-      document.body.classList.add('internet-cafes', 'shadow-ban')
+      this.addEventListeners()      
     },
 
     /****************
