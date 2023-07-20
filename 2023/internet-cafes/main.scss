@@ -45,6 +45,7 @@
 	// ARTICLE OVERRIDES
 	.progress-bar,
 	&.mast-ahoy .masthead,
+  &.show-nav .masthead,
 	.post-header__text__section,
 	.post-image-credit,
 	.post-content > p .endmark__background,
@@ -388,6 +389,10 @@
         .post-header__text__section + .post-header__text__title {
           margin-top: 32px;
         }
+      }
+
+      &__image {
+        min-height: 52vw; 
       }
     }
 
@@ -995,6 +1000,13 @@
       }
     }
   }
+  
+  @media (min-width: $xlarge) {
+    .post-header__image {
+      min-height: 675px; 
+    }
+  }
+
   &:last-of-type {
     .post-footer {
       display: block;

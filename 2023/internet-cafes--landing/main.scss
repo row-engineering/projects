@@ -70,13 +70,13 @@
 
 	@media (min-width: $tablet) {
 		.post--full .post-header__text {
-			padding-top: 14%;
+			padding-top: 18%;
 
 			&__title {
-				font-size: 16rem;
-				line-height: 14.4rem;
+				font-size: 13rem;
+				line-height: 11rem;
 				/* stylelint-disable-next-line declaration-no-important */
-				max-width: 1000px !important;
+				max-width: 500px !important;
 
 				.prefix {
 					font-size: 2.7rem;
@@ -88,6 +88,13 @@
 	@media (min-width: $xlarge) {
 		.post--full .post-header__text {
 			padding-top: 15%;
+
+			&__title {
+				font-size: 16rem;
+				line-height: 14.4rem;
+				/* stylelint-disable-next-line declaration-no-important */
+				max-width: 1000px !important;
+			}
 		}
 	}
 }
@@ -185,7 +192,7 @@
 						&:nth-child(6) {
 							grid-column: 5 / span 3;
 							grid-row: 4;
-							margin-top: -525%;
+							margin-top: -590%;
 							z-index: 1;
 							transition-delay: .2s;
 						}
@@ -306,8 +313,16 @@
 	@media (min-width: 400px) {
 		.post-header {
 			&__image .image__container .image__wrapper .internet-cafes__header-image {
+				&:nth-child(2) {
+					margin-top: 40%;
+				}
+				
 				&:nth-child(5) {
 					margin-top: 100%;
+				}
+
+				&:nth-child(6) {
+					margin-top: -525%;
 				}
 
 			}
@@ -324,7 +339,6 @@
 
 	@media (min-width: $tablet) {
 		.post-header {
-
 			&__image .image__container {
 				.image__wrapper {
 					grid-template-columns: repeat(24, 1fr);
@@ -361,7 +375,7 @@
 
 						&:nth-child(5) {
 							grid-column: 5 / span 4;
-							margin-top: 20%;
+							margin-top: 235px;
 						}
 
 						&:nth-child(6) {
@@ -472,6 +486,15 @@
 
 					.prefix {
 						font-size: 2.7rem;
+					}
+				}
+			}
+
+			&__image .image__container .image__wrapper {
+				.internet-cafes__header-image,
+				.internet-cafes__header-text {
+					&:nth-child(5) {
+						margin-top: 80px;
 					}
 				}
 			}
