@@ -3,6 +3,11 @@
 
 // styles that should apply ASAP, before custom class is added
 .page--article {
+	.masthead-navigation__cta .button {
+		background-color: white;
+		color: var(--body);
+	}
+
 	.post--full .post-header {
 		&__text {
 			font-family: $moderat;
@@ -319,6 +324,7 @@
 
 	@media (min-width: $tablet) {
 		.post-header {
+
 			&__image .image__container {
 				.image__wrapper {
 					grid-template-columns: repeat(24, 1fr);
