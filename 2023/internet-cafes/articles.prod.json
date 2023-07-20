@@ -4,15 +4,66 @@
 	"description": "Reporting Global Tech Stories",
 	"items": [
 		{
-			"id": 57065,
-			"title": "Internet Cafes in Kampala, Uganda",
-			"link": "/2023/internet-cafes-uganda/",
+			"id": 57081,
+			"title": "Internet Cafes in Hong Kong, China",
+			"link": "/2023/internet-cafes-hong-kong/",
 			"metadata": {
 				"keywords": "",
 				"sections": "Global",
 				"country": {
-					"label": "Uganda",
-					"slug": "uganda"
+					"label": "China",
+					"slug": "china"
+				},
+				"region": {
+					"label": "Asia",
+					"slug": "asia"
+				}
+			}
+		},
+		{
+			"id": 57078,
+			"title": "Internet Cafes in Salta, Argentina",
+			"link": "/2023/internet-cafes-argentina/",
+			"metadata": {
+				"keywords": "",
+				"sections": "Global",
+				"country": {
+					"label": "Argentina",
+					"slug": "argentina"
+				},
+				"region": {
+					"label": "Latin America",
+					"slug": "latin-america"
+				}
+			}
+		},
+		{
+			"id": 57075,
+			"title": "Internet Cafes in Mexico City, Mexico",
+			"link": "/2023/internet-cafes-mexico/",
+			"metadata": {
+				"keywords": "",
+				"sections": "Global",
+				"country": {
+					"label": "Mexico",
+					"slug": "mexico"
+				},
+				"region": {
+					"label": "Latin America",
+					"slug": "latin-america"
+				}
+			}
+		},
+		{
+			"id": 57072,
+			"title": "Internet Cafes in Lagos, Nigeria",
+			"link": "/2023/internet-cafes-nigeria/",
+			"metadata": {
+				"keywords": "",
+				"sections": "Global",
+				"country": {
+					"label": "Nigeria",
+					"slug": "nigeria"
 				},
 				"region": {
 					"label": "Africa",
@@ -38,70 +89,19 @@
 			}
 		},
 		{
-			"id": 57072,
-			"title": "Internet Cafes in Lagos, Nigeria",
-			"link": "/2023/internet-cafes-nigeria/",
+			"id": 57065,
+			"title": "Internet Cafes in Kampala, Uganda",
+			"link": "/2023/internet-cafes-uganda/",
 			"metadata": {
 				"keywords": "",
 				"sections": "Global",
 				"country": {
-					"label": "Nigeria",
-					"slug": "nigeria"
+					"label": "Uganda",
+					"slug": "uganda"
 				},
 				"region": {
 					"label": "Africa",
 					"slug": "africa"
-				}
-			}
-		},
-		{
-			"id": 57075,
-			"title": "Internet Cafes in Mexico City, Mexico",
-			"link": "/2023/internet-cafes-mexico/",
-			"metadata": {
-				"keywords": "",
-				"sections": "Global",
-				"country": {
-					"label": "Mexico",
-					"slug": "mexico"
-				},
-				"region": {
-					"label": "Latin America",
-					"slug": "latin-america"
-				}
-			}
-		},
-		{
-			"id": 57078,
-			"title": "Salta, Argentina",
-			"link": "/2023/internet-cafes-argentina/",
-			"metadata": {
-				"keywords": "",
-				"sections": "Global",
-				"country": {
-					"label": "Argentina",
-					"slug": "argentina"
-				},
-				"region": {
-					"label": "Latin America",
-					"slug": "latin-america"
-				}
-			}
-		},
-		{
-			"id": 57081,
-			"title": "Hong Kong, China",
-			"link": "/2023/internet-cafes-hong-kong/",
-			"metadata": {
-				"keywords": "",
-				"sections": "Global",
-				"country": {
-					"label": "China",
-					"slug": "china"
-				},
-				"region": {
-					"label": "Asia",
-					"slug": "asia"
 				}
 			}
 		}
