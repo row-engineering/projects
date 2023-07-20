@@ -99,6 +99,9 @@ import social from '../../shared/social'
 							if (totalLoaded === totalImgs) {
 								const customEvent = new Event('imagesloaded')
 								window.dispatchEvent(customEvent)
+								this.headerMedia = this.headerContainer.querySelector('.post-header__image')
+								this.headerImages = this.headerMedia.querySelectorAll('.internet-cafes__header-image, .internet-cafes__header-text')
+								this.unblurImages()
 							}
 						})
 					}
