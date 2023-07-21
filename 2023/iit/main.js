@@ -44,12 +44,10 @@
 						v.innerHTML = `
 							<div class="image__container">
 								<div class="image__wrapper">
-									<img
-										data-src="/wp-content/projects/2023/iit/assets/${graphic}/mobile.svg"
-										data-srcset="/wp-content/projects/2023/iit/assets/${graphic}/mobile.svg 1200w, /wp-content/projects/2023/iit/assets/${graphic}/desktop.svg 2800w"
-										sizes="(max-width: 1440px) calc(100vw - 40px), 1440px"
-										alt=""
-									/>
+									<picture>
+										<source media="(min-width: 700px)" data-srcset="/wp-content/projects/2023/iit/assets/${graphic}/desktop.svg">
+										<img data-src="/wp-content/projects/2023/iit/assets/${graphic}/mobile.svg">
+									</picture>
 								</div>
 							</div>
 							<figcaption class="figcaption" itemprop="caption description"></figcaption>

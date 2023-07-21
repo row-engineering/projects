@@ -1,16 +1,23 @@
 @import '../../symlinked-styles/production/variables';
 
-.iit {
-	&-graphic {
-		background: url(/wp-content/projects/2023/iit/assets/graph-paper.jpg);
-    background-size: cover;
-    padding: 20px;
-		max-width: $mw-minus;
+.iit-graphic {
+	background: url(/wp-content/projects/2023/iit/assets/graph-paper.jpg);
+	background-size: cover;
+	padding: 20px;
+	max-width: $mw-minus;
+
+	img {
+		max-width: 400px;
+		margin: 0 auto;
+	}
+	
+	@media (min-width: 700px) {
+		img {
+			max-width: 1000px;
+		}
 	}
 	
 	@media (min-width: $mw-plus) {
-		&-graphic {
-			max-width: $maxwidth;
-		}
+		max-width: $maxwidth;
 	}
 }
