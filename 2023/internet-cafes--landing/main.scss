@@ -6,6 +6,7 @@
 	.masthead-navigation__cta .button {
 		background-color: white;
 		color: var(--body);
+		border: 1px solid white;
 	}
 
 	.post--full .post-header {
@@ -192,7 +193,7 @@
 						&:nth-child(6) {
 							grid-column: 5 / span 3;
 							grid-row: 4;
-							margin-top: -590%;
+							margin-top: -620%;
 							z-index: 1;
 							transition-delay: .2s;
 						}
@@ -312,25 +313,33 @@
 
 	@media (min-width: 400px) {
 		.post-header {
-			&__image .image__container .image__wrapper .internet-cafes__header-image {
-				&:nth-child(2) {
-					margin-top: 40%;
-				}
-				
-				&:nth-child(5) {
-					margin-top: 100%;
-				}
+			&__image .image__container .image__wrapper {
+				.internet-cafes__header-image,
+				.internet-cafes__header-text {
 
-				&:nth-child(6) {
-					margin-top: -525%;
+					&:nth-child(2) {
+						margin-top: 85%;
+					}
+					
+					&:nth-child(5) {
+						margin-top: 100%;
+					}
+	
+					&:nth-child(6) {
+						margin-top: -590%;
+					}
 				}
-
 			}
 		}
 	}
 
 	@media (min-width: 600px) {
 		.post-header__image .image__container .image__wrapper .internet-cafes__header-image {
+			
+			&:nth-child(2) {
+				margin-top: 50%;
+			}
+
 			&:nth-child(5) {
 				margin-top: 80%;
 			}
