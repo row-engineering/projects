@@ -23,10 +23,6 @@
 	color: var(--black);
 	background-color: $basalt;
 
-	.masthead-eyebrow {
-		display: none;
-	}
-
 	&,
 	& a,
 	& a:hover {
@@ -44,7 +40,8 @@
 
 	// ARTICLE OVERRIDES
 	.progress-bar,
-	&.mast-ahoy .masthead,
+	.masthead-eyebrow,
+	&.show-nav .masthead,
 	.post-header__text__section,
 	.post-image-credit,
 	.post-content > p .endmark__background,
