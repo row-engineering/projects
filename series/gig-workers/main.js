@@ -1,4 +1,4 @@
-// https://restofworld.org/series/gig-workers/
+// https://restofworld.org/2021/the-global-gig-workers/
 
 import ajax from '../../shared/utils/ajax'
 
