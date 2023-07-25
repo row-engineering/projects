@@ -31,16 +31,81 @@ const Defiant50 = {
 	 **********/
 
 	addCustomHeader() {
-		this.headerMarkup()
-		this.initHeader()
+		// if introduction/landing page
+		if (this.currentIdx === 0) {
+			this.headerMarkup()
+			this.initHeader()
+		}
 	},
 
 	headerMarkup() {
+		const header = document.querySelector('.post-header')
+		const hedEl = document.querySelector('h1')
 
+		if (header) {
+			const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
+			const path = `${base}/wp-content/projects/2023/defiant-50/assets`
+			const imgHTML = `
+				<div class="defiant-50__art">
+					<div class="defiant-50__art-hand left" style="background-image: url(${path}/left-fist.png)"></div>
+					<div class="defiant-50__art-boom" style="background-image: url(${path}/boom.png)"></div>
+					<div class="defiant-50__art-hand right" style="background-image: url(${path}/right-fist.png)"></div>
+				</div>
+			`
+			header.insertAdjacentHTML('beforeend', imgHTML)
+
+			this.headerArt = header.querySelector('.defiant-50__art')
+			this.leftFist  = header.querySelector('.defiant-50__art-hand.left')
+			this.rightFist = header.querySelector('.defiant-50__art-hand.right')
+			this.boom 		 = header.querySelector('.defiant-50__art-boom')
+		}
+
+		if (hedEl) {
+			hedEl.innerHTML = `
+				<span class="hed">
+					<span>The</span> <span>defiant</span>
+					<strong>50</strong>
+				</span>
+				<span class="subhed left">
+					<span>Tech companies that are</span>
+				</span>
+				<span class="subhed right">
+					<span>beating the West</span>
+				</span>
+			`
+		}
 	},
 
 	initHeader() {
+		if (this.headerArt) {
+			// if (window.r.interaction) {
+			// 	this.punch()
+			// } else {
+			// 	window.addEventListener('firstinteraction', () => this.punch())
+			// }
 
+			setTimeout(() => this.headerArt.classList.add('punch'), 500)
+			window.addEventListener('scroll', () => this.box())
+		}
+	},
+
+	// punch() {
+	// 	this.headerArt.classList.add('punch')
+	// 	setTimeout(() => this.headerArt.classList.remove('punch'), 300)
+	// },
+
+	box() {
+		if (r.inView(this.headerArt)) {
+			const bottom = this.headerArt.getBoundingClientRect().bottom
+
+			const pctDown = (innerHeight - bottom)/bottom
+			const pctSideways = Math.round(pctDown * 100)
+			const pctOpacity = (100 - pctSideways) / 100
+
+			this.leftFist.style.transform = `translate3d(-${pctSideways}%, 0, 0)`
+			this.rightFist.style.transform = `translate3d(${pctSideways}%, 0, 0)`
+			this.boom.style.opacity = pctOpacity
+		}
 	},
 
 	/**************
@@ -126,7 +191,7 @@ const Defiant50 = {
 		const env = _row && _row.env ? _row.env : 'prod'
 		articles.forEach((article, idx) => {
 			const isInitial = article.path[env] === location.pathname
-			
+
 			this.articles.push({
 				sector: article.sector,
 				path: article.path[env],

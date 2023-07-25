@@ -1,14 +1,16 @@
 @import '../../symlinked-styles/production/variables';
 
-.defiant-50 {
+.article {
 
 	/* ARTICLE OVERRIDES */
 
 	.progress-bar,
 	.masthead-eyebrow,
 	&.show-nav .masthead,
+	.post-header__text::before,
 	.post-header__text__section,
-	.post-image-credit,
+	.post-header__text__dek,
+	.post-subheader::before,
 	.post-content > p .endmark__background,
 	.post-footer,
 	.post + .post .post-subheader__meta-date {
@@ -18,8 +20,9 @@
 	.post.loading-next {
 		margin-bottom: 100vh;
 	}
+}
 
-	/* MASTHEAD */
+.defiant-50 {
 
 	/* NAVIGATION */
 
@@ -165,12 +168,8 @@
 		}
 	}
 
-	.post-content>p.has-drop-cap>span:first-child {
-		color: $basalt;
-	}
-
 	@media (min-width: $desktop) {
-		.defiant-50__nav {
+		&__nav {
 			&-header {
 				transition: top 1s $outexpo;
 				pointer-events: none;
@@ -234,7 +233,7 @@
 	}
 
 	@media (min-width: $maxwidth) {
-		.defiant-50__nav {
+		&__nav {
 			&-header,
 			&-menu {
 				left: 0;
@@ -242,7 +241,151 @@
 		}
 	}
 
-
 	/* HEADER */
 
+		.post:first-child {
+			.post-header {
+				height: calc(var(--vh, 1vh) * 100);
+
+				&__text {
+					padding: 0;
+					width: calc(100% - 40px);
+					bottom: 50%;
+					transform: translateY(50%);
+
+					&__title {
+						color: var(--black, black);
+						text-align: center;
+						text-shadow: none;
+						/* stylelint-disable-next-line declaration-no-important */
+						max-width: none !important;
+						margin: 0;
+
+						.hed {
+							display: block;
+							line-height: 1;
+
+							span {
+								display: block;
+								font-size: min(13vw, 10rem);
+							}
+
+							strong {
+								display: block;
+								font-size: min(65vw, 50rem);
+								margin-top: -0.1em;
+							}
+						}
+
+						.subhed {
+							display: block;
+							color: var(--white, white);
+							font-size: min(5vw, 3.4rem);
+							font-weight: normal;
+
+							&.left {
+								transform: rotate(-3deg);
+								text-align: left;
+							}
+
+							&.right {
+								transform: rotate(4deg);
+								text-align: right;
+							}
+
+							span {
+								padding: .4em;
+								background-color: var(--black, black);
+								border: 1px solid var(--body);
+							}
+						}
+					}
+				}
+			}
+
+			.defiant-50__art {
+				position: relative;
+				height: calc(var(--vh, 1vh) * 100);
+				z-index: 100;
+
+				&-hand,
+				&-boom {
+					position: absolute;
+					height: 100%;
+					top: 0;
+					background-size: auto 50vh;
+					background-position: center;
+					background-repeat: no-repeat;
+				}
+
+				&-hand {
+					position: absolute;
+					height: 100%;
+					width: 50%;
+					top: 0;
+					background-size: auto 50vh;
+					background-repeat: no-repeat;
+
+					&.left {
+						right: 50%;
+						background-position: center right;
+						transform: translate3d(-50%, 0, 0);
+					}
+
+					&.right {
+						left: 50%;
+						background-position: center left;
+						transform: translate3d(50%, 0, 0);
+					}
+				}
+
+				&-boom {
+					width: 100vw;
+					transform: scale(0);
+				}
+
+				&.punch {
+					.defiant-50__art-hand {
+						&.left {
+							transform: translate3d(0, 0, 0);
+							transition: transform 100ms ease-in-out forwards;
+						}
+
+						&.right {
+							transform: translate3d(0, 0, 0);
+							transition: transform 100ms ease-in-out forwards;
+						}
+					}
+
+					.defiant-50__art-boom {
+						animation: boom 120ms ease forwards;
+					}
+				}
+			}
+		}
+}
+
+@keyframes punch-left {
+	0% { transform: translate3d(-50%, 0, 0); }
+	100% { transform: translate3d(0, 0, 0); }
+}
+@keyframes punch-right {
+	0% { transform: translate3d(50%, 0, 0); }
+	100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes boom {
+	0% { transform: scale(0); }
+	11% { transform: scale(.25); }
+	59% { transform: scale(1.5); }
+	100% { transform: scale(1); }
+}
+
+@keyframes withdraw-left {
+	0% { transform: translate3d(0, 0, 0); }
+	100% { transform: translate3d(-100%, 0, 0); }
+}
+@keyframes withdraw-right {
+	0% { transform: translate3d(0, 0, 0); }
+	100% { transform: translate3d(100%, 0, 0); }
 }
