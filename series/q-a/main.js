@@ -62,7 +62,12 @@
 		},
 
 		insertReadingHeaderHTML(readingHeader, imgUrl) {
-			const imgHTML = `<div class="reading-header__headshot"><img src="${imgUrl}" srcset="${this.srcset}" sizes="(min-width: 992px) 120px, 0px"/></div>`
+			const imgHTML = `
+				<div class="reading-header__headshot">
+					<div class="reading-header__headshot-wrapper">
+						<img src="${imgUrl}" srcset="${this.srcset}" sizes="(min-width: 992px) 120px, 0px"/>
+					</div>
+				</div>`
 
 			let rubricHTML, hedHTML
 			const hed = document.querySelector('.post-header h1')
