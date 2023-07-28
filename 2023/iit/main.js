@@ -2,13 +2,14 @@
   const IIT = {
     init() {
 			this.graphics = [
-				'branches'
+				'unicorns',
+				'alumni',
+				'flipkart',
+				'gender'
 			]
 			this.visuals = document.querySelectorAll('.iit-graphic')
 
-			this.removeHeadings()
 			this.insertSVGs()
-
 
 			if (window.LazyLoad) {
 				LazyLoad.observe()
@@ -16,23 +17,6 @@
 				window.addEventListener('lazyloadReady', function() { LazyLoad.observe() })
 			}
     },
-
-		removeHeadings() {
-			this.visuals.forEach(v => {
-				let prevSib = v.previousElementSibling
-				let count = 0
-				while (count < 3 && prevSib) {
-					if (prevSib.tagName === 'HR' || prevSib.className === 'chapter_break') {
-						prevSib.parentElement.removeChild(prevSib)
-						break
-					} else if (['H3', 'H4', 'H5'].indexOf(prevSib.tagName) > -1) {
-						prevSib.parentElement.removeChild(prevSib)
-						prevSib = v.previousElementSibling
-						count++
-					}
-				}
-			})
-		},
 
 		insertSVGs() {
 			this.visuals.forEach(v => {
@@ -45,27 +29,14 @@
 							<div class="image__container">
 								<div class="image__wrapper">
 									<picture>
-										<source media="(min-width: 700px)" data-srcset="/wp-content/projects/2023/iit/assets/${graphic}/desktop.svg">
-										<img data-src="/wp-content/projects/2023/iit/assets/${graphic}/mobile.svg">
+										<source media="(min-width: 700px)" data-srcset="/wp-content/projects/2023/iit/assets/${graphic}/${graphic}-desktop.svg">
+										<img data-src="/wp-content/projects/2023/iit/assets/${graphic}/${graphic}-mobile.svg">
 									</picture>
 								</div>
 							</div>
 							<figcaption class="figcaption" itemprop="caption description"></figcaption>
 						`
 					}
-				}
-			})
-		},
-
-		removeGalleryStyles() {
-			this.visuals.forEach(v => {
-				const graphicClass = v.className.match(/iit-graphic--([\w]+)/)
-				if (graphicClass) {
-					v.className = `iit-graphic iit-graphic--${graphicClass[1]}`
-				}
-				const img = v.querySelector('img')
-				if (img) {
-					img.style = ''
 				}
 			})
 		}

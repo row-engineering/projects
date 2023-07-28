@@ -1,8 +1,9 @@
 @import '../../symlinked-styles/production/variables';
 
 .iit-graphic {
-	background: url(/wp-content/projects/2023/iit/assets/graph-paper.jpg);
+	background: url(/wp-content/projects/2023/iit/assets/graph-paper.png);
 	background-size: cover;
+	background-position: center;
 	padding: 20px;
 	max-width: $mw-minus;
 
