@@ -1,10 +1,11 @@
 (function() {
 	const DonateModule = {
 		init() {
-			const mainCC = document.querySelector('.shortlist + .curated-collection')
+			const mainCC = document.querySelector('.curated-collection')
 			if (mainCC) {
-				const stub = mainCC.querySelector('.cc-story:nth-child(2)')
-				if (stub) {
+				const stubLink = mainCC.querySelector('a[href*="/support-global-journalism"]')
+				if (stubLink) {
+					const stub = stubLink.parentElement
 					stub.classList.add('donate-mod__container')
 					stub.innerHTML = `
 						<a class="cc-story__link" href="/go/donate/400/">
@@ -20,7 +21,6 @@
 							</div>
 						</a>
 					`
-					stub.style.visibility = 'visible'
 				}
 			}
 		}
