@@ -53,7 +53,6 @@
 			if (wrapper) {
 				wrapper.classList.add('loaded')
 				wrapper.classList.remove('unloaded')
-				wrapper.classList.remove('preload')
 			}
 
 			// remove fallback image
@@ -141,7 +140,6 @@
 			const wrapper = document.querySelector('.post-header__image')
 			if (wrapper.classList.contains('unloaded')) {
 				wrapper.classList.remove('unloaded')
-				wrapper.classList.remove('preload')
 				wrapper.classList.add('loaded')
 			}
 			const headerText = document.querySelector('.post-header__text')

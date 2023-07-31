@@ -54,12 +54,11 @@ Templates.landingPage = `
 
 Templates.influencerIndex = `
   <button class="landing-index__item" data-id="<% this.websafeHandle %>" aria-label="Read our Q&A with <% this.handle %>">
-    <figure class="landing-index__item__img-container image unloaded preload">
+    <figure class="landing-index__item__img-container image unloaded">
       <div class="landing-index__item__img image__container">
         <div class="image__wrapper">
           <img
-            src="<% this['profile-image-preload'] %>"
-            data-src="<% this['profile-image'] %>"
+            src="<% this['profile-image'] %>"
             alt="<% this.handle %>"
           />
         </div>
@@ -174,13 +173,12 @@ Templates.influencersList = `
 `
 
 Templates.influencerImage = `
-  <figure class="influencer-content__img-container image unloaded preload">
+  <figure class="influencer-content__img-container image unloaded">
     <div class="influencer-content__img image__container">
       <%= var altCaption = this.caption.substring(0,200); %>
       <div class="image__wrapper">
         <img
-          src="<% this['preload-image-url'] %>"
-          data-src="<% this['image-url'] %>"
+          src="<% this['image-url'] %>"
           alt="<% altCaption %>"
         />
       </div>

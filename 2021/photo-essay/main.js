@@ -371,7 +371,6 @@ import Lightbox from '../lightbox/main'
 				this.headerImg.classList.remove('unloaded')
 
 				this.headerImgContainer.classList.remove('unloaded')
-				this.headerImgContainer.classList.remove('preload')
 				this.headerImgContainer.classList.add('loaded')
 
 				this.slideshowInitiated = true
