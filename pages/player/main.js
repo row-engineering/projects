@@ -573,7 +573,7 @@ import shuffle from '../../shared/utils/shuffle'
       let artwork = []
       const ftImg = document.head.querySelector('meta[property="og:image"]')
       if (ftImg) {
-        const src = ftImg.content.match(/(\/wp-content\/uploads\/[\w\d\/-]*)-[\d]{1,4}x[\d]{1,4}.(jpg|jpeg|png)/)
+        const src = ftImg.content.match(/(\/wp-content\/uploads\/[\w\d\/-]*)-[\d]{1,4}x[\d]{1,4}.(jpg|jpeg|png|webp)/)
         if (src) {
           const path = src[1]
           const ext = src[2]

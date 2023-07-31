@@ -128,7 +128,7 @@
       const loaded = !!image.srcset
       const srcset = loaded ? image.srcset : image.dataset.srcset
 
-      const imgUrl = srcset.match(/(\/[\w\d\/-]*)(-[\d]{0,4}x[\d]{1,4}[-\d]*)?\.(jpg|jpeg|png)\s[\d]+w/)
+      const imgUrl = srcset.match(/(\/[\w\d\/-]*)(-[\d]{0,4}x[\d]{1,4}[-\d]*)?\.(jpg|jpeg|png|webp)\s[\d]+w/)
 
       if (imgUrl) {
         const path = imgUrl[1].substring(0, imgUrl[1].lastIndexOf('-'))

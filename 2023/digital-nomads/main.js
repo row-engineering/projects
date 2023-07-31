@@ -63,7 +63,7 @@
 
           const places = glossary.querySelectorAll('dt')
           places.forEach((place, i) => {
-            const imgURLRegex = `^(https:\\/\\/restofworld.org|http:\\/\\/restofworld.test|https:\\/\\/restofworld.xyz|${_row.cdn})\\/wp-content\\/uploads\\/[\\d]{4}\\/[\\d]{2}\\/[\\w\\-_]+\\.(jpg|jpeg|png)$`
+            const imgURLRegex = `^(https:\\/\\/restofworld.org|http:\\/\\/restofworld.test|https:\\/\\/restofworld.xyz|${_row.cdn})\\/wp-content\\/uploads\\/[\\d]{4}\\/[\\d]{2}\\/[\\w\\-_]+\\.(jpg|jpeg|png|webp)$`
             if (window.images[i] && images[i].match(imgURLRegex)) {
               place.classList.add('glossary-map')
               stylesheet.innerHTML += `.glossary .glossary__item:nth-child(${i + 1}) dt::before { background-image: url(${window.images[i]}); 

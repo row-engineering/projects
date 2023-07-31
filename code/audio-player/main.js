@@ -429,7 +429,7 @@ import sprite from './assets/sprite.svg.js'
 			}
 
 			if (image) {
-				const src = image.src.match(/(\/wp-content\/uploads\/[\w\d\/-]*)-[\d]{1,4}x[\d]{1,4}.(jpg|jpeg|png)/)
+				const src = image.src.match(/(\/wp-content\/uploads\/[\w\d\/-]*)-[\d]{1,4}x[\d]{1,4}.(jpg|jpeg|png|webp)/)
 				if (src) {
 					const path = src[1]
 					const ext = src[2]
