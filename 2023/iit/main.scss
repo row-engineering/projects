@@ -22,3 +22,55 @@
 		max-width: $maxwidth;
 	}
 }
+
+.glossary {
+	dt.glossary-logo {
+	  display: flex;
+	  align-items: center;
+  
+	  &::before {
+		content: '';
+		background-size: contain;
+		display: inline-block;
+		width: 80px;
+		height: 80px;
+		flex-shrink: 0;
+		margin: 0 20px 20px 0;
+	  }
+  
+	  dfn {
+		flex-shrink: 0;
+		width: calc(100% - 100px);
+  
+		h3 {
+		  line-height: 1.1;
+		}
+	  }
+	}
+	
+	.glossary__wrapper .card_container {
+	  .card {
+		pointer-events: auto;
+	
+		.front {
+		  transition: all .8s ease;
+		}
+	
+		dd strong {
+		  font-weight: 600;
+		  font-family: $moderat;
+		  font-size: 1.7rem;  
+		}
+	
+		.back dd {
+		  color: var(--white);
+		  font-size: 1.2rem;
+		  font-family: $monospace;
+		  
+		  a {
+			border-color: var(--accent);
+		  }
+		}
+	  }
+	}
+  }

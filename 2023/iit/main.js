@@ -16,6 +16,9 @@
 			} else {
 				window.addEventListener('lazyloadReady', function() { LazyLoad.observe() })
 			}
+
+			window.addEventListener('scroll', () => this.insertGlossaryImgs(), { once: true })
+
     },
 
 		insertSVGs() {
@@ -39,7 +42,28 @@
 					}
 				}
 			})
-		}
+		},
+
+		insertGlossaryImgs() {
+			if (window.images) {
+			  const glossary = document.querySelector('.glossary')
+			  if (glossary) {
+				const stylesheet = document.createElement('style')
+	  
+				const items = glossary.querySelectorAll('dt')
+				items.forEach((item, i) => {
+				  const imgURLRegex = `^(https:\\/\\/restofworld.org|http:\\/\\/restofworld.test|https:\\/\\/restofworld.xyz|${_row.cdn})\\/wp-content\\/uploads\\/[\\d]{4}\\/[\\d]{2}\\/[\\w\\-_]+\\.(jpg|jpeg|png)$`
+				  if (window.images[i] && images[i].match(imgURLRegex)) {
+					item.classList.add('glossary-logo')
+					stylesheet.innerHTML += `.glossary .glossary__item:nth-child(${i + 1}) dt::before { background-image: url(${window.images[i]}); 
+					background-repeat: no-repeat; }`
+				  }
+				})
+				
+				document.head.appendChild(stylesheet)
+			  }
+			}
+		  }	  
   }
 
   IIT.init()
