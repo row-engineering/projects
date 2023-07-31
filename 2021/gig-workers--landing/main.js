@@ -321,7 +321,6 @@
 					const path = imgUrl[1]
 					const ext = imgUrl[2]
 					newSrcset = `
-						${path}-1200x1200.${ext} 1200w,
 						${path}-900x900.${ext} 900w,
 						${path}-640x640.${ext} 640w,
 						${path}-320x320.${ext} 320w,
