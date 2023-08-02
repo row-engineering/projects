@@ -13,7 +13,7 @@ import ajax from '../../shared/utils/ajax'
     endOfPage: document.getElementById('bottom-article-recirc'),
 
     fetchFeed() {
-      const feedPath = '/feed/series/gig-workers/json'
+      const feedPath = '/feed/series/life-as-a-gig-worker/json'
       ajax(feedPath, this.getArticles.bind(this), () => { console.log('Unable to load other articles in series') } )
     },
 
