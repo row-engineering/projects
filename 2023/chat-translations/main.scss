@@ -1,0 +1,143 @@
+@import '../../symlinked-styles/production/variables';
+@import '../../symlinked-styles/production/helpers';
+
+.chat {
+	max-width: 1000px;
+
+	&-exchange {
+		background: var(--accent);
+		padding: 40px 20px;
+		flex-grow: 1;
+	}
+
+	h3 {
+		font-size: 2.4rem;
+		padding-bottom: 10px;
+		margin-bottom: 15px;
+		border-bottom: 1px solid var(--ash, $ash);
+	}
+
+	&-msg {
+		position: relative;
+		width: auto;
+		max-width: 400px;
+
+		p {
+			font-family: $moderat;
+			font-size: 1.6rem;
+			line-height: 1.4;
+
+			&:last-child {
+				margin-bottom: 0;
+			}
+		}
+
+		&__user {
+			&-name {
+				display: block;
+				color: var(--ash, $ash);
+				font-size: 1.4rem;
+				line-height: 2.1rem;
+				min-height: 2.1rem;
+			}
+		}
+
+		&__content {
+			position: relative;
+			padding: 15px 20px;
+			margin-bottom: 20px;
+			border-radius: 30px;
+			border: 1px solid var(--black, black);
+			box-shadow: 4px 4px 0 0 rgba(0,0,0,.25);
+		}
+
+		&.chat-msg--translated {
+			.chat-msg__content {
+				display: grid;
+
+				> p {
+					grid-row: 1;
+					grid-column: 1;
+				}
+
+				&-og {
+					opacity: var(--og-transition, 1);
+					// max-height: calc(var(--og-transition) * 300px);
+				}
+
+				&-translated {
+					opacity: var(--tr-transition, 0);
+					// max-height: calc(var(--tr-transition) * 300px);
+				}
+
+				&:hover > p {
+					transition: opacity 750ms ease;
+				}
+
+				&.original:hover {
+					.chat-msg__content {
+						&-og {
+							opacity: 0;
+						}
+						
+						&-translated {
+							opacity: 1;
+						}
+					}
+				}
+
+				&.translated:hover {
+					.chat-msg__content {
+						&-og {
+							opacity: 1;
+						}
+						
+						&-translated {
+							opacity: 0;
+						}
+					}
+				}
+			}
+		}
+
+		&--sender {
+			margin-left: auto;
+			margin-right: 0;
+
+			.chat-msg {
+				&__user-name {
+					text-align: right;
+				}
+
+				&__content {
+					color: var(--white, white);
+					background: var(--ash, $ash);
+					border-top-right-radius: 0;
+				}
+			}
+		}
+
+		&--recipient {
+			.chat-msg__content {
+				background: var(--white, white);
+				border-top-left-radius: 0;
+			}
+		}
+	}
+
+	@media (min-width: $fullwell) {
+		display: flex;
+    gap: 20px;
+    width: calc(100vw - 40px);
+	}
+
+	@media (min-width: $tablet) {
+		&-msg p {
+			font-size: 1.8rem;
+		}
+	}
+
+	@media (min-width: $desktop) {
+    gap: 40px;
+	}
+}
