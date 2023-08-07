@@ -28,12 +28,13 @@
 					const graphic = graphicClass[1]
 					v.className = `image unloaded preload iit-graphic iit-graphic--${graphic}`
 					if (this.graphics.indexOf(graphic) > -1) {
+						const alt = v.querySelector('img').alt
 						v.innerHTML = `
 							<div class="image__container">
 								<div class="image__wrapper">
 									<picture>
 										<source media="(min-width: 700px)" data-srcset="/wp-content/projects/2023/iit/assets/${graphic}/${graphic}-desktop.svg">
-										<img data-src="/wp-content/projects/2023/iit/assets/${graphic}/${graphic}-mobile.svg">
+										<img data-src="/wp-content/projects/2023/iit/assets/${graphic}/${graphic}-mobile.svg" alt="${alt}">
 									</picture>
 								</div>
 							</div>
