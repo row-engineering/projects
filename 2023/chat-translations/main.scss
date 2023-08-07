@@ -26,10 +26,12 @@
 			font-family: $moderat;
 			font-size: 1.6rem;
 			line-height: 1.4;
+			margin: 0;
+			// padding-bottom: 1em;
 
-			&:last-child {
-				margin-bottom: 0;
-			}
+			// &:last-child {
+			// 	padding-bottom: 0;
+			// }
 		}
 
 		&__user {
@@ -54,29 +56,27 @@
 		&.chat-msg--translated {
 			.chat-msg__content {
 				display: grid;
+				height: 100%;
+				transition: height 400ms ease;
+				cursor: pointer;
 
 				> p {
 					grid-row: 1;
 					grid-column: 1;
+					transition: opacity 750ms ease-out;
 				}
 
-				&-og {
-					opacity: var(--og-transition, 1);
-					// max-height: calc(var(--og-transition) * 300px);
-				}
+				// &-original {
+				// 	opacity: var(--og-transition, 1);
+				// }
 
-				&-translated {
-					opacity: var(--tr-transition, 0);
-					// max-height: calc(var(--tr-transition) * 300px);
-				}
+				// &-translated {
+				// 	opacity: var(--tr-transition, 0);
+				// }
 
-				&:hover > p {
-					transition: opacity 750ms ease;
-				}
-
-				&.original:hover {
+				&.translated {
 					.chat-msg__content {
-						&-og {
+						&-original {
 							opacity: 0;
 						}
 						
@@ -86,9 +86,9 @@
 					}
 				}
 
-				&.translated:hover {
+				&.original {
 					.chat-msg__content {
-						&-og {
+						&-original {
 							opacity: 1;
 						}
 						

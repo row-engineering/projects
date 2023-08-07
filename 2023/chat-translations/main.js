@@ -7,8 +7,8 @@ import chatData from './data'
 
 			this.findChats()
 			this.insertChats()
-      // this.addObserver()
-			this.addScrollListener()
+			this.setInitialHeights()
+			this.addEventListeners()
 
 			if (window.LazyLoad) {
         LazyLoad.observe()
@@ -83,10 +83,12 @@ import chatData from './data'
 					const username = msg.sender ? 'User' : 'ChatGPT'
 					const message = msg.message.replaceAll('\n\n', '</p><p>').replaceAll('\n', '<br/>')
 
+					let contentClass = ''
 					let translatedMsg = ''
 					if (msg.translation) {
 						msgClass += ' chat-msg--translated'
-						translatedMsg = `<p class="chat-msg__content-translated">${msg.translation}</p>`
+						contentClass = 'original'
+						translatedMsg = `<p class="chat-msg__content-translated"><span>${msg.translation}</span></p>`
 					}
 
 					exchangeHTML += `
@@ -94,8 +96,8 @@ import chatData from './data'
 							<div class="chat-msg__user">
 								<span class="chat-msg__user-name">${username}</span>
 							</div>
-							<div class="chat-msg__content">
-								<p class="chat-msg__content-og">${message}</p>
+							<div class="chat-msg__content ${contentClass}">
+								<p class="chat-msg__content-original"><span>${message}</span></p>
 								${translatedMsg}
 							</div>
 						</div>
@@ -113,78 +115,97 @@ import chatData from './data'
 			container.innerHTML = chatHTML
 		},
 
-    addObserver() {
-			const chatMsgs = document.querySelectorAll('.chat-msg')
-			const translate = function(entries) {
-        entries.forEach((entry) => {
+		setInitialHeights() {
+			const chatMsgs = document.querySelectorAll('.chat-msg--translated .chat-msg__content')
+			chatMsgs.forEach(msg => {
+				const originalMsg = msg.querySelector('.chat-msg__content-original span')
+				msg.style.height = `${originalMsg.offsetHeight + 39}px`
+			})
+		},
+
+		addEventListeners() {
+			// toggle translated messages when they cross the viewpoint center
+			const chatMsgs = document.querySelectorAll('.chat-msg--translated .chat-msg__content')
+			const observer = new IntersectionObserver(entries => {
+				entries.forEach(entry => {
           if (entry.intersectionRatio === 0) {
             return false
           } else {
-            const el = entry.target
-            el.classList.add('translate')
-            observer.unobserve(el)
+						const msg = entry.target
+						const rect = msg.getBoundingClientRect()
+						const fromTop = Math.round(rect.top + (rect.height / 2))
+						const midPoint = innerHeight / 2
+
+						if (msg.classList.contains('original') && fromTop <= midPoint) {
+							this.toggleTranslation('translated', msg)
+						} else if (msg.classList.contains('translated') && fromTop > midPoint) {
+							this.toggleTranslation('original', msg)
+						}
           }
         })
-      }
-      const observer = new IntersectionObserver((entries) => translate(entries), { threshold: .7 })
+			}, { threshold: 0.5, rootMargin: '0px 0px -50% 0px' })
       chatMsgs.forEach((s) => observer.observe(s))
-    },
 
-		addScrollListener() {
-			let wayPoint = innerHeight / 6
-			window.addEventListener('throttledresize', () => {
-				wayPoint = innerHeight / 6
-			})
-
-			const chatMsgs = document.querySelectorAll('.chat-msg--translated .chat-msg__content')
-			window.addEventListener('scroll', () => {
-				chatMsgs.forEach(msg => {
-					const rect = msg.getBoundingClientRect()
-					const fromTop = Math.round(rect.top + (rect.height / 2))
-					// const approachingCenter = Math.abs(midPoint - fromTop) < midPoint / 2
-
-					let status
-					if (fromTop > wayPoint * 5) {
-						status = 'og'
-					} else if (fromTop <= wayPoint * 5 && fromTop > wayPoint * 4) {
-						status = 'ogFade'
-					} else if (fromTop <= wayPoint * 4 && fromTop > wayPoint * 3) {
-						status = 'translateAppear'
-					} else {
-						status = 'translate'
-					}
-
-					if (status === 'og') {
-						msg.style = '--og-transition: 1; --tr-transition: 0;'
-						msg.className = 'chat-msg__content original'
-					} else if (status === 'ogFade') {
-						const pct = (fromTop - wayPoint * 4) / (wayPoint)
-						msg.style = `--og-transition: ${pct}; --tr-transition: 0;`
-						msg.className = 'chat-msg__content original'
-					} else if (status === 'translateAppear') {
-						const pct = (fromTop - wayPoint * 3) / (wayPoint)
-						msg.style = `--og-transition: 0; --tr-transition: ${1 - pct};`
-						msg.className = 'chat-msg__content translated'
-					} else {
-						msg.style = '--og-transition: 0; --tr-transition: 1;'
-						msg.className = 'chat-msg__content translated'
-					}
-
-					// if (approachingCenter) {
-					// 	// below center, OG visible
-					// 	if (fromTop > midPoint) {
-					// 		const pct = (fromTop - midPoint) / (innerHeight / 4)
-					// 		msg.style = `--og-transition: ${pct}; --tr-transition: ${1 - pct};`
-					// 	}
-					// 	// above center, translated visible
-					// 	else {
-					// 		const pct = (midPoint - fromTop) / (innerHeight / 4)
-					// 		msg.style = `--og-transition: ${1 - pct}; --tr-transition: ${pct};`
-					// 	}
-					// }
+			// toggle translated messages on click
+			chatMsgs.forEach(msg => {
+				msg.addEventListener('click', () => {
+					msg.classList.toggle('translated')
+					msg.classList.toggle('original')
 				})
 			})
 
+			// split screen into 6:
+			// |--------------------------|
+			// |     show translated      |
+			// |--------------------------|
+			// |     show translated      |
+			// |--------------------------|
+			// |     show translated      |
+			// |--------------------------|
+			// |    fade in translated    |
+			// |--------------------------|
+			// |    fade out original     |
+			// |--------------------------|
+			// |      show original       |
+			// |--------------------------|
+			// let wayPoint = innerHeight / 6
+			// window.addEventListener('throttledresize', () => {
+			// 	wayPoint = innerHeight / 6
+			// })
+			//
+			// window.addEventListener('scroll', () => {
+			// 	chatMsgs.forEach(msg => {
+			// 		const rect = msg.getBoundingClientRect()
+			// 		const fromTop = Math.round(rect.top + (rect.height / 2))
+
+			// 		if (fromTop > wayPoint * 5) {
+			// 			// show OG
+			// 			msg.style = '--og-transition: 1; --tr-transition: 0;'
+			// 			msg.className = 'chat-msg__content original'
+			// 		} else if (fromTop <= wayPoint * 5 && fromTop > wayPoint * 4) {
+			// 			// fade out OG
+			// 			const pct = (fromTop - wayPoint * 4) / (wayPoint)
+			// 			msg.style = `--og-transition: ${pct}; --tr-transition: 0;`
+			// 			msg.className = 'chat-msg__content original'
+			// 		} else if (fromTop <= wayPoint * 4 && fromTop > wayPoint * 3) {
+			// 			// fade in translated
+			// 			const pct = (fromTop - wayPoint * 3) / (wayPoint)
+			// 			msg.style = `--og-transition: 0; --tr-transition: ${1 - pct};`
+			// 			msg.className = 'chat-msg__content translated'
+			// 		} else {
+			// 			// show translated
+			// 			msg.style = '--og-transition: 0; --tr-transition: 1;'
+			// 			msg.className = 'chat-msg__content translated'
+			// 		}
+			// 	})
+			// })
+		},
+
+		toggleTranslation(activeVersion, msg) {
+			const activeMsg = msg.querySelector(`.chat-msg__content-${activeVersion} span`)
+			msg.style.height = `${activeMsg.offsetHeight + 39}px`
+			msg.classList.toggle('original')
+			msg.classList.toggle('translated')
 		}
   }
 
