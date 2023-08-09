@@ -148,6 +148,10 @@
 	&-exchange[data-lang="Tigrinya"] {
 		.chat-msg__content--original p {
 			font-size: 1.4rem;
+			
+			@media (min-width: $tablet) {
+				font-size: 1.6rem;
+			}
 		}
 	}
 
