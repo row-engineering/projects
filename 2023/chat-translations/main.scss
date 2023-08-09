@@ -60,10 +60,6 @@
 				grid-column: 1;
 				transition: opacity 750ms ease-out;
 
-				// &--translated {
-				// 	color: var(--bright);
-				// }
-
 				&-container {
 					display: grid;
 					height: 100%;
@@ -117,6 +113,12 @@
 				// &--translated {
 				// 	opacity: var(--tr-transition, 0);
 				// }
+			}
+
+			&.chat-msg--recipient {
+				.chat-msg__content--translated {
+					color: var(--bright);
+				}
 			}
 		}
 
