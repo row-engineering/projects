@@ -7,7 +7,7 @@ import chatData from './data'
 
 			this.findChats()
 			this.insertChats()
-			this.setInitialHeights()
+			this.setHeights()
 			this.addEventListeners()
 
 			if (window.LazyLoad) {
@@ -73,7 +73,7 @@ import chatData from './data'
 			let chatHTML = ''
 			content.forEach(exchange => {
 				let exchangeHTML = `
-					<div class="chat-exchange">
+					<div class="chat-exchange" data-lang="${exchange.language}">
 						<h3>${exchange.language}</h3>
 						<figure>
 				`
@@ -81,14 +81,17 @@ import chatData from './data'
 				exchange.convo.forEach(msg => {
 					let msgClass = msg.sender ? 'chat-msg--sender' : 'chat-msg--recipient'
 					const username = msg.sender ? 'User' : 'ChatGPT'
-					const message = msg.message.replaceAll('\n\n', '</p><p>').replaceAll('\n', '<br/>')
 
-					let contentClass = ''
 					let translatedMsg = ''
 					if (msg.translation) {
 						msgClass += ' chat-msg--translated'
-						contentClass = 'original'
-						translatedMsg = `<p class="chat-msg__content-translated"><span>${msg.translation}</span></p>`
+						translatedMsg = `
+							<div class="chat-msg__content chat-msg__content--translated">
+								<span>
+									<p>${msg.translation.replaceAll('\n\n', '</p><p>').replaceAll('\n', '<br/>')}</p>
+								</span>
+							</div>
+						`
 					}
 
 					exchangeHTML += `
@@ -96,8 +99,12 @@ import chatData from './data'
 							<div class="chat-msg__user">
 								<span class="chat-msg__user-name">${username}</span>
 							</div>
-							<div class="chat-msg__content ${contentClass}">
-								<p class="chat-msg__content-original"><span>${message}</span></p>
+							<div class="chat-msg__content-container">
+								<div class="chat-msg__content chat-msg__content--original">
+									<span>
+										<p>${msg.message.replaceAll('\n\n', '</p><p>').replaceAll('\n', '<br/>')}</p>
+									</span>
+								</div>
 								${translatedMsg}
 							</div>
 						</div>
@@ -115,17 +122,33 @@ import chatData from './data'
 			container.innerHTML = chatHTML
 		},
 
-		setInitialHeights() {
-			const chatMsgs = document.querySelectorAll('.chat-msg--translated .chat-msg__content')
-			chatMsgs.forEach(msg => {
-				const originalMsg = msg.querySelector('.chat-msg__content-original span')
-				msg.style.height = `${originalMsg.offsetHeight + 39}px`
+		setHeights() {
+			const chatExchanges = document.querySelectorAll('.chat-exchange')
+			chatExchanges.forEach(exchange => {
+				exchange.style = `--h: ${exchange.offsetHeight}px`
+				
+				const chatMsgs = exchange.querySelectorAll('.chat-msg--translated .chat-msg__content-container')
+				chatMsgs.forEach(msg => {
+					const originalText = msg.querySelector('.chat-msg__content--original span')
+					const translatedText = msg.querySelector('.chat-msg__content--translated span')
+					msg.style = `--og-h: ${originalText.offsetHeight + 39}px; --tr-h: ${translatedText.offsetHeight + 39}px;`
+
+					if (originalText.offsetHeight > translatedText.offsetHeight) {
+						msg.classList.add('og-taller')
+					} else {
+						msg.classList.add('tr-taller')
+					}
+
+					if ( !msg.classList.contains('translated') ) {
+						msg.classList.add('original')
+					}
+				})
 			})
 		},
 
 		addEventListeners() {
-			// toggle translated messages when they cross the viewpoint center
-			const chatMsgs = document.querySelectorAll('.chat-msg--translated .chat-msg__content')
+			// toggle translated messages when they cross the 70% viewport point
+			const chatMsgs = document.querySelectorAll('.chat-msg--translated .chat-msg__content-container')
 			const observer = new IntersectionObserver(entries => {
 				entries.forEach(entry => {
           if (entry.intersectionRatio === 0) {
@@ -133,10 +156,11 @@ import chatData from './data'
           } else {
 						const msg = entry.target
 
-						if (msg.classList.contains('original') && entry.isIntersecting) {
-							this.toggleTranslation('translated', msg)
-						} else if (msg.classList.contains('translated') && !entry.isIntersecting) {
-							this.toggleTranslation('original', msg)
+						if (
+							msg.classList.contains('original') && entry.isIntersecting || 
+							msg.classList.contains('translated') && !entry.isIntersecting
+						) {
+							this.toggleTranslation(msg)
 						}
           }
         })
@@ -146,10 +170,12 @@ import chatData from './data'
 			// toggle translated messages on click
 			chatMsgs.forEach(msg => {
 				msg.addEventListener('click', () => {
-					msg.classList.toggle('translated')
-					msg.classList.toggle('original')
+					msg.classList.contains('translated') ? this.toggleTranslation('original', msg) : this.toggleTranslation('translated', msg)
 				})
 			})
+
+			// adjust heights on window resize
+			window.addEventListener('debouncedresize', () => this.setHeights())
 
 			// split screen into 6:
 			// |--------------------------|
@@ -198,9 +224,7 @@ import chatData from './data'
 			// })
 		},
 
-		toggleTranslation(activeVersion, msg) {
-			const activeMsg = msg.querySelector(`.chat-msg__content-${activeVersion} span`)
-			msg.style.height = `${activeMsg.offsetHeight + 39}px`
+		toggleTranslation(msg) {
 			msg.classList.toggle('original')
 			msg.classList.toggle('translated')
 		}
