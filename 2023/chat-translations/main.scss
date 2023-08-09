@@ -8,6 +8,7 @@
 	&-exchange {
 		background: var(--accent);
 		padding: 40px 20px;
+		height: var(--h);
 		flex-grow: 1;
 		border: 1px solid var(--ash, $ash);
 	}
@@ -23,81 +24,99 @@
 		width: auto;
 		max-width: 400px;
 
-		p {
-			font-family: $moderat;
-			font-size: 1.6rem;
-			line-height: 1.4;
-			margin: 0;
-			// padding-bottom: 1em;
-
-			// &:last-child {
-			// 	padding-bottom: 0;
-			// }
-		}
-
-		&__user {
-			&-name {
-				display: block;
-				color: var(--ash, $ash);
-				font-size: 1.4rem;
-				line-height: 2.1rem;
-				min-height: 2.1rem;
-			}
+		&__user-name {
+			display: block;
+			color: var(--ash, $ash);
+			font-size: 1.4rem;
+			line-height: 2.1rem;
+			min-height: 2.1rem;
 		}
 
 		&__content {
-			position: relative;
-			padding: 15px 20px;
-			margin-bottom: 20px;
-			border-radius: 30px;
-			border: 1px solid var(--black, black);
-			box-shadow: 4px 4px 0 0 rgba(0,0,0,.25);
+			&-container {
+				position: relative;
+				padding: 15px 20px;
+				margin-bottom: 20px;
+				border-radius: 30px;
+				border: 1px solid var(--black, black);
+				box-shadow: 4px 4px 0 0 rgba(0,0,0,.25);
+			}
+
+			p {
+				font-family: $moderat;
+				font-size: 1.6rem;
+				line-height: 1.4;
+
+				&:last-child {
+					margin: 0;
+				}
+			}
 		}
 
 		&.chat-msg--translated {
 			.chat-msg__content {
-				display: grid;
-				height: 100%;
-				transition: height 400ms ease;
-				cursor: pointer;
+				display: inline;
+				grid-row: 1;
+				grid-column: 1;
+				transition: opacity 750ms ease-out;
 
-				> p {
-					grid-row: 1;
-					grid-column: 1;
-					transition: opacity 750ms ease-out;
+				// &--translated {
+				// 	color: var(--bright);
+				// }
+
+				&-container {
+					display: grid;
+					height: 100%;
+					cursor: pointer;
+
+					&.og-taller.original,
+					&.tr-taller.translated {
+						transition: height 350ms ease;
+					}
+
+					&.og-taller.translated,
+					&.tr-taller.original {
+						transition: height 350ms ease 400ms;
+					}
+
+					&.original {
+						height: var(--og-h);
+						
+						.chat-msg__content {
+							&--original {
+								opacity: 1;
+							}
+
+							&--translated {
+								opacity: 0;
+								pointer-events: none;
+							}
+						}
+					}
+
+					&.translated {
+						height: var(--tr-h);
+
+						.chat-msg__content {
+							&--original {
+								opacity: 0;
+								pointer-events: none;
+							}
+
+							&--translated {
+								opacity: 1;
+							}
+						}
+					}
 				}
 
-				// &-original {
+				// &--original {
 				// 	opacity: var(--og-transition, 1);
 				// }
 
-				// &-translated {
+				// &--translated {
 				// 	opacity: var(--tr-transition, 0);
 				// }
-
-				&.translated {
-					.chat-msg__content {
-						&-original {
-							opacity: 0;
-						}
-						
-						&-translated {
-							opacity: 1;
-						}
-					}
-				}
-
-				&.original {
-					.chat-msg__content {
-						&-original {
-							opacity: 1;
-						}
-						
-						&-translated {
-							opacity: 0;
-						}
-					}
-				}
 			}
 		}
 
@@ -110,7 +129,7 @@
 					text-align: right;
 				}
 
-				&__content {
+				&__content-container {
 					color: var(--white, white);
 					background: var(--ash, $ash);
 					border-top-right-radius: 0;
@@ -119,10 +138,16 @@
 		}
 
 		&--recipient {
-			.chat-msg__content {
+			.chat-msg__content-container {
 				background: var(--white, white);
 				border-top-left-radius: 0;
 			}
+		}
+	}
+
+	&-exchange[data-lang="Tigrinya"] {
+		.chat-msg__content--original p {
+			font-size: 1.4rem;
 		}
 	}
 
