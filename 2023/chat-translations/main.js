@@ -132,18 +132,15 @@ import chatData from './data'
             return false
           } else {
 						const msg = entry.target
-						const rect = msg.getBoundingClientRect()
-						const fromTop = Math.round(rect.top + (rect.height / 2))
-						const midPoint = innerHeight / 2
 
-						if (msg.classList.contains('original') && fromTop <= midPoint) {
+						if (msg.classList.contains('original') && entry.isIntersecting) {
 							this.toggleTranslation('translated', msg)
-						} else if (msg.classList.contains('translated') && fromTop > midPoint) {
+						} else if (msg.classList.contains('translated') && !entry.isIntersecting) {
 							this.toggleTranslation('original', msg)
 						}
           }
         })
-			}, { threshold: 0.5, rootMargin: '0px 0px -50% 0px' })
+			}, { threshold: 0.1, rootMargin: '64% 0px -34% 0px' })
       chatMsgs.forEach((s) => observer.observe(s))
 
 			// toggle translated messages on click
