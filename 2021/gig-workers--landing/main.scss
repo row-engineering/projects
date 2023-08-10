@@ -698,7 +698,7 @@ html {
 		top: 0;
 		height: 100vh;
 		width: 100vw;
-		max-width: 1440px;
+		max-width: $maxwidth;
 		background: rgba(0, 0, 0, 0.8);
 		z-index: 1000;
 		opacity: 0;
@@ -724,8 +724,8 @@ html {
 			position: relative;
 			width: 80vw;
 			height: 45vw;
-			max-width: calc(1440px * .8);
-			max-height: calc(1440px * .45);
+			max-width: calc($maxwidth * .8);
+			max-height: calc($maxwidth * .45);
 			overflow: hidden;
 
 			iframe {
