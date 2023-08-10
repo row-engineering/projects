@@ -7,9 +7,10 @@
 
 	&-exchange {
 		background: var(--accent);
-		padding: 40px 20px;
-		height: var(--h);
 		flex-grow: 1;
+		height: var(--h);
+		padding: 40px 20px;
+		margin: 14px;
 		border: 1px solid var(--ash, $ash);
 	}
 
@@ -170,6 +171,10 @@
 		display: flex;
     gap: 20px;
     width: calc(100vw - 40px);
+
+		&-exchange {
+			margin: 0;
+		}
 	}
 
 	@media (min-width: $tablet) {
