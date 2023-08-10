@@ -58,6 +58,12 @@
 		}
 
 		&.chat-msg--translated {
+			transition: transform 150ms ease-out;
+			
+			&:hover {
+				transform: translateY(-3px);
+			}
+
 			.chat-msg__content {
 				grid-row: 1;
 				grid-column: 1;
