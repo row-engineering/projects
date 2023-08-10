@@ -169,9 +169,7 @@ import chatData from './data'
 
 			// toggle translated messages on click
 			chatMsgs.forEach(msg => {
-				msg.addEventListener('click', () => {
-					msg.classList.contains('translated') ? this.toggleTranslation('original', msg) : this.toggleTranslation('translated', msg)
-				})
+				msg.addEventListener('click', () => this.toggleTranslation(msg))
 			})
 
 			// adjust heights on window resize
