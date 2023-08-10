@@ -2,6 +2,9 @@
 @import '../../symlinked-styles/production/helpers';
 
 .chat {
+
+	/******* ALL CHATS ***********/
+
 	max-width: 1000px;
 	margin: 40px auto;
 
@@ -58,80 +61,6 @@
 			}
 		}
 
-		&.chat-msg--translated {
-			transition: transform 150ms ease-out;
-			
-			&:hover {
-				transform: translateY(-3px);
-			}
-
-			.chat-msg__content {
-				grid-row: 1;
-				grid-column: 1;
-				transition: opacity 750ms ease-out;
-
-				&-container {
-					display: grid;
-					height: 100%;
-					cursor: pointer;
-
-					&.og-taller.original,
-					&.tr-taller.translated {
-						transition: height 350ms ease;
-					}
-
-					&.og-taller.translated,
-					&.tr-taller.original {
-						transition: height 350ms ease 400ms;
-					}
-
-					&.original {
-						height: var(--og-h);
-						
-						.chat-msg__content {
-							&--original {
-								opacity: 1;
-							}
-
-							&--translated {
-								opacity: 0;
-								pointer-events: none;
-							}
-						}
-					}
-
-					&.translated {
-						height: var(--tr-h);
-
-						.chat-msg__content {
-							&--original {
-								opacity: 0;
-								pointer-events: none;
-							}
-
-							&--translated {
-								opacity: 1;
-							}
-						}
-					}
-				}
-
-				// &--original {
-				// 	opacity: var(--og-transition, 1);
-				// }
-
-				// &--translated {
-				// 	opacity: var(--tr-transition, 0);
-				// }
-			}
-
-			&.chat-msg--recipient {
-				.chat-msg__content--translated {
-					color: var(--bright);
-				}
-			}
-		}
-
 		&--sender {
 			margin-left: auto;
 			margin-right: 0;
@@ -157,20 +86,10 @@
 		}
 	}
 
-	&-exchange[data-lang="Tigrinya"] {
-		.chat-msg__content--original p {
-			font-size: 1.4rem;
-			
-			@media (min-width: $tablet) {
-				font-size: 1.6rem;
-			}
-		}
-	}
-
 	@media (min-width: $fullwell) {
 		display: flex;
-    gap: 20px;
-    width: calc(100vw - 40px);
+		gap: 20px;
+		width: calc(100vw - 40px);
 
 		&-exchange {
 			margin: 0;
@@ -184,6 +103,95 @@
 	}
 
 	@media (min-width: $desktop) {
-    gap: 40px;
+		gap: 40px;
+	}
+
+	/******* TRANSLATED CHATS ***********/
+
+	&-msg--translation {
+		transition: transform 150ms ease-out;
+		
+		&:hover {
+			transform: translateY(-3px);
+		}
+
+		.chat-msg__content {
+			grid-row: 1;
+			grid-column: 1;
+			transition: opacity 750ms ease-out;
+
+			&-container {
+				display: grid;
+				height: 100%;
+				cursor: pointer;
+				transition: background-color 350ms ease-out;
+
+				&.original {
+					height: var(--og-h);
+					
+					.chat-msg__content {
+						&--original {
+							opacity: 1;
+						}
+
+						&--translated {
+							opacity: 0;
+							pointer-events: none;
+						}
+					}
+				}
+
+				&.translated {
+					height: var(--tr-h);
+
+					.chat-msg__content {
+						&--original {
+							opacity: 0;
+							pointer-events: none;
+						}
+
+						&--translated {
+							opacity: 1;
+						}
+					}
+				}
+
+				&.og-taller.original,
+				&.tr-taller.translated {
+					transition: height 350ms ease;
+				}
+
+				&.og-taller.translated,
+				&.tr-taller.original {
+					transition: height 350ms ease 400ms;
+				}
+			}
+
+			// &--original {
+			// 	opacity: var(--og-transition, 1);
+			// }
+
+			// &--translated {
+			// 	opacity: var(--tr-transition, 0);
+			// }
+		}
+
+		&.chat-msg--recipient {
+			.chat-msg__content-container.translated {
+				background-color: var(--pastel);
+			}
+		}
+	}
+
+	/******* LANGUAGE-SPECIFIC FONT SIZES ***********/
+
+	&-exchange[data-lang="Tigrinya"] {
+		.chat-msg__content--original p {
+			font-size: 1.4rem;
+			
+			@media (min-width: $tablet) {
+				font-size: 1.6rem;
+			}
+		}
 	}
 }

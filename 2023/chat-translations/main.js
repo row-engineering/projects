@@ -84,7 +84,7 @@ import chatData from './data'
 
 					let translatedMsg = ''
 					if (msg.translation) {
-						msgClass += ' chat-msg--translated'
+						msgClass += ' chat-msg--translation'
 						translatedMsg = `
 							<div class="chat-msg__content chat-msg__content--translated">
 								<span>
@@ -127,7 +127,7 @@ import chatData from './data'
 			chatExchanges.forEach(exchange => {
 				exchange.style = `--h: ${exchange.offsetHeight}px`
 				
-				const chatMsgs = exchange.querySelectorAll('.chat-msg--translated .chat-msg__content-container')
+				const chatMsgs = exchange.querySelectorAll('.chat-msg--translation .chat-msg__content-container')
 				chatMsgs.forEach(msg => {
 					const originalText = msg.querySelector('.chat-msg__content--original span')
 					const translatedText = msg.querySelector('.chat-msg__content--translated span')
@@ -148,7 +148,7 @@ import chatData from './data'
 
 		addEventListeners() {
 			// toggle translated messages when they cross the 70% viewport point
-			const chatMsgs = document.querySelectorAll('.chat-msg--translated .chat-msg__content-container')
+			const chatMsgs = document.querySelectorAll('.chat-msg--translation .chat-msg__content-container')
 			const observer = new IntersectionObserver(entries => {
 				entries.forEach(entry => {
           if (entry.intersectionRatio === 0) {
