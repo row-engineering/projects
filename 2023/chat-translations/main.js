@@ -164,7 +164,7 @@ import chatData from './data'
 						}
           }
         })
-			}, { threshold: 0.1, rootMargin: '64% 0px -34% 0px' })
+			}, { threshold: 0.1, rootMargin: '54% 0px -44% 0px' })
       chatMsgs.forEach((s) => observer.observe(s))
 
 			// toggle translated messages on click
