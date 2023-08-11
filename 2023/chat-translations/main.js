@@ -151,20 +151,18 @@ import chatData from './data'
 			const chatMsgs = document.querySelectorAll('.chat-msg--translation .chat-msg__content-container')
 			const observer = new IntersectionObserver(entries => {
 				entries.forEach(entry => {
-          if (entry.intersectionRatio === 0) {
-            return false
-          } else {
-						const msg = entry.target
+					const msg = entry.target
+					const top = msg.getBoundingClientRect().top
+					const triggerPt = innerHeight * .55
 
-						if (
-							msg.classList.contains('original') && entry.isIntersecting || 
-							msg.classList.contains('translated') && !entry.isIntersecting
-						) {
-							this.toggleTranslation(msg)
-						}
-          }
+					const enteringFromBelow = msg.classList.contains('original') && top <= triggerPt && entry.isIntersecting
+					const exitingFromAbove = msg.classList.contains('translated') && top >= triggerPt && !entry.isIntersecting
+						
+					if (enteringFromBelow || exitingFromAbove) {
+						this.toggleTranslation(msg)
+					}
         })
-			}, { threshold: 0.1, rootMargin: '54% 0px -44% 0px' })
+			}, { threshold: 0, rootMargin: '0px 0px -45% 0px' })
       chatMsgs.forEach((s) => observer.observe(s))
 
 			// toggle translated messages on click
