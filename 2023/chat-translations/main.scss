@@ -178,13 +178,13 @@
 
 		&.chat-msg--sender {
 			.chat-msg__content-container.translated {
-				background-color: #7F93C7;
+				background-color: var(--bright);
 			}
 		}
 
 		&.chat-msg--recipient {
 			.chat-msg__content-container.translated {
-				background-color: $accent-70;
+				color: var(--bright);
 			}
 		}
 	}
@@ -194,6 +194,7 @@
 	&-exchange[data-lang="Tigrinya"] {
 		.chat-msg__content--original p {
 			font-size: 1.4rem;
+			line-height: 1.14;
 			
 			@media (min-width: $tablet) {
 				font-size: 1.6rem;
