@@ -81,7 +81,7 @@ html {
 		background: var(--bright2);
 		padding: 80px 20px 50px;
 		width: 100vw;
-		max-width: $maxwidth;
+		max-width: 1440px;
 		min-height: 100vh;
 
 		&__title {
@@ -274,7 +274,7 @@ html {
 	.anniversary-section {
 		background: var(--body);
 		width: 100vw;
-		max-width: $maxwidth;
+		max-width: 1440px;
 		margin-bottom: 0;
 
 		&:nth-child(4n + 1) { --bright2: #{$bright-60}; }
