@@ -232,8 +232,8 @@ import ajax from '../../shared/utils/ajax'
             <a href="/series/gig-workers">
               <svg class="gig-workers__explainer-arrow" width="26" height="15" viewBox="0 0 26 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L13 13L25 1" stroke="var(--bright)" stroke-width="2"></path></svg>
               <h3>
-                <span>Gig Workers</span>
-                From fresh meat in Bengaluru to old clothes in Florianópolis.
+                <span>Life as a gig worker</span>
+                From ride-hailing in Pakistan to domestic work in Vietnam, here's what a day looks like for platform workers.
               </h3>
             </a>
           </div>

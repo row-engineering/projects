@@ -30,6 +30,10 @@
 		}
   }
 
+	.article-factbox td.key {
+		white-space: nowrap;
+	}
+
   @media (min-width: $fullwell) {
     .post-image-credit {
       @include article-width;
