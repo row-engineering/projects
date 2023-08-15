@@ -57,7 +57,7 @@
       position: relative;
       display: grid;
       width: 100vw;
-      max-width: $mw-minus;
+      max-width: 1400px;
       grid-template-columns: 0 repeat(6, 1fr) 0;
       margin-top: 60px;
       margin-left: -20px;
@@ -191,11 +191,11 @@
     .page-content {
       .gallery {
         width: calc(100vw - 40px);
-        max-width: $maxwidth;
+        max-width: 1440px;
 
         &__images-wrapper {
           .gallery__images {
-            padding-left: 360px; // (1320px - 600px) / 2
+            padding-left: 420px; // (1440px - 600px) / 2
           }
         }
       }

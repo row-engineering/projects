@@ -50,7 +50,7 @@
 
 @media (min-width: $mw-plus) {
   .image--float {
-    right: calc((100% - $maxwidth)/2 + 20px);
+    right: calc((100% - 1440px)/2 + 20px);
   }
 }
 
