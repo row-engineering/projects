@@ -229,7 +229,7 @@ import ajax from '../../shared/utils/ajax'
       const seriesExplainer = `
         <div class="gig-workers__explainer">
           <div class="gig-workers__explainer-wrapper">
-            <a href="/series/gig-workers">
+            <a href="/series/life-as-a-gig-worker">
               <svg class="gig-workers__explainer-arrow" width="26" height="15" viewBox="0 0 26 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L13 13L25 1" stroke="var(--bright)" stroke-width="2"></path></svg>
               <h3>
                 <span>Life as a gig worker</span>
