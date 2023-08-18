@@ -118,13 +118,13 @@
 		.chat-msg__content {
 			grid-row: 1;
 			grid-column: 1;
-			transition: opacity 750ms ease-out;
+			transition: opacity 1s ease-out;
 
 			&-container {
 				display: grid;
 				height: 100%;
 				cursor: pointer;
-				transition: background-color 750ms ease;
+				transition: background-color 1s ease;
 
 				&.original {
 					height: var(--og-h);
@@ -158,12 +158,12 @@
 
 				&.og-taller.original,
 				&.tr-taller.translated {
-					transition: height 350ms ease;
+					transition: height 500ms ease;
 				}
 
 				&.og-taller.translated,
 				&.tr-taller.original {
-					transition: height 350ms ease 400ms;
+					transition: height 500ms ease 500ms;
 				}
 			}
 

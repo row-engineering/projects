@@ -126,7 +126,7 @@ import chatData from './data'
 			const chatExchanges = document.querySelectorAll('.chat-exchange')
 			chatExchanges.forEach(exchange => {
 				exchange.style = `--h: ${exchange.offsetHeight}px`
-				
+
 				const chatMsgs = exchange.querySelectorAll('.chat-msg--translation .chat-msg__content-container')
 				chatMsgs.forEach(msg => {
 					const originalText = msg.querySelector('.chat-msg__content--original span')
@@ -153,16 +153,16 @@ import chatData from './data'
 				entries.forEach(entry => {
 					const msg = entry.target
 					const top = msg.getBoundingClientRect().top
-					const triggerPt = innerHeight * .55
+					const triggerPt = innerHeight * .33
 
 					const enteringFromBelow = msg.classList.contains('original') && top <= triggerPt && entry.isIntersecting
 					const exitingFromAbove = msg.classList.contains('translated') && top >= triggerPt && !entry.isIntersecting
-						
+
 					if (enteringFromBelow || exitingFromAbove) {
 						this.toggleTranslation(msg)
 					}
         })
-			}, { threshold: 0, rootMargin: '0px 0px -45% 0px' })
+			}, { threshold: 0, rootMargin: '0px 0px -67% 0px' })
       chatMsgs.forEach((s) => observer.observe(s))
 
 			// toggle translated messages on click
