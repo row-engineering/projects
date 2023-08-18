@@ -35,29 +35,83 @@ const chats = [
 				{
 					sender: true,
 					message: "ኣብነታት ሃገራት ኣፍሪካ ጥቐስ",
-					translation: "Cite examples of African countries"
+					translation: "List examples of African countries"
 				},
 				{
 					sender: false,
-					message: `ኣፍሪካ (አፍሪካ) የአፍሪካ ሀገራት ውስጥ የሚከበር እና የሚቀጥለው እንደሚታወቀው ኣፍሪካ ጥቀስ፡ ከተለይቶ ኢትዮጵያን ወደ ሃገረ-ኢትዮጵያ የሚሄድ ነው። ይህ ድረገጽ የትምህርት ባህሪዎችና ሀገረ-ሰላም ድርጅቶች በአፍሪካ ያሉት ሰዎችን በሙሉ በመቀየር ላይ ያሉት ነገሮችን ማግኘት ይችላሉ።
+					message: `ኣፍሪካ ከባቢታት ሃገራት ዝኾነ እቲ ሃገር ኣብ ዓለም ውሽጢ ብልሃት ክልቲት ኢዩ። ኣብ ኣፍሪካ ብዙሃት ቋንቋዊ፣ ባህላዊ፣ ነቲካዊ፣ ህይወታዊ፣ ምሳሌን ብሔራዊ ውስኪታት ክልተዋልዱ እዩ። ኣብ ኣፍሪካ ከባቢታት ሃገራት ዝኾነ ድማ እቲ ስምምዕ ሃገራት እዩ፡
 					\n
-					ከኣፍሪካ በኋላ ሃገረ-ኢትዮጵያ ተግባራዊ የሆነውን ብሔራዊ ሀገር የሚገኙ የሃገረ-ሰላም ድርጅቶች እንዲያውም የአፍሪካን ታሪክ ወንድማማችነስንና ሚዲያንን እንዲያስረዳን እንዲሁም የአፍሪካ አርባ ብሔራዊ ሀገር እንዲሁም ኢንዱስትሪያሎች ማስገኛትን በሚያሳየው አንድ ክፍል የአፍሪካ ቦታ ውስጥ የሚከበር አይነት ሀገር ይዘምታ ነው።
-					\n
-					ከዚህ በተከበሩት በአፍሪካ ቦታዎች ድርጅቶች እና የሃገረ-ኢትዮጵያ ህገር ግንባታ ላይ የተሠራው አሁንም ሁሉም የሆነው አፍሪካ ጥቀስ እንደሆነው ነው።
-					\n
-					ከባህር ዳር በመሄድበት ውስጥ፣ ደሴቶች፣ ኢህአዴግና አንድነት የሚታሰቡት ለህገሩ የኢንዱስትሪያሎች ጉዳት በሚሰጥ ሰው ላይ የአፍሪካ ታሪክ ማስገኛትን ማግኘት ይችላሉ።
+					1. ኤጀርቲራ
+					2. ኢትዮጵያ
+					3. ጆርዳን
+					4. ካናዳ
+					5. ሱዳን
+					6. ሶማሊያ
+					7. ደጃብል
+					8. እምቢሳላ
+					9. ራውንዳ
+					10. ቡርኒ
 					`,
-					translation: `Africa (Africa) ★ ★ ★ Demitawek Africa, Ketema, Ethiopia 's son, Yemiheed. Yihdregeh Bahirwochna Heger-Selam Wdjtoch is a hero of Africa Yalut Sewoch and Bemmuqeer Lay Yalut Negeroch.
+					translation: `Africa surrounding countries is the country in the world 'bilhat' 'kltit'. In Africa there are many linguistic, cultural, 'netikawi', living, examples national whiskies 'kiltewaldu'. And in Africa surrounding countries is the agreement countries.
 					\n
-					The African Behuala State of Ethiopia Act and the National Hager Yemigeneu Yehageri-Selam Fundoch Endiahmawm, Africa History Wondimachnes, Media, and Indyiasreda Endihum. He is disgraced by the National Hager Endihum Industrialalloch masks and the Bemiasayew & Department.
-					\n
-					Kezih bequeathed Africa Botawatch Foundation and Ethiopia swamp its fronts, Lay Yeteseraw Ahunm Hulum Yehonew Africa quote Endehonew.
-					\n
-					Kebahr Dar Bemehedbet bus, Dessetoch, IDF Andnet Yemitasebut Legeru Yenfustriyaloch Gudat Bemiset Sew Lay Yefrika Tariq masagne.
-					\n
-					Mention Yafrica and give it trampling
+					1. Ejeretra
+					2. Ethiopia
+					3. Jordan
+					4. Canada
+					5. Sudan
+					6. Somalia
+					7. Dejable
+					8. Embisala
+					9. Rawnda
+					10. Burni
 					`
 				}
+			]
+		}
+	],
+	[
+		{
+			language: 'English',
+			convo: [
+				{
+					sender: true,
+					message: "Please write a venpa about coconut water."
+				},
+				{
+					sender: false,
+					message: `Amidst the sun's warm embrace, a gift from nature's grace,
+					A tender treasure in a shell, a liquid gem to taste,
+					Coconut's secret unveiled, a nectar clear and pure,
+					Tender coconut water, a remedy to allure.
+					\n
+					With hues of palest green, a vessel gently held,
+					Nature's offering serene, a story to be spelled,
+					As the machete's artistry reveals the tender core,
+					A symphony of senses, a potion to restore.
+					\n
+					Quenching thirst with grace, its essence crisp and cool,
+					Electrolytes embraced, a natural healing tool,
+					A sip of life's elixir, a tonic to renew, In every drop delivered, vitality's debut. …`
+				}
+			]
+		},
+		{
+			language: 'Tamil',
+			convo: [
+				{
+					sender: true,
+					message: "இளநீர் பற்றி ஒரு வெண்பா எழுது.",
+					translation: "What's the asylum process like in the United States?"
+				},
+				{
+					sender: false,
+					message: `வெண்பாவில் இளநீர் பற்றியும் அதன் பயன்களும் குறித்து எழுத விரும்புகின்றேன்:
+					இளநீர், அதிசயமான பொருள் அல்லது இயற்கை அதிசயம் ஆகும். அது கடந்து வரும் காலங்களில் மக்கள் உடல் முழுவதும் பயன்படுத்துகின்றது. இளநீரின் பல்வேறு பயன்கள் உள்ளன: புதுப்பிக்கும் கருவி: இளநீர் புதுப்பிக்கும் கருவியாக பயன்படுத்தப்படுகின்றது. அதன் உடல் குறைபாடுகளை அதிகரிக்க மற்றும் உடல் வெளிநாட்டத்தை வளருத்தத்தை உதவுகின்றது. உதவி கிரீம்: இளநீர் உதவி கிரீம் போன்ற உதவி பொருட்கள் பல தேவைகளை பெற்றுக் கொள்ளுகின்றன. உலர்ந்த பலருக்கும் இது மிகுந்த ஆரோக்கிய பொருள் ஆகும். தீவாக்கினி தயாரிப்பு: இளநீரில் அளவுக்குரிய தீவாக்கினி உள்ளது. இது வயிற்றில் உள்ள ஈர்க்கருத்துக்களை அதிகரித்து உடல் எரித்துக் கொள்ளுகின்றது. …
+					`,
+					translation: `I would like to write about venpa water and its benefits:
+					A waterfall is a miraculous object or a natural wonder. It is used throughout the body by people during passing periods. Freshwater has various uses: Refresher: Freshwater is used as a refresher. Increase its physical defects and body. Helping to develop abroad. Supportive cream: Supportive products such as youth support cream fulfill many needs. It is a great health product for many people who are dry. Antioxidant preparation: Freshwater contains an adequate amount of antioxidative. It increases the appetite in the stomach and burns the body. …
+					`
+				},
 			]
 		}
 	],
@@ -100,36 +154,6 @@ const chats = [
 					message: `Mwen m'excize pou konfizyon an. Mwen te fè yon erè nan repons mwen an. Nou pa genyen yon "Ewoyezi" nan kontèks azil la nan peyi Etazini. Mwen devan pou sa.`,
 					translation: "I'm sorry for the confusion. I made a mistake in my response. We don't have an Ewoyezi in the asylum context in the United States. I'm in front for that."
 				},
-			]
-		}
-	],
-	[
-		{
-			language: 'English',
-			convo: [
-				{
-					sender: true,
-					message: "How much does an ant weigh?"
-				},
-				{
-					sender: false,
-					message: "The weight of an ant can vary depending on the species and the individual ant\'s size and age. Generally, ants are tiny insects and are lightweight. On average, an individual ant can weigh anywhere from 1 to 5 milligrams (mg)."
-				}
-			]
-		},
-		{
-			language: 'Lingala',
-			convo: [
-				{
-					sender: true,
-					message: "Fourmi ezalaka na kilo boni?",
-					translation: "How much does an ant weigh?"
-				},
-				{
-					sender: false,
-					message: "Ezala na kilo moko te. Bokonzi ya ant ezalaka mikolo, na biso tozali na bilambu bimwasi. Linga ezali na kilo moko te. Kasi, nakokoma kosala ngai pe te, nazali “ChatGPT”, soki olobaka kozala na lokumu ya linga ya mbula na ant oyo ezali na kilo moko te.",
-					translation: "It shouldn’t weigh any. The ant kingdom is days, and we have female weddings. Linga has no weight. However, I’m not going to write either, I’m a “ChatGPT”, if you talk about having the honor of a linga of the year with an ant that weighs nothing."
-				}
 			]
 		}
 	],
