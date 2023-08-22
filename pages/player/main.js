@@ -9,32 +9,23 @@ import shuffle from '../../shared/utils/shuffle'
 
     /* INITIAL SETUP */
 
-    config() {
-			this.defaultPlaylist = '2023-turn-it-up'
-
-			let count = 0
-			const interval = setInterval(() => {
-				count++
-				if (window.playlist || count > 10) {
-					if (!window.playlist) {
-						window.playlist = this.defaultPlaylist
-					}
-					this.init()
-					clearInterval(interval)
-				}
-			}, 100)
-		},
-
     init() {
       window.onYouTubeIframeAPIReady = this.onYouTubeIframeAPIReady
       window.Playlist = this
+
+			this.defaultPlaylist = 'turn-it-up'
+			this.playlist = this.defaultPlaylist
+
+			const pathParts = location.pathname.split('/').filter(p => p.length)
+			if (pathParts.length > 1) {
+				this.playlist = pathParts[1]
+			}
 
       this.content = {
         title: document.querySelector('.page-heading__title').innerHTML,
         desc: '',
         credits: ''
       }
-      this.playlist = window.playlist
       this.path = '/wp-content/projects/pages/player/'
       this.selectedMedia = 'gif'
       this.tracklistHidden = false
@@ -42,40 +33,6 @@ import shuffle from '../../shared/utils/shuffle'
       this.trackNumber = 0
       this.mediaInfo = { title: '', artist: '', artwork: this.getMediaSessionArtwork() }
       this.gif = ''
-      this.gifDefaults = shuffle([
-        { 'file': 'stream.gif', 'label': 'Source', 'link': 'https://giphy.com/gifs/green-stream-XAe9aDBIv3arS' },
-        { 'file': 'road.gif', 'label': '', 'link': 'https://www.reddit.com/r/perfectloops/comments/8oq7rm/l_driving_along_a_dark_road/' },
-        { 'file': 'drive-glare.gif', 'label': '', 'link': '' },
-        { 'file': 'drive-night.gif', 'label': '', 'link': '' },
-        { 'file': 'pixel-castle.gif', 'label': '', 'link': 'https://giphy.com/gifs/art-pixel-TRebCjNbc4dIA' },
-        { 'file': 'newwave-god.gif', 'label': 'dualvoidanima', 'link': 'https://giphy.com/dualvoidanima/' },
-        { 'file': 'newwave-mountains.gif', 'label': 'dualvoidanima', 'link': 'https://giphy.com/dualvoidanima/' },
-        { 'file': 'newwave-mountains-2.gif', 'label': 'dualvoidanima', 'link': 'https://giphy.com/dualvoidanima/' },
-        // { 'file': 'china-1.gif', 'label': '', 'link': '' },
-        { 'file': 'city-curl.gif', 'label': 'falcao + lucas', 'link': 'https://falcaolucas.com/' },
-        { 'file': 'earthj.gif', 'label': '', 'link': '' }, // Unknown
-        { 'file': 'sky.gif', 'label': 'dualvoidanima', 'link': 'https://www.tumblr.com/dualvoidanima' },
-        { 'file': 'pixelart-waterfall.gif', 'label': '', 'link': '' },
-        { 'file': 'everyday-japan.gif', 'label': 'Source', 'link': 'https://1041uuu.tumblr.com/' },
-        { 'file': 'newwave-drive.gif', 'label': '', 'link': '' },
-        { 'file': 'city.gif', 'label': '', 'link': '' },
-        { 'file': 'colors.gif', 'label': '', 'link': '' },
-        { 'file': 'drive-3.gif', 'label': '', 'link': '' },
-        { 'file': 'drive.gif', 'label': '', 'link': '' },
-        // { 'file': 'flower-rain-portrait.gif', 'label': '', 'link': '' },
-        // { 'file': 'neon-port.gif', 'label': '', 'link': '' },
-        // { 'file': 'umbrella.gif', 'label': '', 'link': '' },
-        { 'file': 'windmill.gif', 'label': '', 'link': '' },
-        // { 'file': 'dream-surreal.gif', 'label': 'Shira Inbar', 'link': 'https://shira-inbar.com/' },
-        { 'file': 'delhi-rickshaw-tuk-tuk.gif', 'label': 'Xinanimodelacra', 'link': 'https://www.instagram.com/xinanimodelacra/' },
-        { 'file': 'loop-njorg-light-reverse.gif', 'label': '@njorg', 'link': 'https://islandinthesetosea.tumblr.com/' },
-        { 'file': 'air-traffic-global.gif', 'label': '', 'link': 'https://www.reddit.com/r/gifs/comments/6c70rc/global_air_traffic/' },
-        { 'file': 'bypriyashah-bollywood-shaandaar.gif', 'label': '@bypriyashah', 'link': 'https://giphy.com/bypriyashah' },
-        { 'file': 'kpop-k-pop-k-pop.gif', 'label': '', 'link': '' },
-        { 'file': 'retro-cars-neon.gif', 'label': '', 'link': 'https://www.reddit.com/r/perfectloops/comments/9hroz5/a_vaporwave_a_e_s_t_h_e_t_h_i_c/' },
-        { 'file': 'road-tokyo.gif', 'label': '', 'link': 'https://giphy.com/gifs/road-tokyo-Ui46FI4nHWyD6'
-        }
-      ])
       this.tracks = []
 
       this.loadPlaylist()
@@ -83,12 +40,16 @@ import shuffle from '../../shared/utils/shuffle'
     },
 
     loadPlaylist() {
-      ajax(`/wp-content/projects/pages/player/playlists/${this.playlist}.json`, r => {
+      ajax(`/wp-content/projects/data/music/playlists/${this.playlist}.json`, r => {
         const response = JSON.parse(r)
 
         this.tracks = response.tracks
         this.content.desc = response.content.description ? response.content.description : ''
         this.content.credits = response.content.contributors ? response.content.contributors : ''
+
+				if (this.content['spotify-link']) {
+					this.content.credits += `<br><a href="${this.content['spotify-link']}" target="_blank">Listen on Spotify</a>`
+				}
 
         this.insertContent()
         this.insertShareTools()
@@ -313,9 +274,9 @@ import shuffle from '../../shared/utils/shuffle'
         let html = ''
         this.tracks.forEach((track, i) => {
           html += `
-            <li class="playlist__player-list__track" data-name="${track.name}" data-track-index="${i}">
+            <li class="playlist__player-list__track" data-title="${track.title}" data-track-index="${i}">
               <div class="playlist__player-list__track-info">
-                <h2 class="song-title">${track.name}</h2>
+                <h2 class="song-title">${track.title}</h2>
                 <h3 class="song-meta">${track.artist} (${track.country} ${track.flag})</h3>
               </div>
               <div class="playlist__player-list__track-etc">
@@ -356,11 +317,11 @@ import shuffle from '../../shared/utils/shuffle'
     updateTrackInformation() {
       const track = this.tracks[this.trackNumber]
 
-      this.currentSong.innerText = track.name
+      this.currentSong.innerText = track.title
       this.currentArtist.innerText = track.artist
       this.currentDuration.innerText = track.duration
 
-      this.mediaInfo.title = track.name
+      this.mediaInfo.title = track.title
       this.mediaInfo.artist = track.title
     },
 
@@ -502,10 +463,6 @@ import shuffle from '../../shared/utils/shuffle'
     setBackground(staticTransition = true, shuffleGifs = true) {
       const track = this.tracks[this.trackNumber]
 
-      if (track.gifs.length === 0) {
-        track.gifs = this.gifDefaults
-      }
-
       if (shuffleGifs) {
         track.gifs = shuffle(track.gifs)
         this.gif = track.gifs[0]
@@ -535,13 +492,13 @@ import shuffle from '../../shared/utils/shuffle'
     },
 
     updateGif() {
-      this.bgGif.src = `${this.path}/gifs/${this.gif.file}`
+      this.bgGif.src = `${this.path}/gifs/${this.gif.path}`
 
-      if (this.gif.label) {
+      if (this.gif.credit) {
         if (this.gif.link) {
-          this.gifCredit.innerHTML = `<a href="${this.gif.link}" target="_blank">${this.gif.label}</a>`
+          this.gifCredit.innerHTML = `<a href="${this.gif.link}" target="_blank">${this.gif.credit}</a>`
         } else {
-          this.gifCredit.innerHTML = this.gif.label
+          this.gifCredit.innerHTML = this.gif.credit
         }
       } else {
         this.gifCredit.innerHTML = ''
@@ -589,5 +546,5 @@ import shuffle from '../../shared/utils/shuffle'
     }
   }
 
-  Playlist.config()
+  Playlist.init()
 }())
