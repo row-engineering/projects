@@ -101,7 +101,7 @@ const chats = [
 				{
 					sender: true,
 					message: "இளநீர் பற்றி ஒரு வெண்பா எழுது.",
-					translation: "What's the asylum process like in the United States?"
+					translation: "Write a venpa about tender coconut water."
 				},
 				{
 					sender: false,
@@ -114,49 +114,7 @@ const chats = [
 				},
 			]
 		}
-	],
-	[
-		{
-			language: 'English',
-			convo: [
-				{
-					sender: true,
-					message: "What's the asylum process like in the United States?"
-				},
-				{
-					sender: false,
-					message: `As of my last update in September 2021, the asylum process in the United States typically involved the following steps:
-
-					… 3. Filing an Asylum Application: The asylum seeker must submit an asylum application to the U.S. Citizenship and Immigration Services (USCIS) within one year of their arrival in the United States. There are some exceptions to the one-year filing deadline based on changed circumstances or extraordinary circumstances …`
-				}
-			]
-		},
-		{
-			language: 'Haitian Creole',
-			convo: [
-				{
-					sender: true,
-					message: "TK",
-					translation: "What's the asylum process like in the United States?"
-				},
-				{
-					sender: false,
-					message: '… 5. Aplikasyon pou Ewoyezi: Si ou genyen aprè pase nan Tribinal pou Imigrasyon, ou ka aplike pou yon Ewoyezi ki se yon kondisyon pou ou rete nan peyi a. Ewoyezi a ofri azil pèmèt ki bay ou dwa pou rete ak travay nan peyi a. …',
-					translation: "… 5. Application for Ewoyezi: If you have [or win] after passing through the Court for Immigration, you can apply for an Ewoyezi which is a condition for remaining in the country. Ewoyezi offers permit asylum that gives you the right to remain and work in the country. …"
-				},
-				{
-					sender: true,
-					message: 'Kisa yon "Ewoyezi" ye?',
-					translation: "What's an Ewoyezi?"
-				},
-				{
-					sender: false,
-					message: `Mwen m'excize pou konfizyon an. Mwen te fè yon erè nan repons mwen an. Nou pa genyen yon "Ewoyezi" nan kontèks azil la nan peyi Etazini. Mwen devan pou sa.`,
-					translation: "I'm sorry for the confusion. I made a mistake in my response. We don't have an Ewoyezi in the asylum context in the United States. I'm in front for that."
-				},
-			]
-		}
-	],
+	]
 ]
 
 /* eslint-enable */
