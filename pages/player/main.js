@@ -13,19 +13,7 @@ import shuffle from '../../shared/utils/shuffle'
       window.onYouTubeIframeAPIReady = this.onYouTubeIframeAPIReady
       window.Playlist = this
 
-			this.defaultPlaylist = 'turn-it-up'
-			this.playlist = this.defaultPlaylist
-
-			const pathParts = location.pathname.split('/').filter(p => p.length)
-			if (pathParts.length > 1) {
-				this.playlist = pathParts[1]
-			}
-
-      this.content = {
-        title: document.querySelector('.page-heading__title').innerHTML,
-        desc: '',
-        credits: ''
-      }
+			this.playlist = window.content.dataset.playlist
       this.path = '/wp-content/projects/pages/player/'
       this.selectedMedia = 'gif'
       this.tracklistHidden = false
@@ -36,7 +24,6 @@ import shuffle from '../../shared/utils/shuffle'
       this.tracks = []
 
       this.loadPlaylist()
-      this.insertBackground()
     },
 
     loadPlaylist() {
@@ -44,22 +31,13 @@ import shuffle from '../../shared/utils/shuffle'
         const response = JSON.parse(r)
 
         this.tracks = response.tracks
-        this.content.desc = response.content.description ? response.content.description : ''
-        this.content.credits = response.content.contributors ? response.content.contributors : ''
 
-				if (this.content['spotify-link']) {
-					this.content.credits += `<br><a href="${this.content['spotify-link']}" target="_blank">Listen on Spotify</a>`
-				}
-
-        this.insertContent()
         this.insertShareTools()
         this.saveSelectors()
         this.setBackground(false)
         this.loadYouTube()
       }, e => {
 				console.log(e)
-				this.playlist = this.defaultPlaylist
-				this.loadPlaylist()
 			})
     },
 
@@ -163,83 +141,11 @@ import shuffle from '../../shared/utils/shuffle'
 
     /* MARKUP */
 
-    insertBackground() {
-      const contentEl = document.getElementById('content')
-      if (contentEl) {
-        contentEl.classList.add('playlist')
-        contentEl.classList.add('palette-20')
-        contentEl.innerHTML = `
-          <div class="playlist__media">
-            <div class="playlist__media-video">
-              <div id="video"></div>
-            </div>
-            <figure class="playlist__media-gif">
-              <img alt="Abstract GIF for page background">
-              <figcaption></figcaption>
-            </figure>
-            <div id="crt"></div>
-            <div id="vignette"></div>
-          </div>
-        `
-      }
-    },
-
-    insertContent() {
-      const contentEl = document.getElementById('content')
-      if (contentEl) {
-        const playerHTML = `
-          <div id="page" class="playlist__player">
-            <div class="playlist__player-wrapper">
-              <div class="playlist__player-info">
-                <h1 class="playlist__player-info__title">${this.content.title}</h1>
-                <p class="playlist__player-info__desc">${this.content.desc}</p>
-              </div>
-              <div class="playlist__player-main">
-                <div id="info" class="playlist__player-current">
-                  <h2 class="song-title">&nbsp;</h2>
-                  <h3 class="song-meta">&nbsp;</h3>
-                </div>
-                <div class="playlist__player-interface">
-                  <button aria-label="Toggle between music video & GIF" id="button-toggle-media">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26" stroke="var(--color, white)"><rect x="1.5" y="8.5" width="19" height="16" rx="3.5" fill="none" stroke-width="3"/><line x1="4.70711" y1="1.29289" x2="11.7071" y2="8.29289" stroke-width="2"/><line y1="-1" x2="9.8995" y2="-1" transform="matrix(-0.707107 0.707107 0.707107 0.707107 18 2)" stroke-width="2"/></svg>
-                  </button>
-                </div>
-                <div class="playlist__player-playback">
-                  <button aria-label="Previous" id="button-skip-back">
-                    <svg role="img" viewBox="0 0 16 16"><path d="M3.3 1a.7.7 0 01.7.7v5.15l9.95-5.744a.7.7 0 011.05.606v12.575a.7.7 0 01-1.05.607L4 9.149V14.3a.7.7 0 01-.7.7H1.7a.7.7 0 01-.7-.7V1.7a.7.7 0 01.7-.7h1.6z" stroke="none"/></svg>
-                  </button>
-                  <button aria-label="Play" id="button-playpause" class="play">
-                    <svg id="icon-play" role="img" viewBox="0 0 16 16"><path d="M3 1.713a.7.7 0 011.05-.607l10.89 6.288a.7.7 0 010 1.212L4.05 14.894A.7.7 0 013 14.288V1.713z" stroke="none" style="transform: translateX(-1px)"/></svg>
-                    <svg id="icon-pause" role="img" viewBox="0 0 16 16"><path d="M2.7 1a.7.7 0 00-.7.7v12.6a.7.7 0 00.7.7h2.6a.7.7 0 00.7-.7V1.7a.7.7 0 00-.7-.7H2.7zm8 0a.7.7 0 00-.7.7v12.6a.7.7 0 00.7.7h2.6a.7.7 0 00.7-.7V1.7a.7.7 0 00-.7-.7h-2.6z" stroke="none"/></svg>
-                  </button>
-                  <button aria-label="Next" id="button-skip-forward">
-                    <svg role="img" viewBox="0 0 16 16"><path d="M12.7 1a.7.7 0 00-.7.7v5.15L2.05 1.107A.7.7 0 001 1.712v12.575a.7.7 0 001.05.607L12 9.149V14.3a.7.7 0 00.7.7h1.6a.7.7 0 00.7-.7V1.7a.7.7 0 00-.7-.7h-1.6z" stroke="none"/></svg>
-                  </button>
-                  <div id="progress">
-                    <span class="song-progress"></span>
-                    <span class="song-time meta">
-                      <span id="song-timestamp">0:00</span>/<span id="song-duration">0:00</span>
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <div class="playlist__player-list">
-                <div class="playlist__player-list__wrapper">
-                  <ol></ol>
-                  <div class="playlist__player-credits">${this.content.credits}</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        `
-        contentEl.insertAdjacentHTML('beforeend', playerHTML)
-      }
-    },
-
     insertShareTools() {
-      const link = location.href + '?utm-source=sharing'
+			const link = location.href + '?utm-source=sharing'
+      const title = document.querySelector('h1').innerText
       const linkEncoded = encodeURIComponent(link)
-      const headEncoded = encodeURIComponent(this.content.title)
+      const headEncoded = encodeURIComponent(title)
 
       let socialHTML = '<ul class="playlist__share sharing-btns">'
       social.forEach(platform => {
@@ -546,5 +452,7 @@ import shuffle from '../../shared/utils/shuffle'
     }
   }
 
-  Playlist.init()
+	window.addEventListener('DOMContentLoaded', () => {
+		Playlist.init()
+	})
 }())
