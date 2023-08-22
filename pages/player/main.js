@@ -452,7 +452,5 @@ import shuffle from '../../shared/utils/shuffle'
     }
   }
 
-	window.addEventListener('DOMContentLoaded', () => {
-		Playlist.init()
-	})
+	Playlist.init()
 }())
