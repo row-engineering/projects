@@ -40,7 +40,7 @@ import shuffle from '../../shared/utils/shuffle'
     },
 
     loadPlaylist() {
-      ajax(`/wp-content/projects/data/music/${this.playlist}.json`, r => {
+      ajax(`/wp-content/projects/data/music/playlists/${this.playlist}.json`, r => {
         const response = JSON.parse(r)
 
         this.tracks = response.tracks
