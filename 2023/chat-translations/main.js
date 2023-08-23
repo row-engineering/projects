@@ -87,9 +87,7 @@ import chatData from './data'
 						msgClass += ' chat-msg--translation'
 						translatedMsg = `
 							<div class="chat-msg__content chat-msg__content--translated">
-								<span>
-									<p>${msg.translation.replaceAll('\n\n', '</p><p>').replaceAll('\n', '<br/>')}</p>
-								</span>
+								<span>${msg.translation}</span>
 							</div>
 						`
 					}
@@ -101,9 +99,7 @@ import chatData from './data'
 							</div>
 							<div class="chat-msg__content-container">
 								<div class="chat-msg__content chat-msg__content--original">
-									<span>
-										<p>${msg.message.replaceAll('\n\n', '</p><p>').replaceAll('\n', '<br/>')}</p>
-									</span>
+									<span>${msg.message}</span>
 								</div>
 								${translatedMsg}
 							</div>

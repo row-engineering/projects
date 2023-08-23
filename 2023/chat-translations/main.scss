@@ -50,13 +50,27 @@
 				display: inline-block;
 			}
 
-			p {
+			p,
+			li {
 				font-family: $moderat;
 				font-size: 1.6rem;
 				line-height: 1.4;
 
 				&:last-child {
 					margin: 0;
+				}
+			}
+
+			ol {
+				padding-left: 30px;
+
+				> li {
+					margin: 0;
+
+					&::before {
+						color: var(--black, black);
+						left: -30px;
+					}
 				}
 			}
 		}
@@ -97,7 +111,8 @@
 	}
 
 	@media (min-width: $tablet) {
-		&-msg p {
+		&-msg p,
+		&-msg li {
 			font-size: 1.8rem;
 		}
 	}
@@ -185,6 +200,10 @@
 		&.chat-msg--recipient {
 			.chat-msg__content-container.translated {
 				color: var(--bright);
+
+				ol > li::before {
+					color: var(--bright);
+				}
 			}
 		}
 	}
@@ -192,7 +211,8 @@
 	/******* LANGUAGE-SPECIFIC FONT SIZES ***********/
 
 	&-exchange[data-lang="Tigrinya"] {
-		.chat-msg__content--original p {
+		.chat-msg__content--original p,
+		.chat-msg__content--original li {
 			font-size: 1.4rem;
 			line-height: 1.6;
 			
