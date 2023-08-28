@@ -61,8 +61,13 @@
 				}
 			}
 
-			ol {
+			ol,
+			ul {
 				padding-left: 30px;
+
+				&:not(:last-child) {
+					margin-bottom: 20px;
+				}
 
 				> li {
 					margin: 0;
@@ -201,8 +206,11 @@
 			.chat-msg__content-container.translated {
 				color: var(--bright);
 
-				ol > li::before {
-					color: var(--bright);
+				ol,
+				ul {
+					> li::before {
+						color: var(--bright);
+					}
 				}
 			}
 		}
