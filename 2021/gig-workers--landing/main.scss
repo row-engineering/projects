@@ -34,6 +34,11 @@ html {
 		border: 0;
 	}
 
+	.post-footer__donate a,
+	.post-footer__donate a:visited {
+		color: var(--white, white);
+	}
+
 	@media (min-width: $desktop) {
 		.post-content {
 			margin-top: 75px;
