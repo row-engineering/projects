@@ -7,7 +7,7 @@ html {
 }
 
 .tech-hubs {
-
+.masthead-navigation__cta .button.campaign
 	/* Article Overrides */
 
 	&:not(.mast-ahoy) .masthead {
@@ -15,6 +15,10 @@ html {
 
 		&-eyebrow {
 			color: white;
+		}
+
+		&-navigation__cta .button {
+    		background-color: #{$bright-70};	
 		}
 	}
 
