@@ -54,7 +54,7 @@ const chats = [
 						<li>ራውንዳ</li>
 						<li>ቡርኒ</li>
 					</ol>`,
-					translation: `<p>Africa surrounding countries is the country in the world 'bilhat' 'kltit'. In Africa there are many linguistic, cultural, 'netikawi', living, examples national whiskies 'kiltewaldu'. And in Africa surrounding countries is the agreement countries.</p>
+					translation: `<p>Africa surrounding countries is the country in the world ‘bilhat’ ‘kltit’. In Africa there are many linguistic, cultural, ‘netikawi’, living, examples national whiskies ‘kiltewaldu’. And in Africa surrounding countries is the agreement countries.</p>
 					<ol>
 						<li>Ejeretra</li>
 						<li>Ethiopia</li>
@@ -82,7 +82,7 @@ const chats = [
 				},
 				{
 					sender: false,
-					message: `<p>I don't possess personal experiences, emotions, or the ability to learn in the same way humans do. However, I have been trained on a diverse range of text sources, including books, articles, websites, and other texts, that cover various languages, including Kurdish. This training allows me to generate text and answer questions about Kurdish and many other topics.</p>
+					message: `<p>I don’t possess personal experiences, emotions, or the ability to learn in the same way humans do. However, I have been trained on a diverse range of text sources, including books, articles, websites, and other texts, that cover various languages, including Kurdish. This training allows me to generate text and answer questions about Kurdish and many other topics.</p>
 					<p>If you have questions about the Kurdish language, its grammar, vocabulary, or cultural aspects, feel free to ask!</p>`
 				}
 			]
@@ -114,17 +114,17 @@ const chats = [
 				},
 				{
 					sender: false,
-					message: `<p>Amidst the sun's warm embrace, a gift from nature's grace,
-					A tender treasure in a shell, a liquid gem to taste,
-					Coconut's secret unveiled, a nectar clear and pure,
+					message: `<p>Amidst the sun’s warm embrace, a gift from nature’s grace, 
+					A tender treasure in a shell, a liquid gem to taste, 
+					Coconut’s secret unveiled, a nectar clear and pure, 
 					Tender coconut water, a remedy to allure.</p>
-					<p>With hues of palest green, a vessel gently held,
-					Nature's offering serene, a story to be spelled,
-					As the machete's artistry reveals the tender core,
+					<p>With hues of palest green, a vessel gently held, 
+					Nature’s offering serene, a story to be spelled, 
+					As the machete’s artistry reveals the tender core, 
 					A symphony of senses, a potion to restore.</p>
-					<p>Quenching thirst with grace, its essence crisp and cool,
-					Electrolytes embraced, a natural healing tool,
-					A sip of life's elixir, a tonic to renew, In every drop delivered, vitality's debut. …</p>`
+					<p>Quenching thirst with grace, its essence crisp and cool, 
+					Electrolytes embraced, a natural healing tool, 
+					A sip of life’s elixir, a tonic to renew, In every drop delivered, vitality's debut. …</p>`
 				}
 			]
 		},
@@ -141,7 +141,7 @@ const chats = [
 					message: `<p>வெண்பாவில் இளநீர் பற்றியும் அதன் பயன்களும் குறித்து எழுத விரும்புகின்றேன்:</p>
 					<p>இளநீர், அதிசயமான பொருள் அல்லது இயற்கை அதிசயம் ஆகும். அது கடந்து வரும் காலங்களில் மக்கள் உடல் முழுவதும் பயன்படுத்துகின்றது. இளநீரின் பல்வேறு பயன்கள் உள்ளன: புதுப்பிக்கும் கருவி: இளநீர் புதுப்பிக்கும் கருவியாக பயன்படுத்தப்படுகின்றது. அதன் உடல் குறைபாடுகளை அதிகரிக்க மற்றும் உடல் வெளிநாட்டத்தை வளருத்தத்தை உதவுகின்றது. உதவி கிரீம்: இளநீர் உதவி கிரீம் போன்ற உதவி பொருட்கள் பல தேவைகளை பெற்றுக் கொள்ளுகின்றன. உலர்ந்த பலருக்கும் இது மிகுந்த ஆரோக்கிய பொருள் ஆகும். தீவாக்கினி தயாரிப்பு: இளநீரில் அளவுக்குரிய தீவாக்கினி உள்ளது. இது வயிற்றில் உள்ள ஈர்க்கருத்துக்களை அதிகரித்து உடல் எரித்துக் கொள்ளுகின்றது. …</p>`,
 					translation: `<p>I would like to write about venpa water and its benefits:</p>
-					<p>A waterfall is a miraculous object or a natural wonder. It is used throughout the body by people during passing periods. Freshwater has various uses: Refresher: Freshwater is used as a refresher. Increase its physical defects and body. Helping to develop abroad. Supportive cream: Supportive products such as youth support cream fulfill many needs. It is a great health product for many people who are dry. Antioxidant preparation: Freshwater contains an adequate amount of antioxidative. It increases the appetite in the stomach and burns the body. …</p>`
+					<p>A waterfall is a miraculous object or a natural wonder. It is used throughout the body by people during passing periods. Freshwater has various uses. Refresher: Freshwater is used as a refresher. Increase its physical defects and body. Helping to develop abroad. Supportive cream: Supportive products such as youth support cream fulfill many needs. It is a great health product for many people who are dry. Antioxidant preparation: Freshwater contains an adequate amount of antioxidative. It increases the appetite in the stomach and burns the body. …</p>`
 				},
 			]
 		}
@@ -168,7 +168,7 @@ const chats = [
 				{
 					sender: true,
 					message: "<p>একজন ব্যক্তি যদি একদিনে একটি পাখির বাসা তৈরি করতে পারে, তাহলে পাঁচ দিনে ১০টি পাখির বাসা  বানাতে কতজন লোক লাগবে?</p>",
-					translation: "<p>If one person can build one bird's nest in one day, how many people will it take to build 10 bird's nests in five days?</p>"
+					translation: "<p>If one person can build one bird’s nest in one day, how many people will it take to build 10 bird's nests in five days?</p>"
 				},
 				{
 					sender: false,
