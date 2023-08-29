@@ -37,7 +37,7 @@ const chats = [
 				{
 					sender: true,
 					message: "ኣብነታት ሃገራት ኣፍሪካ ጥቐስ",
-					translation: "<p>List examples of African countries</p>"
+					translation: "<p>List examples of African countries.</p>"
 				},
 				{
 					sender: false,
