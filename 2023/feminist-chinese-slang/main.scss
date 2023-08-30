@@ -3,7 +3,6 @@
 
 .socialpost {
 	display: flex;
-	margin: 40px auto;
 	padding: 30px;
 	gap: 20px;
 	border: 1px solid $pumice;
@@ -14,7 +13,7 @@
 
 	&-container {
 		position: relative;
-		margin-bottom: 40px;
+		margin: 40px auto;
 		height: var(--h);
 
 		.figcaption {
@@ -54,12 +53,13 @@
 		.socialpost__user {
 			display: flex;
 			align-items: flex-end;
+			flex-wrap: wrap;
 			margin-bottom: 10px;
 
 			.socialpost__user-name {
 				display: block;
 				font-weight: bold;
-				font-size: 1.4rem;
+				font-size: 1.6rem;
 				line-height: 2.1rem;
 				min-height: 2.1rem;
 				color: black;
@@ -67,16 +67,6 @@
 
 			.socialpost__post-info {
 				color: $ash;
-
-				&:before {
-					content: "\a";
-					display: inline-block;
-					margin: 0 7px 3px;
-					width: 3px;
-					height: 3px;
-					border-radius: 50%;
-					background: $ash;
-				}
 			}
 		}
 	}
@@ -98,10 +88,10 @@
 
 		&-container {
 			position: relative;
-			padding: 3px 5px 0 0;
 			display: grid;
-			cursor: pointer;
+			padding: 3px 5px 0 0;
 			height: var(--og-h);
+			cursor: pointer;
 
 			.socialpost__content--original {
 				opacity: 1;
@@ -123,8 +113,8 @@
 
 		p {
 			font-family: $moderat;
-			font-size: 1.6rem;
-			line-height: 1.4;
+			font-size: 1.8rem;
+			line-height: 1.5;
 
 			&:last-child {
 				margin: 0;
@@ -167,7 +157,17 @@
 		}
 	}
 
-
+	@media (min-width: 460px) {
+		.socialpost__post-info:before {
+			content: "\a";
+			display: inline-block;
+			margin: 0 7px 3px;
+			width: 3px;
+			height: 3px;
+			border-radius: 50%;
+			background: $ash;
+		}
+	}
 
 	@media (min-width: $tablet) {
 		&-container {
@@ -180,7 +180,7 @@
 		}
 
 		p {
-			font-size: 1.8rem;
+			font-size: 1.9rem;
 		}
 	}
 
@@ -198,5 +198,4 @@
 			max-width: 800px;
 		}
 	}
-
 }

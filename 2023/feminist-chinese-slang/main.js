@@ -129,7 +129,7 @@ import posts from './data'
 				entries.forEach(entry => {
 					const post = entry.target
 					const top = post.getBoundingClientRect().top
-					const triggerPt = innerHeight * .33
+					const triggerPt = innerHeight * .45
 
 					const enteringFromBelow = post.classList.contains('original') && top <= triggerPt && entry.isIntersecting
 					const exitingFromAbove = post.classList.contains('translated') && top >= triggerPt && !entry.isIntersecting
@@ -138,7 +138,7 @@ import posts from './data'
 						this.toggleTranslation(post)
 					}
 				})
-			}, { threshold: 0, rootMargin: '0px 0px -67% 0px' })
+			}, { threshold: [0, .5, .7], rootMargin: '0px 0px -55% 0px' })
 			socialPosts.forEach((s) => observer.observe(s))
 
 			// toggle translated messages on click
