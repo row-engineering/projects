@@ -34,6 +34,7 @@ html {
 		position: relative;
 		height: calc(var(--vh, 1vh) * 100);
 		z-index: 100;
+		pointer-events: none;
 
 		&-glove,
 		&-boom {
@@ -43,7 +44,6 @@ html {
 			background-size: auto 50vh;
 			background-position: center;
 			background-repeat: no-repeat;
-			pointer-events: none;
 		}
 
 		&-glove {
