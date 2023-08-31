@@ -34,6 +34,7 @@ html {
 		position: relative;
 		height: calc(var(--vh, 1vh) * 100);
 		z-index: 100;
+		pointer-events: none;
 
 		&-glove,
 		&-boom {
@@ -43,7 +44,6 @@ html {
 			background-size: auto 50vh;
 			background-position: center;
 			background-repeat: no-repeat;
-			pointer-events: none;
 		}
 
 		&-glove {
@@ -167,6 +167,14 @@ html {
 			> p strong {
 				background-color: #FFD8BC;
 			}
+
+			.dark-mode & {
+				box-shadow: 10px 10px 0px 0px #FFD8BC;
+				
+				> p strong {
+					background-color: #F91313;
+				}
+			}
 		}
 
 		&:nth-child(3n + 2) {
@@ -175,6 +183,14 @@ html {
 			> p strong {
 				background-color: #E9F2D8;
 			}
+
+			.dark-mode & {
+				box-shadow: 10px 10px 0px 0px #E9F2D8;
+				
+				> p strong {
+					background-color: #558001;
+				}
+			}
 		}
 
 		&:nth-child(3n + 3) {
@@ -182,6 +198,14 @@ html {
 
 			> p strong {
 				background-color: #FBE6BE;
+			}
+
+			.dark-mode & {
+				box-shadow: 10px 10px 0px 0px #FBE6BE;
+				
+				> p strong {
+					background-color: #FDA601;
+				}
 			}
 		}
 
