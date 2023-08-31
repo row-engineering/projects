@@ -100,6 +100,7 @@ import posts from './data'
 		setHeights() {
 			const socialPosts = document.querySelectorAll('.socialpost-container')
 			socialPosts.forEach(post => {
+				post.style = '--h: unset'
 				const originalText = post.querySelector('.socialpost__content--original span')
 				const translatedText = post.querySelector('.socialpost__content--translated span')
 				let containerHeight = post.offsetHeight
