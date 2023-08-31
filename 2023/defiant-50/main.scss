@@ -157,7 +157,7 @@ html {
 
 	&__company {
 		background: var(--white, white);
-    padding: 20px;
+    padding: 45px 30px 25px;
 		margin-bottom: 35px;
     border: 2px solid var(--black, black);
 
@@ -272,8 +272,8 @@ html {
 
 	@media (min-width: $desktop) {
 		&__sector {
-			width: $content-width--full;
-			max-width: $maxwidth;
+			width: calc(100% - 60px);
+			max-width: $xlarge;
 
 			&-companies {
 				display: flex;
@@ -285,6 +285,7 @@ html {
 		&__company {
 			flex: calc(50% - 20px) 0 0;
 			align-self: flex-start;
+			padding: 65px 45px 40px;
 
 			&--ft {
 				flex-basis: 100%;
