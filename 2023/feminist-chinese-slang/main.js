@@ -29,7 +29,10 @@ import posts from './data'
 						const idx = parseInt(idxClass[1]) - 1
 
 						if (posts[idx]) {
-							posts[idx].caption = p.querySelector('.figcaption .figcaption__caption').parentElement
+							let caption = p.querySelector('.figcaption .figcaption__caption') 
+							if (caption) {
+								posts[idx].caption = caption.parentElement
+							}
 							postSeries = {
 								imgs: [],
 								content: posts[idx]
