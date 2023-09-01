@@ -142,7 +142,7 @@ import posts from './data'
 						this.toggleTranslation(post)
 					}
 				})
-			}, { threshold: [0, .5, .7], rootMargin: '0px 0px -55% 0px' })
+			}, { threshold: 0, rootMargin: '0px 0px -55% 0px' })
 			socialPosts.forEach((s) => observer.observe(s))
 
 			// toggle translated messages on click
