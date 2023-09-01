@@ -1,27 +1,27 @@
-import social from '../../shared/social'
+import boomSVG from './assets/boomSVG'
 
 (function() {
 
 const Defiant50 = {
-	headerContainer: document.querySelector('.post-header'),
+	currentSector: '',
 
 	init() {
 		document.body.classList.add('defiant-50')
 
 		this.getCategories()
 		this.addCustomHeader()
-		this.addCustomNav()
 		this.formatContent()
+		this.addCustomNav()
 		this.addEventListeners()
 	},
 
 	getCategories() {
-		this.categories = Array.from(document.querySelectorAll('.post-content h2')).map(h => {
+		this.categories = Array.from(document.querySelectorAll('.post-content > h2')).map(h => {
 			return {
 				id: h.id,
 				label: h.innerText,
 			}
-		});
+		})
 	},
 
 	/**********
@@ -41,14 +41,16 @@ const Defiant50 = {
 			const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
 			const path = `${base}/wp-content/projects/2023/defiant-50/assets`
 			const imgHTML = `
+				${boomSVG}
 				<div class="defiant-50__art">
 					<div class="defiant-50__art-glove left" style="background-image: url(${path}/west-glove.png)"></div>
-					<div class="defiant-50__art-boom" style="background-image: url(${path}/boom.png)"></div>
+					<div class="defiant-50__art-boom"><svg><use xlink:href='#boom'></use></svg></div>
 					<div class="defiant-50__art-glove right" style="background-image: url(${path}/rest-glove.png)"></div>
 				</div>
 			`
 			header.insertAdjacentHTML('beforeend', imgHTML)
 
+			this.header 	 = header
 			this.headerArt = header.querySelector('.defiant-50__art')
 			this.leftFist  = header.querySelector('.defiant-50__art-glove.left')
 			this.rightFist = header.querySelector('.defiant-50__art-glove.right')
@@ -103,85 +105,6 @@ const Defiant50 = {
 		}
 	},
 
-	/**************
-	 * NAVIGATION *
-	 **************/
-
-	addCustomNav() {
-		const siteMenu = document.getElementById('hamburger-menu')
-		if (siteMenu) {
-			const nav = `
-				<div class="defiant-50__nav">
-					<div class="defiant-50__nav-header">
-						<div class="defiant-50__nav-header__wrapper">
-							<button class="defiant-50__nav-toggle" aria-label="Toggle Table of Contents">
-								<span class="sector">${this.categories[0].label}</span>
-								<svg><use xlink:href='#chevron'></use></svg>
-							</button>
-							<div class="defiant-50__nav-social">
-								<span>Share</span>
-								<div>
-									${this.getShareTools()}
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="defiant-50__nav-menu">
-						<div class="defiant-50__toc">
-							<ul>
-							${this.getNavigation()}
-							</ul>
-						</div>
-					</div>
-				</div>
-			`
-			siteMenu.insertAdjacentHTML('afterend', nav)
-
-			if (window.Sharing) {
-				Sharing.customize()
-			} else {
-				window.addEventListener('sharingReady', () => Sharing.customize())
-			}
-
-			this.tocHeading = document.querySelector('.defiant-50__nav .sector')
-			this.tocItems = document.querySelectorAll('.defiant-50__toc li')
-			this.shareBtnsContainer = document.querySelector('.defiant-50__nav-social div')
-		}
-	},
-
-	getNavigation() {
-		let articleLinks = ''
-		this.categories.forEach((c, idx) => {
-			const text = c.label
-			const selectedClass = idx === 0 ? 'selected' : ''
-			articleLinks += `<li class="defiant-50__toc-item ${selectedClass}"><a class="market" href="#${c.id}">${text}</a></li>`
-		})
-		return articleLinks
-	},
-
-	getShareTools() {
-		const link = location.href + '?utm-source=sharing'
-		const linkEncoded = encodeURIComponent(link)
-
-		let socialLinks = ''
-		social.forEach(platform => {
-			let link = platform.link
-			link = link.replace(/_LINK_/g, link)
-			link = link.replace(/_ENCODEDLINK_/g, linkEncoded)
-			link = link.replace(/_HEAD_/g, document.title)
-			socialLinks += `
-				<a href="${link}" title="Share on ${platform.medium}" data-platform="${platform.medium}" target="_blank" rel="noopener noreferrer" class="share-btns__btn share-icon share-icon--${platform.medium}">
-					<svg><use xlink:href="#${platform.medium}"></use></svg>
-				</a>
-			`
-		})
-		return socialLinks
-	},
-
-	navState() {
-		!r.inView(this.headerContainer) ? document.body.classList.add('show-nav') : document.body.classList.remove('show-nav')
-	},
-
 	/****************
 	 * MAIN CONTENT *
 	 ****************/
@@ -189,12 +112,15 @@ const Defiant50 = {
 	formatContent() {
 		this.groupSectors()
 		this.groupCompanies()
+		this.groupIntro()
 		this.formatCompanies()
 	},
 
 	groupSectors() {
-		const sectorHeadings = document.querySelectorAll('.post-content > h2')
-		sectorHeadings.forEach(h => {
+		this.sectorHeadings = document.querySelectorAll('.post-content > h2')
+		this.currentSector = this.sectorHeadings[0].id
+
+		this.sectorHeadings.forEach(h => {
 			// create sector container
 			const sector = document.createElement('div')
 			sector.className = 'defiant-50__sector'
@@ -247,6 +173,23 @@ const Defiant50 = {
 		})
 	},
 
+	groupIntro() {
+		const postContent = document.querySelector('.post-content')
+
+		const container = document.createElement('div')
+		container.className = 'defiant-50__intro'
+		this.intro = container
+
+		let el = postContent.children[0]
+		while (el && !el.classList.contains('defiant-50__sector')) {
+			const next = el.nextElementSibling
+			container.insertAdjacentElement('beforeend', el)
+			el = next
+		}
+
+		postContent.insertAdjacentElement('afterbegin', container)
+	},
+
 	formatCompanies() {
 		const companies = document.querySelectorAll('.defiant-50__company')
 		companies.forEach(c => {
@@ -271,7 +214,7 @@ const Defiant50 = {
 
 	formatCompanyFactbox(company) {
 		const factbox = company.querySelector('.article-factbox')
-		if (factbox) {			
+		if (factbox) {
 			let factboxHTML = '<ul>'
 			const rows = factbox.querySelectorAll('tr')
 			rows.forEach(row => {
@@ -304,17 +247,127 @@ const Defiant50 = {
 		}
 	},
 
+	/**************
+	 * NAVIGATION *
+	 **************/
+
+	addCustomNav() {
+		const siteMenu = document.getElementById('hamburger-menu')
+		if (siteMenu) {
+			const nav = `
+				<div class="defiant-50__nav">
+					<div class="defiant-50__nav-header">
+						<div>
+							<div class="defiant-50__nav-current">
+								${this.categories[0].label}
+							</div>
+							<div class="defiant-50__nav-lineup meta">
+								<span class="defiant-50__nav-label">Round</span>
+								<ul class="defiant-50__nav-rounds">
+									${this.getRounds()}
+								</ul>
+								<button class="defiant-50__nav-open" aria-label="Open companies navigation">
+									<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 27" stroke="var(--black, black)" fill="var(--body)">
+										<rect x="8.5" y="8.5" width="17" height="18"/>
+										<rect x="4.5" y="4.5" width="17" height="18"/>
+										<rect x="0.5" y="0.5" width="17" height="18"/>
+									</svg>
+								</button>
+							</div>
+						</div>
+					</div>
+					<div class="defiant-50__nav-menu">
+						<div class="defiant-50__nav-menu__header">
+							<h6>The 40 Companies</h6>
+							<button class="defiant-50__nav-close" aria-label="Close companies navigation">
+								<svg><use xlink:href="#X"></use></svg>
+							</button>
+						</div>
+						<ul>
+							${this.getCompanies()}
+						</ul>
+					</div>
+				</div>
+			`
+			siteMenu.insertAdjacentHTML('afterend', nav)
+
+			this.navHeading = document.querySelector('.defiant-50__nav-current')
+			this.navRounds = document.querySelectorAll('.defiant-50__nav-rounds li')
+		}
+	},
+
+	getRounds() {
+		let roundsHTML = ''
+		this.categories.forEach((cat, idx) => {
+			const selectedClass = idx === 0 ? 'selected' : ''
+			roundsHTML += `<li class="${selectedClass}"><a href="#${cat.id}" aria-label="${cat.label}">${idx + 1}</a></li>`
+		})
+		return roundsHTML
+	},
+
+	getCompanies() {
+		const companies = [...document.querySelectorAll('.defiant-50__company h3')].sort((a,b) => {
+			return a.innerText < b.innerText ? -1 : 1
+		})
+
+		let companyLinks = ''
+		companies.forEach(c => {
+			const id = c.closest('.defiant-50__company').id
+			const name = c.innerHTML
+			const country = c.nextElementSibling.innerHTML.replace(/[\uD83C][\uDDE6-\uDDFF][\uD83C][\uDDE6-\uDDFF]/, '').trim()
+
+			companyLinks += `
+				<li>
+					<a href="#${id}">
+						<span class="company">${name}</span>
+						<span class="country meta">${country}</span>
+					</a>
+				</li>`
+		})
+		return companyLinks
+	},
+
+	navInView() {
+		if ( !r.inView(this.header) && !r.inView(this.intro) ) {
+			document.body.classList.add('show-nav')
+		} else {
+			document.body.classList.remove('show-nav')
+		}
+	},
+
+	navCurrentItems() {
+		for (let i = this.sectorHeadings.length - 1; i >= 0; i--) {
+			const sector = this.sectorHeadings[i]
+			const rect = sector.getBoundingClientRect()
+			if (rect.top <= innerHeight * .33) {
+				if (sector.id !== this.currentSector) {
+					this.currentSector = sector.id
+					this.navHeading.innerHTML = sector.innerHTML
+					this.navRounds.forEach((r, idx) => idx === i ? r.classList.add('selected') : r.classList.remove('selected'))
+				}
+				break
+			}
+		}
+	},
+
+	updateCurrentNavItem(sector) {
+		console.log(sector)
+	},
+
 	/*******************
 	 * EVENT LISTENERS *
 	 *******************/
 
 	addEventListeners() {
 
-		window.addEventListener('throttledscroll', () => this.navState())
+		window.addEventListener('throttledscroll', () => {
+			this.navInView()
+			this.navCurrentItems()
+		})
 
-		const navToggle = document.querySelector('.defiant-50__nav-toggle')
-		if (navToggle) {
-			navToggle.addEventListener('click', () => document.body.classList.toggle('defiant-50--nav-open'))
+		const navOpen = document.querySelector('.defiant-50__nav-open')
+		if (navOpen) {
+			navOpen.addEventListener('click', () => document.body.classList.add('defiant-50--nav-open'))
 		}
 
 		const navClose = document.querySelector('.defiant-50__nav-close')
@@ -326,6 +379,11 @@ const Defiant50 = {
 		if (navBG) {
 			navBG.addEventListener('click', () => document.body.classList.remove('defiant-50--nav-open'))
 		}
+
+		const companyLinks = document.querySelectorAll('.defiant-50__nav-menu a')
+		companyLinks.forEach(l => {
+			l.addEventListener('click', () => document.body.classList.remove('defiant-50--nav-open'))
+		})
 	}
 }
 
