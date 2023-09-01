@@ -10,6 +10,7 @@ html {
 
 	.progress-bar,
 	.masthead-eyebrow,
+	&.mast-ahoy .masthead,
 	&.show-nav .masthead,
 	.post-header__text::before,
 	.post-header__text__section,
@@ -31,7 +32,8 @@ html {
 	/* HEADER */
 
 	&__art {
-		position: relative;
+		position: absolute;
+		top: 0;
 		height: calc(var(--vh, 1vh) * 100);
 		z-index: 100;
 		pointer-events: none;
@@ -41,13 +43,13 @@ html {
 			position: fixed;
 			height: 100%;
 			top: 0;
-			background-size: auto 50vh;
-			background-position: center;
-			background-repeat: no-repeat;
 		}
 
 		&-glove {
 			width: 50%;
+			background-size: auto 50vh;
+			background-position: center;
+			background-repeat: no-repeat;
 
 			&.left {
 				right: 50%;
@@ -65,18 +67,27 @@ html {
 		&-boom {
 			width: 100vw;
 			transform: scale(0);
+
+			svg {
+				position: relative;
+				width: 100%;
+				height: 50%;
+				top: 50%;
+				transform: translateY(-50%);
+				fill: #FDA601;
+			}
 		}
 
 		&.punch {
 			.defiant-50__art-glove {
 				&.left {
 					transform: translate3d(0, 0, 0);
-					transition: transform 100ms ease-in-out forwards;
+					transition: transform 100ms ease-in-out;
 				}
 
 				&.right {
 					transform: translate3d(0, 0, 0);
-					transition: transform 100ms ease-in-out forwards;
+					transition: transform 100ms ease-in-out;
 				}
 			}
 
@@ -148,8 +159,10 @@ html {
 	/* MAIN CONTENT */
 
 	&__sector {
+		margin-bottom: 0;
+
 		h2 {
-			padding-bottom: 15px;
+			padding-bottom: 60px 0 15px;	// top padding for anchor link
 			margin-bottom: 30px;
 			border-bottom: 5px solid var(--black, black);
 		}
@@ -170,7 +183,7 @@ html {
 
 			.dark-mode & {
 				box-shadow: 10px 10px 0px 0px #FFD8BC;
-				
+
 				> p strong {
 					background-color: #F91313;
 				}
@@ -186,7 +199,7 @@ html {
 
 			.dark-mode & {
 				box-shadow: 10px 10px 0px 0px #E9F2D8;
-				
+
 				> p strong {
 					background-color: #558001;
 				}
@@ -202,7 +215,7 @@ html {
 
 			.dark-mode & {
 				box-shadow: 10px 10px 0px 0px #FBE6BE;
-				
+
 				> p strong {
 					background-color: #FDA601;
 				}
@@ -334,7 +347,7 @@ html {
 	/* NAVIGATION */
 
 	.nav__background {
-		background-color: black;
+		background-color: var(--black, black);
 	}
 
 	&__nav {
@@ -344,108 +357,146 @@ html {
 
 		&-header {
 			position: fixed;
-			background: var(--bright);
+			background: var(--body);
+			padding: 0 20px;
 			width: 100%;
-			height: 50px;
-			top: -50px;
-			border-bottom: 1px solid black;
+			height: 60px;
+			top: -60px;
+			border-bottom: 1px solid var(--black, black);
 			z-index: 10;
 			transition: top 500ms $outexpo;
 
-			&__wrapper {
+			> div {
 				display: flex;
 				justify-content: space-between;
+				align-items: center;
 				height: 100%;
 			}
 
-			.show-nav & {
+			.show-nav.show-progress & {
 				top: 0;
 			}
 		}
 
-		&-toggle {
+		&-current {
+			font-size: 1.6rem;
+			font-weight: bold;
+		}
+
+		&-label {
+			display: none;
+		}
+
+		&-lineup,
+		&-rounds li {
+			font-size: 1.4rem;
+		}
+
+		&-lineup {
 			display: flex;
 			align-items: center;
-			width: 100%;
-			height: 100%;
-			padding: 0 20px;
-			color: black;
-			font-size: 1.4rem;
-			text-align: left;
-			cursor: pointer;
+			justify-content: flex-end;
+		}
 
-			svg {
-				width: 15px;
-				height: 8px;
-				stroke: black;
-				stroke-width: 3px;
-				margin: 0 10px;
-				transform: scaleX(.8);
+		&-rounds {
+			margin: 0 10px;
+
+			li {
+				position: relative;
+				display: inline-block;
+    		padding: 15px;
+				margin: 0 2px;
+
+				&.selected {
+					background-image: url(/wp-content/projects/2023/defiant-50/assets/boom.svg);
+					background-size: cover;
+    			background-position: 75% 50%;
+					pointer-events: none;
+
+					a {
+						color: white;
+					}
+				}
+			}
+
+			a {
+				border-bottom: none;
 			}
 		}
 
+		&-open {
+			width: 30px;
+			height: 30px;
+			cursor: pointer;
+		}
+
 		&-menu {
-			background-color: var(--bright);
+			background-color: var(--body);
 			position: fixed;
-			top: 50px;
+			top: 0;
 			left: 0;
 			width: 100vw;
+			height: calc(var(--vh, 1vh) * 100);
+			padding: 0 20px;
 			overflow-y: scroll;
 			pointer-events: none;
 			overflow-x: hidden;
-			transform: scaleY(0);
-			transform-origin: 0 0;
+			z-index: 10;
+			transform: scaleX(0) scaleY(0);
+			transform-origin: 100% 0;
 			transition: transform 300ms $outexpo 150ms;
 
-			.defiant-50__toc {
+			&__header {
+				border-bottom: 2px solid var(--black, black);
+
+				h6 {
+					font-size: 2.6rem;
+					font-weight: bold;
+					margin: 21px 0 10px;
+				}
+
+				button {
+					position: absolute;
+					top: 10px;
+					right: 10px;
+					height: 45px;
+					width: 45px;
+					cursor: pointer;
+
+					svg {
+						width: 30px;
+						height: 30px;
+						fill: var(--black, black);
+						stroke: var(--black, black);
+					}
+				}
+			}
+
+			ul {
 				position: relative;
-				padding: 15px 0;
-				margin: 0 20px;
-				max-width: 500px;
-				border-bottom: 3px solid var(--bright);
 				opacity: 0;
 				transition: opacity 150ms ease-in;
+
+				li {
+					padding: 12px 0;
+					border-bottom: 1px solid var(--black, black);
+				}
+
+				a {
+					display: flex;
+					justify-content: space-between;
+					align-items: center;
+					border-bottom: none;
+
+					.company {
+						font-size: 1.4rem;
+					}
+				}
 			}
 		}
 
 		&-social {
 			display: none;
-		}
-	}
-
-	&__toc {
-		ul {
-			margin: 0;
-			padding: 0;
-
-			> li {
-				position: relative;
-				padding: 0;
-				margin-bottom: 15px;
-				line-height: 1;
-
-				&:last-child {
-					margin-bottom: 0;
-				}
-
-				a {
-					display: inline;
-					color: black;
-					font-size: 1.4rem;
-					line-height: 1.2;
-					border: none;
-				}
-
-				&.selected a {
-					background-color: white;
-					pointer-events: none;
-				}
-
-				a:hover  {
-					color: black;
-					background-color: rgba(255, 255, 255, .7);
-				}
-			}
 		}
 	}
 
@@ -457,20 +508,14 @@ html {
 			pointer-events: all;
 		}
 
-		.defiant-50__nav {
-			&-toggle svg {
-				transform: rotate(180deg) scaleX(0.8);
-			}
+		.defiant-50__nav-menu {
+			pointer-events: all;
+			transform: scaleX(1) scaleY(1);
+			transition: transform 300ms $outexpo;
 
-			&-menu {
-				pointer-events: all;
-				transform: scaleX(1);
-				transition: transform 300ms $outexpo;
-
-				.defiant-50__toc {
-					opacity: 1;
-					transition: opacity 300ms ease-in 250ms;
-				}
+			ul {
+				opacity: 1;
+				transition: opacity 300ms ease-in 250ms;
 			}
 		}
 	}
@@ -479,63 +524,34 @@ html {
 		&__nav {
 			&-header {
 				transition: top 1s $outexpo;
-				pointer-events: none;
 			}
 
-			&-toggle {
-				width: 400px;
-				pointer-events: all;
+			&-current {
+				font-size: 2.4rem;
+			}
+
+			&-label {
+				display: inline;
 			}
 
 			&-menu {
-				width: 400px;
-			}
-
-			&-social {
-				display: flex;
-				align-items: center;
-				padding: 0 15px;
-				color: black;
-
-				span {
-					font-family: $monospace;
-					text-transform: uppercase;
-					font-size: 1rem;
-					letter-spacing: .5px;
-					margin-right: 5px;
-					margin-top: 2px;
+				&__header h6 {
+					font-size: 5rem;
+					margin: 50px 0 20px;
 				}
 
-				div {
-					display: flex;
-					align-items: center;
-
-					> a {
-						background-color: transparent;
-						width: 28px;
-						height: 28px;
-						margin: 7px 4px;
-						padding: 4px;
-						border: 1px solid black;
-						border-radius: 50%;
-						pointer-events: all;
-						transition: background-color 150ms ease-out ;
-
-						&:hover {
-							background-color: black;
-
-							svg {
-								fill: var(--bright);
-							}
-						}
-					}
-
-					svg {
-						fill: black;
-						padding: 2px;
-					}
+				ul {
+					display: grid;
+					grid-template-columns: repeat(3, 1fr);
+					grid-column-gap: 20px;
 				}
 			}
+		}
+	}
+
+	@media (min-width: $xlarge) {
+		&__nav-menu ul {
+			grid-template-columns: repeat(4, 1fr);
 		}
 	}
 
