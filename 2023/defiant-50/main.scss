@@ -2,6 +2,7 @@
 
 html {
 	scroll-behavior: smooth;
+	scroll-padding-top: 80px;
 }
 
 .article {
@@ -162,7 +163,7 @@ html {
 		margin-bottom: 0;
 
 		h2 {
-			padding-bottom: 60px 0 15px;	// top padding for anchor link
+			padding-bottom: 15px;
 			margin-bottom: 30px;
 			border-bottom: 5px solid var(--black, black);
 		}
