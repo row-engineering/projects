@@ -16,7 +16,7 @@ html {
 	.post-header__text::before,
 	.post-header__text__section,
 	.post-header__text__dek,
-	.post-subheader::before,
+	.post-subheader,
 	.post-content > p .endmark__background,
 	.post-footer,
 	.post + .post .post-subheader__meta-date {
@@ -28,15 +28,18 @@ html {
 	}
 }
 
-.defiant-50 {
+.row-40 {
 
 	/* HEADER */
+
+	#boomSVG {
+		display: none;
+	}
 
 	&__art {
 		position: absolute;
 		top: 0;
 		height: calc(var(--vh, 1vh) * 100);
-		z-index: 100;
 		pointer-events: none;
 
 		&-glove,
@@ -48,19 +51,20 @@ html {
 
 		&-glove {
 			width: 50%;
-			background-size: auto 50vh;
+			max-width: calc($maxwidth / 2);
+			background-size: contain;
 			background-position: center;
 			background-repeat: no-repeat;
 
 			&.left {
 				right: 50%;
-				background-position: center right;
+				background-position: right 10%;
 				transform: translate3d(-50%, 0, 0);
 			}
 
 			&.right {
 				left: 50%;
-				background-position: center left;
+				background-position: left 10%;
 				transform: translate3d(50%, 0, 0);
 			}
 		}
@@ -73,14 +77,14 @@ html {
 				position: relative;
 				width: 100%;
 				height: 50%;
-				top: 50%;
-				transform: translateY(-50%);
+				top: 10%;
+				// transform: translateY(-50%);
 				fill: #FDA601;
 			}
 		}
 
 		&.punch {
-			.defiant-50__art-glove {
+			.row-40__art-glove {
 				&.left {
 					transform: translate3d(0, 0, 0);
 					transition: transform 100ms ease-in-out;
@@ -92,20 +96,32 @@ html {
 				}
 			}
 
-			.defiant-50__art-boom {
+			.row-40__art-boom {
 				animation: boom 120ms ease forwards;
 			}
 		}
 	}
 
-	.post-header {
+	&__intro {
 		height: calc(var(--vh, 1vh) * 100);
 
+		&-word,
+		&-vs {
+			color: black;
+    	font-weight: bold;
+		}
+
+		&-word {
+			font-size: 8rem;
+		}
+	}
+
+	.post-header {
+		height: calc(var(--vh, 1vh) * 200);
+
 		&__text {
+			height: calc(var(--vh, 1vh) * 100);
 			padding: 0;
-			width: calc(100% - 40px);
-			bottom: 50%;
-			transform: translateY(50%);
 
 			&__title {
 				color: var(--black, black);
@@ -114,45 +130,6 @@ html {
 				/* stylelint-disable-next-line declaration-no-important */
 				max-width: none !important;
 				margin: 0;
-
-				.hed {
-					display: block;
-					line-height: 1;
-
-					span {
-						display: block;
-						font-size: min(13vw, 10rem);
-					}
-
-					strong {
-						display: block;
-						font-size: min(65vw, 50rem);
-						margin-top: -0.1em;
-					}
-				}
-
-				.subhed {
-					display: block;
-					color: var(--white, white);
-					font-size: min(5vw, 3.4rem);
-					font-weight: normal;
-
-					&.left {
-						transform: rotate(-3deg);
-						text-align: left;
-					}
-
-					&.right {
-						transform: rotate(4deg);
-						text-align: right;
-					}
-
-					span {
-						padding: .4em;
-						background-color: var(--black, black);
-						border: 1px solid var(--body);
-					}
-				}
 			}
 		}
 	}
@@ -409,7 +386,7 @@ html {
 				margin: 0 2px;
 
 				&.selected {
-					background-image: url(/wp-content/projects/2023/defiant-50/assets/boom.svg);
+					background-image: url(/wp-content/projects/2023/row-40/assets/boom.svg);
 					background-size: cover;
     			background-position: 75% 50%;
 					pointer-events: none;
@@ -501,7 +478,7 @@ html {
 		}
 	}
 
-	&.defiant-50--nav-open {
+	&.row-40--nav-open {
 		overflow: hidden;
 
 		.nav__background {
@@ -509,7 +486,7 @@ html {
 			pointer-events: all;
 		}
 
-		.defiant-50__nav-menu {
+		.row-40__nav-menu {
 			pointer-events: all;
 			transform: scaleX(1) scaleY(1);
 			transition: transform 300ms $outexpo;
