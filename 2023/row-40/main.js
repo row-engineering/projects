@@ -1,4 +1,5 @@
 import boomSVG from './assets/boomSVG'
+import social from '../../shared/social'
 
 (function() {
 
@@ -6,13 +7,15 @@ const Defiant50 = {
 	currentSector: '',
 
 	init() {
-		document.body.classList.add('defiant-50')
+		document.body.classList.add('row-40')
 
 		this.getCategories()
 		this.addCustomHeader()
 		this.formatContent()
 		this.addCustomNav()
 		this.addEventListeners()
+
+		this.headerArt.classList.add('punch')
 	},
 
 	getCategories() {
@@ -35,61 +38,107 @@ const Defiant50 = {
 
 	headerMarkup() {
 		const header = document.querySelector('.post-header')
-		const hedEl = document.querySelector('h1')
 
 		if (header) {
-			const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
-			const path = `${base}/wp-content/projects/2023/defiant-50/assets`
-			const imgHTML = `
-				${boomSVG}
-				<div class="defiant-50__art">
-					<div class="defiant-50__art-glove left" style="background-image: url(${path}/west-glove.png)"></div>
-					<div class="defiant-50__art-boom"><svg><use xlink:href='#boom'></use></svg></div>
-					<div class="defiant-50__art-glove right" style="background-image: url(${path}/rest-glove.png)"></div>
+			const introHTML = `
+				<div class="row-40__lineup">
+					<div class="row-40__lineup-word">
+						<span>W</span>
+						<span>E</span>
+						<span>S</span>
+						<span>T</span>
+					</div>
+					<span class="row-40__lineup-vs">VS</span>
+					<div class="row-40__lineup-word">
+						<span>R</span>
+						<span>E</span>
+						<span>S</span>
+						<span>T</span>
+					</div>
 				</div>
 			`
-			header.insertAdjacentHTML('beforeend', imgHTML)
+			header.insertAdjacentHTML('afterbegin', introHTML)
+
+			const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
+			const path = `${base}/wp-content/projects/2023/row-40/assets`
+			const imgHTML = `
+				<div class="row-40__art">
+					<div class="row-40__art-glove left" style="background-image: url(${path}/west-glove.png)"></div>
+					<div class="row-40__art-glove right" style="background-image: url(${path}/rest-glove.png)"></div>
+				</div>
+			`
+			header.insertAdjacentHTML('beforebegin', boomSVG)
+			header.insertAdjacentHTML('afterbegin', imgHTML)
 
 			this.header 	 = header
-			this.headerArt = header.querySelector('.defiant-50__art')
-			this.leftFist  = header.querySelector('.defiant-50__art-glove.left')
-			this.rightFist = header.querySelector('.defiant-50__art-glove.right')
-			this.boom 		 = header.querySelector('.defiant-50__art-boom')
+			this.headerArt = header.querySelector('.row-40__art')
+			this.leftFist  = header.querySelector('.row-40__art-glove.left')
+			this.rightFist = header.querySelector('.row-40__art-glove.right')
 		}
 
+		const hedEl = header.querySelector('h1')
 		if (hedEl) {
 			hedEl.innerHTML = `
-				<span class="hed">
-					<span>The</span> <span>defiant</span>
-					<strong>50</strong>
-				</span>
-				<span class="subhed left">
-					<span>Tech companies that are</span>
-				</span>
-				<span class="subhed right">
-					<span>beating the West</span>
-				</span>
+				<div>
+					<span>40</span>
+					<span>companies</span>
+					<span>that are</span>
+					<span>beating</span>
+					<span>the West</span>
+				</div>
 			`
 		}
+
+		const shareHTML = `
+			<div class="row-40__share">
+				${this.getShareTools()}
+			</div>
+		`
+		header.insertAdjacentHTML('beforeend', shareHTML)
+		header.classList.add('ready')
+	},
+
+	getShareTools() {
+		const link = location.href + '?utm-source=sharing'
+		const linkEncoded = encodeURIComponent(link)
+
+		let socialLinks = ''
+		social.forEach(platform => {
+			let link = platform.link
+			link = link.replace(/_LINK_/g, link)
+			link = link.replace(/_ENCODEDLINK_/g, linkEncoded)
+			link = link.replace(/_HEAD_/g, document.title)
+			
+			socialLinks += `
+				<a href="${link}" title="Share on ${platform.medium}" data-platform="${platform.medium}" target="_blank" rel="noopener noreferrer" class="share-btns__btn share-icon share-icon--${platform.medium}">
+					<svg><use xlink:href="#${platform.medium}"></use></svg>
+				</a>
+			`
+		})
+		return socialLinks
 	},
 
 	initHeader() {
 		if (this.headerArt) {
-			// if (window.r.interaction) {
-			// 	this.punch()
-			// } else {
-			// 	window.addEventListener('firstinteraction', () => this.punch())
-			// }
+			let scrollListener = false
+			
+			const box = () => this.box()
+			if (window.matchMedia('(min-width: 768px)').matches) {
+				window.addEventListener('scroll', box)
+				scrollListener = true
+			}
 
-			setTimeout(() => this.headerArt.classList.add('punch'), 500)
-			window.addEventListener('scroll', () => this.box())
+			window.addEventListener('debouncedresize', () => {
+				if (window.matchMedia('(min-width: 768px)').matches && !scrollListener) {
+					window.addEventListener('scroll', box)
+					scrollListener = true
+				} else if (!window.matchMedia('(min-width: 768px)').matches && scrollListener) {
+					window.removeEventListener('scroll', box)
+					scrollListener = false
+				}
+			})
 		}
 	},
-
-	// punch() {
-	// 	this.headerArt.classList.add('punch')
-	// 	setTimeout(() => this.headerArt.classList.remove('punch'), 300)
-	// },
 
 	box() {
 		if (r.inView(this.headerArt)) {
@@ -97,11 +146,9 @@ const Defiant50 = {
 
 			const pctDown = (innerHeight - bottom)/bottom
 			const pctSideways = Math.round(pctDown * 100)
-			const pctOpacity = (100 - pctSideways) / 100
 
 			this.leftFist.style.transform = `translate3d(-${pctSideways}%, 0, 0)`
 			this.rightFist.style.transform = `translate3d(${pctSideways}%, 0, 0)`
-			this.boom.style.opacity = pctOpacity
 		}
 	},
 
@@ -123,13 +170,13 @@ const Defiant50 = {
 		this.sectorHeadings.forEach(h => {
 			// create sector container
 			const sector = document.createElement('div')
-			sector.className = 'defiant-50__sector'
+			sector.className = 'row-40__sector'
 
 			// create companies container
 			const companies = document.createElement('div')
-			companies.className = 'defiant-50__sector-companies'
+			companies.className = 'row-40__sector-companies'
 
-			h.classList.add('defiant-50__sector-name')
+			h.classList.add('row-40__sector-name')
 			h.insertAdjacentElement('beforebegin', sector)
 			sector.insertAdjacentElement('beforeend', h)
 			sector.insertAdjacentElement('beforeend', companies)
@@ -144,10 +191,10 @@ const Defiant50 = {
 	},
 
 	groupCompanies() {
-		const companyHeadings = document.querySelectorAll('.defiant-50__sector-companies > h3')
+		const companyHeadings = document.querySelectorAll('.row-40__sector-companies > h3')
 		companyHeadings.forEach(h => {
 			const container = document.createElement('div')
-			container.className = 'defiant-50__company'
+			container.className = 'row-40__company'
 			container.id = h.innerText.replace(/[^\w]/g, '-').toLowerCase()
 
 			h.insertAdjacentElement('beforebegin', container)
@@ -158,7 +205,7 @@ const Defiant50 = {
 				const next = nextEl.nextElementSibling
 
 				if (nextEl.tagName === 'FIGURE') {
-					container.classList.add('defiant-50__company--ft')
+					container.classList.add('row-40__company--ft')
 					container.insertAdjacentElement('afterbegin', nextEl)
 				} else {
 					container.insertAdjacentElement('beforeend', nextEl)
@@ -177,11 +224,11 @@ const Defiant50 = {
 		const postContent = document.querySelector('.post-content')
 
 		const container = document.createElement('div')
-		container.className = 'defiant-50__intro'
+		container.className = 'row-40__intro'
 		this.intro = container
 
 		let el = postContent.children[0]
-		while (el && !el.classList.contains('defiant-50__sector')) {
+		while (el && !el.classList.contains('row-40__sector')) {
 			const next = el.nextElementSibling
 			container.insertAdjacentElement('beforeend', el)
 			el = next
@@ -191,7 +238,7 @@ const Defiant50 = {
 	},
 
 	formatCompanies() {
-		const companies = document.querySelectorAll('.defiant-50__company')
+		const companies = document.querySelectorAll('.row-40__company')
 		companies.forEach(c => {
 			this.formatCompanyHeader(c)
 			this.formatCompanyFactbox(c)
@@ -204,7 +251,7 @@ const Defiant50 = {
 		const country = company.querySelector('h5')
 		if (name && country) {
 			const container = document.createElement('div')
-			container.classList.add('defiant-50__company-header')
+			container.classList.add('row-40__company-header')
 			name.insertAdjacentElement('beforebegin', container)
 			country.classList.add('meta')
 			container.insertAdjacentElement('beforeend', name)
@@ -222,7 +269,7 @@ const Defiant50 = {
 				const value = row.querySelector('.value')
 				if (key && value) {
 					const factHTML = `
-						<li class="defiant-50__company-factbox__fact">
+						<li class="row-40__company-factbox__fact">
 							<span>${key.innerHTML}</span>
 							<span>${value.innerHTML}</span>
 						</li>
@@ -232,7 +279,7 @@ const Defiant50 = {
 			})
 			factboxHTML += '</ul>'
 
-			factbox.className = 'defiant-50__company-factbox'
+			factbox.className = 'row-40__company-factbox'
 			factbox.innerHTML = factboxHTML
 		}
 	},
@@ -241,9 +288,9 @@ const Defiant50 = {
 		const callout = company.querySelector('.blockquote')
 		if (callout) {
 			const img = document.createElement('img')
-			img.src = `${_row.cdn}/wp-content/projects/2023/defiant-50/assets/rest-glove.png`
+			img.src = `${_row.cdn}/wp-content/projects/2023/row-40/assets/rest-glove.png`
 			callout.insertAdjacentElement('afterbegin', img)
-			callout.classList.add('defiant-50__company-callout')
+			callout.classList.add('row-40__company-callout')
 		}
 	},
 
@@ -255,18 +302,18 @@ const Defiant50 = {
 		const siteMenu = document.getElementById('hamburger-menu')
 		if (siteMenu) {
 			const nav = `
-				<div class="defiant-50__nav">
-					<div class="defiant-50__nav-header">
+				<div class="row-40__nav">
+					<div class="row-40__nav-header">
 						<div>
-							<div class="defiant-50__nav-current">
+							<div class="row-40__nav-current">
 								${this.categories[0].label}
 							</div>
-							<div class="defiant-50__nav-lineup meta">
-								<span class="defiant-50__nav-label">Round</span>
-								<ul class="defiant-50__nav-rounds">
+							<div class="row-40__nav-lineup meta">
+								<span class="row-40__nav-label">Round</span>
+								<ul class="row-40__nav-rounds">
 									${this.getRounds()}
 								</ul>
-								<button class="defiant-50__nav-open" aria-label="Open companies navigation">
+								<button class="row-40__nav-open" aria-label="Open companies navigation">
 									<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 27" stroke="var(--black, black)" fill="var(--body)">
 										<rect x="8.5" y="8.5" width="17" height="18"/>
 										<rect x="4.5" y="4.5" width="17" height="18"/>
@@ -276,10 +323,10 @@ const Defiant50 = {
 							</div>
 						</div>
 					</div>
-					<div class="defiant-50__nav-menu">
-						<div class="defiant-50__nav-menu__header">
+					<div class="row-40__nav-menu">
+						<div class="row-40__nav-menu__header">
 							<h6>The 40 Companies</h6>
-							<button class="defiant-50__nav-close" aria-label="Close companies navigation">
+							<button class="row-40__nav-close" aria-label="Close companies navigation">
 								<svg><use xlink:href="#X"></use></svg>
 							</button>
 						</div>
@@ -291,8 +338,8 @@ const Defiant50 = {
 			`
 			siteMenu.insertAdjacentHTML('afterend', nav)
 
-			this.navHeading = document.querySelector('.defiant-50__nav-current')
-			this.navRounds = document.querySelectorAll('.defiant-50__nav-rounds li')
+			this.navHeading = document.querySelector('.row-40__nav-current')
+			this.navRounds = document.querySelectorAll('.row-40__nav-rounds li')
 		}
 	},
 
@@ -306,13 +353,13 @@ const Defiant50 = {
 	},
 
 	getCompanies() {
-		const companies = [...document.querySelectorAll('.defiant-50__company h3')].sort((a,b) => {
+		const companies = [...document.querySelectorAll('.row-40__company h3')].sort((a,b) => {
 			return a.innerText < b.innerText ? -1 : 1
 		})
 
 		let companyLinks = ''
 		companies.forEach(c => {
-			const id = c.closest('.defiant-50__company').id
+			const id = c.closest('.row-40__company').id
 			const name = c.innerHTML
 			const country = c.nextElementSibling.innerHTML.replace(/[\uD83C][\uDDE6-\uDDFF][\uD83C][\uDDE6-\uDDFF]/, '').trim()
 
@@ -365,24 +412,24 @@ const Defiant50 = {
 			this.navCurrentItems()
 		})
 
-		const navOpen = document.querySelector('.defiant-50__nav-open')
+		const navOpen = document.querySelector('.row-40__nav-open')
 		if (navOpen) {
-			navOpen.addEventListener('click', () => document.body.classList.add('defiant-50--nav-open'))
+			navOpen.addEventListener('click', () => document.body.classList.add('row-40--nav-open'))
 		}
 
-		const navClose = document.querySelector('.defiant-50__nav-close')
+		const navClose = document.querySelector('.row-40__nav-close')
 		if (navClose) {
-			navClose.addEventListener('click', () => document.body.classList.remove('defiant-50--nav-open'))
+			navClose.addEventListener('click', () => document.body.classList.remove('row-40--nav-open'))
 		}
 
 		const navBG = document.querySelector('.nav__background')
 		if (navBG) {
-			navBG.addEventListener('click', () => document.body.classList.remove('defiant-50--nav-open'))
+			navBG.addEventListener('click', () => document.body.classList.remove('row-40--nav-open'))
 		}
 
-		const companyLinks = document.querySelectorAll('.defiant-50__nav-menu a')
+		const companyLinks = document.querySelectorAll('.row-40__nav-menu a')
 		companyLinks.forEach(l => {
-			l.addEventListener('click', () => document.body.classList.remove('defiant-50--nav-open'))
+			l.addEventListener('click', () => document.body.classList.remove('row-40--nav-open'))
 		})
 	}
 }
