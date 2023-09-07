@@ -1,4 +1,5 @@
 import boomSVG from './assets/boomSVG'
+import social from '../../shared/social'
 
 (function() {
 
@@ -13,6 +14,8 @@ const Defiant50 = {
 		this.formatContent()
 		this.addCustomNav()
 		this.addEventListeners()
+
+		this.headerArt.classList.add('punch')
 	},
 
 	getCategories() {
@@ -38,15 +41,15 @@ const Defiant50 = {
 
 		if (header) {
 			const introHTML = `
-				<div class="row-40__intro">
-					<div class="row-40__intro-word">
+				<div class="row-40__lineup">
+					<div class="row-40__lineup-word">
 						<span>W</span>
 						<span>E</span>
 						<span>S</span>
 						<span>T</span>
 					</div>
-					<span class="row-40__intro-vs">VS</span>
-					<div class="row-40__intro-word">
+					<span class="row-40__lineup-vs">VS</span>
+					<div class="row-40__lineup-word">
 						<span>R</span>
 						<span>E</span>
 						<span>S</span>
@@ -61,7 +64,6 @@ const Defiant50 = {
 			const imgHTML = `
 				<div class="row-40__art">
 					<div class="row-40__art-glove left" style="background-image: url(${path}/west-glove.png)"></div>
-					<div class="row-40__art-boom"><svg><use xlink:href='#boom'></use></svg></div>
 					<div class="row-40__art-glove right" style="background-image: url(${path}/rest-glove.png)"></div>
 				</div>
 			`
@@ -72,42 +74,71 @@ const Defiant50 = {
 			this.headerArt = header.querySelector('.row-40__art')
 			this.leftFist  = header.querySelector('.row-40__art-glove.left')
 			this.rightFist = header.querySelector('.row-40__art-glove.right')
-			this.boom 		 = header.querySelector('.row-40__art-boom')
 		}
 
 		const hedEl = header.querySelector('h1')
 		if (hedEl) {
 			hedEl.innerHTML = `
-				<span>40</span>
-				<span>companies</span>
-				<span>that are</span>
-				<span>beating</span>
-				<span>the West</span>
-					<h3 class="row-40__head-subtitle">
-						Rest of World launches the second iteration of our “mega-list,” a special project that brings together a large number of companies under a single theme
-					</h3>
+				<div>
+					<span>40</span>
+					<span>companies</span>
+					<span>that are</span>
+					<span>beating</span>
+					<span>the West</span>
 				</div>
 			`
 		}
+
+		const shareHTML = `
+			<div class="row-40__share">
+				${this.getShareTools()}
+			</div>
+		`
+		header.insertAdjacentHTML('beforeend', shareHTML)
+		header.classList.add('ready')
+	},
+
+	getShareTools() {
+		const link = location.href + '?utm-source=sharing'
+		const linkEncoded = encodeURIComponent(link)
+
+		let socialLinks = ''
+		social.forEach(platform => {
+			let link = platform.link
+			link = link.replace(/_LINK_/g, link)
+			link = link.replace(/_ENCODEDLINK_/g, linkEncoded)
+			link = link.replace(/_HEAD_/g, document.title)
+			
+			socialLinks += `
+				<a href="${link}" title="Share on ${platform.medium}" data-platform="${platform.medium}" target="_blank" rel="noopener noreferrer" class="share-btns__btn share-icon share-icon--${platform.medium}">
+					<svg><use xlink:href="#${platform.medium}"></use></svg>
+				</a>
+			`
+		})
+		return socialLinks
 	},
 
 	initHeader() {
 		if (this.headerArt) {
-			// if (window.r.interaction) {
-			// 	this.punch()
-			// } else {
-			// 	window.addEventListener('firstinteraction', () => this.punch())
-			// }
+			let scrollListener = false
+			
+			const box = () => this.box()
+			if (window.matchMedia('(min-width: 768px)').matches) {
+				window.addEventListener('scroll', box)
+				scrollListener = true
+			}
 
-			setTimeout(() => this.headerArt.classList.add('punch'), 500)
-			window.addEventListener('scroll', () => this.box())
+			window.addEventListener('debouncedresize', () => {
+				if (window.matchMedia('(min-width: 768px)').matches && !scrollListener) {
+					window.addEventListener('scroll', box)
+					scrollListener = true
+				} else if (!window.matchMedia('(min-width: 768px)').matches && scrollListener) {
+					window.removeEventListener('scroll', box)
+					scrollListener = false
+				}
+			})
 		}
 	},
-
-	// punch() {
-	// 	this.headerArt.classList.add('punch')
-	// 	setTimeout(() => this.headerArt.classList.remove('punch'), 300)
-	// },
 
 	box() {
 		if (r.inView(this.headerArt)) {
@@ -115,11 +146,9 @@ const Defiant50 = {
 
 			const pctDown = (innerHeight - bottom)/bottom
 			const pctSideways = Math.round(pctDown * 100)
-			const pctOpacity = (100 - pctSideways) / 100
 
 			this.leftFist.style.transform = `translate3d(-${pctSideways}%, 0, 0)`
 			this.rightFist.style.transform = `translate3d(${pctSideways}%, 0, 0)`
-			this.boom.style.opacity = pctOpacity
 		}
 	},
 
