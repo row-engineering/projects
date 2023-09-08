@@ -32,11 +32,6 @@ const Defiant50 = {
 	 **********/
 
 	addCustomHeader() {
-		this.headerMarkup()
-		this.initHeader()
-	},
-
-	headerMarkup() {
 		const header = document.querySelector('.post-header')
 
 		if (header) {
@@ -63,28 +58,23 @@ const Defiant50 = {
 			const path = `${base}/wp-content/projects/2023/row-40/assets`
 			const imgHTML = `
 				<div class="row-40__art">
-					<div class="row-40__art-glove left" style="background-image: url(${path}/west-glove.png)"></div>
-					<div class="row-40__art-glove right" style="background-image: url(${path}/rest-glove.png)"></div>
+					<div class="row-40__art-glove left"><img src="${path}/west-glove.png"></div>
+					<div class="row-40__art-glove right"><img src="${path}/rest-glove.png"></div>
 				</div>
 			`
 			header.insertAdjacentHTML('beforebegin', boomSVG)
 			header.insertAdjacentHTML('afterbegin', imgHTML)
-
-			this.header 	 = header
-			this.headerArt = header.querySelector('.row-40__art')
-			this.leftFist  = header.querySelector('.row-40__art-glove.left')
-			this.rightFist = header.querySelector('.row-40__art-glove.right')
 		}
 
 		const hedEl = header.querySelector('h1')
 		if (hedEl) {
 			hedEl.innerHTML = `
 				<div>
-					<span>40</span>
-					<span>companies</span>
-					<span>that are</span>
-					<span>beating</span>
-					<span>the West</span>
+					<span><span>40</span></span>
+					<span><span>companies</span></span>
+					<span><span>that are</span></span>
+					<span><span>beating</span></span>
+					<span><span>the West</span></span>
 				</div>
 			`
 		}
@@ -96,6 +86,15 @@ const Defiant50 = {
 		`
 		header.insertAdjacentHTML('beforeend', shareHTML)
 		header.classList.add('ready')
+
+		this.header 	 = header
+		this.headerArt = header.querySelector('.row-40__art')
+		this.lineup 	 = header.querySelector('.row-40__lineup')
+		this.intro 	 	 = document.querySelector('.row-40__intro')
+		this.leftFist  = header.querySelector('.row-40__art-glove.left')
+		this.rightFist = header.querySelector('.row-40__art-glove.right')
+
+		this.lineupHeight = this.lineup.clientHeight
 	},
 
 	getShareTools() {
@@ -108,7 +107,7 @@ const Defiant50 = {
 			link = link.replace(/_LINK_/g, link)
 			link = link.replace(/_ENCODEDLINK_/g, linkEncoded)
 			link = link.replace(/_HEAD_/g, document.title)
-			
+
 			socialLinks += `
 				<a href="${link}" title="Share on ${platform.medium}" data-platform="${platform.medium}" target="_blank" rel="noopener noreferrer" class="share-btns__btn share-icon share-icon--${platform.medium}">
 					<svg><use xlink:href="#${platform.medium}"></use></svg>
@@ -121,7 +120,7 @@ const Defiant50 = {
 	initHeader() {
 		if (this.headerArt) {
 			let scrollListener = false
-			
+
 			const box = () => this.box()
 			if (window.matchMedia('(min-width: 768px)').matches) {
 				window.addEventListener('scroll', box)
@@ -129,6 +128,8 @@ const Defiant50 = {
 			}
 
 			window.addEventListener('debouncedresize', () => {
+				this.lineupHeight = this.lineup.clientHeight
+
 				if (window.matchMedia('(min-width: 768px)').matches && !scrollListener) {
 					window.addEventListener('scroll', box)
 					scrollListener = true
@@ -137,18 +138,45 @@ const Defiant50 = {
 					scrollListener = false
 				}
 			})
+
+			// const masthead = document.querySelector('.masthead')
+			const startContent = document.querySelector('.row-40__sector')
+			const intersectionPt = document.querySelector('.row-40__art img').getBoundingClientRect().bottom
+			// const intersectionPt = masthead.clientHeight + 50 + (innerWidth * .45 / 1.555) // 1.555 is boxing glove width ÷ height
+			console.log(intersectionPt)
+			const observer = new IntersectionObserver(entries => {
+				entries.forEach(entry => {
+					const el = entry.target
+					const top = el.getBoundingClientRect().top
+
+					console.log('intersectionPt', intersectionPt, top, top - intersectionPt)
+
+					if (!r.inView(this.lineup)) {
+						this.headerArt.classList.toggle('withdraw')
+						this.leftFist.style = ''
+						this.rightFist.style = ''
+					}
+
+					// if (top <= intersectionPt) {
+					// 	this.headerArt.classList.add('withdraw')
+					// 	this.leftFist.style = ''
+					// 	this.rightFist.style = ''
+					// } else {
+					// 	this.headerArt.classList.remove('withdraw')
+					// }
+        })
+			}, { threshold: 0, rootMargin: `${intersectionPt}px 0px 0px 0px` })
+			// observer.observe(startContent)
 		}
 	},
 
 	box() {
-		if (r.inView(this.headerArt)) {
-			const bottom = this.headerArt.getBoundingClientRect().bottom
+		if (r.inView(this.lineup)) {
+			const bottom = this.lineup.getBoundingClientRect().bottom
+			const pctDown = Math.min(Math.max((this.lineupHeight - bottom)/bottom, 0), 1)
 
-			const pctDown = (innerHeight - bottom)/bottom
-			const pctSideways = Math.round(pctDown * 100)
-
-			this.leftFist.style.transform = `translate3d(-${pctSideways}%, 0, 0)`
-			this.rightFist.style.transform = `translate3d(${pctSideways}%, 0, 0)`
+			this.leftFist.style.transform = `translate3d(calc((50vw - 250px) * -${pctDown}), 0, 0)`
+			this.rightFist.style.transform = `translate3d(calc((50vw - 250px) * ${pctDown}), 0, 0)`
 		}
 	},
 
@@ -406,6 +434,7 @@ const Defiant50 = {
 	 *******************/
 
 	addEventListeners() {
+		this.initHeader()
 
 		window.addEventListener('throttledscroll', () => {
 			this.navInView()

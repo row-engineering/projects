@@ -68,38 +68,64 @@ html {
 					background: var(--white, white);
 					border: 2px solid var(--black, black);
 					box-shadow: 10px 10px 0 0 var(--black, black);
-				}
+	
+					> span {
+						display: block;
+						padding-left: 20px;
+						padding-right: 20px;
+						border-bottom: 2px solid var(--black, black);
 
-				span {
-					display: block;
-					padding: 10px 40px;
-					border-bottom: 2px solid var(--black, black);
+						span {
+							display: block;
+							white-space: nowrap;
+						}
+	
+						&:nth-child(1) {
+							font-size: min(40vw, 20rem);
+							padding-top: 60px;
+							padding-bottom: 15px;
+						}
+	
+						&:nth-child(2),
+						&:nth-child(4) {
+							padding-top: 10px;
+							padding-bottom: 10px;
+						}
+	
+						&:nth-child(2) {
+							font-size: min(9vw, 4.5rem);
+							letter-spacing: .1em;
 
-					&:nth-child(1) {
-						font-size: 20rem;
-						padding: 60px 40px 15px;
-					}
+							span {
+								margin-right: -.1em;
+							}
+						}
+	
+						&:nth-child(4) {
+							font-size: min(10vw, 5rem);
+							letter-spacing: .4em;
 
-					&:nth-child(2) {
-						font-size: 4.5rem;
-						letter-spacing: .1em;
-					}
+							span {
+								margin-right: -.4em;
+							}
+						}
+	
+						&:nth-child(3),
+						&:nth-child(5) {
+							font-size: min(4vw, 2rem);
+							letter-spacing: 1.3em;
+							text-transform: uppercase;
+							padding-top: 20px;
+							padding-bottom: 20px;
 
-					&:nth-child(4) {
-						font-size: 5rem;
-						letter-spacing: .4em;
-					}
-
-					&:nth-child(3),
-					&:nth-child(5) {
-						font-size: 2rem;
-						letter-spacing: 1.3em;
-						text-transform: uppercase;
-						padding: 20px 40px;
-					}
-
-					&:last-child {
-						border-bottom: none;
+							span {
+								margin-right: -1.3em;
+							}
+						}
+	
+						&:last-child {
+							border-bottom: none;
+						}
 					}
 				}
 			}
@@ -122,30 +148,41 @@ html {
 
 		&-glove {
 			position: absolute;
+			top: 0;
 			height: 100%;
 			width: 50%;
 			max-width: calc($maxwidth / 2);
-			top: 0;
-			background-size: min(45vw, calc($maxwidth * .45));
-			background-repeat: no-repeat;
 			transition: transform 100ms ease;
 
-			&.left {
-				right: 50%;
-				background-position: right calc(var(--masthead-height) + 25px);
-				transform: translate3d(-100px, 0, 0);
+			img {
+				position: absolute;
+				top: calc(var(--masthead-height) + 25px);
+				width: min(45vw, calc($maxwidth * .45));
+				transition: transform 100ms ease;
+			}
 
-				.punch & {
+			&.left {
+				left: 0;
+				
+				img {
+					right: 0;
+					transform: translate3d(-100px, 0, 0);
+				}
+
+				.punch & img {
 					transform: translate3d(-15px, 0, 0);
 				}
 			}
 
 			&.right {
-				left: 50%;
-				background-position: left calc(var(--masthead-height) + 25px);
-				transform: translate3d(100px, 0, 0);
+				right: 0;
 
-				.punch & {
+				img {
+					left: 0;
+					transform: translate3d(100px, 0, 0);
+				}
+
+				.punch & img {
 					transform: translate3d(15px, 0, 0);
 				}
 			}
@@ -153,12 +190,24 @@ html {
 
 		&.punch {
 			.row-40__art-glove {
-				&.left {
+				&.left img {
 					animation: punch-left 500ms;
 				}
 
-				&.right {
+				&.right img {
 					animation: punch-right 500ms;
+				}
+			}
+		}
+
+		&.withdraw {
+			.row-40__art-glove {
+				&.left {
+					transform: translate3d(-100%, 0, 0);
+				}
+
+				&.right {
+					transform: translate3d(100%, 0, 0);
 				}
 			}
 		}
@@ -176,15 +225,18 @@ html {
 	@media (min-width: $tablet) {
 		height: calc(var(--vh, 1vh) * 200);
 
+		.post-header__text__title {
+			div > span {
+				padding-left: 40px;
+				padding-right: 40px;
+			}
+		}
+
 		&__art-glove {
 			position: fixed;
 
-			&.left {
-				background-position: right calc(var(--masthead-height) + 50px);
-			}
-
-			&.right {
-				background-position: left calc(var(--masthead-height) + 50px);
+			img {
+				top: calc(var(--masthead-height) + 50px);
 			}
 		}
 
@@ -232,10 +284,27 @@ html {
 				border-bottom: 8px solid var(--black, black);
 			}
 		}
+	}
 
-		.post-header__text {
-			&__title {
+	@media (min-width: $desktop) {
+		.post-header__text__title {
+			div > span {
+				&:nth-child(1) {
+					font-size: min(68vw, 34rem);
+				}
 
+				&:nth-child(2) {
+					font-size: min(12vw, 6rem);
+				}
+
+				&:nth-child(4) {
+					font-size: min(12vw, 6rem);
+				}
+
+				&:nth-child(3),
+				&:nth-child(5) {
+					font-size: min(4.8vw, 2.4rem);
+				}
 			}
 		}
 	}
@@ -395,6 +464,8 @@ html {
 		&__sector {
 			width: calc(100% - 60px);
 			max-width: $xlarge;
+			z-index: 120;
+			position: relative;
 
 			&-companies {
 				display: flex;
