@@ -197,12 +197,12 @@ const RoW40 = {
 					this.headerArt.classList.add('withdraw')
 					this.headerArt.classList.remove('box-in')
 				} else {
-					if (entry.target.getBoundingClientRect().top >= intersectionPt) {
+					if (entry.target.getBoundingClientRect().top >= this.intersectionPt) {
 						this.headerArt.classList.remove('withdraw')
 					}
 				}
 			})
-		}, { threshold: 0, rootMargin: `0px 0px -${intersectionPt}px 0px` })
+		}, { threshold: 0, rootMargin: `0px 0px -${this.intersectionPt}px 0px` })
 
 		const startContent = document.querySelector('.row-40__sector')
 		observer.observe(startContent)
