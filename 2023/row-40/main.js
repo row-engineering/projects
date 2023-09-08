@@ -3,7 +3,7 @@ import social from '../../shared/social'
 
 (function() {
 
-const Defiant50 = {
+const RoW40 = {
 	currentSector: '',
 
 	init() {
@@ -12,10 +12,9 @@ const Defiant50 = {
 		this.getCategories()
 		this.addCustomHeader()
 		this.formatContent()
-		this.addCustomNav()
-		this.addEventListeners()
-
-		this.headerArt.classList.add('punch')
+		this.insertNavMarkup()
+		this.initHeaderListeners()
+		this.initNavListeners()
 	},
 
 	getCategories() {
@@ -32,6 +31,12 @@ const Defiant50 = {
 	 **********/
 
 	addCustomHeader() {
+		this.insertHeaderMarkup()
+		this.saveHeaderSelectors()
+		this.punchWhenReady()
+	},
+
+	insertHeaderMarkup() {
 		const header = document.querySelector('.post-header')
 
 		if (header) {
@@ -86,15 +91,6 @@ const Defiant50 = {
 		`
 		header.insertAdjacentHTML('beforeend', shareHTML)
 		header.classList.add('ready')
-
-		this.header 	 = header
-		this.headerArt = header.querySelector('.row-40__art')
-		this.lineup 	 = header.querySelector('.row-40__lineup')
-		this.intro 	 	 = document.querySelector('.row-40__intro')
-		this.leftFist  = header.querySelector('.row-40__art-glove.left')
-		this.rightFist = header.querySelector('.row-40__art-glove.right')
-
-		this.lineupHeight = this.lineup.clientHeight
 	},
 
 	getShareTools() {
@@ -117,67 +113,120 @@ const Defiant50 = {
 		return socialLinks
 	},
 
-	initHeader() {
-		if (this.headerArt) {
-			let scrollListener = false
+	saveHeaderSelectors() {
+		this.header 	 = document.querySelector('.post-header')
+		this.headerArt = this.header.querySelector('.row-40__art')
+		this.leftFist  = this.headerArt.querySelector('.row-40__art-glove.left')
+		this.rightFist = this.headerArt.querySelector('.row-40__art-glove.right')
+		this.lineup 	 = this.header.querySelector('.row-40__lineup')
+	},
 
-			const box = () => this.box()
-			if (window.matchMedia('(min-width: 768px)').matches) {
-				window.addEventListener('scroll', box)
-				scrollListener = true
+	punchWhenReady() {
+		let count = 0
+		;[this.leftFist, this.rightFist].forEach(c => {
+			const img = c.querySelector('img')
+			if (img.complete) {
+				count++
+				this.onGlovesLoaded(count)
+			} else {
+				img.addEventListener('load', () => {
+					count++
+					this.onGlovesLoaded(count)
+				})
 			}
+		})
+	},
 
-			window.addEventListener('debouncedresize', () => {
-				this.lineupHeight = this.lineup.clientHeight
-
-				if (window.matchMedia('(min-width: 768px)').matches && !scrollListener) {
-					window.addEventListener('scroll', box)
-					scrollListener = true
-				} else if (!window.matchMedia('(min-width: 768px)').matches && scrollListener) {
-					window.removeEventListener('scroll', box)
-					scrollListener = false
-				}
-			})
-
-			// const masthead = document.querySelector('.masthead')
-			const startContent = document.querySelector('.row-40__sector')
-			const intersectionPt = document.querySelector('.row-40__art img').getBoundingClientRect().bottom
-			// const intersectionPt = masthead.clientHeight + 50 + (innerWidth * .45 / 1.555) // 1.555 is boxing glove width ÷ height
-			console.log(intersectionPt)
-			const observer = new IntersectionObserver(entries => {
-				entries.forEach(entry => {
-					const el = entry.target
-					const top = el.getBoundingClientRect().top
-
-					console.log('intersectionPt', intersectionPt, top, top - intersectionPt)
-
-					if (!r.inView(this.lineup)) {
-						this.headerArt.classList.toggle('withdraw')
-						this.leftFist.style = ''
-						this.rightFist.style = ''
-					}
-
-					// if (top <= intersectionPt) {
-					// 	this.headerArt.classList.add('withdraw')
-					// 	this.leftFist.style = ''
-					// 	this.rightFist.style = ''
-					// } else {
-					// 	this.headerArt.classList.remove('withdraw')
-					// }
-        })
-			}, { threshold: 0, rootMargin: `${intersectionPt}px 0px 0px 0px` })
-			// observer.observe(startContent)
+	onGlovesLoaded(count) {
+		if (count === 2) {
+			this.headerArt.classList.add('punch')
 		}
 	},
 
-	box() {
-		if (r.inView(this.lineup)) {
-			const bottom = this.lineup.getBoundingClientRect().bottom
-			const pctDown = Math.min(Math.max((this.lineupHeight - bottom)/bottom, 0), 1)
+	initHeaderListeners() {
+		const boxIn = () => this.boxIn()
 
-			this.leftFist.style.transform = `translate3d(calc((50vw - 250px) * -${pctDown}), 0, 0)`
-			this.rightFist.style.transform = `translate3d(calc((50vw - 250px) * ${pctDown}), 0, 0)`
+		if (this.headerArt) {
+			this.initBoxIn(boxIn)
+			this.initWithdraw()
+			this.resizeListener(boxIn)
 		}
+	},
+
+	initBoxIn(boxIn) {
+		this.boxInListener = false
+
+		if (window.matchMedia('(min-width: 768px)').matches) {
+			this.addBoxInListener(boxIn)
+		}
+	},
+
+	addBoxInListener(boxIn) {
+		window.addEventListener('scroll', boxIn)
+		this.addBoxInListener = true
+	},
+
+	removeBoxInListener(boxIn) {
+		window.removeEventListener('scroll', boxIn)
+		this.addBoxInListener = false
+	},
+
+	boxIn() {
+		if (r.inView(this.lineup) || r.inView(this.intro)) {
+			let pctDown = 1
+
+			if (r.inView(this.lineup)) {
+				const rect = this.lineup.getBoundingClientRect()
+				const bottom = rect.bottom
+				const height = rect.height
+
+				pctDown = Math.min(Math.max((height - bottom)/bottom, 0), 1)
+			}
+
+			this.headerArt.classList.add('box-in')
+			this.headerArt.style = `--pctDown: ${pctDown}`
+		}
+	},
+
+	initWithdraw() {
+		this.intersectionPt = this.getWithdrawPt()
+
+		const observer = new IntersectionObserver(entries => {
+			entries.forEach(entry => {
+				if (entry.isIntersecting) {
+					this.headerArt.classList.add('withdraw')
+					this.headerArt.classList.remove('box-in')
+				} else {
+					if (entry.target.getBoundingClientRect().top >= intersectionPt) {
+						this.headerArt.classList.remove('withdraw')
+					}
+				}
+			})
+		}, { threshold: 0, rootMargin: `0px 0px -${intersectionPt}px 0px` })
+
+		const startContent = document.querySelector('.row-40__sector')
+		observer.observe(startContent)
+	},
+
+	getWithdrawPt() {
+		const masthead = document.querySelector('.masthead')
+		const article = document.querySelector('article.post')
+		const gloveHeight = (article.clientWidth * .45 / 1.555)
+		return ( innerHeight - (masthead.clientHeight + 50 + gloveHeight) )
+	},
+
+	resizeListener(boxIn) {
+		window.addEventListener('debouncedresize', () => {
+			// boxIn
+			if (window.matchMedia('(min-width: 768px)').matches && !this.boxInListener) {
+				this.addBoxInListener(boxIn)
+			} else if (!window.matchMedia('(min-width: 768px)').matches && this.boxInListener) {
+				this.removeBoxInListener(boxIn)
+			}
+
+			// withdraw
+			this.intersectionPt = this.getWithdrawPt()
+		})
 	},
 
 	/****************
@@ -326,7 +375,7 @@ const Defiant50 = {
 	 * NAVIGATION *
 	 **************/
 
-	addCustomNav() {
+	insertNavMarkup() {
 		const siteMenu = document.getElementById('hamburger-menu')
 		if (siteMenu) {
 			const nav = `
@@ -402,40 +451,7 @@ const Defiant50 = {
 		return companyLinks
 	},
 
-	navInView() {
-		if ( !r.inView(this.header) && !r.inView(this.intro) ) {
-			document.body.classList.add('show-nav')
-		} else {
-			document.body.classList.remove('show-nav')
-		}
-	},
-
-	navCurrentItems() {
-		for (let i = this.sectorHeadings.length - 1; i >= 0; i--) {
-			const sector = this.sectorHeadings[i]
-			const rect = sector.getBoundingClientRect()
-			if (rect.top <= innerHeight * .33) {
-				if (sector.id !== this.currentSector) {
-					this.currentSector = sector.id
-					this.navHeading.innerHTML = sector.innerHTML
-					this.navRounds.forEach((r, idx) => idx === i ? r.classList.add('selected') : r.classList.remove('selected'))
-				}
-				break
-			}
-		}
-	},
-
-	updateCurrentNavItem(sector) {
-		console.log(sector)
-	},
-
-	/*******************
-	 * EVENT LISTENERS *
-	 *******************/
-
-	addEventListeners() {
-		this.initHeader()
-
+	initNavListeners() {
 		window.addEventListener('throttledscroll', () => {
 			this.navInView()
 			this.navCurrentItems()
@@ -460,9 +476,32 @@ const Defiant50 = {
 		companyLinks.forEach(l => {
 			l.addEventListener('click', () => document.body.classList.remove('row-40--nav-open'))
 		})
-	}
+	},
+
+	navInView() {
+		if ( !r.inView(this.header) && !r.inView(this.intro) ) {
+			document.body.classList.add('show-nav')
+		} else {
+			document.body.classList.remove('show-nav')
+		}
+	},
+
+	navCurrentItems() {
+		for (let i = this.sectorHeadings.length - 1; i >= 0; i--) {
+			const sector = this.sectorHeadings[i]
+			const rect = sector.getBoundingClientRect()
+			if (rect.top <= innerHeight * .33) {
+				if (sector.id !== this.currentSector) {
+					this.currentSector = sector.id
+					this.navHeading.innerHTML = sector.innerHTML
+					this.navRounds.forEach((r, idx) => idx === i ? r.classList.add('selected') : r.classList.remove('selected'))
+				}
+				break
+			}
+		}
+	},
 }
 
-Defiant50.init()
+RoW40.init()
 
 }())
