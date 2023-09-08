@@ -13,6 +13,7 @@ html {
 	.masthead-eyebrow,
 	&.mast-ahoy .masthead,
 	&.show-nav .masthead,
+	.post-header__text,
 	.post-header__text::before,
 	.post-header__text__section,
 	.post-subheader,
@@ -46,7 +47,6 @@ html {
 		}
 
 		&__text {
-			display: none;
 			position: relative;
 			margin-top: calc(var(--masthead-height) + 65px);
 			padding: 0;
@@ -167,7 +167,7 @@ html {
 				left: 0;
 
 				.box-in & {
-					transform: translate3d(calc((50vw - 250px) * var(--pctDown, 1) * -1), 0, 0);
+					transform: translate3d(calc(($half-content-width + 40px) * var(--pctDown, 1) * -1), 0, 0);
 				}
 				
 				img {
@@ -184,7 +184,7 @@ html {
 				right: 0;
 
 				.box-in & {
-					transform: translate3d(calc((50vw - 250px) * var(--pctDown, 1)), 0, 0);
+					transform: translate3d(calc(($half-content-width + 40px) * var(--pctDown, 1)), 0, 0);
 				}
 
 				img {
@@ -212,6 +212,8 @@ html {
 
 		&.withdraw {
 			.row-40__art-glove {
+				transition: transform 350ms ease-out;
+
 				&.left {
 					transform: translate3d(-100%, 0, 0);
 				}
@@ -232,9 +234,15 @@ html {
 		text-align: center;
 	}
 
-	@media (min-width: $tablet) {
-		height: calc(var(--vh, 1vh) * 200);
+	&__intro {
+		strong {
+			font-family: $moderat;
+			background-color: #FFE9CF;
+			padding: 2px 5px;
+		}
+	}
 
+	@media (min-width: $tablet) {
 		.post-header__text__title {
 			div > span {
 				padding-left: 40px;
@@ -253,18 +261,18 @@ html {
 		&__lineup {
 			display: block;
 			text-align: center;
-			height: calc(var(--vh, 1vh) * 100);
+			height: calc((var(--masthead-height) + min(31vw, 446.4px) + 50px) + (min(5.5vw, 8rem) * 1.3 * 3));	// top pos + word height based on font-size, line-height, etc
 
 			&-word,
 			&-vs {
 				color: black;
 				font-weight: bold;
-				display: inline-block;
 				position: relative;
 				top: calc(var(--masthead-height) + min(31vw, calc($maxwidth * .31)) + 50px);
 			}
-
+			
 			&-word {
+				display: inline-block;
 				font-size: min(5.5vw, 8rem);
 				letter-spacing: min(2.8vw, 4rem);
 
@@ -315,6 +323,26 @@ html {
 				&:nth-child(5) {
 					font-size: min(4.8vw, 2.4rem);
 				}
+			}
+		}
+	}
+
+	@media (min-width: $maxwidth) {
+		&__art-glove {
+			&.left {
+				left: calc(50vw - $maxwidth / 2);
+
+				// .box-in & {
+				// 	transform: translate3d(calc(($maxwidth / 2 - 250px) * var(--pctDown, 1) * -1), 0, 0);
+				// }
+			}
+			
+			&.right {
+				right: calc(50vw - $maxwidth / 2);
+
+				// .box-in & {
+				// 	transform: translate3d(calc(($maxwidth / 2 - 250px) * var(--pctDown, 1)), 0, 0);
+				// }
 			}
 		}
 	}
