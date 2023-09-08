@@ -226,7 +226,7 @@ const RoW40 = {
 		const masthead = document.querySelector('.masthead')
 		const article = document.querySelector('article.post')
 		const gloveHeight = (article.clientWidth * .45 / 1.555)
-		return ( innerHeight - (masthead.clientHeight + 50 + gloveHeight) - 200 )
+		return ( innerHeight - (masthead.clientHeight + 50 + gloveHeight) - 100 )
 	},
 
 	resizeListener(boxIn) {
