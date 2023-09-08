@@ -156,19 +156,19 @@ const RoW40 = {
 	initBoxIn(boxIn) {
 		this.boxInListener = false
 
-		if (window.matchMedia('(min-width: 768px)').matches) {
+		if ( !r.isMobile() ) {
 			this.addBoxInListener(boxIn)
 		}
 	},
 
 	addBoxInListener(boxIn) {
 		window.addEventListener('scroll', boxIn)
-		this.addBoxInListener = true
+		this.boxInListener = true
 	},
 
 	removeBoxInListener(boxIn) {
 		window.removeEventListener('scroll', boxIn)
-		this.addBoxInListener = false
+		this.boxInListener = false
 	},
 
 	boxIn() {
@@ -189,15 +189,22 @@ const RoW40 = {
 	},
 
 	initWithdraw() {
-		this.intersectionPt = this.getWithdrawPt()
+		this.withdrawObserver = false
+		
+		if ( !r.isMobile() ) {
+			this.addWithdrawObserver()
+		}
+	},
 
-		const observer = new IntersectionObserver(entries => {
+	addWithdrawObserver() {
+		this.intersectionPt = this.getWithdrawPt()
+		this.withdrawObserver = new IntersectionObserver(entries => {
 			entries.forEach(entry => {
 				if (entry.isIntersecting) {
 					this.headerArt.classList.add('withdraw')
 					this.headerArt.classList.remove('box-in')
 				} else {
-					if (entry.target.getBoundingClientRect().top >= this.intersectionPt) {
+					if (entry.target.getBoundingClientRect().top >= (innerHeight - this.intersectionPt)) {
 						this.headerArt.classList.remove('withdraw')
 					}
 				}
@@ -205,27 +212,38 @@ const RoW40 = {
 		}, { threshold: 0, rootMargin: `0px 0px -${this.intersectionPt}px 0px` })
 
 		const startContent = document.querySelector('.row-40__sector')
-		observer.observe(startContent)
+		this.withdrawObserver.observe(startContent)
+
+		this.withdrawObserver = true
+	},
+
+	removeWithdrawObserver() {
+		this.withdrawObserver.disconnect()
+		this.withdrawObserver = false
 	},
 
 	getWithdrawPt() {
 		const masthead = document.querySelector('.masthead')
 		const article = document.querySelector('article.post')
 		const gloveHeight = (article.clientWidth * .45 / 1.555)
-		return ( innerHeight - (masthead.clientHeight + 50 + gloveHeight) )
+		return ( innerHeight - (masthead.clientHeight + 50 + gloveHeight) - 200 )
 	},
 
 	resizeListener(boxIn) {
 		window.addEventListener('debouncedresize', () => {
 			// boxIn
-			if (window.matchMedia('(min-width: 768px)').matches && !this.boxInListener) {
+			if ( !r.isMobile() && !this.boxInListener ) {
 				this.addBoxInListener(boxIn)
-			} else if (!window.matchMedia('(min-width: 768px)').matches && this.boxInListener) {
+			} else if ( r.isMobile() && this.boxInListener ) {
 				this.removeBoxInListener(boxIn)
 			}
-
+			
 			// withdraw
-			this.intersectionPt = this.getWithdrawPt()
+			if ( !r.isMobile() && !this.withdrawObserver ) {
+				this.addWithdrawObserver()
+			} else if ( r.isMobile() && this.withdrawObserver ) {
+				this.removeWithdrawObserver()
+			}
 		})
 	},
 
