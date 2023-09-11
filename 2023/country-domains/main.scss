@@ -4,6 +4,10 @@
 
 .country-domain {
 
+  h1 {
+    font-size: 4.2rem;
+  }
+
   &.dark-mode:not(.shadow-ban) {
     --bright: #9FBFFF;
 
@@ -30,20 +34,25 @@
     }
   }
 
+  img {
+    margin-left: -20%;
+    width: 140%;
+  }
+
   .domain-country-heading,
   .featured-animation {
     display: flex;
     position: relative;
     width: 900px;
     max-width: calc(100vw - 40px);
-    margin: 62px auto 80px auto;
+    margin: 55px auto 80px;
     border-radius: 14px;
     border: 1px solid var(--black, black);
     padding: 40px;
     padding-top: 48px;
     justify-content: center;
     background: var(--white, white);
-    box-shadow: 10px 10px 0 0 var(--black, black);
+    box-shadow: 8px 8px 0 0 var(--black, black);
 
     .buttons-container {
       display: flex;
@@ -53,8 +62,8 @@
       column-gap: 7px;
 
       &>* {
-        height: 11px;
-        width: 11px;
+        height: 13px;
+        width: 13px;
         border: 1px solid var(--black);
         border-radius: 50%;
         background: var(--bright);
@@ -85,9 +94,11 @@
           color: var(--bright);
 
           &::after {
-            content: "|";
-            display: inline-block;
-            transform: translateY(-2px);
+            content: "";
+            position: absolute;
+            height: 2.6rem;
+            border: 1px solid #555;
+            margin-left: 3px;
           }
 
           &.complete::after {
@@ -158,6 +169,10 @@
 
         h2 {
           font-size: 3.5rem;
+
+          strong::after {
+            height: 3.5rem;
+          }
         }
       }
 
@@ -179,12 +194,30 @@
 
         h2 {
           font-size: 4rem;
+
+          strong::after {
+            height: 4rem;
+          }
+
         }
       }
+    }
+
+    .image {
+      max-width: none;
     }
   }
 
   @media (min-width: $tablet) {
+
+    h1 {
+      font-size: 4.8rem;
+    }
+
+    img {
+      margin-left: -5%;
+      width: 110%;
+    }
 
     .post-header__text {
       max-width: 748px;
@@ -192,9 +225,10 @@
 
     .domain-country-heading,
     .featured-animation {
-      margin: 95px auto;
+      margin: 65px auto 95px;
       padding-bottom: 57px;
       padding-top: 51px;
+      box-shadow: 14px 14px 0 0 var(--black, black);
 
       .buttons-container {
         column-gap: 12px;
@@ -219,6 +253,10 @@
 
         h2 {
           font-size: 6.6rem;
+
+          strong::after {
+            height: 6.6rem;
+          }
         }
       }
     }
@@ -272,6 +310,11 @@
   @media (min-width: $xlarge) {
     .image {
       max-width: 1100px;
+
+      img {
+        margin-left: 0;
+        width: 100%;
+      }
     }
   }
 }
