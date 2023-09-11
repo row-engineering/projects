@@ -190,7 +190,7 @@ const RoW40 = {
 
 	initWithdraw() {
 		this.withdrawObserver = false
-		
+
 		if ( !r.isMobile() ) {
 			this.addWithdrawObserver()
 		}
@@ -237,7 +237,7 @@ const RoW40 = {
 			} else if ( r.isMobile() && this.boxInListener ) {
 				this.removeBoxInListener(boxIn)
 			}
-			
+
 			// withdraw
 			if ( !r.isMobile() && !this.withdrawObserver ) {
 				this.addWithdrawObserver()
@@ -417,7 +417,7 @@ const RoW40 = {
 									${this.getRounds()}
 								</ul>
 								<button class="row-40__nav-open" aria-label="Open companies navigation">
-									<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 27" stroke="var(--black, black)" fill="var(--body)">
+									<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 27 27" stroke="var(--black, black)" fill="var(--body)">
 										<rect x="8.5" y="8.5" width="17" height="18"/>
 										<rect x="4.5" y="4.5" width="17" height="18"/>
 										<rect x="0.5" y="0.5" width="17" height="18"/>
@@ -450,7 +450,12 @@ const RoW40 = {
 		let roundsHTML = ''
 		this.categories.forEach((cat, idx) => {
 			const selectedClass = idx === 0 ? 'selected' : ''
-			roundsHTML += `<li class="${selectedClass}"><a href="#${cat.id}" aria-label="${cat.label}">${idx + 1}</a></li>`
+			roundsHTML += `
+				<li class="${selectedClass}">
+					<svg class="boom"><use xlink:href='#boom'></use></svg>
+					<a href="#${cat.id}" aria-label="${cat.label}">${idx + 1}</a>
+				</li>
+			`
 		})
 		return roundsHTML
 	},
