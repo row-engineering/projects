@@ -256,6 +256,7 @@ const RoW40 = {
 		this.groupCompanies()
 		this.groupIntro()
 		this.formatCompanies()
+		this.formatFooter()
 	},
 
 	groupSectors() {
@@ -387,6 +388,13 @@ const RoW40 = {
 			callout.insertAdjacentElement('afterbegin', img)
 			callout.classList.add('row-40__company-callout')
 		}
+	},
+
+	formatFooter() {
+		const notes = document.querySelector('.post-footer__corrections')
+		const contribs = document.querySelector('.post-footer__contributors')
+		notes.innerHTML = notes.innerHTML.replaceAll(':', '')
+		contribs.innerHTML = contribs.innerHTML.replaceAll(':', '')
 	},
 
 	/**************

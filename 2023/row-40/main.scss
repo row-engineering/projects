@@ -18,7 +18,8 @@ html {
 	.post-header__text__section,
 	.post-subheader,
 	.post-content > p .endmark__background,
-	.post-footer,
+	.post-footer__donate,
+	.post-footer__authors,
 	.post + .post .post-subheader__meta-date {
 		display: none;
 	}
@@ -27,8 +28,27 @@ html {
 		border-bottom: 2px solid var(--black, black);
 	}
 
-	.post.loading-next {
-		margin-bottom: 100vh;
+	.post-footer__corrections,
+	.post-footer__contributors {
+		p strong {
+			font-family: $moderat;
+			font-size: 1.8rem;
+		}
+	}
+
+	.post-footer__corrections p {
+		font-family: $gtsectra;
+		font-size: 1.8rem;
+	}
+
+	.post-footer__contributors {
+		padding-top: 40px;
+		margin-top: 0;
+		border-top: 2px solid $pumice;
+
+		p {
+			font-size: 1.6rem;
+		}
 	}
 }
 
@@ -68,7 +88,7 @@ html {
 					background: var(--white, white);
 					border: 2px solid var(--black, black);
 					box-shadow: 10px 10px 0 0 var(--black, black);
-	
+
 					> span {
 						display: block;
 						padding-left: 20px;
@@ -79,19 +99,19 @@ html {
 							display: block;
 							white-space: nowrap;
 						}
-	
+
 						&:nth-child(1) {
 							font-size: min(40vw, 20rem);
 							padding-top: 60px;
 							padding-bottom: 15px;
 						}
-	
+
 						&:nth-child(2),
 						&:nth-child(4) {
 							padding-top: 10px;
 							padding-bottom: 10px;
 						}
-	
+
 						&:nth-child(2) {
 							font-size: min(9vw, 4.5rem);
 							letter-spacing: .1em;
@@ -100,7 +120,7 @@ html {
 								margin-right: -.1em;
 							}
 						}
-	
+
 						&:nth-child(4) {
 							font-size: min(10vw, 5rem);
 							letter-spacing: .4em;
@@ -109,7 +129,7 @@ html {
 								margin-right: -.4em;
 							}
 						}
-	
+
 						&:nth-child(3),
 						&:nth-child(5) {
 							font-size: min(4vw, 2rem);
@@ -122,7 +142,7 @@ html {
 								margin-right: -1.3em;
 							}
 						}
-	
+
 						&:last-child {
 							border-bottom: none;
 						}
@@ -169,7 +189,7 @@ html {
 				.box-in & {
 					transform: translate3d(calc(($half-content-width + 40px) * var(--pctDown, 1) * -1), 0, 0);
 				}
-				
+
 				img {
 					right: 0;
 					transform: translate3d(-100px, 0, 0);
@@ -270,7 +290,7 @@ html {
 				position: relative;
 				top: calc(var(--masthead-height) + min(31vw, calc($maxwidth * .31)) + 50px);
 			}
-			
+
 			&-word {
 				display: inline-block;
 				font-size: min(5.5vw, 8rem);
@@ -336,7 +356,7 @@ html {
 				// 	transform: translate3d(calc(($maxwidth / 2 - 250px) * var(--pctDown, 1) * -1), 0, 0);
 				// }
 			}
-			
+
 			&.right {
 				right: calc(50vw - $maxwidth / 2);
 
