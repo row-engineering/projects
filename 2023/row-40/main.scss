@@ -27,29 +27,6 @@ html {
 	&:not(.mast-ahoy) .masthead-content {
 		border-bottom: 2px solid var(--black, black);
 	}
-
-	.post-footer__corrections,
-	.post-footer__contributors {
-		p strong {
-			font-family: $moderat;
-			font-size: 1.8rem;
-		}
-	}
-
-	.post-footer__corrections p {
-		font-family: $gtsectra;
-		font-size: 1.8rem;
-	}
-
-	.post-footer__contributors {
-		padding-top: 40px;
-		margin-top: 0;
-		border-top: 2px solid $pumice;
-
-		p {
-			font-size: 1.6rem;
-		}
-	}
 }
 
 .row-40 {
@@ -181,6 +158,7 @@ html {
 				transition: transform 100ms ease;
 				animation-fill-mode: forwards;
 				animation-duration: 500ms;
+				pointer-events: all;
 			}
 
 			&.left {
@@ -235,11 +213,11 @@ html {
 				transition: transform 350ms ease-out;
 
 				&.left {
-					transform: translate3d(-100%, 0, 0);
+					transform: translate3d(-50vw, 0, 0);
 				}
 
 				&.right {
-					transform: translate3d(100%, 0, 0);
+					transform: translate3d(50vw, 0, 0);
 				}
 			}
 		}
@@ -255,6 +233,8 @@ html {
 	}
 
 	&__intro {
+		margin-bottom: 100px;
+
 		strong {
 			font-family: $moderat;
 			background-color: #FFE9CF;
@@ -267,6 +247,11 @@ html {
 			div > span {
 				padding-left: 40px;
 				padding-right: 40px;
+
+				&:nth-child(1) {
+					padding-top: 0;
+					padding-bottom: 0;
+				}
 			}
 		}
 
@@ -557,6 +542,41 @@ html {
 		}
 	}
 
+	/* FOOTER */
+
+	.post-footer {
+		padding-top: 60px;
+    margin-top: 90px;
+    border-top: 10px solid var(--black, black);
+
+		&__corrections,
+		&__contributors {
+			strong {
+				font-family: $moderat;
+			}
+		}
+
+		&__corrections p {
+			font-family: $gtsectra;
+			font-size: 1.8rem;
+			line-height: 1.6;
+		}
+
+		&__contributors {
+			padding-top: 40px;
+			margin-top: 0;
+			border-top: 2px solid $pumice;
+
+			p {
+				line-height: 1.2;
+			}
+
+			strong {
+				font-size: 1.4rem;
+			}
+		}
+	}
+
 	/* NAVIGATION */
 
 	.nav__background {
@@ -584,6 +604,8 @@ html {
 				justify-content: space-between;
 				align-items: center;
 				height: 100%;
+				max-width: $maxwidth;
+				margin: 0 auto;
 			}
 
 			.show-nav.show-progress & {
@@ -659,6 +681,12 @@ html {
 			transform-origin: 100% 0;
 			transition: transform 300ms $outexpo 150ms;
 
+			&__header,
+			ul {
+				max-width: $maxwidth;
+				margin: 0 auto;
+			}
+
 			&__header {
 				border-bottom: 2px solid var(--black, black);
 
@@ -671,7 +699,7 @@ html {
 				button {
 					position: absolute;
 					top: 10px;
-					right: 10px;
+					right: max(10px, calc((100vw - $maxwidth) / 2));
 					height: 45px;
 					width: 45px;
 					cursor: pointer;
@@ -795,9 +823,9 @@ html {
 
 @keyframes withdraw-left {
 	0% { transform: translate3d(0, 0, 0); }
-	100% { transform: translate3d(-100%, 0, 0); }
+	100% { transform: translate3d(-50vw, 0, 0); }
 }
 @keyframes withdraw-right {
 	0% { transform: translate3d(0, 0, 0); }
-	100% { transform: translate3d(100%, 0, 0); }
+	100% { transform: translate3d(50vw, 0, 0); }
 }
