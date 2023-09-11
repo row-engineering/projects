@@ -6,11 +6,12 @@
 
   &.dark-mode:not(.shadow-ban) {
     --bright: #9FBFFF;
+
     .masthead-branding__logo svg {
       fill: var(--bright);
     }
   }
-  
+
   .post-header__text>* {
     text-align: center;
 
@@ -62,25 +63,37 @@
 
     .search-header {
       display: flex;
+      min-width: 70vw;
       padding-bottom: 8px;
       border-bottom: 1px dashed var(--black);
-      column-gap: 13px;
+      column-gap: 10px;
       align-items: baseline;
 
       svg {
-        width: 29px;
-        height: 29px;
+        width: 20px;
+        height: 20px;
         fill: var(--black, black);
       }
 
       h2 {
-        font-size: 3rem;
+        font-size: 2.6rem;
         margin-bottom: 0;
         font-weight: normal;
 
         strong {
           font-weight: normal;
           color: var(--bright);
+
+          &::after {
+            content: "|";
+            display: inline-block;
+            transform: translateY(-2px);
+          }
+
+          &.complete::after {
+            animation: blink 1s step-end infinite;
+            -webkit-animation: blink 1s step-end infinite;
+          }
         }
       }
     }
@@ -130,17 +143,52 @@
     }
   }
 
-  @media (min-width: 380px) {
+  @media (min-width: 400px) {
 
     .domain-country-heading,
     .featured-animation {
-      .search-header h2 {
-        font-size: 4rem;
+      .search-header {
+        min-width: 315px;
+        column-gap: 10px;
+
+        svg {
+          width: 24px;
+          height: 24px;
+        }
+
+        h2 {
+          font-size: 3.5rem;
+        }
+      }
+
+    }
+  }
+
+  @media (min-width: $fullwell) {
+
+    .domain-country-heading,
+    .featured-animation {
+      .search-header {
+        min-width: 325px;
+        column-gap: 13px;
+
+        svg {
+          width: 27px;
+          height: 27px;
+        }
+
+        h2 {
+          font-size: 4rem;
+        }
       }
     }
   }
 
   @media (min-width: $tablet) {
+
+    .post-header__text {
+      max-width: 748px;
+    }
 
     .domain-country-heading,
     .featured-animation {
@@ -162,6 +210,7 @@
       .search-header {
         padding-bottom: 5px;
         column-gap: 20px;
+        width: 535px;
 
         svg {
           width: 47px;
@@ -175,7 +224,7 @@
     }
 
     .featured-animation {
-      margin-left: calc(((100vw - 900px) / 2) - (100vw - 600px) / 2);
+      margin-left: calc(((100vw - (100vw - 40px))/2) - (100vw - 100%)/2);
     }
 
     .wp-block-table {
@@ -208,9 +257,35 @@
     }
   }
 
-  @media (min-width: 640px) and (max-width: 940px) {
+  @media (min-width: 640px) and (max-width: $tablet) {
     .featured-animation {
       margin-left: calc((100vw - (100vw - 40px)) / 2 - (100vw - 600px) / 2);
     }
+  }
+
+  @media (min-width: 940px) {
+    .featured-animation {
+      margin-left: calc(50% - 450px);
+    }
+  }
+
+  @media (min-width: $xlarge) {
+    .image {
+      max-width: 1100px;
+    }
+  }
+}
+
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
   }
 }
