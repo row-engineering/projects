@@ -32,6 +32,7 @@ const RoW40 = {
 
 	addCustomHeader() {
 		this.insertHeaderMarkup()
+		this.initShareTools()
 		this.saveHeaderSelectors()
 		this.punchWhenReady()
 	},
@@ -111,6 +112,14 @@ const RoW40 = {
 			`
 		})
 		return socialLinks
+	},
+	
+	initShareTools() {
+		if (window.Sharing) {
+			Sharing.customize()
+		} else {
+			window.addEventListener('sharingReady', () => Sharing.customize())
+		}
 	},
 
 	saveHeaderSelectors() {
@@ -349,7 +358,6 @@ const RoW40 = {
 			const container = document.createElement('div')
 			container.classList.add('row-40__company-header')
 			name.insertAdjacentElement('beforebegin', container)
-			country.classList.add('meta')
 			container.insertAdjacentElement('beforeend', name)
 			container.insertAdjacentElement('beforeend', country)
 		}
