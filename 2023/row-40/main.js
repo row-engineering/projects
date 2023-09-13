@@ -441,7 +441,6 @@ const RoW40 = {
 								${this.categories[0].label}
 							</div>
 							<div class="row-40__nav-lineup meta">
-								<span class="row-40__nav-label">Round</span>
 								<ul class="row-40__nav-rounds">
 									${this.getRounds()}
 								</ul>
@@ -457,7 +456,7 @@ const RoW40 = {
 					</div>
 					<div class="row-40__nav-menu">
 						<div class="row-40__nav-menu__header">
-							<h6>The 40 Companies</h6>
+							<h6>The Contenders</h6>
 							<button class="row-40__nav-close" aria-label="Close companies navigation">
 								<svg><use xlink:href="#X"></use></svg>
 							</button>

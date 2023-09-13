@@ -533,6 +533,7 @@ html {
 
 			h5 {
 				font-family: $monospace;
+				font-weight: normal;
 			}
 		}
 
@@ -573,7 +574,7 @@ html {
 					span {
 						&:first-child {
 							font-family: $moderat;
-							font-size: 2.1rem;
+							font-size: 1.8rem;
 						}
 
 						&:last-child {
@@ -669,10 +670,16 @@ html {
 			}
 		}
 
-		&__corrections p {
-			font-family: $gtsectra;
-			font-size: 1.8rem;
-			line-height: 1.6;
+		&__corrections {
+			p {
+				font-family: $gtsectra;
+				font-size: 2.1rem;
+				line-height: 1.6;
+			}
+
+			strong {
+				font-size: 1.8rem;
+			}
 		}
 
 		&__contributors {
@@ -681,11 +688,8 @@ html {
 			border-top: 2px solid $pumice;
 
 			p {
-				line-height: 1.2;
-			}
-
-			strong {
-				font-size: 1.4rem;
+				font-size: 1.6rem;
+				line-height: 1.5;
 			}
 		}
 	}
@@ -909,6 +913,8 @@ html {
 				ul {
 					display: grid;
 					grid-template-columns: repeat(3, 1fr);
+					grid-template-rows: repeat(14, 46px);
+					grid-auto-flow: column;
 					grid-column-gap: 20px;
 				}
 			}
@@ -918,6 +924,7 @@ html {
 	@media (min-width: $xlarge) {
 		&__nav-menu ul {
 			grid-template-columns: repeat(4, 1fr);
+			grid-template-rows: repeat(10, 46px);
 		}
 	}
 
