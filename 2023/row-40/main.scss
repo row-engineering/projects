@@ -1,4 +1,5 @@
 @import '../../symlinked-styles/production/variables';
+@import '../../symlinked-styles/production/helpers';
 
 html {
 	scroll-behavior: smooth;
@@ -45,6 +46,7 @@ html {
 			position: relative;
 			margin-top: calc(var(--masthead-height) + 65px);
 			padding: 0;
+			margin-bottom: 75px;
 
 			&__title,
 			&__dek {
@@ -56,7 +58,7 @@ html {
 			&__title {
 				/* stylelint-disable-next-line declaration-no-important */
 				max-width: none !important;
-				margin: 0;
+				margin: 0 0 65px;
 
 				div {
 					display: inline-block;
@@ -128,7 +130,7 @@ html {
 			&__dek {
 				font-family: $gtsectra;
 				font-size: 2.2rem;
-				margin: 65px 0 75px;
+				margin: 0;
 			}
 		}
 
@@ -136,8 +138,8 @@ html {
 			.post-header__text {
 				display: block;
 			}
-		}	
-			
+		}
+
 		&.punch:not(.initialized) {
 			.row-40__art-glove {
 				&.left img {
@@ -192,17 +194,17 @@ html {
 						&:last-child span:nth-child(4) {
 							opacity: calc(1 - (var(--pctDown, 0) * 3));
 						}
-						
+
 						&:first-child span:nth-child(4),
 						&:last-child span:nth-child(2) {
 							opacity: calc(1 - (var(--pctDown, 0) * 2));
 						}
-						
+
 						&:first-child span:nth-child(3),
 						&:last-child span:nth-child(1) {
 							opacity: calc(1 - (var(--pctDown, 0) * 1.5));
 						}
-						
+
 						&:first-child span:nth-child(2),
 						&:last-child span:nth-child(3) {
 							opacity: calc(1 - (var(--pctDown, 0) * 1));
@@ -284,6 +286,20 @@ html {
 
 	&__lineup {
 		transition: opacity 100ms ease;
+	}
+
+	&__meta {
+		@include article-width();
+		display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--black, black);
+		margin-bottom: 20px;
+    border-bottom: 1px solid var(--black, black);
+	}
+
+	&__date {
+		font-size: 1.2rem;
 	}
 
 	&__share {
@@ -390,6 +406,10 @@ html {
 					font-size: min(4.8vw, 2.4rem);
 				}
 			}
+		}
+
+		&__meta {
+			margin-bottom: 30px;
 		}
 	}
 

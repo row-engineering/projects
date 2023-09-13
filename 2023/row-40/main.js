@@ -85,12 +85,21 @@ const RoW40 = {
 			`
 		}
 
-		const shareHTML = `
-			<div class="row-40__share">
-				${this.getShareTools()}
-			</div>
-		`
-		header.insertAdjacentHTML('beforeend', shareHTML)
+		const date = document.querySelector('.post-subheader__meta-date')
+		if (date) {
+			const metaHTML = `
+				<div class="row-40__meta">
+					<div class="row-40__date meta">
+						${date.innerHTML}
+					</div>
+					<div class="row-40__share">
+						${this.getShareTools()}
+					</div>
+				</div>
+			`
+			header.insertAdjacentHTML('beforeend', metaHTML)
+		}
+
 		header.classList.add('ready')
 	},
 
@@ -124,9 +133,8 @@ const RoW40 = {
 
 	saveHeaderSelectors() {
 		this.header 	 = document.querySelector('.post-header')
-		this.headerArt = this.header.querySelector('.row-40__art')
-		this.leftFist  = this.headerArt.querySelector('.row-40__art-glove.left')
-		this.rightFist = this.headerArt.querySelector('.row-40__art-glove.right')
+		this.leftFist  = this.header.querySelector('.row-40__art-glove.left')
+		this.rightFist = this.header.querySelector('.row-40__art-glove.right')
 		this.lineup 	 = this.header.querySelector('.row-40__lineup')
 	},
 
@@ -166,11 +174,9 @@ const RoW40 = {
 	initHeaderListeners() {
 		const boxIn = () => this.boxIn()
 
-		if (this.headerArt) {
-			this.initBoxIn(boxIn)
-			this.initWithdraw()
-			this.resizeListener(boxIn)
-		}
+		this.initBoxIn(boxIn)
+		this.initWithdraw()
+		this.resizeListener(boxIn)
 	},
 
 	initBoxIn(boxIn) {
