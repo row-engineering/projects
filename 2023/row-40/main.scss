@@ -166,39 +166,23 @@ html {
 			&.left {
 				left: 0;
 
-				.box-in & {
-					transform: translate3d(calc(($half-content-width + 40px) * var(--pctDown, 1) * -1), 0, 0);
-				}
-
 				img {
 					right: 0;
 					transform: translate3d(-100px, 0, 0);
-				}
-
-				.punch & img {
-					transform: translate3d(-15px, 0, 0);
 				}
 			}
 
 			&.right {
 				right: 0;
 
-				.box-in & {
-					transform: translate3d(calc(($half-content-width + 40px) * var(--pctDown, 1)), 0, 0);
-				}
-
 				img {
 					left: 0;
 					transform: translate3d(100px, 0, 0);
 				}
-
-				.punch & img {
-					transform: translate3d(15px, 0, 0);
-				}
 			}
 		}
 
-		&.punch {
+		&.punch:not(.initialized) {
 			.row-40__art-glove {
 				&.left img {
 					animation-name: punch-left;
@@ -206,6 +190,42 @@ html {
 
 				&.right img {
 					animation-name: punch-right;
+				}
+			}
+		}
+
+		&.initialized {
+			.row-40__art-glove {
+				&.left img {
+					transform: translate3d(-15px, 0, 0);
+				}
+
+				&.right img {
+					transform: translate3d(15px, 0, 0);
+				}
+			}
+		}
+
+		&.punch-back {
+			.row-40__art-glove {
+				&.left img {
+					animation-name: punch-back-left;
+				}
+
+				&.right img {
+					animation-name: punch-back-right;
+				}
+			}
+		}
+
+		&.box-in {
+			.row-40__art-glove {
+				&.left img {
+					transform: translate3d(calc(($half-content-width + 40px) * var(--pctDown, 1) * -1), 0, 0);
+				}
+
+				&.right img {
+					transform: translate3d(calc(($half-content-width + 40px) * var(--pctDown, 1)), 0, 0);
 				}
 			}
 		}
@@ -864,6 +884,21 @@ html {
 }
 @keyframes punch-right {
 	0% { transform: translate3d(100px, 0, 0); }
+	60% { transform: translate3d(50%, 0, 0); }
+	70% { transform: translate3d(-5px, 0, 0); }
+	90% { transform: translate3d(0, 0, 0); }
+	100% { transform: translate3d(15px, 0, 0); }
+}
+
+@keyframes punch-back-left {
+	0% { transform: translate3d(-15px, 0, 0); }
+	60% { transform: translate3d(-50%, 0, 0); }
+	70% { transform: translate3d(5px, 0, 0); }
+	90% { transform: translate3d(0, 0, 0); }
+	100% { transform: translate3d(-15px, 0, 0); }
+}
+@keyframes punch-back-right {
+	0% { transform: translate3d(15px, 0, 0); }
 	60% { transform: translate3d(50%, 0, 0); }
 	70% { transform: translate3d(-5px, 0, 0); }
 	90% { transform: translate3d(0, 0, 0); }

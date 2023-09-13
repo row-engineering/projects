@@ -134,6 +134,8 @@ const RoW40 = {
 		let count = 0
 		;[this.leftFist, this.rightFist].forEach(c => {
 			const img = c.querySelector('img')
+
+			// punch when loaded
 			if (img.complete) {
 				count++
 				this.onGlovesLoaded(count)
@@ -143,12 +145,21 @@ const RoW40 = {
 					this.onGlovesLoaded(count)
 				})
 			}
+
+			// also punch on click
+			img.addEventListener('click', () => {
+				if (r.isMobile()) {
+					this.headerArt.classList.add('punch-back')
+					setTimeout(() => this.headerArt.classList.remove('punch-back'), 500)
+				}
+			})
 		})
 	},
 
 	onGlovesLoaded(count) {
 		if (count === 2) {
 			this.headerArt.classList.add('punch')
+			setTimeout(() => this.headerArt.classList.add('initialized'), 500)
 		}
 	},
 
