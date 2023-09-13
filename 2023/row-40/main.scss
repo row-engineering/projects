@@ -36,14 +36,10 @@ html {
 	/* HEADER */
 
 	.post-header {
+		--pctDown: 1;
+
 		height: auto;
 		min-height: calc(var(--vh, 1vh) * 100);
-
-		&.ready {
-			.post-header__text {
-				display: block;
-			}
-		}
 
 		&__text {
 			position: relative;
@@ -135,6 +131,104 @@ html {
 				margin: 65px 0 75px;
 			}
 		}
+
+		&.ready {
+			.post-header__text {
+				display: block;
+			}
+		}	
+			
+		&.punch:not(.initialized) {
+			.row-40__art-glove {
+				&.left img {
+					animation-name: punch-left;
+				}
+
+				&.right img {
+					animation-name: punch-right;
+				}
+			}
+		}
+
+		&.initialized {
+			.row-40__art-glove {
+				&.left img {
+					transform: translate3d(-15px, 0, 0);
+				}
+
+				&.right img {
+					transform: translate3d(15px, 0, 0);
+				}
+			}
+		}
+
+		&.punch-back {
+			.row-40__art-glove {
+				&.left img {
+					animation-name: punch-back-left;
+				}
+
+				&.right img {
+					animation-name: punch-back-right;
+				}
+			}
+		}
+
+		&.box-in {
+			.row-40 {
+				&__art-glove {
+					&.left img {
+						transform: translate3d(calc(($half-content-width + 40px) * var(--pctDown, 1) * -1), 0, 0);
+					}
+
+					&.right img {
+						transform: translate3d(calc(($half-content-width + 40px) * var(--pctDown, 1)), 0, 0);
+					}
+				}
+
+				&__lineup {
+					&-word {
+						&:first-child span:nth-child(1),
+						&:last-child span:nth-child(4) {
+							opacity: calc(1 - (var(--pctDown, 0) * 3));
+						}
+						
+						&:first-child span:nth-child(4),
+						&:last-child span:nth-child(2) {
+							opacity: calc(1 - (var(--pctDown, 0) * 2));
+						}
+						
+						&:first-child span:nth-child(3),
+						&:last-child span:nth-child(1) {
+							opacity: calc(1 - (var(--pctDown, 0) * 1.5));
+						}
+						
+						&:first-child span:nth-child(2),
+						&:last-child span:nth-child(3) {
+							opacity: calc(1 - (var(--pctDown, 0) * 1));
+						}
+					}
+
+					&-vs {
+						opacity: calc(1 - (var(--pctDown, 0) * 3));
+					}
+				}
+			}
+		}
+
+		&.withdraw {
+			.row-40__art-glove {
+				transition: transform 350ms ease-out;
+
+				&.left {
+					transform: translate3d(-50vw, 0, 0);
+				}
+
+				&.right {
+					transform: translate3d(50vw, 0, 0);
+				}
+			}
+		}
 	}
 
 	&__art {
@@ -181,73 +275,15 @@ html {
 				}
 			}
 		}
-
-		&.punch:not(.initialized) {
-			.row-40__art-glove {
-				&.left img {
-					animation-name: punch-left;
-				}
-
-				&.right img {
-					animation-name: punch-right;
-				}
-			}
-		}
-
-		&.initialized {
-			.row-40__art-glove {
-				&.left img {
-					transform: translate3d(-15px, 0, 0);
-				}
-
-				&.right img {
-					transform: translate3d(15px, 0, 0);
-				}
-			}
-		}
-
-		&.punch-back {
-			.row-40__art-glove {
-				&.left img {
-					animation-name: punch-back-left;
-				}
-
-				&.right img {
-					animation-name: punch-back-right;
-				}
-			}
-		}
-
-		&.box-in {
-			.row-40__art-glove {
-				&.left img {
-					transform: translate3d(calc(($half-content-width + 40px) * var(--pctDown, 1) * -1), 0, 0);
-				}
-
-				&.right img {
-					transform: translate3d(calc(($half-content-width + 40px) * var(--pctDown, 1)), 0, 0);
-				}
-			}
-		}
-
-		&.withdraw {
-			.row-40__art-glove {
-				transition: transform 350ms ease-out;
-
-				&.left {
-					transform: translate3d(-50vw, 0, 0);
-				}
-
-				&.right {
-					transform: translate3d(50vw, 0, 0);
-				}
-			}
-		}
 	}
 
 	#boomSVG,
 	&__lineup {
 		display: none;
+	}
+
+	&__lineup {
+		transition: opacity 100ms ease;
 	}
 
 	&__share {

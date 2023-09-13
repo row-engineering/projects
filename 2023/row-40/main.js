@@ -113,7 +113,7 @@ const RoW40 = {
 		})
 		return socialLinks
 	},
-	
+
 	initShareTools() {
 		if (window.Sharing) {
 			Sharing.customize()
@@ -149,8 +149,8 @@ const RoW40 = {
 			// also punch on click
 			img.addEventListener('click', () => {
 				if (r.isMobile()) {
-					this.headerArt.classList.add('punch-back')
-					setTimeout(() => this.headerArt.classList.remove('punch-back'), 500)
+					this.header.classList.add('punch-back')
+					setTimeout(() => this.header.classList.remove('punch-back'), 500)
 				}
 			})
 		})
@@ -158,8 +158,8 @@ const RoW40 = {
 
 	onGlovesLoaded(count) {
 		if (count === 2) {
-			this.headerArt.classList.add('punch')
-			setTimeout(() => this.headerArt.classList.add('initialized'), 500)
+			this.header.classList.add('punch')
+			setTimeout(() => this.header.classList.add('initialized'), 500)
 		}
 	},
 
@@ -201,10 +201,14 @@ const RoW40 = {
 				const height = rect.height
 
 				pctDown = Math.min(Math.max((height - bottom)/bottom, 0), 1)
+				this.header.style = `--pctDown: ${pctDown}`
 			}
 
-			this.headerArt.classList.add('box-in')
-			this.headerArt.style = `--pctDown: ${pctDown}`
+			if (pctDown > 0) {
+				this.header.classList.add('box-in')
+			} else {
+				this.header.classList.remove('box-in')
+			}
 		}
 	},
 
@@ -221,11 +225,11 @@ const RoW40 = {
 		this.withdrawObserver = new IntersectionObserver(entries => {
 			entries.forEach(entry => {
 				if (entry.isIntersecting) {
-					this.headerArt.classList.add('withdraw')
-					this.headerArt.classList.remove('box-in')
+					this.header.classList.add('withdraw')
+					this.header.classList.remove('box-in')
 				} else {
 					if (entry.target.getBoundingClientRect().top >= (innerHeight - this.intersectionPt)) {
-						this.headerArt.classList.remove('withdraw')
+						this.header.classList.remove('withdraw')
 					}
 				}
 			})
