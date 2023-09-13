@@ -1,0 +1,42 @@
+@import '../../symlinked-styles/production/variables';
+@import 'emoji';
+
+.page--static {
+  .page-content {
+    >* {
+      max-width: 800px;
+    }
+
+    .quiz-result {
+      text-align: center;
+      margin: 40px auto 50px;
+
+      &.blank {
+        background-color: var(--accent);
+        padding: 27px 30px;
+        border: 1px dashed var(--bright);
+        text-align: left;
+      }
+
+      h2 {
+        display: inline;
+        font-family: $gtsectra;
+        letter-spacing: 2px;
+        padding-bottom: 5px;
+        border-bottom: 1px dashed var(--black, black);
+        color: var(--bright);
+        font-weight: normal;
+      }
+
+      p {
+        margin-bottom: 0;
+      }
+
+      @media (min-width: $tablet) {
+        h2 {
+          font-size: 5.5rem;
+        }
+      }
+    }
+  }
+}
