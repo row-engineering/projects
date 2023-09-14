@@ -187,7 +187,7 @@ const RoW40 = {
 		}
 
 		const browser = navigator.userAgent.toLowerCase()
-		const isDesktopSafari = browser.indexOf('safari') > -1 && browser.indexOf('mobile') < 0
+		const isDesktopSafari = browser.indexOf('safari') > -1 && browser.indexOf('chrome') < 0 && browser.indexOf('mobile') < 0
 		if (isDesktopSafari) {
 			this.header.classList.add('desktop-safari')
 			return
