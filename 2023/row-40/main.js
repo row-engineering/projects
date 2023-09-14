@@ -165,7 +165,7 @@ const RoW40 = {
 	},
 
 	onGlovesLoaded(count) {
-		if (count === 2) {
+		if (count === 2 && r.inView(this.lineup)) {
 			this.header.classList.add('punch')
 			setTimeout(() => this.header.classList.add('initialized'), 500)
 		}
@@ -228,7 +228,7 @@ const RoW40 = {
 	},
 
 	initWithdraw() {
-		this.withdrawObserver = false
+		this.observeWithdraw = false
 
 		if ( !r.isMobile() ) {
 			this.addWithdrawObserver()
@@ -239,12 +239,14 @@ const RoW40 = {
 		this.intersectionPt = this.getWithdrawPt()
 		this.withdrawObserver = new IntersectionObserver(entries => {
 			entries.forEach(entry => {
-				if (entry.isIntersecting) {
+				if (entry.isIntersecting ) {
 					this.header.classList.add('withdraw')
 					this.header.classList.remove('box-in')
 				} else {
 					if (entry.target.getBoundingClientRect().top >= (innerHeight - this.intersectionPt)) {
 						this.header.classList.remove('withdraw')
+					} else {
+						this.header.classList.add('withdraw')
 					}
 				}
 			})
@@ -253,12 +255,13 @@ const RoW40 = {
 		const startContent = document.querySelector('.row-40__sector')
 		this.withdrawObserver.observe(startContent)
 
-		this.withdrawObserver = true
+		this.observeWithdraw = true
 	},
 
 	removeWithdrawObserver() {
 		this.withdrawObserver.disconnect()
-		this.withdrawObserver = false
+		this.withdrawObserver = null
+		this.observeWithdraw = false
 	},
 
 	getWithdrawPt() {
