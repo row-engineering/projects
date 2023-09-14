@@ -182,9 +182,18 @@ const RoW40 = {
 	initBoxIn(boxIn) {
 		this.boxInListener = false
 
-		if ( !r.isMobile() ) {
-			this.addBoxInListener(boxIn)
+		if ( r.isMobile() ) {
+			return
 		}
+
+		const browser = navigator.userAgent.toLowerCase()
+		const isDesktopSafari = browser.indexOf('safari') > -1 && browser.indexOf('mobile') < 0
+		if (isDesktopSafari) {
+			this.header.classList.add('desktop-safari')
+			return
+		}
+		
+		this.addBoxInListener(boxIn)
 	},
 
 	addBoxInListener(boxIn) {

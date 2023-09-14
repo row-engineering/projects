@@ -331,7 +331,9 @@ html {
 		}
 
 		&__art-glove {
-			position: fixed;
+			.post-header:not(.desktop-safari) & {
+				position: fixed;
+			}
 
 			img {
 				top: calc(var(--masthead-height) + 40px);
@@ -715,6 +717,8 @@ html {
 			border-bottom: 1px solid var(--black, black);
 			z-index: 10;
 			transition: top 500ms $outexpo;
+			transform: translateZ(0);
+			-webkit-backface-visibility: hidden;
 
 			> div {
 				display: flex;
