@@ -39,7 +39,7 @@
 		},
 
 		animateHeadingText() {
-			let headers = document.querySelectorAll('.post-content h2 strong')
+			let headers = document.querySelectorAll('.post-content h2')
 			const observer = new IntersectionObserver(entries => {
 				entries.forEach(entry => {
 					const headerText = entry.target
@@ -55,9 +55,11 @@
 			headers.forEach((header) => {
 				addBrowserStyling(header)
 				this.headersText.push(header.textContent)
-				header.textContent = ''
-				this.headersHTMLObject.push(header)
-				observer.observe(header)
+				header.innerHTML = 'restofworld<strong></strong>'
+				let boldedURL = header.querySelector('strong')
+				console.log(boldedURL)
+				this.headersHTMLObject.push(boldedURL)
+				observer.observe(boldedURL)
 			})
 
 			// animate article header with repeating typing effect
@@ -107,7 +109,7 @@
 			function addBrowserStyling(header) {
 				const container = document.createElement('div')
 				container.className = 'domain-country-heading'
-				header.parentNode.insertAdjacentElement('beforebegin', container)
+				header.insertAdjacentElement('beforebegin', container)
 
 				// add search box
 				const searchBox = document.createElement('div')
@@ -131,11 +133,9 @@
 
 				container.appendChild(buttons)
 				container.appendChild(searchBox)
-				searchBox.appendChild(header.parentNode)
+				searchBox.appendChild(header)
 			}
-
 		},
-
 	}
 
 	CountryDomains.init()

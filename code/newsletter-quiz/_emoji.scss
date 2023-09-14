@@ -1,10 +1,10 @@
 /* adapted from https://codepen.io/lisafolkerson/pen/BjRoJO */
 
 .emoji.animate {
-  position: absolute;
+  position: fixed;
   width: 100vw;
   min-height: 100vh;
-  bottom: 30px;
+  bottom: 0;
   left: 0;
   overflow: hidden;
   text-align: center;
@@ -213,20 +213,11 @@
       height: 0;
 
       &::before {
-        content: '';
+        content: "👏";
         display: block;
         width: 40px;
         height: 40px;
-        background-size: contain;
-        background-repeat: no-repeat;
-      }
-
-      @for $i from 1 through 30 {
-        &:nth-child(#{$i}) {
-          &::before {
-            background-image: url('/wp-content/projects/code/influencers/assets/clap/clap-#{if($i % 5 > 0, $i % 5, 5)}.svg');
-          }
-        }
+        font-size: 5rem;
       }
     }
   }

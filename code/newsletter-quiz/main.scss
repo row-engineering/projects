@@ -2,11 +2,18 @@
 @import 'emoji';
 
 .page--static {
-  .page-content {
-    >* {
-      max-width: 800px;
-    }
 
+  &:not(.generic-result) {
+    h1 {
+      font-size: 3.2rem;
+    }
+  }
+
+  .post-thumbnail {
+    display: none;
+  }
+
+  .page-content {
     .quiz-result {
       text-align: center;
       margin: 40px auto 50px;
