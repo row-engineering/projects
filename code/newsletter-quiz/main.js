@@ -22,7 +22,7 @@
         document.body.classList.add('generic-result')
         resultContainer.className = 'quiz-result blank'
         result = document.createElement('p')
-        result.innerHTML = '<strong>You’ve reached the answer for this week!</strong> Every week we publish a quiz as part of our Global Newsletter. You can <a href="https://restofworld.org/newsletters/world/">subscribe here</a> to take future ones.'
+        result.innerHTML = '<strong>You’ve reached the answer for this week!</strong> Every week, we publish a quiz as part of our Global Newsletter. You can <a href="https://restofworld.org/newsletters/world/">subscribe here</a> to take future ones.'
       } else if (this.result === 'c') {
         let correctAnswers = ['👏You are so right.<br>Go you.', '🎉Nice! Or as they say in China, “做得好!”', '🎈Success! Great job.']
         let emoji = ['clap', 'confetti', 'balloon']

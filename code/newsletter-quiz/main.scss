@@ -41,7 +41,7 @@
 
       &.blank {
         background-color: var(--accent);
-        padding: 27px 30px;
+        padding: 27px 30px 5px;
         border: 1px dashed var(--bright);
         text-align: left;
       }
@@ -69,11 +69,13 @@
       h1 {
         font-size: 3.2rem;
       }
+
+      .quiz-result {
+        max-width: 800px;
+      }
     }
 
     .page-content .quiz-result {
-      max-width: 800px;
-
       h2 {
         font-size: 4.2rem;
 
