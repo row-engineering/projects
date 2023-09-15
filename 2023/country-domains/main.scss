@@ -73,7 +73,7 @@
       position: absolute;
       top: 12px;
       left: 12px;
-      column-gap: 7px;
+      column-gap: 9px;
 
       &>* {
         height: 13px;
@@ -333,7 +333,7 @@ h1 + :not(.featured-animation) {
           td:nth-child(even) {
             width: 30%;
             padding-left: 0;
-            
+
             strong {
               font-size: 2rem;
             }
