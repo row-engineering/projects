@@ -102,20 +102,6 @@
       animation: moveclouds 1.5s linear 1s, sideWaysLeft 1s ease-in-out infinite alternate;
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     &:nth-child(16) {
       left: 0;
       animation: moveclouds 2s linear 1s, sideWaysBoth .8s ease-in-out infinite alternate;
@@ -208,19 +194,43 @@
    * set-specific
    */
 
+   .emoji__swell {
+    height: 0;
+
+    &::before {
+      display: block;
+      width: 40px;
+      height: 40px;
+      font-size: 5rem;
+    }
+  }
+
+
   &.clap {
     .emoji__swell {
-      height: 0;
-
       &::before {
         content: "👏";
-        display: block;
-        width: 40px;
-        height: 40px;
-        font-size: 5rem;
       }
     }
   }
+
+  &.confetti {
+    .emoji__swell {      
+      &::before {
+        content: "🎉";
+      }
+    }
+  }
+
+  &.balloon {
+    .emoji__swell {
+      &::before {
+        content: "🎈";
+        font-size: 7rem;
+      }
+    }
+  }
+
 }
 
 @keyframes moveclouds {

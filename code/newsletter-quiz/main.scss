@@ -5,7 +5,7 @@
 
   &:not(.generic-result) {
     h1 {
-      font-size: 3.2rem;
+      font-size: 2.2rem;
     }
   }
 
@@ -13,7 +13,28 @@
     display: none;
   }
 
+  figcaption {
+    max-width: $content-width--full;
+    margin-top: 10px;
+    margin-right: auto;
+    margin-left: auto;
+    text-align: right;
+
+    .figcaption__caption {
+      display: none;
+    }
+
+    @media (min-width: $fullwell) {
+      margin-top: 1em;
+      max-width: $content-width;
+    }
+  }
+
   .page-content {
+    strong {
+      color: var(--bright);
+    }
+
     .quiz-result {
       text-align: center;
       margin: 40px auto 50px;
@@ -28,20 +49,38 @@
       h2 {
         display: inline;
         font-family: $gtsectra;
-        letter-spacing: 2px;
+        font-size: 3.4rem;
         padding-bottom: 5px;
         border-bottom: 1px dashed var(--black, black);
         color: var(--bright);
         font-weight: normal;
+        line-height: 1.5;
       }
 
       p {
+        text-align: center;
         margin-bottom: 0;
       }
+    }
+  }
 
-      @media (min-width: $tablet) {
-        h2 {
-          font-size: 5.5rem;
+  @media (min-width: $tablet) {
+    &:not(.generic-result) {
+      h1 {
+        font-size: 3.2rem;
+      }
+    }
+
+    .page-content .quiz-result {
+      max-width: 800px;
+
+      h2 {
+        font-size: 4.2rem;
+
+        br {
+          display: inline;
+          content: ' ';
+          padding: 0 3px;
         }
       }
     }
