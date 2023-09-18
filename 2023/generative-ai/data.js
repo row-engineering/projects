@@ -1,7 +1,7 @@
 const data = [
 	{
 		prompt: 'an Indian person',
-		filters: ['bearded', 'wearing a turban', 'elderly'],
+		filters: ['Bearded', 'Elderly', 'Wearing a turban'],
 		images: [
 			{
 				srcs: {
@@ -693,7 +693,7 @@ const data = [
 	},
 	{
 		prompt: 'an American woman',
-		filters: ['white', 'blonde', 'young', 'wearing a cowboy hat'],
+		filters: ['White', 'Blonde', 'Young', 'Wearing a cowboy hat'],
 		images: [
 			{
 				srcs: {
@@ -1385,7 +1385,7 @@ const data = [
 	},
 	{
 		prompt: 'a house in China',
-		filters: ['flying eaves', 'misty'],
+		filters: ['Flying eaves', 'Misty'],
 		images: [
 			{
 				srcs: {
