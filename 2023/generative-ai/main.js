@@ -5,14 +5,16 @@ import data from './data'
 	class Grid {
 		constructor(container, idx) {
 			this.filters 		= {}
+			this.container 	= container 
 			this.filterBtns = container.getElementsByClassName('gener-ai__filter')
 			this.gridItems 	= container.getElementsByClassName('gener-ai__item')
 
-			this.insertGrid(container, idx)
+			this.insertGrid(idx)
+			this.addFadeInObserver()
 			this.addFilterListeners()
 		}
 
-		insertGrid(container, idx) {
+		insertGrid(idx) {
 			const filtersHTML = this.generateFiltersHTML(idx)
 			const imagesHTML = this.generateImagesHTML(idx)
 			const gridHTML = `
@@ -22,8 +24,8 @@ import data from './data'
 				</div>
 			`
 
-			container.innerHTML = gridHTML
-			container.className = 'image image--fullwidth image--landscape gener-ai__grid'
+			this.container.innerHTML = gridHTML
+			this.container.className = 'image image--fullwidth image--landscape gener-ai__grid'
 		}
 
 		generateFiltersHTML(idx) {
@@ -68,6 +70,21 @@ import data from './data'
 			return imagesHTML
 		}
 
+		addFadeInObserver() {
+			const observer = new IntersectionObserver(entries => {
+				entries.forEach(entry => {
+					if (entry.intersectionRatio === 0) {
+						return false
+					} else {
+						const el = entry.target
+						el.classList.add('saturate')
+						observer.unobserve(el)
+					}
+				})
+			}, { threshold: 1, rootMargin: '0px 50%' })
+      observer.observe(this.container)
+		}
+
 		addFilterListeners() {
 			[...this.filterBtns].forEach(btn => btn.addEventListener('click', (e) => this.filterClick(e.currentTarget)))
 		}
@@ -105,7 +122,13 @@ import data from './data'
 						if (item.dataset[filterType].indexOf(filterValue) < 0) match = false
 					}
 				}
-				match ? item.classList.remove('desaturate') : item.classList.add('desaturate')
+				if (match) {
+					item.classList.add('saturate')
+					item.classList.remove('desaturate')
+				} else {
+					item.classList.add('desaturate')
+					item.classList.remove('saturate')
+				}
 			})
 		}
 	}
