@@ -34,16 +34,15 @@
 
 		&:not(.button--subtle) {
 			color: var(--white, white);
+			border: $default-border;
 
 			&:hover {
 				background-color: var(--bright);
 				color: var(--white, white);
-				border: none;
 			}
 		}
 
 		@media (hover: none) {
-
 			&.button--subtle {
 				&:not(:disabled) {
 					background: var(--white);
@@ -97,18 +96,38 @@
 		display: grid;
     grid-template-columns: repeat(14, 1fr);
 		gap: 5px;
+		filter: saturate(0);
+		transition: filter 1.5s ease-out;
+
+		.saturate & {
+			filter: saturate(1);
+		}
 	}
 
 	&__item {
 		&-image {
 			.image__wrapper {
+				@include center-image(100%);
 				border: 1px solid var(--black, black);
+			}
+
+			img {
+				filter: saturate(1);
+				transition: filter 200ms ease-out;
+			}
+		}
+
+		&.saturate {
+			img {
+				filter: saturate(1) brightness(1.1);
+				transition: filter 200ms ease-in;
 			}
 		}
 
 		&.desaturate {
 			img {
-				filter: grayscale(1);
+				filter: saturate(0) brightness(.9);
+				transition: filter 200ms ease-in;
 			}
 		}
 	}
