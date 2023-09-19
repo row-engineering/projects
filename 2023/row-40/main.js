@@ -76,11 +76,11 @@ const RoW40 = {
 		if (hedEl) {
 			hedEl.innerHTML = `
 				<div>
-					<span><span>40</span></span>
-					<span><span>companies</span></span>
-					<span><span>that are</span></span>
-					<span><span>beating</span></span>
-					<span><span>the West</span></span>
+					<span>40</span>
+					<span>companies</span>
+					<span>that are</span>
+					<span>beating</span>
+					<span>the West</span>
 				</div>
 			`
 		}
