@@ -425,7 +425,7 @@ html {
 
 		&:last-child {
 			padding-bottom: 55px;
-			margin-bottom: 60px;
+			margin-bottom: 0;
 			border-bottom: 6px solid var(--black, black);
 		}
 
@@ -638,8 +638,21 @@ html {
 	/* FOOTER */
 
 	.post-footer {
+		.row-40__share {
+			margin-bottom: 30px;
+
+			a {
+				border: 1px solid $pumice;
+				border-radius: 50%;
+			}
+		}
+
 		&__corrections,
 		&__contributors {
+			padding-top: 40px;
+			margin-top: 0;
+			border-top: 2px solid $pumice;
+
 			strong {
 				font-family: $moderat;
 			}
@@ -658,13 +671,18 @@ html {
 		}
 
 		&__contributors {
-			padding-top: 40px;
-			margin-top: 0;
-			border-top: 2px solid $pumice;
-
 			p {
 				font-size: 1.6rem;
 				line-height: 1.5;
+			}
+		}
+
+		@media (min-width: $tablet) {
+			margin-top: 55px;
+
+			.row-40__share {
+				text-align: left;
+				margin-bottom: 35px;
 			}
 		}
 	}
@@ -846,18 +864,18 @@ html {
 			&-current {
 				font-size: 2rem;
 			}
-	
+
 			&-rounds li {
 				font-size: 1.4rem;
 				padding: 15px;
 			}
-	
+
 			&-open {
 				width: 27px;
 				height: 27px;
 			}
 		}
-	
+
 		@media (min-width: $desktop) {
 			&-header {
 				transition: top 1s $outexpo;
@@ -886,14 +904,14 @@ html {
 				}
 			}
 		}
-	
+
 		@media (min-width: $xlarge) {
 			&-menu ul {
 				grid-template-columns: repeat(4, 1fr);
 				grid-template-rows: repeat(10, 46px);
 			}
 		}
-	
+
 		@media (min-width: $maxwidth) {
 			&-header,
 			&-menu {

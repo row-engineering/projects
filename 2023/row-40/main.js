@@ -13,6 +13,7 @@ const RoW40 = {
 		this.addCustomHeader()
 		this.formatContent()
 		this.insertNavMarkup()
+		this.initShareTools()
 		this.initHeaderListeners()
 		this.initNavListeners()
 	},
@@ -26,13 +27,40 @@ const RoW40 = {
 		})
 	},
 
+	getShareTools() {
+		const link = location.href + '?utm-source=sharing'
+		const linkEncoded = encodeURIComponent(link)
+
+		let socialLinks = ''
+		social.forEach(platform => {
+			let link = platform.link
+			link = link.replace(/_LINK_/g, link)
+			link = link.replace(/_ENCODEDLINK_/g, linkEncoded)
+			link = link.replace(/_HEAD_/g, document.title)
+
+			socialLinks += `
+				<a href="${link}" title="Share on ${platform.medium}" data-platform="${platform.medium}" target="_blank" rel="noopener noreferrer" class="share-btns__btn share-icon share-icon--${platform.medium}">
+					<svg><use xlink:href="#${platform.medium}"></use></svg>
+				</a>
+			`
+		})
+		return socialLinks
+	},
+
+	initShareTools() {
+		if (window.Sharing) {
+			Sharing.customize()
+		} else {
+			window.addEventListener('sharingReady', () => Sharing.customize())
+		}
+	},
+
 	/**********
 	 * HEADER *
 	 **********/
 
 	addCustomHeader() {
 		this.insertHeaderMarkup()
-		this.initShareTools()
 		this.saveHeaderSelectors()
 		this.punchWhenReady()
 	},
@@ -103,34 +131,6 @@ const RoW40 = {
 		header.classList.add('ready')
 	},
 
-	getShareTools() {
-		const link = location.href + '?utm-source=sharing'
-		const linkEncoded = encodeURIComponent(link)
-
-		let socialLinks = ''
-		social.forEach(platform => {
-			let link = platform.link
-			link = link.replace(/_LINK_/g, link)
-			link = link.replace(/_ENCODEDLINK_/g, linkEncoded)
-			link = link.replace(/_HEAD_/g, document.title)
-
-			socialLinks += `
-				<a href="${link}" title="Share on ${platform.medium}" data-platform="${platform.medium}" target="_blank" rel="noopener noreferrer" class="share-btns__btn share-icon share-icon--${platform.medium}">
-					<svg><use xlink:href="#${platform.medium}"></use></svg>
-				</a>
-			`
-		})
-		return socialLinks
-	},
-
-	initShareTools() {
-		if (window.Sharing) {
-			Sharing.customize()
-		} else {
-			window.addEventListener('sharingReady', () => Sharing.customize())
-		}
-	},
-
 	saveHeaderSelectors() {
 		this.header 	 = document.querySelector('.post-header')
 		this.leftFist  = this.header.querySelector('.row-40__art-glove.left')
@@ -192,7 +192,7 @@ const RoW40 = {
 			this.header.classList.add('desktop-safari')
 			return
 		}
-		
+
 		this.addBoxInListener(boxIn)
 	},
 
@@ -434,8 +434,16 @@ const RoW40 = {
 	formatFooter() {
 		const notes = document.querySelector('.post-footer__corrections')
 		const contribs = document.querySelector('.post-footer__contributors')
+
 		notes.innerHTML = notes.innerHTML.replaceAll(':', '')
 		contribs.innerHTML = contribs.innerHTML.replaceAll(':', '')
+
+		const shareHTML = `
+			<div class="row-40__share">
+				${this.getShareTools()}
+			</div>
+		`
+		notes.insertAdjacentHTML('beforebegin', shareHTML)
 	},
 
 	/**************
