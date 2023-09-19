@@ -1,65 +1,120 @@
 @import '../../symlinked-styles/production/variables';
 @import '../../symlinked-styles/production/helpers';
+@import '../../code/lightbox/main';
+
+/***********
+ * PALETTE *
+ ***********/
+body,
+body.dark-mode:not(.shadow-ban) {
+	--body: #{$basalt};
+	--bright: var(--pastel);
+	--mast-accent: var(--pastel);
+	--mast-color: white;
+	color: white;
+}
 
 .gener-ai {
+	&__grid {
+		margin: 60px 20px;
+	}
+
+	/**********
+	 * PROMPT *
+	 **********/
+	&__prompt {
+		display: flex;
+    flex-direction: column-reverse;
+    color: var(--bright);
+    font-family: $monospace;
+		font-weight: normal;
+		margin-bottom: 20px;
+
+		span {
+			display: block;
+			color: #EEE;
+			font-size: 1.4rem;
+			padding-top: 10px;
+			margin-top: 10px;
+			border-top: 1px dashed #EEE;
+		}
+
+		@media (min-width: $tablet) {
+			position: relative;
+			display: block;
+			text-align: center;
+			max-width: calc(100% - 60px);
+			padding-bottom: 10px;
+			margin: 0 auto 30px;
+			border-bottom: 1px dashed #EEE;
+
+			span {
+				position: absolute;
+				left: -5px;
+				bottom: 10px;
+				padding: 0;
+				margin: 0;
+				border: none;
+			}
+		}
+	}
+
 	/***********
 	 * FILTERS *
 	 ***********/
 	&__filters {
-		margin-bottom: 20px;
-
-		&-group {
-			display: block;
-		}
-
-		&-terms {
-			width: 100vw;
-			margin: 0 -20px;
-			padding-left: 20px;
-    	white-space: nowrap;
-			overflow-x: scroll;
-		}
+		display: flex;
+    flex-wrap: wrap;
+		margin-top: 20px;
 	}
 
-	&__filter.button {
+	&__filter {
 		display: inline-block;
+		color: #EEE;
 		font-size: 1.2rem;
+		text-transform: none;
+		letter-spacing: normal;
 		white-space: nowrap;
     width: auto;
     margin: 0 10px 15px 0;
+		background-color: $ash;
+		border: 1px solid #EEE;
+		border-radius: 10px;
 
-		&.button--subtle {
-			background: var(--white, white);
+		&.button--selected {
+			color: var(--pastel);
+			background-color: $ash;
+			border-color: var(--pastel);
 		}
 
-		&:not(.button--subtle) {
-			color: var(--white, white);
+		/* override default button styling */
+		@media (hover: hover) {
+			&:focus:not(.button--selected) {
+				color: #EEE;
+				border-color: #EEE;
+				background-color: $ash;
+			}
 
-			&:hover {
-				background-color: var(--bright);
-				color: var(--white, white);
-				border: none;
+			&:hover:not(:disabled) {
+				color: var(--pastel);
+				border-color: var(--pastel);
+				background-color: $ash;
 			}
 		}
-
 		@media (hover: none) {
-
-			&.button--subtle {
-				&:not(:disabled) {
-					background: var(--white);
-					color: var(--bright);
-				}
-			}
-
-			&:not(.button--subtle) {
-				background-color: var(--bright);
-				color: var(--white, white);
+			&:not(.button--selected):hover:not(:disabled) {
+				color: #EEE;
+				border-color: #EEE;
+				background-color: $ash;
 			}
 		}
 	}
 
 	@media (min-width: $tablet) {
 		&__filters {
+			justify-content: center;
+    	margin-bottom: 40px;
+
 			&-group,
 			&-terms {
 				display: inline;
@@ -78,38 +133,69 @@
 		}
 	}
 
-	@media (min-width: $desktop) {
-		&__sort {
-			display: flex;
-			justify-content: space-between;
-		}
-
-		&__filters {
-			margin-right: 40px;
-			margin-bottom: 0;
-		}
-	}
-
 	/**********
 	 * IMAGES *
 	 **********/
 	&__items {
 		display: grid;
-    grid-template-columns: repeat(14, 1fr);
+    grid-template-columns: repeat(7, 1fr);
 		gap: 5px;
+		filter: saturate(0);
+		transition: filter 1s ease-out;
+
+		.saturate & {
+			filter: saturate(1);
+		}
 	}
 
 	&__item {
-		&-image {
+		&-image:not(.lightbox-img) {
 			.image__wrapper {
-				border: 1px solid var(--black, black);
+				@include center-image(100%);
+			}
+
+			img {
+				filter: saturate(1);
+				transition: filter 200ms ease-out;
+			}
+
+			&.saturate {
+				border: 1px solid var(--pastel);
+
+				img {
+					filter: saturate(1) brightness(1.1);
+					transition: filter 200ms ease-in;
+				}
+			}
+
+			&.desaturate {
+				img {
+					filter: saturate(0) brightness(.9);
+					transition: filter 200ms ease-in;
+				}
 			}
 		}
 
-		&.desaturate {
-			img {
-				filter: grayscale(1);
+		@media (hover: hover) {
+			position: relative;
+			transition: transform 200ms ease-out;
+			cursor: pointer;
+	
+			&:hover {
+				transform: scale(1.2);
+				z-index: 10;
 			}
+		}
+	}
+
+	@media (min-width: $fullwell) {
+		margin-left: 0;
+		margin-right: 0;
+	}
+
+	@media (min-width: $desktop) {
+		&__items {
+			grid-template-columns: repeat(14, 1fr);
 		}
 	}
 }

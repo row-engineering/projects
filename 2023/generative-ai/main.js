@@ -1,68 +1,73 @@
 import data from './data'
+import Lightbox from '../../code/lightbox/main'
 
 (function () {
 
-	const GenerativeAI = {
-		filters: {},
-		filterBtns: document.getElementsByClassName('gener-ai__filter'),
-		gridItems: document.getElementsByClassName('gener-ai__item'),
+	class Grid {
+		constructor(container, idx) {
+			this.filters 		= {}
+			this.container 	= container
+			this.filterBtns = container.getElementsByClassName('gener-ai__filter')
+			this.gridItems 	= container.getElementsByClassName('gener-ai__item')
 
-		init() {
-			this.insertGrids()
+			this.insertGrid(idx)
+			this.addFadeInObserver()
 			this.addFilterListeners()
-		},
 
-		insertGrids() {
-			const images = document.querySelectorAll('.image--fullwidth')
-			images.forEach((img, idx) => {
-				this.insertGrid(img, idx)
-			})
-		},
+			Lightbox.init('.gener-ai__grid')
+		}
 
-		insertGrid(container, idx) {
+		insertGrid(idx) {
 			const filtersHTML = this.generateFiltersHTML(idx)
 			const imagesHTML = this.generateImagesHTML(idx)
 			const gridHTML = `
 				<div class="gener-ai__content">
+					<h3 class="gener-ai__prompt">
+						<span>Prompt</span>
+						${data[idx].prompt}
+					</h3>
 					${filtersHTML}
 					${imagesHTML}
 				</div>
 			`
 
-			container.innerHTML = gridHTML
-			container.className = 'image image--fullwidth image--landscape gener-ai__grid'
-		},
+			this.container.innerHTML = gridHTML
+			this.container.className = 'image image--fullwidth image--landscape gener-ai__grid'
+		}
 
 		generateFiltersHTML(idx) {
 			let filtersHTML = ''
 
 			data[idx].filters.forEach(term => {
+				const termVal = term.toLowerCase()
 				filtersHTML += `
 					<div class="gener-ai__filters-terms">
-						<button type="button" class="gener-ai__filter button button--subtle" data-key="stereotype" data-val="${term}">${term}</button>
+						<button type="button" class="gener-ai__filter button" data-key="stereotype" data-val="${termVal}">${term}</button>
 					</div>
 				`
 			})
 
 			return `
-				<div class="gener-ai__sort">
-					<div class="gener-ai__filters">
-						${filtersHTML}
-					</div>
+				<div class="gener-ai__filters">
+					${filtersHTML}
 				</div>
 			`
-		},
+		}
 
 		generateImagesHTML(idx) {
 			let imagesHTML = '<div class="gener-ai__items">'
 
 			data[idx].images.forEach(image => {
+				const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
 				imagesHTML += `
-					<div class="gener-ai__item" data-stereotype="${image.stereotypes}">
+					<div class="gener-ai__item" data-stereotype="${image.stereotypes.join(',')}">
 						<figure class="gener-ai__item-image image">
 							<div class="image__container">
 								<div class="image__wrapper">
-									<img src=${image.src}">
+									<img 
+										src="${base}/wp-content/projects/2023/generative-ai/assets/${image.srcs.thumb}"
+										data-lightbox-src="${base}/wp-content/projects/2023/generative-ai/assets/${image.srcs.full}"
+									/>
 								</div>
 							</div>
 						</figure>
@@ -72,11 +77,26 @@ import data from './data'
 			imagesHTML += '</div>'
 
 			return imagesHTML
-		},
+		}
+
+		addFadeInObserver() {
+			const observer = new IntersectionObserver(entries => {
+				entries.forEach(entry => {
+					if (entry.intersectionRatio === 0) {
+						return false
+					} else {
+						const el = entry.target
+						el.classList.add('saturate')
+						observer.unobserve(el)
+					}
+				})
+			}, { threshold: .5, rootMargin: '0px 50%' })
+      observer.observe(this.container)
+		}
 
 		addFilterListeners() {
 			[...this.filterBtns].forEach(btn => btn.addEventListener('click', (e) => this.filterClick(e.currentTarget)))
-		},
+		}
 
 		filterClick(btn) {
 			const cat = btn.dataset.key
@@ -86,32 +106,63 @@ import data from './data'
 			filterSelected ? this.deselectFilter(cat, btn) : this.selectFilter(cat, val)
 
 			this.filterItems()
-		},
+		}
 
 		selectFilter(cat, val) {
 			this.filters[cat] = val
 			;[...this.filterBtns].forEach(btn => {
 				if (btn.dataset.key === cat) {
-					btn.dataset.val === val ? btn.classList.remove('button--subtle') : btn.classList.add('button--subtle')
+					btn.dataset.val === val ? btn.classList.add('button--selected') : btn.classList.remove('button--selected')
 				}
 			})
-		},
+		}
 
 		deselectFilter(cat, btn) {
 			this.filters[cat] = ''
-			btn.classList.add('button--subtle')
-		},
+			btn.classList.remove('button--selected')
+		}
 
 		filterItems() {
 			[...this.gridItems].forEach(item => {
 				let match = true
+				let filterSelected = false
 				for (let filterType in this.filters) {
-					let filterValue = this.filters[filterType].toLowerCase().replaceAll(' ', '-')
+					let filterValue = this.filters[filterType]
 					if (filterValue !== '') {
+						filterSelected = true
 						if (item.dataset[filterType].indexOf(filterValue) < 0) match = false
 					}
 				}
-				match ? item.classList.remove('desaturate') : item.classList.add('desaturate')
+
+				const img = item.querySelector('.image')
+				if (match) {
+					if (filterSelected) {
+						img.classList.add('saturate')
+						img.classList.remove('desaturate')
+					} else {
+						img.classList.remove('saturate')
+						img.classList.remove('desaturate')
+					}
+				} else {
+					img.classList.remove('saturate')
+					img.classList.add('desaturate')
+				}
+			})
+		}
+	}
+
+	const GenerativeAI = {
+		init() {
+			document.body.classList.add('gener-ai')
+			document.body.classList.add('dark-mode')
+
+			this.insertGrids()
+		},
+
+		insertGrids() {
+			const images = document.querySelectorAll('.image--fullwidth')
+			images.forEach((img, idx) => {
+				new Grid(img, idx)
 			})
 		}
 	}

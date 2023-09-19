@@ -1,5 +1,6 @@
 /* stylelint-disable declaration-no-important */
-@import '../lightbox/main';
+@import '../../code/lightbox/main';
+
 
 @mixin fade($num: 1, $fade: 1, $visible: 2) {
 	$keyframe_base: 100 / (($fade + $visible) * $num);
