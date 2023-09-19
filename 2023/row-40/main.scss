@@ -707,17 +707,13 @@ html {
 			}
 		}
 
-		&-current {
-			font-size: 1.6rem;
+		&-current,
+		&-rounds li {
+			font-size: 1.2rem;
 		}
 
 		&-label {
 			display: none;
-		}
-
-		&-lineup,
-		&-rounds li {
-			font-size: 1.4rem;
 		}
 
 		&-lineup {
@@ -733,7 +729,7 @@ html {
 			li {
 				position: relative;
 				display: inline-block;
-    		padding: 15px;
+    		padding: 10px;
 				margin: 0 2px;
 
 				&.selected {
@@ -766,8 +762,8 @@ html {
 		}
 
 		&-open {
-			width: 30px;
-			height: 30px;
+			width: 20px;
+			height: 20px;
 			cursor: pointer;
 		}
 
@@ -845,30 +841,24 @@ html {
 		&-social {
 			display: none;
 		}
-	}
 
-	&.row-40--nav-open {
-		overflow: hidden;
-
-		.nav__background {
-			opacity: .4;
-			pointer-events: all;
-		}
-
-		.row-40__nav-menu {
-			pointer-events: all;
-			transform: scaleX(1) scaleY(1);
-			transition: transform 300ms $outexpo;
-
-			ul {
-				opacity: 1;
-				transition: opacity 300ms ease-in 250ms;
+		@media (min-width: $tablet) {
+			&-current {
+				font-size: 2rem;
+			}
+	
+			&-rounds li {
+				font-size: 1.4rem;
+				padding: 15px;
+			}
+	
+			&-open {
+				width: 27px;
+				height: 27px;
 			}
 		}
-	}
-
-	@media (min-width: $desktop) {
-		&__nav {
+	
+		@media (min-width: $desktop) {
 			&-header {
 				transition: top 1s $outexpo;
 			}
@@ -896,24 +886,50 @@ html {
 				}
 			}
 		}
-	}
-
-	@media (min-width: $xlarge) {
-		&__nav-menu ul {
-			grid-template-columns: repeat(4, 1fr);
-			grid-template-rows: repeat(10, 46px);
+	
+		@media (min-width: $xlarge) {
+			&-menu ul {
+				grid-template-columns: repeat(4, 1fr);
+				grid-template-rows: repeat(10, 46px);
+			}
 		}
-	}
-
-	@media (min-width: $maxwidth) {
-		&__nav {
+	
+		@media (min-width: $maxwidth) {
 			&-header,
 			&-menu {
 				left: 0;
 			}
 		}
 	}
+
+	&.row-40--nav-open {
+		overflow: hidden;
+
+		.nav__background {
+			opacity: .4;
+			pointer-events: all;
+		}
+
+		.row-40__nav-menu {
+			pointer-events: all;
+			transform: scaleX(1) scaleY(1);
+			transition: transform 300ms $outexpo;
+
+			ul {
+				opacity: 1;
+				transition: opacity 300ms ease-in 250ms;
+			}
+		}
+	}
 }
+
+// @keyframes stamp-in {
+// 	0% { transform: scale(-100px, 0, 0); }
+// 	60% { transform: scale(-50%, 0, 0); }
+// 	70% { transform: scale(5px, 0, 0); }
+// 	90% { transform: scale(0, 0, 0); }
+// 	100% { transform: scale(-15px, 0, 0); }
+// }
 
 @keyframes punch-left {
 	0% { transform: translate3d(-100px, 0, 0); }
