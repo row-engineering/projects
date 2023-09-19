@@ -1,4 +1,5 @@
 import data from './data'
+import Lightbox from '../../code/lightbox/main'
 
 (function () {
 
@@ -12,6 +13,8 @@ import data from './data'
 			this.insertGrid(idx)
 			this.addFadeInObserver()
 			this.addFilterListeners()
+
+			Lightbox.init('.gener-ai__grid')
 		}
 
 		insertGrid(idx) {
@@ -61,7 +64,10 @@ import data from './data'
 						<figure class="gener-ai__item-image image">
 							<div class="image__container">
 								<div class="image__wrapper">
-									<img src="${base}/wp-content/projects/2023/generative-ai/assets/${image.srcs.thumb}">
+									<img 
+										src="${base}/wp-content/projects/2023/generative-ai/assets/${image.srcs.thumb}"
+										data-lightbox-src="${base}/wp-content/projects/2023/generative-ai/assets/${image.srcs.full}"
+									/>
 								</div>
 							</div>
 						</figure>
@@ -127,17 +133,19 @@ import data from './data'
 						if (item.dataset[filterType].indexOf(filterValue) < 0) match = false
 					}
 				}
+
+				const img = item.querySelector('.image')
 				if (match) {
 					if (filterSelected) {
-						item.classList.add('saturate')
-						item.classList.remove('desaturate')
+						img.classList.add('saturate')
+						img.classList.remove('desaturate')
 					} else {
-						item.classList.remove('saturate')
-						item.classList.remove('desaturate')
+						img.classList.remove('saturate')
+						img.classList.remove('desaturate')
 					}
 				} else {
-					item.classList.remove('saturate')
-					item.classList.add('desaturate')
+					img.classList.remove('saturate')
+					img.classList.add('desaturate')
 				}
 			})
 		}
