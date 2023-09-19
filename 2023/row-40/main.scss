@@ -573,16 +573,14 @@ html {
 						content: none;
 					}
 
-					span {
-						&:first-child {
-							font-family: $moderat;
-							font-size: 1.8rem;
-						}
+					> strong {
+						font-family: $moderat;
+						font-size: 1.8rem;
+					}
 
-						&:last-child {
-							font-family: $monospace;
-							font-size: 1.6rem;
-						}
+					> span {
+						font-family: $monospace;
+						font-size: 1.6rem;
 					}
 				}
 			}
