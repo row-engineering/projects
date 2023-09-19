@@ -216,6 +216,10 @@ html {
 			padding-bottom: initial;
 		}
 
+		.image {
+			pointer-events: none;			
+		}
+
 		h2,
 		h3,
 		h4,
@@ -573,6 +577,11 @@ html {
 				h2 {
 					padding-top: 95px;
 				}
+			}
+
+			.image {
+				pointer-events: all;
+				cursor: pointer;
 			}
 
 			h2 {
