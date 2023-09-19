@@ -39,7 +39,7 @@ const posts = [
 			postInfo: 'July 4, 2022 on Douban'
 		},
 		post: "<p>一旦触碰到他利益，就开始指责女生“女权”。笑死😆，反正我坚信一个女人最大的自律就是不乱生孩子</p>",
-		translation: "<p>Once something gets in the way of their interests, men start calling women “feminists.” LMAO😆In any case, it is my strong belief that it is most important for a woman not to have children if she is unprepared.</p>"
+		translation: "<p>Once something gets in the way of their interests, men start calling women “feminists.” LMAO 😆 In any case, it is my strong belief that it is most important for a woman not to have children if she is unprepared.</p>"
 	}
 ]
 
