@@ -63,9 +63,10 @@ body.dark-mode:not(.shadow-ban) {
 	 * FILTERS *
 	 ***********/
 	&__filters {
-		display: flex;
-    flex-wrap: wrap;
-		margin-top: 20px;
+		position: sticky;
+		top: 0;
+		padding-top: 20px;
+		z-index: 11;
 	}
 
 	&__filter {
@@ -102,6 +103,10 @@ body.dark-mode:not(.shadow-ban) {
 			}
 		}
 		@media (hover: none) {
+			&:hover:not(:disabled) {
+				background-color: $ash;
+			}
+
 			&:not(.button--selected):hover:not(:disabled) {
 				color: #EEE;
 				border-color: #EEE;
@@ -112,20 +117,9 @@ body.dark-mode:not(.shadow-ban) {
 
 	@media (min-width: $tablet) {
 		&__filters {
-			justify-content: center;
+			position: static;
+			text-align: center;
     	margin-bottom: 40px;
-
-			&-group,
-			&-terms {
-				display: inline;
-			}
-
-			&-terms {
-				width: auto;
-				margin: 0;
-				padding: 0;
-				white-space: initial;
-			}
 		}
 
 		&__filter.button {
@@ -180,7 +174,7 @@ body.dark-mode:not(.shadow-ban) {
 			position: relative;
 			transition: transform 200ms ease-out;
 			cursor: pointer;
-	
+
 			&:hover {
 				transform: scale(1.2);
 				z-index: 10;

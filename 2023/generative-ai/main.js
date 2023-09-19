@@ -41,9 +41,7 @@ import Lightbox from '../../code/lightbox/main'
 			data[idx].filters.forEach(term => {
 				const termVal = term.toLowerCase()
 				filtersHTML += `
-					<div class="gener-ai__filters-terms">
-						<button type="button" class="gener-ai__filter button" data-key="stereotype" data-val="${termVal}">${term}</button>
-					</div>
+					<button type="button" class="gener-ai__filter button" data-key="stereotype" data-val="${termVal}">${term}</button>
 				`
 			})
 
