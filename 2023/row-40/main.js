@@ -407,7 +407,7 @@ const RoW40 = {
 				if (key && value) {
 					const factHTML = `
 						<li class="row-40__company-factbox__fact">
-							<span>${key.innerHTML}</span>
+							<strong>${key.innerHTML}</strong>
 							<span>${value.innerHTML}</span>
 						</li>
 					`
