@@ -1,5 +1,6 @@
 @import '../../symlinked-styles/production/variables';
 @import '../../symlinked-styles/production/helpers';
+@import '../../code/lightbox/main';
 
 /***********
  * PALETTE *
@@ -148,7 +149,7 @@ body.dark-mode:not(.shadow-ban) {
 	}
 
 	&__item {
-		&-image {
+		&-image:not(.lightbox-img) {
 			.image__wrapper {
 				@include center-image(100%);
 			}
@@ -157,21 +158,32 @@ body.dark-mode:not(.shadow-ban) {
 				filter: saturate(1);
 				transition: filter 200ms ease-out;
 			}
-		}
 
-		&.saturate {
-			border: 1px solid var(--pastel);
+			&.saturate {
+				border: 1px solid var(--pastel);
 
-			img {
-				filter: saturate(1) brightness(1.1);
-				transition: filter 200ms ease-in;
+				img {
+					filter: saturate(1) brightness(1.1);
+					transition: filter 200ms ease-in;
+				}
+			}
+
+			&.desaturate {
+				img {
+					filter: saturate(0) brightness(.9);
+					transition: filter 200ms ease-in;
+				}
 			}
 		}
 
-		&.desaturate {
-			img {
-				filter: saturate(0) brightness(.9);
-				transition: filter 200ms ease-in;
+		@media (hover: hover) {
+			position: relative;
+			transition: transform 200ms ease-out;
+			cursor: pointer;
+	
+			&:hover {
+				transform: scale(1.2);
+				z-index: 10;
 			}
 		}
 	}

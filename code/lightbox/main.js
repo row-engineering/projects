@@ -1,11 +1,12 @@
 const Lightbox = {
-	init() {
+	init(containerClass) {
 		if (document.readyState === 'interactive' || document.readyState === 'complete') {
 			if (typeof this.isDOMReady !== 'undefined') {
 				clearInterval(this.isDOMReady)
 			}
 
 			document.body.classList.add('simple-lightbox')
+			this.containerClass = containerClass ? containerClass : ''
 
 			this.createLightboxContainer()
 			this.saveSelectors()
@@ -16,12 +17,6 @@ const Lightbox = {
 				this.isDOMReady = setInterval(() => Lightbox.init(), 100)
 			}
 		}
-	},
-
-	saveSelectors() {
-		this.lightbox = document.querySelector('.lightbox')
-		this.lightboxContainer = document.querySelector('.lightbox__container')
-		this.closeBtn = document.querySelector('.lightbox__button--close')
 	},
 
 	createLightboxContainer() {
@@ -35,23 +30,19 @@ const Lightbox = {
 		main.insertAdjacentHTML('beforeend', lightboxHTML)
 	},
 
+	saveSelectors() {
+		this.lightbox = document.querySelector('.lightbox')
+		this.lightboxContainer = document.querySelector('.lightbox__container')
+		this.closeBtn = document.querySelector('.lightbox__button--close')
+	},
+
 	addExpandListeners() {
-		const images = document.querySelectorAll('.image .image__container')
+		const images = document.querySelectorAll(`${this.containerClass} .image .image__container`)
 		if (images) {
 			images.forEach(image => {
 				image.addEventListener('click', (e) => this.openLightbox(e))
 			})
 		}
-	},
-
-	addCloseListeners() {
-		this.closeBtn.addEventListener('click', () => this.close())
-
-		window.addEventListener('keyup', e => {
-			if (e.key === 'Escape') {
-				this.close()
-			}
-		})
 	},
 
 	openLightbox(e) {
@@ -68,7 +59,30 @@ const Lightbox = {
 
 	fillLightbox(e) {
 		const image = e.currentTarget.parentElement
-		this.lightboxContainer.insertAdjacentHTML('beforeend', image.outerHTML)
+		const clone = image.cloneNode(true)
+		const img = clone.querySelector('img')
+
+		clone.classList.add('lightbox-img')
+		if (img && (img.dataset.lightboxSrc || img.dataset.lightboxSrcset)) {
+			if (img.dataset.lightboxSrc) {
+				img.src = img.dataset.lightboxSrc
+			}
+			if (img.dataset.lightboxSrcset) {
+				img.srcset = img.dataset.lightboxSrcset
+			}
+		}
+
+		this.lightboxContainer.insertAdjacentElement('beforeend', clone)
+	},
+
+	addCloseListeners() {
+		this.closeBtn.addEventListener('click', () => this.close())
+
+		window.addEventListener('keyup', e => {
+			if (e.key === 'Escape') {
+				this.close()
+			}
+		})
 	},
 
 	close() {
