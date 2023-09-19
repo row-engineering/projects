@@ -231,6 +231,32 @@
     }
   }
 
+  &.monocle {
+    .emoji__swell {
+      &::before {
+        content: "🧐";
+        font-size: 7rem;
+      }
+    }
+  }
+
+  &.melt {
+    .emoji__swell {
+      &::before {
+        content: "🫠";
+        font-size: 7rem;
+      }
+    }
+  }
+
+  &.cat {
+    .emoji__swell {
+      &::before {
+        content: "🙀";
+        font-size: 7rem;
+      }
+    }
+  }
 }
 
 @keyframes moveclouds {

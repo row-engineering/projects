@@ -1,27 +1,29 @@
 @import '../../symlinked-styles/production/variables';
 @import 'emoji';
 
-.page--static {
+main {
+  min-height: auto;
+}
 
-  &:not(.generic-result) {
-    h1 {
-      font-size: 2.2rem;
-    }
-  }
+.page--static {
 
   .post-thumbnail {
     display: none;
   }
 
-  figcaption {
-    max-width: $content-width--full;
-    margin-top: 10px;
-    margin-right: auto;
-    margin-left: auto;
+  .page-heading {
+    text-align: center;
 
-    @media (min-width: $fullwell) {
-      margin-top: 1em;
-      max-width: $content-width;
+    &__title {
+      display: inline-block;
+      width: fit-content;
+      padding: 0.6em 1em 0.4em;
+      font-size: 1.2rem;
+      font-family: $monospace;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--white, white);
+      background: var(--bright);
     }
   }
 
@@ -32,13 +34,19 @@
 
     .quiz-result {
       text-align: center;
-      margin: 40px auto 50px;
+      margin: 20px auto 30px;
 
       &.blank {
-        background-color: var(--accent);
-        padding: 27px 30px 7px;
-        border: 1px dashed var(--bright);
-        text-align: left;
+        max-width: 420px;
+        border-bottom: 1px dashed $ash;
+
+        p {
+          text-align: left;
+          font-family: $moderat;
+          font-size: 1.6rem;
+          font-weight: normal;
+          color: $ash;
+        }
       }
 
       h2 {
@@ -55,29 +63,82 @@
 
     p {
       text-align: center;
+      font-weight: normal;
+    }
+
+    figure.image {
+      display: none;
+    }
+
+    .newsletter_quiz_article {
+      max-width: 420px;
+      padding: 30px;
+      background-color: var(--accent);
+
+      .quiz {
+        &__rubric {
+          font-family: $monospace;
+          font-size: 1rem;
+          line-height: 1;
+          letter-spacing: 1px;
+          text-transform: uppercase;
+          margin-bottom: 8px;
+          color: var(--bright);
+        }
+
+        &__headline {
+          font-size: 1.8rem;
+          line-height: 1.1;
+          font-weight: bold;
+          margin-bottom: 10px;
+        }
+
+        &__image {
+          display: block;
+          opacity: 0;
+        }
+
+        &__author {
+          line-height: 1;
+          font-size: 1rem;
+          
+          span {
+            text-transform: uppercase;
+          }
+        }
+      }
+
+      .figcaption {
+        font-size: .8rem;
+        text-align: right;
+      }
     }
 
   }
 
   @media (min-width: $tablet) {
     &:not(.generic-result) {
-      h1 {
-        font-size: 3.2rem;
-      }
-
       .quiz-result {
         max-width: 800px;
       }
     }
 
-    .page-content .quiz-result {
-      h2 {
-        font-size: 4.2rem;
+    .page-content {
+      .newsletter_quiz_article {
+        .quiz__headline {
+          font-size: 2.2rem;
+        }
+      }
 
-        br {
-          display: inline;
-          content: ' ';
-          padding: 0 3px;
+      .quiz-result {
+        h2 {
+          font-size: 4.2rem;
+  
+          br {
+            display: inline;
+            content: ' ';
+            padding: 0 3px;
+          }
         }
       }
     }
