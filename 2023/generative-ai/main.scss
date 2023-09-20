@@ -8,8 +8,8 @@
 body,
 body.dark-mode:not(.shadow-ban) {
 	--body: #{$basalt};
-	--bright: var(--pastel);
-	--mast-accent: var(--pastel);
+	--bright: var(--dma);
+	--mast-accent: var(--dma);
 	--mast-color: white;
 	color: white;
 }
@@ -71,54 +71,56 @@ body.dark-mode:not(.shadow-ban) {
 
 	&__filter {
 		display: inline-block;
-		color: #EEE;
+		color: white;
 		font-size: 1.2rem;
 		text-transform: none;
 		letter-spacing: normal;
 		white-space: nowrap;
     width: auto;
     margin: 0 10px 15px 0;
-		background-color: $ash;
-		border: 1px solid #EEE;
+		background-color: var(--body);
+		border: 1px solid white;
 		border-radius: 10px;
 
 		&.button--selected {
-			color: var(--pastel);
-			background-color: $ash;
-			border-color: var(--pastel);
+			color: black;
+			background-color: var(--dma);
+			border-color: var(--dma);
 		}
 
 		/* override default button styling */
 		@media (hover: hover) {
 			&:focus:not(.button--selected) {
-				color: #EEE;
-				border-color: #EEE;
-				background-color: $ash;
+				color: white;
+				border-color: white;
 			}
 
 			&:hover:not(:disabled) {
-				color: var(--pastel);
-				border-color: var(--pastel);
-				background-color: $ash;
+				color: black;
+				border-color: white;
+				background-color: white;
 			}
 		}
 		@media (hover: none) {
 			&:hover:not(:disabled) {
-				background-color: $ash;
+				color: black;
+				background-color: white;
+				border-color: white;
 			}
 
-			&:not(.button--selected):hover:not(:disabled) {
-				color: #EEE;
-				border-color: #EEE;
-				background-color: $ash;
+			&.button--selected:hover:not(:disabled) {
+				color: black;
+				background-color: var(--dma);
+				border-color: var(--dma);
 			}
 		}
 	}
 
 	@media (min-width: $tablet) {
 		&__filters {
-			position: static;
+			// position: static;
 			text-align: center;
+			top: calc(var(--masthead-height) + 20px);
     	margin-bottom: 40px;
 		}
 
@@ -133,7 +135,7 @@ body.dark-mode:not(.shadow-ban) {
 	&__items {
 		display: grid;
     grid-template-columns: repeat(7, 1fr);
-		gap: 5px;
+		gap: 7px;
 		filter: saturate(0);
 		transition: filter 1s ease-out;
 
@@ -154,7 +156,7 @@ body.dark-mode:not(.shadow-ban) {
 			}
 
 			&.saturate {
-				border: 1px solid var(--pastel);
+				border: 1px solid var(--dma);
 
 				img {
 					filter: saturate(1) brightness(1.1);
@@ -176,7 +178,7 @@ body.dark-mode:not(.shadow-ban) {
 			cursor: pointer;
 
 			&:hover {
-				transform: scale(1.2);
+				transform: scale(1.5);
 				z-index: 10;
 			}
 		}
@@ -190,6 +192,7 @@ body.dark-mode:not(.shadow-ban) {
 	@media (min-width: $desktop) {
 		&__items {
 			grid-template-columns: repeat(14, 1fr);
+			gap: 10px;
 		}
 	}
 }
