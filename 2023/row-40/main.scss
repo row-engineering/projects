@@ -279,10 +279,6 @@ html {
 		font-size: 1.2rem;
 	}
 
-	&__share {
-		text-align: center;
-	}
-
 	&__intro {
 		margin-bottom: 100px;
 
@@ -447,20 +443,6 @@ html {
     border: 2px solid var(--black, black);
 		box-shadow: 10px 10px 0px 0px var(--company-bright);
 
-		p {
-			strong {
-				background-color: var(--company-highlight);
-			}
-
-			a {
-				border-color: var(--company-bright);
-				
-				&:hover {
-					color: var(--company-bright);
-				}
-			}
-		}
-
 		.dark-mode & {
 			box-shadow: 10px 10px 0px 0px var(--company-highlight);
 
@@ -513,7 +495,22 @@ html {
 
 			h5 {
 				font-family: $monospace;
+				font-size: 1.2rem;
 				font-weight: normal;
+			}
+		}
+
+		p {
+			strong {
+				background-color: var(--company-highlight);
+			}
+
+			a {
+				border-color: var(--company-bright);
+				
+				&:hover {
+					color: var(--company-bright);
+				}
 			}
 		}
 
@@ -525,10 +522,11 @@ html {
 			img {
 				float: right;
     		width: 120px;
+				margin: 0 0 20px 20px;
 			}
 
 			p {
-				font-family: $monospace;
+				font-family: $moderat;
 				font-size: 1.6rem;
 
 				a:not(:hover) {
@@ -569,6 +567,18 @@ html {
 			font-size: 1.8rem;
 			padding: 5px;
     	border-radius: 5px;
+		}
+	}
+
+	@media (max-width: 375px) {
+		&__company-header {
+			h3 {
+				font-size: 2rem;
+			}
+			
+			h5 {
+				font-size: 1rem;
+			}
 		}
 	}
 
@@ -647,6 +657,10 @@ html {
 			a {
 				border: 1px solid $pumice;
 				border-radius: 50%;
+
+				&:first-child {
+					margin-left: 0;
+				}
 			}
 		}
 
@@ -684,7 +698,6 @@ html {
 			margin-top: 55px;
 
 			.row-40__share {
-				text-align: left;
 				margin-bottom: 35px;
 			}
 		}
