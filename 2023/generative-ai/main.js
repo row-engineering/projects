@@ -62,7 +62,7 @@ import Lightbox from '../../code/lightbox/main'
 						<figure class="gener-ai__item-image image">
 							<div class="image__container">
 								<div class="image__wrapper">
-									<img 
+									<img
 										src="${base}/wp-content/projects/2023/generative-ai/assets/${image.srcs.thumb}"
 										data-lightbox-src="${base}/wp-content/projects/2023/generative-ai/assets/${image.srcs.full}"
 									/>
@@ -80,16 +80,19 @@ import Lightbox from '../../code/lightbox/main'
 		addFadeInObserver() {
 			const observer = new IntersectionObserver(entries => {
 				entries.forEach(entry => {
-					if (entry.intersectionRatio === 0) {
-						return false
+					const grid = entry.target
+
+					if (entry.isIntersecting) {
+						grid.classList.add('saturate')
 					} else {
-						const el = entry.target
-						el.classList.add('saturate')
-						observer.unobserve(el)
+						if ( !grid.querySelector('.button--selected') ) {
+							grid.classList.remove('saturate')
+						}
 					}
-				})
-			}, { threshold: .5, rootMargin: '0px 50%' })
-      observer.observe(this.container)
+        })
+			}, { threshold: 0, rootMargin: '-35% 0px -50% 0px' })
+
+			observer.observe(this.container)
 		}
 
 		addFilterListeners() {
