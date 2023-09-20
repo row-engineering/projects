@@ -8,18 +8,16 @@
 
     setNewsletterImage() {
       let articleFeature = document.querySelector('.quiz__image')
-      let quizImage = articleFeature.querySelector('img')
-      let quizImageFigcaption = articleFeature.querySelector('.figcaption__credit')
-      let newsletterReplacementImage = document.querySelector('figure.image:not(.quiz__image) img')
-      let newsletterReplacementImageFigcaption = document.querySelector('figure.image:not(.quiz__image) .figcaption__credit')
-      
-      if ( newsletterReplacementImage ) {
-        quizImage.parentNode.insertBefore(newsletterReplacementImage, quizImage);
-        quizImage.remove();
-        quizImageFigcaption.textContent = newsletterReplacementImageFigcaption.textContent;
-        newsletterReplacementImageFigcaption.remove();
+      let newsletterReplacementImage = document.querySelector('figure.image:not(.quiz__image)')
+
+      if (newsletterReplacementImage) {
+        articleFeature.parentNode.insertBefore(newsletterReplacementImage, articleFeature);
+        articleFeature.remove();
+        newsletterReplacementImage.classList.add('quiz__image')
+        newsletterReplacementImage.style.opacity = '1'
+      } else {
+        articleFeature.style.opacity = '1'
       }
-      articleFeature.style.opacity = '1'
     },
 
     getUrlVars() {
