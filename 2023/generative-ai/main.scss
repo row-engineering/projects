@@ -142,6 +142,11 @@ body.dark-mode:not(.shadow-ban) {
 		.saturate & {
 			filter: saturate(1);
 		}
+
+		@media (min-width: $desktop) {
+			grid-template-columns: repeat(14, 1fr);
+			gap: 10px;
+		}
 	}
 
 	&__item {
@@ -184,15 +189,7 @@ body.dark-mode:not(.shadow-ban) {
 		}
 	}
 
-	@media (min-width: $fullwell) {
-		margin-left: 0;
-		margin-right: 0;
-	}
-
-	@media (min-width: $desktop) {
-		&__items {
-			grid-template-columns: repeat(14, 1fr);
-			gap: 10px;
-		}
+	.lightbox__button--close {
+		border: none;
 	}
 }
