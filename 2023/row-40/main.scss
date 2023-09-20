@@ -570,7 +570,7 @@ html {
 		}
 	}
 
-	@media (max-width: 375px) {
+	@media (max-width: 349px) {
 		&__company-header {
 			h3 {
 				font-size: 2rem;
@@ -590,6 +590,7 @@ html {
 			img {
 				float: none;
 				align-self: center;
+				margin: 0;
     		transform: scaleX(-1);
 			}
 		}
