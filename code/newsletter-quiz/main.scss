@@ -2,7 +2,7 @@
 @import 'emoji';
 
 main {
-  min-height: auto;
+  min-height: calc(100vh - 200px);
 }
 
 .page--static {
@@ -68,6 +68,10 @@ main {
 
     figure.image {
       display: none;
+
+      .figcaption__caption {
+        display: none;
+      }
     }
 
     .newsletter_quiz_article {
