@@ -88,8 +88,11 @@ main {
           letter-spacing: 1px;
           text-transform: uppercase;
           margin-bottom: 8px;
-          color: var(--bright);
-          border-bottom: none;
+          
+          a {
+            border-bottom: none;
+            color: var(--bright);
+          }
         }
 
         &__headline {
