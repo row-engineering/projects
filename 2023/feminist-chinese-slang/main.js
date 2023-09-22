@@ -5,8 +5,7 @@ import posts from './data'
 		init() {
 			this.posts = []
 
-			this.insertHeaderImgs()
-			this.addHeaderObserver()
+			this.initHeader()
 			this.findPosts()
 			this.insertPosts()
 			this.setHeights()
@@ -19,15 +18,26 @@ import posts from './data'
 			}
 		},
 
+		initHeader() {
+			this.breakpoint = this.getBreakpoint()
+			this.layers = document.getElementsByClassName('scale-header__layer')
+
+			this.insertHeaderImgs()
+			this.addHeaderObserver()
+
+			window.addEventListener('debouncedresize', () => this.updateHeaderSrcs())
+		},
+
 		insertHeaderImgs() {
 			this.header = document.querySelector('.post-header__image .image__wrapper')
 			if (this.header) {
-				const layerNames = ['FeministHeaderBackground.jpg', 'FeministHeaderMain.png']
+				const layerNames = ['FeministHeaderBackground', 'FeministHeaderMain']
 				for (let i = 1; i <= 2; i++) {
 					const img = document.createElement('div')
 					const path = '/wp-content/projects/2023/feminist-chinese-slang/assets'
 					const file = layerNames[i - 1]
-					img.style.backgroundImage = `url(${path}/${file})`
+					const ext = i === 1 ? 'jpg' : 'png'
+					img.style.backgroundImage = `url(${path}/${file}-${this.breakpoint}.${ext})`
 					img.className = 'scale-header__layer'
 					this.header.insertAdjacentElement('beforeend', img)
 				}
@@ -57,10 +67,24 @@ import posts from './data'
 				const bottom = rect.bottom
 				const height = rect.height
 				const pctDown = Math.min(Math.max((height - bottom)/bottom, 0), 1)
-				const transformScale = pctDown / 5
+				const transformScale = pctDown / 10
 
 				this.header.style = `--transformScale: ${transformScale}`
 			}
+		},
+
+		updateHeaderSrcs() {
+			const breakpoint = this.getBreakpoint()
+      if (breakpoint !== this.breakpoint) {
+        Array.from(this.layers).forEach(l => {
+          l.style.backgroundImage = l.style.backgroundImage.replace(`-${this.breakpoint}.`, `-${breakpoint}.`)
+        })
+        this.breakpoint = breakpoint
+      }
+		},
+
+		getBreakpoint() {
+			return r.isMobile() && innerHeight > innerWidth ? 'mobile' : 'desktop'
 		},
 
 		findPosts() {
