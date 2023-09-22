@@ -95,6 +95,7 @@ main {
           letter-spacing: 1px;
           text-transform: uppercase;
           margin-bottom: 8px;
+          padding-top: 2.5px;
           color: var(--bright);
 
           a {
@@ -128,7 +129,12 @@ main {
       .figcaption {
         font-size: .8rem;
         margin-top: 2.5px;
+        margin-bottom: -2.5px;
         text-align: right;
+
+        a {
+          border-bottom: none;
+        }
       }
     }
 
