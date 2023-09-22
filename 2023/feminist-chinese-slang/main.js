@@ -31,17 +31,31 @@ import posts from './data'
 		insertHeaderImgs() {
 			this.header = document.querySelector('.post-header__image .image__wrapper')
 			if (this.header) {
+				let loadedCt = 0
 				const layerNames = ['FeministHeaderBackground', 'FeministHeaderMain']
 				for (let i = 1; i <= 2; i++) {
-					const img = document.createElement('div')
 					const path = '/wp-content/projects/2023/feminist-chinese-slang/assets'
 					const file = layerNames[i - 1]
 					const ext = i === 1 ? 'jpg' : 'png'
-					img.style.backgroundImage = `url(${path}/${file}-${this.breakpoint}.${ext})`
-					img.className = 'scale-header__layer'
-					this.header.insertAdjacentElement('beforeend', img)
+					const src = `${path}/${file}-${this.breakpoint}.${ext}`
+
+					const div = document.createElement('div')
+					div.className = 'scale-header__layer'
+					this.header.insertAdjacentElement('beforeend', div)
+
+					// make sure we don't hide the fallback image until after all layers are loaded
+					const img = new Image()
+					img.addEventListener('load', () => {
+						div.style.backgroundImage = `url(${src})`
+						img.remove()
+
+						loadedCt++
+						if (loadedCt === 2) {
+							this.header.classList.add('scale-header')
+						}
+					})
+					img.src = src
 				}
-				this.header.classList.add('scale-header')
 			}
 		},
 
