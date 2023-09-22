@@ -81,6 +81,13 @@ main {
       margin-top: 30px;
 
       .quiz {
+
+        &__image-wrapper:hover{
+          & + .quiz__text-wrapper a {
+            color: var(--bright);
+          }
+        }
+
         &__rubric {
           font-family: $monospace;
           font-size: 1rem;
@@ -88,7 +95,8 @@ main {
           letter-spacing: 1px;
           text-transform: uppercase;
           margin-bottom: 8px;
-          
+          color: var(--bright);
+
           a {
             border-bottom: none;
             color: var(--bright);
@@ -119,6 +127,7 @@ main {
 
       .figcaption {
         font-size: .8rem;
+        margin-top: 2.5px;
         text-align: right;
       }
     }
