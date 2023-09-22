@@ -5,6 +5,8 @@ import posts from './data'
 		init() {
 			this.posts = []
 
+			this.insertHeaderImgs()
+			this.addHeaderObserver()
 			this.findPosts()
 			this.insertPosts()
 			this.setHeights()
@@ -14,6 +16,50 @@ import posts from './data'
 				LazyLoad.observe()
 			} else {
 				window.addEventListener('lazyloadReady', () => LazyLoad.observe())
+			}
+		},
+
+		insertHeaderImgs() {
+			this.header = document.querySelector('.post-header__image .image__wrapper')
+			if (this.header) {
+				const layerNames = ['FeministHeaderBackground.jpg', 'FeministHeaderMain.png']
+				for (let i = 1; i <= 2; i++) {
+					const img = document.createElement('div')
+					const path = '/wp-content/projects/2023/feminist-chinese-slang/assets'
+					const file = layerNames[i - 1]
+					img.style.backgroundImage = `url(${path}/${file})`
+					img.className = 'scale-header__layer'
+					this.header.insertAdjacentElement('beforeend', img)
+				}
+				this.header.classList.add('scale-header')
+			}
+		},
+
+		addHeaderObserver() {
+			if (this.header) {
+				this.callback = () => this.transformHeader()
+				const observer = new IntersectionObserver(entries => {
+					entries.forEach(entry => {
+						if (entry.isIntersecting ) {
+							window.addEventListener('scroll', this.callback)
+						} else {
+							window.removeEventListener('scroll', this.callback)
+						}
+					})
+				}, { threshold: 0.1 })
+				observer.observe(this.header)
+			}
+		},
+
+		transformHeader() {
+			if ( r.inView(this.header) ) {
+				const rect = this.header.getBoundingClientRect()
+				const bottom = rect.bottom
+				const height = rect.height
+				const pctDown = Math.min(Math.max((height - bottom)/bottom, 0), 1)
+				const transformScale = pctDown / 5
+
+				this.header.style = `--transformScale: ${transformScale}`
 			}
 		},
 
@@ -29,7 +75,7 @@ import posts from './data'
 						const idx = parseInt(idxClass[1]) - 1
 
 						if (posts[idx]) {
-							let caption = p.querySelector('.figcaption .figcaption__caption') 
+							let caption = p.querySelector('.figcaption .figcaption__caption')
 							if (caption) {
 								posts[idx].caption = caption.parentElement
 							}
