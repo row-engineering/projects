@@ -82,7 +82,7 @@ main {
 
       .quiz {
 
-        &__image:hover{
+        &__image-wrapper:hover{
           & + .quiz__text-wrapper a {
             color: var(--bright);
           }
