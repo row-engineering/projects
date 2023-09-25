@@ -2,7 +2,7 @@
 @import 'emoji';
 
 main {
-  min-height: calc(100vh - 200px);
+  min-height: fit-content;
 }
 
 .page--static {

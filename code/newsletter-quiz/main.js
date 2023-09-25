@@ -45,8 +45,8 @@
         result.innerHTML = correctAnswers[idx]
         this.insertEmoji(emoji[idx])
       } else {
-        let incorrectAnswers = ['🧐 Nope, sorry!<br>Wrong answer.', '🫠 Nope, sorry!<br>Try again next week.', '🙀 So very close!<br>You’ll get it next round.']
-        let emoji = ['monocle', 'melt', 'cat']
+        let incorrectAnswers = ['🧐 Nope, sorry!<br>Wrong answer.', '🙃 Nope, sorry!<br>Try again next week.', '🙀 So very close!<br>You’ll get it next round.']
+        let emoji = ['monocle', 'upsidedown', 'cat']
         let idx = Math.floor(Math.random() * 3)
         result.innerHTML = incorrectAnswers[idx]
         this.insertEmoji(emoji[idx])

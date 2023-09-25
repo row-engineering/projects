@@ -240,10 +240,10 @@
     }
   }
 
-  &.melt {
+  &.upsidedown {
     .emoji__swell {
       &::before {
-        content: "🫠";
+        content: "🙃";
         font-size: 7rem;
       }
     }
