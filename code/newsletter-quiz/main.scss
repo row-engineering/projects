@@ -95,7 +95,7 @@ main {
           letter-spacing: 1px;
           text-transform: uppercase;
           margin-bottom: 8px;
-          padding-top: 2.5px;
+          padding-top: 10px;
           color: var(--bright);
 
           a {
@@ -127,6 +127,7 @@ main {
       }
 
       .figcaption {
+        display: none;
         font-size: .8rem;
         margin-top: 2.5px;
         margin-bottom: -2.5px;
@@ -136,7 +137,7 @@ main {
           border-bottom: none;
 
           &:hover {
-            color: var(--black, black);
+            color: var(--ash, $ash);
           }
         }
       }
@@ -155,6 +156,14 @@ main {
       .newsletter_quiz_article {
         .quiz__headline {
           font-size: 2.2rem;
+        }
+
+        .figcaption {
+          display: block;
+        }
+
+        .quiz__rubric {
+          padding-top: 2.5px;
         }
       }
 
