@@ -37,7 +37,7 @@ const Lightbox = {
 	},
 
 	addExpandListeners() {
-		const images = document.querySelectorAll(`${this.containerClass} .image .image__container`)
+		const images = document.querySelectorAll(`${this.containerClass} .image:not(.post-header__image) .image__container`)
 		if (images) {
 			images.forEach(image => {
 				image.addEventListener('click', (e) => this.openLightbox(e))
