@@ -7,7 +7,7 @@
  ***********/
 body,
 body.dark-mode:not(.shadow-ban) {
-	--body: rgb(27, 27, 27);
+	--body: #{$basalt};
 	--bright: var(--dma);
 	--mast-accent: var(--dma);
 	--mast-color: white;
