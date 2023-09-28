@@ -6,7 +6,7 @@ import Lightbox from '../../code/lightbox/main'
 	class Grid {
 		constructor(container, idx) {
 			this.filters 		= {}
-			this.container 	= container
+			this.container 	= container.querySelector('.image__container')
 			this.filterBtns = container.getElementsByClassName('gener-ai__filter')
 			this.gridItems 	= container.getElementsByClassName('gener-ai__item')
 
@@ -15,6 +15,12 @@ import Lightbox from '../../code/lightbox/main'
 			this.addFilterListeners()
 
 			Lightbox.init('.gener-ai__grid')
+
+			if (window.LazyLoad) {
+				LazyLoad.observe()
+			} else {
+				window.addEventListener('lazyloadReady', function() { LazyLoad.observe() })
+			}
 		}
 
 		insertGrid(idx) {
@@ -32,7 +38,7 @@ import Lightbox from '../../code/lightbox/main'
 			`
 
 			this.container.innerHTML = gridHTML
-			this.container.className = 'image image--fullwidth image--landscape gener-ai__grid'
+			this.container.parentElement.className = 'image image--fullwidth image--landscape gener-ai__grid unloaded'
 		}
 
 		generateFiltersHTML(idx) {
@@ -63,7 +69,7 @@ import Lightbox from '../../code/lightbox/main'
 							<div class="image__container">
 								<div class="image__wrapper">
 									<img
-										src="${base}/wp-content/projects/2023/generative-ai/assets/${image.srcs.thumb}"
+										data-src="${base}/wp-content/projects/2023/generative-ai/assets/${image.srcs.thumb}"
 										data-lightbox-src="${base}/wp-content/projects/2023/generative-ai/assets/${image.srcs.full}"
 									/>
 								</div>
