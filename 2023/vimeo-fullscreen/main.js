@@ -18,6 +18,24 @@
       var iframe = document.querySelector('.post-content .embed--vimeo iframe');
       var player = new Vimeo.Player(iframe);
       if (player) {
+        // fix header on tall screens (make header take up 100vw)
+        let sources = document.querySelectorAll('.post-header__image source')
+        sources.forEach((source, idx) => {
+          if (idx === 0) {
+            source.setAttribute('media', '(orientation: landscape)')
+          } else {
+            source.setAttribute('media', '(orientation: portrait)')
+          }
+        })
+
+        if (r.isMobile() && document.documentElement.clientHeight > 900) {
+          let fallbackVideo = document.querySelector('#featured-video-player iframe')
+          let portraitVideo = document.querySelector('figure.post-header__image').getAttribute('data-video-portrait')
+
+          fallbackVideo.setAttribute('data-src', `https://player.vimeo.com/video/${portraitVideo}?autoplay=1&loop=1&autopause=0&background=1`)
+          fallbackVideo.setAttribute('src', `https://player.vimeo.com/video/${portraitVideo}?autoplay=1&loop=1&autopause=0&background=1`)
+        }
+
         // move byline 
         let byline = document.querySelector('.post-subheader__byline')
         let headerText = document.querySelector('.post-header__text')
