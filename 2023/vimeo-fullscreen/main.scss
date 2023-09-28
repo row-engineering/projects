@@ -1,0 +1,129 @@
+@import '../../symlinked-styles/production/variables';
+
+
+body {
+  &.playing {
+    overflow: hidden;
+
+    .masthead {
+      z-index: 101;
+    }
+
+    .post-content {
+      .embed--vimeo.loaded {
+        opacity: 1;
+        pointer-events: auto;
+
+        .closeBtn {
+          display: block;
+          position: absolute;
+          top: calc((100vh - 56.25vw)/2 - 50px);
+          right: 15px;
+
+          svg {
+            fill: $pumice;
+            width: 30px;
+            height: 30px;
+          }
+        }
+      }
+    }
+  }
+
+  &.article--full:not(.mast-ahoy) .masthead-content {
+    border-bottom: 2px solid var(--bright);
+  }
+
+  .post-header {
+    .post-header__text {
+      display: grid;
+      top: 0;
+      width: 100vw;
+      max-width: $maxwidth;
+      justify-content: center;
+      justify-items: center;
+      align-content: center;
+      margin-left: 0;
+
+      &__section span {
+        border: 1px solid var(--white, white);
+        border-radius: 20px;
+        padding: 5px 10px;
+        background: none;
+      }
+
+      &__title {
+        text-align: center;
+        font-size: 4rem;
+      }
+
+      &__dek {
+        display: none;
+      }
+
+      :before {
+        content: none;
+      }
+
+      .post-subheader__byline {
+        font-size: 1.6rem;
+
+        a {
+          color: var(--white, white);
+        }
+      }
+
+      .play_button {
+        margin-top: 70px;
+      }
+    }
+  }
+
+  .post-content {
+    .embed--vimeo.loaded {
+      position: fixed;
+      left: 0;
+      top: 0;
+      background-color: black;
+      max-width: 100%;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+
+      iframe {
+        max-width: 100vw;
+        height: 100vh;
+        width: 100vw;
+      }
+    }
+
+    .closeBtn {
+      display: none;
+    }
+  }
+
+  @media (min-width: $tablet) {
+    &.playing {
+      .masthead {
+        z-index: 15;
+      }
+
+      .post-content {
+        .embed--vimeo.loaded {
+          .closeBtn {
+            top: 25px;
+            right: 30px;
+          }
+        }
+      }
+    }
+
+    .post-header {
+      .post-header__text {
+        &__title {
+          font-size: 7rem;
+        }
+      }
+    }
+  }
+}
