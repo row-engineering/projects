@@ -83,12 +83,14 @@ html {
 							letter-spacing: .1em;
 							margin-right: -.1em;
 							padding-top: 0;
+							margin-top: -.5em;
 						}
 
 						&:nth-child(4) {
 							font-size: min(6vw, 3rem);
 							letter-spacing: .75em;
 							text-transform: uppercase;
+							-webkit-text-stroke: 1px;
 							margin-right: -.75em;
 						}
 
@@ -266,10 +268,12 @@ html {
 
 	&__meta {
 		@include article-width();
-		display: flex;
-    justify-content: space-between;
-    align-items: center;
     color: var(--black, black);
+		display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 20px;
 		margin-bottom: 20px;
     border-bottom: 1px solid var(--black, black);
 	}
@@ -283,9 +287,17 @@ html {
 
 		strong {
 			font-family: $moderat;
-			color: var(--black, black);
+			color: black;
 			background-color: #FFE9CF;
 			padding: 2px 5px;
+		}
+	}
+
+	@media (min-width: $fullwell) {
+		&__meta {
+			flex-direction: row;
+			justify-content: space-between;
+			padding-bottom: 0;
 		}
 	}
 
@@ -376,6 +388,8 @@ html {
 				&:nth-child(3),
 				&:nth-child(5) {
 					font-size: min(4.8vw, 2.4rem);
+					letter-spacing: 1.34em;
+					margin-right: -1.34em;
 				}
 			}
 		}
@@ -442,24 +456,6 @@ html {
     border: 2px solid var(--black, black);
 		box-shadow: 10px 10px 0px 0px var(--company-bright);
 
-		.dark-mode & {
-			box-shadow: 10px 10px 0px 0px var(--company-highlight);
-
-			p {
-				strong {
-					background-color: var(--company-bright);
-				}
-	
-				a {
-					border-color: var(--company-highlight);
-					
-					&:hover {
-						color: var(--company-highlight);
-					}
-				}
-			}
-		}
-
 		&:nth-child(3n + 1) {
 			--company-bright: #F91313;
 			--company-highlight: #FFD8BC;
@@ -499,17 +495,15 @@ html {
 			}
 		}
 
-		p {
-			strong {
-				background-color: var(--company-highlight);
-			}
+		p strong {
+			background-color: var(--company-highlight);
+		}
 
-			a {
-				border-color: var(--company-bright);
-				
-				&:hover {
-					color: var(--company-bright);
-				}
+		a {
+			border-color: var(--company-bright);
+			
+			&:hover {
+				color: var(--company-bright);
 			}
 		}
 
@@ -566,6 +560,24 @@ html {
 			font-size: 1.8rem;
 			padding: 5px;
     	border-radius: 5px;
+		}
+
+		.dark-mode & {
+			box-shadow: 10px 10px 0px 0px var(--company-highlight);
+
+			p {
+				strong {
+					background-color: var(--company-bright);
+				}
+	
+				a {
+					border-color: var(--company-highlight);
+					
+					&:hover {
+						color: var(--company-highlight);
+					}
+				}
+			}
 		}
 	}
 

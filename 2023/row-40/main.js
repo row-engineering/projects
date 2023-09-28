@@ -510,7 +510,7 @@ const RoW40 = {
 
 	getCompanies() {
 		const companies = [...document.querySelectorAll('.row-40__company h3')].sort((a,b) => {
-			return a.innerText < b.innerText ? -1 : 1
+			return a.innerText.toLowerCase() < b.innerText.toLowerCase() ? -1 : 1
 		})
 
 		let companyLinks = ''
