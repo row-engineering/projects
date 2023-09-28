@@ -75,25 +75,40 @@
     		border-radius: 50%;
 				cursor: pointer;
 
-				&::before,
-				&::after {
-					content: '';
-					width: 1px;
-					height: 25px;
-					background: white;
-					display: block;
+				svg {
 					position: absolute;
-					top: 50%;
-					left: 50%;
+					top: calc(50% - 12px);
+					left: calc(50% - 12px);
+					width: 25px;
+					height: 25px;
+					fill: white;
+					transform: scale(1) rotate(0deg);
+					transition: transform 150ms ease-out;
 				}
 
-				&::before {
-					transform: translate(-50%, -50%) rotate(45deg);
+				&:hover svg {
+					transform: scale(1.2) rotate(90deg);
 				}
 
-				&::after {
-					transform: translate(-50%, -50%) rotate(-45deg);
-				}
+				// &::before,
+				// &::after {
+				// 	content: '';
+				// 	width: 1px;
+				// 	height: 25px;
+				// 	background: white;
+				// 	display: block;
+				// 	position: absolute;
+				// 	top: 50%;
+				// 	left: 50%;
+				// }
+
+				// &::before {
+				// 	transform: translate(-50%, -50%) rotate(45deg);
+				// }
+
+				// &::after {
+				// 	transform: translate(-50%, -50%) rotate(-45deg);
+				// }
 			}
 		}
 	}

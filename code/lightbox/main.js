@@ -14,7 +14,7 @@ const Lightbox = {
 			this.addCloseListeners()
 		} else {
 			if (typeof this.isDOMReady === 'undefined') {
-				this.isDOMReady = setInterval(() => Lightbox.init(), 100)
+				this.isDOMReady = setInterval(() => Lightbox.init(containerClass), 100)
 			}
 		}
 	},
@@ -23,7 +23,9 @@ const Lightbox = {
 		const lightboxHTML = `
 			<div class="lightbox">
 				<div class="lightbox__container"></div>
-				<button class="lightbox__button lightbox__button--close" aria-label="close lightbox"></button>
+				<button class="lightbox__button lightbox__button--close" aria-label="close lightbox">
+					<svg><use xlink:href="#X"></use></svg>
+				</button>
 			</div>
 		`
 		const main = document.querySelector('main#content')
@@ -78,6 +80,12 @@ const Lightbox = {
 	addCloseListeners() {
 		this.closeBtn.addEventListener('click', () => this.close())
 
+		window.addEventListener('click', e => {
+			if ( e.target.closest('.lightbox--open') && !e.target.closest('.image') ) {
+				this.close()
+			}
+		})
+
 		window.addEventListener('keyup', e => {
 			if (e.key === 'Escape') {
 				this.close()
@@ -90,7 +98,5 @@ const Lightbox = {
 		document.body.classList.remove('lightbox-open')
 	}
 }
-
-Lightbox.init()
 
 export default Lightbox
