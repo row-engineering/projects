@@ -92,7 +92,7 @@ const RoW40 = {
 			const path = `${base}/wp-content/projects/2023/row-40/assets`
 			const imgHTML = `
 				<div class="row-40__art">
-					<div class="row-40__art-glove left"><img src="${path}/west-glove.png"></div>
+					<div class="row-40__art-glove left"><img src="${path}/west-glove.gif"></div>
 					<div class="row-40__art-glove right"><img src="${path}/rest-glove.gif"></div>
 				</div>
 			`
