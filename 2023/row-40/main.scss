@@ -285,6 +285,41 @@ html {
 	&__intro {
 		margin-bottom: 100px;
 
+		p.has-drop-cap {
+			font-family: $moderat;
+			line-height: 1.45;
+			
+			& > span:first-child {
+				float: left;
+				font-size: 8rem;
+				line-height: 6.5rem;
+				font-weight: bold;
+				min-width: 8rem;
+				text-align: center;
+				margin: 6px 10px 0 0;
+				padding-top: .1em;
+				background: #F91313;	// one of the company highlight colors
+				color: var(--body);
+
+				&.has-quote {
+					position: relative;
+					padding: .1em .1em 0 .4em;
+
+					span {
+						position: absolute;
+						font-size: .75em;
+						top: 0;
+						left: .1em;
+					}
+				}
+
+				@supports (-ms-ime-align:auto) {
+					padding-top: 0;
+					padding-bottom: .1em;
+				}
+			}
+		}
+
 		strong {
 			font-family: $moderat;
 			color: black;
@@ -366,6 +401,18 @@ html {
 				margin: 0 7rem 0 4rem;	// account for space added via letter-spacing
 				border-top: 7px solid var(--black, black);
 				border-bottom: 7px solid var(--black, black);
+			}
+		}
+
+		&__intro {
+			p.has-drop-cap {
+				font-size: 2.2rem;
+
+				& > span:first-child {
+					font-size: 9.2rem;
+					line-height: 7.2rem;
+					min-width: 8.8rem;
+				}
 			}
 		}
 	}
