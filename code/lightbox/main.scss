@@ -35,7 +35,7 @@
 			align-items: center;
 			justify-content: center;
 			height: 100%;
-			padding: 60px 100px;
+			padding: 60px 40px;
 
 			.image {
 				max-width: 1000px;
@@ -109,6 +109,13 @@
 				// &::after {
 				// 	transform: translate(-50%, -50%) rotate(-45deg);
 				// }
+			}
+		}
+
+		@media (min-width: $tablet) {
+			&__container {
+				padding-left: 100px;
+				padding-right: 100px;
 			}
 		}
 	}
