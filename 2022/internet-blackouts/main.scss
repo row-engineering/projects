@@ -688,7 +688,7 @@ body.blackouts.dark-mode {
 
 /* GLOSSARY */
 .blackouts__section > .glossary {
-  max-width: 1440px;
+  max-width: $maxwidth;
 
   .glossary__wrapper {
     .card_container {

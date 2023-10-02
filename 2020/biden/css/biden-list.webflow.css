@@ -529,8 +529,8 @@ ol {
   right: 0%;
   bottom: auto;
   height: 50px;
-  max-width: 1440px;
-  margin: 20px 60px 40px;
+  max-width: 1320px;
+  padding: 20px 60px 40px;
   border-bottom: 1px solid #0dcc6c;
 }
 
