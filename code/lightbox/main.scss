@@ -82,12 +82,12 @@
 					width: 25px;
 					height: 25px;
 					fill: white;
-					transform: scale(1) rotate(0deg);
-					transition: transform 150ms ease-out;
+					opacity: 1;
+					transition: opacity 150ms ease-in;
 				}
 
 				&:hover svg {
-					transform: scale(1.2) rotate(90deg);
+					opacity: .4;
 				}
 
 				// &::before,
