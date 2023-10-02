@@ -53,15 +53,6 @@
 						height: 100%;
 						padding: 10px 20px;
 						transition: color 150ms ease;
-						cursor: pointer;
-					}
-
-					&:hover {
-						background-color: var(--ash, $ash);
-
-						button {
-							color: white;
-						}
 					}
 
 					&.correct,
@@ -129,11 +120,18 @@
 				}
 			}
 
-			&.answered {
-				.quiz-q__options li {
-					cursor: default;
-				}
+			&:not(.answered) {
+				.quiz-q__options li:hover {
+					background-color: var(--ash, $ash);
 
+					button {
+						color: white;
+						cursor: pointer;
+					}
+				}
+			}
+
+			&.answered {
 				.quiz-q__answer {
 					max-height: 1000px;
 				}
