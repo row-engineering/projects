@@ -1,0 +1,177 @@
+@import '../../symlinked-styles/production/variables';
+@import '../../symlinked-styles/production/helpers';
+
+.archive-content {
+
+	.archive-content__desc {
+		max-width: 600px;
+		margin: 70px auto;
+
+		p {
+			font-family: $gtsectra;
+			font-size: 1.8rem;
+
+			&.has-drop-cap {
+				>span:first-child {
+					font-family: $moderat;
+					float: left;
+					font-size: 9.6rem;
+					line-height: 6.5rem;
+					font-weight: bold;
+					margin: 9px 8px 0 0;
+					padding-top: .1em;
+
+					&::before {
+						content: url(./assets/flame.svg);
+						position: absolute;
+						margin-top: -7.5rem;
+						margin-left: -3px;
+					}
+				}
+
+				@supports (-ms-ime-align:auto) {
+					padding-top: 0;
+					padding-bottom: .1em;
+				}
+			}
+		}
+	}
+
+	.articles {
+		border-top: 3px solid var(--black, black);
+		padding-top: 25px;
+
+		.stars {
+			background-image: url("./assets/stars.svg");
+			height: 31px;
+			width: 167px;
+			background-repeat: no-repeat;
+			background-size: contain;
+		}
+
+		.rating-container {
+			display: flex;
+			column-gap: 15px;
+			align-items: flex-end;
+			padding-bottom: 30px;
+			border-bottom: 1px solid var(--black, black);
+
+			p {
+				font-weight: bold;
+				font-family: $moderat;
+				margin-bottom: 0;
+			}
+		}
+
+		.article {
+			border-bottom: 1px solid var(--black, black);
+			padding-top: 35px;
+
+			h3 {
+				font-size: 4rem;
+				margin-bottom: 25px;
+			}
+
+
+			.checkout {
+				display: flex;
+				margin-top: 17px;
+				align-items: center;
+
+				.cartContainer {
+					border: 1px solid var(--black, black);
+					border-radius: 20px;
+					padding: 3px 10px;
+				}
+
+				.cart {
+					background-image: url("./assets/cart.svg");
+					height: 13px;
+					width: 15px;
+					background-repeat: no-repeat;
+					background-size: contain;
+				}
+
+				.stars {
+					height: 18px;
+					width: 115px;
+				}
+			}
+
+			&-info__dek,
+			&-info__meta {
+				display: none;
+			}
+
+			&-info__title.headline {
+				font-size: 2.4rem;
+			}
+
+			&-info__byline {
+				font-family: $monospace;
+				font-size: 1.4rem;
+				text-transform: uppercase;
+				color: $ash;
+
+				a {
+					color: $ash;
+				}
+			}
+		}
+	}
+
+	@media (min-width: $tablet) {
+		.archive-content__desc {
+			p {
+				font-family: $gtsectra;
+				font-size: 2.1rem;
+			}
+		}
+
+		.articles {
+			.article-image {
+				width: 662px;
+			}
+
+			.article {
+				padding-top: 92px;
+
+				h3 {
+					margin-right: 35px;
+				}
+
+				.checkout {
+					margin-top: 17px;
+					align-items: center;
+
+					.cartContainer {
+						padding: 3px 10px;
+					}
+
+					.cart {
+						height: 25px;
+						width: 29px;
+					}
+
+					.stars {
+						height: 31px;
+						width: 200px;
+					}
+				}
+
+				&-info__title.headline {
+					font-size: 3.6rem;
+				}
+
+				&-info__byline {
+					font-size: 1.8rem;
+				}
+			}
+		}
+	}
+
+	@media (min-width: $desktop) {
+		max-width: $xlarge;
+	}
+
+}
