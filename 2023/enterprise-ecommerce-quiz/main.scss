@@ -1,0 +1,138 @@
+@import '../../symlinked-styles/production/variables';
+
+.quiz {
+	ol.quiz-questions {
+		padding-left: 0;
+		margin-top: 60px;
+
+		.quiz-q {
+			font-family: $moderat;
+			padding-top: 55px;
+			margin-bottom: 55px;
+			border-top: 1px solid var(--black, black);
+
+			&::before,
+			&__text {
+				font-size: 2.4rem;
+				line-height: 1.2;
+				font-weight: bold;
+			}
+
+			&::before {
+				left: 0;
+			}
+
+			&__text {
+				padding-left: 40px;
+			}
+
+			&__image {
+				max-width: 250px;
+				margin: 40px auto;
+			}
+
+			&__options {
+				padding: 0;
+				margin: 0 0 40px;
+
+				li {
+					font-family: $moderat;
+					background-color: var(--body);
+					border: 1px solid var(--black, black);
+					border-radius: 10px;
+					transition: background-color 300ms ease;
+
+					&::before {
+						content: '';
+					}
+
+					button {
+						text-align: left;
+						width: 100%;
+						height: 100%;
+						padding: 10px 20px;
+						transition: color 150ms ease;
+						cursor: pointer;
+					}
+
+					&:hover {
+						background-color: var(--ash, $ash);
+
+						button {
+							color: white;
+						}
+					}
+
+					&.correct,
+					&.incorrect {
+						color: white;
+
+						&::after {
+							content: '';
+							background-size: contain;
+							background-repeat: no-repeat;
+							display: block;
+							position: absolute;
+							right: 20px;
+						}
+					}
+
+					&.correct {
+						background-color: #7DC8B4;
+						border-color: $bright-30;
+
+						&::after {
+							background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 16'%3E%3Cline x1='9.00672' y1='14.6691' x2='1.939' y2='7.60134' stroke='white' stroke-width='3'/%3E%3Cline x1='6.88954' y1='14.6727' x2='19.8895' y2='1.67274' stroke='white' stroke-width='3'/%3E%3C/svg%3E");
+							width: 20px;
+							height: 15px;
+							top: 15px;
+						}
+					}
+
+					&.incorrect {
+						background-color: #ED8E87;
+						border-color: $bright-70;
+
+						&::after {
+							background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 17'%3E%3Cline x1='1.06066' y1='1.10243' x2='15.7022' y2='15.7439' stroke='white' stroke-width='3'/%3E%3Cline x1='16.0607' y1='1.06066' x2='1.41914' y2='15.7022' stroke='white' stroke-width='3'/%3E%3C/svg%3E");
+							width: 20px;
+							height: 19px;
+							top: 12px;
+						}
+					}
+				}
+			}
+
+			&__answer {
+				background: var(--pumice, $pumice);
+				font-size: 1.8rem;
+				max-height: 0;
+				overflow: hidden;
+				transition: max-height 500ms $outexpo;
+
+				> div {
+					padding: 30px 40px 40px;
+				}
+
+				figure {
+					margin-top: 35px;
+				}
+
+				&.reveal {
+					max-height: 1000px;
+					transition-timing-function: ease-in;
+				}
+			}
+
+			&.answered {
+				.quiz-q__options li {
+					cursor: default;
+				}
+
+				.quiz-q__answer {
+					max-height: 1000px;
+				}
+			}
+		}
+	}
+}
