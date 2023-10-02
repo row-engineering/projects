@@ -39,13 +39,23 @@
         result = document.createElement('p')
         result.innerHTML = 'You’ve reached the answer for this week! Every week, we publish a quiz as part of our Global Newsletter. You can <a href="https://restofworld.org/newsletters/world/">subscribe here</a> for the next one.'
       } else if (this.result === 'c') {
-        let correctAnswers = ['👏You are so right.<br>Go you.', '🎉Nice! Or as they say in China, “做得好!”', '🎈Success! Great job.']
+        let correctAnswers = [
+            '👏 You are so right.<br>Go you.', 
+            // '🎉 Nice! Or as they say in China, “做得好!”', 
+            '🎉 Nice! “做得好!”', 
+            '🎈 Success! Great job.',
+            '🎈 Correct! Well done!'
+        ]
         let emoji = ['clap', 'confetti', 'balloon']
         let idx = Math.floor(Math.random() * 3)
         result.innerHTML = correctAnswers[idx]
         this.insertEmoji(emoji[idx])
       } else {
-        let incorrectAnswers = ['🧐 Nope, sorry!<br>Wrong answer.', '🙃 Nope, sorry!<br>Try again next week.', '🙀 So very close!<br>You’ll get it next round.']
+        let incorrectAnswers = [
+            '🧐 Nope, sorry!<br>Wrong answer.', 
+            '🙃 Nope, sorry!<br>Try again next week.', 
+            '🙀 So very close!<br>Next time.'
+        ]
         let emoji = ['monocle', 'upsidedown', 'cat']
         let idx = Math.floor(Math.random() * 3)
         result.innerHTML = incorrectAnswers[idx]

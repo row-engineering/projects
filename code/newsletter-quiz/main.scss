@@ -34,7 +34,7 @@ main {
 
     .quiz-result {
       text-align: center;
-      margin: 20px auto;
+      margin: 12px auto;
 
       &.blank {
         max-width: 420px;
@@ -75,7 +75,7 @@ main {
     }
 
     .newsletter_quiz_article {
-      max-width: 420px;
+      max-width: 460px;
       padding: 30px;
       background-color: var(--accent);
       margin-top: 30px;
@@ -114,6 +114,15 @@ main {
         &__image {
           display: block;
           opacity: 0;
+        }
+
+        &__dek p {
+          font-weight: normal;
+          text-align: left;
+          font-family: $gtsectra;
+          font-size: 1.8rem;
+          line-height: 1.4;
+          margin-top: 5px;
         }
 
         &__author {
@@ -160,6 +169,14 @@ main {
 
         .figcaption {
           display: block;
+
+          span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 140px;
+            display: inline-block;
+          }
         }
 
         .quiz__rubric {
@@ -169,7 +186,7 @@ main {
 
       .quiz-result {
         h2 {
-          font-size: 4.2rem;
+          font-size: 3.8rem;
   
           br {
             display: inline;
