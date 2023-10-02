@@ -167,7 +167,7 @@ import Lightbox from '../../code/lightbox/main'
 		},
 
 		insertGrids() {
-			const images = document.querySelectorAll('.image--fullwidth')
+			const images = document.querySelectorAll('.grid')
 			images.forEach((img, idx) => {
 				new Grid(img, idx)
 			})
