@@ -67,6 +67,10 @@
 					&.incorrect {
 						color: white;
 
+						button {
+							color: white;
+						}
+
 						&::after {
 							content: '';
 							background-size: contain;
