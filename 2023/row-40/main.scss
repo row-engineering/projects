@@ -520,6 +520,11 @@ html {
 
 		&--ft .image {
 			margin-bottom: 35px;
+
+			figcaption {
+				text-align: center;
+				margin-top: 20px;
+			}
 		}
 
 		&-header {
@@ -555,14 +560,15 @@ html {
 		}
 
 		&-callout {
-			border-top: 2px solid var(--pumice, pumice);
+			border-top: 1px solid var(--pumice, pumice);
 			border-left: none;
 			padding: 20px 0;
 
 			img {
-				float: right;
+				float: left;
     		width: 120px;
-				margin: 0 0 20px 20px;
+				margin: 0 20px 20px 0;
+				transform: scaleX(-1);
 			}
 
 			p {
@@ -649,7 +655,6 @@ html {
 				float: none;
 				align-self: center;
 				margin: 0;
-    		transform: scaleX(-1);
 			}
 		}
 	}
