@@ -92,8 +92,12 @@ const RoW40 = {
 			const path = `${base}/wp-content/projects/2023/row-40/assets`
 			const imgHTML = `
 				<div class="row-40__art">
-					<div class="row-40__art-glove left"><img src="${path}/west-glove.gif"></div>
-					<div class="row-40__art-glove right"><img src="${path}/rest-glove.gif"></div>
+					<div class="row-40__art-glove left">
+						<img srcset="${path}/west-glove-sm.gif 500w, ${path}/west-glove.gif 1000w" src="${path}/west-glove-sm.gif" sizes="(min-width: 1440px) 648px, 45vw">
+					</div>
+					<div class="row-40__art-glove right">
+						<img srcset="${path}/rest-glove-sm.gif 500w, ${path}/rest-glove.gif 1000w" src="${path}/rest-glove-sm.gif" sizes="(min-width: 1440px) 648px, 45vw">
+					</div>
 				</div>
 			`
 			header.insertAdjacentHTML('beforebegin', boomSVG)
