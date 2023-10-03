@@ -93,10 +93,10 @@ const RoW40 = {
 			const imgHTML = `
 				<div class="row-40__art">
 					<div class="row-40__art-glove left">
-						<img srcset="${path}/west-glove-sm.gif 500w, ${path}/west-glove.gif 1000w" src="${path}/west-glove-sm.gif" sizes="(min-width: 1440px) 648px, 45vw">
+						<img srcset="${path}/west-sm.gif 500w, ${path}/west.gif 1000w" src="${path}/west-sm.gif" sizes="(min-width: 1440px) 648px, 45vw">
 					</div>
 					<div class="row-40__art-glove right">
-						<img srcset="${path}/rest-glove-sm.gif 500w, ${path}/rest-glove.gif 1000w" src="${path}/rest-glove-sm.gif" sizes="(min-width: 1440px) 648px, 45vw">
+						<img srcset="${path}/rest-sm.gif 500w, ${path}/rest.gif 1000w" src="${path}/rest-sm.gif" sizes="(min-width: 1440px) 648px, 45vw">
 					</div>
 				</div>
 			`
@@ -429,7 +429,7 @@ const RoW40 = {
 		const callout = company.querySelector('.blockquote')
 		if (callout) {
 			const img = document.createElement('img')
-			img.src = `${_row.cdn}/wp-content/projects/2023/row-40/assets/rest-glove.png`
+			img.src = `${_row.cdn}/wp-content/projects/2023/row-40/assets/rest.png`
 			callout.insertAdjacentElement('afterbegin', img)
 			callout.classList.add('row-40__company-callout')
 		}
