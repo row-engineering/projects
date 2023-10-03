@@ -1,11 +1,16 @@
 import questions from './data'
+import cartSVG from './assets/cart-svg'
 
 (function() {
   const Quiz = {
     init() {
+			this.correctAnswers = 0
+
 			document.body.classList.add('quiz')
 
 			this.insertQuiz()
+			this.insertCounter()
+			this.saveSelectors()
 			this.addListeners()
 
 			if (window.LazyLoad) {
@@ -43,6 +48,19 @@ import questions from './data'
 				let answersHTML = ''
 				q.answers.forEach((a, aI) => answersHTML += `<li data-idx="${aI}"><button>${a.text}</button></li>`)
 
+				let explanationImgHTML = ''
+				if (q.explanation.image) {
+					explanationImgHTML = `
+						<figure class="image unloaded preload">
+							<div class="image__container">
+								<div class="image__wrapper">
+									<img data-src="${imgPath}/${q.explanation.image}"/>
+								</div>
+							</div>
+						</figure>
+					`
+				}
+
 				questionsHTML += `
 					<li class="quiz-q" data-idx="${qI}">
 						<h4 class="quiz-q__text">${q.question}</h4>
@@ -62,13 +80,7 @@ import questions from './data'
 								<div class="explanation">
 									${q.explanation.text}
 								</div>
-								<figure class="image unloaded preload">
-									<div class="image__container">
-										<div class="image__wrapper">
-											<img data-src="${imgPath}/${q.explanation.image}"/>
-										</div>
-									</div>
-								</figure>
+								${explanationImgHTML}
 							</div>
 						</div>
 					</li>
@@ -84,7 +96,42 @@ import questions from './data'
 			insertionPt.insertAdjacentHTML('afterend', questionsHTML)
 		},
 
+		insertCounter() {
+			const totalCt = document.querySelectorAll('.quiz-q').length
+			const postContent = document.querySelector('.post-content')
+			const counterHTML = `
+				<div class="quiz-counter">
+					<div class="quiz-counter__icon">
+						${cartSVG}
+						<span class="quiz-counter__correct">0</span>
+					</div>
+					<div class="quiz-counter__text">
+						<span class="quiz-counter__correct">0</span>/${totalCt} correct
+					</div>
+				</div>
+			`
+			postContent.insertAdjacentHTML('beforeend', counterHTML)
+		},
+
+		saveSelectors() {
+			this.counters = document.querySelectorAll('.quiz-counter__correct')
+		},
+
 		addListeners() {
+			const quizContainer = document.querySelector('.quiz-questions')
+			if (quizContainer) {
+				const observer = new IntersectionObserver(entries => {
+					entries.forEach(entry => {
+						if (entry.isIntersecting) {
+							document.body.classList.add('show-counter')
+						} else {
+							document.body.classList.remove('show-counter')
+						}
+					})
+				}, { threshold: 0, rootMargin: '-75% 0px 0px 0px' })
+				observer.observe(quizContainer)
+			}
+
 			const answerBtns = document.querySelectorAll('.quiz-q__options button')
 			answerBtns.forEach(btn => {
 				btn.addEventListener('click', () => this.answer(btn.parentElement))
@@ -103,6 +150,7 @@ import questions from './data'
 
 			if (parseInt(option.dataset.idx) === aIdx) {
 				option.classList.add('correct')
+				this.updateCorrectCount()
 			} else {
 				option.classList.add('incorrect')
 				const rightOpt = questionEl.querySelector(`.quiz-q__options li[data-idx="${aIdx}"]`)
@@ -112,7 +160,12 @@ import questions from './data'
 			}
 
 			questionEl.classList.add('answered')
-		}
+		},
+
+		updateCorrectCount() {
+			this.correctAnswers++
+			this.counters.forEach(c => c.innerText = this.correctAnswers)
+		},
   }
 
   Quiz.init()
