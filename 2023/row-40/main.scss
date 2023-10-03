@@ -288,7 +288,7 @@ html {
 		p.has-drop-cap {
 			font-family: $moderat;
 			line-height: 1.45;
-			
+
 			& > span:first-child {
 				float: left;
 				font-size: 8rem;
@@ -523,6 +523,7 @@ html {
 
 			figcaption {
 				text-align: center;
+				max-width: 200px;
 				margin-top: 20px;
 			}
 		}
@@ -553,7 +554,7 @@ html {
 
 		a {
 			border-color: var(--company-bright);
-			
+
 			&:hover {
 				color: var(--company-bright);
 			}
@@ -622,10 +623,10 @@ html {
 				strong {
 					background-color: var(--company-bright);
 				}
-	
+
 				a {
 					border-color: var(--company-highlight);
-					
+
 					&:hover {
 						color: var(--company-highlight);
 					}
@@ -639,7 +640,7 @@ html {
 			h3 {
 				font-size: 2rem;
 			}
-			
+
 			h5 {
 				font-size: 1rem;
 			}
@@ -647,14 +648,20 @@ html {
 	}
 
 	@media (min-width: $fullwell) {
-		&__company-callout {
-			display: flex;
-    	gap: 20px;
+		&__company {
+			&--ft .image figcaption {
+				max-width: none;
+			}
 
-			img {
-				float: none;
-				align-self: center;
-				margin: 0;
+			&-callout {
+				display: flex;
+				gap: 20px;
+
+				img {
+					float: none;
+					align-self: center;
+					margin: 0;
+				}
 			}
 		}
 	}
