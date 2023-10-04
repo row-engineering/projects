@@ -43,7 +43,7 @@ import cartSVG from '../assets/cart-svg'
 			let questionsHTML = ''
 			questions.forEach((q, qI) => {
 				const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
-				const imgPath = `${base}/wp-content/projects/2023/enterprise-ecommerce-quiz/assets`
+				const imgPath = `${base}/wp-content/projects/series/china-ecommerce/quiz/assets`
 
 				let answersHTML = ''
 				q.answers.forEach((a, aI) => answersHTML += `<li data-idx="${aI}"><button>${a.text}</button></li>`)
