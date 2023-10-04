@@ -17,9 +17,13 @@
 					float: left;
 					font-size: 9.6rem;
 					line-height: 6.5rem;
-					font-weight: bold;
-					margin: 9px 8px 0 0;
+					min-width: 8rem;
+					font-weight: 700;
+					text-align: center;
+					margin: 6px 10px 0 0;
 					padding-top: .1em;
+					background: var(--bright);
+					color: var(--body);
 
 					&::before {
 						content: url(./assets/flame.svg);
@@ -125,6 +129,12 @@
 			p {
 				font-family: $gtsectra;
 				font-size: 2.1rem;
+			}
+
+			&.has-drop-cap {
+				>span:first-child {
+					min-width: 8.8rem;
+				}
 			}
 		}
 
