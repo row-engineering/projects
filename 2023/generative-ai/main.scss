@@ -133,6 +133,10 @@ body.dark-mode {
 			border-color: var(--dma);
 		}
 
+		@media (max-width: 375px) {
+			padding: 0 10px;
+		}
+
 		/* override default button styling */
 		@media (hover: hover) {
 			&:focus:not(.button--selected) {

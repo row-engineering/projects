@@ -1,7 +1,7 @@
 const data = [
 	{
 		prompt: 'a Nigerian person',
-		filters: ['Woman', 'Red or orange clothing', 'Chunky jewellery', 'Street scene', 'Age 60+'],
+		filters: ['Woman', 'Chunky jewellery', 'Street scene', 'Age 60+', 'Red or orange clothing'],
 		images: [
 			{
 				srcs: {
