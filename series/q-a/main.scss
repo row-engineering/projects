@@ -132,7 +132,7 @@
 
 	@media (min-width: $maxwidth) {
 		.post-header {
-			max-width: 1440px;
+			max-width: $maxwidth;
 			margin: auto;
 		}
 	}
