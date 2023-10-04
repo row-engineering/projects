@@ -1,3 +1,5 @@
+// https://restofworld.org/2023/rest-vs-west
+
 import boomSVG from './assets/boomSVG'
 import social from '../../shared/social'
 
