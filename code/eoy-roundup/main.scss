@@ -173,4 +173,13 @@
 			}
 		}
 	}
+
+	@media (min-width: $maxwidth) {
+		.archive {
+			&-header {
+				max-width: $mw-plus;
+				transform: translateX(-40px);
+			}
+		}
+	}
 }

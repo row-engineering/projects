@@ -102,24 +102,18 @@ html {
 		}
 
 		@media (min-width: $maxwidth) {
-			#{$video-container},
-			.image__container {
-        width: $maxwidth;
-			}
       
       #{$video-container} iframe {
         height: 56.25vw;
       }
+		}
 
-			&.active {
+		@media (min-width: $media-max-width) {
 				#{$video-container},
 				.image__container {
-					left: calc(50vw - #{calc($maxwidth / 2)});
-				}
-
-				.image__container {
-					width: $maxwidth;
-				}
+				width: 100vw;
+				max-width: $media-max-width;
+				margin-left: calc((100vw - $media-max-width)/2);
 			}
 		}
 	}

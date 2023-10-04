@@ -1005,3 +1005,11 @@ body {
 	}
   }
   
+  @media screen and (min-width: 1320px) {
+	.body-homescreens {
+		margin: auto;
+	}
+	.banner-seperator {
+		margin-left: calc((100vw - 1320px) / -2);
+	}
+  }

@@ -225,8 +225,12 @@
 		.post-content {
 			display: flex;
 			flex-wrap: wrap;
-			margin-left: 270px;
+			margin-left: 20px;
 			margin-right: 20px;
+
+			& > * {
+				max-width: calc(100vw - 40px);
+			}
 		}
 
 		.reading-list__item {

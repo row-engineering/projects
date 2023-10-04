@@ -1120,6 +1120,12 @@ html {
 						--slide-width: calc(100vw - 170px - 30px);
 					}
 
+					&[data-type='mixed'] {
+						> * {
+							max-width: 550px;
+						}
+					}
+
 					&[data-type='intro'] {
 						h2#seoul-south-korea .chapter-city {
 							left: 170px;

@@ -103,6 +103,11 @@
   @media (min-width: 1140px) {
     max-width: calc(100% - (50% - 280px));
   }
+
+  @media (min-width: $mw-plus) {
+    max-width: calc(100% - (50% - 300px));
+    margin-right: 0;
+  }
 }
 
 @mixin right-rail {
@@ -119,6 +124,10 @@
     @media (min-width: $desktop) {
       width: calc(50% - 340px);
       min-width: 370px;
+    }
+
+    @media (min-width: $mw-plus) {
+      margin-right: 0;
     }
   }
 }

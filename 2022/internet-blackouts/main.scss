@@ -138,11 +138,6 @@ body.blackouts.dark-mode {
       }
 
       @media (min-width: $maxwidth) {
-        #featured-video-player,
-        .image__container {
-          width: $maxwidth;
-        }
-
         &.active {
           #featured-video-player,
           .image__container {

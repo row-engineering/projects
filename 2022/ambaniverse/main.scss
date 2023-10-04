@@ -675,12 +675,6 @@ body,
     }
   }
 
-  @media (min-width: $maxwidth) {
-    .footer {
-      margin-left: calc((100vw - $maxwidth) / 2 * -1);
-    }
-  }
-
   // SPOTLIGHT SIZING
 
   @media (orientation: portrait) and (min-width: 600px), (orientation: landscape) and (min-height: 600px) {
