@@ -1,5 +1,5 @@
 import questions from './data'
-import cartSVG from './assets/cart-svg'
+import cartSVG from '../assets/cart-svg'
 
 (function() {
   const Quiz = {
