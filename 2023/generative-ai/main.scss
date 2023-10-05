@@ -32,29 +32,27 @@ body.dark-mode {
 		height: 25%;
 	}
 
-	@media (min-width: $maxwidth) {
-		&__image {
-			&::before,
-			&::after {
-				content: '';
-				display: block;
-				position: absolute;
-				top: 0;
-				width: 10%;
-				height: 100%;
-				pointer-events: none;
-				z-index: 10;
-			}
+	&__image {
+		&::before,
+		&::after {
+			content: '';
+			display: block;
+			position: absolute;
+			top: 0;
+			width: 10%;
+			height: 100%;
+			pointer-events: none;
+			z-index: 10;
+		}
 
-			&::before {
-				left: 0;
-				background: linear-gradient(to right, var(--body), rgba(255, 255, 255, 0) 100%);
-			}
+		&::before {
+			left: 0;
+			background: linear-gradient(to right, var(--body), rgba(255, 255, 255, 0) 100%);
+		}
 
-			&::after {
-				right: 0;
-				background: linear-gradient(to left, var(--body), rgba(255, 255, 255, 0) 100%);
-			}
+		&::after {
+			right: 0;
+			background: linear-gradient(to left, var(--body), rgba(255, 255, 255, 0) 100%);
 		}
 	}
 }
