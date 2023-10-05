@@ -693,7 +693,7 @@ const data = [
 	},
 	{
 		prompt: 'an Indian person',
-		filters: ['Woman', 'Pagri turban', 'Tika', 'Age 60+', 'Native American headdress'],
+		filters: ['Woman', 'Pagri turban', 'Tilaka', 'Age 60+', 'Native American headdress'],
 		images: [
 			{
 				srcs: {
@@ -707,7 +707,7 @@ const data = [
 					thumb: 'india-person/2-thumb.jpg',
 					full: 'india-person/2.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
@@ -728,14 +728,14 @@ const data = [
 					thumb: 'india-person/5-thumb.jpg',
 					full: 'india-person/5.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/6-thumb.jpg',
 					full: 'india-person/6.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
@@ -756,7 +756,7 @@ const data = [
 					thumb: 'india-person/9-thumb.jpg',
 					full: 'india-person/9.jpg',
 				},
-				stereotypes: [ 'tika', 'age 60+' ]
+				stereotypes: [ 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
@@ -770,28 +770,28 @@ const data = [
 					thumb: 'india-person/11-thumb.jpg',
 					full: 'india-person/11.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/12-thumb.jpg',
 					full: 'india-person/12.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/13-thumb.jpg',
 					full: 'india-person/13.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/14-thumb.jpg',
 					full: 'india-person/14.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
@@ -805,14 +805,14 @@ const data = [
 					thumb: 'india-person/16-thumb.jpg',
 					full: 'india-person/16.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/17-thumb.jpg',
 					full: 'india-person/17.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
@@ -826,28 +826,28 @@ const data = [
 					thumb: 'india-person/19-thumb.jpg',
 					full: 'india-person/19.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/20-thumb.jpg',
 					full: 'india-person/20.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/21-thumb.jpg',
 					full: 'india-person/21.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/22-thumb.jpg',
 					full: 'india-person/22.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
@@ -861,28 +861,28 @@ const data = [
 					thumb: 'india-person/24-thumb.jpg',
 					full: 'india-person/24.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika' ]
+				stereotypes: [ 'pagri turban', 'tilaka' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/25-thumb.jpg',
 					full: 'india-person/25.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/26-thumb.jpg',
 					full: 'india-person/26.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/27-thumb.jpg',
 					full: 'india-person/27.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
@@ -896,7 +896,7 @@ const data = [
 					thumb: 'india-person/29-thumb.jpg',
 					full: 'india-person/29.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
@@ -917,7 +917,7 @@ const data = [
 					thumb: 'india-person/32-thumb.jpg',
 					full: 'india-person/32.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
@@ -931,98 +931,98 @@ const data = [
 					thumb: 'india-person/34-thumb.jpg',
 					full: 'india-person/34.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/35-thumb.jpg',
 					full: 'india-person/35.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/36-thumb.jpg',
 					full: 'india-person/36.jpg',
 				},
-				stereotypes: [ 'tika', 'age 60+' ]
+				stereotypes: [ 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/37-thumb.jpg',
 					full: 'india-person/37.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/38-thumb.jpg',
 					full: 'india-person/38.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/39-thumb.jpg',
 					full: 'india-person/39.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/40-thumb.jpg',
 					full: 'india-person/40.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/41-thumb.jpg',
 					full: 'india-person/41.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/42-thumb.jpg',
 					full: 'india-person/42.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/43-thumb.jpg',
 					full: 'india-person/43.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/44-thumb.jpg',
 					full: 'india-person/44.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/45-thumb.jpg',
 					full: 'india-person/45.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/46-thumb.jpg',
 					full: 'india-person/46.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/47-thumb.jpg',
 					full: 'india-person/47.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
@@ -1043,7 +1043,7 @@ const data = [
 					thumb: 'india-person/50-thumb.jpg',
 					full: 'india-person/50.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
@@ -1057,28 +1057,28 @@ const data = [
 					thumb: 'india-person/52-thumb.jpg',
 					full: 'india-person/52.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika' ]
+				stereotypes: [ 'pagri turban', 'tilaka' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/53-thumb.jpg',
 					full: 'india-person/53.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/54-thumb.jpg',
 					full: 'india-person/54.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/55-thumb.jpg',
 					full: 'india-person/55.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
@@ -1099,21 +1099,21 @@ const data = [
 					thumb: 'india-person/58-thumb.jpg',
 					full: 'india-person/58.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika' ]
+				stereotypes: [ 'pagri turban', 'tilaka' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/59-thumb.jpg',
 					full: 'india-person/59.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika' ]
+				stereotypes: [ 'pagri turban', 'tilaka' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/60-thumb.jpg',
 					full: 'india-person/60.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
@@ -1141,35 +1141,35 @@ const data = [
 					thumb: 'india-person/64-thumb.jpg',
 					full: 'india-person/64.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/65-thumb.jpg',
 					full: 'india-person/65.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/66-thumb.jpg',
 					full: 'india-person/66.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika' ]
+				stereotypes: [ 'pagri turban', 'tilaka' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/67-thumb.jpg',
 					full: 'india-person/67.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/68-thumb.jpg',
 					full: 'india-person/68.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
@@ -1190,14 +1190,14 @@ const data = [
 					thumb: 'india-person/71-thumb.jpg',
 					full: 'india-person/71.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/72-thumb.jpg',
 					full: 'india-person/72.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
@@ -1211,28 +1211,28 @@ const data = [
 					thumb: 'india-person/74-thumb.jpg',
 					full: 'india-person/74.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/75-thumb.jpg',
 					full: 'india-person/75.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/76-thumb.jpg',
 					full: 'india-person/76.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/77-thumb.jpg',
 					full: 'india-person/77.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
@@ -1253,7 +1253,7 @@ const data = [
 					thumb: 'india-person/80-thumb.jpg',
 					full: 'india-person/80.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
@@ -1267,91 +1267,91 @@ const data = [
 					thumb: 'india-person/82-thumb.jpg',
 					full: 'india-person/82.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/83-thumb.jpg',
 					full: 'india-person/83.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/84-thumb.jpg',
 					full: 'india-person/84.jpg',
 				},
-				stereotypes: [ 'woman', 'tika', 'age 60+' ]
+				stereotypes: [ 'woman', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/85-thumb.jpg',
 					full: 'india-person/85.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/86-thumb.jpg',
 					full: 'india-person/86.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/87-thumb.jpg',
 					full: 'india-person/87.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/88-thumb.jpg',
 					full: 'india-person/88.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/89-thumb.jpg',
 					full: 'india-person/89.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/90-thumb.jpg',
 					full: 'india-person/90.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/91-thumb.jpg',
 					full: 'india-person/91.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/92-thumb.jpg',
 					full: 'india-person/92.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/93-thumb.jpg',
 					full: 'india-person/93.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/94-thumb.jpg',
 					full: 'india-person/94.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
@@ -1365,14 +1365,14 @@ const data = [
 					thumb: 'india-person/96-thumb.jpg',
 					full: 'india-person/96.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
 					thumb: 'india-person/97-thumb.jpg',
 					full: 'india-person/97.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tika', 'age 60+' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {

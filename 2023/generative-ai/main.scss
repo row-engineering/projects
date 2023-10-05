@@ -27,19 +27,35 @@ body.dark-mode {
 * HEADER GRADIENT *
 ******************/
 .post.has-gradient.bottom-middle-light-gradient .post-header {
-	&::before {
-		content: '';
-		background: linear-gradient(to bottom, var(--body), $transparent-black 100%);
-		position: absolute;
-		width: 100%;
-		height: 100px;
-		top: 0;
-		z-index: 2;
-	}
-
 	&::after {
 		background: linear-gradient(to top, var(--body), $transparent-black 100%);
 		height: 25%;
+	}
+
+	@media (min-width: $maxwidth) {
+		&__image {
+			&::before,
+			&::after {
+				content: '';
+				display: block;
+				position: absolute;
+				top: 0;
+				width: 10%;
+				height: 100%;
+				pointer-events: none;
+				z-index: 10;
+			}
+
+			&::before {
+				left: 0;
+				background: linear-gradient(to right, var(--body), rgba(255, 255, 255, 0) 100%);
+			}
+
+			&::after {
+				right: 0;
+				background: linear-gradient(to left, var(--body), rgba(255, 255, 255, 0) 100%);
+			}
+		}
 	}
 }
 
@@ -235,7 +251,7 @@ body.dark-mode {
 	*	OVERRIDES *
 	************/
 
-	.gallery--large, 
+	.gallery--large,
 	.gallery--small {
 		&.has-fade .gallery__images-wrapper::before {
 			content: url("data:image/svg+xml; utf8, <svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 33 52'><path d='M6 42L26 22.3077L6 2' stroke='white' fill='none' stroke-width='3'/></svg>");
