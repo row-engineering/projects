@@ -30,7 +30,22 @@
             &__wrapper {
                 display: flex;
                 justify-content: space-between;
+                align-items: center;
                 height: 100%;
+
+                .series_descriptor {
+                    font-family: $monospace;
+                    font-size: 1.2rem;
+                    text-transform: uppercase;
+                    @include overflow-line-ellipsis(1);
+
+                    a {
+                        color: white;
+                        &:hover {
+                            color: black;
+                        }
+                    }
+                }
             }
 
             .show-nav & {
@@ -41,25 +56,37 @@
         &-toggle {
             display: flex;
             align-items: center;
-            width: 100%;
             height: 100%;
             padding: 0 20px;
-            color: black;
+            color: white;
             font-size: 1.4rem;
             text-align: left;
             cursor: pointer;
 
-            .cafe {
+            .title {
                 @include overflow-line-ellipsis(1);
+                font-weight: bold;
             }
 
             svg {
                 width: 15px;
                 height: 8px;
-                stroke: black;
+                stroke: white;
                 stroke-width: 3px;
                 margin: 0 10px;
-                transform: scaleX(.8);
+            }
+        }
+
+        &-social {
+            display: flex;
+            margin-right: 25px;
+            
+            .share-icon {
+                margin-left: 6px;
+
+                svg {
+                    fill: white;
+                }    
             }
         }
 
@@ -79,16 +106,12 @@
             .china-ecommerce__toc {
                 position: relative;
                 padding: 15px 0;
-                margin: 0 20px;
+                margin: 0 25px;
                 max-width: 500px;
                 border-bottom: 3px solid var(--bright);
                 opacity: 0;
                 transition: opacity 150ms ease-in;
             }
-        }
-
-        &-social {
-            display: none;
         }
     }
 
@@ -113,6 +136,7 @@
                     font-size: 1.4rem;
                     line-height: 1.2;
                     border: none;
+                    font-weight: bold;
                 }
 
                 &.selected {
@@ -155,7 +179,7 @@
 
         .china-ecommerce__nav {
             &-toggle svg {
-                transform: rotate(180deg) scaleX(0.8);
+                transform: rotate(180deg);
             }
 
             &-menu {

@@ -230,7 +230,7 @@ import social from '../../../shared/social'
 		},
 
 		updateNav() {
-			this.tocHeading.innerHTML = '<li class="china-ecommerce__toc-item"><a class="title" href="/series/china-ecommerce/">Series Homepage</a></li>'
+			this.tocHeading.innerHTML = '<strong>' + this.articles[this.currentIdx].hed + '</strong>'
 			this.tocItems.forEach(item => {
 				const link = item.querySelector('a')
 				link.href.indexOf(location.pathname) > -1 ? item.classList.add('selected') : item.classList.remove('selected')
@@ -252,14 +252,12 @@ import social from '../../../shared/social'
 						<div class="china-ecommerce__nav-header">
 							<div class="china-ecommerce__nav-header__wrapper">
 								<button class="china-ecommerce__nav-toggle" aria-label="Toggle Table of Contents">
-									<span class="article">${this.articles[this.currentIdx].hed}</span>
+									<span class="title">${this.articles[this.currentIdx].hed}</span>
 									<svg><use xlink:href='#chevron'></use></svg>
 								</button>
+								<div class="series_descriptor"><a href="/series/china-ecommerce/">Chinese E-commerce</a></div>
 								<div class="china-ecommerce__nav-social">
-									<span>Share</span>
-									<div>
-										${this.getShareTools()}
-									</div>
+									${this.getShareTools()}
 								</div>
 							</div>
 						</div>
