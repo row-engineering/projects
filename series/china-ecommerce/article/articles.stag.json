@@ -1,0 +1,22 @@
+{
+	"title": "China E-commerce",
+	"link": "https:\/\/restofworld.org",
+	"description": "Reporting Global Tech Stories",
+	"items": [
+		{
+			"id": 56224,
+			"title": "Quiz",
+			"link": "http://restofworld.test/2023/what-is-that-thing/"
+		},
+		{
+			"id": 55877,
+			"title": "Regular Article",
+			"link": "http://restofworld.test/2023/chinese-womens-online-revolution/"
+		},
+		{
+			"id": 56122,
+			"title": "Video",
+			"link": "http://restofworld.test/wp-admin/post.php?post=56122&action=edit"
+		}
+	]
+}

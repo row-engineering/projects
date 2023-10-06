@@ -1,2 +1,8 @@
 @import '../../symlinked-styles/production/variables';
 @import '../../symlinked-styles/production/helpers';
+
+@mixin ecommerce-colors {
+    --mast-accent: #{$bright-60};
+    --bright: #{$bright-60};
+    --body: var(--white, white);
+}
