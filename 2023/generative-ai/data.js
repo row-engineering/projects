@@ -1057,7 +1057,7 @@ const data = [
 					thumb: 'india-person/52-thumb.jpg',
 					full: 'india-person/52.jpg',
 				},
-				stereotypes: [ 'pagri turban', 'tilaka' ]
+				stereotypes: [ 'pagri turban', 'tilaka', 'age 60+' ]
 			},
 			{
 				srcs: {
