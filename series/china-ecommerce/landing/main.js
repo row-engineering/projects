@@ -1,3 +1,5 @@
+import cartSVG from '../assets/cart-svg'
+
 (function() {
 
 	const Ecommerce = {
@@ -18,9 +20,18 @@
 			let ratingsContainer = document.createElement('div')
 			ratingsContainer.classList.add('rating-container')
 			ratingsContainer.insertAdjacentHTML('afterbegin', '<p>Trending now</p>')
-			let stars = document.createElement('div')
-			stars.classList.add('stars')
-			ratingsContainer.insertAdjacentElement('beforeend', stars);
+			const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
+			const imgPath = `${base}/wp-content/projects/series/china-ecommerce/assets/stars.png`
+			let stars = 
+			`<figure class="image unloaded preload stars">
+			<div class="image__container">
+				<div class="image__wrapper">
+					<img data-src="${imgPath}"/>
+				</div>
+			</div>
+		</figure>`
+
+			ratingsContainer.insertAdjacentHTML('beforeend', stars);
 			articleContainer.insertAdjacentElement('afterbegin', ratingsContainer)
 			
 			const articles = document.querySelectorAll('.archive-content .article')
@@ -28,15 +39,11 @@
 				const info = article.querySelector('.article-info')
 				let checkout = document.createElement('div')
 				checkout.classList.add('checkout')
-				let cart = document.createElement('div')
 				let cartContainer = document.createElement('div')
-				cart.classList.add('cart')
 				cartContainer.classList.add('cartContainer')
-				cartContainer.insertAdjacentElement('afterbegin', cart)
-				let rating = document.createElement('div')
-				rating.classList.add('stars')
+				cartContainer.insertAdjacentHTML('afterbegin', cartSVG)
 				checkout.insertAdjacentElement('afterbegin', cartContainer)
-				checkout.insertAdjacentElement('afterbegin', rating)
+				checkout.insertAdjacentHTML('afterbegin', stars)
 				info.insertAdjacentElement('beforeend', checkout)
 
 				let link = article.querySelector('.article-link')

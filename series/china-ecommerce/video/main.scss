@@ -1,7 +1,13 @@
-@import '../../symlinked-styles/production/variables';
+@import '../../../symlinked-styles/production/variables';
+@import '../../../symlinked-styles/production/helpers';
 
 
 body {
+
+  .masthead {
+    z-index: 101;
+  }
+
   &.playing {
     overflow: hidden;
 
