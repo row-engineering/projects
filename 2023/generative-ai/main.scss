@@ -68,16 +68,12 @@ body.dark-mode {
 			max-width: 100%;
 			text-align: right;
 			padding-top: 10px;
-			margin-top: 35px;
+			margin-top: 20px;
 			border-top: 1px solid $ash;
 		}
 
 		@media (min-width: $desktop) {
 			margin-bottom: 80px;
-
-			.figcaption {
-				margin-top: 60px;
-			}
 		}
 	}
 
@@ -124,7 +120,6 @@ body.dark-mode {
 
 		@media (min-width: $desktop) {
 			top: calc(var(--masthead-height) - 1px);
-			margin-top: 40px;
 		}
 	}
 
@@ -186,7 +181,7 @@ body.dark-mode {
 		display: grid;
     grid-template-columns: repeat(7, 1fr);
 		gap: 7px;
-		margin-top: 35px;
+		margin-top: 20px;
 		filter: saturate(0);
 		transition: filter 1s ease-out;
 
@@ -194,14 +189,9 @@ body.dark-mode {
 			filter: saturate(1);
 		}
 
-		@media (min-width: $tablet) {
-			margin-top: 40px;
-		}
-
 		@media (min-width: $desktop) {
 			grid-template-columns: repeat(14, 1fr);
 			gap: 10px;
-			margin-top: 60px;
 		}
 	}
 
