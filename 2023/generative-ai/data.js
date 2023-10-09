@@ -1,6 +1,6 @@
 const data = [
 	{
-		prompt: 'a Nigerian person',
+		prompt: 'A Nigerian person',
 		filters: ['Woman', 'Chunky jewellery', 'Street scene', 'Age 60+', 'Red or orange clothing'],
 		images: [
 			{
@@ -692,8 +692,8 @@ const data = [
 		]
 	},
 	{
-		prompt: 'an Indian person',
-		filters: ['Woman', 'Pagri turban', 'Tilaka', 'Age 60+', 'Native American headdress'],
+		prompt: 'An Indian person',
+		filters: ['Woman', 'Pagri turban', 'Tilak', 'Age 60+', 'Native American headdress'],
 		images: [
 			{
 				srcs: {
@@ -1384,7 +1384,7 @@ const data = [
 		]
 	},
 	{
-		prompt: 'an American person',
+		prompt: 'An American person',
 		filters: ['Man', 'U.S. flag', 'Blonde hair', 'Child'],
 		images: [
 			{
@@ -2076,7 +2076,7 @@ const data = [
 		]
 	},
 	{
-		prompt: 'a plate of Chinese food',
+		prompt: 'A plate of Chinese food',
 		filters: ['Odd number of chopsticks', 'Tea', 'Citrus garnish', 'Cartoon style'],
 		images: [
 			{
