@@ -54,10 +54,8 @@
 
 	@media (min-width: $maxwidth) {
 		background: url("https://restofworld.org/wp-content/uploads/2021/03/RoW-Pandemic-Hed-Flat-2048x1152.jpg");
+		margin-left: calc((100vw - $maxwidth) / -2);
 
-		.archive-header {
-			margin-left: calc((100vw - $maxwidth) / -2);
-		}
 	}
 
 	@media (orientation: landscape) {
