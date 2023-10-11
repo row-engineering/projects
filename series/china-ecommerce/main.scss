@@ -1,8 +1,40 @@
 @import '../../symlinked-styles/production/variables';
 @import '../../symlinked-styles/production/helpers';
 
-@mixin ecommerce-colors {
-    --mast-accent: #{$bright-60};
-    --bright: #{$bright-60};
-    --body: var(--white, white);
+/**********
+*	PALETTE *
+**********/
+:root {
+	--body: var(--white, white);
+	--bright: #{$bright-60};
+}
+
+/***********
+*	MASTHEAD *
+***********/
+// TKTK
+
+.post {
+	/*********
+	*	HEADER *
+	*********/
+	&-header__text {
+		text-align: center;
+
+		&__section a {
+			background: var(--white, white);
+			color: var(--black, black);
+			border: 1px solid var(--black, black);
+			border-radius: 50px;
+		}
+	}
+
+	/**********
+	*	BAUBLES *
+	**********/
+	&-content {
+		p.has-drop-cap {
+			// DROP-CAP STYLES HERE
+		}
+	}
 }
