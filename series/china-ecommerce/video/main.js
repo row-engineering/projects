@@ -1,6 +1,20 @@
 (function () {
   const VimeoFullscreen = {
     init() {
+      console.log('ivmeeoe')
+      let index = document.currentScript.getAttribute('data-idx')
+      console.log('loading script!!!!! vimeooo')
+
+      console.log(document.currentScript)
+      console.log(index)
+      this.article = document
+      if (index) {
+        this.article = document.querySelector(`article:nth-child(${index})`)
+      } else {
+        this.article = document.querySelector('article')
+      }
+
+      this.article.classList.add('ecommerce-video')
       this.loadScript(this.run)
     },
 
@@ -15,11 +29,17 @@
     },
 
     run() {
-      var iframe = document.querySelector('.post-content .embed--vimeo iframe');
-      var player = new Vimeo.Player(iframe);
+      let iframe = this.article.querySelector('.post-content .embed--vimeo iframe');
+      let lazyLoadLink = iframe.getAttribute('data-src');
+      if (lazyLoadLink) {
+        iframe.src = lazyLoadLink
+      }
+      console.log(iframe)
+			var player = new Vimeo.Player(iframe);
+
       if (player) {
         // fix header on tall screens (make header take up 100vw)
-        let sources = document.querySelectorAll('.post-header__image source')
+        let sources = this.article.querySelectorAll('.post-header__image source')
         sources.forEach((source, idx) => {
           if (idx === 0) {
             source.setAttribute('media', '(orientation: landscape)')
@@ -29,16 +49,16 @@
         })
 
         if (r.isMobile() && document.documentElement.clientHeight > 900) {
-          let fallbackVideo = document.querySelector('#featured-video-player iframe')
-          let portraitVideo = document.querySelector('figure.post-header__image').getAttribute('data-video-portrait')
+          let fallbackVideo = this.article.querySelector('#featured-video-player iframe')
+          let portraitVideo = this.article.querySelector('figure.post-header__image').getAttribute('data-video-portrait')
 
           fallbackVideo.setAttribute('data-src', `https://player.vimeo.com/video/${portraitVideo}?autoplay=1&loop=1&autopause=0&background=1`)
           fallbackVideo.setAttribute('src', `https://player.vimeo.com/video/${portraitVideo}?autoplay=1&loop=1&autopause=0&background=1`)
         }
 
         // move byline 
-        let byline = document.querySelector('.post-subheader__byline')
-        let headerText = document.querySelector('.post-header__text')
+        let byline = this.article.querySelector('.post-subheader__byline')
+        let headerText = this.article.querySelector('.post-header__text')
         headerText.insertAdjacentElement('beforeend', byline)
         // add play button
         headerText.insertAdjacentHTML('beforeend', '<div class="play_button"><svg xmlns="http://www.w3.org/2000/svg" width="63" height="79" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg></div>')
@@ -50,20 +70,22 @@
         let embed = document.querySelector('.embed--vimeo')
         embed.insertAdjacentElement('afterbegin', closeBtn)
 
+        let that = this
         playBtn.addEventListener('click', function () {
           player.play().then(function () {
-            document.body.classList.add('playing')
+            that.article.classList.add('playing')
           })
         })
 
         closeBtn.addEventListener('click', function () {
           player.pause().then(function () {
-            document.body.classList.remove('playing')
+            that.article.classList.remove('playing')
           })
         })
       }
     }
   }
+	console.log('vido')
 
   VimeoFullscreen.init()
 }())

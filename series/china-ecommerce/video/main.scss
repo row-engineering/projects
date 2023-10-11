@@ -2,23 +2,20 @@
 @import '../../../symlinked-styles/production/helpers';
 
 
-body {
+.ecommerce-video {
 
-  .masthead {
-    z-index: 101;
+  .post-header__text {
+    z-index: 10;
   }
 
   &.playing {
     overflow: hidden;
 
-    .masthead {
-      z-index: 101;
-    }
-
     .post-content {
       .embed--vimeo.loaded {
         opacity: 1;
         pointer-events: auto;
+        z-index: 14;
 
         .closeBtn {
           display: block;
@@ -28,6 +25,7 @@ body {
 
           svg {
             fill: $pumice;
+            stroke: $pumice;
             width: 30px;
             height: 30px;
           }
@@ -92,7 +90,7 @@ body {
       top: 0;
       background-color: black;
       max-width: 100%;
-      z-index: 100;
+      //z-index: 14;
       opacity: 0;
       pointer-events: none;
 
@@ -110,12 +108,10 @@ body {
 
   @media (min-width: $tablet) {
     &.playing {
-      .masthead {
-        z-index: 15;
-      }
-
       .post-content {
         .embed--vimeo.loaded {
+          z-index: 16;
+
           .closeBtn {
             top: 25px;
             right: 30px;

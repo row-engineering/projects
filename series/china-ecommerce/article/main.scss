@@ -12,7 +12,7 @@
 
 	&__nav {
 		position: relative;
-		z-index: 200;
+		z-index: 16;
 		transition: z-index 0s ease 450ms;
 
 		&-header {
@@ -32,10 +32,10 @@
 				height: 100%;
 
 				.series_descriptor {
+                    display: none;
 					font-family: $monospace;
 					font-size: 1.2rem;
 					text-transform: uppercase;
-					@include overflow-line-ellipsis(1);
 
 					a {
 						color: white;
@@ -76,7 +76,7 @@
 		}
 
 		&-social {
-			display: flex;
+			display: none;
 			margin-right: 25px;
 
 			.share-icon {
@@ -93,7 +93,7 @@
 			position: fixed;
 			top: 50px;
 			left: 0;
-			width: fit-content;
+			width: 100%;
 			overflow-y: scroll;
 			pointer-events: none;
 			overflow-x: hidden;
@@ -192,4 +192,27 @@
 			}
 		}
 	}
+
+    @media (min-width: $tablet) {
+        &__nav-header__wrapper .series_descriptor {
+            @include overflow-line-ellipsis(1);
+        }
+
+        .china-ecommerce__nav-social {
+            display: flex;
+        }
+
+        .china-ecommerce__nav-menu {
+            width: fit-content;
+        }
+
+    }
+
+    @media (min-width: $maxwidth) {
+        &__nav-header {
+            left: 0;
+        }
+        
+
+    }
 }

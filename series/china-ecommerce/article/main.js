@@ -120,14 +120,21 @@ import social from '../../../shared/social'
 			const div = document.createElement('div')
 			div.innerHTML = response
 			const content = div.querySelector('article.post')
+			const customJS = div.querySelector('#custom-article-js')
+			
+			var script = document.createElement('script')
+			script.src = customJS.src 
+			script.setAttribute('data-idx', document.querySelectorAll('.post').length + 1)
+			script.id = 'custom-article-js'
+			document.body.insertAdjacentElement('beforeend', script)
 
-			// get id here 
+			const customCSS = div.querySelector('#custom-article-css')
+
 			this.articles[this.loadedIdx].el = content
-
 			const prevIdx = this.loadedIdx > 0 ? this.loadedIdx - 1 : this.articles.length - 1
 			this.articles[prevIdx].el.classList.remove('loading-next')
 			this.endOfPage.insertAdjacentElement('beforebegin', content)
-
+			document.head.insertAdjacentElement('beforeend', customCSS)
 			LazyLoad.observe(content)
 			Sharing.customize(content)
 
@@ -235,7 +242,6 @@ import social from '../../../shared/social'
 				const link = item.querySelector('a')
 				link.href.indexOf(location.pathname) > -1 ? item.classList.add('selected') : item.classList.remove('selected')
 			})
-
 			this.shareBtnsContainer.innerHTML = this.getShareTools()
 			Sharing.customize()
 		},
@@ -281,7 +287,7 @@ import social from '../../../shared/social'
 
 				this.tocHeading = document.querySelector('.china-ecommerce__nav .title')
 				this.tocItems = document.querySelectorAll('.china-ecommerce__toc li')
-				this.shareBtnsContainer = document.querySelector('.china-ecommerce__nav-social div')
+				this.shareBtnsContainer = document.querySelector('div.china-ecommerce__nav-social')
 			}
 		},
 

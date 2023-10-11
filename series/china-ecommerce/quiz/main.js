@@ -1,24 +1,34 @@
 import questions from './data'
 import cartSVG from '../assets/cart-svg'
 
-(function() {
-  const Quiz = {
-    init() {
+(function () {
+	const Quiz = {
+		init() {
+			console.log('quizz')
+			let index = document.currentScript.getAttribute('data-idx')
+			console.log('loading script!!!!! quiz')
+			console.log(document.currentScript)
+			console.log(index)
 			this.correctAnswers = 0
-
-			document.body.classList.add('quiz')
-
+			this.article = document
+			if (index) {
+			  this.article = document.querySelector(`article:nth-child(${index})`)
+			} else {
+			  this.article = document.querySelector('article')
+			}
+				  
+			this.article.classList.add('quiz')
 			this.insertQuiz()
 			this.insertCounter()
 			this.saveSelectors()
 			this.addListeners()
 
 			if (window.LazyLoad) {
-        LazyLoad.observe()
-      } else {
-        window.addEventListener('lazyloadReady', () => LazyLoad.observe())
+				LazyLoad.observe()
+			} else {
+				window.addEventListener('lazyloadReady', () => LazyLoad.observe())
 			}
-    },
+		},
 
 		insertQuiz() {
 			const insertionPt = document.querySelector('.post-content .chapter_break, hr')
@@ -166,7 +176,8 @@ import cartSVG from '../assets/cart-svg'
 			this.correctAnswers++
 			this.counters.forEach(c => c.innerText = this.correctAnswers)
 		},
-  }
+	}
+	console.log('quzzz')
 
-  Quiz.init()
+	Quiz.init()
 }())
