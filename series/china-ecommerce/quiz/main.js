@@ -4,6 +4,7 @@ import cartSVG from '../assets/cart-svg'
 (function() {
   const Quiz = {
     init() {
+		console.log(document.currentScript)
 			this.correctAnswers = 0
 
 			document.body.classList.add('quiz')

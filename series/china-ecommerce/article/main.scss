@@ -21,6 +21,7 @@
             position: fixed;
             background: var(--bright);
             width: 100%;
+            max-width: $maxwidth;
             height: 50px;
             top: -50px;
             border-bottom: 1px solid black;
