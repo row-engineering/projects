@@ -75,7 +75,7 @@
         closeBtn.addEventListener('click', function () {
           player.pause().then(function () {
             that.article.classList.remove('playing')
-            document.body.style.overflow = 'scroll'
+            document.body.style.removeProperty('overflow')
           })
         })
       }
