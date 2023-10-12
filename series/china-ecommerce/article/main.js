@@ -121,12 +121,13 @@ import social from '../../../shared/social'
 			div.innerHTML = response
 			const content = div.querySelector('article.post')
 			const customJS = div.querySelector('#custom-article-js')
-			
-			var script = document.createElement('script')
-			script.src = customJS.src 
-			script.setAttribute('data-idx', document.querySelectorAll('.post').length + 1)
-			script.id = 'custom-article-js'
-			document.body.insertAdjacentElement('beforeend', script)
+			if (customJS) {
+				var script = document.createElement('script')
+				script.src = customJS.src 
+				script.setAttribute('data-idx', document.querySelectorAll('.post').length + 1)
+				script.id = 'custom-article-js'
+				document.body.insertAdjacentElement('beforeend', script)	
+			}
 
 			const customCSS = div.querySelector('#custom-article-css')
 
@@ -261,7 +262,7 @@ import social from '../../../shared/social'
 									<span class="title">${this.articles[this.currentIdx].hed}</span>
 									<svg><use xlink:href='#chevron'></use></svg>
 								</button>
-								<div class="series_descriptor"><a href="/series/china-ecommerce/">Chinese E-commerce</a></div>
+								<div class="series_descriptor"><a href="/series/china-ecommerce/">China: The World's Shopping Cart</a></div>
 								<div class="china-ecommerce__nav-social">
 									${this.getShareTools()}
 								</div>

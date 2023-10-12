@@ -4,11 +4,7 @@ import cartSVG from '../assets/cart-svg'
 (function () {
 	const Quiz = {
 		init() {
-			console.log('quizz')
 			let index = document.currentScript.getAttribute('data-idx')
-			console.log('loading script!!!!! quiz')
-			console.log(document.currentScript)
-			console.log(index)
 			this.correctAnswers = 0
 			this.article = document
 			if (index) {
@@ -177,7 +173,5 @@ import cartSVG from '../assets/cart-svg'
 			this.counters.forEach(c => c.innerText = this.correctAnswers)
 		},
 	}
-	console.log('quzzz')
-
 	Quiz.init()
 }())

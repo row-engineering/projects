@@ -1,12 +1,7 @@
 (function () {
   const VimeoFullscreen = {
     init() {
-      console.log('ivmeeoe')
       let index = document.currentScript.getAttribute('data-idx')
-      console.log('loading script!!!!! vimeooo')
-
-      console.log(document.currentScript)
-      console.log(index)
       this.article = document
       if (index) {
         this.article = document.querySelector(`article:nth-child(${index})`)
@@ -34,7 +29,6 @@
       if (lazyLoadLink) {
         iframe.src = lazyLoadLink
       }
-      console.log(iframe)
 			var player = new Vimeo.Player(iframe);
 
       if (player) {
@@ -74,18 +68,18 @@
         playBtn.addEventListener('click', function () {
           player.play().then(function () {
             that.article.classList.add('playing')
+            document.body.style.overflow = 'hidden'
           })
         })
 
         closeBtn.addEventListener('click', function () {
           player.pause().then(function () {
             that.article.classList.remove('playing')
+            document.body.style.overflow = 'scroll'
           })
         })
       }
     }
   }
-	console.log('vido')
-
   VimeoFullscreen.init()
 }())
