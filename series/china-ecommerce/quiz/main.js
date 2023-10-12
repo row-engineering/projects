@@ -1,21 +1,26 @@
+import social from '../../../shared/social'
+import ChinaECommerce from '../main'
 import questions from './data'
 import cartSVG from '../assets/cart-svg'
 
 (function () {
 	const Quiz = {
 		init() {
-			let index = document.currentScript.getAttribute('data-idx')
-			this.correctAnswers = 0
 			this.article = document
+			let index = document.currentScript.getAttribute('data-idx')
 			if (index) {
 			  this.article = document.querySelector(`article:nth-child(${index})`)
 			} else {
 			  this.article = document.querySelector('article')
 			}
-				  
 			this.article.classList.add('quiz')
+
+			this.correctAnswers = 0
+
+			this.headerBaubles()
 			this.insertQuiz()
 			this.insertCounter()
+			this.insertSummary()
 			this.saveSelectors()
 			this.addListeners()
 
@@ -23,6 +28,14 @@ import cartSVG from '../assets/cart-svg'
 				LazyLoad.observe()
 			} else {
 				window.addEventListener('lazyloadReady', () => LazyLoad.observe())
+			}
+		},
+
+		headerBaubles() {
+			const header = document.querySelector('.post-header__image')
+			if (header) {
+				header.classList.add('image-baubles')
+				ChinaECommerce.imageBaubles(header.parentElement, true)
 			}
 		},
 
@@ -107,9 +120,9 @@ import cartSVG from '../assets/cart-svg'
 			const postContent = document.querySelector('.post-content')
 			const counterHTML = `
 				<div class="quiz-counter">
-					<div class="quiz-counter__icon">
+					<div class="quiz-cart quiz-counter__icon">
 						${cartSVG}
-						<span class="quiz-counter__correct">0</span>
+						<span class="quiz-cart__number quiz-counter__correct">0</span>
 					</div>
 					<div class="quiz-counter__text">
 						<span class="quiz-counter__correct">0</span>/${totalCt} correct
@@ -117,6 +130,49 @@ import cartSVG from '../assets/cart-svg'
 				</div>
 			`
 			postContent.insertAdjacentHTML('beforeend', counterHTML)
+		},
+
+		insertSummary() {
+			const totalCt = document.querySelectorAll('.quiz-q').length
+			const postContent = document.querySelector('.post-content')
+			const summaryHTML = `
+				<div class="quiz-summary">
+					<div class="quiz-cart quiz-summary__icon">
+						${cartSVG}
+						<span class="quiz-cart__number quiz-summary__correct">0</span>
+					</div>
+					<div class="quiz-summary__text">
+						Your correctly guessed <span class="quiz-summary__correct">0</span> out of <span>${totalCt}</span> of these wacky Temu items.
+					</div>
+				</div>
+			`
+			postContent.insertAdjacentHTML('beforeend', summaryHTML)
+
+			if (window.Sharing) {
+				Sharing.customize()
+			} else {
+				window.addEventListener('sharingReady', () => Sharing.customize())
+			}
+		},
+
+		getShareTools() {
+			const link = location.href + '?utm-source=sharing'
+			const linkEncoded = encodeURIComponent(link)
+
+			let socialLinks = ''
+			social.forEach(platform => {
+				let link = platform.link
+				link = link.replace(/_LINK_/g, link)
+				link = link.replace(/_ENCODEDLINK_/g, linkEncoded)
+				link = link.replace(/_HEAD_/g, document.title)
+
+				socialLinks += `
+					<a href="${link}" title="Share on ${platform.medium}" data-platform="${platform.medium}" target="_blank" rel="noopener noreferrer" class="share-btns__btn share-icon share-icon--${platform.medium}">
+						<svg><use xlink:href="#${platform.medium}"></use></svg>
+					</a>
+				`
+			})
+			return socialLinks
 		},
 
 		saveSelectors() {

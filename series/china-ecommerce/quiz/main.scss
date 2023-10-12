@@ -138,6 +138,29 @@
 		}
 	}
 
+	/************
+	*	CART ICON *
+	************/
+	&-cart {
+		position: relative;
+		border: 3px solid var(--black, black);
+		border-radius: 50%;
+
+		span {
+			position: absolute;
+			font-size: 1.4rem;
+			line-height: 1;
+			font-weight: bold;
+			text-align: center;
+			padding: 6px;
+			width: 24px;
+			height: 24px;
+			color: white;
+			background: #EF7F31;
+			border-radius: 50%;
+		}
+	}
+
 	/**********
 	*	COUNTER *
 	**********/
@@ -155,29 +178,15 @@
     transition: opacity 300ms ease;
 
 		&__icon {
-			position: relative;
 			background-color: var(--body);
 			width: 60px;
 			height: 60px;
-			padding: 13px 11px 13px 5px;
+			padding: 13px 11px 13px 7px;
 			margin-bottom: 10px;
-			border: 3px solid var(--black, black);
-			border-radius: 50%;
 
 			span {
-				position: absolute;
 				top: -9px;
 				right: -5px;
-				font-size: 1.4rem;
-				line-height: 1;
-				font-weight: bold;
-				text-align: center;
-				padding: 2px;
-				width: 24px;
-				height: 24px;
-				background: #EF7F31;
-				border-radius: 50%;
-				border: 3px solid black;
 			}
 		}
 
@@ -193,6 +202,22 @@
 
 		@media (min-width: $desktop) {
 			margin-left: 160px;
+		}
+	}
+
+	/**********
+	*	SUMMARY *
+	**********/
+	&-summary {
+		&__icon {
+			width: 100px;
+			height: 100px;
+			padding: 24px 19px 13px 13px;
+
+			span {
+				top: 0;
+				right: 0;
+			}
 		}
 	}
 }
