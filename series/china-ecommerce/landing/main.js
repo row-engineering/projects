@@ -1,4 +1,5 @@
 import cartSVG from '../assets/cart-svg'
+import ChinaECommerce from '../main'
 
 (function() {
 
@@ -6,7 +7,9 @@ import cartSVG from '../assets/cart-svg'
 		init() {
 			this.formatIntro()
 			this.alterArticles()
+			this.imageBaubles()
 		},
+
 		formatIntro() {
 			let firstParagraph = document.querySelector('.archive-content__desc p')
 			firstParagraph.classList.add('has-drop-cap')
@@ -50,6 +53,15 @@ import cartSVG from '../assets/cart-svg'
 				let h3 = document.createElement('h3')
 				h3.textContent = '0' + (parseInt(idx) + 1)
 				link.insertAdjacentElement('beforebegin', h3)
+			})
+		},
+
+		imageBaubles() {
+			const articleImages = document.querySelectorAll('.article-image')
+			articleImages.forEach((image) => {
+				image.classList.add('image-baubles')
+				ChinaECommerce.imageBaubles(image.parentElement, false)
+
 			})
 		}
 	}

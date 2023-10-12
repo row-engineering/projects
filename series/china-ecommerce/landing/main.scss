@@ -125,6 +125,11 @@
 		.articles {
 			.article-image {
 				width: 662px;
+				overflow: visible;
+
+				.image__container {
+					position: relative;
+				}
 			}
 
 			.article {
