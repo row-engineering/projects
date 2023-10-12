@@ -1,3 +1,5 @@
+// https://restofworld.org/2023/ai-image-stereotypes/
+
 import data from './data'
 import Lightbox from '../../code/lightbox/main'
 
