@@ -350,6 +350,20 @@ import social from '../../../shared/social'
 			if (navBG) {
 				navBG.addEventListener('click', () => document.body.classList.remove('china-ecommerce--nav-open'))
 			}
+
+			const embeds = document.getElementsByClassName('embed--restofworld')
+			window.addEventListener('message', e => {
+				// if (e.origin === location.origin) {
+          [...embeds].forEach(embed => {
+            const iframe = embed.querySelector('iframe')
+            if (iframe && iframe.contentWindow === e.source) {
+              if (typeof e.data === 'number') {
+								iframe.height = `${e.data}px`
+							}
+            }
+          })
+        // }
+			})
 		},
 
 
