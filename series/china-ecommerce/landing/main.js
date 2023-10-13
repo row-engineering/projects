@@ -54,6 +54,8 @@ import ChinaECommerce from '../main'
 				h3.textContent = '0' + (parseInt(idx) + 1)
 				link.insertAdjacentElement('beforebegin', h3)
 			})
+
+			articleContainer.insertAdjacentHTML('afterend', '<div class="post-footer"><div class="post-footer__contributors"><p><strong>Editing by</strong> Michael Zelenko and Victoria Turk</p><p><strong>Reporting and Research by</strong> Names go here</p><p><strong>Copy editing by</strong> Mithila Phadka</p><p><strong>Development by</strong> Anna Rasshivkina and Lily Lou</p><p><strong>Visual editing by</strong> Cengiz Yar</p><p><strong>Design by</strong> Joanne Lee </p></div></div>')
 		},
 
 		imageBaubles() {
