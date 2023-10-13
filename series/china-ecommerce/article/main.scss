@@ -213,6 +213,22 @@
 		}
 	}
 
+    // POST CONTENT 
+
+    .post .post-content>p.has-drop-cap {
+        margin-top: 65px;
+        &>span:first-child {
+            background: black;
+
+            &::before {
+                content: url(../assets/flame.png);
+                position: absolute;
+                margin-top: -6.5rem;
+                margin-left: -15px;        
+            }
+        }
+    }
+
     @media (min-width: $tablet) {
         &__nav-header__wrapper .series_descriptor {
             @include overflow-line-ellipsis(1);
