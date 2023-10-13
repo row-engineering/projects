@@ -6,16 +6,13 @@ import cartSVG from '../assets/cart-svg'
 (function () {
 	const Quiz = {
 		init() {
-			this.article = document
 			let index = document.currentScript.getAttribute('data-idx')
-			if (index) {
-			  this.article = document.querySelector(`article:nth-child(${index})`)
-			} else {
-			  this.article = document.querySelector('article')
-			}
+			this.article = index ? document.querySelector(`article:nth-child(${index})`) : document.querySelector('article')
 			this.article.classList.add('quiz')
 
 			this.correctAnswers = 0
+			this.answeredQuestions = 0
+			this.totalQuestions = questions.length
 
 			this.headerBaubles()
 			this.insertQuiz()
@@ -116,16 +113,15 @@ import cartSVG from '../assets/cart-svg'
 		},
 
 		insertCounter() {
-			const totalCt = this.article.querySelectorAll('.quiz-q').length
 			const postContent = this.article.querySelector('.post-content')
 			const counterHTML = `
 				<div class="quiz-counter">
 					<div class="quiz-cart quiz-counter__icon">
 						${cartSVG}
-						<span class="quiz-cart__number quiz-counter__correct">0</span>
+						<span class="quiz-correct quiz-cart__number">0</span>
 					</div>
 					<div class="quiz-counter__text">
-						<span class="quiz-counter__correct">0</span>/${totalCt} correct
+						<span class="quiz-correct">0</span>/${this.totalQuestions} correct
 					</div>
 				</div>
 			`
@@ -133,16 +129,23 @@ import cartSVG from '../assets/cart-svg'
 		},
 
 		insertSummary() {
-			const totalCt = this.article.querySelectorAll('.quiz-q').length
 			const postContent = this.article.querySelector('.post-content')
 			const summaryHTML = `
 				<div class="quiz-summary">
+					<div class="quiz-summary__msg">You still have questions left. Keep trying!</div>
 					<div class="quiz-cart quiz-summary__icon">
 						${cartSVG}
-						<span class="quiz-cart__number quiz-summary__correct">0</span>
+						<span class="quiz-correct quiz-cart__number">0</span>
 					</div>
-					<div class="quiz-summary__text">
-						You correctly guessed <span class="quiz-summary__correct">0</span> out of <span>${totalCt}</span> of these wacky Temu items.
+					<div class="quiz-summary__content">
+						<div class="quiz-summary__content-count">
+							You correctly guessed 
+							<br/>
+							<span class="quiz-correct">0</span> out of <span>${this.totalQuestions}</span> items in the cart.
+						</div>
+						<div class="quiz-summary__content-share">
+							${this.getShareTools()}
+						</div>
 					</div>
 				</div>
 			`
@@ -176,7 +179,8 @@ import cartSVG from '../assets/cart-svg'
 		},
 
 		saveSelectors() {
-			this.counters = this.article.querySelectorAll('.quiz-counter__correct')
+			this.counters = this.article.querySelectorAll('.quiz-correct')
+			this.summaryText = this.article.querySelector('.quiz-summary__msg')
 		},
 
 		addListeners() {
@@ -221,13 +225,56 @@ import cartSVG from '../assets/cart-svg'
 				}
 			}
 
+			this.answeredQuestions++
 			questionEl.classList.add('answered')
+			
+			this.updateSummaryText()
 		},
 
 		updateCorrectCount() {
 			this.correctAnswers++
 			this.counters.forEach(c => c.innerText = this.correctAnswers)
 		},
+
+		updateSummaryText() {
+			if (this.summaryText) {
+				let msg = 'You still have questions left. Keep trying!'
+				if (this.answeredQuestions === this.totalQuestions) {
+					const pct = Math.round(this.correctAnswers / this.totalQuestions * 100)
+
+					let options
+					if (pct >= 90) {
+						options = [
+							'Wow! Are you a brand influencer? You know a lot about online shopping!',
+							'Genius, babe',
+							'Let\'s go drop-shipping, honey'
+						]
+					} else if (pct >= 75) {
+						options = [
+							'Good eye!',
+							'Oh, happy days!',
+							'You\'re a rising star'
+						]
+					} else if (pct >= 50) {
+						options = [
+							'Better luck next time!',
+						]
+					} else {
+						options = [
+							'I wish I could be this unplugged!',
+						]
+					}
+
+					msg = this.getRandomArrayEl(options)
+				}
+
+				this.summaryText.innerText = msg
+			}
+		},
+
+		getRandomArrayEl(array) {
+			return array[Math.floor(Math.random() * array.length)]
+		}
 	}
 	Quiz.init()
 }())

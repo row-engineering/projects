@@ -367,6 +367,7 @@ import social from '../../../shared/social'
 
 			const embeds = document.getElementsByClassName('embed--restofworld')
 			window.addEventListener('message', e => {
+				// TO DO: uncomment this once we host the embed code within our own repo
 				// if (e.origin === location.origin) {
           [...embeds].forEach(embed => {
             const iframe = embed.querySelector('iframe')
