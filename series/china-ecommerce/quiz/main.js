@@ -32,7 +32,7 @@ import cartSVG from '../assets/cart-svg'
 		},
 
 		headerBaubles() {
-			const header = document.querySelector('.post-header__image')
+			const header = this.article.querySelector('.post-header__image')
 			if (header) {
 				header.classList.add('image-baubles')
 				ChinaECommerce.imageBaubles(header.parentElement, true)
@@ -40,7 +40,7 @@ import cartSVG from '../assets/cart-svg'
 		},
 
 		insertQuiz() {
-			const insertionPt = document.querySelector('.post-content .chapter_break, hr')
+			const insertionPt = this.article.querySelector('.post-content .chapter_break, hr')
 			if (insertionPt) {
 				this.removeFallbackMarkup(insertionPt)
 				this.insertQuizMarkup(insertionPt)
@@ -116,8 +116,8 @@ import cartSVG from '../assets/cart-svg'
 		},
 
 		insertCounter() {
-			const totalCt = document.querySelectorAll('.quiz-q').length
-			const postContent = document.querySelector('.post-content')
+			const totalCt = this.article.querySelectorAll('.quiz-q').length
+			const postContent = this.article.querySelector('.post-content')
 			const counterHTML = `
 				<div class="quiz-counter">
 					<div class="quiz-cart quiz-counter__icon">
@@ -133,8 +133,8 @@ import cartSVG from '../assets/cart-svg'
 		},
 
 		insertSummary() {
-			const totalCt = document.querySelectorAll('.quiz-q').length
-			const postContent = document.querySelector('.post-content')
+			const totalCt = this.article.querySelectorAll('.quiz-q').length
+			const postContent = this.article.querySelector('.post-content')
 			const summaryHTML = `
 				<div class="quiz-summary">
 					<div class="quiz-cart quiz-summary__icon">
@@ -142,7 +142,7 @@ import cartSVG from '../assets/cart-svg'
 						<span class="quiz-cart__number quiz-summary__correct">0</span>
 					</div>
 					<div class="quiz-summary__text">
-						Your correctly guessed <span class="quiz-summary__correct">0</span> out of <span>${totalCt}</span> of these wacky Temu items.
+						You correctly guessed <span class="quiz-summary__correct">0</span> out of <span>${totalCt}</span> of these wacky Temu items.
 					</div>
 				</div>
 			`
@@ -176,25 +176,25 @@ import cartSVG from '../assets/cart-svg'
 		},
 
 		saveSelectors() {
-			this.counters = document.querySelectorAll('.quiz-counter__correct')
+			this.counters = this.article.querySelectorAll('.quiz-counter__correct')
 		},
 
 		addListeners() {
-			const quizContainer = document.querySelector('.quiz-questions')
+			const quizContainer = this.article.querySelector('.quiz-questions')
 			if (quizContainer) {
 				const observer = new IntersectionObserver(entries => {
 					entries.forEach(entry => {
 						if (entry.isIntersecting) {
-							document.body.classList.add('show-counter')
+							this.article.classList.add('show-counter')
 						} else {
-							document.body.classList.remove('show-counter')
+							this.article.classList.remove('show-counter')
 						}
 					})
 				}, { threshold: 0, rootMargin: '-75% 0px 0px 0px' })
 				observer.observe(quizContainer)
 			}
 
-			const answerBtns = document.querySelectorAll('.quiz-q__options button')
+			const answerBtns = this.article.querySelectorAll('.quiz-q__options button')
 			answerBtns.forEach(btn => {
 				btn.addEventListener('click', () => this.answer(btn.parentElement))
 			})
