@@ -1,6 +1,11 @@
 @import '../main';
 
 .quiz {
+	// ARTICLE OVERRIDES
+	.post-footer__authors {
+		display: none;
+	}
+
 	/*******
 	*	QUIZ *
 	*******/
