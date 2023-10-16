@@ -1,5 +1,5 @@
 import social from '../../../shared/social'
-import ChinaECommerce from '../main'
+import Baubles from '../main'
 import questions from './data'
 import cartSVG from '../assets/cart-svg'
 
@@ -32,7 +32,13 @@ import cartSVG from '../assets/cart-svg'
 			const header = this.article.querySelector('.post-header__image')
 			if (header) {
 				header.classList.add('image-baubles')
-				ChinaECommerce.imageBaubles(header.parentElement, true)
+
+				const options = {
+					animate: true,
+					arrangement: 'minimal',
+					baubleType: 'mixed'
+				}
+				new Baubles(header.parentElement, options)
 			}
 		},
 
