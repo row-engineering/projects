@@ -32,6 +32,10 @@
 	/**********
 	*	BAUBLES *
 	**********/
+	.image-baubles .image__container {
+		position: relative;
+	}
+
 	.bauble {
 		&::after {
 			// content: '';

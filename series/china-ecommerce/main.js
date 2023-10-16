@@ -195,13 +195,13 @@ class Baubles {
 
 		const animation = this.animate ? this.animations[i % this.animations.length] : ''
 
-		if (this.baubleOpts[i].type === 'text') {
+		if (this.baubleOpts[i % this.baubleOpts.length].type === 'text') {
 			bauble.innerHTML = `
 				<div class="bauble bauble--text bauble--text--${this.bubbleDir[i % this.bubbleDir.length]}" style="--color:${this.colors[i % this.colors.length]};" data-anim="${animation}">
 					<span>${this.baubleOpts[i % this.baubleOpts.length].content}</span>
 				</div>
 			`
-		} else if (this.baubleOpts[i].type === 'icon') {
+		} else if (this.baubleOpts[i % this.baubleOpts.length].type === 'icon') {
 			bauble.innerHTML = `
 				<div class="bauble bauble--icon" style="--color:${this.colors[i % this.colors.length]};" data-anim="${animation}">
 					<svg><use xlink:href='#${this.baubleOpts[i % this.baubleOpts.length].content}'></use></svg>
