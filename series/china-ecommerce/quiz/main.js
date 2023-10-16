@@ -18,6 +18,7 @@ import cartSVG from '../assets/cart-svg'
 			this.insertQuiz()
 			this.insertCounter()
 			this.insertSummary()
+			this.summaryBaubles()
 			this.saveSelectors()
 			this.addListeners()
 
@@ -143,7 +144,7 @@ import cartSVG from '../assets/cart-svg'
 						${cartSVG}
 						<span class="quiz-correct quiz-cart__number">0</span>
 					</div>
-					<div class="quiz-summary__content">
+					<div class="quiz-summary__content image__container">
 						<div class="quiz-summary__content-count">
 							You correctly guessed 
 							<br/>
@@ -182,6 +183,20 @@ import cartSVG from '../assets/cart-svg'
 				`
 			})
 			return socialLinks
+		},
+
+		summaryBaubles() {
+			const summary = this.article.querySelector('.quiz-summary')
+			if (summary) {
+				summary.classList.add('image-baubles')
+
+				const options = {
+					animate: true,
+					arrangement: 'edges',
+					baubleType: 'icon'
+				}
+				new Baubles(summary.parentElement, options)
+			}
 		},
 
 		saveSelectors() {
