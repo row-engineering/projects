@@ -8,13 +8,15 @@
 	--body: var(--white, white);
 	--bright: #E45E00;
 }
-
-/***********
-*	MASTHEAD *
-***********/
-// TKTK
 .page,
 .post {
+	overflow-x: hidden;
+
+	/***********
+	*	MASTHEAD *
+	***********/
+	// TKTK
+
 	/*********
 	*	HEADER *
 	*********/
@@ -96,8 +98,10 @@
 
 		&--text {
 			background: var(--color);
+			font-weight: bold;
 			height: 35px;
 			padding: 5px 15px;
+			border: 2px solid black;
 			border-radius: 50px;
 
 			span {

@@ -14,7 +14,7 @@ import cartSVG from '../assets/cart-svg'
 			this.answeredQuestions = 0
 			this.totalQuestions = questions.length
 
-			this.headerBaubles()
+			this.modifyHeader()
 			this.insertQuiz()
 			this.insertCounter()
 			this.insertSummary()
@@ -26,6 +26,19 @@ import cartSVG from '../assets/cart-svg'
 				LazyLoad.observe()
 			} else {
 				window.addEventListener('lazyloadReady', () => LazyLoad.observe())
+			}
+		},
+
+		modifyHeader() {
+			this.addHeaderShareTools()
+			this.headerBaubles()
+		},
+
+		addHeaderShareTools() {
+			const postSubheader = this.article.querySelector('.post-subheader')
+			if (postSubheader) {
+				const shareHTML = `<div class="quiz-share">${this.getShareTools()}</div>`
+				postSubheader.insertAdjacentHTML('beforeend', shareHTML)
 			}
 		},
 
@@ -150,7 +163,7 @@ import cartSVG from '../assets/cart-svg'
 							<br/>
 							<span class="quiz-correct">0</span> out of <span>${this.totalQuestions}</span> items in the cart.
 						</div>
-						<div class="quiz-summary__content-share">
+						<div class="quiz-share">
 							${this.getShareTools()}
 						</div>
 					</div>
