@@ -153,8 +153,9 @@
 			svg {
 				height: 100%;
 				width: 50px;
-				stroke: var(--black);
 				fill: var(--color);
+				stroke: var(--black);
+				stroke-width: 2px;
 			}
 		}
 
