@@ -145,6 +145,9 @@ import social from '../../../shared/social'
 			}
 
 			const customCSS = div.querySelector('#custom-article-css')
+			if (customCSS) {
+				document.head.insertAdjacentElement('beforeend', customCSS)
+			}
 
 			this.articles[this.loadedIdx].el = content
 			const prevIdx = this.loadedIdx > 0 ? this.loadedIdx - 1 : this.articles.length - 1
@@ -153,7 +156,6 @@ import social from '../../../shared/social'
 			if (content.classList.contains('post--regular')) {
 				this.observer.observe(content.querySelector('.post-header'))
 			}
-			document.head.insertAdjacentElement('beforeend', customCSS)
 			LazyLoad.observe(content)
 			Sharing.customize(content)
 
