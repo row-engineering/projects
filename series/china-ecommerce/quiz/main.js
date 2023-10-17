@@ -30,8 +30,19 @@ import cartSVG from '../assets/cart-svg'
 		},
 
 		modifyHeader() {
+			this.switchHeaderArt()
 			this.addHeaderShareTools()
 			this.headerBaubles()
+		},
+
+		switchHeaderArt() {
+			const headerImg = this.article.querySelector('.post-header__image .image__wrapper')
+			if (headerImg) {
+				// TO DO: add responsive image sizes
+				const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
+				const path = `${base}/wp-content/projects/series/china-ecommerce/quiz/assets/quiz-header-sq.jpg`
+				headerImg.innerHTML = `<img src="${path}"/>`
+			}
 		},
 
 		addHeaderShareTools() {
