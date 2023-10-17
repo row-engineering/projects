@@ -89,21 +89,6 @@ import social from '../../../shared/social'
 		setInitialArticleData() {
 			this.articles[this.currentIdx].loaded = true
 			this.articles[this.currentIdx].el = document.getElementById(`post-${this.articles[this.currentIdx].id}`)
-			this.observer = new IntersectionObserver(entries => {
-				entries.forEach(entry => {
-					if (entry.isIntersecting) {
-						document.body.classList.remove('article--full')
-						document.body.classList.add('article--regular')
-					} else {
-						document.body.classList.remove('article--regular')
-						document.body.classList.add('article--full')
-					}
-				})
-			}, { threshold: 0, rootMargin: '30%' })
-
-			if (this.articles[this.currentIdx].el && this.articles[this.currentIdx].el.classList.contains('post--regular')) {
-				this.observer.observe(this.articles[this.currentIdx].el.querySelector('.post-header'))
-			}
 			this.articles[this.currentIdx].el.classList.add('post--active')
 		},
 
@@ -150,10 +135,8 @@ import social from '../../../shared/social'
 			const prevIdx = this.loadedIdx > 0 ? this.loadedIdx - 1 : this.articles.length - 1
 			this.articles[prevIdx].el.classList.remove('loading-next')
 			this.endOfPage.insertAdjacentElement('beforebegin', content)
-			if (content.classList.contains('post--regular')) {
-				this.observer.observe(content.querySelector('.post-header'))
-			}
 			document.head.insertAdjacentElement('beforeend', customCSS)
+			new Article(content)
 			LazyLoad.observe(content)
 			Sharing.customize(content)
 

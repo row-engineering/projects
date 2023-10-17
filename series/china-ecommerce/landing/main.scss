@@ -42,32 +42,47 @@
 
 	.articles {
 		border-top: 3px solid var(--black, black);
-		padding-top: 25px;
+		padding-top: 17px;
+		
+		.article-image {
+			overflow: visible;
+		}
 
 		.stars {
-			margin-bottom: 0;
+			display: flex;
+
+			.star {				
+				svg {
+					height: 18px;
+					width: 23px;
+					fill: var(--bright);
+					stroke: black;
+					stroke-width: 4px;
+				}
+			}
 		}
+
 
 		.rating-container {
 			display: flex;
 			column-gap: 15px;
-			align-items: flex-end;
-			padding-bottom: 30px;
+			align-items: center;
+			padding-bottom: 15px;
 			border-bottom: 1px solid var(--black, black);
 
 			p {
 				font-weight: bold;
 				font-family: $moderat;
 				margin-bottom: 0;
+				font-size: 1.4rem;
 			}
 		}
 
 		.article {
 			border-bottom: 1px solid var(--black, black);
-			padding-top: 35px;
 
 			h3 {
-				font-size: 4rem;
+				font-size: 2.8rem;
 				margin-bottom: 25px;
 			}
 
@@ -75,14 +90,14 @@
 				display: flex;
 				margin-top: 17px;
 				align-items: center;
-				column-gap: 25px;
+				column-gap: 15px;
 
 				.cartContainer {
 					border: 1px solid var(--black, black);
 					border-radius: 20px;
-					width: 67px;
-					height: 37px;
-					padding: 4px 20px 0 16px;
+					width: 38px;
+					height: 21px;
+					padding: 0 11px 0 9px;
 				}
 			}
 
@@ -96,9 +111,7 @@
 			}
 
 			&-info__byline {
-				font-family: $monospace;
-				font-size: 1.4rem;
-				text-transform: uppercase;
+				//font-size: 1.4rem;
 				color: $ash;
 
 				a {
@@ -123,9 +136,25 @@
 		}
 
 		.articles {
+			padding-top: 25px;
+
+			.stars {
+				.star svg {
+					height: 31px;
+					width: 40px;
+				}
+			}
+
+			.rating-container {
+				padding-bottom: 30px;
+				
+				p {
+					font-size: 1.8rem;
+				}	
+			}
+
 			.article-image {
-				width: 662px;
-				overflow: visible;
+				width: 520px;
 
 				.image__container {
 					position: relative;
@@ -133,7 +162,7 @@
 			}
 
 			.article {
-				padding-top: 92px;
+				padding: 80px 0;
 
 				h3 {
 					margin-right: 35px;
@@ -142,14 +171,17 @@
 				.checkout {
 					margin-top: 17px;
 					align-items: center;
+					column-gap: 25px;
+
+					.cartContainer {
+						width: 67px;
+						height: 37px;
+						padding: 4px 20px 0 16px;	
+					}
 				}
 
 				&-info__title.headline {
 					font-size: 3.6rem;
-				}
-
-				&-info__byline {
-					font-size: 1.8rem;
 				}
 			}
 		}

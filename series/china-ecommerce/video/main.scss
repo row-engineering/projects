@@ -4,8 +4,26 @@
 
 .ecommerce-video {
 
-  .post-header__text {
-    z-index: 10;
+  .post-header {
+    color: white;
+    position: relative;
+    height: calc(var(--vh, 1vh) * 100);
+    overflow: hidden;
+
+    &__text {
+      z-index: 10;
+    }
+  
+    &__image {
+      height: 100%;
+      max-width: initial;
+      margin: auto;
+    }
+  }
+
+  .post-image-credit,
+  .post-subheader {
+    position: relative;
   }
 
   &.playing {
@@ -20,6 +38,12 @@
           position: absolute;
           top: calc((100vh - 56.25vw)/2 - 50px);
           right: 15px;
+          cursor: pointer;
+          transition: opacity 150ms ease-out;
+
+          &:hover {
+            opacity: .5;
+          }
 
           svg {
             fill: $pumice;
@@ -38,8 +62,10 @@
 
   .post-header {
     .post-header__text {
+      position: absolute;
       display: grid;
       top: 0;
+      bottom: 0;
       width: 100vw;
       max-width: $maxwidth;
       justify-content: center;
@@ -75,10 +101,25 @@
         }
       }
 
+      .post-subheader__meta-date {
+        font-size: 1.2rem;
+        font-family: $monospace;
+        margin-top: 15px;
+      }
+
       .play_button {
         margin-top: 70px;
+        transition: opacity 150ms ease-out;
+
+        &:hover {
+          opacity: .5;
+        }
       }
     }
+  }
+
+  .post-subheader {
+    display: none;
   }
 
   .post-content {
@@ -101,6 +142,25 @@
 
     .closeBtn {
       display: none;
+    }
+  }
+
+  .post-footer {
+    .post-footer__donate,
+    .post-footer__authors {
+      display: none;
+    }
+
+    .post-footer__contributors {
+      border-top: 1px solid var(black, black);
+    }
+  }
+
+  @media (min-width: $fullwell) {
+    .post-image-credit {
+      position: absolute;
+      right: 0;
+      max-width: 300px;  
     }
   }
 
@@ -127,8 +187,22 @@
     }
   }
 
+  @media (min-width: $desktop) {
+    .post-image-credit {
+      position: absolute;
+      right: 0;
+      max-width: 270px;
+    }
+  }
+
+  @media (min-width: 1140px) {
+    .post-image-credit {
+      max-width: calc(50vw - 300px);  
+    }
+  }
+
   @media (min-height: 900px) {
-    &.article--full .post-header {
+    .post-header {
       height: calc(var(--vh, 1vh) * 100);
 
       &__image .image__container {
@@ -136,7 +210,7 @@
       }
     }
 
-    .post--full .post-header__image #featured-video-player iframe {
+    .post-header__image #featured-video-player iframe {
       width: 100vw;
       height: 177.77vw;
       min-height: calc(var(--vh, 1vh) * 100);

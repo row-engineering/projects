@@ -1,5 +1,5 @@
 import cartSVG from '../assets/cart-svg'
-import ChinaECommerce from '../main'
+import Baubles from '../main'
 
 (function() {
 
@@ -23,16 +23,8 @@ import ChinaECommerce from '../main'
 			let ratingsContainer = document.createElement('div')
 			ratingsContainer.classList.add('rating-container')
 			ratingsContainer.insertAdjacentHTML('afterbegin', '<p>Trending now</p>')
-			const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
-			const imgPath = `${base}/wp-content/projects/series/china-ecommerce/assets/stars.png`
-			let stars = 
-			`<figure class="image unloaded preload stars">
-			<div class="image__container">
-				<div class="image__wrapper">
-					<img data-src="${imgPath}"/>
-				</div>
-			</div>
-		</figure>`
+			let star = "<div class='star'><svg><use xlink:href='#star'></use></svg></div>"
+			let stars = "<div class='stars'>" + star + star + star + star + star + '</div>'
 
 			ratingsContainer.insertAdjacentHTML('beforeend', stars);
 			articleContainer.insertAdjacentElement('afterbegin', ratingsContainer)
@@ -62,9 +54,14 @@ import ChinaECommerce from '../main'
 			const articleImages = document.querySelectorAll('.article-image')
 			articleImages.forEach((image) => {
 				image.classList.add('image-baubles')
-				ChinaECommerce.imageBaubles(image.parentElement, false)
-
 			})
+
+			const options = {
+				animate: false,
+				arrangement: 'minimal',
+				baubleType: 'icon'
+			}
+			new Baubles(document.body, options)
 		}
 	}
 
