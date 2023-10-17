@@ -9,54 +9,29 @@ import shuffle from '../../shared/utils/shuffle'
  *
  * OPTIONS:
  * - arrangement: see above
- * - skipSides: if some edge(s) should not get baubled
+ * - skipSides: if some edge(s) should not get baubled (does not apply when arrangement is 'maximal')
  * - baubleType: icon, text or mixed
  * - animate: should they wiggle jiggle?
  */
 
 class Baubles {
 	constructor(container, options) {
-		this.baubleOpts = [
-			{
-				type: 'text',
-				content: 'Limited Time Offer'
-			},
-			{
-				type: 'text',
-				content: 'Hot!'
-			},
-			{
-				type: 'text',
-				content: '#1 Best Seller'
-			},
-			{
-				type: 'text',
-				content: 'Blowout Sale'
-			},
-			{
-				type: 'text',
-				content: '<svg><use xlink:href="#lightning"></use></svg> Flash Sale'
-			},
-			{
-				type: 'text',
-				content: '<svg><use xlink:href="#lightning"></use></svg> Lightning Deal'
-			},
-			{
-				type: 'icon',
-				content: 'star'
-			},
-			{
-				type: 'icon',
-				content: 'flame'
-			},
-			{
-				type: 'icon',
-				content: 'lightning'
-			},
-		]
-		this.colors 		= ['#EF7F31', '#D74E45', '#FF97FE']
-		this.bubbleDir 	= ['bottom', 'left', 'right', 'none']
-		this.placement 	= ['top', 'right', 'bottom', 'left']
+		this.baubleOpts = {
+			text: [ 
+				'Limited Time Offer',
+				'Hot!',
+				'#1 Best Seller',
+				'Blowout Sale',
+				'<svg><use xlink:href="#lightning"></use></svg> Flash Sale',
+				'<svg><use xlink:href="#lightning"></use></svg> Lightning Deal'
+			],
+			icon: [
+				'star',
+				'flame',
+				'lightning'
+			]
+		}
+		this.colors 		= ['#EF7F31', '#E3291C', '#FF97FE', '#3AB091']
 		this.animations	= ['pop', 'swell', 'wiggle']
 
 		this.arrangement 	= options.arrangement || 'minimal'
@@ -66,16 +41,6 @@ class Baubles {
 
 		this.container		= container
 		this.baubles			= []
-
-		if (this.skipSides) {
-			this.placement = this.placement.filter(s => this.skipSides.indexOf(s) < 0)
-		}
-
-		if (this.baubleType === 'icon') {
-			this.baubleOpts = this.baubleOpts.filter(b => b.type === 'icon')
-		} else if (this.baubleType === 'text') {
-			this.baubleOpts = this.baubleOpts.filter(b => b.type === 'text')
-		}
 
 		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 			this.animate = false
@@ -92,11 +57,10 @@ class Baubles {
 	createImageBaubles() {
 		const images = this.container.querySelectorAll('.image-baubles')
 		images.forEach(img => {
-			this.baubles = shuffle(this.baubles)
-			this.colors = shuffle(this.colors)
-			this.bubbleDir = shuffle(this.bubbleDir)
-			this.placement = shuffle(this.placement)
-			this.animations = shuffle(this.animations)
+			this.baubleOpts.text 	= shuffle(this.baubleOpts.text)
+			this.baubleOpts.icon 	= shuffle(this.baubleOpts.icon)
+			this.colors 					= shuffle(this.colors)
+			this.animations 			= shuffle(this.animations)
 
 			const distributionGrid = this.getDistributionGrid(img)
 
@@ -111,13 +75,13 @@ class Baubles {
 
 	getDistributionGrid(img) {
 		let grid = []
-		
+
 		if (this.arrangement === 'maximal') {
 			const horizontalDistribRange = Math.floor(80/(img.clientWidth/300))
 			const verticalDistribRange = Math.floor(80/(img.clientHeight/200))
 			const horizontal = this.getPositionRanges(horizontalDistribRange)
 			const vertical = this.getPositionRanges(verticalDistribRange)
-			
+
 			horizontal.forEach(hRange => {
 				vertical.forEach(vRange => {
 					grid.push({
@@ -127,51 +91,63 @@ class Baubles {
 				})
 			})
 		} else if (this.arrangement === 'edges') {
-			grid = [
-				{	// top edge, first half
-					hRange: [10,50],
+			if (this.skipSides.indexOf('top') < 0) {
+				grid.push({	// top edge, first half
+					hRange: [10,40],
 					vRange: [0,0],
-				},
-				{	// top edge, second half
-					hRange: [50,90],
+				})
+				grid.push({	// top edge, second half
+					hRange: [60,90],
 					vRange: [0,0],
-				},
-				{	// right edge
+				})
+			}
+			if (this.skipSides.indexOf('right') < 0) {
+				grid.push({	// right edge
 					hRange: [100,100],
 					vRange: [30,70],
-				},
-				{	// bottom edge, first half
-					hRange: [10,50],
+				})
+			}
+			if (this.skipSides.indexOf('bottom') < 0) {
+				grid.push({	// bottom edge, first half
+					hRange: [10,40],
 					vRange: [100,100],
-				},
-				{	// bottom edge, second half
-					hRange: [50,90],
+				})
+				grid.push({	// bottom edge, second half
+					hRange: [60,90],
 					vRange: [100,100],
-				},
-				{	// left edge
+				})
+			}
+			if (this.skipSides.indexOf('left') < 0) {
+				grid.push({	// left edge
 					hRange: [0,0],
 					vRange: [30,70],
-				},
-			]
+				})
+			}
 		} else if (this.arrangement === 'minimal') {
-			grid = [
-				{	// top edge
+			if (this.skipSides.indexOf('top') < 0) {
+				grid.push({	// top edge
 					hRange: [30,70],
 					vRange: [0,0],
-				},
-				{	// right edge
+				})
+			}
+			if (this.skipSides.indexOf('right') < 0) {
+				grid.push({	// right edge
 					hRange: [100,100],
 					vRange: [30,70],
-				},
-				{	// bottom edge
+				})
+			}
+			if (this.skipSides.indexOf('bottom') < 0) {
+				grid.push({	// bottom edge
 					hRange: [30,70],
 					vRange: [100,100],
-				},
-				{	// left edge
+				})
+			}
+			if (this.skipSides.indexOf('left') < 0) {
+				grid.push({	// left edge
 					hRange: [0,0],
 					vRange: [30,70],
-				},
-			]
+				})
+			}
 		}
 
 		return grid
@@ -195,16 +171,25 @@ class Baubles {
 
 		const animation = this.animate ? this.animations[i % this.animations.length] : ''
 
-		if (this.baubleOpts[i % this.baubleOpts.length].type === 'text') {
+		let baubleType = this.baubleType
+		if (this.baubleType === 'mixed') {
+			if (positionX < 10 || positionX > 90) {
+				baubleType = 'icon'
+			} else {
+				baubleType = (i % 2 === 0) ? 'text' : 'icon'
+			}
+		}
+
+		if (baubleType === 'text') {
 			bauble.innerHTML = `
-				<div class="bauble bauble--text bauble--text--${this.bubbleDir[i % this.bubbleDir.length]}" style="--color:${this.colors[i % this.colors.length]};" data-anim="${animation}">
-					<span>${this.baubleOpts[i % this.baubleOpts.length].content}</span>
+				<div class="bauble bauble--text" style="--color:${this.colors[i % this.colors.length]};" data-anim="${animation}">
+					<span>${this.baubleOpts.text[i % this.baubleOpts.text.length]}</span>
 				</div>
 			`
-		} else if (this.baubleOpts[i % this.baubleOpts.length].type === 'icon') {
+		} else {
 			bauble.innerHTML = `
 				<div class="bauble bauble--icon" style="--color:${this.colors[i % this.colors.length]};" data-anim="${animation}">
-					<svg><use xlink:href='#${this.baubleOpts[i % this.baubleOpts.length].content}'></use></svg>
+					<svg><use xlink:href='#${this.baubleOpts.icon[i % this.baubleOpts.icon.length]}'></use></svg>
 				</div>
 			`
 		}
