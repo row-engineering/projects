@@ -1,4 +1,3 @@
-import social from '../../../shared/social'
 import Baubles from '../main'
 import questions from './data'
 import cartSVG from '../assets/cart-svg'
@@ -43,16 +42,8 @@ import cartSVG from '../assets/cart-svg'
 				const path = `${base}/wp-content/projects/series/china-ecommerce/quiz/assets/quiz-header-sq.jpg`
 				headerImg.innerHTML = `<img src="${path}"/>`
 			}
-		},
-
-		addHeaderShareTools() {
-			const postSubheader = this.article.querySelector('.post-subheader')
-			if (postSubheader) {
-				const shareHTML = `<div class="quiz-share">${this.getShareTools()}</div>`
-				postSubheader.insertAdjacentHTML('beforeend', shareHTML)
-			}
-		},
-
+		}, 
+		
 		headerBaubles() {
 			const header = this.article.querySelector('.post-header__image')
 			if (header) {
@@ -174,39 +165,11 @@ import cartSVG from '../assets/cart-svg'
 							<br/>
 							<span class="quiz-correct">0</span> out of <span>${this.totalQuestions}</span> items in the cart.
 						</div>
-						<div class="quiz-share">
-							${this.getShareTools()}
-						</div>
 					</div>
 				</div>
 			`
 			postContent.insertAdjacentHTML('beforeend', summaryHTML)
 
-			if (window.Sharing) {
-				Sharing.customize()
-			} else {
-				window.addEventListener('sharingReady', () => Sharing.customize())
-			}
-		},
-
-		getShareTools() {
-			const link = location.href + '?utm-source=sharing'
-			const linkEncoded = encodeURIComponent(link)
-
-			let socialLinks = ''
-			social.forEach(platform => {
-				let link = platform.link
-				link = link.replace(/_LINK_/g, link)
-				link = link.replace(/_ENCODEDLINK_/g, linkEncoded)
-				link = link.replace(/_HEAD_/g, document.title)
-
-				socialLinks += `
-					<a href="${link}" title="Share on ${platform.medium}" data-platform="${platform.medium}" target="_blank" rel="noopener noreferrer" class="share-btns__btn share-icon share-icon--${platform.medium}">
-						<svg><use xlink:href="#${platform.medium}"></use></svg>
-					</a>
-				`
-			})
-			return socialLinks
 		},
 
 		summaryBaubles() {

@@ -4,6 +4,7 @@
 	&.page--article.show-nav .masthead {
 		display: none;
 	}
+
     .post.has-gradient .post-header,
     .post-header {
         &__text {
@@ -12,6 +13,37 @@
 
         &::after {
             z-index: inherit;
+        }
+    }
+
+    .post-subheader {
+        display: grid;
+        align-items: end;
+        border-bottom: 3px solid var(--bright);
+        padding-bottom: 20px;
+    
+        &__byline {
+		    grid-row: 1;
+    	    grid-column: 1;
+        }
+
+        &__meta {
+            grid-column: 1;
+            grid-row: 2;
+            padding-bottom: 0;
+            border-bottom: 0;
+        }
+
+        .article-share {
+            display: flex;
+            justify-content: flex-end;
+            grid-column: 2;
+            grid-row: 1/span 2;
+            transform: translateY(5px);
+
+            svg {
+                fill: black;
+            }
         }
     }
 
