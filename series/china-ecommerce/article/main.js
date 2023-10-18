@@ -106,8 +106,10 @@ import iconSprite from '../assets/icon-sprite'
 		addFlameDropcap(article) {
 			document.body.insertAdjacentHTML('afterbegin', iconSprite)
 			let dropcap = article.querySelector('.has-drop-cap')
-			let flame = "<div class='flame dropcap-accent'><svg><use xlink:href='#flame'></use></svg></div>"
-			dropcap.insertAdjacentHTML('beforebegin', flame)
+			if (dropcap) {
+				let flame = "<div class='flame dropcap-accent'><svg><use xlink:href='#flame'></use></svg></div>"
+				dropcap.insertAdjacentHTML('beforebegin', flame)	
+			}
 		},
 
 		onScroll() {
