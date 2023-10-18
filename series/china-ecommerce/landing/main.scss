@@ -116,6 +116,26 @@
 
 				a {
 					color: $ash;
+					font-weight: bold;
+				}
+			}
+		}
+	}
+
+	.post-footer {
+		&__contributors {
+			font-family: $monospace;
+			margin: 3.5rem auto;
+			width: fit-content;
+
+			p {
+				font-family: inherit;
+				font-size: 1.2rem;
+				line-height: 1.5;
+
+				strong {
+					font-family: $moderat;
+					font-size: 1.4rem;
 				}
 			}
 		}
@@ -182,25 +202,6 @@
 
 				&-info__title.headline {
 					font-size: 3.6rem;
-				}
-			}
-		}
-
-		.post-footer {
-			&__contributors {
-				font-family: $monospace;
-				margin: 3.5rem auto;
-				width: fit-content;
-
-				p {
-					font-family: inherit;
-					font-size: 1.2rem;
-					line-height: 1.5;
-	
-					strong {
-						font-family: $moderat;
-						font-size: 1.4rem;
-					}
 				}
 			}
 		}
