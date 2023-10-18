@@ -6,6 +6,50 @@
 		display: none;
 	}
 
+	/*********
+	*	HEADER *
+	*********/
+	.post{
+		&-header__image {
+			width: 70vh;
+			max-width: calc(100% - 40px);
+			margin: 40px auto;
+
+			.image__wrapper {
+				@include center-image(100%);
+				border: 3px solid var(--black, black);
+				border-radius: 20px;
+			}
+		}
+
+		&-subheader {
+			display: grid;
+			align-items: end;
+			border-bottom: 3px solid var(--bright);
+			padding-bottom: 20px;
+
+			&__byline {
+				grid-row: 1;
+				grid-column: 1;
+			}
+
+			&__meta {
+				grid-column: 1;
+				grid-row: 2;
+				padding-bottom: 0;
+				border-bottom: 0;
+			}
+
+			.quiz-share {
+				grid-column: 2;
+				grid-row: 1 / span 2;
+				display: flex;
+				justify-content: flex-end;
+				transform: translateY(5px);
+			}
+		}
+	}
+
 	/*******
 	*	QUIZ *
 	*******/
@@ -152,7 +196,7 @@
 
 		+ .chapter_break {
 			width: 100%;
-    	height: 1px;
+			height: 1px;
 			margin: 0 auto;
 			background-color: var(--black, black);
 
@@ -195,16 +239,16 @@
 	**********/
 	&-counter {
 		position: fixed;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
 		width: 100%;
-    bottom: 20px;
-    left: 50%;
+		bottom: 20px;
+		left: 50%;
 		transform: translateX(-50%);
 		opacity: 0;
-    z-index: 15;
-    transition: opacity 300ms ease;
+		z-index: 15;
+		transition: opacity 300ms ease;
 
 		&__icon {
 			width: 60px;
