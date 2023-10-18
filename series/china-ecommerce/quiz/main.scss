@@ -272,6 +272,15 @@
 					font-weight: bold;
 				}
 			}
+
+			.article-share {
+				display: flex;
+				justify-content: center;
+
+				svg {
+					fill: white;
+				}
+			}
 		}
 	}
 }
