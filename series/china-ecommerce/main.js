@@ -31,7 +31,7 @@ class Baubles {
 				'lightning'
 			]
 		}
-		this.colors 		= ['#EF7F31', '#E3291C', '#FF97FE', '#3AB091']
+		this.colors 		= ['#EF7F31', '#D32216', '#FF97FE']
 		this.animations	= ['pop', 'swell', 'wiggle']
 
 		this.arrangement 	= options.arrangement || 'minimal'

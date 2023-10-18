@@ -108,7 +108,7 @@
 			}
 
 			&__answer {
-				background: var(--pumice, $pumice);
+				background: #F6F6F6;				;
 				font-size: 1.8rem;
 				max-height: 0;
 				overflow: hidden;
@@ -121,11 +121,15 @@
 				figure {
 					margin-top: 35px;
 				}
+
+				.dark-mode & {
+					background: var(--accent);
+				}
 			}
 
 			&:not(.answered) {
 				.quiz-q__options li:hover {
-					background-color: var(--ash, $ash);
+					background-color: #A4A4A4;
 
 					button {
 						color: white;
@@ -166,6 +170,10 @@
 		background-color: var(--body);
 		border: 3px solid var(--black, black);
 		border-radius: 50%;
+
+		svg {
+			fill: var(--black, black);
+		}
 
 		span {
 			position: absolute;
