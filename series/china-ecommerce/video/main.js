@@ -7,6 +7,8 @@
         this.article = document.querySelector(`article:nth-child(${index})`)
       } else {
         this.article = document.querySelector('article')
+        document.body.classList.remove('article--full')
+        document.body.classList.add('article--medium')
       }
 
       this.article.classList.add('ecommerce-video')
