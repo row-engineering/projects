@@ -138,4 +138,11 @@
 			margin: auto;
 		}
 	}
+
+	@media (min-width: $mw-plus) {
+		.post-header,
+		.post-header__text {
+			max-height: 760px;
+		}
+	}
 }
