@@ -16,6 +16,9 @@ import Baubles from '../main'
 			const dropcap = firstParagraph.textContent[0];
 			firstParagraph.textContent = firstParagraph.textContent.slice(1)
 			firstParagraph.innerHTML = '<span>' + dropcap + '</span>' + firstParagraph.textContent
+			let flame = "<div class='flame dropcap-accent'><svg><use xlink:href='#flame'></use></svg></div>"
+			firstParagraph.insertAdjacentHTML('beforebegin', flame)
+
 		},
 		
 		alterArticles() {
@@ -59,7 +62,7 @@ import Baubles from '../main'
 			const options = {
 				animate: false,
 				arrangement: 'minimal',
-				baubleType: 'icon'
+				skipSides: ['right']
 			}
 			new Baubles(document.body, options)
 		}

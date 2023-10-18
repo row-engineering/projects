@@ -1,5 +1,6 @@
 import ajax from '../../../shared/utils/ajax'
 import social from '../../../shared/social'
+import iconSprite from '../assets/icon-sprite'
 
 (function () {
 
@@ -63,6 +64,7 @@ import social from '../../../shared/social'
 			this.saveArticlesData(articles)
 			this.setInitialIdx()
 			this.setInitialArticleData()
+			this.addFlameDropcap(document)
 			this.addCustomNav()
 		},
 
@@ -99,6 +101,13 @@ import social from '../../../shared/social'
 			this.articles[this.currentIdx].loaded = true
 			this.articles[this.currentIdx].el = document.getElementById(`post-${this.articles[this.currentIdx].id}`)
 			this.articles[this.currentIdx].el.classList.add('post--active')
+		},
+
+		addFlameDropcap(article) {
+			document.body.insertAdjacentHTML('afterbegin', iconSprite)
+			let dropcap = article.querySelector('.has-drop-cap')
+			let flame = "<div class='flame dropcap-accent'><svg><use xlink:href='#flame'></use></svg></div>"
+			dropcap.insertAdjacentHTML('beforebegin', flame)
 		},
 
 		onScroll() {
@@ -152,6 +161,7 @@ import social from '../../../shared/social'
 			LazyLoad.observe(content)
 			Sharing.customize(content)
 			this.addHeaderShareTools(content)
+			this.addFlameDropcap(content)
 
 			this.loading = false
 		},

@@ -9,6 +9,11 @@
     .post-header {
         &__text {
             z-index: 15;
+
+            &__title {
+                margin-left: auto;
+                margin-right: auto;
+            }
         }
 
         &::after {
@@ -252,19 +257,23 @@
 
     // POST CONTENT 
 
-    .post .post-content>p.has-drop-cap {
-        margin-top: 65px;
-        &>span:first-child {
-            background: black;
+    .post .post-content>.flame.dropcap-accent {
+        margin-bottom: -13px;
 
-            &::before {
-                content: url(../assets/flame.png);
-                position: absolute;
-                margin-top: -7.5rem;
-                margin-left: -15px;        
-            }
+        svg {
+            width: 27px;
+            height: 41px;
+            fill: #E3291C;
+            stroke: black;
+            stroke-width: 3px;
         }
-    }
+
+        & + p.has-drop-cap {
+            &>span:first-child {
+                background: black;
+            }
+        }    
+    }    
 
     @media (min-width: $tablet) {
         &__nav-header__wrapper .series_descriptor {

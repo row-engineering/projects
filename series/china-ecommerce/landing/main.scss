@@ -9,9 +9,22 @@
 		p {
 			font-family: $gtsectra;
 			font-size: 1.8rem;
+		}
 
-			&.has-drop-cap {
-				>span:first-child {
+		&>.flame.dropcap-accent {
+			margin-bottom: -13px;
+	
+			svg {
+				width: 27px;
+				height: 41px;
+				fill: #E3291C;
+				stroke: black;
+				stroke-width: 3px;
+			}
+	
+			& + p.has-drop-cap {
+				&>span:first-child {
+					background: black;
 					font-family: $moderat;
 					float: left;
 					font-size: 9.6rem;
@@ -21,22 +34,14 @@
 					text-align: center;
 					margin: 6px 10px 0 0;
 					padding-top: .1em;
-					background: var(--black, black);
-					color: var(--body);
-
-					&::before {
-						content: url(../assets/flame.png);
-						position: absolute;
-						margin-top: -7.5rem;
-						margin-left: -3px;
-					}
+					color: var(--body);	
 				}
 
 				@supports (-ms-ime-align:auto) {
 					padding-top: 0;
 					padding-bottom: .1em;
-				}
-			}
+				}	
+			}    
 		}
 	}
 
