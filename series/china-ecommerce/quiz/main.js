@@ -31,7 +31,6 @@ import cartSVG from '../assets/cart-svg'
 
 		modifyHeader() {
 			this.switchHeaderArt()
-			this.addHeaderShareTools()
 			this.headerBaubles()
 		},
 
@@ -43,16 +42,8 @@ import cartSVG from '../assets/cart-svg'
 				const path = `${base}/wp-content/projects/series/china-ecommerce/quiz/assets/quiz-header-sq.jpg`
 				headerImg.innerHTML = `<img src="${path}"/>`
 			}
-		},
-
-		addHeaderShareTools() {
-			const postSubheader = this.article.querySelector('.post-subheader')
-			if (postSubheader) {
-				const shareHTML = `<div class="quiz-share">${this.getShareTools()}</div>`
-				postSubheader.insertAdjacentHTML('beforeend', shareHTML)
-			}
-		},
-
+		}, 
+		
 		headerBaubles() {
 			const header = this.article.querySelector('.post-header__image')
 			if (header) {
@@ -174,14 +165,14 @@ import cartSVG from '../assets/cart-svg'
 							<br/>
 							<span class="quiz-correct">0</span> out of <span>${this.totalQuestions}</span> items in the cart.
 						</div>
-						<div class="quiz-share">
+						<div class="article-share">
 							${this.getShareTools()}
-						</div>
+						</div>					
 					</div>
 				</div>
 			`
 			postContent.insertAdjacentHTML('beforeend', summaryHTML)
-
+			
 			if (window.Sharing) {
 				Sharing.customize()
 			} else {

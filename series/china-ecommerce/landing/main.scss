@@ -57,7 +57,7 @@
 					width: 23px;
 					fill: var(--bright);
 					stroke: black;
-					stroke-width: 4px;
+					stroke-width: 5px;
 				}
 			}
 		}
@@ -82,8 +82,8 @@
 			border-bottom: 1px solid var(--black, black);
 
 			h3 {
-				font-size: 2.8rem;
-				margin-bottom: 25px;
+				font-size: 2.4rem;
+				margin-bottom: 10px;
 			}
 
 			.checkout {
@@ -111,11 +111,30 @@
 			}
 
 			&-info__byline {
-				//font-size: 1.4rem;
 				color: $ash;
 
 				a {
 					color: $ash;
+					font-weight: bold;
+				}
+			}
+		}
+	}
+
+	.post-footer {
+		&__contributors {
+			font-family: $monospace;
+			margin: 3.5rem auto;
+			width: fit-content;
+
+			p {
+				font-family: inherit;
+				font-size: 1.2rem;
+				line-height: 1.5;
+
+				strong {
+					font-family: $moderat;
+					font-size: 1.4rem;
 				}
 			}
 		}
@@ -140,8 +159,9 @@
 
 			.stars {
 				.star svg {
-					height: 31px;
-					width: 40px;
+					height: 20px;
+					width: 27px;
+					stroke-width: 6px;
 				}
 			}
 
@@ -162,9 +182,11 @@
 			}
 
 			.article {
-				padding: 80px 0;
+				padding: 35px 0 15px;
 
 				h3 {
+					font-size: 2.8rem;
+					margin-bottom: 0;	
 					margin-right: 35px;
 				}
 
@@ -174,34 +196,21 @@
 					column-gap: 25px;
 
 					.cartContainer {
-						width: 67px;
-						height: 37px;
-						padding: 4px 20px 0 16px;	
+						width: 50px;
+						height: 30px;
+						padding: 5px 15px 0 13px;
+						margin-top: -5px;	
 					}
 				}
 
 				&-info__title.headline {
 					font-size: 3.6rem;
 				}
-			}
-		}
 
-		.post-footer {
-			&__contributors {
-				font-family: $monospace;
-				margin: 3.5rem auto;
-				width: fit-content;
-
-				p {
-					font-family: inherit;
-					font-size: 1.2rem;
-					line-height: 1.5;
-	
-					strong {
-						font-family: $moderat;
-						font-size: 1.4rem;
-					}
+				&-info__byline {
+					font-size: 1.6rem;
 				}
+	
 			}
 		}
 	}

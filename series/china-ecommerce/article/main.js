@@ -39,11 +39,20 @@ import social from '../../../shared/social'
 		},
 
 		init(articles) {
+			this.addHeaderShareTools(document)
 			this.initHistory()
 			this.initArticleLazyLoading(articles)
 			this.addEventListeners()
 
 			document.body.classList.add('china-ecommerce')
+		},
+
+		addHeaderShareTools(article) {
+			const postSubheader = article.querySelector('.post-subheader')
+			if (postSubheader) {
+				const shareHTML = `<div class="article-share">${this.getShareTools(false)}</div>`
+				postSubheader.insertAdjacentHTML('beforeend', shareHTML)
+			}
 		},
 
 		/****************
@@ -138,10 +147,11 @@ import social from '../../../shared/social'
 			const prevIdx = this.loadedIdx > 0 ? this.loadedIdx - 1 : this.articles.length - 1
 			this.articles[prevIdx].el.classList.remove('loading-next')
 			this.endOfPage.insertAdjacentElement('beforebegin', content)
-			document.head.insertAdjacentElement('beforeend', customCSS)
+
 			new Article(content)
 			LazyLoad.observe(content)
 			Sharing.customize(content)
+			this.addHeaderShareTools(content)
 
 			this.loading = false
 		},
@@ -306,7 +316,7 @@ import social from '../../../shared/social'
 			return articleLinks
 		},
 
-		getShareTools() {
+		getShareTools(isArticleNavBar = true) {
 			const link = location.href + '?utm-source=sharing'
 			const linkEncoded = encodeURIComponent(link)
 
@@ -315,7 +325,7 @@ import social from '../../../shared/social'
 				let link = platform.link
 				link = link.replace(/_LINK_/g, link)
 				link = link.replace(/_ENCODEDLINK_/g, linkEncoded)
-				link = link.replace(/_HEAD_/g, this.articles[this.currentIdx].hed)
+				link = isArticleNavBar ? link.replace(/_HEAD_/g, this.articles[this.currentIdx].hed) : link.replace(/_HEAD_/g, document.title)
 
 				socialLinks += `
 					<a href="${link}" title="Share on ${platform.medium}" data-platform="${platform.medium}" target="_blank" rel="noopener noreferrer" class="share-btns__btn share-icon share-icon--${platform.medium}">
