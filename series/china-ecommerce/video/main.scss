@@ -31,7 +31,7 @@
       .embed--vimeo.loaded {
         opacity: 1;
         pointer-events: auto;
-        z-index: 14;
+        z-index: 101;
 
         .closeBtn {
           display: block;
@@ -73,11 +73,25 @@
       align-content: center;
       margin-left: 0;
 
-      &__section span {
-        border: 1px solid var(--white, white);
-        border-radius: 20px;
-        padding: 5px 10px;
-        background: none;
+      &__section {
+        a {
+          background: transparent;
+          color: var(--white, white);
+          border: 1px solid var(--white, white);
+          transition: color 150ms ease-out;
+
+          &:hover {
+            opacity: 1;
+            color: var(--bright);
+          }
+        }
+
+        span {
+          border: 1px solid var(--white, white);
+          border-radius: 20px;
+          padding: 5px 10px;
+          background: none;
+        }  
       }
 
       &__title {
@@ -130,7 +144,6 @@
       top: 0;
       background-color: black;
       max-width: 100%;
-      //z-index: 14;
       opacity: 0;
       pointer-events: none;
 
@@ -161,7 +174,7 @@
     &.playing {
       .post-content {
         .embed--vimeo.loaded {
-          z-index: 16;
+          z-index: 101;
 
           .closeBtn {
             top: 25px;
@@ -196,6 +209,16 @@
       min-width: calc(var(--vh, 1vh) * 56.25);
     }
   }
+
+  /*@media (min-width: $tablet) and (max-aspect-ratio: 1.78) {
+    .post-header {
+      height: calc(var(--vw, 1vw) * 56.25);
+
+      &__image .image__container {
+        padding-bottom: calc(var(--vw, 1vw) * 56.25);
+      }
+    }
+  }*/
 
   @media (min-width: 1200px) {
     .post-image-credit {
