@@ -257,23 +257,34 @@
 
     // POST CONTENT 
 
-    .post .post-content>.flame.dropcap-accent {
-        margin-bottom: -13px;
-
-        svg {
-            width: 27px;
-            height: 41px;
-            fill: #E3291C;
-            stroke: var(--black, black);
-            stroke-width: 3px;
+    .post .post-content {
+        .chapter_break {
+            svg {
+                stroke-width: 3px;
+                stroke: black;            
+            }
         }
 
-        & + p.has-drop-cap {
-            &>span:first-child {
-                background: var(--black, black);
+        >.flame.dropcap-accent {
+            margin-bottom: -13px;
+    
+            svg {
+                width: 27px;
+                height: 41px;
+                fill: #E3291C;
+                stroke: var(--black, black);
+                stroke-width: 3px;
             }
-        }    
-    }    
+    
+            & + p.has-drop-cap {
+                &>span:first-child {
+                    background: var(--black, black);
+                }
+            }    
+        }
+    }
+    
+    
 
     @media (min-width: $tablet) {
         &__nav-header__wrapper .series_descriptor {
