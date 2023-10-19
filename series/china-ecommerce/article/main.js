@@ -85,7 +85,7 @@ import iconSprite from '../assets/icon-sprite'
 
 		setInitialIdx() {
 			for (let i = 0, l = this.articles.length; i < l; i++) {
-				if (this.articles[i].path === location.pathname) {
+				if (location.pathname.indexOf(this.articles[i].path) > -1) {
 					this.loadedIdx = i
 					this.currentIdx = i
 					break
@@ -158,7 +158,13 @@ import iconSprite from '../assets/icon-sprite'
 			const prevIdx = this.loadedIdx > 0 ? this.loadedIdx - 1 : this.articles.length - 1
 			this.articles[prevIdx].el.classList.remove('loading-next')
 			this.endOfPage.insertAdjacentElement('beforebegin', content)
-
+			const rowObj = div.querySelector('script#row_')
+			try {
+				window._row = JSON.parse(rowObj.innerHTML)
+			} catch (e) {
+				console.error('Unable to get window._row data for lazy-loaded article, some article components may not function properly', e)
+			}
+	
 			new Article(content)
 			LazyLoad.observe(content)
 			Sharing.customize(content)
