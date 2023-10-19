@@ -12,6 +12,7 @@ import shuffle from '../../../shared/utils/shuffle'
  * - skipSides: if some edge(s) should not get baubled (does not apply when arrangement is 'maximal')
  * - baubleType: icon, text or mixed
  * - animate: should they wiggle jiggle?
+ * - innerEl: what do the baubles get appended to? .image__container by default; * means append to .image-baubles itself
  */
 
 class Baubles {
@@ -38,6 +39,7 @@ class Baubles {
 		this.skipSides 		= options.skipSides 	|| []
 		this.baubleType		= options.baubleType 	|| 'mixed'
 		this.animate	    = options.animate 	  || false
+		this.innerEl	    = options.innerEl 	  || '.image__container'
 
 		this.container		= container
 		this.baubles			= []
@@ -46,33 +48,33 @@ class Baubles {
 			this.animate = false
 		}
 
-		this.createImageBaubles()
+		this.createBaubles()
 		this.observe()
 	}
 
-	createImageBaubles() {
-		const images = this.container.querySelectorAll('.image-baubles')
-		images.forEach(img => {
+	createBaubles() {
+		const els = this.container.querySelectorAll('.image-baubles')
+		els.forEach(el => {
 			this.baubleOpts.text 	= shuffle(this.baubleOpts.text)
 			this.baubleOpts.icon 	= shuffle(this.baubleOpts.icon)
 
-			const distributionGrid = this.getDistributionGrid(img)
+			const distributionGrid = this.getDistributionGrid(el)
 
-			const imgContainer = img.querySelector('.image__container')
-			if (imgContainer) {
+			const innerEl = this.innerEl === '*' ? el : el.querySelector(this.innerEl)
+			if (innerEl) {
 				for (let i = 0, l = distributionGrid.length; i < l; i++) {
-					this.baubles.push(this.create(imgContainer, distributionGrid[i], i))
+					this.baubles.push(this.create(innerEl, distributionGrid[i], i))
 				}
 			}
 		})
 	}
 
-	getDistributionGrid(img) {
+	getDistributionGrid(el) {
 		let grid = []
 
 		if (this.arrangement === 'maximal') {
-			const horizontalDistribRange = Math.floor(80/(img.clientWidth/300))
-			const verticalDistribRange = Math.floor(80/(img.clientHeight/200))
+			const horizontalDistribRange = Math.floor(80/(el.clientWidth/300))
+			const verticalDistribRange = Math.floor(80/(el.clientHeight/200))
 			const horizontal = this.getPositionRanges(horizontalDistribRange)
 			const vertical = this.getPositionRanges(verticalDistribRange)
 
@@ -155,7 +157,7 @@ class Baubles {
 		return ranges
 	}
 
-	create(imgContainer, coordRanges, i) {
+	create(el, coordRanges, i) {
 		const positionX = this.getBaublePosition(coordRanges.hRange)
 		const positionY = this.getBaublePosition(coordRanges.vRange)
 		const bauble = document.createElement('div')
@@ -185,7 +187,7 @@ class Baubles {
 				${svgs[icon]}
 			</div>
 		`
-		imgContainer.insertAdjacentElement('beforeend', bauble)
+		el.insertAdjacentElement('beforeend', bauble)
 
 		return bauble
 	}

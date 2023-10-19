@@ -1,6 +1,7 @@
 import ajax from '../../../shared/utils/ajax'
 import social from '../../../shared/social'
 import svgs from '../assets/svgs'
+import Baubles from '../baubles/main'
 
 (function () {
 
@@ -41,6 +42,7 @@ import svgs from '../assets/svgs'
 
 		init(articles) {
 			this.addHeaderShareTools(document)
+			this.addPullquoteBaubles()
 			this.initHistory()
 			this.initArticleLazyLoading(articles)
 			this.addEventListeners()
@@ -48,11 +50,33 @@ import svgs from '../assets/svgs'
 			document.body.classList.add('china-ecommerce')
 		},
 
+		/*********
+		* MARKUP *
+		*********/
+
 		addHeaderShareTools(article) {
 			const postSubheader = article.querySelector('.post-subheader')
 			if (postSubheader) {
 				const shareHTML = `<div class="article-share">${this.getShareTools(false)}</div>`
 				postSubheader.insertAdjacentHTML('beforeend', shareHTML)
+			}
+		},
+
+		addPullquoteBaubles() {
+			const pullquotes = document.querySelectorAll('.pullquote')
+			if (pullquotes.length) {
+				pullquotes.forEach(q => {
+					q.classList.add('image-baubles')
+				})
+				
+				const options = {
+					arrangement: 'edges',
+					skipSides: ['left', 'right'],
+					baubleType: 'icon',
+					animate: true,
+					innerEl: '*'
+				}
+				new Baubles(pullquotes[0].parentElement, options)
 			}
 		},
 

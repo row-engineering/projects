@@ -159,7 +159,7 @@ import questions from './data'
 						${svgs.cart}
 						<span class="quiz-correct quiz-cart__number">0</span>
 					</div>
-					<div class="quiz-summary__content image__container">
+					<div class="quiz-summary__content">
 						<div class="quiz-summary__content-count">
 							You correctly guessed
 							<br/>
@@ -208,7 +208,8 @@ import questions from './data'
 				const options = {
 					animate: true,
 					arrangement: 'edges',
-					baubleType: 'icon'
+					baubleType: 'icon',
+					innerEl: '.quiz-summary__content'
 				}
 				new Baubles(summary.parentElement, options)
 			}
