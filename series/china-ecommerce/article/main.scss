@@ -47,7 +47,7 @@
             transform: translateY(5px);
 
             svg {
-                fill: black;
+                fill: var(--black, black);
             }
         }
     }
@@ -97,9 +97,10 @@
                     text-align: center;
 
 					a {
-						color: white;
+						color: var(--white, white);
+
 						&:hover {
-							color: black;
+							color: var(--black, black);
 						}
 					}
 				}
@@ -114,9 +115,8 @@
 			display: flex;
 			align-items: center;
 			height: 100%;
-            width: 33%;
 			padding: 0 20px;
-			color: white;
+			color: var(--white, white);
 			font-size: 1.4rem;
 			text-align: left;
 			cursor: pointer;
@@ -129,7 +129,7 @@
 			svg {
 				width: 15px;
 				height: 8px;
-				stroke: white;
+				stroke: var(--white, white);
 				stroke-width: 3px;
 				margin: 0 10px;
 			}
@@ -145,7 +145,7 @@
 				margin-left: 6px;
 
 				svg {
-					fill: white;
+					fill: var(--white, white);
 				}
 			}
 		}
@@ -192,7 +192,7 @@
 
 				a {
 					display: inline;
-					color: white;
+					color: var(--white, white);
 					font-size: 1.4rem;
 					line-height: 1.2;
 					border: none;
@@ -264,13 +264,13 @@
             width: 27px;
             height: 41px;
             fill: #E3291C;
-            stroke: black;
+            stroke: var(--black, black);
             stroke-width: 3px;
         }
 
         & + p.has-drop-cap {
             &>span:first-child {
-                background: black;
+                background: var(--black, black);
             }
         }    
     }    
@@ -302,6 +302,10 @@
 
         &__nav-header {
             left: 0;
+        }
+
+        &__nav-toggle {
+            width: 33%;
         }
         
 

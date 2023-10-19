@@ -18,13 +18,13 @@
 				width: 27px;
 				height: 41px;
 				fill: #E3291C;
-				stroke: black;
+				stroke: var(--black, black);
 				stroke-width: 3px;
 			}
 	
 			& + p.has-drop-cap {
 				&>span:first-child {
-					background: black;
+					background: var(--black, black);
 					font-family: $moderat;
 					float: left;
 					font-size: 9.6rem;
@@ -61,7 +61,7 @@
 					height: 18px;
 					width: 23px;
 					fill: var(--bright);
-					stroke: black;
+					stroke: var(--black, black);
 					stroke-width: 5px;
 				}
 			}
