@@ -65,6 +65,7 @@ import iconSprite from '../assets/icon-sprite'
 			this.setInitialIdx()
 			this.setInitialArticleData()
 			this.addFlameDropcap(document)
+			this.styleDivider(document)
 			this.addCustomNav()
 		},
 
@@ -110,6 +111,25 @@ import iconSprite from '../assets/icon-sprite'
 				let flame = "<div class='flame dropcap-accent'><svg><use xlink:href='#flame'></use></svg></div>"
 				dropcap.insertAdjacentHTML('beforebegin', flame)	
 			}
+		},
+
+		styleDivider(article) {
+			let chapterBreaks = article.querySelectorAll('.chapter_break') 
+			let baubles = ['star', 'flame', 'lightning']
+
+			chapterBreaks.forEach((chapterBreak) => {
+				if (baubles.length <= 0) {
+					baubles = ['star', 'flame', 'lightning']
+				}
+
+				let idx = Math.floor(Math.random() * baubles.length)
+				let bauble = baubles[idx]
+				baubles.splice(idx, 1)
+
+				chapterBreak.querySelectorAll('svg use').forEach((svg) => {
+					svg.setAttribute('xlink:href', '#' + bauble)				})
+					chapterBreak.insertAdjacentHTML('beforeend', `<svg><use xlink:href="#${bauble}"></use></svg>`)
+				})
 		},
 
 		onScroll() {
@@ -170,7 +190,7 @@ import iconSprite from '../assets/icon-sprite'
 			Sharing.customize(content)
 			this.addHeaderShareTools(content)
 			this.addFlameDropcap(content)
-
+			this.styleDivider(content)			
 			this.loading = false
 		},
 
