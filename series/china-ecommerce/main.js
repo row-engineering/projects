@@ -17,22 +17,22 @@ import shuffle from '../../shared/utils/shuffle'
 class Baubles {
 	constructor(container, options) {
 		this.baubleOpts = {
-			text: [ 
-				'Limited Time Offer',
-				'Hot!',
-				'#1 Best Seller',
-				'Blowout Sale',
-				'<svg><use xlink:href="#lightning"></use></svg> Flash Sale',
-				'<svg><use xlink:href="#lightning"></use></svg> Lightning Deal'
+			text: [  
+				'flash-sale',
+				'best-seller',
+				'blowout-sale',
+				// 'hot',
+				'lightning-deal',
+				'limited-offer',
 			],
 			icon: [
 				'star',
 				'flame',
-				'lightning'
+				'lightning',
 			]
 		}
 		this.colors 		= ['#EF7F31', '#D32216', '#FF97FE']
-		this.animations	= ['pop', 'swell', 'wiggle']
+		this.animations	= ['bounce', 'swell', 'wiggle']
 
 		this.arrangement 	= options.arrangement || 'minimal'
 		this.skipSides 		= options.skipSides 	|| []
@@ -59,8 +59,6 @@ class Baubles {
 		images.forEach(img => {
 			this.baubleOpts.text 	= shuffle(this.baubleOpts.text)
 			this.baubleOpts.icon 	= shuffle(this.baubleOpts.icon)
-			this.colors 					= shuffle(this.colors)
-			this.animations 			= shuffle(this.animations)
 
 			const distributionGrid = this.getDistributionGrid(img)
 
@@ -169,7 +167,12 @@ class Baubles {
 		bauble.className = 'bauble-wrapper'
 		bauble.style 		 = `--pos-x:${positionX}%; --pos-y:${positionY}%; --idx: ${i};`
 
-		const animation = this.animate ? this.animations[i % this.animations.length] : ''
+		// we shuffle these at the bauble level, not the image level, 
+		// b/c otherwise color, animation & icon all match up since all have 3 options
+		this.colors 		= shuffle(this.colors)
+		this.animations = shuffle(this.animations)
+
+		const animation = this.animate ? this.animations[0] : ''
 
 		let baubleType = this.baubleType
 		if (this.baubleType === 'mixed') {
@@ -180,19 +183,11 @@ class Baubles {
 			}
 		}
 
-		if (baubleType === 'text') {
-			bauble.innerHTML = `
-				<div class="bauble bauble--text" style="--color:${this.colors[i % this.colors.length]};" data-anim="${animation}">
-					<span>${this.baubleOpts.text[i % this.baubleOpts.text.length]}</span>
-				</div>
-			`
-		} else {
-			bauble.innerHTML = `
-				<div class="bauble bauble--icon" style="--color:${this.colors[i % this.colors.length]};" data-anim="${animation}">
-					<svg><use xlink:href='#${this.baubleOpts.icon[i % this.baubleOpts.icon.length]}'></use></svg>
-				</div>
-			`
-		}
+		bauble.innerHTML = `
+			<div class="bauble bauble--${baubleType}" style="--color:${this.colors[0]};" data-anim="${animation}">
+				<svg><use xlink:href='#${this.baubleOpts[baubleType][i % this.baubleOpts[baubleType].length]}'></use></svg>
+			</div>
+		`
 		imgContainer.insertAdjacentElement('beforeend', bauble)
 
 		return bauble
@@ -225,7 +220,9 @@ class Baubles {
 	}
 
 	insertSVGDefs() {
-		document.body.insertAdjacentHTML('afterbegin', iconSprite)
+		if (!document.getElementById('ecommerce-icons')) {
+			document.body.insertAdjacentHTML('afterbegin', iconSprite)
+		}
 	}
 }
 
