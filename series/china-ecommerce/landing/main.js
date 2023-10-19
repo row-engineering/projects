@@ -1,5 +1,5 @@
-import cartSVG from '../assets/cart-svg'
-import Baubles from '../main'
+import svgs from '../assets/svgs'
+import Baubles from '../baubles/main'
 
 (function() {
 
@@ -16,9 +16,8 @@ import Baubles from '../main'
 			const dropcap = firstParagraph.textContent[0];
 			firstParagraph.textContent = firstParagraph.textContent.slice(1)
 			firstParagraph.innerHTML = '<span>' + dropcap + '</span>' + firstParagraph.textContent
-			let flame = "<div class='flame dropcap-accent'><svg><use xlink:href='#flame'></use></svg></div>"
+			let flame = `<div class='flame dropcap-accent'>${svgs.flame}</div>`
 			firstParagraph.insertAdjacentHTML('beforebegin', flame)
-
 		},
 		
 		alterArticles() {
@@ -26,7 +25,7 @@ import Baubles from '../main'
 			let ratingsContainer = document.createElement('div')
 			ratingsContainer.classList.add('rating-container')
 			ratingsContainer.insertAdjacentHTML('afterbegin', '<p>Trending now</p>')
-			let star = "<div class='star'><svg><use xlink:href='#star'></use></svg></div>"
+			let star = `<div class='star'>${svgs.star}</div>`
 			let stars = "<div class='stars'>" + star + star + star + star + star + '</div>'
 
 			ratingsContainer.insertAdjacentHTML('beforeend', stars);
@@ -39,7 +38,7 @@ import Baubles from '../main'
 				checkout.classList.add('checkout')
 				let cartContainer = document.createElement('div')
 				cartContainer.classList.add('cartContainer')
-				cartContainer.insertAdjacentHTML('afterbegin', cartSVG)
+				cartContainer.insertAdjacentHTML('afterbegin', svgs.cart)
 				checkout.insertAdjacentElement('afterbegin', cartContainer)
 				checkout.insertAdjacentHTML('afterbegin', stars)
 				info.insertAdjacentElement('beforeend', checkout)

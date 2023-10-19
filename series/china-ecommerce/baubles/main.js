@@ -1,5 +1,5 @@
-import iconSprite from './assets/icon-sprite'
-import shuffle from '../../shared/utils/shuffle'
+import svgs from '../assets/svgs'
+import shuffle from '../../../shared/utils/shuffle'
 
 /**
  * ARRANGEMENTS:
@@ -18,12 +18,12 @@ class Baubles {
 	constructor(container, options) {
 		this.baubleOpts = {
 			text: [  
-				'flash-sale',
-				'best-seller',
-				'blowout-sale',
-				// 'hot',
-				'lightning-deal',
-				'limited-offer',
+				'flashSale',
+				'bestSeller',
+				'blowoutSale',
+				'hot',
+				'lightningDeal',
+				'limitedOffer',
 			],
 			icon: [
 				'star',
@@ -44,10 +44,6 @@ class Baubles {
 
 		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 			this.animate = false
-		}
-
-		if (!document.getElementById('enterprise-icon-sprite')) {
-			this.insertSVGDefs()
 		}
 
 		this.createImageBaubles()
@@ -183,9 +179,10 @@ class Baubles {
 			}
 		}
 
+		const icon = this.baubleOpts[baubleType][i % this.baubleOpts[baubleType].length]
 		bauble.innerHTML = `
 			<div class="bauble bauble--${baubleType}" style="--color:${this.colors[0]};" data-anim="${animation}">
-				<svg><use xlink:href='#${this.baubleOpts[baubleType][i % this.baubleOpts[baubleType].length]}'></use></svg>
+				${svgs[icon]}
 			</div>
 		`
 		imgContainer.insertAdjacentElement('beforeend', bauble)
@@ -215,14 +212,8 @@ class Baubles {
 				}
 			})
 		}
-		const observer = new IntersectionObserver(entries => appear(entries), { threshold: 1 })
+		const observer = new IntersectionObserver(entries => appear(entries), { rootMargin: '50px 0px', threshold: 1 })
 		this.baubles.forEach(b => observer.observe(b))
-	}
-
-	insertSVGDefs() {
-		if (!document.getElementById('ecommerce-icons')) {
-			document.body.insertAdjacentHTML('afterbegin', iconSprite)
-		}
 	}
 }
 

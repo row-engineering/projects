@@ -1,4 +1,4 @@
-@import '../main';
+@import '../baubles/main';
 
 .quiz {
 	// ARTICLE OVERRIDES
@@ -17,8 +17,11 @@
 
 			.image__wrapper {
 				@include center-image(100%);
-				border: 3px solid var(--black, black);
-				border-radius: 20px;
+
+				img {
+					border: 3px solid var(--black, black);
+					border-radius: 20px;
+				}
 			}
 		}
 

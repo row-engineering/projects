@@ -1,41 +1,41 @@
-const iconSprite = `
-<svg id="ecommerce-icons" width="0" height="0" class="hidden">
-	<style>
-		.bauble-shape {
-			stroke: black;
-			stroke-width: 3;
-			stroke-miterlimit: 10;
-		}
-		.bauble-text {
-			stroke: none;
-			fill: black;
-		}
-		.bauble-lightning {
-			stroke: none;
-			fill: black;
-			stroke-linecap: square;
-			stroke-linejoin: round;
-		}
-	</style>
+const noiseFilter = `
 	<filter id="grain">
-		<feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+		<feTurbulence type="fractalNoise" baseFrequency="1" numOctaves="3" stitchTiles="stitch"></feTurbulence>
 		<feComposite operator="in" in2="SourceGraphic" result="noise"></feComposite>
 		<feBlend in="SourceGraphic" in2="noise" mode="overlay"></feBlend>
 	</filter>
-	<defs>
-		<!-- icons -->
-		<symbol filter='url(#grain)' id="lightning" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46.5 82.6">
-			<polygon class="bauble-shape" stroke-linecap="square" stroke-linejoin="round" points="45,1.5 20.8,1.5 1.5,46.7 15.1,46.7 3.6,81.1 37.9,34.5 20.4,34.5"></polygon>
-		</symbol>
-		<symbol filter='url(#grain)' id="flame" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46.18 71.48">
-			<path class="bauble-shape" stroke-linejoin="round" d="M44.68,48.05c.16,7.25-3.27,13.73-8.67,17.77-3.09,2.31-6.73,3.73-10.52,4.16-.01,0-.02-.01-.03-.02,12.23-7.82,9.32-22.2,.92-31.75,1.03,9.54,1.8,19.53-8.05,22.95-.44-3.39,.9-5.82,2.33-8.31-8.03,5.42-7.01,12.79-2.54,16.69-3.89-.92-7.47-2.93-10.3-5.76-3.8-3.8-6.19-9-6.32-14.79-.25-11.37,10.26-14.59,6.09-28.14,2.05,.34,6.53,2.67,9.33,6.21-3.8-7.23-4.98-17.54,9.82-25.56-7.25,15.23,17.58,30.31,17.94,46.55h0Z"></path>
-		</symbol>
-		<symbol filter='url(#grain)' id="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 67.93 64.61">
-			<polygon class="bauble-shape" points="33.97 3.39 43.47 22.64 64.71 25.72 49.34 40.71 52.96 61.86 33.97 51.88 14.97 61.86 18.59 40.71 3.22 25.72 24.47 22.64 33.97 3.39"></polygon>
-		</symbol>
-		<!-- text -->
-		<symbol id="best-seller" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 241 59">
-			<path class="bauble-shape" filter='url(#grain)' d="M29.5,1.5h182c15.4,0,28,12.6,28,28l0,0c0,15.5-12.6,28-28,28H1.5v-28C1.5,14,14.1,1.5,29.5,1.5z"/>
+`
+
+const svgs = {
+	cart: `
+		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1882.45 1650.43">
+			<path d="M448.32,236.64l-50.84-171.53C386.04,26.49,350.55,0,310.27,0H59.61C26.69,0,0,26.69,0,59.61H0c0,32.92,26.69,59.61,59.61,59.61h235.54c.59,0,1.1,.4,1.25,.97l56.78,227.28c.03,.1,.04,.21,.04,.31v7.71c0,.71,.57,1.28,1.28,1.28h0c.59,0,1.1,.4,1.25,.97l176.27,705.61v.75h.19l71.86,229.17c11.95,38.11,47.26,64.05,87.2,64.05h919.8c32.92,0,59.61-26.69,59.61-59.61h0c0-32.92-26.69-59.61-59.61-59.61H699.55c-.59,0-1.1-.4-1.25-.97l-42.83-171.43c-.2-.81,.41-1.6,1.25-1.6h973.94c42.45,0,79.44-28.92,89.67-70.12l11.98-48.2,147.15-589.01h0c15.35-60.47-30.35-119.21-92.74-119.21H449.56c-.57,0-1.07-.37-1.23-.92Zm30.05,120.13h227.99l31.5,234.45h-200.92l-58.57-234.45Zm146.92,588.12l-58.57-234.45h187.16l31.5,234.45h-160.09Zm433.15,0h-152.94l-31.5-234.45h184.45v234.45Zm0-353.67h-200.46l-31.5-234.45h231.96v234.45Zm269.43,353.67h-150.22v-234.45h181.72l-31.5,234.45Zm47.52-353.67h-197.73v-234.45h229.24l-31.5,234.45Zm234.26,353.67h-161.67l31.5-234.45h188.74l-58.57,234.45Zm88.35-353.67h-202.5l31.5-234.45h229.57l-58.57,234.45Z"/>
+			<circle cx="781.6" cy="1533.15" r="117.28" transform="translate(-855.17 1001.72) rotate(-45)"/>
+			<circle cx="1508.76" cy="1533.15" r="117.28" transform="translate(-642.19 1515.91) rotate(-45)"/>
+		</svg>
+	`,
+	lightning: `
+		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46.5 82.6">
+			${noiseFilter}
+			<polygon filter="url(#grain)" class="bauble-shape" stroke-linecap="square" stroke-linejoin="round" points="45,1.5 20.8,1.5 1.5,46.7 15.1,46.7 3.6,81.1 37.9,34.5 20.4,34.5"></polygon>
+		</svg>
+	`,
+	flame: `
+		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46.18 71.48">
+			${noiseFilter}
+			<path filter="url(#grain)" class="bauble-shape" stroke-linejoin="round" d="M44.68,48.05c.16,7.25-3.27,13.73-8.67,17.77-3.09,2.31-6.73,3.73-10.52,4.16-.01,0-.02-.01-.03-.02,12.23-7.82,9.32-22.2,.92-31.75,1.03,9.54,1.8,19.53-8.05,22.95-.44-3.39,.9-5.82,2.33-8.31-8.03,5.42-7.01,12.79-2.54,16.69-3.89-.92-7.47-2.93-10.3-5.76-3.8-3.8-6.19-9-6.32-14.79-.25-11.37,10.26-14.59,6.09-28.14,2.05,.34,6.53,2.67,9.33,6.21-3.8-7.23-4.98-17.54,9.82-25.56-7.25,15.23,17.58,30.31,17.94,46.55h0Z"></path>
+		</svg>
+	`,
+	star: `
+		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 67.93 64.61">
+			${noiseFilter}
+			<polygon filter='url(#grain)' class="bauble-shape" points="33.97 3.39 43.47 22.64 64.71 25.72 49.34 40.71 52.96 61.86 33.97 51.88 14.97 61.86 18.59 40.71 3.22 25.72 24.47 22.64 33.97 3.39"></polygon>
+		</svg>
+	`,
+	bestSeller: `
+		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 241 59">
+			${noiseFilter}
+			<path filter='url(#grain)' class="bauble-shape" filter='url(#grain)' d="M29.5,1.5h182c15.4,0,28,12.6,28,28l0,0c0,15.5-12.6,28-28,28H1.5v-28C1.5,14,14.1,1.5,29.5,1.5z"/>
 			<g class="bauble-text">
 				<path d="M44.3,29.7l-0.7,3.1h2.1v2.4h-2.6L42.3,39h-2.7l0.8-3.7h-4.1L35.4,39h-2.7l0.8-3.7h-2.2v-2.4h2.7l0.7-3.1h-2.1v-2.5h2.6   l0.8-3.7h2.7L38,27.3h4.1l0.8-3.7h2.7l-0.8,3.7H47v2.5H44.3z M41.6,29.7h-4.1l-0.7,3.1h4.1L41.6,29.7z"/>
 				<path d="M52.2,28.9h-3.4v-2.5h1.6c1.6,0,2.1-0.9,2.1-2.1v-0.7h2.8V39h-3.2V28.9z"/>
@@ -50,8 +50,11 @@ const iconSprite = `
 				<path d="M196.6,36.2V39h-11.5V22.1h11.3v2.8h-8.2v4.2h7v2.7h-7v4.4H196.6z"/>
 				<path d="M208.7,39l-3.5-6.6h-2.7V39h-3.1V22.1h6.6c3.4,0,5.4,2,5.4,4.9c0,2.3-1.2,4-3.2,4.7L212,39H208.7z M202.4,29.7h3.2   c1.6,0,2.6-1,2.6-2.4c0-1.5-1-2.4-2.6-2.4h-3.2V29.7z"/>
 			</g>
-		</symbol>
-		<symbol id="blowout-sale" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 247.7 59">
+		</svg>
+	`,
+	blowoutSale: `
+		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 247.7 59">
+			${noiseFilter}
 			<path class="bauble-shape" filter='url(#grain)' d="M29.5,1.5H218.2c15.5,0,28,12.5,28,28h0c0,15.5-12.5,28-28,28H29.5C14,57.5,1.5,45,1.5,29.5h0C1.5,14.1,14.1,1.5,29.5,1.5Z"/>
 			<g class="bauble-text">
 				<path d="M45.85,34.32c0,2.95-2.04,4.66-5.42,4.66h-6.86V22.18h6.91c3.31,0,4.9,1.73,4.9,4.2,0,2.02-1.1,3.02-2.33,3.6v.14c1.2,.43,2.81,1.61,2.81,4.2Zm-9.19-5.26h3.34c1.44,0,2.21-.86,2.21-2.18s-.86-2.16-2.16-2.16h-3.38v4.34Zm5.95,5.02c0-1.42-.91-2.47-2.47-2.47h-3.48v4.82h3.48c1.63,0,2.47-.98,2.47-2.35Z"/>
@@ -66,8 +69,11 @@ const iconSprite = `
 				<path d="M201.67,36.15v2.83h-11.47V22.18h3.1v13.97h8.38Z"/>
 				<path d="M215.33,36.22v2.76h-11.5V22.18h11.26v2.76h-8.16v4.18h7.03v2.69h-7.03v4.42h8.4Z"/>
 			</g>
-		</symbol>
-		<symbol id="flash-sale" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200.4 59">
+		</svg>
+	`,
+	flashSale: `
+		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200.4 59">
+			${noiseFilter}
 			<path class="bauble-shape" filter='url(#grain)' d="M29.5,1.5H170.9c15.5,0,28,12.5,28,28h0c0,15.5-12.5,28-28,28H29.5C14,57.5,1.5,45,1.5,29.5h0C1.5,14,14,1.5,29.5,1.5Z"/>
 			<g class="bauble-text">
 				<path d="M34.74,25.05v4.46h7.06v2.76h-7.06v6.67h-3.17V22.15h11.3v2.9h-8.14Z"/>
@@ -80,19 +86,22 @@ const iconSprite = `
 				<path d="M155.85,36.12v2.83h-11.47V22.15h3.1v13.97h8.38Z"/>
 				<path d="M169.5,36.19v2.76h-11.5V22.15h11.26v2.76h-8.16v4.18h7.03v2.69h-7.03v4.42h8.4Z"/>
 			</g>
-		</symbol>
-		<symbol id="hot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 59">
-			<path class="bauble-shape" filter='url(#grain)' d="M29.5,1.5h61c15.4,0,28,12.6,28,28h0c0,15.5-12.6,28-28,28H1.5V29.5C1.5,14,14.1,1.5,29.5,1.5Z"/>
-			<text class="bauble-text" transform="translate(32.08 38.95)">
-				<tspan x="0" y="0">H</tspan>
-				<tspan class="cls-3" x="16.7" y="0">O</tspan>
-				<tspan class="cls-5" x="35.45" y="0">T</tspan>
-				<tspan x="49.37" y="0">!</tspan>
-			</text>
-		</symbol>
-		<symbol id="lightning-deal" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 269.3 59">
-			<path class="bauble-shape" d="M29.5,1.5H239.8c15.5,0,28,12.5,28,28h0c0,15.5-12.5,28-28,28H29.5C14,57.5,1.5,45,1.5,29.5h0C1.5,14,14,1.5,29.5,1.5Z"/>
-			<polygon class="bauble-lightning" filter='url(#grain)' points="39.9 20.5 33.9 20.5 29.2 31.6 32.5 31.6 29.7 40 38.1 28.6 33.8 28.6 39.9 20.5"/>
+		</svg>
+	`,
+	hot: `
+		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 59">
+			${noiseFilter}
+			<path class="bauble-shape" d="M29.5,1.5h61c15.4,0,28,12.6,28,28l0,0c0,15.5-12.6,28-28,28h-89v-28C1.5,14,14.1,1.5,29.5,1.5z"/>
+			<g class="bauble-text">
+				<path d="M47.1,22.1V39H44v-7.1h-7.1V39h-3.2V22.1h3.2V29H44v-6.9H47.1z"/><path d="M50,30.5c0-4.9,3.6-8.6,8.6-8.6c4.9,0,8.6,3.7,8.6,8.6c0,4.9-3.6,8.6-8.6,8.6C53.7,39.2,50,35.5,50,30.5z M64,30.5   c0-3.3-2.3-5.7-5.4-5.7s-5.4,2.4-5.4,5.7c0,3.3,2.3,5.7,5.4,5.7C61.7,36.3,64,33.8,64,30.5z"/><path d="M80.9,25h-4.8v14H73V25h-4.8v-2.8h12.7V25z"/><path d="M82.8,37.2c0-1,0.8-1.8,1.8-1.8c1,0,1.8,0.8,1.8,1.8c0,1-0.8,1.8-1.8,1.8C83.7,39.1,82.8,38.3,82.8,37.2z M86.2,22.1   L85.7,34h-2.1l-0.5-11.9H86.2z"/>
+			</g>
+		</svg>
+	`,
+	lightningDeal: `
+		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 269.3 59">
+			${noiseFilter}
+			<path class="bauble-shape" filter='url(#grain)' d="M29.5,1.5H239.8c15.5,0,28,12.5,28,28h0c0,15.5-12.5,28-28,28H29.5C14,57.5,1.5,45,1.5,29.5h0C1.5,14,14,1.5,29.5,1.5Z"/>
+			<polygon class="bauble-lightning" points="39.9 20.5 33.9 20.5 29.2 31.6 32.5 31.6 29.7 40 38.1 28.6 33.8 28.6 39.9 20.5"/>
 			<g class="bauble-text">
 				<path d="M58.94,35.98v2.83h-11.47V22.01h3.1v13.97h8.38Z"/>
 				<path d="M64.26,38.82h-3.17V22.01h3.17v16.8Z"/>
@@ -108,8 +117,11 @@ const iconSprite = `
 				<path d="M225.37,34.76h-6.29l-1.37,4.06h-3.38l6-16.8h3.82l5.98,16.8h-3.38l-1.37-4.06Zm-.86-2.62l-2.18-6.48h-.19l-2.18,6.48h4.56Z"/>
 				<path d="M243.64,35.98v2.83h-11.47V22.01h3.1v13.97h8.38Z"/>
 			</g>
-		</symbol>
-		<symbol id="limited-offer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 304.8 78.29">
+		</svg>
+	`,
+	limitedOffer: `
+		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 304.8 78.29">
+			${noiseFilter}
 			<path class="bauble-shape" filter='url(#grain)' d="M303.3,29.5c0,7.7-3.1,14.7-8.2,19.8s-12.1,8.2-19.8,8.2h-106.9l-16,18.5-16-18.5H29.5C14,57.5,1.5,45,1.5,29.5c0-7.7,3.1-14.7,8.2-19.8C14.8,4.6,21.8,1.5,29.5,1.5h245.8c15.5,0,28,12.5,28,28Z"/>
 			<g class="bauble-text">
 				<path d="M45.95,35.56v2.83h-11.47V21.59h3.1v13.97h8.38Z"/>
@@ -129,9 +141,9 @@ const iconSprite = `
 				<path d="M255.98,35.63v2.76h-11.5V21.59h11.26v2.76h-8.16v4.18h7.03v2.69h-7.03v4.42h8.4Z"/>
 				<path d="M268.05,38.39l-3.5-6.55h-2.74v6.55h-3.1V21.59h6.65c3.36,0,5.42,1.99,5.42,4.94,0,2.28-1.25,3.96-3.24,4.73l3.86,7.13h-3.36Zm-6.24-9.24h3.19c1.63,0,2.62-1.03,2.62-2.45,0-1.49-.98-2.42-2.62-2.42h-3.19v4.87Z"/>
 			</g>
-		</symbol>
-	</defs>
-</svg>
-`
+		</svg>
+	`,
 
-export default iconSprite
+}
+
+export default svgs

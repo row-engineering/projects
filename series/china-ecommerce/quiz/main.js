@@ -1,7 +1,7 @@
 import social from '../../../shared/social'
-import Baubles from '../main'
+import svgs from '../assets/svgs'
+import Baubles from '../baubles/main'
 import questions from './data'
-import cartSVG from '../assets/cart-svg'
 
 (function () {
 	const Quiz = {
@@ -51,7 +51,7 @@ import cartSVG from '../assets/cart-svg'
 
 				const options = {
 					animate: true,
-					arrangement: 'minimal',
+					arrangement: 'edges',
 					baubleType: 'mixed'
 				}
 				new Baubles(header.parentElement, options)
@@ -139,7 +139,7 @@ import cartSVG from '../assets/cart-svg'
 			const counterHTML = `
 				<div class="quiz-counter">
 					<div class="quiz-cart quiz-counter__icon">
-						${cartSVG}
+						${svgs.cart}
 						<span class="quiz-correct quiz-cart__number">0</span>
 					</div>
 					<div class="quiz-counter__text">
@@ -156,7 +156,7 @@ import cartSVG from '../assets/cart-svg'
 				<div class="quiz-summary hidden">
 					<div class="quiz-summary__msg">You still have questions left. Keep trying!</div>
 					<div class="quiz-cart quiz-summary__icon">
-						${cartSVG}
+						${svgs.cart}
 						<span class="quiz-correct quiz-cart__number">0</span>
 					</div>
 					<div class="quiz-summary__content image__container">

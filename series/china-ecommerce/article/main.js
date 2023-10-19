@@ -1,6 +1,6 @@
 import ajax from '../../../shared/utils/ajax'
 import social from '../../../shared/social'
-import iconSprite from '../assets/icon-sprite'
+import svgs from '../assets/svgs'
 
 (function () {
 
@@ -105,10 +105,9 @@ import iconSprite from '../assets/icon-sprite'
 		},
 
 		addFlameDropcap(article) {
-			document.body.insertAdjacentHTML('afterbegin', iconSprite)
 			let dropcap = article.querySelector('.has-drop-cap')
 			if (dropcap) {
-				let flame = "<div class='flame dropcap-accent'><svg><use xlink:href='#flame'></use></svg></div>"
+				let flame = `<div class='flame dropcap-accent'>${svgs.flame}</div>`
 				dropcap.insertAdjacentHTML('beforebegin', flame)	
 			}
 		},
