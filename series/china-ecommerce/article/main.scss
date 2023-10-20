@@ -1,6 +1,13 @@
 @import '../baubles/main';
 
 .china-ecommerce {
+
+    &.dark-mode {
+        &.china-ecommerce--nav-open .china-ecommerce__nav-header {
+            border-bottom: 1px solid $basalt;
+        }
+    }
+
 	&.page--article.show-nav .masthead {
 		display: none;
 	}
@@ -82,19 +89,33 @@
 			}
 		}
 
-		&-toggle {
-			display: flex;
-			align-items: center;
-			height: 100%;
+		&-toggle__wrapper {
 			padding: 0 20px;
-			color: var(--white, white);
-			font-size: 1.4rem;
-			text-align: left;
-			cursor: pointer;
+
+            > .china-ecommerce__nav-toggle {
+                display: flex;
+                align-items: center;
+                height: 100%;
+                color: var(--white, white);
+                font-size: 1.4rem;
+                text-align: left;
+                cursor: pointer;
+
+                &:hover {
+                    .title {
+                        color: var(--black, black)
+                    }
+    
+                    svg {
+                        stroke: var(--black, black);
+                    }
+                }    
+            }
 
 			.title {
 				@include overflow-line-ellipsis(1);
 				font-weight: bold;
+                transition: color 150ms ease-out;
 			}
 
 			svg {
@@ -103,6 +124,7 @@
 				stroke: var(--white, white);
 				stroke-width: 3px;
 				margin: 0 10px;
+                transition: fill 150ms ease-out, stroke 150ms ease-out;
 			}
 		}
 
@@ -114,6 +136,12 @@
 
 			.share-icon {
 				margin-left: 6px;
+
+                &:hover {
+                    svg {
+                        fill: var(--black, black);
+                    }
+                }
 
 				svg {
 					fill: var(--white, white);
@@ -190,7 +218,7 @@
 				}
 
 				a:hover {
-					border-bottom: 1px solid var(--white, white);
+					color: var(--black, black);
 				}
 			}
 		}
@@ -262,7 +290,7 @@
             @include overflow-line-ellipsis(1);
         }
 
-        &__nav-toggle {
+        &__nav-toggle__wrapper {
             width: 33%;
         }
 
