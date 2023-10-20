@@ -2,6 +2,7 @@
 
 .verse {
 	background: var(--accent);
+	width: calc(100% - 40px);
 	max-width: 460px;
 	margin: 60px auto;
 	border: $default-border;
