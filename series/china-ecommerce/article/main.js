@@ -41,7 +41,6 @@ import Baubles from '../baubles/main'
 		},
 
 		init(articles) {
-			this.addHeaderShareTools(document)
 			this.addPullquoteBaubles()
 			this.initHistory()
 			this.initArticleLazyLoading(articles)
@@ -53,14 +52,6 @@ import Baubles from '../baubles/main'
 		/*********
 		* MARKUP *
 		*********/
-
-		addHeaderShareTools(article) {
-			const postSubheader = article.querySelector('.post-subheader')
-			if (postSubheader) {
-				const shareHTML = `<div class="article-share">${this.getShareTools(false)}</div>`
-				postSubheader.insertAdjacentHTML('beforeend', shareHTML)
-			}
-		},
 
 		addPullquoteBaubles() {
 			const pullquotes = document.querySelectorAll('.pullquote')
@@ -211,7 +202,6 @@ import Baubles from '../baubles/main'
 			new Article(content)
 			LazyLoad.observe(content)
 			Sharing.customize(content)
-			this.addHeaderShareTools(content)
 			this.addFlameDropcap(content)
 			this.styleDivider(content)			
 			this.loading = false

@@ -24,33 +24,6 @@
 				}
 			}
 		}
-
-		&-subheader {
-			display: grid;
-			align-items: end;
-			border-bottom: 3px solid var(--bright);
-			padding-bottom: 20px;
-
-			&__byline {
-				grid-row: 1;
-				grid-column: 1;
-			}
-
-			&__meta {
-				grid-column: 1;
-				grid-row: 2;
-				padding-bottom: 0;
-				border-bottom: 0;
-			}
-
-			.quiz-share {
-				grid-column: 2;
-				grid-row: 1 / span 2;
-				display: flex;
-				justify-content: flex-end;
-				transform: translateY(5px);
-			}
-		}
 	}
 
 	/*******
