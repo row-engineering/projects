@@ -8,6 +8,13 @@
 	--body: var(--white, white);
 	--bright: #E45E00;
 }
+
+body.dark-mode:not(.shadow-ban) {
+	--bright: #E45E00;
+	--mast-accent: #E45E00;
+}
+
+
 .page,
 .post {
 	overflow-x: hidden;
@@ -65,7 +72,7 @@
 			fill: var(--color);
 
 			.bauble-shape {
-				stroke: black;
+				stroke: var(--black, black);
 				stroke-width: 3;
 				stroke-miterlimit: 10;
 			}
@@ -73,7 +80,7 @@
 			.bauble-text,
 			.bauble-lightning {
 				stroke: none;
-				fill: black;
+				fill: var(--black, black);
 			}
 
 			.bauble-lightning {
