@@ -4,8 +4,30 @@
 
 .ecommerce-video {
 
-  .post-header__text {
-    z-index: 10;
+  .post-header {
+    color: white;
+    position: relative;
+    height: calc(var(--vh, 1vh) * 100);
+    overflow: hidden;
+
+    &__text {
+      z-index: 10;
+    }
+  
+    &__image {
+      height: 100%;
+      max-width: initial;
+      margin: auto;
+    }
+
+    #featured-video-player {
+      background: var(--white, white);
+    }
+  }
+
+  .post-image-credit,
+  .post-subheader {
+    position: relative;
   }
 
   &.playing {
@@ -46,6 +68,7 @@
       justify-items: center;
       align-content: center;
       margin-left: 0;
+      padding-bottom: 0;
 
       &__section span {
         border: 1px solid var(--white, white);
@@ -69,10 +92,18 @@
 
       .post-subheader__byline {
         font-size: 1.6rem;
+        grid-row: auto;
+        padding-top: 10px;
 
         a {
           color: var(--white, white);
         }
+      }
+
+      .post-subheader__meta-date {
+        font-size: 1.2rem;
+        font-family: $monospace;
+        text-transform: uppercase;
       }
 
       .play_button {
@@ -120,9 +151,17 @@
 
     .post-header {
       .post-header__text {
-        &__title {
-          font-size: 7rem;
-        }
+        padding-bottom: 0;
+      }
+    }
+  }
+
+  @media (min-width: $tablet) and (max-width: $desktop) {
+    .post-header .post-header__text .play_button {
+      margin-top: 20px;
+
+      svg {
+        height: 60px;
       }
     }
   }
@@ -141,6 +180,34 @@
       height: 177.77vw;
       min-height: calc(var(--vh, 1vh) * 100);
       min-width: calc(var(--vh, 1vh) * 56.25);
+    }
+  }
+
+  @media (min-width: $tablet) and (max-aspect-ratio: 1.78) {
+    .post-header {
+      height: calc(var(--vw, 1vw) * 56.25);
+
+      &__image .image__container {
+        padding-bottom: calc(var(--vw, 1vw) * 56.25);
+      }
+    }
+  }
+
+  @media (min-width: $xlarge) {
+    .post-image-credit {
+      width: 100%;
+      margin: 0;  
+      padding-right: 20px;
+    }
+
+    .post-header .post-header__text__title {
+      font-size: 7rem;
+    }
+  }
+
+  @media (min-width: $maxwidth) {
+    .post-image-credit {
+      padding-right: 0;  
     }
   }
 }
