@@ -4,7 +4,7 @@ const examples = [
 			country: '🇻🇪 Venezuela',
 			title: 'Soy Rappi',
 			artist: 'Julio Berrera',
-			link: ''
+			link: 'https://www.youtube.com/watch?v=aCZyW9pRBsE'
 		},
 		lyrics: `
 			<span>Me levanto en la mañana</span>
@@ -50,7 +50,7 @@ const examples = [
 			country: '🇧🇷 Brazil',
 			title: 'Entregador do iFood',
 			artist: 'Maicon Küster',
-			link: ''
+			link: 'https://www.youtube.com/watch?v=fcOeHNngGZ0'
 		},
 		lyrics: `
 			<span>tem que ser do muito burro achar que atraso por querer</span>
@@ -74,7 +74,7 @@ const examples = [
 			country: '🇧🇷 Brazil',
 			title: 'Vida de Motoboy',
 			artist: 'MC Phellps',
-			link: ''
+			link: 'https://www.youtube.com/watch?v=GRBTehAj-xg'
 		},
 		lyrics: `
 			<span>No sol ou na chuva ele tá batalhando</span>
