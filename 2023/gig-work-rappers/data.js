@@ -3,7 +3,7 @@ const examples = [
 		config: {
 			country: '🇻🇪 Venezuela',
 			title: 'Soy Rappi',
-			artist: 'Julio Berrera',
+			artist: 'Julio Barrera',
 			link: 'https://www.youtube.com/watch?v=aCZyW9pRBsE'
 		},
 		lyrics: `
@@ -29,12 +29,12 @@ const examples = [
 			link: 'https://www.youtube.com/watch?v=v4ultAW0hNs'
 		},
 		lyrics: `
-			<span>Ó senhor oque eu posso se o documento não tá em dia.</span>
+			<span>Ó senhor o que eu posso se o documento não tá em dia. </span>
 			<span>Eu sou preto pobre favelado</span>
 			<span>11:00h eu entrego marmita.</span>
 			<span>19:00h ponto na pizzaria,</span>
-			<span>geladeira em casa vazia.</span>
-			<span>ou eu pago documento da moto, ou eu levo comida pra família.</span>
+			<span>Geladeira em casa vazia.</span>
+			<span>Ou eu pago documento da moto, ou eu levo comida pra família.</span>
 		`,
 		translation: `
 			<span>Oh Lord, what can I do if the document is not up to date</span>
@@ -53,8 +53,8 @@ const examples = [
 			link: 'https://www.youtube.com/watch?v=fcOeHNngGZ0'
 		},
 		lyrics: `
-			<span>tem que ser do muito burro achar que atraso por querer</span>
-			<span>quanto mais pedido atrasa mais dinheiro eu vou perder</span>
+			<span>Tem que ser do muito burro achar que atraso por querer</span>
+			<span>Quanto mais pedido atrasa mais dinheiro eu vou perder</span>
 			<span>Agora pra lembrar e parar de ser ignorante</span>
 			<span>Eu só entrego o seu pedido, quem atrasa é o restaurante</span>
 			<span>Se a comida chegou fria, por que reclamar comigo?</span>
