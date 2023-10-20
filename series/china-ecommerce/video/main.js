@@ -12,22 +12,9 @@
       }
 
       this.article.classList.add('ecommerce-video')
-      this.portraitImage()
-      window.addEventListener('featuredvideo', () => {
-        this.portraitImage()
-      })
       this.loadScript(this.run)
     },
 
-    portraitImage() {
-      let video = this.article.querySelector('#featured-video-player iframe')
-      if (video && innerWidth/innerHeight < 1.78 && innerWidth > 768) {
-        let image = this.article.querySelector('.post-header__image')
-        if (image) {
-          video.src = 'https://player.vimeo.com/video/' + image.dataset.videoPortrait + '?autoplay=1&loop=1&autopause=0&background=1' 
-        }
-      }
-    },
     loadScript(callback) {
       const el = document.createElement('script')
       const self = this
