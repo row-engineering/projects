@@ -1,6 +1,31 @@
 @import '../main';
 
 .quiz {
+	// ARTICLE OVERRIDES
+	.post-footer__authors {
+		display: none;
+	}
+
+	/*********
+	*	HEADER *
+	*********/
+	.post{
+		&-header__image {
+			width: 70vh;
+			max-width: calc(100% - 40px);
+			margin: 40px auto;
+
+			.image__wrapper {
+				@include center-image(100%);
+
+				img {
+					border: 3px solid var(--black, black);
+					border-radius: 20px;
+				}
+			}
+		}
+	}
+
 	/*******
 	*	QUIZ *
 	*******/
@@ -217,6 +242,37 @@
 			span {
 				top: 0;
 				right: 0;
+				width: 28px;
+				height: 28px;
+				font-size: 1.8rem;
+			}
+		}
+
+		&__content {
+			position: relative;
+			background: var(--bright);
+			color: white;
+			padding: 60px 40px 40px;
+			border-radius: 20px;
+			border: 3px solid black;
+
+			&-count {
+				font-size: 2rem;
+				text-align: center;
+				margin-bottom: 20px;
+
+				span {
+					font-weight: bold;
+				}
+			}
+
+			.article-share {
+				display: flex;
+				justify-content: center;
+
+				svg {
+					fill: white;
+				}
 			}
 		}
 	}

@@ -156,7 +156,8 @@ import social from '../../../shared/social'
 			document.head.insertAdjacentElement('beforeend', customCSS)
 			LazyLoad.observe(content)
 			Sharing.customize(content)
-
+			this.addFlameDropcap(content)
+			this.styleDivider(content)			
 			this.loading = false
 		},
 

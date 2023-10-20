@@ -218,6 +218,10 @@
             @include overflow-line-ellipsis(1);
         }
 
+        &__nav-toggle {
+            width: 33%;
+        }
+
         &__toc ul > li.selected::after {
             top: 3px;
         }
@@ -240,8 +244,6 @@
 
         &__nav-header {
             left: 0;
-        }
-        
-
+        }        
     }
 }
