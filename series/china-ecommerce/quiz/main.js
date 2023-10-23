@@ -138,12 +138,14 @@ import questions from './data'
 			const postContent = this.article.querySelector('.post-content')
 			const counterHTML = `
 				<div class="quiz-counter">
-					<div class="quiz-cart quiz-counter__icon">
-						${svgs.cart}
-						<span class="quiz-correct quiz-cart__number">0</span>
-					</div>
-					<div class="quiz-counter__text">
-						<span class="quiz-correct">0</span>/${this.totalQuestions} correct
+					<div class="quiz-counter__wrapper">
+						<div class="quiz-cart quiz-counter__icon">
+							${svgs.cart}
+							<span class="quiz-correct quiz-cart__number">0</span>
+						</div>
+						<div class="quiz-counter__text">
+							<span class="quiz-correct">0</span>/${this.totalQuestions} correct
+						</div>
 					</div>
 				</div>
 			`
