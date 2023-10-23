@@ -170,7 +170,7 @@ class Baubles {
 		this.colors 		= shuffle(this.colors)
 		this.animations = shuffle(this.animations)
 
-		const animation = this.animate ? this.animations[0] : ''
+		const animation = this.animate ? `data-anim="${this.animations[0]}"` : ''
 
 		let baubleType = this.baubleType
 		if (this.baubleType === 'mixed') {
@@ -183,7 +183,7 @@ class Baubles {
 
 		const icon = this.baubleOpts[baubleType][i % this.baubleOpts[baubleType].length]
 		bauble.innerHTML = `
-			<div class="bauble bauble--${baubleType}" style="--color:${this.colors[0]};" data-anim="${animation}">
+			<div class="bauble bauble--${baubleType} bauble--${icon}" style="--color:${this.colors[0]};" ${animation}>
 				${svgs[icon]}
 			</div>
 		`

@@ -58,6 +58,10 @@ body.dark-mode:not(.shadow-ban) {
 
 		&--text {
 			height: 35px;
+
+			&.bauble--limitedOffer {
+				height: 45px;
+			}
 		}
 
 		&--icon {
@@ -72,7 +76,7 @@ body.dark-mode:not(.shadow-ban) {
 
 			.bauble-shape {
 				stroke: var(--black, black);
-				stroke-width: 3;
+				stroke-width: 4;
 				stroke-miterlimit: 10;
 			}
 
