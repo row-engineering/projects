@@ -7,7 +7,7 @@
   .post-header {
     color: white;
     position: relative;
-    height: calc(var(--vh, 1vh) * 100);
+    min-height: calc(var(--vh, 1vh) * 100);
     overflow: hidden;
 
     &__text {
@@ -77,6 +77,7 @@
       align-content: center;
       margin-left: 0;
       padding-bottom: 0;
+      padding-top: 40px;
 
       &__section {
         a {
@@ -131,8 +132,12 @@
       }
 
       .play_button {
-        margin-top: 70px;
+        margin-top: 40px;
         transition: opacity 150ms ease-out;
+
+        svg {
+          cursor: pointer;
+        }
 
         &:hover {
           opacity: .5;
@@ -174,7 +179,7 @@
     }
 
     .post-footer__contributors {
-      border-top: 1px solid var(black, black);
+      border-top: 1px solid var(--black, black);
     }
   }
 
@@ -211,8 +216,6 @@
 
   @media (min-height: 900px) {
     .post-header {
-      height: calc(var(--vh, 1vh) * 100);
-
       &__image .image__container {
         padding-bottom: calc(var(--vh, 1vh) * 100);
       }
@@ -229,9 +232,27 @@
   @media (min-width: $tablet) and (max-aspect-ratio: 1.78) {
     .post-header {
       height: calc(var(--vw, 1vw) * 56.25);
+      min-height: auto;
 
       &__image .image__container {
         padding-bottom: calc(var(--vw, 1vw) * 56.25);
+      }
+    }
+  }
+
+  @media (max-width: $tablet) and (max-height: 900px) {
+    .post-header {
+      height: 177.77vw;
+    }
+
+    &.post--full .post-header__image #featured-video-player {
+      overflow: visible;
+
+      iframe {
+        width: 100vw;
+        height: 177.77vw;
+        min-height: calc(var(--vh, 1vh) * 100);
+        min-width: calc(var(--vh, 1vh) * 56.25);  
       }
     }
   }
