@@ -260,7 +260,7 @@
 		}
 
 		@media (min-width: 840px) {
-			margin-left: calc(50vw - #{$content-width}/2 - 20px);
+			margin-left: calc(50vw - #{$content-width} / 2 - 20px);
 
 			&__text {
 				display: block;

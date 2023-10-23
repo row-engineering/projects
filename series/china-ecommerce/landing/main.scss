@@ -61,8 +61,11 @@
 					height: 18px;
 					width: 23px;
 					fill: var(--bright);
-					stroke: var(--black, black);
-					stroke-width: 5px;
+
+					.bauble-shape {
+						stroke: var(--black, black);
+						stroke-width: 5px;
+					}
 				}
 			}
 		}

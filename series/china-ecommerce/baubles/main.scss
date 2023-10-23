@@ -49,7 +49,6 @@ body.dark-mode:not(.shadow-ban) {
 
 			svg {
 				transform: scale(0);
-				// transition: transform 500ms ease calc(var(--idx) * 100ms);
 			}
 
 			&.appear svg {
