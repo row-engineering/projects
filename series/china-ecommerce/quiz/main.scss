@@ -12,7 +12,7 @@
 	.post{
 		&-header__image {
 			width: 70vh;
-			max-width: calc(100% - 40px);
+			max-width: min(calc(100% - 40px), 600px);
 			margin: 40px auto;
 
 			.image__wrapper {
@@ -22,6 +22,16 @@
 					border: 3px solid var(--black, black);
 					border-radius: 20px;
 				}
+			}
+
+			.close-icon {
+				position: absolute;
+				top: 4%;
+				left: 4%;
+				width: 4%;
+				height: 4%;
+				stroke-width: 3px;
+				stroke: black;
 			}
 		}
 	}

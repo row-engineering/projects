@@ -30,17 +30,19 @@ import questions from './data'
 		},
 
 		modifyHeader() {
-			this.switchHeaderArt()
+			this.headerArt()
 			this.headerBaubles()
 		},
 
-		switchHeaderArt() {
+		headerArt() {
 			const headerImg = this.article.querySelector('.post-header__image .image__wrapper')
 			if (headerImg) {
-				// TO DO: add responsive image sizes
 				const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
-				const path = `${base}/wp-content/projects/series/china-ecommerce/quiz/assets/quiz-header-sq.jpg`
-				headerImg.innerHTML = `<img src="${path}"/>`
+				const path = `${base}/wp-content/projects/series/china-ecommerce/quiz/assets/`
+				headerImg.innerHTML = `<img src="${path}/quiz-header-sm.gif" srcset="${path}/quiz-header-sm.gif 900w, ${path}/quiz-header-lg.gif 1200w" sizes="(min-height: 850px) 600px, 70vh"/>`
+
+				const xSVG = '<svg class="close-icon"><use xlink:href="#X"></use></svg>'
+				headerImg.insertAdjacentHTML('afterend', xSVG)
 			}
 		}, 
 		
