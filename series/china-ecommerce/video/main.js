@@ -44,7 +44,7 @@
           }
         })
 
-        if (r.isMobile() && document.documentElement.clientHeight > 900) {
+        if (r.isMobile() && document.documentElement.clientHeight < 900) {
           let fallbackVideo = this.article.querySelector('#featured-video-player iframe')
           let portraitVideo = this.article.querySelector('figure.post-header__image').getAttribute('data-video-portrait')
 

@@ -73,6 +73,7 @@
 					text-transform: uppercase;
                     width: 33%;
                     text-align: center;
+                    white-space: nowrap;
 
 					a {
 						color: var(--white, white);
@@ -100,16 +101,6 @@
                 font-size: 1.4rem;
                 text-align: left;
                 cursor: pointer;
-
-                &:hover {
-                    .title {
-                        color: var(--black, black)
-                    }
-    
-                    svg {
-                        stroke: var(--black, black);
-                    }
-                }    
             }
 
 			.title {
@@ -207,7 +198,7 @@
 						content: "";
 						display: inline-block;
 						position: absolute;
-						top: -1px;
+						bottom: -2px;
 						background-image: url(../assets/flame-white.svg);
 						background-size: 11px 16px;
 						background-repeat: no-repeat;
@@ -284,10 +275,22 @@
     }
     
     
+    @media (hover: hover) {
+        .china-ecommerce__nav-toggle__wrapper > .china-ecommerce__nav-toggle:hover {
+            .title {
+                color: var(--black, black)
+            }
+
+            svg {
+                stroke: var(--black, black);
+            }
+        }
+    } 
 
     @media (min-width: $tablet) {
         &__nav-header__wrapper .series_descriptor {
-            @include overflow-line-ellipsis(1);
+            display: inline-block;
+            min-width: 280px;
         }
 
         &__nav-toggle__wrapper {
