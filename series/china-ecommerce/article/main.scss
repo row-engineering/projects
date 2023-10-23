@@ -174,7 +174,7 @@
 				position: relative;
 				padding: 0;
 				margin-bottom: 15px;
-				line-height: 1;
+				line-height: 1rem;
 
 				&:last-child {
 					margin-bottom: 0;
@@ -295,12 +295,20 @@
 
         &__nav-toggle__wrapper {
             width: 33%;
+
+            .china-ecommerce__nav-toggle {
+                max-width: 340px;
+            }
         }
 
-        &__toc ul > li.selected::after {
-            top: 3px;
-        }
+        &__toc ul {
+            max-width: 320px;
 
+            > li.selected::after {
+                bottom: -3px;
+            }
+        }
+        
         .china-ecommerce__nav-social {
             display: flex;
         }
