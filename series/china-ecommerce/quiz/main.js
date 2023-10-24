@@ -45,8 +45,8 @@ import questions from './data'
 				const xSVG = '<svg class="close-icon"><use xlink:href="#X"></use></svg>'
 				headerImg.insertAdjacentHTML('afterend', xSVG)
 			}
-		}, 
-		
+		},
+
 		headerBaubles() {
 			const header = this.article.querySelector('.post-header__image')
 			if (header) {
@@ -62,7 +62,7 @@ import questions from './data'
 		},
 
 		insertQuiz() {
-			const insertionPt = this.article.querySelector('.post-content .chapter_break, hr')
+			const insertionPt = this.article.querySelector('.post-content .chapter_break, .post-content hr')
 			if (insertionPt) {
 				this.removeFallbackMarkup(insertionPt)
 				this.insertQuizMarkup(insertionPt)
@@ -70,7 +70,7 @@ import questions from './data'
 				insertionPt.parentElement.removeChild(insertionPt)
 			}
 		},
-
+	 
 		removeFallbackMarkup(insertionPt) {
 			let el = insertionPt.nextElementSibling
 			while (el && el.tagName.toLowerCase() !== 'hr' && !el.classList.contains('chapter_break')) {
@@ -78,6 +78,9 @@ import questions from './data'
 				el.parentElement.removeChild(el)
 				el = next
 			}
+
+			let fallbackAnswers = document.querySelectorAll('.quiz-answers')
+			fallbackAnswers.forEach(a => a.parentElement.removeChild(a))
 		},
 
 		insertQuizMarkup(insertionPt) {
@@ -172,12 +175,12 @@ import questions from './data'
 						</div>
 						<div class="article-share">
 							${this.getShareTools()}
-						</div>					
+						</div>
 					</div>
 				</div>
 			`
 			postContent.insertAdjacentHTML('beforeend', summaryHTML)
-			
+
 			if (window.Sharing) {
 				Sharing.customize()
 			} else {
