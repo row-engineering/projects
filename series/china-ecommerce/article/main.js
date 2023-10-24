@@ -41,25 +41,36 @@ import Baubles from '../baubles/main'
 		},
 
 		init(articles) {
-			this.addPullquoteBaubles()
 			this.initHistory()
 			this.initArticleLazyLoading(articles)
+			this.addFlameDropcap(document)
+			this.addPullquoteBaubles(document)
+			this.styleDivider(document)
+			this.addCustomNav()
 			this.addEventListeners()
 
 			document.body.classList.add('china-ecommerce')
 		},
 
-		/*********
-		* MARKUP *
-		*********/
+		/**********
+		* BAUBLES *
+		**********/
 
-		addPullquoteBaubles() {
-			const pullquotes = document.querySelectorAll('.pullquote')
+		addFlameDropcap(article) {
+			let dropcap = article.querySelector('.has-drop-cap')
+			if (dropcap) {
+				let flame = `<div class='flame dropcap-accent'>${svgs.flame}</div>`
+				dropcap.insertAdjacentHTML('beforebegin', flame)
+			}
+		},
+
+		addPullquoteBaubles(article) {
+			const pullquotes = article.querySelectorAll('.pullquote')
 			if (pullquotes.length) {
 				pullquotes.forEach(q => {
 					q.classList.add('image-baubles')
 				})
-				
+
 				const options = {
 					arrangement: 'edges',
 					skipSides: ['left', 'right'],
@@ -71,6 +82,25 @@ import Baubles from '../baubles/main'
 			}
 		},
 
+		styleDivider(article) {
+			let chapterBreaks = article.querySelectorAll('.chapter_break')
+			let baubles = ['star', 'flame', 'lightning']
+
+			chapterBreaks.forEach((chapterBreak) => {
+				if (baubles.length <= 0) {
+					baubles = ['star', 'flame', 'lightning']
+				}
+
+				let idx = Math.floor(Math.random() * baubles.length)
+				let bauble = baubles[idx]
+				baubles.splice(idx, 1)
+
+				chapterBreak.querySelectorAll('svg use').forEach((svg) => {
+					svg.setAttribute('xlink:href', '#' + bauble)				})
+					chapterBreak.insertAdjacentHTML('beforeend', `<svg><use xlink:href="#${bauble}"></use></svg>`)
+				})
+		},
+
 		/****************
 		* LAZY-LOADING *
 		****************/
@@ -79,9 +109,6 @@ import Baubles from '../baubles/main'
 			this.saveArticlesData(articles)
 			this.setInitialIdx()
 			this.setInitialArticleData()
-			this.addFlameDropcap(document)
-			this.styleDivider(document)
-			this.addCustomNav()
 		},
 
 		saveArticlesData(articles) {
@@ -119,33 +146,6 @@ import Baubles from '../baubles/main'
 			this.articles[this.currentIdx].el.classList.add('post--active')
 		},
 
-		addFlameDropcap(article) {
-			let dropcap = article.querySelector('.has-drop-cap')
-			if (dropcap) {
-				let flame = `<div class='flame dropcap-accent'>${svgs.flame}</div>`
-				dropcap.insertAdjacentHTML('beforebegin', flame)	
-			}
-		},
-
-		styleDivider(article) {
-			let chapterBreaks = article.querySelectorAll('.chapter_break') 
-			let baubles = ['star', 'flame', 'lightning']
-
-			chapterBreaks.forEach((chapterBreak) => {
-				if (baubles.length <= 0) {
-					baubles = ['star', 'flame', 'lightning']
-				}
-
-				let idx = Math.floor(Math.random() * baubles.length)
-				let bauble = baubles[idx]
-				baubles.splice(idx, 1)
-
-				chapterBreak.querySelectorAll('svg use').forEach((svg) => {
-					svg.setAttribute('xlink:href', '#' + bauble)				})
-					chapterBreak.insertAdjacentHTML('beforeend', `<svg><use xlink:href="#${bauble}"></use></svg>`)
-				})
-		},
-
 		onScroll() {
 			if (!this.loading && !this.allLoaded && this.endOfPage.getBoundingClientRect().top < innerHeight * 3) {
 				this.loadNextArticle()
@@ -177,10 +177,10 @@ import Baubles from '../baubles/main'
 			const customJS = div.querySelector('#custom-article-js')
 			if (customJS) {
 				var script = document.createElement('script')
-				script.src = customJS.src 
+				script.src = customJS.src
 				script.setAttribute('data-idx', document.querySelectorAll('.post').length + 1)
 				script.id = 'custom-article-js'
-				document.body.insertAdjacentElement('beforeend', script)	
+				document.body.insertAdjacentElement('beforeend', script)
 			}
 
 			const customCSS = div.querySelector('#custom-article-css')
@@ -198,12 +198,13 @@ import Baubles from '../baubles/main'
 			} catch (e) {
 				console.error('Unable to get window._row data for lazy-loaded article, some article components may not function properly', e)
 			}
-	
+
 			new Article(content)
 			LazyLoad.observe(content)
 			Sharing.customize(content)
 			this.addFlameDropcap(content)
-			this.styleDivider(content)			
+			this.addPullquoteBaubles(content)
+			this.styleDivider(content)
 			this.loading = false
 		},
 
@@ -298,20 +299,10 @@ import Baubles from '../baubles/main'
 			article.el.classList.add('post--active')
 		},
 
-		updateNav() {
-			this.tocHeading.innerHTML = '<strong>' + this.articles[this.currentIdx].hed + '</strong>'
-			this.tocItems.forEach(item => {
-				const link = item.querySelector('a')
-				link.href.indexOf(location.pathname) > -1 ? item.classList.add('selected') : item.classList.remove('selected')
-			})
-			this.shareBtnsContainer.innerHTML = this.getShareTools()
-			Sharing.customize()
-		},
-
-		navState() {
-			!r.inView(this.topHeader) ? document.body.classList.add('show-nav') : document.body.classList.remove('show-nav')
-		},
-
+		/*************
+		* NAVIGATION *
+		*************/
+		
 		addCustomNav() {
 			const siteMenu = document.getElementById('hamburger-menu')
 			if (siteMenu) {
@@ -387,6 +378,20 @@ import Baubles from '../baubles/main'
         `
 			})
 			return socialLinks
+		},
+
+		navState() {
+			!r.inView(this.topHeader) ? document.body.classList.add('show-nav') : document.body.classList.remove('show-nav')
+		},
+
+		updateNav() {
+			this.tocHeading.innerHTML = '<strong>' + this.articles[this.currentIdx].hed + '</strong>'
+			this.tocItems.forEach(item => {
+				const link = item.querySelector('a')
+				link.href.indexOf(location.pathname) > -1 ? item.classList.add('selected') : item.classList.remove('selected')
+			})
+			this.shareBtnsContainer.innerHTML = this.getShareTools()
+			Sharing.customize()
 		},
 
 		/*******************
