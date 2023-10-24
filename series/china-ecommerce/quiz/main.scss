@@ -159,7 +159,7 @@
 
 			&:not(.answered) {
 				.quiz-q__options li:hover {
-					background-color: #A4A4A4;
+					background-color: var(--ash, $ash);
 
 					button {
 						color: white;

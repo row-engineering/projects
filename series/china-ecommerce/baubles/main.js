@@ -63,6 +63,13 @@ class Baubles {
 			const innerEl = this.innerEl === '*' ? el : el.querySelector(this.innerEl)
 			if (innerEl) {
 				for (let i = 0, l = distributionGrid.length; i < l; i++) {
+					if (i % 3 === 0) {
+						// we shuffle these once we've looped through them all, 
+						// b/c otherwise color, animation & icon all match up since all have 3 options
+						this.colors 		= shuffle(this.colors)
+						this.animations = shuffle(this.animations)
+					}
+
 					this.baubles.push(this.create(innerEl, distributionGrid[i], i))
 				}
 			}
@@ -165,12 +172,7 @@ class Baubles {
 		bauble.className = 'bauble-wrapper'
 		bauble.style 		 = `--pos-x:${positionX}%; --pos-y:${positionY}%; --idx: ${i};`
 
-		// we shuffle these at the bauble level, not the image level, 
-		// b/c otherwise color, animation & icon all match up since all have 3 options
-		this.colors 		= shuffle(this.colors)
-		this.animations = shuffle(this.animations)
-
-		const animation = this.animate ? `data-anim="${this.animations[0]}"` : ''
+		const animation = this.animate ? `data-anim="${this.animations[i % this.animations.length]}"` : ''
 
 		let baubleType = this.baubleType
 		if (this.baubleType === 'mixed') {
@@ -183,7 +185,7 @@ class Baubles {
 
 		const icon = this.baubleOpts[baubleType][i % this.baubleOpts[baubleType].length]
 		bauble.innerHTML = `
-			<div class="bauble bauble--${baubleType} bauble--${icon}" style="--color:${this.colors[0]};" ${animation}>
+			<div class="bauble bauble--${baubleType} bauble--${icon}" style="--color:${this.colors[i % this.colors.length]};" ${animation}>
 				${svgs[icon]}
 			</div>
 		`

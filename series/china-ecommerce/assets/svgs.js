@@ -17,8 +17,8 @@ const svgs = {
 	lightning: `
 		<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 50.5 86.6">
 			${noiseFilter}
-			</svg>
 			<polygon filter="url(#grain)" class="bauble-shape" stroke-linecap="square" stroke-linejoin="round" points="45,1.5 20.8,1.5 1.5,46.7 15.1,46.7 3.6,81.1 37.9,34.5 20.4,34.5"></polygon>
+		</svg>
 	`,
 	flame: `
 		<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 50.18 75.48">
