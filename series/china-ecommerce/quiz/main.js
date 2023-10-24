@@ -1,5 +1,6 @@
 import social from '../../../shared/social'
 import svgs from '../assets/svgs'
+import shuffle from '../../../shared/utils/shuffle'
 import Baubles from '../baubles/main'
 import questions from './data'
 
@@ -86,7 +87,7 @@ import questions from './data'
 				const imgPath = `${base}/wp-content/projects/series/china-ecommerce/quiz/assets`
 
 				let answersHTML = ''
-				q.answers.forEach((a, aI) => answersHTML += `<li data-idx="${aI}"><button>${a.text}</button></li>`)
+				shuffle(q.answers).forEach((a, aI) => answersHTML += `<li data-idx="${aI}"><button>${a.text}</button></li>`)
 
 				let explanationImgHTML = ''
 				if (q.explanation.image) {
