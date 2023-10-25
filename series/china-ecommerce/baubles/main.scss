@@ -77,19 +77,14 @@ body.dark-mode:not(.shadow-ban) {
 
 			.bauble-shape {
 				stroke: var(--black, black);
-				stroke-width: 4;
-				stroke-miterlimit: 10;
+				stroke-width: 8;
+				stroke-linejoin: round;
 			}
 
 			.bauble-text,
 			.bauble-lightning {
 				stroke: none;
 				fill: var(--black, black);
-			}
-
-			.bauble-lightning {
-				stroke-linecap: square;
-				stroke-linejoin: round;
 			}
 		}
 
