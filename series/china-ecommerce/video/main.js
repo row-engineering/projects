@@ -9,6 +9,7 @@
         this.article = document.querySelector('article')
         document.body.classList.remove('article--full')
         document.body.classList.add('article--medium')
+        document.body.classList.add('initial-story-video')
       }
 
       this.article.classList.add('ecommerce-video')
