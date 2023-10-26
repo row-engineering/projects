@@ -4,8 +4,9 @@
 			let index = document.currentScript.getAttribute('data-idx')
 			this.article = index ? document.querySelector(`article:nth-child(${index})`) : document.querySelector('article')
 			this.article.classList.add('counter-article')
-
 			this.addCounter()
+			this.addEventListeners()
+
 		},
 
 		addCounter() {
@@ -13,14 +14,16 @@
 			let clock = this.clock(this.startTime);
 			this.article.querySelector('.post .post-container').appendChild(clock);
 			let that = this
-			function updateClock() {
-				requestAnimationFrame(updateClock);
+			this.toggleCounterVisibility = function toggleCounterVisibility() {
+				that.article.classList.add('show-clock')
+			} 
+
+			this.updateClock = function updateClock() {		
 				let t = that.getTimeElapsedToPackages(that.startTime);
 				for (const key in that.trackers) {
 					that.updateCounter(that.trackers[key], t[key])
 				}
 			}
-			setTimeout(updateClock, 1000);
 		},
 
 		getTimeElapsedToPackages(starttime) {
@@ -40,6 +43,9 @@
 			let container = document.createElement('div');
 			container.className = 'flip-clock__container';
 
+			let div = document.createElement('div');
+			div.className = 'flip-clock__content';
+
 			let el = document.createElement('div');
 			el.className = 'flip-clock';
 			this.trackers = {}
@@ -51,8 +57,13 @@
 				this.updateCounter(this.trackers[key], t[key])
 			}
 
-			container.appendChild(el)
-			container.insertAdjacentHTML('beforeEnd', '<h5>packages have been shipped</h5><p>by AliExpress, Shein, TikTok Shop, and Temu since you started reading this article</p>')
+			container.appendChild(div)
+			container.insertAdjacentHTML('afterbegin', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 83 81">
+			<clipPath id="a"><path d="m0 0h83v81h-83z"/></clipPath>
+			<g clip-path="url(#a)"><path d="m81.3 17.8v45.9l-39.8 15.6-39.8-15.6v-45.9" fill="#e45e00"/><path d="m81.3 17.8v45.9l-39.8 15.6-39.8-15.6v-45.9" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round"/><path d="m55.2 27.6-13.7 5.2-39.8-15 39.8-16.1 39.8 16.1-13.4 5.1" fill="#e45e00"/><g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round"><path d="m55.2 27.6-13.7 5.2-39.8-15 39.8-16.1 39.8 16.1-13.4 5.1"/><path d="m41.5 32.8v46.5"/><path d="m67.4 22.4-39.8-15"/><path d="m67.4 22.4v16.1l-5.4-.3-6.2 4.8v-15.2l-40.2-15.2"/></g></g></svg>`)
+			div.appendChild(el)
+			div.insertAdjacentHTML('beforeEnd', '<h5>packages have been shipped</h5>')
+			container.insertAdjacentHTML('beforeEnd', '<p>by AliExpress, Shein, TikTok Shop, and Temu since you started reading this article</p>')
 
 			return container
 		},
@@ -84,6 +95,26 @@
 				tracker.el.classList.remove('flip');
 				void tracker.el.offsetWidth;
 				tracker.el.classList.add('flip');
+			}
+		},
+
+		addEventListeners() {
+			const postContent = this.article.querySelector('.post-content')
+			if (postContent) {
+				const observer = new IntersectionObserver(entries => {
+					entries.forEach(entry => {
+						if (entry.isIntersecting) {
+							this.interval = setInterval(this.updateClock, 1000)	
+							this.addVisibility = setTimeout(this.toggleCounterVisibility, 1200)
+
+						} else {
+							clearInterval(this.interval)
+							this.article.classList.remove('show-clock')
+							clearTimeout(this.addVisibility)
+						}
+					})
+				}, { threshold: [0, .1, 1], rootMargin: '-75% 0px 0px 0px' })
+				observer.observe(postContent)
 			}
 		}
 	}
