@@ -62,7 +62,7 @@
 			container.appendChild(div)
 			container.insertAdjacentHTML('afterbegin', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 83 81">
 			<clipPath id="a"><path d="m0 0h83v81h-83z"/></clipPath>
-			<g clip-path="url(#a)"><path d="m81.3 17.8v45.9l-39.8 15.6-39.8-15.6v-45.9" fill="#e45e00"/><path d="m81.3 17.8v45.9l-39.8 15.6-39.8-15.6v-45.9" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round"/><path d="m55.2 27.6-13.7 5.2-39.8-15 39.8-16.1 39.8 16.1-13.4 5.1" fill="#e45e00"/><g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round"><path d="m55.2 27.6-13.7 5.2-39.8-15 39.8-16.1 39.8 16.1-13.4 5.1"/><path d="m41.5 32.8v46.5"/><path d="m67.4 22.4-39.8-15"/><path d="m67.4 22.4v16.1l-5.4-.3-6.2 4.8v-15.2l-40.2-15.2"/></g></g></svg>`)
+			<g clip-path="url(#a)"><path d="m81.3 17.8v45.9l-39.8 15.6-39.8-15.6v-45.9" fill="#e45e00"/><path d="m81.3 17.8v45.9l-39.8 15.6-39.8-15.6v-45.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="m55.2 27.6-13.7 5.2-39.8-15 39.8-16.1 39.8 16.1-13.4 5.1" fill="#e45e00"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m55.2 27.6-13.7 5.2-39.8-15 39.8-16.1 39.8 16.1-13.4 5.1"/><path d="m41.5 32.8v46.5"/><path d="m67.4 22.4-39.8-15"/><path d="m67.4 22.4v16.1l-5.4-.3-6.2 4.8v-15.2l-40.2-15.2"/></g></g></svg>`)
 			div.appendChild(el)
 			div.insertAdjacentHTML('beforeEnd', '<h5>packages have been shipped</h5>')
 			container.insertAdjacentHTML('beforeEnd', '<p>by AliExpress, Shein, TikTok Shop, and Temu since you started reading this article</p>')

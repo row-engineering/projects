@@ -4,10 +4,10 @@
 .flip-clock__container {
 	position: fixed;
 	bottom: 0;
-	border-top: 2px solid black;
+	border-top: 2px solid var(--black);
 	padding: 20px 10px 10px;
 	width: 100%;
-	background: white;
+	background: var(--white, white);
 	opacity: 0;
 	transition: opacity 300ms ease;
 
@@ -21,6 +21,7 @@
 		top: -20px;
 		right: calc((100% - 40px)/2);
 		stroke-width: 4px;
+		stroke: var(--black, black);
 
 		&.animate {
 			animation-name: bounce;
@@ -71,8 +72,9 @@
 			&__back::after {
 				display: block;
 				height: 0.75em;
-				color: #ccc;
-				background: black;
+				color: var(--white, white);
+				filter: brightness(85%);
+				background: var(--black, black);
 				padding: 0.3em 0;
 				border-radius: 5px 5px 0 0;
 				backface-visibility: hidden;
@@ -82,11 +84,11 @@
 			}
 
 			&__bottom {
-				color: white;
+				color: var(--white, white);
 				position: absolute;
 				top: 50%;
 				left: 0;
-				background: $ash;
+				background: var(--ash, $ash);
 				border-radius: 0 0 5px 5px;
 				pointer-events: none;
 				overflow: hidden;
@@ -177,7 +179,7 @@
 	@media (min-width: $tablet) {
 		right: 50px;
 		bottom: 40px;
-		border: 3px solid black;
+		border: 3px solid var(--black, black);
 		border-radius: 20px;
 		padding: 30px;
 		max-width: 300px;
