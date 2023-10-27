@@ -11,10 +11,24 @@
 		display: none;
 	}
 
+	.post--medium {
+		.post-header__image {
+			img {
+				border-radius: 20px;
+			}
+		}
+	}
+
 	.post.has-gradient .post-header,
 	.post-header {
 		&__text {
 			z-index: 15;
+
+            &__title {
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
 
 			&__title {
 				margin-left: auto;
