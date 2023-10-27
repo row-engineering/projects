@@ -21,8 +21,11 @@
 		top: -20px;
 		right: calc((100% - 40px)/2);
 		stroke-width: 4px;
-		animation: bounce 2s ease infinite;
 
+		&.animate {
+			animation-name: bounce;
+			animation-duration: 2s;
+		}
 	}
 
 	.flip-clock {
@@ -256,31 +259,47 @@
 }
 
 @keyframes bounce {
-	70% {
+	0% {
 		transform: translateY(0%);
 	}
 
-	80% {
+	10% {
 		transform: translateY(-15%);
 	}
 
-	90% {
+	20% {
 		transform: translateY(0%);
 	}
 
-	95% {
+	25% {
 		transform: translateY(-7%);
 	}
 
-	97% {
+	27% {
 		transform: translateY(0%);
 	}
 
-	99% {
+	29% {
 		transform: translateY(-3%);
 	}
 
-	100% {
+	30% {
 		transform: translateY(0);
+	}
+
+	35% {
+		transform: translateY(-7%);
+	}
+
+	37% {
+		transform: translateY(0%);
+	}
+
+	39% {
+		transform: translateY(-3%);
+	}
+
+	40% {
+		transform: translateY(0%);
 	}
 }

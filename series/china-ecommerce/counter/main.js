@@ -13,6 +13,8 @@
 			this.startTime = Date.now()
 			let clock = this.clock(this.startTime);
 			this.article.querySelector('.post .post-container').appendChild(clock);
+			this.svgAnimation = this.article.querySelector('.flip-clock__container svg')
+			
 			let that = this
 			this.toggleCounterVisibility = function toggleCounterVisibility() {
 				that.article.classList.add('show-clock')
@@ -21,7 +23,7 @@
 			this.updateClock = function updateClock() {		
 				let t = that.getTimeElapsedToPackages(that.startTime);
 				for (const key in that.trackers) {
-					that.updateCounter(that.trackers[key], t[key])
+					that.updateCounter(that.trackers[key], t[key], key)
 				}
 			}
 		},
@@ -54,7 +56,7 @@
 			for (const key in t) {
 				this.trackers[key] = this.countdownTracker();
 				el.appendChild(this.trackers[key].el);
-				this.updateCounter(this.trackers[key], t[key])
+				this.updateCounter(this.trackers[key], t[key], key)
 			}
 
 			container.appendChild(div)
@@ -82,7 +84,7 @@
 			};
 		},
 
-		updateCounter(tracker, val) {
+		updateCounter(tracker, val, key) {
 			if (!tracker.hasOwnProperty('currentValue') || val !== tracker.currentValue) {
 				if (tracker.hasOwnProperty('currentValue')) {
 					tracker.back.setAttribute('data-value', tracker.currentValue);
@@ -95,6 +97,15 @@
 				tracker.el.classList.remove('flip');
 				void tracker.el.offsetWidth;
 				tracker.el.classList.add('flip');
+				if (key === 'Thousands') {
+					if (this.svgAnimation) {
+						this.svgAnimation.classList.add('animate')
+						let that = this
+						setTimeout(function toggleAnimation() {
+							that.svgAnimation.classList.remove('animate')
+						}, 4000)
+					}
+				}
 			}
 		},
 
