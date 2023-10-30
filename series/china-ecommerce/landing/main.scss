@@ -27,7 +27,7 @@
 		background: var(--dmb);
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
+    justify-content: center;
 		width: 70vh;
 		height: 70vh;
 		max-width: min(calc(100vw - 40px), 650px);
@@ -42,48 +42,52 @@
 	}
 
 	.header {
-		&-spinner__wrapper {
-			height: min(18rem, 22vw);
-			position: relative;
+		&-spinner {
+			margin-top: 20%;
 
-			span {
-				font-size: min(18rem, 22vw);
-				position: absolute;
-				left: 0;
-				top: 100%;
-				display: none;
-				width: 100%;
-				font-weight: normal;
-				transform: translate3d(0, 0, 0);
+			&__wrapper {
+				height: min(15rem, 22vw);
+				position: relative;
 
-				&.active {
-					display: block;
-					animation: easeOutElastic 300ms ease-out forwards;
-				}
+				span {
+					font-size: min(15rem, 22vw);
+					position: absolute;
+					left: 0;
+					top: 100%;
+					display: none;
+					width: 100%;
+					font-weight: normal;
+					transform: translate3d(0, 0, 0);
 
-				&[data-lang="Chinese"] {
-					margin-top: 2%;
-				}
+					&.active {
+						display: block;
+						animation: easeOutElastic 300ms ease-out forwards;
+					}
 
-				&[data-lang="Urdu"] {
-					margin-top: -7%;
-				}
+					&[data-lang="Chinese"] {
+						margin-top: 2%;
+					}
 
-				&[data-lang="Hindi"] {
-					margin-top: 5%;
-				}
+					&[data-lang="Urdu"] {
+						margin-top: -7%;
+					}
 
-				&[data-lang="Bengali"] {
-					margin-top: 6%;
-				}
-				
-				&[data-lang="Sinala"],
-				&[data-lang="Tamil"] {
-					margin-top: 3%;
-				}
-				
-				&[data-lang="Arabic"] {
-					margin-top: -2%;
+					&[data-lang="Hindi"] {
+						margin-top: 5%;
+					}
+
+					&[data-lang="Bengali"] {
+						margin-top: 5%;
+					}
+
+					&[data-lang="Sinala"],
+					&[data-lang="Tamil"] {
+						margin-top: 3%;
+					}
+
+					&[data-lang="Arabic"] {
+						margin-top: -2%;
+					}
 				}
 			}
 		}
@@ -93,6 +97,10 @@
 			background: var(--dmb);
 			padding-top: 10%;
 			z-index: 1;
+
+			svg {
+				max-width: max(220px, 60%);
+			}
 		}
 	}
 }
@@ -119,7 +127,7 @@
 
 		&>.flame.dropcap-accent {
 			margin-bottom: -13px;
-	
+
 			svg {
 				width: 27px;
 				height: 41px;
@@ -127,7 +135,7 @@
 				stroke: var(--black, black);
 				stroke-width: 3px;
 			}
-	
+
 			& + p.has-drop-cap {
 				&>span:first-child {
 					background: var(--black, black);
@@ -140,21 +148,21 @@
 					text-align: center;
 					margin: 6px 10px 0 0;
 					padding-top: .1em;
-					color: var(--body);	
+					color: var(--body);
 				}
 
 				@supports (-ms-ime-align:auto) {
 					padding-top: 0;
 					padding-bottom: .1em;
-				}	
-			}    
+				}
+			}
 		}
 	}
 
 	.articles {
 		border-top: 3px solid var(--black, black);
 		padding-top: 17px;
-		
+
 		.article-image {
 			overflow: visible;
 		}
@@ -162,7 +170,7 @@
 		.stars {
 			display: flex;
 
-			.star {				
+			.star {
 				svg {
 					height: 18px;
 					width: 23px;
@@ -281,10 +289,10 @@
 
 			.rating-container {
 				padding-bottom: 30px;
-				
+
 				p {
 					font-size: 1.8rem;
-				}	
+				}
 			}
 
 			.article-image {
@@ -300,7 +308,7 @@
 
 				h3 {
 					font-size: 2.8rem;
-					margin-bottom: 0;	
+					margin-bottom: 0;
 					margin-right: 35px;
 				}
 
@@ -313,7 +321,7 @@
 						width: 50px;
 						height: 30px;
 						padding: 5px 15px 0 13px;
-						margin-top: -5px;	
+						margin-top: -5px;
 					}
 				}
 
@@ -324,7 +332,7 @@
 				&-info__byline {
 					font-size: 1.6rem;
 				}
-	
+
 			}
 		}
 	}
