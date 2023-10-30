@@ -1,7 +1,113 @@
 @import '../baubles/main';
 
-.archive-content {
+/*********
+*	HEADER *
+*********/
+.masthead {
+	--mast-color: white;
+	position: absolute;
+	background: transparent;
+}
 
+.main {
+	padding: 0 0 40px;
+	margin-top: 0;
+}
+
+.archive-header {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background: black;
+	max-width: $maxwidth;
+	height: calc(var(--vh, 1vh) * 100);
+
+	&__title {
+    color: white;
+		background: var(--dmb);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+		width: 70vh;
+		height: 70vh;
+		max-width: min(calc(100vw - 40px), 650px);
+		max-height: min(calc(100vw - 40px), 650px);
+		padding: 50px;
+    border-radius: 50px;
+
+		> span {
+			// hide the original page title
+			display: none;
+		}
+	}
+
+	.header {
+		&-spinner__wrapper {
+			height: min(18rem, 22vw);
+			position: relative;
+
+			span {
+				font-size: min(18rem, 22vw);
+				position: absolute;
+				left: 0;
+				top: 100%;
+				display: none;
+				width: 100%;
+				font-weight: normal;
+				transform: translate3d(0, 0, 0);
+
+				&.active {
+					display: block;
+					animation: easeOutElastic 300ms ease-out forwards;
+				}
+
+				&[data-lang="Chinese"] {
+					margin-top: 2%;
+				}
+
+				&[data-lang="Urdu"] {
+					margin-top: -7%;
+				}
+
+				&[data-lang="Hindi"] {
+					margin-top: 5%;
+				}
+
+				&[data-lang="Bengali"] {
+					margin-top: 6%;
+				}
+				
+				&[data-lang="Sinala"],
+				&[data-lang="Tamil"] {
+					margin-top: 3%;
+				}
+				
+				&[data-lang="Arabic"] {
+					margin-top: -2%;
+				}
+			}
+		}
+
+		&-svg {
+			position: relative;
+			background: var(--dmb);
+			padding-top: 10%;
+			z-index: 1;
+		}
+	}
+}
+
+@keyframes easeOutElastic {
+	0% { transform: translate3d(0, 0%, 0); }
+	60% { transform: translate3d(0, -120%, 0); }
+	70% { transform: translate3d(0, -120%, 0); }
+	100% { transform: translate3d(0, -100%, 0); }
+}
+
+/***************
+*	MAIN CONTENT *
+***************/
+.archive-content {
 	.archive-content__desc {
 		max-width: 600px;
 		margin: 70px auto;
@@ -69,7 +175,6 @@
 				}
 			}
 		}
-
 
 		.rating-container {
 			display: flex;
