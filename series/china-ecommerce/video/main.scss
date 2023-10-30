@@ -58,11 +58,13 @@ body:not(.china-ecommerce) .post-subheader {
         opacity: 1;
         pointer-events: auto;
         z-index: 101;
+        height: 100vh;
+        overflow: hidden;
 
         .closeBtn {
           display: block;
           position: absolute;
-          top: calc((100vh - 56.25vw)/2 - 50px);
+          top: calc((calc(var(--vh, 1vh) * 100) - 56.25vw)/2 - 50px);
           right: 15px;
           cursor: pointer;
           transition: opacity 150ms ease-out;

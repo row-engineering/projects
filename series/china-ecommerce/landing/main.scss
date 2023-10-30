@@ -106,6 +106,7 @@
 					width: 38px;
 					height: 21px;
 					padding: 0 11px 0 9px;
+					fill: var(--black, black);
 				}
 			}
 
@@ -119,10 +120,10 @@
 			}
 
 			&-info__byline {
-				color: $ash;
+				color: var(--ash, $ash);
 
 				a {
-					color: $ash;
+					color: var(--ash, $ash);
 					font-weight: bold;
 				}
 			}

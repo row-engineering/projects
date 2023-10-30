@@ -28,6 +28,12 @@
                 margin-left: auto;
                 margin-right: auto;
             }
+
+			&__section a:hover {
+				opacity: 1;
+				color: var(--bright);
+				border: $default-border;
+			}
 		}
 
 		&::after {
