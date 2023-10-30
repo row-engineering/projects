@@ -59,15 +59,8 @@ import Baubles from '../baubles/main'
 
 		addHeaderBaubles(article) {
  			const header = article.querySelector('.post-header__image')
-			 if (location.pathname.indexOf('what-is-that-thing') > -1) {
-				return
-			}
-
-			if (article === document) {
-				article = article.querySelector('article')
-			}
 			
-			if (header && !article.classList.contains('image-baubles')) {
+			if (header) {
 				header.classList.add('image-baubles')
 
 				const options = {
@@ -225,6 +218,7 @@ import Baubles from '../baubles/main'
 			new Article(content)
 			LazyLoad.observe(content)
 			Sharing.customize(content)
+			this.addHeaderBaubles(content)
 			this.addFlameDropcap(content)
 			this.addPullquoteBaubles(content)
 			this.styleDivider(content)
@@ -240,7 +234,6 @@ import Baubles from '../baubles/main'
 						this.currentIdx = i
 						this.updateCurrentArticle(article)
 						this.manageReadingState(article)
-						this.addHeaderBaubles(article.el)
 						this.updateNav()
 						break
 					}

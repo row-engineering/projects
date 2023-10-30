@@ -32,7 +32,6 @@ import questions from './data'
 
 		modifyHeader() {
 			this.headerArt()
-			this.headerBaubles()
 		},
 
 		headerArt() {
@@ -45,20 +44,6 @@ import questions from './data'
 					imgWrapper.innerHTML = `<img src="${path}/quiz-header-sm.gif" srcset="${path}/quiz-header-sm.gif 900w, ${path}/quiz-header-lg.gif 1200w" sizes="(min-height: 850px) 600px, 70vh"/>`
 				}
 				headerImg.closest('.post-header__image').classList.add('ready')
-			}
-		},
-
-		headerBaubles() {
-			const header = this.article.querySelector('.post-header__image')
-			if (header) {
-				header.classList.add('image-baubles')
-
-				const options = {
-					animate: true,
-					arrangement: 'edges',
-					baubleType: 'mixed'
-				}
-				new Baubles(header.parentElement, options)
 			}
 		},
 
