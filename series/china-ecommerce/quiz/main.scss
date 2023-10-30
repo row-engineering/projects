@@ -11,17 +11,19 @@
 	*********/
 	.post{
 		&-header__image {
+			background-color: var(--bright);
 			width: 70vh;
 			max-width: min(calc(100% - 40px), 500px);
 			margin: 40px auto;
+			border: 3px solid var(--black, black);
+			border-radius: 20px;
+
+			.image__container {
+				padding: 50px;
+			}
 
 			.image__wrapper {
 				@include center-image(100%);
-
-				img {
-					border: 3px solid var(--black, black);
-					border-radius: 20px;
-				}
 			}
 		}
 	}
