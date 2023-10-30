@@ -267,7 +267,11 @@
 		}
 
 		@media (min-width: $desktop) {
-			margin-left: 160px;
+			margin-left: 0;
+			left: 0;
+			transform: translateX(-5%);
+			width: 100vw;
+			max-width: none;
 		}
 	}
 
