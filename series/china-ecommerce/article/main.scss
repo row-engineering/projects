@@ -13,9 +13,11 @@
 
 	.post--medium {
 		.post-header__image {
+			margin: 0 20px;
+			width: calc(100% - 40px);
+		
 			img {
 				border-radius: 20px;
-				padding: 0 20px;
 			}
 		}
 	}
@@ -334,9 +336,8 @@
 	@media (min-width: 1220px) {
 		.post--medium {
 			.post-header__image {
-				img {
-					padding: 0;
-				}
+				margin: 0 auto;
+				width: 100%;
 			}
 		}		
 	}
