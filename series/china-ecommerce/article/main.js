@@ -58,24 +58,24 @@ import Baubles from '../baubles/main'
 		**********/
 
 		addHeaderBaubles(article) {
- 			const header = article.querySelector('.post-header__image')
-			 if (location.pathname.indexOf('what-is-that-thing') > -1) {
+			if (location.pathname.indexOf('what-is-that-thing') > -1) {
 				return
 			}
 
 			if (article === document) {
-				article = article.querySelector('article')
+				article = document.querySelector('article')
 			}
-			
-			if (header && !article.classList.contains('image-baubles')) {
-				header.classList.add('image-baubles')
+
+			const headerImg = article.querySelector('.post-header__image')
+			if (headerImg && !headerImg.classList.contains('image-baubles')) {
+				headerImg.classList.add('image-baubles')
 
 				const options = {
 					animate: true,
 					arrangement: 'edges',
 					baubleType: 'mixed'
 				}
-				new Baubles(header.parentElement, options)
+				new Baubles(headerImg.parentElement, options)
 			}
 		},
 
@@ -326,7 +326,7 @@ import Baubles from '../baubles/main'
 		/*************
 		* NAVIGATION *
 		*************/
-		
+
 		addCustomNav() {
 			const siteMenu = document.getElementById('hamburger-menu')
 			if (siteMenu) {
