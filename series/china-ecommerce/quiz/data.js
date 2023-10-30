@@ -125,6 +125,118 @@ const questions = [
 			text: 'Another life hack-style product, this is a <a href="https://www.temu.com/uk/small-semi-turbine-underwear-washer-usb-electric-portable-mini-home-travel-clothes-washing-machine-g-601099522617643.html">travel washing machine</a>. Place in a bucket of water along with your underwear and the USB-chargeable turbine spins, emulating a light spin cycle. All of that sounds amazing, but who is traveling with a bucket?'
 		}
 	},
+	{
+		question: 'Would you buy this? What is it?',
+		image: 'image-10.png',
+		answers: [
+			{ text: 'a hammock for cats', correct: false },
+			{ text: 'a sunshade for car windows', correct: false },
+			{ text: 'a bib to catch beard trimmings', correct: true },
+			{ text: 'a headrest for in-flight naps', correct: false }
+		],
+		explanation: {
+			image: 'image-10-2.jpg',
+			text: 'A hugely popular product according to the 4,000-plus reviews, <a href="https://www.temu.com/pl-en/beard-shave-apron-bib-trimmer-holder-rack-hair-shave-apron-shaving-shaver-holder-bathroom-organizer-gift-for-man-nice-and-practical-g-601099512681145.html">this bib/apron</a> is designed to be worn around the neck and attached to a mirror or wall. This way, it catches beard trimmings, which can then be disposed of, leaving your sink clean. The listing proclaims it “a thoughtful and practical gift for men,” but <em>Rest of World</em> encountered difficulties using the bib. Keeping it in place between neck and mirror required some careful positioning, and while it successfully caught most beard trimmings, these were difficult to remove from the material. Oh, and the hook snapped in half within a minute. In our reviewer’s words: “I can imagine a version of this actually working well. This is not that version, though.”'
+		}
+	},
+	{
+		question: 'Now guess this item.',
+		image: 'image-11.png',
+		answers: [
+			{ text: 'a bike light', correct: false },
+			{ text: 'a hamster cage disco light', correct: false },
+			{ text: 'a security light for a cat flap', correct: false },
+			{ text: 'a headlight for shoes', correct: true }
+		],
+		explanation: {
+			image: 'image-11-2.jpg',
+			text: 'Camping at night or going for a walk in the dark? Let your feet light the way with this headlight that attaches directly onto Crocs-style shoes. The version shipped to us never turned on, and despite Herculean efforts to follow the instructions provided to activate the battery, the back plate wouldn’t open. We recommend you just carry a torchlight.'
+		}
+	},
+	{
+		question: 'And this?',
+		image: 'image-12.png',
+		answers: [
+			{ text: 'an eyebrow shaper', correct: false },
+			{ text: 'a watermelon slicer', correct: false },
+			{ text: 'tweezers to debone fish', correct: false },
+			{ text: 'tongs for plating microgreens', correct: true }
+		],
+		explanation: {
+			image: 'image-12-2.jpg',
+			text: 'For the foodie who thought they had everything, Temu’s home and kitchen category offers a cornucopia of implements with very specific jobs. Want to <a href="https://www.temu.com/uk/1pc-meat-ballers-stainless-steel-non-stick-meatball-maker-tongs-cake-pop-meatball-maker-ice-tongs-cookie-dough-scoop-for-kitchen-g-601099512189328.html">scoop meatballs into perfect spheres</a>? <a href="https://www.temu.com/uk/1pc-egg-cracker-topper-stainless-steel-egg-opener-eggshell-cutter-kitchen-remover-tool-for-raw-soft-hard-boiled-egg-g-601099512597102.html">Guillotine your boiled egg</a> with true precision? This particular utensil promises to <a href="https://www.temu.com/uk/1pc-watermelon-slicer-creative-watermelon-cutter-stainless-steel-watermelon-divider-reusable-watermelon-slicer-fruit-divider-kitchen-gadgets-kitchen-supplies-kitchen-stuff-g-601099520025934.html">slice watermelon</a> and other fruits into equal chunks. After initial skepticism, <em>Rest of World</em> found the tongs did make it easier to extract large slices from a melon, though they were no replacement for a knife.'
+		}
+	},
+	{
+		question: 'Can you tell what this is?',
+		image: 'image-13.png',
+		answers: [
+			{ text: 'a fidget toy', correct: false },
+			{ text: 'light-up juggling balls', correct: false },
+			{ text: 'a gadget to improve hand reflexes', correct: false },
+			{ text: 'a jawline toning device', correct: true }
+		],
+		explanation: {
+			image: 'image-13-2.jpg',
+			text: 'Unrealistic beauty standards aren’t just for women. The photos in this listing for a “<a href="https://www.temu.com/goods.html">facial toner fitness ball</a>” predominantly feature men biting down on the device in an attempt to improve “jawline and facial contours.” The device came with no instructions, but <em>Rest of World</em> eventually worked out that you’re supposed to chew it like a horse gnawing on its bit. Our tester was disappointed with the results, however, reporting very little resistance from the rubber. “Seemed no more effective than chewing gum,” they said.'
+		}
+	},
+	{
+		question: 'What in the world could this be?',
+		image: 'image-14.png',
+		answers: [
+			{ text: 'a travel tortoise carrier', correct: false },
+			{ text: 'a pair of stackable colanders', correct: false },
+			{ text: 'a muzzle for dangerous dogs', correct: false },
+			{ text: 'a cage for a baseball cap', correct: true }
+		],
+		explanation: {
+			image: 'image-14-2.jpg',
+			text: 'This <a href="https://www.temu.com/uk/hat-washer-for-washing-machine-baseball-cap-washers-cleaning-protector-hat-washing-holder-g-601099514974838.html">hat-shaped cage</a> is meant to protect baseball caps in a dishwashing machine, so you can clean them without them losing their shape. <em>Rest of World</em>’s hat cage arrived bent out of shape, making it suitable only for more unstructured hats. Adding a caged hat to a load of dishes resulted in the headwear coming out cleaner than it had been (but not spotless) and appearing somewhat battered by the experience. If things do go awry, Temu’s got you: a search for “baseball cap” returned more than 1,000 results.'
+		}
+	},
+	{
+		question: 'And this?',
+		image: 'image-15.png',
+		answers: [
+			{ text: 'a toy catapult', correct: false },
+			{ text: 'a guide for sawing logs', correct: false },
+			{ text: 'a template for shaving straight', correct: false },
+			{ text: 'the world’s least effective face mask', correct: true }
+		],
+		explanation: {
+			image: 'image-15-2.jpg',
+			text: 'This template is specifically designed to help you get a straight line on the back of your neck when shaving where you can’t see. Other shaving guides are aimed at achieving the <a href="https://www.temu.com/uk/5pcs-set-beard-styling-tool-transparent-beard-goatee-shaving-template-for-men-husband-dad-gift-g-601099512652787.html">perfect goatee</a> or <a href="https://www.temu.com/uk/1pcs-adjustable-fade-guide-and-neckline-shaving-template-curved-silicone-band-great-for-creating-skin-fade-guidelines-for-diy-haircuts-fade-haircut-guide-for-hair-clippers-g-601099518827536.html">fade</a>. What could go wrong? A lot, according to <em>Rest of World</em>’s tester. “I think this may be an effective device for someone who needs to shave a very specific part of their head, in a very specific, potentially unattractive style, but otherwise I can&#8217;t recommend this to anyone,” they summarized.'
+		}
+	},
+	{
+		question: 'Do you even want to know what this is?',
+		image: 'image-16.png',
+		answers: [
+			{ text: 'joke false teeth', correct: false },
+			{ text: 'a pacifier for babies', correct: false },
+			{ text: 'a pacifier for pets', correct: false },
+			{ text: 'a novelty gum shield', correct: true }
+		],
+		explanation: {
+			image: 'image-16-2.jpg',
+			text: 'The idea is that your dog or cat will chew the pacifier-type back of <a href="https://www.temu.com/uk/1pc-pet-quirky-pacifier-toy-soother-dog-chew-toy-interactive-toy-red-lips-teeth-funny-pet-photo-props-g-601099521397147.html">this nightmare toy</a>, so that you can take a “funny” (read: horrifying) photo of them with novelty teeth. Honorary <em>Rest of World</em> team member Laszlo the dog, usually a toy-lover, was unconvinced, refusing to engage with the teeth even when taunted with “Ooh, look what I have here!” sounds. As for cats, we’re not convinced the manufacturers have ever met one.'
+		}
+	},
+	{
+		question: 'Finally, what about this?',
+		image: 'image-17.png',
+		answers: [
+			{ text: 'a refillable fountain pen', correct: false },
+			{ text: 'an AirPods cleaner', correct: false },
+			{ text: 'a nail art tool', correct: false },
+			{ text: 'an attachment for an electric toothbrush', correct: true }
+		],
+		explanation: {
+			image: 'image-17-2.jpg',
+			text: 'With a little brush, sponge, and pointy bit, <a href="https://www.temu.com/uk/earbuds-cleaning-brush-for-air-pods-air-pods-pro-1-2-portable-3-in-1-wireless-earphone-case-cleaning-tools-kit-cleaning-brush-g-601099513815831.html">this gizmo</a> is like a Swiss Army knife for getting that gross gunk off your wireless earbud headphones. The soft end fits inside the holes of an earbud case to clean those out, too. <em>Rest of World</em> deemed the item “shockingly useful, but not entirely revolutionary,” noting that a similar effect could be achieved with a cotton bud and a pair of tweezers. The results were less satisfying than hoped for, with the ear grime largely being pushed around rather than effectively removed.'
+		}
+	},
 ]
 
 export default questions
