@@ -36,11 +36,15 @@ import questions from './data'
 		},
 
 		headerArt() {
-			const headerImg = this.article.querySelector('.post-header__image .image__wrapper')
+			const headerImg = this.article.querySelector('.post-header__image')
 			if (headerImg) {
-				const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
-				const path = `${base}/wp-content/projects/series/china-ecommerce/quiz/assets/`
-				headerImg.innerHTML = `<img src="${path}/quiz-header-sm.gif" srcset="${path}/quiz-header-sm.gif 900w, ${path}/quiz-header-lg.gif 1200w" sizes="(min-height: 850px) 600px, 70vh"/>`
+				const imgWrapper = headerImg.querySelector('.image__wrapper')
+				if (imgWrapper) {
+					const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
+					const path = `${base}/wp-content/projects/series/china-ecommerce/quiz/assets/`
+					imgWrapper.innerHTML = `<img src="${path}/quiz-header-sm.gif" srcset="${path}/quiz-header-sm.gif 900w, ${path}/quiz-header-lg.gif 1200w" sizes="(min-height: 850px) 600px, 70vh"/>`
+				}
+				headerImg.closest('.post-header__image').classList.add('ready')
 			}
 		},
 
@@ -67,7 +71,7 @@ import questions from './data'
 				insertionPt.parentElement.removeChild(insertionPt)
 			}
 		},
-	 
+
 		removeFallbackMarkup(insertionPt) {
 			let el = insertionPt.nextElementSibling
 			while (el && el.tagName.toLowerCase() !== 'hr' && !el.classList.contains('chapter_break')) {
