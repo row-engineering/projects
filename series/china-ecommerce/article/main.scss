@@ -15,6 +15,7 @@
 		.post-header__image {
 			img {
 				border-radius: 20px;
+				padding: 0 20px;
 			}
 		}
 	}
@@ -328,6 +329,16 @@
 		.china-ecommerce__nav-menu {
 			width: fit-content;
 		}
+	}
+
+	@media (min-width: 1220px) {
+		.post--medium {
+			.post-header__image {
+				img {
+					padding: 0;
+				}
+			}
+		}		
 	}
 
 	@media (min-width: $maxwidth) {

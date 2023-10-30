@@ -43,6 +43,7 @@ import Baubles from '../baubles/main'
 		init(articles) {
 			this.initHistory()
 			this.initArticleLazyLoading(articles)
+			this.addHeaderBaubles(document)
 			this.addFlameDropcap(document)
 			this.addPullquoteBaubles(document)
 			this.styleDivider(document)
@@ -55,6 +56,28 @@ import Baubles from '../baubles/main'
 		/**********
 		* BAUBLES *
 		**********/
+
+		addHeaderBaubles(article) {
+ 			const header = article.querySelector('.post-header__image')
+			 if (location.pathname.indexOf('what-is-that-thing') > -1) {
+				return
+			}
+
+			if (article === document) {
+				article = article.querySelector('article')
+			}
+			
+			if (header && !article.classList.contains('image-baubles')) {
+				header.classList.add('image-baubles')
+
+				const options = {
+					animate: true,
+					arrangement: 'edges',
+					baubleType: 'mixed'
+				}
+				new Baubles(header.parentElement, options)
+			}
+		},
 
 		addFlameDropcap(article) {
 			let dropcap = article.querySelector('.has-drop-cap')
@@ -217,6 +240,7 @@ import Baubles from '../baubles/main'
 						this.currentIdx = i
 						this.updateCurrentArticle(article)
 						this.manageReadingState(article)
+						this.addHeaderBaubles(article.el)
 						this.updateNav()
 						break
 					}
