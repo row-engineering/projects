@@ -11,14 +11,12 @@
 		display: none;
 	}
 
-	.post--medium {
-		.post-header__image {
-			margin: 0 20px;
-			width: calc(100% - 40px);
-		
-			img {
-				border-radius: 20px;
-			}
+	.post-header__image {
+		margin: 0 20px;
+		width: calc(100% - 40px);
+	
+		img {
+			border-radius: 20px;
 		}
 	}
 
@@ -27,10 +25,10 @@
 		&__text {
 			z-index: 15;
 
-            &__title {
-                margin-left: auto;
-                margin-right: auto;
-            }
+			&__title {
+				margin-left: auto;
+				margin-right: auto;
+			}
 
 			&__section a:hover {
 				opacity: 1;
