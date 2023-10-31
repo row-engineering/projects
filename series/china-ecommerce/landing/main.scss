@@ -21,6 +21,7 @@
 	background: black;
 	max-width: $maxwidth;
 	height: calc(var(--vh, 1vh) * 100);
+	max-height: 900px;
 	margin: 0 -20px;
 
 	&__title {
