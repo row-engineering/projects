@@ -278,11 +278,9 @@
 			margin-bottom: -13px;
 
 			svg {
-				width: 27px;
+				width: 30px;
 				height: 41px;
 				fill: #e3291c;
-				stroke: var(--black, black);
-				stroke-width: 3px;
 			}
 
 			& + p.has-drop-cap {
@@ -297,9 +295,15 @@
 		}
 
 		.chapter_break {
-			svg {
-				stroke-width: 3px;
-				stroke: var(--black, black);
+			.bauble {
+				display: inline;
+				margin: 0 8px;
+
+				svg {
+					width: 26px;
+					height: 25px;
+					margin: 0;
+				}
 			}
 		}
 	}

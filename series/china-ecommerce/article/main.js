@@ -81,7 +81,7 @@ import Baubles from '../baubles/main'
 		addFlameDropcap(article) {
 			let dropcap = article.querySelector('.has-drop-cap')
 			if (dropcap) {
-				let flame = `<div class='flame dropcap-accent'>${svgs.flame}</div>`
+				let flame = `<div class='flame dropcap-accent bauble bauble--icon'>${svgs.flame}</div>`
 				dropcap.insertAdjacentHTML('beforebegin', flame)
 			}
 		},
@@ -104,7 +104,7 @@ import Baubles from '../baubles/main'
 		},
 
 		styleDivider(article) {
-			let chapterBreaks = article.querySelectorAll('.chapter_break')
+			let chapterBreaks = article.querySelectorAll('.chapter_break, .post-content > hr')
 			let baubles = [svgs.star, svgs.flame, svgs.lightning]
 			chapterBreaks.forEach((chapterBreak) => {
 				if (baubles.length <= 0) {
@@ -114,11 +114,17 @@ import Baubles from '../baubles/main'
 				let idx = Math.floor(Math.random() * baubles.length)
 				let bauble = baubles[idx]
 				baubles.splice(idx, 1)
+				let baubleSVG = '<div class="bauble bauble--icon">' + bauble + '</div>'
 
-				chapterBreak.querySelectorAll('svg').forEach((svg) => {
-					svg.outerHTML = bauble})
-					chapterBreak.insertAdjacentHTML('beforeend', bauble)
-				})
+				if (chapterBreak.classList.contains('.chapter_break')) {
+					chapterBreak.innerHTML = baubleSVG + baubleSVG + baubleSVG + baubleSVG
+				} else {
+					const chapterBreakEl = document.createElement( 'span' )
+					chapterBreakEl.className = 'chapter_break'
+					chapterBreakEl.innerHTML = baubleSVG + baubleSVG + baubleSVG + baubleSVG
+					chapterBreak.parentNode.replaceChild( chapterBreakEl.cloneNode(true), chapterBreak )
+				}				
+			})
 		},
 
 		/****************
