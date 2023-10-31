@@ -287,7 +287,7 @@
 		.chapter_break {
 			svg {
 				stroke-width: 3px;
-				stroke: black;
+				stroke: var(--black, black);
 			}
 		}
 	}

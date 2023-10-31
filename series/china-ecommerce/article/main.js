@@ -105,20 +105,19 @@ import Baubles from '../baubles/main'
 
 		styleDivider(article) {
 			let chapterBreaks = article.querySelectorAll('.chapter_break')
-			let baubles = ['star', 'flame', 'lightning']
-
+			let baubles = [svgs.star, svgs.flame, svgs.lightning]
 			chapterBreaks.forEach((chapterBreak) => {
 				if (baubles.length <= 0) {
-					baubles = ['star', 'flame', 'lightning']
+					baubles = [svgs.star, svgs.flame, svgs.lightning]
 				}
 
 				let idx = Math.floor(Math.random() * baubles.length)
 				let bauble = baubles[idx]
 				baubles.splice(idx, 1)
 
-				chapterBreak.querySelectorAll('svg use').forEach((svg) => {
-					svg.setAttribute('xlink:href', '#' + bauble)				})
-					chapterBreak.insertAdjacentHTML('beforeend', `<svg><use xlink:href="#${bauble}"></use></svg>`)
+				chapterBreak.querySelectorAll('svg').forEach((svg) => {
+					svg.outerHTML = bauble})
+					chapterBreak.insertAdjacentHTML('beforeend', bauble)
 				})
 		},
 
