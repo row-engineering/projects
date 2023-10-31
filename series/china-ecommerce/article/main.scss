@@ -6,6 +6,18 @@
 			border-bottom: 1px solid $basalt;
 		}
 	}
+	
+	article:not(.post--full):not(.quiz) {
+		.post-header__image {
+			margin: 20px;
+			width: calc(100% - 40px);
+
+			img {
+				border-radius: 20px;
+				border: 3px solid var(--black, black);
+			}
+		}
+	}
 
 	.progress-bar {
 		background: var(--black, black);
@@ -20,10 +32,10 @@
 		&__text {
 			z-index: 15;
 
-			&__title {
-				margin-left: auto;
-				margin-right: auto;
-			}
+            &__title {
+                margin-left: auto;
+                margin-right: auto;
+            }
 
 			&__section a:hover {
 				opacity: 1;
@@ -336,12 +348,10 @@
 	}
 
 	@media (min-width: 1220px) {
-		.post--medium {
-			.post-header__image {
-				margin: 0 auto;
-				width: 100%;
-			}
-		}		
+		article:not(.post--full):not(.quiz) .post-header__image {
+			margin: 0 auto 10px;
+			width: 100%;
+		}
 	}
 
 	@media (min-width: $maxwidth) {
