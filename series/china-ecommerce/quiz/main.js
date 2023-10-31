@@ -250,6 +250,12 @@ import questions from './data'
 			answerBtns.forEach(btn => {
 				btn.addEventListener('click', () => this.answer(btn.parentElement))
 			})
+
+			this.counterCart = document.querySelector('.quiz-counter__icon')
+			if (window.matchMedia('(hover:hover)').matches) {
+				this.counterCart.addEventListener('mouseenter', () => this.animateCart())
+			}
+			this.counterCart.addEventListener('click', () => this.animateCart())
 		},
 
 		answer(option) {
@@ -324,8 +330,19 @@ import questions from './data'
 			}
 		},
 
+		animateCart() {
+			const animations = ['roll-away', 'bounce']
+			const randomIdx = this.getRandomNumber(2)
+			this.counterCart.classList.add(animations[randomIdx])
+			setTimeout(() => this.counterCart.classList.remove(animations[randomIdx]), 1000)
+		},
+
 		getRandomArrayEl(array) {
-			return array[Math.floor(Math.random() * array.length)]
+			return array[this.getRandomNumber(array.length - 1)]
+		},
+
+		getRandomNumber(max) {
+			return Math.floor(Math.random() * (max + 1))
 		}
 	}
 	Quiz.init()
