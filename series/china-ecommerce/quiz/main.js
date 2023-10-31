@@ -147,8 +147,10 @@ import questions from './data'
 				<div class="quiz-counter">
 					<div class="quiz-counter__wrapper">
 						<div class="quiz-cart quiz-counter__icon">
-							${svgs.cart}
-							<span class="quiz-correct quiz-cart__number">0</span>
+							<div class="quiz-counter__icon-cart">
+								${svgs.cart}
+							</div>
+							<span class="quiz-correct quiz-cart__icon-number">0</span>
 						</div>
 						<div class="quiz-counter__text">
 							<span class="quiz-correct">0</span>/${this.totalQuestions} correct

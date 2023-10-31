@@ -158,9 +158,9 @@ const questions = [
 		image: 'image-12.png',
 		answers: [
 			{ text: 'an eyebrow shaper', correct: false },
-			{ text: 'a watermelon slicer', correct: false },
+			{ text: 'a watermelon slicer', correct: true },
 			{ text: 'tweezers to debone fish', correct: false },
-			{ text: 'tongs for plating microgreens', correct: true }
+			{ text: 'tongs for plating microgreens', correct: false }
 		],
 		explanation: {
 			image: 'image-12-2.jpg',
@@ -201,8 +201,8 @@ const questions = [
 		answers: [
 			{ text: 'a toy catapult', correct: false },
 			{ text: 'a guide for sawing logs', correct: false },
-			{ text: 'a template for shaving straight', correct: false },
-			{ text: 'the world’s least effective face mask', correct: true }
+			{ text: 'a template for shaving straight', correct: true },
+			{ text: 'the world’s least effective face mask', correct: false }
 		],
 		explanation: {
 			image: 'image-15-2.jpg',
@@ -215,8 +215,8 @@ const questions = [
 		answers: [
 			{ text: 'joke false teeth', correct: false },
 			{ text: 'a pacifier for babies', correct: false },
-			{ text: 'a pacifier for pets', correct: false },
-			{ text: 'a novelty gum shield', correct: true }
+			{ text: 'a pacifier for pets', correct: true },
+			{ text: 'a novelty gum shield', correct: false }
 		],
 		explanation: {
 			image: 'image-16-2.jpg',
@@ -228,9 +228,9 @@ const questions = [
 		image: 'image-17.png',
 		answers: [
 			{ text: 'a refillable fountain pen', correct: false },
-			{ text: 'an AirPods cleaner', correct: false },
+			{ text: 'an AirPods cleaner', correct: true },
 			{ text: 'a nail art tool', correct: false },
-			{ text: 'an attachment for an electric toothbrush', correct: true }
+			{ text: 'an attachment for an electric toothbrush', correct: false }
 		],
 		explanation: {
 			image: 'image-17-2.jpg',
