@@ -13,6 +13,7 @@ import Baubles from '../baubles/main'
 
 		customHeader() {
 			this.insertHeaderMarkup()
+			this.initHeaderBaubles()
 			this.createHeaderAnimation()
 			this.observeHeader()
 		},
@@ -57,6 +58,21 @@ import Baubles from '../baubles/main'
 			}
 		},
 
+		initHeaderBaubles() {
+			this.header = document.querySelector('.archive-header__title')
+			if (this.header) {
+				this.header.classList.add('image-baubles')
+
+				const options = {
+					animate: true,
+					arrangement: 'edges',
+					baubleType: 'mixed',
+					innerEl: '*'
+				}
+				new Baubles(this.header.parentElement, options)
+			}
+		},
+
 		createHeaderAnimation() {
 			const headerSpinner = document.querySelector('.header-spinner__wrapper')
 			if (headerSpinner) {
@@ -76,7 +92,6 @@ import Baubles from '../baubles/main'
 
 		observeHeader() {
 			if (this.headerAnimation) {
-				this.header = document.querySelector('.archive-header__title')
 				const animate = entries => {
 					entries.forEach(entry => {
 						if (entry.isIntersecting) {
