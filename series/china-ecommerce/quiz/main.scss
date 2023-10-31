@@ -363,6 +363,7 @@ body:not(.china-ecommerce) .post-header__image {
 	**********/
 	&-summary {
 		margin-top: 60px;
+		width: calc(100vw - 40px);
 		max-width: 480px;
 
 		&__msg {
