@@ -4,12 +4,12 @@ import shuffle from '../../../shared/utils/shuffle'
 /**
  * ARRANGEMENTS:
  * - minimal: 3 baubles on the edges
- * - edges: 6 baubles near the edges
- * - maximal: EVERYWHERE
+ * - edges: 6 baubles on the edges
+ * - maximal: lots of baubles near the edges
  *
  * OPTIONS:
  * - arrangement: see above
- * - skipSides: if some edge(s) should not get baubled (does not apply when arrangement is 'maximal')
+ * - skipSides: if some edge(s) should not get baubled
  * - baubleType: icon, text or mixed
  * - innerEl: what do the baubles get appended to? .image__container by default; * means append to .image-baubles itself
  */
@@ -54,8 +54,8 @@ class Baubles {
 	createBaubles() {
 		const els = this.container.querySelectorAll('.image-baubles')
 		els.forEach(el => {
-			this.baubleOpts.text 	= shuffle(this.baubleOpts.text)
-			this.baubleOpts.icon 	= shuffle(this.baubleOpts.icon)
+			this.baubleOpts.text = shuffle(this.baubleOpts.text)
+			this.baubleOpts.icon = shuffle(this.baubleOpts.icon)
 
 			const distributionGrid = this.getDistributionGrid(el)
 
@@ -79,27 +79,26 @@ class Baubles {
 		let grid = []
 
 		if (this.arrangement === 'maximal') {
-			const horizontalDistribRange = Math.floor(80/(el.clientWidth/300))
-			const verticalDistribRange = Math.floor(80/(el.clientHeight/200))
-			const horizontal = this.getPositionRanges(horizontalDistribRange)
-			const vertical = this.getPositionRanges(verticalDistribRange)
-
-			horizontal.forEach(hRange => {
-				vertical.forEach(vRange => {
-					grid.push({
-						hRange,
-						vRange
-					})
-				})
-			})
+			if (this.skipSides.indexOf('top') < 0) {
+				grid = grid.concat(this.getHorizontalEdgeBaubles(el, 'top'))
+			}
+			if (this.skipSides.indexOf('right') < 0) {
+				grid = grid.concat(this.getVerticalEdgeBaubles(el, 'right'))
+			}
+			if (this.skipSides.indexOf('bottom') < 0) {
+				grid = grid.concat(this.getHorizontalEdgeBaubles(el, 'bottom'))
+			}
+			if (this.skipSides.indexOf('left') < 0) {
+				grid = grid.concat(this.getVerticalEdgeBaubles(el, 'left'))
+			}
 		} else if (this.arrangement === 'edges') {
 			if (this.skipSides.indexOf('top') < 0) {
 				grid.push({	// top edge, first half
-					hRange: [10,40],
+					hRange: [10,35],
 					vRange: [0,0],
 				})
 				grid.push({	// top edge, second half
-					hRange: [60,90],
+					hRange: [65,90],
 					vRange: [0,0],
 				})
 			}
@@ -155,17 +154,79 @@ class Baubles {
 		return grid
 	}
 
-	getPositionRanges(distribution) {
-		let ranges = []
-		for (let i = 10, m = 90; i <= m; i+= distribution) {
-			ranges.push([i, i + distribution])
+	getHorizontalEdgeBaubles(el, side) {
+		const iconSpace = 100
+		const textSpace = 200
+
+		const vRange = side === 'bottom' ? [97,103] : [-3,3]
+
+		const elWidth = el.clientWidth
+		const grid = Math.floor(elWidth / iconSpace)
+		const iconBaubleSlots = Math.floor(grid / 2)														// half the spaces go to icons at 100px per bauble
+		const textBaubleSlots = Math.floor(grid / 2 / (textSpace / iconSpace))	// half the space goes to text at 200px per bauble
+		const totalSlots = iconBaubleSlots + textBaubleSlots
+		const gridPadding = Math.round((elWidth - (iconBaubleSlots * iconSpace) - (textBaubleSlots * textSpace) - 100) / totalSlots)
+
+		let distributionGrid = []
+		let pos = 50, i = 0
+		while (pos < elWidth && i < totalSlots) {
+			if (i % 2 === 0 || i % 3 === 0) {
+				// icon
+				const lowerRange = this.pixelToPercent(pos + 20, elWidth)
+				const upperRange = this.pixelToPercent(pos + iconSpace - 20, elWidth)
+				distributionGrid.push({
+					hRange: [lowerRange,upperRange],
+					vRange,
+					type: 'icon'
+				})
+				pos += iconSpace + gridPadding
+			} else {
+				// text
+				const lowerRange = this.pixelToPercent(pos + 75, elWidth)
+				const upperRange = this.pixelToPercent(pos + textSpace - 75, elWidth)
+				distributionGrid.push({
+					hRange: [lowerRange,upperRange],
+					vRange,
+					type: 'text'
+				})
+				pos += textSpace + gridPadding
+			}
+			i++
 		}
-		return ranges
+
+		return distributionGrid
 	}
 
-	create(el, coordRanges, i) {
-		const positionX = this.getBaublePosition(coordRanges.hRange)
-		const positionY = this.getBaublePosition(coordRanges.vRange)
+	getVerticalEdgeBaubles(el, side) {
+		const baubleSpace = 100
+
+		const hRange = side === 'right' ? [97,120] : [-20,3]
+
+		const elHeight = el.clientHeight
+		const totalSlots = Math.floor(elHeight / baubleSpace)
+		const gridPadding = Math.round((elHeight - (totalSlots * baubleSpace) - 100) / totalSlots)
+
+		let distributionGrid = []
+		let pos = 0, i = 0
+		while (pos < elHeight && i < totalSlots) {
+			const type = i % 3 === 0 ? 'icon' : 'text'
+			const lowerRange = this.pixelToPercent(pos + 40, elHeight)
+			const upperRange = this.pixelToPercent(pos + baubleSpace - 40, elHeight)
+			distributionGrid.push({
+				hRange,
+				vRange: [lowerRange,upperRange],
+				type
+			})
+			pos += baubleSpace + gridPadding
+			i++
+		}
+
+		return distributionGrid
+	}
+
+	create(el, gridSpot, i) {
+		const positionX = this.getBaublePosition(gridSpot.hRange)
+		const positionY = this.getBaublePosition(gridSpot.vRange)
 		const bauble = document.createElement('div')
 
 		bauble.className = 'bauble-wrapper'
@@ -175,7 +236,9 @@ class Baubles {
 
 		let baubleType = this.baubleType
 		if (this.baubleType === 'mixed') {
-			if (positionX < 10 || positionX > 90) {
+			if (gridSpot.type) {
+				baubleType = gridSpot.type
+			} else if (positionX < 10 || positionX > 90) {
 				baubleType = 'icon'
 			} else {
 				baubleType = (i % 2 === 0) ? 'text' : 'icon'
@@ -191,6 +254,10 @@ class Baubles {
 		el.insertAdjacentElement('beforeend', bauble)
 
 		return bauble
+	}
+
+	pixelToPercent(px, total) {
+		return Math.round(px / total * 100)
 	}
 
 	getBaublePosition(range) {

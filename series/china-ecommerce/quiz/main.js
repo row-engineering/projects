@@ -54,7 +54,7 @@ import questions from './data'
 				header.classList.add('image-baubles')
 
 				const options = {
-					arrangement: 'edges',
+					arrangement: 'maximal',
 					baubleType: 'mixed'
 				}
 				new Baubles(header.parentElement, options)

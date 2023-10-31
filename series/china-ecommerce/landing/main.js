@@ -64,7 +64,7 @@ import Baubles from '../baubles/main'
 				this.header.classList.add('image-baubles')
 
 				const options = {
-					arrangement: 'edges',
+					arrangement: 'maximal',
 					baubleType: 'mixed',
 					innerEl: '*'
 				}

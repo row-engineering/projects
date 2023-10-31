@@ -47,6 +47,7 @@ body.dark-mode:not(.shadow-ban) {
 			left: var(--pos-x, 0);
 			top: var(--pos-y, 0);
 			transform: translate(-50%, -50%);
+			z-index: 1;
 
 			svg {
 				transform: scale(0);
