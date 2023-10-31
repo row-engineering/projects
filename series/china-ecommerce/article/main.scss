@@ -27,6 +27,10 @@
 		}
 	}
 
+	#mt_disclaimer_before + .flame.dropcap-accent{
+		display: none;
+	}
+
 	.post.has-gradient .post-header,
 	.post-header {
 		&__text {
@@ -275,7 +279,7 @@
 
 	.post .post-content {
 		> .flame.dropcap-accent {
-			margin-bottom: -13px;
+			margin-bottom: -15px;
 
 			svg {
 				width: 30px;
@@ -295,14 +299,39 @@
 		}
 
 		.chapter_break {
+			padding-bottom: 20px;
+
 			.bauble {
 				display: inline;
-				margin: 0 8px;
 
-				svg {
-					width: 26px;
-					height: 25px;
-					margin: 0;
+				&.bauble--star {
+					svg {
+						width: 34px;
+						height: 34px;
+					}	
+				}
+
+				&.bauble--flame {
+					svg {
+						width: 36px;
+						height: 38px;
+
+						.bauble-shape {
+							stroke-width: 9;
+						}
+					}	
+				}
+
+				&.bauble--lightning {
+					svg {
+						overflow: visible;
+						width: 34px;
+						height: 38px;
+					}
+				}
+
+				svg .bauble-shape {
+					stroke-width: 11;
 				}
 			}
 		}
