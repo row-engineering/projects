@@ -54,7 +54,6 @@ import questions from './data'
 				header.classList.add('image-baubles')
 
 				const options = {
-					animate: true,
 					arrangement: 'edges',
 					baubleType: 'mixed'
 				}
@@ -217,7 +216,6 @@ import questions from './data'
 				summary.classList.add('image-baubles')
 
 				const options = {
-					animate: true,
 					arrangement: 'edges',
 					baubleType: 'icon',
 					innerEl: '.quiz-summary__content'

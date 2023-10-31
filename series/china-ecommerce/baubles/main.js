@@ -11,14 +11,13 @@ import shuffle from '../../../shared/utils/shuffle'
  * - arrangement: see above
  * - skipSides: if some edge(s) should not get baubled (does not apply when arrangement is 'maximal')
  * - baubleType: icon, text or mixed
- * - animate: should they wiggle jiggle?
  * - innerEl: what do the baubles get appended to? .image__container by default; * means append to .image-baubles itself
  */
 
 class Baubles {
 	constructor(container, options) {
 		this.baubleOpts = {
-			text: [  
+			text: [
 				'flashSale',
 				'bestSeller',
 				'blowoutSale',
@@ -38,12 +37,12 @@ class Baubles {
 		this.arrangement 	= options.arrangement || 'minimal'
 		this.skipSides 		= options.skipSides 	|| []
 		this.baubleType		= options.baubleType 	|| 'mixed'
-		this.animate	    = options.animate 	  || false
 		this.innerEl	    = options.innerEl 	  || '.image__container'
 
 		this.container		= container
 		this.baubles			= []
 
+		this.animate = true
 		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 			this.animate = false
 		}
@@ -64,7 +63,7 @@ class Baubles {
 			if (innerEl) {
 				for (let i = 0, l = distributionGrid.length; i < l; i++) {
 					if (i % 3 === 0) {
-						// we shuffle these once we've looped through them all, 
+						// we shuffle these once we've looped through them all,
 						// b/c otherwise color, animation & icon all match up since all have 3 options
 						this.colors 		= shuffle(this.colors)
 						this.animations = shuffle(this.animations)

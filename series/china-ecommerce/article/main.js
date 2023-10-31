@@ -71,7 +71,6 @@ import Baubles from '../baubles/main'
 				headerImg.classList.add('image-baubles')
 
 				const options = {
-					animate: true,
 					arrangement: 'edges',
 					baubleType: 'mixed'
 				}
@@ -98,7 +97,6 @@ import Baubles from '../baubles/main'
 					arrangement: 'edges',
 					skipSides: ['left', 'right'],
 					baubleType: 'icon',
-					animate: true,
 					innerEl: '*'
 				}
 				new Baubles(pullquotes[0].parentElement, options)
