@@ -10,7 +10,7 @@
 }
 
 .main {
-	padding: 0 0 40px;
+	padding-top: 0;
 	margin-top: 0;
 }
 
@@ -21,6 +21,7 @@
 	background: black;
 	max-width: $maxwidth;
 	height: calc(var(--vh, 1vh) * 100);
+	margin: 0 -20px;
 
 	&__title {
     color: white;
