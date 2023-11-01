@@ -78,6 +78,9 @@ import questions from './data'
 				el.parentElement.removeChild(el)
 				el = next
 			}
+			if (el) {	// remove the last chapter break
+				el.parentElement.removeChild(el)
+			}
 
 			let fallbackAnswers = document.querySelectorAll('.quiz-answers')
 			fallbackAnswers.forEach(a => a.parentElement.removeChild(a))
@@ -163,8 +166,8 @@ import questions from './data'
 		insertSummary() {
 			const postContent = this.article.querySelector('.post-content')
 			const summaryHTML = `
-				<div class="quiz-summary hidden">
-					<div class="quiz-summary__msg">You still have questions left. Keep trying!</div>
+				<div class="quiz-summary incomplete">
+					<div class="quiz-summary__msg">Looks like there are still some questions left. Answer them all to see your results.</div>
 					<div class="quiz-cart quiz-summary__icon">
 						${svgs.cart}
 						<span class="quiz-correct quiz-cart__number">0</span>
@@ -290,37 +293,20 @@ import questions from './data'
 
 		updateSummaryText() {
 			if (this.summaryText) {
-				if (this.answeredQuestions > 0) {
-					document.querySelector('.quiz-summary').classList.remove('hidden')
+				if (this.answeredQuestions === this.totalQuestions) {
+					document.querySelector('.quiz-summary').classList.remove('incomplete')
 
-					let msg = 'You still have questions left. Keep trying!'
-					if (this.answeredQuestions === this.totalQuestions) {
-						const pct = Math.round(this.correctAnswers / this.totalQuestions * 100)
-
-						let options
-						if (pct >= 90) {
-							options = [
-								'Wow! Are you a brand influencer? You know a lot about online shopping!',
-								'Genius, babe',
-								'Let\'s go drop-shipping, honey'
-							]
-						} else if (pct >= 75) {
-							options = [
-								'Good eye!',
-								'Oh, happy days!',
-								'You\'re a rising star'
-							]
-						} else if (pct >= 50) {
-							options = [
-								'Better luck next time!',
-							]
-						} else {
-							options = [
-								'I wish I could be this unplugged!',
-							]
-						}
-
-						msg = this.getRandomArrayEl(options)
+					const pct = Math.round(this.correctAnswers / this.totalQuestions * 100)
+					
+					let msg
+					if (pct >= 88) {
+						msg = 'Someone’s an online shopper! Well done, you.'
+					} else if (pct >= 58) {
+						msg = 'Good job! There were some tough ones in there.'
+					} else if (pct >= 29) {
+						msg = 'Better luck next time.'
+					} else {
+						msg = 'Whoops! Seems like someone’s unplugged.'
 					}
 
 					this.summaryText.innerText = msg

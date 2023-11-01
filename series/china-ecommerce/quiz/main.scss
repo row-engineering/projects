@@ -43,7 +43,9 @@ body:not(.china-ecommerce) .post-header__image {
 	*******/
 	ol.quiz-questions {
 		padding-left: 0;
+		padding-bottom: 20px;
 		margin-top: 60px;
+    border-bottom: 1px solid var(--black, black);
 
 		.quiz-q {
 			font-family: $moderat;
@@ -417,6 +419,13 @@ body:not(.china-ecommerce) .post-header__image {
 				svg {
 					fill: white;
 				}
+			}
+		}
+
+		&.incomplete {
+			.quiz-summary__icon,
+			.quiz-summary__content {
+				display: none;
 			}
 		}
 	}
