@@ -50,8 +50,9 @@
 			margin-top: 20%;
 
 			&__wrapper {
-				height: min(15rem, 22vw);
 				position: relative;
+				height: min(17rem, 24vw);
+				overflow: hidden;
 
 				span {
 					font-size: min(15rem, 22vw);
@@ -65,7 +66,7 @@
 
 					&.active {
 						display: block;
-						animation: easeOutElastic 300ms ease-out forwards;
+						animation: easeOutElastic 1000ms ease-out forwards;
 					}
 
 					&[data-lang="Chinese"] {
