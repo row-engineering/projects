@@ -60,10 +60,30 @@ body.dark-mode:not(.shadow-ban) {
 
 		&--text {
 			height: 35px;
-			width: 200px;
+
+			&.bauble--flashSale {
+				width: 114px;
+			}
+
+			&.bauble--bestSeller {
+				width: 132px;
+			}
+
+			&.bauble--blowoutSale {
+				width: 140px;
+			}
+
+			&.bauble--hot {
+				width: 68px;
+			}
+
+			&.bauble--lightningDeal {
+				width: 153px;
+			}
 
 			&.bauble--limitedOffer {
 				height: 45px;
+				width: 169px;
 			}
 		}
 

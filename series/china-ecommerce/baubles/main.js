@@ -41,6 +41,7 @@ class Baubles {
 
 		this.container		= container
 		this.baubles			= []
+		this.optsIdxs			= { text: 0, icon: 0 }
 
 		this.animate = true
 		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -155,22 +156,33 @@ class Baubles {
 	}
 
 	getHorizontalEdgeBaubles(el, side) {
-		const iconSpace = 100
-		const textSpace = 200
+		const narrowScreen = innerWidth < 600
 
-		const vRange = side === 'bottom' ? [97,103] : [-3,3]
+		const iconSpace = narrowScreen ? 50: 100
+		const textSpace = narrowScreen ? 100 : 200
 
 		const elWidth = el.clientWidth
 		const grid = Math.floor(elWidth / iconSpace)
-		const iconBaubleSlots = Math.floor(grid / 2)														// half the spaces go to icons at 100px per bauble
-		const textBaubleSlots = Math.floor(grid / 2 / (textSpace / iconSpace))	// half the space goes to text at 200px per bauble
+		const iconBaubleSlots = Math.floor(grid / 2)														// half the spaces go to icons
+		const textBaubleSlots = Math.floor(grid / 2 / (textSpace / iconSpace))	// half the space goes to text
 		const totalSlots = iconBaubleSlots + textBaubleSlots
-		const gridPadding = Math.round((elWidth - (iconBaubleSlots * iconSpace) - (textBaubleSlots * textSpace) - 100) / totalSlots)
+		const gridPadding = Math.round((elWidth - (iconBaubleSlots * iconSpace) - (textBaubleSlots * textSpace) - 50) / totalSlots)
 
 		let distributionGrid = []
-		let pos = 50, i = 0
+		let pos = 25, i = 0
 		while (pos < elWidth && i < totalSlots) {
-			if (i % 2 === 0 || i % 3 === 0) {
+			const useIcon = narrowScreen ? i % 2 === 1 : ( i % 2 === 0 || i % 3 === 0 )
+
+			let vRange
+			if (!narrowScreen) {
+				vRange = side === 'bottom' ? [97,103] : [-3,3]
+			} else if (useIcon) {
+				vRange = side === 'bottom' ? [97,103] : [-3,3]
+			} else {
+				vRange = side === 'bottom' ? [105,120] : [-5,-20]
+			}
+
+			if (useIcon) {
 				// icon
 				const lowerRange = this.pixelToPercent(pos + 20, elWidth)
 				const upperRange = this.pixelToPercent(pos + iconSpace - 20, elWidth)
@@ -198,18 +210,25 @@ class Baubles {
 	}
 
 	getVerticalEdgeBaubles(el, side) {
-		const baubleSpace = 100
+		const narrowScreen = innerWidth < 600
 
-		const hRange = side === 'right' ? [97,120] : [-20,3]
+		const baubleSpace = narrowScreen ? 150 : 100
+
+		let hRange
+		if (narrowScreen) {
+			hRange = side === 'right' ? [97,100] : [0,3]
+		} else {
+			hRange = side === 'right' ? [97,120] : [-20,3]
+		}
 
 		const elHeight = el.clientHeight
 		const totalSlots = Math.floor(elHeight / baubleSpace)
-		const gridPadding = Math.round((elHeight - (totalSlots * baubleSpace) - 100) / totalSlots)
+		const gridPadding = Math.round((elHeight - (totalSlots * baubleSpace)) / totalSlots)
 
 		let distributionGrid = []
 		let pos = 0, i = 0
 		while (pos < elHeight && i < totalSlots) {
-			const type = i % 3 === 0 ? 'icon' : 'text'
+			const type = i % 3 === 0 || narrowScreen ? 'icon' : 'text'
 			const lowerRange = this.pixelToPercent(pos + 40, elHeight)
 			const upperRange = this.pixelToPercent(pos + baubleSpace - 40, elHeight)
 			distributionGrid.push({
@@ -245,10 +264,13 @@ class Baubles {
 			}
 		}
 
-		const icon = this.baubleOpts[baubleType][i % this.baubleOpts[baubleType].length]
+		const optIdx = this.optsIdxs[baubleType] % this.baubleOpts[baubleType].length
+		const opt = this.baubleOpts[baubleType][optIdx]
+		this.optsIdxs[baubleType]++
+
 		bauble.innerHTML = `
-			<div class="bauble bauble--${baubleType} bauble--${icon}" style="--color:${this.colors[i % this.colors.length]};" ${animation}>
-				${svgs[icon]}
+			<div class="bauble bauble--${baubleType} bauble--${opt}" style="--color:${this.colors[i % this.colors.length]};" ${animation}>
+				${svgs[opt]}
 			</div>
 		`
 		el.insertAdjacentElement('beforeend', bauble)
@@ -282,7 +304,7 @@ class Baubles {
 				}
 			})
 		}
-		const observer = new IntersectionObserver(entries => appear(entries), { rootMargin: '50px 0px', threshold: 1 })
+		const observer = new IntersectionObserver(entries => appear(entries), { rootMargin: '50px 200px', threshold: 1 })
 		this.baubles.forEach(b => observer.observe(b))
 	}
 }
