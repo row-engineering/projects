@@ -6,7 +6,6 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="stylesheet" href="https://restofworld.org/wp-content/themes/orbis/static-assets/external/fonts.css">
 
-
 	<style>
 		.credit-container {
 			position: absolute;
@@ -136,7 +135,6 @@
 		h1 {
 			font-size: 20px;
 			text-align: center;
-
 		}
 
 		h2 {
@@ -195,9 +193,6 @@
 			overflow-x: hidden;
 			position: relative;
 			padding-bottom: 3em;
-
-			/* max-width: 980px; Set a max-width to control the map's maximum size */
-
 		}
 
 		#map-container {
@@ -210,8 +205,6 @@
 			@media screen and (max-width: 760px) {
 				padding-left: 30%;
 			}
-
-
 		}
 
 		div#close {
@@ -229,26 +222,19 @@
 			@media screen and (max-width: 760px) {
 				display: block;
 			}
-
 		}
 
 		#map {
 			margin-top: 10px;
 			margin: 0 auto;
-			/* float: right; */
 			overflow-x: scroll;
-			/* Enable horizontal scrolling */
 			overflow-y: visible;
 			/* background-color: #262626; */
-
 			direction: rtl;
 
-			/* Right-to-left direction */
 			@media screen and (max-width: 760px) {
 				width: 1000px;
 			}
-
-
 		}
 
 		.credit-container {
@@ -279,8 +265,6 @@
 		}
 
 		@media screen and (max-width: 760px) {
-
-
 			p.description {
 				font-size: 14px;
 			}
@@ -302,6 +286,11 @@
 				width: 100%;
 			}
 		}
+
+		body.dark-mode,
+		body.dark-mode p.dek {
+			color: white;
+		}
 	</style>
 </head>
 
@@ -322,6 +311,7 @@
 			</div>
 		</div>
 	</div>
+
 	<script src="https://d3js.org/d3.v6.min.js"></script>
 	<script>
 
@@ -353,12 +343,7 @@
 				scrollableDiv.scrollLeft = scrollableDiv.scrollWidth - scrollableDiv.clientWidth;
 			}
 
-			// Create an SVG element and set its dimensions
-			// const width = window.innerWidth;
-			// const height = window.innerHeight;
-
 			const chinaCenter = [104.1954, 35.8617];
-
 
 			let colorDict = {
 				"Shein": "#D32216",
@@ -369,32 +354,28 @@
 			}
 
 			// Create a Mercator projection for the map
-
-
 			const projection = d3.geoNaturalEarth1(); //.rotate([-100, -15]);
 
 			// Create a path generator
 			const path = d3.geoPath().projection(projection);
 
 			function returnData(d) {
-
-
-				return `<div class="container ${d.Grouping}">
-    <p class="description">${d.Description}</p>   
-    <div class="table">
-    <p class="attr"><span class="label">App</span> ${d.App}</p>
-    <p class="attr"><span class="label">Company</span> ${d['Parent company']}</p>    
-    <p class="attr"><span class="label">Location</span> ${d.Location}</p>   
-    <p class="attr"><span class="label">Year</span> ${d.Year}</p>   
-    <p class="attr"><span class="label">Function</span> ${d.Classification}</p>  
-    </div>
-    <div id="close">Close</div>
- </div>
-    `
+				return `
+					<div class="container ${d.Grouping}">
+						<p class="description">${d.Description}</p>
+						<div class="table">
+							<p class="attr"><span class="label">App</span> ${d.App}</p>
+							<p class="attr"><span class="label">Company</span> ${d['Parent company']}</p>
+							<p class="attr"><span class="label">Location</span> ${d.Location}</p>
+							<p class="attr"><span class="label">Year</span> ${d.Year}</p>
+							<p class="attr"><span class="label">Function</span> ${d.Classification}</p>
+						</div>
+						<div id="close">Close</div>
+					</div>
+    		`
 			}
 
 			let filterContainer = document.getElementById('filter-container');
-
 
 			function makeButtons(companyNames) {
 				let element = 'All'
@@ -412,24 +393,17 @@
 					button.textContent = element;
 					filterContainer.appendChild(button);
 				}
-
 			}
-
-
-
 
 			function hideTooltip() {
 				d3.select("#tooltip")
 					.style("display", "none");
 			}
 
-
-
-
-
-
 			// Load the world map data
 			d3.json("world.json").then(function (world) {
+				const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+				
 				// Append the countries to the SVG
 				svg.selectAll("path")
 					.data(world.features)
@@ -439,7 +413,6 @@
 					.attr("d", path)
 					.attr('fill', (d) => (d.properties.name == 'China' ? "#0043EF" : "#d4d4d4"))
 
-
 				function showTooltip(event, d) {
 					// Get the coordinates for the tooltip
 					let x, y, where_pos;
@@ -448,17 +421,13 @@
 						x = 0;
 						y = 0;
 						where_pos = 'bottom';
-					}
-
-					else {
+					} else {
 						x = event.clientX + 10;
 						y = event.clientY + 10;
 						where_pos = "top";
 
 						let containerWidth = document.getElementById('map-container').clientWidth;
-
 						let containerHeight = document.getElementById('map-container').clientHeight;
-
 
 						if (x > containerWidth / 2) {
 							x = x - 280;
@@ -467,124 +436,57 @@
 						if (y > containerHeight / 2) {
 							y = y - 200;
 						}
-
-
 					}
 
-
 					// Show the tooltip at the coordinates
-
-
-
-
 					d3.select("#tooltip")
 						.style("display", "block")
 						.style("left", (x) + "px")
 						.style(where_pos, (y) + "px")
 						.html(returnData(d));
 
-
-
-
-					// if (document.getElementById('map-container').clientWidth < 980) {
-					// }
-					// else {
-					//     if (x >= containerWidth){
+					// if (document.getElementById('map-container').clientWidth >= 980) {
+					// 	if (x >= containerWidth){
 					//     d3.select("#tooltip")
 					//     .style("display", "block")
 					//     .style("left", (x - 280) + "px")
 					//     .style("top", (y + 20) + "px")
 					//     .html(returnData(d));
-					//     }
-					//     else {
-					//         d3.select("#tooltip")
-					//         .style("display", "block")
-					//         .style("left", (x + 20) + "px")
-					//         .style("top", (y + 20) + "px")
-					//         .html(returnData(d));
-
-					//     }
-
+					// 	} else {
+					// 		d3.select("#tooltip")
+					// 		.style("display", "block")
+					// 		.style("left", (x + 20) + "px")
+					// 		.style("top", (y + 20) + "px")
+					// 		.html(returnData(d));
+					// 	}
 					// }
-
-
-
-
 				}
 
 				let listOfCountries = [];
 
-
 				function return_Centeroid(country_name) {
-
-					// let padding = 0;
-
-					// let paddingBase = 5;
-
-					// const count = listOfCountries.reduce((accumulator, currentValue) => {
-					// if (currentValue === country_name) {
-					//     console.log(country_name)
-					//     return accumulator + 1;
-					// }
-					// return accumulator;
-					// }, 0);
-
-
-
-
-					// if (count >= 1) {
-					// // Value exists in the array
-
-					//     if(count >= 2) {
-					//         padding = -paddingBase;
-					//     }
-					//     else {
-					//         padding = paddingBase;
-					//     }
-					// } else {
-					// // Value does not exist in the array
-					//     padding = 0;
-					// }
-
-					// listOfCountries.push(country_name);
-
-
-
 					simp_country = world.features.find(function (nation) {
 						return nation.properties.name === country_name;
 					});
 
-
 					country = path.centroid(simp_country)
 
 					return country;
-
-
 				}
 
-				const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-
-
 				function redrawDots(data, key) {
-
-
 
 					// hideTooltip();
 
 					svg.selectAll(".point").remove();
-
 					svg.selectAll(".line").remove();
-
-
 
 					function getArch(source, target) {
 						var dx = target[0] - source[0],
 							dy = target[1] - source[1],
 							dr = Math.sqrt(dx * dx + dy * dy);
-						return "M" + source[0] + "," + source[1] + "A" + dr + "," + dr +
-							" 0 0,1 " + target[0] + "," + target[1];
+						return "M" + source[0] + "," + source[1] + "A" + dr + "," + dr + " 0 0,1 " + target[0] + "," + target[1];
 					}
-
 
 					var paths = svg.selectAll(".line")
 						.data(data, function (d) {
@@ -602,15 +504,10 @@
 						.style('fill', "none");
 
 					var previousCoordinates = {};
-
 					var multipleSites = [];
-
 					let countriesSelected = [];
-
 					let grouping;
-
 					let country_color = colorDict[key];;
-
 
 					var points = svg.selectAll(".point")
 						.data(data, function (d) {
@@ -626,26 +523,14 @@
 						.attr("cx", function (d) {
 							var coords = return_Centeroid(d.Location);
 
-
 							// Check if coordinates for this location were used before
 							if (previousCoordinates[d.Location]) {
 								// Spread the new point 5 pixels around the previous point
-
 								multipleSites.push(d.Location);
-
-								//   if(d.Location == "Singapore"){
-								//     coords[0] = previousCoordinates[d.Location][0] + 5;
-								//   }
-								//   else{
-								//     coords[0] = previousCoordinates[d.Location][0] + 10;
-								//   }
-
 							}
-
 
 							// Store the current coordinates as the previous coordinates
 							previousCoordinates[d.Location] = coords;
-
 
 							return coords[0]; // Set the X-coordinate using cx
 						})
@@ -654,8 +539,6 @@
 							return coords[1]; // Set the Y-coordinate using cy
 						})
 						.style("fill", function (d) { return colorDict[d.Grouping] })
-
-					// multipleSites = [...new Set(multipleSites)];
 
 					var siteCounts = {};
 
@@ -677,15 +560,10 @@
 						}
 					});
 
-
-
-
 					// Define the radius of the circle
-
 					let radius, centralX, centralY = 0;
 
 					uniqueKeys.forEach(function (site, index) {
-
 						// Select the dots (you may want to use a specific class or ID)
 						var dots = d3.selectAll('circle[data-city="' + site + '"]');
 
@@ -724,9 +602,6 @@
 						});
 
 						var line = d3.selectAll('path[data-city="' + site + '"]');
-
-						console.log(line[0]);
-
 						line.each(function (d, i) {
 							var dot = d3.select(this);
 
@@ -742,10 +617,6 @@
 								return getArch(projection(chinaCenter), [x, y]);
 							})
 						});
-
-
-
-
 					})
 
 					function returnColor(d) {
@@ -760,14 +631,8 @@
 						}
 					}
 
-
-
 					svg.selectAll("path.countries")
 						.attr('fill', (d) => returnColor(d))
-
-
-					console.log(multipleSites);
-
 
 					if (isTouchDevice) {
 						// Handle touch events (e.g., tap or touchstart)
@@ -801,61 +666,45 @@
 						makeButtons(uniqueGroupings);
 					}
 
-
 					let buttons = document.querySelectorAll('.filter');
-
 					buttons.forEach(button => {
 						button.addEventListener('click', () => {
 							const selectedGrouping = button.getAttribute('id');
 
-							// Filter the dataset based on the selected grouping
-
 							buttons.forEach(btn => btn.classList.remove('selected'));
-
 							button.classList.add('selected');
-
+							
+							// Filter the dataset based on the selected grouping
 							let filteredData = [];
-
 							if (selectedGrouping == "All") {
 								filteredData = markers
-							}
-							else {
+							} else {
 								filteredData = markers.filter(item => item.Grouping === selectedGrouping);
 							}
 
-
-
 							// Redraw the dots with the filtered data
 							redrawDots(filteredData, selectedGrouping);
-
 						});
 					});
 
 					redrawDots(markers, "All");
-
 				});
 			});
-
 		}
 
 		let resizeTimer;
-
-
 		window.addEventListener("resize", function () {
 			clearTimeout(resizeTimer);
-			parent.postMessage(document.body.clientHeight, "*")
-
+			
 			resizeTimer = setTimeout(function () {
 				document.getElementById("map").innerHTML = "";
 				drawMap();
+				parent.postMessage(document.body.clientHeight, "*")
 			}, 100);
 		});
 
 		var tooltip = document.getElementById("tooltip");
-
 		document.addEventListener("click", function (event) {
-
-
 			var target = event.target;
 
 			// Check if the click target is not a point (circle) element or the tooltip itself
@@ -865,11 +714,12 @@
 			}
 		});
 
-
 		drawMap();
 		parent.postMessage(document.body.clientHeight, "*")
 
-
+		if (location.search.indexOf('dark') > -1) {
+			document.body.classList.add('dark-mode');
+		}
 	</script>
 </body>
 
