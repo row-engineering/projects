@@ -48,9 +48,10 @@
         if (r.isMobile()) {
           let fallbackVideo = this.article.querySelector('#featured-video-player iframe')
           let portraitVideo = this.article.querySelector('figure.post-header__image').getAttribute('data-video-portrait')
-
-          fallbackVideo.setAttribute('data-src', `https://player.vimeo.com/video/${portraitVideo}?autoplay=1&loop=1&autopause=0&background=1`)
-          fallbackVideo.setAttribute('src', `https://player.vimeo.com/video/${portraitVideo}?autoplay=1&loop=1&autopause=0&background=1`)
+          if (fallbackVideo && portraitVideo) {
+            fallbackVideo.setAttribute('data-src', `https://player.vimeo.com/video/${portraitVideo}?autoplay=1&loop=1&autopause=0&background=1`)
+            fallbackVideo.setAttribute('src', `https://player.vimeo.com/video/${portraitVideo}?autoplay=1&loop=1&autopause=0&background=1`)  
+          }
         }
 
         // move byline 
