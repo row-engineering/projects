@@ -283,13 +283,17 @@
 			}
 
 			#tooltip {
-				width: 100%;
+				width: calc(100vw - 38px);
 			}
 		}
 
 		body.dark-mode,
 		body.dark-mode p.dek {
 			color: white;
+		}
+		
+		body.dark-mode #tooltip {
+			color: black;
 		}
 	</style>
 </head>
@@ -301,7 +305,7 @@
 			customers, and to avoid anti-Chinese scrutiny.</p>
 		<div id="filter-container"></div>
 		<div id="tooltip" style="display: none;"></div>
-		<p class="cta">Use dots for more information.</p>
+		<p class="cta">Tap or hover over dots for more information.</p>
 		<div id="map-container">
 			<svg id="map"></svg>
 			<div class="credit-container">

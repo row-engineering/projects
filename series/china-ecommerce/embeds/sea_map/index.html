@@ -106,9 +106,19 @@
 			cursor: pointer;
 		}
 
-		#imgID {
-			height: inherit;
-			width: inherit;
+		#animation-btn {
+			position: absolute;
+			width: 50%;
+			height: 50%;
+			object-fit: contain;
+		}
+
+		#animation-btn.play-btn {
+			left: 30%;
+		}
+
+		#animation-btn.pause-btn {
+			left: 25%;
 		}
 
 		/* #map {
@@ -219,7 +229,7 @@
 			<p class="dek">TikTok Shop’s Gross Merchandise Value, in USD, grew in each of its markets between October 2022 and August 2023.</p>
 			<h2 id="date">October 2022</h2>
 			<div class="slider-container">
-				<button id="toggleButton"><img id="imgID" alt="play" src="Play.png"/></button> <input type="range" id="monthSlider" min="0" max="11" step="1" value="0">
+				<button id="toggleButton"><img id="animation-btn" class="animation-btn play-btn" alt="play/pause animation" src="Play.png"/></button> <input type="range" id="monthSlider" min="0" max="11" step="1" value="0">
 			</div>
 			<div class="countryKey">
 				<div class="countryContainer">
@@ -242,7 +252,7 @@
 	<script>
 
 	let dateHeader = document.getElementById('date');
-	let imageButton = document.getElementById('imgID');
+	let playPauseBtn = document.getElementById('animation-btn');
 
 	// Define a function to update the map size
 	function updateMapSize(){
@@ -498,7 +508,7 @@
 
 					isIntervalRunning = false;
 					isSliderChange = true;
-					imageButton.src = "Play.png"
+					playPauseBtn.src = "Play.png"
 
 					filter_num = monthSlider.value;
 
@@ -548,7 +558,7 @@
 					if(firstDate == nestedData[nestedData.length - 1]){
 						clearInterval(intervalID); // Clear the interval
 						isIntervalRunning = false;
-						imageButton.src = "Play.png"
+						playPauseBtn.src = "Play.png"
 					}
 				}
 
@@ -557,8 +567,9 @@
 					if (isIntervalRunning) {
 						clearInterval(intervalID);
 						isIntervalRunning = false;
-						imageButton.src = "Play.png"
-
+						playPauseBtn.src = "Play.png";
+						playPauseBtn.classList.remove('pause-btn');
+						playPauseBtn.classList.add('play-btn');
 					} else {
 						if (isSliderChange){
 							isSliderChange = false;
@@ -567,7 +578,9 @@
 						}
 						intervalID = setInterval(iterateMonth, timeToRun); // Start the interval (e.g., every 1 second)
 						isIntervalRunning = true;
-						imageButton.src = "Pause.png"
+						playPauseBtn.src = "Pause.png";
+						playPauseBtn.classList.remove('play-btn');
+						playPauseBtn.classList.add('pause-btn');
 					}
 				}
 
