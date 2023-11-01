@@ -10,6 +10,7 @@
 	background: var(--white, white);
 	opacity: 0;
 	transition: opacity 300ms ease;
+	z-index: 14;
 
 	.show-clock & {
 		opacity: 1;
