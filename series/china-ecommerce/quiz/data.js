@@ -3,9 +3,9 @@ const questions = [
 		question: 'What is this thing?',
 		image: 'image-1.png',
 		answers: [
-			{ text: 'period underwear', correct: false },
+			{ text: 'instant butt-lift underwear', correct: false },
 			{ text: 'a pair of cycling shorts', correct: true },
-			{ text: 'a gardening tool', correct: false },
+			{ text: 'a portable cushion', correct: false },
 			{ text: 'a sex toy', correct: false }
 		],
 		explanation: {
