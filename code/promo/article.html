@@ -1,0 +1,104 @@
+<html>
+  <head>
+    <style>
+      @font-face {
+        font-family: "Input Mono";
+        src: url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/InputMono-Regular.woff2")
+            format("woff2"),
+          url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/InputMono-Regular.woff")
+            format("woff"),
+          url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/InputMono-Regular.eot?#iefix")
+            format("embedded-opentype");
+        font-weight: normal;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      body {
+        background-color: #0043ef;
+        color: white;
+      }
+
+      .promo {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		background: no-repeat center
+            url("./assets/EOY_Article-Background-Mobile.png");
+          background-size: 488px 65px;
+		  column-gap: 10px;
+      }
+
+      .promo img {
+		max-width: calc(100vw - 120px);
+		display: inline;
+      }
+
+      .promo .button {
+        padding: 1px 13px 0;
+        border-radius: 5px;
+        font-family: "Input Mono";
+        font-size: 12px;
+        line-height: 22px;
+        text-transform: uppercase;
+        text-decoration: none;
+        letter-spacing: 1px;
+        text-align: center;
+        color: white;
+        background: transparent;
+        border: 1px solid white;
+        cursor: pointer;
+        transition: color 150ms ease-out;
+      }
+
+      .promo .button:hover {
+        color: white;
+        background: transparent;
+      }
+	  
+	  @media (min-width: 640px) {
+		.promo {
+		display: flex;
+   		align-items: center;
+		background: no-repeat center
+            url("./assets/EOY_Article-Background.png");
+          background-size: 1439px 65px;
+      }
+
+	  .promo img {
+		max-width: 416px;
+	  }
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      class="promo"
+      style="
+        margin: auto;
+        text-align: center;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 100%;
+        height: 65px;
+        vertical-align: middle;
+      "
+    >
+      <img
+        src="./assets/EOY_Article-Text.png"
+        alt="Giving Tuesday donation"
+      />
+      <a href="https://restofworld.org/donate" class="button">Donate</a>
+    </div>
+  </body>
+</html>
