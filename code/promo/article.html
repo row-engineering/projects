@@ -23,39 +23,40 @@
         height: 100%;
         overflow: hidden;
       }
+
       body {
         background-color: #0043ef;
         color: white;
       }
 
       .promo {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		background: no-repeat center
-            url("./assets/EOY_Article-Background-Mobile.png");
-          background-size: 488px 65px;
-		  column-gap: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: no-repeat center
+          url("./assets/EOY_Article-Background-Mobile.png");
+        background-size: 488px 65px;
+        column-gap: 10px;
       }
 
       .promo img {
-		max-width: calc(100vw - 120px);
-		display: inline;
+        max-width: calc(100vw - 100px);
+        display: inline;
       }
 
       .promo .button {
-        padding: 1px 13px 0;
+        padding: 1px 7px 0;
         border-radius: 5px;
         font-family: "Input Mono";
-        font-size: 12px;
-        line-height: 22px;
+        font-size: 10px;
+        line-height: 18px;
         text-transform: uppercase;
         text-decoration: none;
         letter-spacing: 1px;
         text-align: center;
         color: white;
         background: transparent;
-        border: 1px solid white;
+        border: 0.5px solid white;
         cursor: pointer;
         transition: color 150ms ease-out;
       }
@@ -64,19 +65,26 @@
         color: white;
         background: transparent;
       }
-	  
-	  @media (min-width: 640px) {
-		.promo {
-		display: flex;
-   		align-items: center;
-		background: no-repeat center
+
+      @media (min-width: 640px) {
+        .promo {
+          display: flex;
+          align-items: center;
+          background: no-repeat center
             url("./assets/EOY_Article-Background.png");
           background-size: 1439px 65px;
-      }
+        }
 
-	  .promo img {
-		max-width: 416px;
-	  }
+        .promo img {
+          max-width: 416px;
+        }
+
+        .promo .button {
+          padding: 1px 13px 0;
+          font-size: 12px;
+          line-height: 22px;
+          border: 1px solid white;
+        }
       }
     </style>
   </head>
@@ -94,10 +102,7 @@
         vertical-align: middle;
       "
     >
-      <img
-        src="./assets/EOY_Article-Text.png"
-        alt="Giving Tuesday donation"
-      />
+      <img src="./assets/EOY_Article-Text.png" alt="Giving Tuesday donation" />
       <a href="https://restofworld.org/donate" class="button">Donate</a>
     </div>
   </body>
