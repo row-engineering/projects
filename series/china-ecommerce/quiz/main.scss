@@ -246,6 +246,11 @@ body:not(.china-ecommerce) .post-header__image {
 		opacity: 0;
 		z-index: 15;
 		transition: opacity 300ms ease;
+		pointer-events: none;
+
+		&__wrapper {
+			pointer-events: all;
+		}
 
 		&__icon {
 			width: 60px;
