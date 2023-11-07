@@ -35,7 +35,7 @@ import Baubles from '../baubles/main'
 				let languagesHTML = ''
 				languages.forEach((l, i) => {
 					if (i % 3 === 0) {
-						const activeClass = i === 0 ? 'class="active"' : ''
+						const activeClass = i === 0 ? 'class="slide-in"' : ''
 						languagesHTML += `<span data-lang="English" ${activeClass}>China</span>`
 					}
 					languagesHTML += `<span data-lang="${l.key}">${l.val}</span>`
@@ -78,13 +78,22 @@ import Baubles from '../baubles/main'
 				const els = headerSpinner.children
 				const totalEls = els.length
 				this.headerAnimation = () => {
-					const activeIdx = [...els].findIndex(el => el.classList.contains('active'))
+					const activeIdx = [...els].findIndex(el => el.classList.contains('slide-in'))
 					if (activeIdx > -1) {
-						els[activeIdx].classList.remove('active')
+						console.log('add slide-out', els[activeIdx].innerText)
+						els[activeIdx].classList.add('slide-out')
+						els[activeIdx].classList.remove('slide-in')
+						setTimeout(() => {
+							console.log('remove slide-out', els[activeIdx].innerText)
+							els[activeIdx].classList.remove('slide-out')
+						}, 200)
 					}
 
 					const	nextIdx = activeIdx >= totalEls - 1 ? 0 : activeIdx + 1
-					els[nextIdx].classList.add('active')
+					setTimeout(() => {
+						console.log('add slide-in', els[nextIdx].innerText)
+						els[nextIdx].classList.add('slide-in')
+					}, 200)
 				}
 			}
 		},

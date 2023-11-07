@@ -64,9 +64,17 @@
 					font-weight: normal;
 					transform: translate3d(0, 0, 0);
 
-					&.active {
+					&.slide-in,
+					&.slide-out {
 						display: block;
-						animation: easeOutElastic 1000ms ease-out forwards;
+					}
+
+					&.slide-in {
+						animation: slide-in 750ms ease-out forwards;
+					}
+
+					&.slide-out {
+						animation: slide-out 200ms ease-out forwards;
 					}
 
 					&[data-lang="Chinese"] {
@@ -110,11 +118,16 @@
 	}
 }
 
-@keyframes easeOutElastic {
+@keyframes slide-in {
 	0% { transform: translate3d(0, 0%, 0); }
-	60% { transform: translate3d(0, -120%, 0); }
-	70% { transform: translate3d(0, -120%, 0); }
+	60% { transform: translate3d(0, -105%, 0); }
+	63% { transform: translate3d(0, -105%, 0); }
 	100% { transform: translate3d(0, -100%, 0); }
+}
+
+@keyframes slide-out {
+	0% { transform: translate3d(0, -100%, 0); }
+	100% { transform: translate3d(0, -250%, 0); }
 }
 
 /***************
