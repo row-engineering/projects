@@ -111,7 +111,7 @@ body.dark-mode:not(.shadow-ban) {
 
 			.bauble-shape {
 				stroke: var(--black, black);
-				stroke-width: 8;
+				stroke-width: 3;
 				stroke-linejoin: round;
 			}
 
@@ -119,6 +119,10 @@ body.dark-mode:not(.shadow-ban) {
 			.bauble-lightning {
 				stroke: none;
 				fill: var(--black, black);
+			}
+
+			.grain {
+				display: none;
 			}
 		}
 

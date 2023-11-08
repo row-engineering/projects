@@ -80,18 +80,15 @@ import Baubles from '../baubles/main'
 				this.headerAnimation = () => {
 					const activeIdx = [...els].findIndex(el => el.classList.contains('slide-in'))
 					if (activeIdx > -1) {
-						console.log('add slide-out', els[activeIdx].innerText)
 						els[activeIdx].classList.add('slide-out')
 						els[activeIdx].classList.remove('slide-in')
 						setTimeout(() => {
-							console.log('remove slide-out', els[activeIdx].innerText)
 							els[activeIdx].classList.remove('slide-out')
 						}, 200)
 					}
 
 					const	nextIdx = activeIdx >= totalEls - 1 ? 0 : activeIdx + 1
 					setTimeout(() => {
-						console.log('add slide-in', els[nextIdx].innerText)
 						els[nextIdx].classList.add('slide-in')
 					}, 200)
 				}
