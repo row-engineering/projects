@@ -1,0 +1,385 @@
+@import '../../../symlinked-styles/production/variables';
+@import '../../../symlinked-styles/production/helpers';
+
+body.page--donate.show-promo main {
+	.page-heading__title {
+		top: calc(-24vh - 200px);
+	}
+
+	.calendar-promo {
+		display: flex;
+		border: 1px solid #4177FF;
+		border-radius: 10px;
+		padding-left: 20px;
+		column-gap: 15px;
+		flex-direction: row-reverse;
+
+		&__container {
+			background-color: $bright-10;
+			border-radius: 10px;
+			padding: 10px;
+			max-width: 440px;
+			width: calc(100vw - 40px);
+			margin: 30px auto;
+		}
+
+		.text {
+			padding-top: 20px;
+			max-width: 150px;
+
+			p {
+				font-family: $moderat;
+				color: var(--white, white);
+				line-height: 1.2;
+				font-size: 1.6rem;
+
+				&:first-of-type {
+					font-family: $monospace;
+					font-size: 1.2rem;
+					text-transform: uppercase;
+					letter-spacing: 1px;
+				}
+			}
+		}
+
+		#calendar {
+			margin-left: auto;
+			margin-right: auto;
+			zoom: 30%;
+			width: 680px;
+			position: relative;
+			overflow: visible;
+		}
+
+		#page-flip {
+			position: absolute;
+			padding: 10px 0px 0 386px;
+			width: 675px;
+			height: 400px;
+			overflow: hidden;
+			rotate: 97deg;
+			left: -158px;
+			bottom: 70px;
+
+			.r1 {
+				position: absolute;
+				z-index: 2;
+				-webkit-transition-property: -webkit-transform, -webkit-transform-origin;
+				animation: calendarContainerFlip 1s forwards;
+				animation-delay: 250ms;
+
+				.p1 {
+					width: 1285px;
+					height: 1388px;
+					overflow: hidden;
+
+					div {
+						-webkit-transform-origin: 285px 0;
+						animation: calendarPageFlip 1s forwards;
+						animation-delay: 250ms;
+						width: 279px;
+						height: 363px;
+						background-image: url(./assets/calendar-cover.jpg);
+					}
+				}
+			}
+
+			.p2>div {
+				width: 279px;
+				height: 363px;
+				-webkit-box-shadow: 0 0 11px rgba(0, 0, 0, .5);
+				position: absolute;
+				z-index: 1;
+				background-image: url(./assets/march-calendar.jpg);
+			}
+
+			.r3 {
+				-webkit-transition-property: -webkit-transform, -webkit-transform-origin;
+				animation: calendarImageContainerFlipUp 1s forwards;
+				animation-delay: 250ms;
+				position: absolute;
+				z-index: 2;
+
+				.p3 {
+					width: 1285px;
+					height: 1388px;
+					overflow: hidden;
+
+					div {
+						animation: calendarImageFlipUp 1s forwards;
+						opacity: 0;
+						animation-delay: 250ms;
+						-webkit-transition-property: -webkit-transform, -webkit-transform-origin;
+						-webkit-box-shadow: 0 0 11px rgba(0, 0, 0, .5);
+						width: 279px;
+						height: 363px;
+						background-image: url(./assets/calendar-image.jpg);
+						overflow: hidden;
+						margin-left: 6px;
+					}
+				}
+			}
+
+			&:hover {
+				.r1 {
+					animation: calendarContainerFlipReverse 1s forwards;
+
+					.p1 div {
+						animation: calendarPageFlipReverse 1s forwards;
+					}
+				}
+
+				.r3 {
+					animation: calendarImageContainerFlipUpReverse 1s forwards;
+
+					.p3 div {
+						animation: calendarImageFlipUpReverse 1s forwards;
+					}
+				}
+			}
+		}
+
+		img {
+			width: 100%;
+		}
+
+		div {
+			background-repeat: no-repeat;
+			background-size: cover;
+			overflow: hidden;
+		}
+	}
+
+	@media (min-width: 375px) {
+		.page-heading__title {
+			top: calc(-22vh - 200px);
+		}
+	}
+
+	@media (min-width: 408px) {
+		.page-heading__title {
+			top: calc(-20vh - 200px);
+		}
+
+		.calendar-promo {
+			column-gap: 5px;
+			padding-left: 30px;
+
+			#page-flip {
+				right: -90px;
+			}
+
+			.text {
+				max-width: 200px;
+			}
+		}
+	}
+
+	@media (min-width: 460px) {
+		.calendar-promo #page-flip {
+			left: -100px;
+		}
+	}
+
+	@media (min-width: $tablet) {
+		.post-header__image {
+			top: 0;
+		}
+
+		.page-heading {
+			padding-top: 0;
+
+			&__title {
+				top: 0;
+			}
+		}
+
+		.calendar-promo {
+			column-gap: 0;
+			flex-direction: row;
+			padding-left: 0;
+
+			&__container {
+				max-width: 600px;
+				margin: 135px auto 45px;
+			}
+
+			.text {
+				max-width: 300px;
+				margin-right: 55px;
+
+				p {
+					font-size: 2rem;
+
+					&:first-of-type {
+						font-size: 1rem;
+					}
+				}
+			}
+
+			#page-flip {
+				rotate: 77deg;
+				left: -100px;
+				//bottom: 40px;
+			}
+
+			#calendar {
+				width: 500px;
+				zoom: 33%;
+			}
+		}
+	}
+}
+
+@keyframes calendarContainerFlip {
+	0% {
+		-webkit-transform-origin: 1315px 500px;
+		-webkit-transform: translate(-1030px, -500px) rotate(-32deg);
+	}
+
+	100% {
+		-webkit-transform-origin: 1570px 500px;
+		-webkit-transform: translate(-1285px, -500px) rotate(0deg);
+	}
+}
+
+@keyframes calendarContainerFlipReverse {
+	0% {
+		-webkit-transform-origin: 1570px 500px;
+		-webkit-transform: translate(-1285px, -500px) rotate(0deg);
+	}
+
+	100% {
+		-webkit-transform-origin: 1315px 500px;
+		-webkit-transform: translate(-1030px, -500px) rotate(-32deg);
+	}
+}
+
+
+@-webkit-keyframes calendarContainerFlip {
+	0% {
+		-webkit-transform-origin: 1315px 500px;
+		-webkit-transform: translate(-1030px, -500px) rotate(-32deg);
+	}
+
+	100% {
+		-webkit-transform-origin: 1570px 500px;
+		-webkit-transform: translate(-1285px, -500px) rotate(0deg);
+	}
+}
+
+@keyframes calendarPageFlip {
+	0% {
+		-webkit-transform-origin: 285px 0;
+		-webkit-transform: translate(1030px, 500px) rotate(32deg);
+	}
+
+	100% {
+		-webkit-transform-origin: 285px 0;
+		-webkit-transform: translate(1285px, 500px) rotate(0deg);
+	}
+}
+
+@keyframes calendarPageFlipReverse {
+	0% {
+		-webkit-transform-origin: 285px 0;
+		-webkit-transform: translate(1285px, 500px) rotate(0deg);
+	}
+
+	100% {
+		-webkit-transform-origin: 285px 0;
+		-webkit-transform: translate(1030px, 500px) rotate(32deg);
+	}
+}
+
+
+@-webkit-keyframes calendarPageFlip {
+	0% {
+		-webkit-transform-origin: 285px 0;
+		-webkit-transform: translate(1030px, 500px) rotate(32deg);
+	}
+
+	100% {
+		-webkit-transform-origin: 285px 0;
+		-webkit-transform: translate(1285px, 500px) rotate(0deg);
+	}
+}
+
+@keyframes calendarImageContainerFlipUp {
+	0% {
+		-webkit-transform-origin: 1315px 500px;
+		-webkit-transform: translate(-1030px, -500px) rotate(-32deg);
+	}
+
+	100% {
+		-webkit-transform-origin: 1570px 500px;
+		-webkit-transform: translate(-1285px, -500px) rotate(0deg);
+	}
+}
+
+@keyframes calendarImageContainerFlipUpReverse {
+	0% {
+		-webkit-transform-origin: 1570px 500px;
+		-webkit-transform: translate(-1285px, -500px) rotate(0deg);
+	}
+
+	100% {
+		-webkit-transform-origin: 1315px 500px;
+		-webkit-transform: translate(-1030px, -500px) rotate(-32deg);
+	}
+}
+
+
+@-webkit-keyframes calendarImageContainerFlipUp {
+	0% {
+		-webkit-transform-origin: 1315px 500px;
+		-webkit-transform: translate(-1030px, -500px) rotate(-32deg);
+
+	}
+
+	100% {
+		-webkit-transform-origin: 1570px 500px;
+		-webkit-transform: translate(-1285px, -500px) rotate(0deg);
+	}
+}
+
+@keyframes calendarImageFlipUp {
+	0% {
+		-webkit-transform-origin: 0 0;
+		-webkit-transform: translate(1255px, 500px) rotate(-32deg);
+		opacity: 1;
+	}
+
+	100% {
+		-webkit-transform-origin: 0 0;
+		-webkit-transform: translate(1000px, 500px) rotate(0deg);
+		opacity: 1;
+	}
+}
+
+@keyframes calendarImageFlipUpReverse {
+	0% {
+		-webkit-transform-origin: 0 0;
+		-webkit-transform: translate(1000px, 500px) rotate(0deg);
+		opacity: 1;
+	}
+
+	100% {
+		-webkit-transform-origin: 0 0;
+		-webkit-transform: translate(1255px, 500px) rotate(-32deg);
+		opacity: 1;
+	}
+}
+
+
+@-webkit-keyframes calendarImageFlipUp {
+	0% {
+		-webkit-transform-origin: 0 0;
+		-webkit-transform: translate(1255px, 500px) rotate(-32deg);
+	}
+
+	100% {
+		-webkit-transform-origin: 0 0;
+		-webkit-transform: translate(1000px, 500px) rotate(0deg);
+	}
+}
