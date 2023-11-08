@@ -1,0 +1,60 @@
+@import '../../../symlinked-styles/production/variables';
+@import '../../../symlinked-styles/production/helpers';
+
+// when showing Giving Tuesday promo
+body.show-promo {
+	padding-top: 67px;
+
+	&.article--full:not(.mast-ahoy) .masthead,
+	&.article--list:not(.mast-ahoy) .masthead {
+		margin-top: 67px;
+	}
+
+	.promo {
+		position: absolute;
+		top: 0;
+		width: 100%;
+		max-width: $maxwidth;
+
+		iframe {
+			width: 100%;
+			transition: max-height 0.15s ease-out;
+		}
+	}
+
+	&:not([data-template*="full"], [data-template*="list"]) {
+		.main {
+			margin-top: calc(var(--masthead-height) - 57px);
+		}
+
+		&:not(.show-progress) {
+			.masthead {
+				margin-top: -5px;
+			}
+		}
+
+		&:not(.sticky-bar) {
+			.masthead,
+			.progress-bar {
+				position: sticky;
+				max-width: 1440px;
+			}
+		}	
+
+	}
+
+	@media (min-width: $desktop) {
+		&.article--contributor .post-header__text__contrib {
+			margin-top: 167px;
+		}
+	}
+
+	@media (min-width: $tablet) {
+		--masthead-height: 58px;
+		&:not([data-template*="full"], [data-template*="list"]) {
+			.main {
+				margin-top: calc(var(--masthead-height) - 58px);
+			}
+		}	
+	}
+}
