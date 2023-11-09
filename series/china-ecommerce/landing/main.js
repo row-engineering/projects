@@ -164,7 +164,7 @@ import Baubles from '../baubles/main'
 			const dropcap = firstParagraph.textContent[0];
 			firstParagraph.textContent = firstParagraph.textContent.slice(1)
 			firstParagraph.innerHTML = '<span>' + dropcap + '</span>' + firstParagraph.textContent
-			let flame = `<div class='flame dropcap-accent'>${svgs.flame}</div>`
+			let flame = `<div class='flame dropcap-accent bauble bauble--icon'>${svgs.flame}</div>`
 			firstParagraph.insertAdjacentHTML('beforebegin', flame)
 		},
 

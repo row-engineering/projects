@@ -17,6 +17,14 @@
 				border: 3px solid var(--black, black);
 			}
 		}
+
+		.post-image-credit {
+			margin-bottom: 20px;
+		}
+
+		@media (min-width: $tablet) {
+			margin-bottom: 0;
+		}
 	}
 
 	.progress-bar {
@@ -308,7 +316,7 @@
 						height: 38px;
 
 						.bauble-shape {
-							stroke-width: 9;
+							stroke-width: 3;
 						}
 					}	
 				}
@@ -322,7 +330,7 @@
 				}
 
 				svg .bauble-shape {
-					stroke-width: 11;
+					stroke-width: 4;
 				}
 			}
 		}
