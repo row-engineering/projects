@@ -354,7 +354,7 @@
 				"Temu": "#EF7F31",
 				"TikTok": "#9F7DFF",
 				"Alibaba": "#FF97FE",
-				"All": "#0043EF"
+				"All": "#D4D4D4"
 			}
 
 			// Create a Mercator projection for the map
@@ -415,7 +415,7 @@
 					.append("path")
 					.attr('class', 'countries')
 					.attr("d", path)
-					.attr('fill', (d) => (d.properties.name == 'China' ? "#0043EF" : "#d4d4d4"))
+					.attr('fill', (d) => (d.properties.name == 'China' ? "#E45E00" : "#D4D4D4"))
 
 				function showTooltip(event, d) {
 					// Get the coordinates for the tooltip
@@ -631,7 +631,7 @@
 							return '#E45E00';
 						}
 						else {
-							return "#d4d4d4";
+							return "#D4D4D4";
 						}
 					}
 
