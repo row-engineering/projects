@@ -166,7 +166,7 @@ import questions from './data'
 		insertSummary() {
 			const postContent = this.article.querySelector('.post-content')
 			const summaryHTML = `
-				<div class="quiz-summary incomplete">
+				<div class="quiz-summary unstarted">
 					<div class="quiz-summary__msg">Looks like there are still some questions left. Answer them all to see your results.</div>
 					<div class="quiz-cart quiz-summary__icon">
 						${svgs.cart}
@@ -293,20 +293,22 @@ import questions from './data'
 
 		updateSummaryText() {
 			if (this.summaryText) {
-				if (this.answeredQuestions === this.totalQuestions) {
-					document.querySelector('.quiz-summary').classList.remove('incomplete')
+				if (this.answeredQuestions >= 3) {
+					document.querySelector('.quiz-summary').classList.remove('unstarted')
 
-					const pct = Math.round(this.correctAnswers / this.totalQuestions * 100)
-					
-					let msg
-					if (pct >= 88) {
-						msg = 'Someone’s an online shopper! Well done, you.'
-					} else if (pct >= 58) {
-						msg = 'Good job! There were some tough ones in there.'
-					} else if (pct >= 29) {
-						msg = 'Better luck next time.'
-					} else {
-						msg = 'Whoops! Seems like someone’s unplugged.'
+					let msg = 'Looks like there are still some questions left. Keep trying!'
+					if (this.answeredQuestions === this.totalQuestions) {
+						const pct = Math.round(this.correctAnswers / this.totalQuestions * 100)
+
+						if (pct >= 88) {
+							msg = 'Someone’s an online shopper! Well done, you.'
+						} else if (pct >= 58) {
+							msg = 'Good job! There were some tough ones in there.'
+						} else if (pct >= 29) {
+							msg = 'Better luck next time.'
+						} else {
+							msg = 'Whoops! Seems like someone’s unplugged.'
+						}
 					}
 
 					this.summaryText.innerText = msg
