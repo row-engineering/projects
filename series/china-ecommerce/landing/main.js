@@ -25,7 +25,7 @@ import Baubles from '../baubles/main'
 
 		insertHeaderMarkup() {
 			this.insertHeaderSpinner()
-			this.insertFixedHeaderMarkup()
+			// this.insertFixedHeaderMarkup()
 		},
 
 		insertHeaderSpinner() {
@@ -72,7 +72,8 @@ import Baubles from '../baubles/main'
 
 			document.body.classList.add('scroll-intro')
 
-			this.header.parentElement.insertAdjacentHTML('beforebegin', '<div class="header-spacer"></div>')
+			const scrollHeaderEls = '<div class="header-spacer"></div>'
+			this.header.parentElement.insertAdjacentHTML('beforebegin', scrollHeaderEls)
 		},
 
 		createHeaderBaubles() {
@@ -88,34 +89,52 @@ import Baubles from '../baubles/main'
 		},
 
 		initHeaderBaubles() {
-			const headerSpacer = document.body.querySelector('.header-spacer')
-			const scrollHeight = headerSpacer.clientHeight
-			const baubles = shuffle([...this.header.querySelectorAll('.bauble-wrapper')])
-			const baubleCount = baubles.length
-			const triggerPtDistance = Math.floor(scrollHeight / baubleCount)
-
-			let baublesLoaded = false
-			const scrollInCB = () => {
-				const top = headerSpacer.getBoundingClientRect().top
-
-				if (!baublesLoaded) {
-					const triggerPt = Math.floor(top / (triggerPtDistance * -1))
-					for (let i = 0; i < triggerPt; i++ ) {
-						if (baubles[i] && !baubles[i].classList.contains('appear')) {
-							baubles[i].classList.add('appear')
-						}
+			const firstScrollCB = () => {
+				const baubles = shuffle([...this.header.querySelectorAll('.bauble-wrapper')])
+				const timing = Math.floor(500 / baubles.length)
+				let i = 0
+				const interval = setInterval(() => {
+					if (i < baubles.length) {
+						baubles[i].classList.add('appear')
+						i++
+					} else {
+						clearInterval(interval)
 					}
-				}
-
-				if (top <= scrollHeight * -1) {
-					baublesLoaded = true
-					document.body.classList.remove('scroll-intro')
-				} else {
-					document.body.classList.add('scroll-intro')
-				}
+				}, timing)
 			}
-			window.addEventListener('throttledscroll', scrollInCB)
+			window.addEventListener('firstinteraction', firstScrollCB)
 		},
+
+		// initHeaderBaubles() {
+		// 	const headerSpacer = document.body.querySelector('.header-spacer')
+		// 	const scrollHeight = headerSpacer.clientHeight
+		// 	const baubles = shuffle([...this.header.querySelectorAll('.bauble-wrapper')])
+		// 	const baubleCount = baubles.length
+		// 	const triggerPtDistance = Math.floor(scrollHeight / baubleCount)
+
+		// 	let baublesLoaded = false
+		// 	const scrollInCB = () => {
+		// 		const top = headerSpacer.getBoundingClientRect().top
+
+		// 		if (!baublesLoaded) {
+		// 			const triggerPt = Math.floor(top / (triggerPtDistance * -1))
+		// 			for (let i = 0; i < triggerPt; i++ ) {
+		// 				if (baubles[i] && !baubles[i].classList.contains('appear')) {
+		// 					baubles[i].classList.add('appear')
+		// 				}
+		// 			}
+		// 		}
+
+		// 		console.log(top, scrollHeight)
+		// 		if (top <= scrollHeight * -1) {
+		// 			baublesLoaded = true
+		// 			document.body.classList.remove('scroll-intro')
+		// 		} else {
+		// 			document.body.classList.add('scroll-intro')
+		// 		}
+		// 	}
+		// 	window.addEventListener('throttledscroll', scrollInCB)
+		// },
 
 		createHeaderAnimation() {
 			const headerSpinner = document.querySelector('.header-spinner__wrapper')
