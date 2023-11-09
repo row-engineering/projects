@@ -301,7 +301,7 @@ import questions from './data'
 						const pct = Math.round(this.correctAnswers / this.totalQuestions * 100)
 
 						if (pct >= 88) {
-							msg = 'Someone’s an online shopper! Well done, you.'
+							msg = 'Someone’s an online shopper! Well done you.'
 						} else if (pct >= 58) {
 							msg = 'Good job! There were some tough ones in there.'
 						} else if (pct >= 29) {
