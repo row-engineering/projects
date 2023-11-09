@@ -63,10 +63,9 @@ class Baubles {
 			this.baubleOpts.text = shuffle(this.baubleOpts.text)
 			this.baubleOpts.icon = shuffle(this.baubleOpts.icon)
 
-			const distributionGrid = this.getDistributionGrid(el)
-
 			const innerEl = this.innerEl === '*' ? el : el.querySelector(this.innerEl)
 			if (innerEl) {
+				const distributionGrid = this.getDistributionGrid(innerEl)
 				for (let i = 0, l = distributionGrid.length; i < l; i++) {
 					if (i % 3 === 0) {
 						// we shuffle these once we've looped through them all,
@@ -161,10 +160,55 @@ class Baubles {
 	}
 
 	getHorizontalEdgeBaubles(el, side) {
-		const narrowScreen = innerWidth < 600
+		return innerWidth < 600 ? this.getHorizontalEdgeBaublesMobile(el, side) : this.getHorizontalEdgeBaublesDesktop(el, side)
+	}
 
-		const iconSpace = narrowScreen ? 50: 100
-		const textSpace = narrowScreen ? 100 : 200
+	getHorizontalEdgeBaublesMobile(el, side) {
+		const iconSpace = 100
+		const textSpace = 140
+
+		const elWidth = el.clientWidth
+		const iconBaubleSlots = Math.floor((elWidth - 50) / iconSpace)
+		const textBaubleSlots = Math.floor((elWidth - 50) / textSpace)
+		const iconGridPadding = Math.round(((elWidth - 50) - (iconBaubleSlots * iconSpace)) / iconBaubleSlots)
+		const textGridPadding = Math.round(((elWidth - 50) - (textBaubleSlots * textSpace)) / textBaubleSlots)
+
+		let distributionGrid = []
+
+		let pos = 25, i = 0
+		while (pos < elWidth && i < iconBaubleSlots) {
+			const vRange = side === 'bottom' ? [110,125] : [-25,-10]
+			const lowerRange = this.pixelToPercent(pos + 20, elWidth)
+			const upperRange = this.pixelToPercent(pos + iconSpace - 20, elWidth)
+			distributionGrid.push({
+				hRange: [lowerRange,upperRange],
+				vRange,
+				type: 'icon'
+			})
+			pos += iconSpace + iconGridPadding
+			i++
+		}
+
+		pos = 25, i = 0
+		while (pos < elWidth && i < textBaubleSlots) {
+			const vRange = side === 'bottom' ? [95,105] : [-5,5]
+			const lowerRange = this.pixelToPercent(pos + 40, elWidth)
+			const upperRange = this.pixelToPercent(pos + textSpace - 40, elWidth)
+			distributionGrid.push({
+				hRange: [lowerRange,upperRange],
+				vRange,
+				type: 'text'
+			})
+			pos += textSpace + textGridPadding
+			i++
+		}
+
+		return distributionGrid
+	}
+
+	getHorizontalEdgeBaublesDesktop(el, side) {
+		const iconSpace = 100
+		const textSpace = 200
 
 		const elWidth = el.clientWidth
 		const grid = Math.floor(elWidth / iconSpace)
@@ -176,16 +220,9 @@ class Baubles {
 		let distributionGrid = []
 		let pos = 25, i = 0
 		while (pos < elWidth && i < totalSlots) {
-			const useIcon = narrowScreen ? i % 2 === 1 : ( i % 2 === 0 || i % 3 === 0 )
+			const useIcon = ( i % 2 === 0 || i % 3 === 0 )
 
-			let vRange
-			if (!narrowScreen) {
-				vRange = side === 'bottom' ? [97,103] : [-3,3]
-			} else if (useIcon) {
-				vRange = side === 'bottom' ? [97,103] : [-3,3]
-			} else {
-				vRange = side === 'bottom' ? [105,120] : [-5,-20]
-			}
+			const vRange = side === 'bottom' ? [97,103] : [-3,3]
 
 			if (useIcon) {
 				// icon
@@ -217,7 +254,7 @@ class Baubles {
 	getVerticalEdgeBaubles(el, side) {
 		const narrowScreen = innerWidth < 600
 
-		const baubleSpace = narrowScreen ? 150 : 100
+		const baubleSpace = 100
 
 		let hRange
 		if (narrowScreen) {
