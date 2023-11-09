@@ -17,7 +17,7 @@ import Baubles from '../baubles/main'
 			if (this.header) {
 				this.insertHeaderMarkup()
 				this.createHeaderBaubles()
-				this.initHeaderBaubles()
+				// this.initHeaderBaubles()
 				this.createHeaderAnimation()
 				this.observeHeader()
 			}
@@ -82,27 +82,10 @@ import Baubles from '../baubles/main'
 			const options = {
 				arrangement: 'maximal',
 				baubleType: 'mixed',
-				appear: false,
+				// appear: false,
 				innerEl: '*'
 			}
 			new Baubles(this.header.parentElement, options)
-		},
-
-		initHeaderBaubles() {
-			const firstScrollCB = () => {
-				const baubles = shuffle([...this.header.querySelectorAll('.bauble-wrapper')])
-				const timing = Math.floor(500 / baubles.length)
-				let i = 0
-				const interval = setInterval(() => {
-					if (i < baubles.length) {
-						baubles[i].classList.add('appear')
-						i++
-					} else {
-						clearInterval(interval)
-					}
-				}, timing)
-			}
-			window.addEventListener('firstinteraction', firstScrollCB)
 		},
 
 		// initHeaderBaubles() {
