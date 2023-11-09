@@ -357,7 +357,7 @@ import Baubles from '../baubles/main'
 						<div class="china-ecommerce__nav-menu">
 							<div class="china-ecommerce__toc">
 								<ul>
-									<li class="china-ecommerce__toc-item"><a class="title" href="/series/china-ecommerce/">Series Homepage</a></li>
+									<li class="china-ecommerce__toc-item"><a class="title" href="/series/china-shopping-cart/">Series Homepage</a></li>
 									${this.getNavigation()}
 								</ul>
 							</div>

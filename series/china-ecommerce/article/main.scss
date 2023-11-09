@@ -23,7 +23,9 @@
 		}
 
 		@media (min-width: $tablet) {
-			margin-bottom: 0;
+			.post-image-credit {
+				margin-bottom: 0;
+			}
 		}
 	}
 
