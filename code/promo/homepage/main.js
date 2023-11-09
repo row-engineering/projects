@@ -3,14 +3,14 @@
 		init() {
 			let givingTuesdayStart = new Date('2023-11-28T00:00:00.000-05:00')
 			let givingTuesdayEnd = new Date('2023-11-28T23:59:59.000-05:00')
-			let hpPromo = {}
+			this.hpPromo = {}
 
 			if (localStorage.getItem('hpPromo')) {
-				hpPromo = JSON.parse(localStorage.getItem('hpPromo'))
+				this.hpPromo = JSON.parse(localStorage.getItem('hpPromo'))
 			}
 
 			//if (Date.now() >= givingTuesdayStart && Date.now() <= givingTuesdayEnd) {
-				if (!(hpPromo.hide_until && Date.now() <= nlData.hide_until)) {
+				if (!(this.hpPromo.hide_until && Date.now() <= this.hpPromo.hide_until)) {
 					this.insertPromo()
 				}
 			//}
@@ -29,13 +29,13 @@
 	`
 			header.insertAdjacentHTML('afterbegin', hpPromoHTML)
 
-			let closeBtn = promo.querySelector('.closeBtn')
+			let closeBtn = document.querySelector('.promo .closeBtn')
 			if (closeBtn) {
 				closeBtn.addEventListener('click', () => {
-					promo.classList.add('hide');
+					document.querySelector('.promo').classList.add('hide')
 					const milliseconds = 1000 * 60 * 60 * 24
-					hpPromo.hide_until = Date.now() + milliseconds
-					localStorage.setItem('hpPromo', hpPromo)
+					this.hpPromo.hide_until = Date.now() + milliseconds
+					localStorage.setItem('hpPromo', JSON.stringify(this.hpPromo))
 				}, { once: true })
 			}
 		},

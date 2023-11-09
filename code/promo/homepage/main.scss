@@ -9,6 +9,10 @@
     transition: max-height 0.15s ease-out;
     max-height: 175px;
     
+	&.hide {
+		display: none;
+	}
+
     iframe {
       width: 100%;
       border-radius: 10px;
@@ -34,8 +38,8 @@
       }
 
       svg {
-        fill: var(--white, white);
-        stroke: var(--white, white);
+        fill: white;
+        stroke: white;
         width: 37px;
         height: 37px;
         padding: 6px;

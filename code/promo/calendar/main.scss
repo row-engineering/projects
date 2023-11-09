@@ -29,7 +29,7 @@ body.page--donate.show-promo main {
 
 			p {
 				font-family: $moderat;
-				color: var(--white, white);
+				color: white;
 				line-height: 1.2;
 				font-size: 1.6rem;
 
@@ -345,6 +345,12 @@ body.page--donate.show-promo main {
 
 @keyframes calendarImageFlipUp {
 	0% {
+		-webkit-transform-origin: 0 0;
+		-webkit-transform: translate(1255px, 500px) rotate(-32deg);
+		opacity: 0;
+	}
+
+	10% {
 		-webkit-transform-origin: 0 0;
 		-webkit-transform: translate(1255px, 500px) rotate(-32deg);
 		opacity: 1;
