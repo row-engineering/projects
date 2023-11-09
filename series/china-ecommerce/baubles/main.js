@@ -192,8 +192,8 @@ class Baubles {
 		pos = 25, i = 0
 		while (pos < elWidth && i < textBaubleSlots) {
 			const vRange = side === 'bottom' ? [95,105] : [-5,5]
-			const lowerRange = this.pixelToPercent(pos + 40, elWidth)
-			const upperRange = this.pixelToPercent(pos + textSpace - 40, elWidth)
+			const lowerRange = this.pixelToPercent(pos + 20, elWidth)
+			const upperRange = this.pixelToPercent(pos + textSpace - 50, elWidth)
 			distributionGrid.push({
 				hRange: [lowerRange,upperRange],
 				vRange,
