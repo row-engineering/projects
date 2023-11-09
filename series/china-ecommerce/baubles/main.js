@@ -11,6 +11,7 @@ import shuffle from '../../../shared/utils/shuffle'
  * - arrangement: see above
  * - skipSides: if some edge(s) should not get baubled
  * - baubleType: icon, text or mixed
+ * - appear: if Baubles should handle their own appearance animation/timing
  * - innerEl: what do the baubles get appended to? .image__container by default; * means append to .image-baubles itself
  */
 
@@ -38,6 +39,7 @@ class Baubles {
 		this.skipSides 		= options.skipSides 	|| []
 		this.baubleType		= options.baubleType 	|| 'mixed'
 		this.innerEl	    = options.innerEl 	  || '.image__container'
+		this.appear				= options.appear !== undefined ? options.appear	: true
 
 		this.container		= container
 		this.baubles			= []
@@ -49,7 +51,10 @@ class Baubles {
 		}
 
 		this.createBaubles()
-		this.observe()
+
+		if (this.appear) {
+			this.observe()
+		}
 	}
 
 	createBaubles() {

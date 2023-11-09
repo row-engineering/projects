@@ -7,6 +7,10 @@
 	--mast-color: white;
 	position: absolute;
 	background: transparent;
+
+	.scroll-intro & {
+		position: fixed;
+	}
 }
 
 .main {
@@ -14,24 +18,45 @@
 	margin-top: 0;
 }
 
+.header-spacer {
+	height: calc(var(--vh, 1vh) * 100);
+}
+
 .archive-header {
+	position: relative;
 	display: flex;
 	justify-content: center;
 	align-items: center;
 	background: black;
 	max-width: $maxwidth;
 	height: calc(var(--vh, 1vh) * 100);
-	max-height: 900px;
+	// max-height: 900px;
 	margin: 0 -20px;
 	overflow: hidden;
 
+	.scroll-intro & {
+		position: fixed;
+		width: 100vw;
+		top: 0;
+		left: 0;
+		margin: 0;
+		// height: calc(var(--vh, 1vh) * 200);
+		// max-height: none;
+	
+		// .archive-header__title {
+		// 	position: fixed;
+		// 	top: 15vh;
+		// }
+	}
+
 	&__title {
-		position: relative;
+		position: absolute;
     color: white;
 		background: var(--dmb);
     display: flex;
     flex-direction: column;
     justify-content: center;
+		top: 15vh;
 		width: 70vh;
 		height: 70vh;
 		max-width: min(calc(100vw - 40px), 650px);
