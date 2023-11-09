@@ -284,6 +284,7 @@ import questions from './data'
 			questionEl.classList.add('answered')
 
 			this.updateSummaryText()
+			this.sendAnalytics()
 		},
 
 		updateCorrectCount() {
@@ -313,6 +314,16 @@ import questions from './data'
 
 					this.summaryText.innerText = msg
 				}
+			}
+		},
+
+		sendAnalytics() {
+			if (this.answeredQuestions === 1) {
+				gtag('event', 'quiz_start')
+			} else if (this.answeredQuestions === Math.floor(this.totalQuestions / 2)) {
+				gtag('event', 'quiz_halfway')
+			} else if (this.answeredQuestions === this.totalQuestions) {
+				gtag('event', 'quiz_complete')
 			}
 		},
 
