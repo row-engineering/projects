@@ -96,12 +96,12 @@ import questions from './data'
 				shuffle(q.answers).forEach((a, aI) => answersHTML += `<li data-idx="${aI}"><button>${a.text}</button></li>`)
 
 				let explanationImgHTML = ''
-				if (q.explanation.image) {
+				if (q.explanation.image.src) {
 					explanationImgHTML = `
 						<figure class="image unloaded preload">
 							<div class="image__container">
 								<div class="image__wrapper">
-									<img data-src="${imgPath}/${q.explanation.image}"/>
+									<img data-src="${imgPath}/${q.explanation.image.src}"/>
 								</div>
 							</div>
 						</figure>
@@ -114,7 +114,7 @@ import questions from './data'
 						<figure class="quiz-q__image image unloaded preload">
 							<div class="image__container">
 								<div class="image__wrapper">
-									<img data-src="${imgPath}/${q.image}"/>
+									<img data-src="${imgPath}/${q.image.src}" alt="${q.image.alt}"/>
 								</div>
 							</div>
 						</figure>
