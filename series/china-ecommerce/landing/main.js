@@ -199,7 +199,7 @@ import Baubles from '../baubles/main'
 				link.insertAdjacentElement('beforebegin', h3)
 			})
 
-			articleContainer.insertAdjacentHTML('afterend', '<div class="post-footer"><div class="post-footer__contributors"><p><strong>Design by</strong> Joanne Lee</p><p><strong>Development by</strong> Anna Rasshivkina and Lily Lou</p><p><strong>Art direction by</strong> Cengiz Yar</p><p><strong>Story editing by</strong> Victoria Turk and Kevin Schoenmakers</p><p><strong>Copy editing by</strong> Cengiz Yar</p><p><strong>Copy editing by</strong> Mithila Phadke and Chesley Hicks </p><p><strong>Project managing by</strong> Kevin Schoenmakers</p></div></div>')
+			articleContainer.insertAdjacentHTML('afterend', '<div class="post-footer"><div class="post-footer__contributors"><p><strong>Design:</strong> Joanne Lee</p><p><strong>Development:</strong> Anna Rasshivkina and Lily Lou</p><p><strong>Art director:</strong> Cengiz Yar</p><p><strong>Story editors:</strong> Victoria Turk and Kevin Schoenmakers</p><p><strong>Copy editors:</strong> Mithila Phadke and Chesley Hicks</p><p><strong>Project manager:</strong> Kevin Schoenmakers</p></div></div>')
 		},
 
 		imageBaubles() {
