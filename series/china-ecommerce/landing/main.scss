@@ -136,6 +136,12 @@
 	@media (min-width: $maxwidth) {
 		margin: 0 calc((100vw - #{$mw-minus}) / 2 * -1);
 	}
+
+	@media (min-width: $maxwidth), (min-height: $maxwidth) {
+		.header-spinner__wrapper span {
+			font-size: 15rem;
+		}
+	}
 }
 
 @keyframes slide-in {
