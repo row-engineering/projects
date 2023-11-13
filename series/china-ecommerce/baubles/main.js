@@ -62,16 +62,19 @@ class Baubles {
 		els.forEach(el => {
 			this.baubleOpts.text = shuffle(this.baubleOpts.text)
 			this.baubleOpts.icon = shuffle(this.baubleOpts.icon)
+			this.colors 				 = shuffle(this.colors)
+			this.animations 		 = shuffle(this.animations)
 
 			const innerEl = this.innerEl === '*' ? el : el.querySelector(this.innerEl)
 			if (innerEl) {
 				const distributionGrid = this.getDistributionGrid(innerEl)
 				for (let i = 0, l = distributionGrid.length; i < l; i++) {
 					if (i % 3 === 0) {
-						// we shuffle these once we've looped through them all,
+						// we re-shuffle these once we've looped through them all,
 						// b/c otherwise color, animation & icon all match up since all have 3 options
-						this.colors 		= shuffle(this.colors)
-						this.animations = shuffle(this.animations)
+						this.baubleOpts.icon = shuffle(this.baubleOpts.icon)
+						this.colors 				 = shuffle(this.colors)
+						this.animations 		 = shuffle(this.animations)
 					}
 
 					this.baubles.push(this.create(innerEl, distributionGrid[i], i))
@@ -164,43 +167,51 @@ class Baubles {
 	}
 
 	getHorizontalEdgeBaublesMobile(el, side) {
-		const iconSpace = 100
-		const textSpace = 140
+		const iconSpace = side === 'top' ? 90 : 67
 
 		const elWidth = el.clientWidth
-		const iconBaubleSlots = Math.floor((elWidth - 50) / iconSpace)
-		const textBaubleSlots = Math.floor((elWidth - 50) / textSpace)
-		const iconGridPadding = Math.round(((elWidth - 50) - (iconBaubleSlots * iconSpace)) / iconBaubleSlots)
-		const textGridPadding = Math.round(((elWidth - 50) - (textBaubleSlots * textSpace)) / textBaubleSlots)
+		const iconSlots = Math.floor((elWidth - 50) / iconSpace)
+		const iconPadding = Math.round(((elWidth - 50) - (iconSlots * iconSpace)) / iconSlots)
 
 		let distributionGrid = []
 
 		let pos = 25, i = 0
-		while (pos < elWidth && i < iconBaubleSlots) {
-			const vRange = side === 'bottom' ? [110,125] : [-25,-10]
-			const lowerRange = this.pixelToPercent(pos + 20, elWidth)
-			const upperRange = this.pixelToPercent(pos + iconSpace - 20, elWidth)
+		while (pos < elWidth && i < iconSlots) {
+			const isMiddleBauble = (iconSlots % 2 === 0 && (i === iconSlots / 2 - 1 || i === iconSlots / 2)) || (iconSlots % 2 === 1 && i === Math.floor(iconSlots / 2))
+			let vRange
+			if (side === 'top') {
+				if (i === 0 || i === iconSlots - 1) {
+					vRange = [-13,-8]
+				} else if (isMiddleBauble) {
+					vRange = [-19,-14]
+				} else {
+					vRange = [-15,-12]
+				}
+			} else {
+				if (i === 0 || i === iconSlots - 1) {
+					vRange = [108,111]
+				} else if (isMiddleBauble) {
+					vRange = [100,103]
+				} else {
+					vRange = [104,107]
+				}
+			}
+			const position = this.pixelToPercent(pos + (iconSpace / 2), elWidth)
 			distributionGrid.push({
-				hRange: [lowerRange,upperRange],
+				hRange: [position,position],
 				vRange,
 				type: 'icon'
 			})
-			pos += iconSpace + iconGridPadding
+			pos += iconSpace + iconPadding
 			i++
 		}
 
-		pos = 25, i = 0
-		while (pos < elWidth && i < textBaubleSlots) {
-			const vRange = side === 'bottom' ? [95,105] : [-5,5]
-			const lowerRange = this.pixelToPercent(pos + 20, elWidth)
-			const upperRange = this.pixelToPercent(pos + textSpace - 50, elWidth)
+		if (side === 'top') {
 			distributionGrid.push({
-				hRange: [lowerRange,upperRange],
-				vRange,
+				hRange: [50,50],
+				vRange: [-1,1],
 				type: 'text'
 			})
-			pos += textSpace + textGridPadding
-			i++
 		}
 
 		return distributionGrid
@@ -286,14 +297,15 @@ class Baubles {
 	}
 
 	create(el, gridSpot, i) {
-		const positionX = this.getBaublePosition(gridSpot.hRange)
-		const positionY = this.getBaublePosition(gridSpot.vRange)
+		const positionX = this.getNumberInRange(gridSpot.hRange)
+		const positionY = this.getNumberInRange(gridSpot.vRange)
+		
 		const bauble = document.createElement('div')
 
-		bauble.className = 'bauble-wrapper'
-		bauble.style 		 = `--pos-x:${positionX}%; --pos-y:${positionY}%; --idx: ${i};`
+		bauble.className 		= 'bauble-wrapper'
+		bauble.dataset.anim = this.animate ? this.animations[i % this.animations.length] : ''
+		bauble.style 		 		= `--pos-x:${positionX}%; --pos-y:${positionY}%; --idx: ${i};`
 
-		const animation = this.animate ? `data-anim="${this.animations[i % this.animations.length]}"` : ''
 
 		let baubleType = this.baubleType
 		if (this.baubleType === 'mixed') {
@@ -311,7 +323,7 @@ class Baubles {
 		this.optsIdxs[baubleType]++
 
 		bauble.innerHTML = `
-			<div class="bauble bauble--${baubleType} bauble--${opt}" style="--color:${this.colors[i % this.colors.length]};" ${animation}>
+			<div class="bauble bauble--${baubleType} bauble--${opt}" style="--color:${this.colors[i % this.colors.length]};">
 				${svgs[opt]}
 			</div>
 		`
@@ -324,7 +336,7 @@ class Baubles {
 		return Math.round(px / total * 100)
 	}
 
-	getBaublePosition(range) {
+	getNumberInRange(range) {
 		return Math.floor(Math.random() * (range[1] - range[0] + 1) + range[0])
 	}
 
@@ -332,16 +344,15 @@ class Baubles {
 		const appear = function(entries) {
 			entries.forEach(entry => {
 				const el = entry.target
-				const innerDiv = el.querySelector('.bauble')
 
 				if (entry.intersectionRatio < 1) {
-					if (innerDiv && innerDiv.dataset.anim) {
-						innerDiv.classList.remove(innerDiv.dataset.anim)
+					if (el && el.dataset.anim) {
+						el.classList.remove(el.dataset.anim)
 					}
 				} else {
 					el.classList.add('appear')
-					if (innerDiv && innerDiv.dataset.anim) {
-						innerDiv.classList.add(innerDiv.dataset.anim)
+					if (el && el.dataset.anim) {
+						el.classList.add(el.dataset.anim)
 					}
 				}
 			})

@@ -56,6 +56,40 @@ body.dark-mode:not(.shadow-ban) {
 			&.appear svg {
 				animation: pop 500ms ease-out forwards calc(var(--idx) * 100ms);
 			}
+
+			&.bounce .bauble {
+				animation: bounce 500ms ease infinite alternate-reverse;
+			}
+	
+			&.wiggle .bauble {
+				animation: wiggle 500ms ease infinite alternate-reverse;
+			}
+	
+			&.swell .bauble {
+				animation: swell 1s ease infinite;
+			}
+
+			&:nth-child(1) .bauble { animation-delay: random(1000) + ms; }
+			&:nth-child(2) .bauble { animation-delay: random(1000) + ms; }
+			&:nth-child(3) .bauble { animation-delay: random(1000) + ms; }
+			&:nth-child(4) .bauble { animation-delay: random(1000) + ms; }
+			&:nth-child(5) .bauble { animation-delay: random(1000) + ms; }
+			&:nth-child(6) .bauble { animation-delay: random(1000) + ms; }
+			&:nth-child(7) .bauble { animation-delay: random(1000) + ms; }
+			&:nth-child(8) .bauble { animation-delay: random(1000) + ms; }
+			&:nth-child(9) .bauble { animation-delay: random(1000) + ms; }
+			&:nth-child(10) .bauble { animation-delay: random(1000) + ms; }
+			&:nth-child(11) .bauble { animation-delay: random(1000) + ms; }
+			&:nth-child(12) .bauble { animation-delay: random(1000) + ms; }
+			&:nth-child(13) .bauble { animation-delay: random(1000) + ms; }
+			&:nth-child(14) .bauble { animation-delay: random(1000) + ms; }
+			&:nth-child(15) .bauble { animation-delay: random(1000) + ms; }
+			&:nth-child(16) .bauble { animation-delay: random(1000) + ms; }
+			&:nth-child(17) .bauble { animation-delay: random(1000) + ms; }
+			&:nth-child(18) .bauble { animation-delay: random(1000) + ms; }
+			&:nth-child(19) .bauble { animation-delay: random(1000) + ms; }
+			&:nth-child(20) .bauble { animation-delay: random(1000) + ms; }
+			&:nth-child(21) .bauble { animation-delay: random(1000) + ms; }
 		}
 
 		&--text {
@@ -124,18 +158,6 @@ body.dark-mode:not(.shadow-ban) {
 			.grain {
 				display: none;
 			}
-		}
-
-		&.bounce {
-			animation: bounce 500ms ease infinite alternate-reverse;
-		}
-
-		&.wiggle {
-			animation: wiggle 500ms ease infinite alternate-reverse;
-		}
-
-		&.swell {
-			animation: swell 1s ease infinite;
 		}
 	}
 

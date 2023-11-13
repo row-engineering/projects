@@ -20,7 +20,7 @@ body:not(.china-ecommerce) .post-header__image {
 			background-color: var(--dmb);
 			width: 70vh;
 			max-width: min(calc(100% - 40px), 500px);
-			margin: 40px auto;
+			margin: 70px auto 40px;
 			border: 3px solid var(--black, black);
 			border-radius: 20px;
 
@@ -34,6 +34,10 @@ body:not(.china-ecommerce) .post-header__image {
 
 			&.ready {
 				opacity: 1;
+			}
+
+			@media (min-width: 600px) {
+				margin: 40px auto;
 			}
 		}
 	}
@@ -194,7 +198,7 @@ body:not(.china-ecommerce) .post-header__image {
 				display: none;
 			}
 		}
-	
+
 		@media (min-width: $tablet) {
 			.quiz-q__answer > div {
 				padding-left: 40px;
