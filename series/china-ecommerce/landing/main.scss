@@ -133,8 +133,8 @@
 		}
 	}
 
-	@media (min-width: $mw-plus) {
-		margin: 0 calc((100vw - #{$maxwidth}) / 2 * -1);
+	@media (min-width: $maxwidth) {
+		margin: 0 calc((100vw - #{$mw-minus}) / 2 * -1);
 	}
 }
 
@@ -160,38 +160,49 @@
 
 		p {
 			font-family: $gtsectra;
-			font-size: 1.8rem;
+			font-size: 2rem;
+			line-height: 1.55;
 		}
 
 		&>.flame.dropcap-accent {
-			margin-bottom: -13px;
+			margin-bottom: -16px;
 
 			svg {
-				width: 27px;
+				width: 30px;
 				height: 41px;
 				fill: #E3291C;
-				stroke: var(--black, black);
-				stroke-width: 3px;
 			}
 
 			& + p.has-drop-cap {
-				&>span:first-child {
-					background: var(--black, black);
-					font-family: $moderat;
+				font-family: $moderat;
+				line-height: 1.45;
+
+				& > span:first-child {
 					float: left;
-					font-size: 9.6rem;
+					font-size: 8rem;
 					line-height: 6.5rem;
+					font-weight: bold;
 					min-width: 8rem;
-					font-weight: 700;
 					text-align: center;
 					margin: 6px 10px 0 0;
 					padding-top: .1em;
+					background: var(--black, black);
 					color: var(--body);
+
+					@supports (-ms-ime-align:auto) {
+						padding-top: 0;
+						padding-bottom: .1em;
+					}
 				}
 
-				@supports (-ms-ime-align:auto) {
-					padding-top: 0;
-					padding-bottom: .1em;
+				@media (min-width: $tablet) {
+					font-size: 2.2rem;
+
+					& > span:first-child {
+						font-size: 9.2rem;
+						line-height: 7.2rem;
+						min-width: 8.8rem;
+					}
 				}
 			}
 		}
