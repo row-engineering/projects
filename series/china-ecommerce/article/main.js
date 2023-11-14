@@ -348,7 +348,7 @@ import Baubles from '../baubles/main'
 										<svg><use xlink:href='#chevron'></use></svg>
 									</button>
 								</div>
-								<div class="series_descriptor"><a href="/series/china-ecommerce/">China: The World's Shopping Cart</a></div>
+								<div class="series_descriptor"><a href="/series/china-shopping-cart/">China: The World's Shopping Cart</a></div>
 								<div class="china-ecommerce__nav-social">
 									${this.getShareTools()}
 								</div>
