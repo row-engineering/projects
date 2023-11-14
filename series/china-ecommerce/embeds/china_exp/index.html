@@ -202,10 +202,20 @@
 			overflow-x: scroll;
 			white-space: nowrap;
 			direction: rtl;
-			/* Right-to-left direction */
+		}
 
-			@media screen and (max-width: 760px) {
-				padding-left: 30%;
+		#map {
+			margin-top: 10px;
+			margin: 0 auto;
+			overflow-x: scroll;
+			overflow-y: visible;
+			/* background-color: #262626; */
+			direction: rtl;
+		}
+
+		@media screen and (max-width: 760px) {
+			#map {
+				width: 1000px;
 			}
 		}
 
@@ -223,19 +233,6 @@
 
 			@media screen and (max-width: 760px) {
 				display: block;
-			}
-		}
-
-		#map {
-			margin-top: 10px;
-			margin: 0 auto;
-			overflow-x: scroll;
-			overflow-y: visible;
-			/* background-color: #262626; */
-			direction: rtl;
-
-			@media screen and (max-width: 760px) {
-				width: 1000px;
 			}
 		}
 
@@ -344,8 +341,8 @@
 				svg = svg_container
 					.attr("width", width)
 					.attr("height", height)
-				var scrollableDiv = document.getElementById('map');
-				scrollableDiv.scrollLeft = scrollableDiv.scrollWidth - scrollableDiv.clientWidth;
+				var scrollableDiv = document.getElementById('map-container');
+				scrollableDiv.scrollLeft = -175;
 			}
 
 			const chinaCenter = [104.1954, 35.8617];
