@@ -70,6 +70,7 @@
           player.play().then(function () {
             that.article.classList.add('playing')
             document.body.style.overflow = 'hidden'
+            gtag('event', 'video_play_vimeo')
           })
         })
 
