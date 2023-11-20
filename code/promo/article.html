@@ -31,10 +31,10 @@
 
       .promo {
         display: flex;
-        justify-content: center;
+        /* justify-content: center; */
+        justify-content: left;
         align-items: center;
-        background: no-repeat center
-          url("./assets/EOY_Article-Background-Mobile.png");
+        background: no-repeat center url("./assets/EOY_Article-Background-Mobile.png");
         background-size: 488px 65px;
         column-gap: 10px;
       }
@@ -45,7 +45,7 @@
       }
 
       .promo .button {
-        padding: 1px 7px 0;
+        padding: 2px 7px 0 7px;
         border-radius: 5px;
         font-family: "Input Mono";
         font-size: 10px;
@@ -56,27 +56,35 @@
         text-align: center;
         color: white;
         background: transparent;
+        color: #0043ef;
+        background: white;
         border: 0.5px solid white;
         cursor: pointer;
         transition: color 150ms ease-out;
       }
 
       .promo .button:hover {
-        color: #0043ef;
-        background: white;
+        color: white;
+        background: #0043ef;
+      }
+
+      #img-mobile {
+        display: block !important;
+        max-height: 37px;
+        margin-left: 20px;
       }
 
       @media (min-width: 640px) {
         .promo {
           display: flex;
+          justify-content: center;
           align-items: center;
-          background: no-repeat center
-            url("./assets/EOY_Article-Background.png");
+          background: no-repeat center url("./assets/EOY_Article-Background.png");
           background-size: 1439px 65px;
         }
 
         .promo img {
-          max-width: 416px;
+          max-width: 596px;
         }
 
         .promo .button {
@@ -85,12 +93,21 @@
           line-height: 22px;
           border: 1px solid white;
         }
+
+        #img-mobile {
+          display: none !important;
+        }
+
+        #img-desktop {
+          display: block !important;
+        }
+
       }
     </style>
   </head>
   <body>
     <a
-      href="/donate"
+      href="https://restofworld.org/go/donate/eoy-article"
       target="_parent"
       class="promo"
       style="
@@ -103,9 +120,9 @@
         height: 65px;
         vertical-align: middle;
         text-decoration: none;
-      "
-    >
-      <img src="./assets/EOY_Article-Text.png" alt="Giving Tuesday donation" />
+      ">
+      <img id="img-desktop" style="display:none;" src="./assets/EOY_Article-Text-Desktop.png" alt="Today is GIVING TUESDAY around the world. Support Rest of World" />
+      <img id="img-mobile" style="display:none;" src="./assets/EOY_Article-Text-Mobile.png" alt="Today is GIVING TUESDAY around the world. Support Rest of World" />
       <div class="button" target="_parent">Donate</div>
     </a>
   </body>
