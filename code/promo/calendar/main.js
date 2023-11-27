@@ -1,20 +1,22 @@
 // https://restofworld.org/donate
 
-(function() {
+(function () {
 
-const Calendar = {
-	init() {
-		document.body.classList.add('show-promo')
-		let givingTuesdayStart = new Date('2023-11-28T00:00:00.000-05:00')
-		let givingTuesdayEnd = new Date('2023-11-28T23:59:59.000-05:00')
-		//if (Date.now() >= givingTuesdayStart && Date.now() <= givingTuesdayEnd) {
-			this.insertPromo()
-		//}
-	},
+	const Calendar = {
+		init() {
+			document.body.classList.add('show-promo')
+			let currentEST = new Date().toLocaleString('en-US', { timeZone: 'America/New_York' });
+			currentEST = new Date(currentEST)
+			let day = currentEST.getDate()
+			let month = currentEST.getMonth()
+			if (day === 28 && month === 10) { // months start at 0 for Jan
+				this.insertPromo()
+			}
+		},
 
-	insertPromo() {
-		let header = document.querySelector('.page--donate .post-header__image')
-		let donatePromoHTML = `<div class="calendar-promo__container">
+		insertPromo() {
+			let header = document.querySelector('.page--donate .post-header__image')
+			let donatePromoHTML = `<div class="calendar-promo__container">
 		<div class="calendar-promo">
 			<div id="calendar">
 				<div id="page-flip">
@@ -41,11 +43,11 @@ const Calendar = {
 		</div>
 	</div>`
 
-	header.insertAdjacentHTML('afterend', donatePromoHTML)
-	},
+			header.insertAdjacentHTML('afterend', donatePromoHTML)
+		},
 
-}
+	}
 
-Calendar.init()
+	Calendar.init()
 
 }())

@@ -3,12 +3,14 @@
 (function () {
 	const ArticlePromo = {
 		init() {
-			let givingTuesdayStart = new Date('2023-11-28T00:00:00.000-05:00')
-			let givingTuesdayEnd = new Date('2023-11-28T23:59:59.000-05:00')
-			//if (Date.now() >= givingTuesdayStart && Date.now() <= givingTuesdayEnd) {
+			let currentEST = new Date().toLocaleString('en-US', { timeZone: 'America/New_York' })
+			currentEST = new Date(currentEST)
+			let day = currentEST.getDate()
+			let month = currentEST.getMonth()
+			if (day === 28 && month === 10) { // months start at 0 for Jan
 				document.body.classList.add('show-promo')
 				this.insertPromo()
-			//}
+			}
 		},
 
 		insertPromo() {
