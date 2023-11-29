@@ -5,27 +5,29 @@
 	background: linear-gradient(180deg, transparent, var(--body) 10%, var(--body) 90%, transparent);
 	padding: 100px 0;
 	width: 100vw;
-	max-width: none;
+	max-width: $maxwidth;
 
 	&-wrapper {
 		width: calc(100vw - 40px);
-		max-width: 900px;
+		max-width: 745px;
 		margin: 0 auto;
 	}
 
 	&-header {
 		position: relative;
 		margin-bottom: 35px;
-		border-bottom: $default-border;
+		border-bottom: 2px solid var(--bright);
 
 		&__time,
 		&__battery {
 			position: absolute;
-			bottom: 0;
+			bottom: 10px;
+			line-height: 1;
 		}
 
 		&__time {
 			font-family: $monospace;
+			font-size: 1.2rem;
 			left: 0;
 		}
 
@@ -38,8 +40,8 @@
 			right: 0;
 
 			svg {
-				width: 27px;
-				height: 13px;
+				width: 20px;
+				height: 10px;
 			}
 		}
 	}
@@ -111,7 +113,7 @@
 						display: inline-block;
 						width: 10px;
 						height: 10px;
-						margin-right: 10px;
+						margin: 0 10px 2px 0;
 						border-radius: 50%;
 
 						&:last-child {
@@ -124,7 +126,7 @@
 						display: block;
 						position: absolute;
 						left: 20px;
-						bottom: 17.5px;
+						bottom: 19.5px;
 						width: 10px;
 						height: 10px;
 						background: var(--pumice, $pumice);
@@ -233,39 +235,55 @@
 		&.buffering + .chat-msgs {
 			opacity: 0;
 		}
+	}
 
-		@media (min-width: $tablet) {
-			&__msg {
-				flex-direction: row;
-				justify-content: space-between;
-
-				&-text {
-					font-size: 3.2rem;
-					max-width: 60%;
-
-					&.typing::after {
-						bottom: 19.5px;
-					}
-				}
-
-				&-note {
-					max-width: 30%;
-					margin: 0;
-				}
+	@media (min-width: $tablet) {
+		&-header {
+			&__time,
+			&__battery {
+				bottom: 15px;
 			}
 
-			&:last-child {
-				.chat-msgs__msg-text.sent.is-img::before {
-					background-size: calc((100vw - 40px - 80px) * .6);
-				}
+			&__time {
+				font-size: 1.6rem;
+			}
+
+			&__battery svg {
+				width: 27px;
+				height: 13px;
 			}
 		}
 
-		@media (min-width: 940px) {
-			&__msg:last-child {
-				.chat-msgs__msg-text.sent.is-img::before {
-					background-size: calc((900px - 80px) * .6);
+		&-msgs__msg {
+			flex-direction: row;
+			justify-content: space-between;
+
+			&-text {
+				font-size: 3.2rem;
+				max-width: 60%;
+
+				&.typing::after {
+					bottom: 21.5px;
 				}
+			}
+
+			&-note {
+				width: 30%;
+				margin: 0;
+			}
+		}
+
+		&:last-child {
+			.chat-msgs__msg-text.sent.is-img::before {
+				background-size: calc((100vw - 40px - 80px) * .6);
+			}
+		}
+	}
+
+	@media (min-width: 785px) {
+		&-msgs__msg:last-child {
+			.chat-msgs__msg-text.sent.is-img::before {
+				background-size: calc((745px - 80px) * .6);
 			}
 		}
 	}
