@@ -2,6 +2,14 @@
 @import '../../symlinked-styles/production/helpers';
 
 .chat {
+	--pastel-10: #{$pastel-10};
+	--pastel-20: #{$pastel-20};
+	--pastel-30: #{$pastel-30};
+	--pastel-40: #{$pastel-40};
+	--pastel-50: #{$pastel-50};
+	--pastel-60: #{$pastel-60};
+	--pastel-70: #{$pastel-70};
+
 	background: linear-gradient(180deg, transparent, var(--body) 10%, var(--body) 90%, transparent);
 	padding: 100px 0;
 	width: 100vw;
@@ -49,28 +57,14 @@
 	&-msgs {
 		position: relative;
 
-		&__user {
-			&-name {
-				display: block;
-				color: var(--ash);
-				font-size: 1.2rem;
-				line-height: 1.2;
-				min-height: 1.4rem;
-				max-width: 300px;
-				margin: 0 0 5px 100px;
-			}
-
-			&-avatar {
-				background-color: var(--pastel);
-				text-align: center;
-				font-size: 4rem;
-				line-height: 1.6;
-				width: 1.45em;
-				height: 1.45em;
-				position: absolute;
-				bottom: 0;
-				border-radius: 50%;
-			}
+		&__username {
+			display: block;
+			color: var(--ash);
+			font-size: 1.2rem;
+			line-height: 1.2;
+			min-height: 1.4rem;
+			max-width: 300px;
+			margin: 0 0 5px 100px;
 		}
 
 		&__content {
@@ -79,10 +73,27 @@
 		}
 
 		&__msg {
+			position: relative;
 			font-family: $moderat;
 			display: flex;
 			flex-direction: column;
 			margin-bottom: 15px;
+
+			&::before {
+				content: var(--avatar);
+				background-color: var(--pastel);
+				text-align: center;
+				font-size: 4rem;
+				line-height: 1.6;
+				width: 1.45em;
+				height: 1.45em;
+				position: absolute;
+				left: calc(-1.45em - 20px);
+				bottom: 0;
+				border-radius: 50%;
+				opacity: 0;
+				transition: opacity 500ms ease;
+			}
 
 			&-wrapper {
 				padding: 5px 20px;
@@ -104,6 +115,14 @@
 				line-height: 1.5;
 				background-color: var(--bright);
 				border-radius: 45px;
+
+				.msg-img {
+					overflow: hidden;
+				}
+
+				figure {
+					margin: -5px -20px;
+				}
 
 				&.typing {
 					position: absolute;
@@ -132,21 +151,13 @@
 						background: var(--pumice, $pumice);
 						opacity: .7;
 						border-radius: 50%;
-						animation: typing 1s ease infinite;
+						animation: typing 700ms ease infinite;
 					}
 				}
 
 				&.sent {
 					transform: translateY(30px);
 					transition: transform 1s $outexpo;
-				}
-
-				.msg-img {
-					overflow: hidden;
-				}
-
-				figure {
-					margin: -5px -20px;
 				}
 			}
 
@@ -211,6 +222,10 @@
 				.sent {
 					transform: translateY(0px);
 				}
+			}
+
+			&.last-visible::before {
+				opacity: 1;
 			}
 		}
 
@@ -290,10 +305,33 @@
 }
 
 @keyframes typing {
-	0% { left: 20px; }
-	32.9% { left: 20px; }
-	33% { left: 40px; }
-	65.9% { left: 40px; }
-	66% { left: 60px; }
-	100% { left: 60px; }
+	0% {
+		left: 20px;
+		opacity: 1;
+	}
+	22% {
+		left: 20px;
+		opacity: 1;
+	}
+	32.9% {
+		left: 20px;
+		opacity: 0;
+	}
+	33% {
+		left: 40px;
+		opacity: 0;
+	}
+	44% {
+		left: 40px;
+		opacity: 1;
+	}
+	65.9% {
+		left: 40px;
+	}
+	66% {
+		left: 60px;
+	}
+	100% {
+		left: 60px;
+	}
 }

@@ -33,28 +33,12 @@ import chatData from './data'
 			let convoHTML = ''
 			content.convo.forEach((user, idx) => {
 				const isReplier = user.emoji
+				const bgPalette = `${(idx % 7) + 1}0`
+				const emoji = user.emoji ? user.emoji : '🌏'
 
 				let usernameHTML = ''
 				if (isReplier && user.origin) {
-					usernameHTML = `<span class="chat-msgs__user-name">${user.origin}</span>`
-				}
-
-				let avatarHTML = ''
-				if (isReplier) {
-					const bgPalette = `palette-${(idx % 7) + 1}0`
-					const emoji = user.emoji ? user.emoji : '🌏'
-					const alt = user.origin.indexOf(',') ? 'Globe emoji' : `Flag emoji for ${user.origin}`
-					avatarHTML = `<div class="chat-msgs__user-avatar ${bgPalette}" aria-label="${alt}">${emoji}</div>`
-				}
-
-				let userHTML = ''
-				if (usernameHTML.length || avatarHTML.length) {
-					userHTML = `
-						<div class="chat-msgs__user">
-							${usernameHTML}
-							${avatarHTML}
-						</div>
-					`
+					usernameHTML = `<span class="chat-msgs__username">${user.origin}</span>`
 				}
 
 				let messagesHTML = ''
@@ -109,8 +93,8 @@ import chatData from './data'
 				const msgClass = isReplier ? 'chat-msgs--replier' : 'chat-msgs--sender'
 
 				convoHTML += `
-					<div class="chat-msgs ${msgClass}">
-						${userHTML}
+					<div class="chat-msgs ${msgClass}" style="--avatar: '${emoji}'; --pastel: var(--pastel-${bgPalette});">
+						${usernameHTML}
 						<div class="chat-msgs__content">
 							${messagesHTML}
 						</div>
@@ -143,34 +127,85 @@ import chatData from './data'
 
     addObserver() {
 			const chatMsgs = document.querySelectorAll('.chat-msgs__msg')
-			const appear = function(entries) {
-        entries.forEach((entry) => {
-          if (entry.intersectionRatio === 0) {
-            return false
-          } else {
-            const el = entry.target
-						const replySender = el.closest('.chat-msgs--replier')
-						if (replySender) {
-							replySender.classList.add('buffering')
-							el.classList.add('type')
-							setTimeout(() => {
-								el.classList.remove('type')
-								el.classList.add('appear')
 
-								if (!replySender.querySelector('.type')) {
-									replySender.classList.remove('buffering')
-								}
-							}, 2000)
-						} else {
-							el.classList.add('appear')
+			// show typing animation when messages cross the 10% viewport point
+			const typingObserver = new IntersectionObserver(entries => {
+				entries.forEach(entry => {
+					const msg = entry.target
+					const msgGroup = msg.closest('.chat-msgs')
+
+					const top = msg.getBoundingClientRect().top
+					const triggerPt = Math.ceil(innerHeight * .9)
+
+					const enteringFromBelow = !msg.classList.contains('type') && top <= triggerPt && top > 0
+					const exitingFromAbove = msg.classList.contains('type') && top >= triggerPt
+
+					if (enteringFromBelow) {
+						msgGroup.classList.add('buffering')
+						msg.classList.add('type')
+						this.updateLastVisible(msgGroup)
+					} else if (exitingFromAbove) {
+						msg.classList.remove('type')
+						if (!msgGroup.querySelector('.type')) {
+							msgGroup.classList.remove('buffering')
 						}
-            observer.unobserve(el)
-          }
+					}
         })
-      }
-      const observer = new IntersectionObserver((entries) => appear(entries), { threshold: .5 })
-      chatMsgs.forEach((s) => observer.observe(s))
+			}, { threshold: 0, rootMargin: '0px 0px -10% 0px' })
+
+			// show message content when they cross the 67% viewport point
+			const sendObserver = new IntersectionObserver(entries => {
+				entries.forEach(entry => {
+					const msg = entry.target
+					const msgGroup = msg.closest('.chat-msgs')
+
+					const top = msg.getBoundingClientRect().top
+					const triggerPt = Math.ceil(innerHeight * .67)
+
+					const enteringFromBelow = !msg.classList.contains('appear') && top <= triggerPt && top > 0
+					const exitingFromAbove = msg.classList.contains('appear') && top >= triggerPt
+
+					if (enteringFromBelow) {
+						console.log(msg.querySelector('.chat-msgs__msg-text.sent').innerText + ' - send: entering from below', msg)
+						msg.classList.remove('type')
+						console.log('remove type (' + msg.querySelector('.chat-msgs__msg-text.sent').innerText + ')')
+						this.updateLastVisible(msgGroup)
+						if (!msgGroup.querySelector('.type')) {
+							msgGroup.classList.remove('buffering')
+							console.log('remove buffering', msgGroup)
+						}
+						msg.classList.add('appear')
+					} else if (exitingFromAbove) {
+						console.log(msg.querySelector('.chat-msgs__msg-text.sent').innerText + ' - send: exiting from above', msg)
+						msgGroup.classList.add('buffering')
+						console.log('add buffering', msgGroup)
+						msg.classList.add('type')
+						console.log('add type (' + msg.querySelector('.chat-msgs__msg-text.sent').innerText + ')')
+						msg.classList.remove('appear')
+					}
+        })
+			}, { threshold: 0, rootMargin: '0px 0px -33% 0px' })
+
+			chatMsgs.forEach((s) => {
+				sendObserver.observe(s)
+
+				if (s.closest('.chat-msgs--replier')) {
+					typingObserver.observe(s)
+				}
+			})
     },
+
+		updateLastVisible(msgGroup) {
+			// if last visible message, show user avatar
+			const lastVisible = msgGroup.querySelector('.type')
+			if (lastVisible) {
+				const lastViz = msgGroup.querySelector('.last-visible')
+				if (lastViz) {
+					lastViz.classList.remove('last-visible')
+				}
+				lastVisible.classList.add('last-visible')
+			}
+		}
   }
 
   Chats.init()
