@@ -65,9 +65,11 @@ import chatData from './data'
 						if (isReplier) {
 							// typing indicator
 							msgHTML += `
-								<div class="chat-msgs__msg-text typing">
+								<div class="chat-msgs__msg-text animated-ellipsis">
 									<div class="chat-msgs__msg-wrapper">
-										<span></span><span></span><span></span>
+										<div class="animated-ellipsis__wrapper">
+											<span></span><span></span><span></span>
+										</div>
 									</div>
 								</div>
 							`
@@ -128,62 +130,14 @@ import chatData from './data'
     addObserver() {
 			const chatMsgs = document.querySelectorAll('.chat-msgs__msg')
 
-			// show typing animation when messages cross the 10% viewport point
+			// show typing animation when messages cross the 90% viewport point
 			const typingObserver = new IntersectionObserver(entries => {
-				entries.forEach(entry => {
-					const msg = entry.target
-					const msgGroup = msg.closest('.chat-msgs')
-
-					const top = msg.getBoundingClientRect().top
-					const triggerPt = Math.ceil(innerHeight * .9)
-
-					const enteringFromBelow = !msg.classList.contains('type') && top <= triggerPt && top > 0
-					const exitingFromAbove = msg.classList.contains('type') && top >= triggerPt
-
-					if (enteringFromBelow) {
-						msgGroup.classList.add('buffering')
-						msg.classList.add('type')
-						this.updateLastVisible(msgGroup)
-					} else if (exitingFromAbove) {
-						msg.classList.remove('type')
-						if (!msgGroup.querySelector('.type')) {
-							msgGroup.classList.remove('buffering')
-						}
-					}
-        })
+				entries.forEach(entry => this.inTypeArea(entry))
 			}, { threshold: 0, rootMargin: '0px 0px -10% 0px' })
 
 			// show message content when they cross the 67% viewport point
 			const sendObserver = new IntersectionObserver(entries => {
-				entries.forEach(entry => {
-					const msg = entry.target
-					const msgGroup = msg.closest('.chat-msgs')
-
-					const top = msg.getBoundingClientRect().top
-					const triggerPt = Math.ceil(innerHeight * .67)
-
-					const enteringFromBelow = !msg.classList.contains('appear') && top <= triggerPt && top > 0
-					const exitingFromAbove = msg.classList.contains('appear') && top >= triggerPt
-
-					if (enteringFromBelow) {
-						console.log(msg.querySelector('.chat-msgs__msg-text.sent').innerText + ' - send: entering from below', msg)
-						msg.classList.remove('type')
-						console.log('remove type (' + msg.querySelector('.chat-msgs__msg-text.sent').innerText + ')')
-						this.updateLastVisible(msgGroup)
-						if (!msgGroup.querySelector('.type')) {
-							msgGroup.classList.remove('buffering')
-							console.log('remove buffering', msgGroup)
-						}
-						msg.classList.add('appear')
-					} else if (exitingFromAbove) {
-						console.log(msg.querySelector('.chat-msgs__msg-text.sent').innerText + ' - send: exiting from above', msg)
-						msgGroup.classList.add('buffering')
-						console.log('add buffering', msgGroup)
-						msg.classList.add('type')
-						console.log('add type (' + msg.querySelector('.chat-msgs__msg-text.sent').innerText + ')')
-						msg.classList.remove('appear')
-					}
-        })
+				entries.forEach(entry => this.inSendArea(entry))
 			}, { threshold: 0, rootMargin: '0px 0px -33% 0px' })
 
 			chatMsgs.forEach((s) => {
@@ -195,15 +149,66 @@ import chatData from './data'
 			})
     },
 
-		updateLastVisible(msgGroup) {
-			// if last visible message, show user avatar
-			const lastVisible = msgGroup.querySelector('.type')
-			if (lastVisible) {
-				const lastViz = msgGroup.querySelector('.last-visible')
-				if (lastViz) {
-					lastViz.classList.remove('last-visible')
+		inTypeArea(entry) {
+			const msg = entry.target
+			const msgGroup = msg.closest('.chat-msgs')
+
+			const rect = msg.getBoundingClientRect()
+			const triggerPt = Math.ceil(innerHeight * .9)
+
+			// entering from below
+			if (rect.top > 0 && rect.top <= triggerPt && !msg.classList.contains('type')) {
+				msgGroup.classList.add('buffering')
+				msg.classList.add('type')
+			}
+			// exiting from above
+			else if (rect.bottom >= triggerPt && msg.classList.contains('type')) {
+				msg.classList.remove('type')
+				if (!msgGroup.querySelector('.type')) {
+					msgGroup.classList.remove('buffering')
 				}
-				lastVisible.classList.add('last-visible')
+			}
+			this.updateLastVisible(msgGroup)
+		},
+
+		inSendArea(entry) {
+			const msg = entry.target
+			const msgGroup = msg.closest('.chat-msgs')
+
+			const rect = msg.getBoundingClientRect()
+			const triggerPt = Math.ceil(innerHeight * .67)
+
+			// entering from below
+			if (rect.top > 0 && rect.top <= triggerPt && !msg.classList.contains('send')) {
+				msg.classList.remove('type')
+				if (!msgGroup.querySelector('.type')) {
+					msgGroup.classList.remove('buffering')
+				}
+				msg.classList.add('send')
+			}
+			// exiting from above
+			else if (rect.bottom >= triggerPt && msg.classList.contains('send')) {
+				msgGroup.classList.add('buffering')
+				msg.classList.add('type')
+				msg.classList.remove('send')
+			}
+			this.updateLastVisible(msgGroup)
+		},
+
+		updateLastVisible(msgGroup) {
+			// the last visible message is either the first one being typed, or the last one sent
+			let newestMsg = msgGroup.querySelector('.type')
+			if (!newestMsg) {
+				const sentMsgs = msgGroup.querySelectorAll('.send')
+				newestMsg = sentMsgs[sentMsgs.length - 1]
+			}
+
+			if (newestMsg) {
+				const prevMesg = msgGroup.querySelector('.last-visible')
+				if (prevMesg) {
+					prevMesg.classList.remove('last-visible')
+				}
+				newestMsg.classList.add('last-visible')
 			}
 		}
   }

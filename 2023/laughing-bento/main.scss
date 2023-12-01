@@ -21,6 +21,9 @@
 		margin: 0 auto;
 	}
 
+	/*********
+	* HEADER *
+	*********/
 	&-header {
 		position: relative;
 		margin-bottom: 35px;
@@ -52,10 +55,37 @@
 				height: 10px;
 			}
 		}
+
+		@media (min-width: $tablet) {
+			&__time,
+			&__battery {
+				bottom: 15px;
+			}
+
+			&__time {
+				font-size: 1.6rem;
+			}
+
+			&__battery svg {
+				width: 27px;
+				height: 13px;
+			}
+		}
 	}
 
+	/*********
+	* THREAD *
+	*********/
 	&-msgs {
 		position: relative;
+
+		// hide next user until current one has sent all messages
+		&.buffering + {
+			.chat-msgs,
+			.chat-msgs__username {
+				opacity: 0;
+			}
+		}
 
 		&__username {
 			display: block;
@@ -64,14 +94,27 @@
 			line-height: 1.2;
 			min-height: 1.4rem;
 			max-width: 300px;
-			margin: 0 0 5px 100px;
+			margin: 0 0 5px 92px;
 		}
 
 		&__content {
 			position: relative;
-			margin: 0 0 20px 80px;
+			margin: 0 0 20px 72px;
 		}
 
+		@media (min-width: $tablet) {
+			&__username {
+				margin-left: 113px;
+			}
+			
+			&__content {
+				margin: 0 0 30px 93px;
+			}
+		}
+
+		/********************
+		* MESSAGE CONTAINER *
+		********************/
 		&__msg {
 			position: relative;
 			font-family: $moderat;
@@ -79,20 +122,12 @@
 			flex-direction: column;
 			margin-bottom: 15px;
 
-			&::before {
-				content: var(--avatar);
-				background-color: var(--pastel);
-				text-align: center;
-				font-size: 4rem;
-				line-height: 1.6;
-				width: 1.45em;
-				height: 1.45em;
-				position: absolute;
-				left: calc(-1.45em - 20px);
-				bottom: 0;
-				border-radius: 50%;
-				opacity: 0;
-				transition: opacity 500ms ease;
+			&:last-child {
+				margin-bottom: 0;
+			}
+
+			.chat-msgs--sender & {
+				flex-direction: row-reverse;
 			}
 
 			&-wrapper {
@@ -101,15 +136,60 @@
 				overflow: hidden;
 			}
 
+			@media (min-width: $tablet) {
+				flex-direction: row;
+				justify-content: space-between;
+
+				&-wrapper {
+					padding-left: 30px;
+					padding-right: 30px;
+				}
+			}
+
+			/*********
+			* AVATAR *
+			*********/
+			.chat-msgs--replier &::before {
+				content: var(--avatar);
+				background-color: var(--pastel);
+				text-align: center;
+				font-size: 4rem;
+				line-height: 1.5;
+				width: 52px;
+				height: 52px;
+				position: absolute;
+				left: -72px;
+				border-radius: 50%;
+				opacity: 0;
+				transition: opacity 300ms ease;
+			}
+
+			.chat-msgs--replier &.last-visible::before {
+				opacity: 1;
+			}
+
+			@media (min-width: $tablet) {
+				.chat-msgs--replier &::before {
+					font-size: 5.5rem;
+					width: 73px;
+					height: 73px;
+					left: -93px;
+				}
+			}
+
 			&-text,
 			&-note {
-				display: inline-block;
 				width: auto;
 				opacity: 0;
 				transition: opacity 500ms $outexpo;
 			}
 
+			/***************
+			* MESSAGE TEXT *
+			***************/
 			&-text {
+				display: flex;
+				align-self: flex-start;
 				color: var(--white);
 				font-size: 2.8rem;
 				line-height: 1.5;
@@ -122,9 +202,24 @@
 
 				figure {
 					margin: -5px -20px;
+					// for alt text
+					font-size: 1.4rem;
+					background: var(--body);
+					color: var(--black);
 				}
 
-				&.typing {
+				@media (min-width: $tablet) {
+					font-size: 4.2rem;
+					max-width: 55%;
+
+					figure {
+						margin-left: -30px;
+						margin-right: -30px;
+					}
+				}
+
+				/******* ANIMATED ELLIPSIS *******/
+				&.animated-ellipsis {
 					position: absolute;
 
 					span {
@@ -140,37 +235,39 @@
 						}
 					}
 
-					&::after {
-						content: '';
-						display: block;
-						position: absolute;
-						left: 20px;
-						bottom: 19.5px;
-						width: 10px;
-						height: 10px;
-						background: var(--pumice, $pumice);
-						opacity: .7;
-						border-radius: 50%;
-						animation: typing 700ms ease infinite;
+					.animated-ellipsis__wrapper {
+						position: relative;
+
+						&::after {
+							content: '';
+							display: block;
+							position: absolute;
+							left: 0;
+							bottom: 14.5px;
+							width: 10px;
+							height: 10px;
+							background: var(--pumice, $pumice);
+							opacity: .7;
+							border-radius: 50%;
+							animation: typing 700ms ease infinite;
+						}
+					}
+
+					@media (min-width: $tablet) {
+						.animated-ellipsis__wrapper::after {
+							bottom: 21px;
+						}
 					}
 				}
 
+				/******* SENT MESSAGE *******/
 				&.sent {
 					transform: translateY(30px);
 					transition: transform 1s $outexpo;
 				}
-			}
 
-			&-note {
-				font-size: 1.6rem;
-				line-height: 1.2;
-				margin: 5px 0 0 20px;
-			}
-
-			&:last-child {
-				margin-bottom: 0;
-
-				.chat-msgs__msg-text.sent {
+				/******* CHAT BUBBLE TAIL *******/
+				.last-visible & {
 					&::before,
 					&::after {
 						content: '';
@@ -183,7 +280,6 @@
 						background: var(--bright);
 						width: 25px;
 						height: 15px;
-						left: -9px;
 						transform: translateY(-1px);
 					}
 
@@ -191,20 +287,118 @@
 						background-color: var(--body);
 						width: 20px;
 						height: 16px;
-						left: -15px;
 						transform: translateY(-4px);
 					}
+				}
 
-					&.is-img::before {
-						background: var(--bg);
-						background-position: calc(100% - 2px) 100%;
-						background-size: calc(100vw - 40px - 80px);
+				.chat-msgs--sender .last-visible & {
+					&::before {
+						right: -10px;
+					}
+
+					&::after {
+						right: -16px;
+						border-top-left-radius: 57%;
+					}
+
+					&.is-img.sent {
+						&::before {
+							background: var(--bg);
+							background-position: calc(100% - 2px) 100%;
+							background-size: calc(100vw - 40px - 70px);
+							right: -1px;
+						}
+
+						&::after {
+							right: -7px;
+						}
+					}
+				}
+
+				.chat-msgs--replier .last-visible & {
+					&::before {
+						left: -10px;
+					}
+
+					&::after {
+						left: -16px;
+						border-top-right-radius: 57%;
+					}
+				}
+
+				@media (min-width: $tablet) {
+					.last-visible & {
+						&::before {
+							height: 20px;
+						}
+
+						&::after {
+							width: 25px;
+							height: 20px;
+							transform: translateY(-7px);
+						}
+					}
+
+					.chat-msgs--sender .last-visible & {
+						&::before {
+							right: -9px;
+						}
+
+						&::after {
+							right: -20px;
+						}
+
+						&.is-img.sent {
+							&::before {
+								background-size: calc((100vw - 40px - 80px) * .6);
+								right: -5px;
+							}
+	
+							&::after {
+								right: -16px;
+							}
+						}
+					}
+
+					.chat-msgs--replier .last-visible & {
+						&::before {
+							left: -9px;
+						}
+
+						&::after {
+							left: -20px;
+						}
+					}
+				}
+
+				@media (min-width: 785px) {
+					&.is-img.sent::before {
+						background-size: calc((745px - 80px) * .6);
 					}
 				}
 			}
 
+			/***************
+			* MESSAGE NOTE *
+			***************/
+			&-note {
+				font-size: 1.6rem;
+				line-height: 1.2;
+				margin: 5px 0 0 20px;
+
+				@media (min-width: $tablet) {
+					align-self: flex-start;
+					width: 40%;
+					margin: 0;
+					padding-top: 14px;
+				}
+			}
+
+			/*****************
+			* MESSAGE STATES *
+			*****************/
 			&.type {
-				.typing {
+				.animated-ellipsis {
 					opacity: 1;
 				}
 
@@ -213,10 +407,14 @@
 				}
 			}
 
-			&.appear {
+			&.send {
 				.sent,
 				.chat-msgs__msg-note {
 					opacity: 1;
+				}
+
+				.chat-msgs__msg-note {
+					transition-delay: 300ms;
 				}
 
 				.sent {
@@ -224,81 +422,10 @@
 				}
 			}
 
-			&.last-visible::before {
-				opacity: 1;
-			}
-		}
-
-		&--sender {
-			.chat-msgs__msg {
-				flex-direction: row-reverse;
-
-				&:last-child .chat-msgs__msg-text.sent {
-					&::before {
-						left: auto;
-						right: -2px;
-					}
-					
-					&::after {
-						left: auto;
-						right: -7px;
-					}
+			@media (min-width: $tablet) {
+				&.send .chat-msgs__msg-note {
+					transition-delay: 0s;
 				}
-			}
-		}
-
-		&.buffering + .chat-msgs {
-			opacity: 0;
-		}
-	}
-
-	@media (min-width: $tablet) {
-		&-header {
-			&__time,
-			&__battery {
-				bottom: 15px;
-			}
-
-			&__time {
-				font-size: 1.6rem;
-			}
-
-			&__battery svg {
-				width: 27px;
-				height: 13px;
-			}
-		}
-
-		&-msgs__msg {
-			flex-direction: row;
-			justify-content: space-between;
-
-			&-text {
-				font-size: 3.2rem;
-				max-width: 60%;
-
-				&.typing::after {
-					bottom: 21.5px;
-				}
-			}
-
-			&-note {
-				width: 30%;
-				margin: 0;
-			}
-		}
-
-		&:last-child {
-			.chat-msgs__msg-text.sent.is-img::before {
-				background-size: calc((100vw - 40px - 80px) * .6);
-			}
-		}
-	}
-
-	@media (min-width: 785px) {
-		&-msgs__msg:last-child {
-			.chat-msgs__msg-text.sent.is-img::before {
-				background-size: calc((745px - 80px) * .6);
 			}
 		}
 	}
@@ -306,32 +433,32 @@
 
 @keyframes typing {
 	0% {
-		left: 20px;
+		left: 0;
 		opacity: 1;
 	}
 	22% {
-		left: 20px;
+		left: 0;
 		opacity: 1;
 	}
 	32.9% {
-		left: 20px;
+		left: 0;
 		opacity: 0;
 	}
 	33% {
-		left: 40px;
+		left: 20px;
 		opacity: 0;
 	}
 	44% {
-		left: 40px;
+		left: 20px;
 		opacity: 1;
 	}
 	65.9% {
-		left: 40px;
+		left: 20px;
 	}
 	66% {
-		left: 60px;
+		left: 40px;
 	}
 	100% {
-		left: 60px;
+		left: 40px;
 	}
 }
