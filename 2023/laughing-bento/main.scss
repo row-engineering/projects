@@ -196,10 +196,6 @@
 				background-color: var(--bright);
 				border-radius: 45px;
 
-				.msg-img {
-					overflow: hidden;
-				}
-
 				figure {
 					margin: -5px -20px;
 					// for alt text
@@ -305,8 +301,8 @@
 						&::before {
 							background: var(--bg);
 							background-position: calc(100% - 2px) 100%;
-							background-size: calc(100vw - 40px - 70px);
-							right: -1px;
+							background-size: calc(100vw - 40px - 72px);
+							right: -2px;
 						}
 
 						&::after {
@@ -350,8 +346,8 @@
 
 						&.is-img.sent {
 							&::before {
-								background-size: calc((100vw - 40px - 80px) * .6);
-								right: -5px;
+								background-size: calc((100vw - 40px - 93px) * .6);
+								right: -4px;
 							}
 	
 							&::after {
@@ -372,8 +368,10 @@
 				}
 
 				@media (min-width: 785px) {
-					&.is-img.sent::before {
-						background-size: calc((745px - 80px) * .6);
+					.chat-msgs--sender .last-visible & {
+						&.is-img.sent::before {
+							background-size: calc((745px - 93px) * .6);
+						}
 					}
 				}
 			}
