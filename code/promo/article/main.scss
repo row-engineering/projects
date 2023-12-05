@@ -37,7 +37,7 @@ body.show-promo {
 			.masthead,
 			.progress-bar {
 				position: sticky;
-				max-width: 1440px;
+				max-width: $maxwidth;
 			}
 		}	
 
@@ -56,5 +56,13 @@ body.show-promo {
 				margin-top: calc(var(--masthead-height) - 58px);
 			}
 		}	
+	}
+
+	@media (min-width: $maxwidth) {
+		.promo {
+			max-width: $maxwidth;
+			left: 0;
+			margin-left: calc((100vw - $maxwidth) / 2);
+		}
 	}
 }
