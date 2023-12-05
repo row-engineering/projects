@@ -67,9 +67,9 @@
     },
 
     insertEmoji(emoji) {
-      const emojiContainer = document.createElement('div')
-      emojiContainer.className = `emoji animate ${emoji}`
-      emojiContainer.innerHTML = `	
+      this.emojiContainer = document.createElement('div')
+      this.emojiContainer.className = `emoji animate ${emoji}`
+      this.emojiContainer.innerHTML = `	
       <span class="emoji__swell"></span>
       <span class="emoji__swell"></span>
       <span class="emoji__swell"></span>
@@ -102,7 +102,16 @@
       <span class="emoji__swell"></span>
  `
       let article = document.querySelector('article')
-      article.insertAdjacentElement('beforeend', emojiContainer)
+      article.insertAdjacentElement('beforeend', this.emojiContainer)
+      let that = this
+
+      document.querySelector('body').addEventListener('click', function(){
+        article.classList.add('clicked')
+
+        const clonedElement = that.emojiContainer.cloneNode(true);
+        that.emojiContainer.parentNode.replaceChild(clonedElement, that.emojiContainer); 
+        that.emojiContainer = clonedElement
+      })
     }
   }
   NewsletterQuiz.init()
