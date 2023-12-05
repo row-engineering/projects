@@ -105,12 +105,13 @@
       article.insertAdjacentElement('beforeend', this.emojiContainer)
       let that = this
 
-      document.querySelector('body').addEventListener('click', function(){
-        article.classList.add('clicked')
-
-        const clonedElement = that.emojiContainer.cloneNode(true);
-        that.emojiContainer.parentNode.replaceChild(clonedElement, that.emojiContainer); 
-        that.emojiContainer = clonedElement
+      document.querySelector('main').addEventListener('click', function(e){
+        if (!e.target.matches('a') && !e.target.matches('p') && !e.target.matches('span') && !e.target.matches('img') && !e.target.classList.contains('newsletter_quiz_article') && !e.target.classList.contains('page-heading__title') && !e.target.classList.contains('quiz__headline') && !e.target.classList.contains('quiz__rubric') && !e.target.classList.contains('.quiz__dek') && !e.target.classList.contains('quiz__author') && !e.target.classList.contains('figcaption')) {
+          article.classList.add('clicked')
+          const clonedElement = that.emojiContainer.cloneNode(true);
+          that.emojiContainer.parentNode.replaceChild(clonedElement, that.emojiContainer); 
+          that.emojiContainer = clonedElement  
+        }
       })
     }
   }
