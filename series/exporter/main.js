@@ -44,12 +44,20 @@
       </div>`
 
       container.insertAdjacentHTML('beforeend', markup)
-			container.style.display = 'block'
+      container.style.display = 'block'
       this.initNewsletterForm()
+
+      let that = this
+      // if most popular is inserted after 
+      window.addEventListener('insertedMostPopular', () => {
+        container.insertAdjacentHTML('beforeend', markup)
+        container.style.display = 'block'
+        that.initNewsletterForm()  
+      })
     },
 
     initNewsletterForm() {
-      const form = document.querySelector('.inline-newsletter__form .newsletter-form')
+      const form = document.querySelector('.inline-newsletter--exporter-series .inline-newsletter__form .newsletter-form')
       new NewsletterSignup(form)
     }
   }
