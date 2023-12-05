@@ -23,7 +23,7 @@
     },
 
     insertNewsletterPromo() {
-			let container = document.querySelector('.placement[data-position="1"]')
+			this.container = document.querySelector('.placement[data-position="1"]')
       let markup = `
       <div class="inline-newsletter inline-newsletter--exporter inline-newsletter--exporter-series">
         <p>Sign up to our weekly newsletter featuring the latest on U.S. tech giants and their impact outside the West.</p>
@@ -43,16 +43,18 @@
           </div>
       </div>`
 
-      container.insertAdjacentHTML('beforeend', markup)
-      container.style.display = 'block'
+      this.container.insertAdjacentHTML('beforeend', markup)
+      this.container.style.display = 'block'
       this.initNewsletterForm()
 
       let that = this
       // if most popular is inserted after 
       window.addEventListener('insertedMostPopular', () => {
-        container.insertAdjacentHTML('beforeend', markup)
-        container.style.display = 'block'
-        that.initNewsletterForm()  
+        that.container.insertAdjacentHTML('beforeend', markup)
+        that.container.style.display = 'block'
+        that.initNewsletterForm() 
+        document.querySelector('#most-popular').remove()
+        that.container.classList.remove('clear-max-width')
       })
     },
 
