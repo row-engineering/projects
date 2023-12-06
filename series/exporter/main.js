@@ -15,11 +15,25 @@
 
     modifyCallout() {
       let callout = document.querySelector('.series-callout')
-      callout.classList.add('exporter-callout')
-
-      let calloutText = callout.querySelector('h3').childNodes[2]
+      let calloutText = callout.querySelector('h3')
       let calloutLink = callout.querySelector('a').getAttribute('href')
-      callout.innerHTML = '<p>' + calloutText.textContent + `<a href="${calloutLink}">SIGN UP HERE</a>` + `<span><a href="${calloutLink}">></a></span>` + '</p>'
+      callout.classList.add('exporter-callout')
+      calloutText.querySelector('span').remove()
+      let textContainer = document.createElement('p')
+      textContainer.innerHTML = calloutText.innerHTML
+      
+      let calloutLinkHTML = document.createElement('a')
+      calloutLinkHTML.setAttribute('href', calloutLink)
+      calloutLinkHTML.innerText = 'SIGN UP HERE'
+      textContainer.appendChild(calloutLinkHTML)
+      let calloutArrow = document.createElement('span')
+      let calloutArrowLink = document.createElement('a')
+      calloutArrowLink.setAttribute('href', calloutLink)
+      calloutArrowLink.innerText = '>'
+      calloutArrow.append(calloutArrowLink)
+      textContainer.appendChild(calloutArrow)
+
+      callout.innerHTML = textContainer.outerHTML;
     },
 
     insertNewsletterPromo() {
@@ -28,7 +42,7 @@
       <div class="inline-newsletter inline-newsletter--exporter inline-newsletter--exporter-series">
         <p>Sign up to our weekly newsletter featuring the latest on U.S. tech giants and their impact outside the West.</p>
           <div class="inline-newsletter__form">
-            <form data-newsletter-id="exporter" class="newsletter-form form form--short form--bright" action="https://gmail.us20.list-manage.com/subscribe/post?u=c76200c89df50977d8e39d720&amp;id=b91e039431" method="post" data-location="Article Sticky Bar">
+            <form data-newsletter-id="exporter" class="newsletter-form form form--short form--bright" action="https://gmail.us20.list-manage.com/subscribe/post?u=c76200c89df50977d8e39d720&amp;id=b91e039431" method="post" data-location="Contributor Callout">
               <div class="newsletter-form__field form__field form__field--email">
                 <label for="email-sticky">Email</label>
                 <input id="email-sticky" name="email-sticky" type="email" autocomplete="email" required="" onblur="if(this.value==''){this.style.background='transparent';}" onfocus="this.style.background='white'">

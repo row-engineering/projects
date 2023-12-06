@@ -13,7 +13,7 @@
 
   p {
     font-family: $moderat;
-    font-size: 1.9rem;
+    font-size: 1.7rem;
     line-height: 1.4;
     color: var(--black, black);
   }
@@ -21,6 +21,13 @@
   .inline-newsletter__form .form__submit .form__submit__btn {
     color: var(--white, white);
     background: var(--bright);
+    border: $default-border;
+
+    &:hover {
+      background: transparent;
+      color: var(--black,  black);
+      border: $default-border;
+    }
   }
 
   .newsletter-form {
@@ -53,10 +60,21 @@
       background: none;
     }
   }
+
+  @media (min-width: $tablet) {
+    p {    
+      font-size: 1.8rem;
+      line-height: 1.4;
+    }
+  }
 }
 
 .inline-newsletter:not(.inline-newsletter--exporter-series) {
   display: none;
+}
+
+.placement[data-position="first"] {
+  margin-bottom: 30px;
 }
 
 //EXPORTER CALLOUT 
@@ -71,13 +89,13 @@
 
   p {
     font-family: $moderat;
-    line-height: 1.3;
-    font-size: 2rem;
+    line-height: 1.2;
+    font-size: 1.8rem;
   }
 
   a {
     font-family: $monospace;
-    font-size: 1.7rem;
+    font-size: 1.6rem;
     letter-spacing: 0.08rem;
     color: var(--bright);
     border-bottom: $default-border;
@@ -91,6 +109,17 @@
 
   @media (min-width: $fullwell) {
     max-width: 600px;
+  }
+
+  @media (min-width: $tablet) {
+    p {
+      line-height: 1.3;
+      font-size: 2rem;  
+    }
+
+    a {
+      font-size: 1.8rem;
+    }  
   }
 
   @media (min-width: $desktop) {
