@@ -138,11 +138,6 @@ body.blackouts.dark-mode {
       }
 
       @media (min-width: $maxwidth) {
-        #featured-video-player,
-        .image__container {
-          width: $maxwidth;
-        }
-
         &.active {
           #featured-video-player,
           .image__container {
@@ -688,7 +683,7 @@ body.blackouts.dark-mode {
 
 /* GLOSSARY */
 .blackouts__section > .glossary {
-  max-width: 1440px;
+  max-width: $maxwidth;
 
   .glossary__wrapper {
     .card_container {
