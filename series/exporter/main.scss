@@ -8,12 +8,12 @@
   border: $default-border;
   border-radius: 10px;
   box-shadow: 10px 10px 0 0 var(--bright);
-  padding: 38px 26px;
+  padding: 28px 18px;
   background: var(--accent);
 
   p {
     font-family: $moderat;
-    font-size: 1.7rem;
+    font-size: 1.8rem;
     line-height: 1.4;
     color: var(--black, black);
   }
@@ -25,7 +25,7 @@
 
     &:hover {
       background: transparent;
-      color: var(--black,  black);
+      color: var(--bright);
       border: $default-border;
     }
   }
@@ -33,6 +33,7 @@
   .newsletter-form {
     .form__field {
       display: inline-block;
+      margin-right: 10px;
 
       input,
       label {
@@ -47,11 +48,12 @@
 
     .form__submit {
       display: inline-block;
-      margin-left: 10px;
       margin-top: 0;
 
       .form__submit__btn {
         height: 44px;
+        margin-top: 5px;    
+        padding: 0 20px;
       }
     }
 
@@ -62,6 +64,8 @@
   }
 
   @media (min-width: $tablet) {
+    padding: 38px 26px;
+
     p {    
       font-size: 1.8rem;
       line-height: 1.4;
@@ -73,8 +77,8 @@
   display: none;
 }
 
-.placement[data-position="first"] {
-  margin-bottom: 30px;
+.placement[data-position="1"] {
+  margin-bottom: 34px;
 }
 
 //EXPORTER CALLOUT 
@@ -89,8 +93,8 @@
 
   p {
     font-family: $moderat;
-    line-height: 1.2;
     font-size: 1.8rem;
+    line-height: 1.4;
   }
 
   a {
@@ -109,17 +113,6 @@
 
   @media (min-width: $fullwell) {
     max-width: 600px;
-  }
-
-  @media (min-width: $tablet) {
-    p {
-      line-height: 1.3;
-      font-size: 2rem;  
-    }
-
-    a {
-      font-size: 1.8rem;
-    }  
   }
 
   @media (min-width: $desktop) {
