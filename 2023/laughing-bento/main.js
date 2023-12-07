@@ -104,7 +104,6 @@ import chatData from './data'
 				`
 			})
 
-			const paletteClass = content.config.paletteClass ? content.config.paletteClass : `palette-${idx + 1}0`
 			const time = content.config.time ? content.config.time : '11:11'
 			const title = content.config.title ? content.config.title : ''
 
@@ -118,7 +117,7 @@ import chatData from './data'
 					${convoHTML}
 				</div>
 			`
-			container.className = `chat ${paletteClass}`
+			container.className = 'chat'
 
 			const imgContainer = container.querySelector('.image__container')
 			if (imgContainer) {

@@ -10,7 +10,6 @@
 	--pastel-60: #{$pastel-60};
 	--pastel-70: #{$pastel-70};
 
-	background: linear-gradient(180deg, transparent, var(--body) 10%, var(--body) 90%, transparent);
 	padding: 100px 0;
 	width: 100vw;
 	max-width: $maxwidth;
