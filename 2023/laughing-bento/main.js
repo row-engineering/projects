@@ -15,21 +15,21 @@ import chatData from './data'
     },
 
 		insertChats() {
-			const chatImgs = document.querySelectorAll('.chat')
-			chatImgs.forEach((c, i) => {
-				let idx = i + 1
-				const idxClass = c.className.match(/chat\-\-([\d]+)/)
-				if (idxClass) {
-					idx = parseInt(idxClass[1]) - 1
-				}
+			const insertPt = document.querySelector('hr, .chapter_break')
+			
+			let nextSib = insertPt.nextElementSibling
+			while (nextSib && (!nextSib.classList.contains('chapter_break') && nextSib.tagName.toUpperCase() !== 'HR')) {
+				nextSib.parentElement.removeChild(nextSib)
+				nextSib = insertPt.nextElementSibling
+			}
 
-				if (chatData[idx]) {
-					this.insertChat(c, chatData[idx])
-				}
-			})
+			this.insertChat(insertPt, chatData[0])
+
+			insertPt.parentElement.removeChild(insertPt)
+			nextSib.parentElement.removeChild(nextSib)
 		},
 
-		insertChat(container, content) {
+		insertChat(insertPt, content) {
 			let convoHTML = ''
 			content.convo.forEach((user, idx) => {
 				const isReplier = user.emoji
@@ -108,22 +108,21 @@ import chatData from './data'
 			const title = content.config.title ? content.config.title : ''
 
 			const chatHTML = `
-				<div class="chat-header">
-					<span class="chat-header__time">${time}</span>
-					<h2 class="chat-header__title">${title}</h2>
-					<span class="chat-header__battery">${batterySVG}</span>
-				</div>
-				<div class="chat-convo">
-					${convoHTML}
+				<div class="chat">
+					<div class="chat-wrapper">
+						<div class="chat-header">
+							<span class="chat-header__time">${time}</span>
+							<h2 class="chat-header__title">${title}</h2>
+							<span class="chat-header__battery">${batterySVG}</span>
+						</div>
+						<div class="chat-convo">
+							${convoHTML}
+						</div>
+					</div>
 				</div>
 			`
-			container.className = 'chat'
-
-			const imgContainer = container.querySelector('.image__container')
-			if (imgContainer) {
-				imgContainer.classList.add('chat-wrapper')
-				imgContainer.innerHTML = chatHTML
-			}
+			
+			insertPt.insertAdjacentHTML('afterend', chatHTML)
 		},
 
     addObserver() {
