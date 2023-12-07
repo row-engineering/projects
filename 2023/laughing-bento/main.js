@@ -31,7 +31,7 @@ import chatData from './data'
 
 		insertChat(insertPt, content) {
 			let convoHTML = ''
-			content.convo.forEach((user, idx) => {
+			content.forEach((user, idx) => {
 				const isReplier = user.emoji
 				const bgPalette = `${(idx % 7) + 1}0`
 				const emoji = user.emoji ? user.emoji : '🌏'
@@ -105,15 +105,15 @@ import chatData from './data'
 				`
 			})
 
-			const time = content.config.time ? content.config.time : '11:11'
-			const title = content.config.title ? content.config.title : ''
-
 			const chatHTML = `
 				<div class="chat">
 					<div class="chat-wrapper">
 						<div class="chat-header">
-							<span class="chat-header__time">${time}</span>
-							<h2 class="chat-header__title">${title}</h2>
+							<span class="chat-header__time">23:33</span>
+							<figure class="chat-header__thread">
+								<img src="/wp-content/projects/2023/laughing-bento/assets/header-bubbles.png">
+								<figcaption>Rest of World</figcaption>
+							</figure>
 							<span class="chat-header__battery">${batterySVG}</span>
 						</div>
 						<div class="chat-convo">

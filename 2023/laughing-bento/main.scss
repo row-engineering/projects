@@ -41,9 +41,19 @@
 			left: 0;
 		}
 
-		&__title {
-			color: var(--bright);
-			text-align: center;
+		&__thread {
+			width: 30%;
+			min-width: 175px;
+			margin: 0 auto 10px;
+
+			figcaption {
+				font-family: $moderat;
+				color: var(--ash, $ash);
+				font-size: 1.2rem;
+				line-height: 1;
+				text-align: center;
+				margin-top: 8px;
+			}
 		}
 
 		&__battery {
@@ -63,6 +73,14 @@
 
 			&__time {
 				font-size: 1.4rem;
+			}
+
+			&__thread {
+				margin-bottom: 15px;
+				
+				figcaption {
+					font-size: 1.4rem;
+				}
 			}
 
 			&__battery svg {
@@ -421,6 +439,10 @@
 
 				.chat-msgs__msg-note {
 					transition-delay: 300ms;
+				}
+
+				.animated-ellipsis {
+					transition-duration: 0ms;
 				}
 
 				.sent {
