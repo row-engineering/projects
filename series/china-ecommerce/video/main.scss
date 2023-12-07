@@ -10,7 +10,7 @@
 
   &.article--medium:not(.mast-ahoy) .masthead {
     --mast-color: white;
-		position: absolute;
+    position: absolute;
     background: $transparent;
   }
 }
@@ -22,18 +22,27 @@ body:not(.china-ecommerce) .post-subheader {
   display: none;
 }
 
-.article--full .post-header__text::before, .article--full .post-image-credit::before, .article--full .post-subheader::before {
+.article--full .post-header__text::before,
+.article--full .post-image-credit::before,
+.article--full .post-subheader::before {
   background: transparent;
 }
 
 .ecommerce-video {
+  &.post--active {
+    overflow-x: visible;
+  }
+
   .post-header {
     color: white;
     position: relative;
     min-height: calc(var(--vh, 1vh) * 100);
     overflow: hidden;
+    max-width: $media-max-width;
+    width: 100vw;    
 
-    &__text {
+    .post-header__text {
+      max-width: $media-max-width;
       z-index: 10;
     }
 
@@ -130,7 +139,7 @@ body:not(.china-ecommerce) .post-subheader {
       &__title {
         text-align: center;
         font-size: 4.5rem;
-				padding: 0 10px;
+        padding: 0 10px;
       }
 
       &__dek {
@@ -165,12 +174,12 @@ body:not(.china-ecommerce) .post-subheader {
           cursor: pointer;
         }
 
-				span {
-					display: block;
-					font-size: 1.8rem;
-					font-weight: bold;
-					margin-top: 20px;
-				}
+        span {
+          display: block;
+          font-size: 1.8rem;
+          font-weight: bold;
+          margin-top: 20px;
+        }
 
         &:hover {
           opacity: .5;
@@ -206,6 +215,7 @@ body:not(.china-ecommerce) .post-subheader {
   }
 
   .post-footer {
+
     .post-footer__donate,
     .post-footer__authors {
       display: none;
@@ -213,6 +223,13 @@ body:not(.china-ecommerce) .post-subheader {
 
     .post-footer__contributors {
       border-top: 1px solid var(--black, black);
+    }
+  }
+
+  @media (min-width: $fullwell) {
+    .post-header__text {
+      max-width: $content-width;
+      margin-left: calc(50vw - $half-content-width);
     }
   }
 
@@ -234,11 +251,11 @@ body:not(.china-ecommerce) .post-subheader {
       .post-header__text {
         padding-bottom: 0;
 
-				&__title {
-					font-size: 6rem;
-					/* stylelint-disable-next-line declaration-no-important */
-					max-width: 700px !important;
-				}
+        &__title {
+          font-size: 6rem;
+          /* stylelint-disable-next-line declaration-no-important */
+          max-width: 700px !important;
+        }
       }
     }
   }
@@ -305,8 +322,22 @@ body:not(.china-ecommerce) .post-subheader {
   }
 
   @media (min-width: $maxwidth) {
+    .post-header {
+      margin-left: calc((100vw - 1320px)/-2);
+    }
+
     .post-image-credit {
       padding-right: 0;
+    }
+  }
+
+  @media (min-width: $media-max-width) {
+    .post-header {
+      margin-left: -290px;
+
+      .post-header__text {
+        margin-left: 290px;
+      }
     }
   }
 }

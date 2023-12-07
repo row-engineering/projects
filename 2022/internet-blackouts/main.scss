@@ -1,10 +1,6 @@
 @import '../../symlinked-styles/production/variables';
 @import '../../symlinked-styles/production/helpers';
 
-html {
-  overflow-x: hidden;
-}
-
 .blackouts,
 body.blackouts.dark-mode {
   // always dark mode
@@ -525,8 +521,9 @@ body.blackouts.dark-mode {
   &__aside {
     position: relative;
     width: calc(100vw - 40px);
-    max-width: $mw-minus;
-    z-index: 16;
+    max-width: $maxwidth;
+    z-index: 14;
+    overflow-x: hidden;
     background: $basalt;
     border-top: 1px solid var(--dmb);
     border-bottom: 5px solid var(--dmb);
@@ -634,6 +631,10 @@ body.blackouts.dark-mode {
       padding: 0 calc((100vw - 100%) / 2);
     }
 
+    @media (min-width: $maxwidth) and (max-width: $mw-plus) {
+      margin-left: calc((100vw - 1320px)/-2);
+    }
+
     @media (min-width: $mw-minus) and (max-width: $mw-plus) {
       max-width: $maxwidth;
     }
@@ -648,6 +649,9 @@ body.blackouts.dark-mode {
       }
     }
 
+    @media (min-width: $mw-plus) {
+      margin-left: -20px;
+    }
     @media (max-width: $mw-minus) {
       .aside__wrapper {
         padding: 0 calc((100vw - 100% - 40px) / 2);
@@ -699,6 +703,10 @@ body.blackouts.dark-mode {
         }
       }
     }
+  }
+
+  @media (min-width: $maxwidth) {
+     margin-left: -20px;
   }
 }
 
