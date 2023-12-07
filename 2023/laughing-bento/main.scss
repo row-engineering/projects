@@ -78,14 +78,6 @@
 	&-msgs {
 		position: relative;
 
-		// hide next user until current one has sent all messages
-		&.buffering + {
-			.chat-msgs,
-			.chat-msgs__username {
-				opacity: 0;
-			}
-		}
-
 		&__username {
 			display: block;
 			color: var(--ash);
@@ -105,7 +97,7 @@
 			&__username {
 				margin-left: 113px;
 			}
-			
+
 			&__content {
 				margin: 0 0 30px 93px;
 			}
@@ -348,7 +340,7 @@
 								background-size: calc((100vw - 40px - 93px) * .6);
 								right: -4px;
 							}
-	
+
 							&::after {
 								right: -16px;
 							}
@@ -390,10 +382,27 @@
 					padding-top: 14px;
 				}
 			}
+		}
 
-			/*****************
-			* MESSAGE STATES *
-			*****************/
+		/*****************
+		* MESSAGE STATES *
+		*****************/
+		// hide msgs by default
+		opacity: 0;
+
+		// show them when they're in process or complete
+		&.buffering,
+		&.all-told {
+			opacity: 1;
+		}
+
+		// except when they follow messages that haven't fully sent yet
+		&.buffering + & {
+			opacity: 0;
+		}
+
+
+		&__msg {
 			&.type {
 				.animated-ellipsis {
 					opacity: 1;

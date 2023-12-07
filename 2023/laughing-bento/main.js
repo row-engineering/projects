@@ -35,6 +35,7 @@ import chatData from './data'
 				const isReplier = user.emoji
 				const bgPalette = `${(idx % 7) + 1}0`
 				const emoji = user.emoji ? user.emoji : '🌏'
+				const totalMsgs = user.messages.length
 
 				let usernameHTML = ''
 				if (isReplier && user.origin) {
@@ -95,7 +96,7 @@ import chatData from './data'
 				const msgClass = isReplier ? 'chat-msgs--replier' : 'chat-msgs--sender'
 
 				convoHTML += `
-					<div class="chat-msgs ${msgClass}" style="--avatar: '${emoji}'; --pastel: var(--pastel-${bgPalette});">
+					<div class="chat-msgs ${msgClass}" data-total="${totalMsgs}" style="--avatar: '${emoji}'; --pastel: var(--pastel-${bgPalette});">
 						${usernameHTML}
 						<div class="chat-msgs__content">
 							${messagesHTML}
@@ -179,13 +180,17 @@ import chatData from './data'
 			// entering from below
 			if (rect.top > 0 && rect.top <= triggerPt && !msg.classList.contains('send')) {
 				msg.classList.remove('type')
-				if (!msgGroup.querySelector('.type')) {
-					msgGroup.classList.remove('buffering')
-				}
 				msg.classList.add('send')
+				if (msgGroup.querySelectorAll('.send').length === parseInt(msgGroup.dataset.total)) {
+					msgGroup.classList.add('all-told')
+					msgGroup.classList.remove('buffering')
+				} else {
+					msgGroup.classList.add('buffering')
+				}
 			}
 			// exiting from above
 			else if (rect.bottom >= triggerPt && msg.classList.contains('send')) {
+				msgGroup.classList.remove('all-told')
 				msgGroup.classList.add('buffering')
 				msg.classList.add('type')
 				msg.classList.remove('send')
