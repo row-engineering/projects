@@ -156,6 +156,14 @@ html {
 				@include fixed-background-video('#featured-video-player');
 				position: absolute;
 				top: 0;
+
+				@media (min-width: $media-max-width) {
+					&:not(.active) {
+						#featured-video-player {
+							margin-left: 0;
+						}	
+					}
+				}
 			}
 
 			&::after {
