@@ -244,4 +244,10 @@
 			}
 		}
 	}
+
+	@media (min-width: $maxwidth) {
+		.footer {
+			margin-left: calc((100vw - 1320px) / -2);
+		}
+	}
 }

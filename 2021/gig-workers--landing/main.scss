@@ -609,6 +609,14 @@ html {
 					bottom: auto;
 				}
 			}
+
+			@media (min-width: $media-max-width) {
+				.gig-workers__data-background__video,
+				.image__container {
+					max-width: $maxwidth;
+					margin-left: 0;				
+				}
+			}
 		}
 
 		p {

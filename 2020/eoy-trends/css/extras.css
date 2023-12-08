@@ -10,10 +10,6 @@ main {
 	display: inline-block;
 }
 
-.footer {
-	width: 100%;
-}
-
 .recirc,
 .accordionwrapper {
 	margin: 0 auto;
