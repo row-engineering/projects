@@ -54,7 +54,7 @@
         inFullView: null
       }
 
-      if (r.isMobile()) {
+      if (r.isMobile() || window.innerHeight > window.innerWidth) {
         let portraitVideo = header.querySelector('figure.post-header__image').getAttribute('data-video-portrait')
         let fallbackVideo = header.querySelector('#featured-video-player iframe')
         if (fallbackVideo && portraitVideo) {

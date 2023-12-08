@@ -132,19 +132,6 @@ body.blackouts.dark-mode {
           min-width: 177.77vh;
         }
       }
-
-      @media (min-width: $maxwidth) {
-        &.active {
-          #featured-video-player,
-          .image__container {
-            left: calc(50vw - #{calc($maxwidth / 2)});
-          }
-
-          .image__container {
-            width: $maxwidth;
-          }
-        }
-      }
     }
   }
 

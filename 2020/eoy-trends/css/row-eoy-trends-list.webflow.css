@@ -49,6 +49,8 @@ ol {
   -ms-flex-align: center;
   align-items: center;
   background-color: #ffe0e0;
+  max-width: 100vw;
+  margin: auto;
 }
 
 .pagename {
@@ -740,6 +742,10 @@ ol {
   grid-row-start: 2;
   -ms-grid-row-span: 1;
   grid-row-end: 3;
+}
+
+.footer {
+  position: relative;
 }
 
 @media screen and (max-width: 479px) {

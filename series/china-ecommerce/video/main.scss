@@ -29,7 +29,8 @@ body:not(.china-ecommerce) .post-subheader {
 }
 
 .ecommerce-video {
-  &.post--active {
+
+  &.post {
     overflow-x: visible;
   }
 
@@ -105,7 +106,7 @@ body:not(.china-ecommerce) .post-subheader {
       top: 0;
       bottom: 0;
       width: 100vw;
-      max-width: $maxwidth;
+      max-width: $media-max-width;
       justify-content: center;
       justify-items: center;
       align-content: center;
@@ -334,10 +335,6 @@ body:not(.china-ecommerce) .post-subheader {
   @media (min-width: $media-max-width) {
     .post-header {
       margin-left: -290px;
-
-      .post-header__text {
-        margin-left: 290px;
-      }
     }
   }
 }

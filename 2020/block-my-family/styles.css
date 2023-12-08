@@ -188,6 +188,12 @@ footer.footer,
 
 /* Mobile */
 
+@media (min-width: 1320px) {
+	.footer {
+		margin-left: calc((100vw - 1320px) / -2);
+	}
+}
+
 @media only screen and (max-width: 420px) {
 	.post-content {
 		margin-bottom: 30px;
