@@ -29,7 +29,7 @@
 									</div>
 								</div>
 								<div class="text">
-									<p>Gift someone (or yourself) our new <b>Rest of World Calendar</b> for 2024</p>
+									<p>Gift someone<br> (or yourself) our new <b>Rest of World Calendar</b> for 2024</p>
 								</div>
 							</div>
 							<div class="button"><a href="https://restofworld.myshopify.com/products/2024-rest-of-world-calendar">Buy Now</a></div>
