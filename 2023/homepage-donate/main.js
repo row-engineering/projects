@@ -6,7 +6,7 @@
 				const stubLink = mainCC.querySelector('a[href*="/support-global-journalism"]')
 				if (stubLink) {
 					const stub = stubLink.parentElement
-					if (new Date().getHours() % 2 === 1) {
+					if (new Date().getHours() % 2 === 0) {
 						stub.classList.add('calendar-promo__wrapper')
 						stub.innerHTML = `
 						<div class="calendar-promo-container">
