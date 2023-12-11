@@ -79,17 +79,18 @@
 .calendar-promo {
 	display: flex;
 	flex-direction: row-reverse;
+	column-gap: 10px;
 
 	&__wrapper {
-		margin-top: 60px;
+		margin-top: 20px;
 		padding-bottom: 20px;
 		border-bottom: 1px solid var(--pumice, #CACACA);
 	}
 
 	&-container {
-		max-width: 500px;
+		max-width: 420px;
 		margin: auto;
-		padding: 10px 20px 20px 20px;
+		padding: 10px 20px 30px;
 		border-radius: 10px;
 		background-color: var(--bright);
 
@@ -130,7 +131,7 @@
 	#calendar {
 		position: relative;
 		overflow: visible;
-		zoom: 33%;
+		zoom: 28%;
 		width: 680px;
 		margin-left: auto;
 		margin-right: auto;
@@ -224,8 +225,18 @@
 	}
 
 	@media (min-width: $tablet) {
+		column-gap: 0;
+		
+		&-container {
+			padding-bottom: 20px;
+		}	
+
 		&__wrapper {
-			margin-top: 30px;
+			margin-top: 0;
+		}
+
+		#calendar {
+			zoom: 30%;
 		}
 	}
 
@@ -233,21 +244,15 @@
 		max-width: $half-content-width;
 		margin: auto;
 
-		&__wrapper {
-			margin-top: 40px;
-		}
-
-		#calendar {
-			zoom: 30%;
-		}
-
 		#page-flip {
 			left: -170px;
 		}
 
-		&-container .button {
-			max-width: $half-content-width;
-			margin: auto;
+		&-container {
+			.button {
+				max-width: $half-content-width;
+				margin: auto;
+			}
 		}
 	}
 }
