@@ -32,7 +32,7 @@
 									<p>Gift someone<br> (or yourself) our new <b>Rest of World Calendar</b> for 2024</p>
 								</div>
 							</div>
-							<div class="button"><a href="https://restofworld.myshopify.com/products/2024-rest-of-world-calendar">Buy Now</a></div>
+							<div class="button"><a href="https://restofworld.myshopify.com/discount/ROW20?redirect=%2Fproducts%2F2024-rest-of-world-calendar">Buy Now</a></div>
 						</div>`
 					} else {
 						stub.classList.add('donate-mod__container')
