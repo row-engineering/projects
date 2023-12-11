@@ -10,7 +10,7 @@
 	--pastel-60: #{$pastel-60};
 	--pastel-70: #{$pastel-70};
 
-	padding: 100px 0;
+	padding: 100px 0 20px;
 	width: 100vw;
 	max-width: $maxwidth;
 
@@ -78,7 +78,7 @@
 
 			&__thread {
 				margin-bottom: 15px;
-				
+
 				figcaption {
 					font-size: 1.4rem;
 				}
@@ -109,7 +109,7 @@
 
 		&__content {
 			position: relative;
-			margin: 0 0 20px 72px;
+			margin: 0 0 32px 72px;
 		}
 
 		@media (min-width: $tablet) {
@@ -233,7 +233,7 @@
 						display: inline-block;
 						width: 10px;
 						height: 10px;
-						margin: 0 10px 7px 0;
+						margin: 0 10px 4px 0;
 						border-radius: 50%;
 
 						&:last-child {
@@ -249,7 +249,7 @@
 							display: block;
 							position: absolute;
 							left: 0;
-							bottom: 19.5px;
+							bottom: 16.5px;
 							width: 10px;
 							height: 10px;
 							background: var(--pumice, $pumice);
@@ -260,6 +260,10 @@
 					}
 
 					@media (min-width: $tablet) {
+						span {
+							margin-bottom: 7px;
+						}
+
 						.animated-ellipsis__wrapper::after {
 							bottom: 26px;
 						}
@@ -390,13 +394,14 @@
 			* MESSAGE NOTE *
 			***************/
 			&-note {
-				font-size: 1.6rem;
-				line-height: 1.2;
-				margin: 5px 0 0 20px;
+				font-size: 2rem;
+				line-height: 1.4;
+				margin: 10px 0 0 20px;
 
 				@media (min-width: $tablet) {
+					font-size: 1.8rem;
 					align-self: flex-start;
-					width: 40%;
+					width: 50%;
 					margin: 0;
 					padding-top: 14px;
 				}
@@ -422,13 +427,19 @@
 
 
 		&__msg {
+			opacity: 1;
+			// when the msg auto-shows as the previous one sends, delay long enough for the prev transition to complete
+			transition: opacity 0s ease 500ms;
+
+			// hide next messages until this one has sent
+			&:not(.send) ~ .chat-msgs__msg {
+				opacity: 0;
+				transition-delay: 0ms;
+			}
+
 			&.type {
 				.animated-ellipsis {
 					opacity: 1;
-				}
-
-				+ .chat-msgs__msg {
-					opacity: 0;
 				}
 			}
 
@@ -438,16 +449,16 @@
 					opacity: 1;
 				}
 
+				.sent {
+					transform: translateY(0px);
+				}
+
 				.chat-msgs__msg-note {
 					transition-delay: 300ms;
 				}
 
 				.animated-ellipsis {
 					transition-duration: 0ms;
-				}
-
-				.sent {
-					transform: translateY(0px);
 				}
 			}
 
