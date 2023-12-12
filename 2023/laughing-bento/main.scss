@@ -1,6 +1,48 @@
 @import '../../symlinked-styles/production/variables';
 @import '../../symlinked-styles/production/helpers';
 
+/*****************
+* ARTICLE HEADER *
+*****************/
+.article--full .post.center {
+	.post-header__text::before, 
+	.post-image-credit::before, 
+	.post-subheader::before {
+		content: none;
+	}
+
+	.post-header__text {
+		text-align: center;
+		width: 80vw;
+		max-width: calc($media-max-width * .8);
+    margin: 0 min(10vw, calc($media-max-width * .1));
+		padding: 0;
+    bottom: min(13vh, 117px); // 117px = 13% of 900px max header height
+
+		&__section {
+			text-align: center;
+
+			a,
+			span {
+				background: white;
+    		color: var(--dmb);
+			}
+		}
+
+		&__title {
+			/* stylelint-disable-next-line declaration-no-important */
+			max-width: none !important;
+		}
+
+		&__dek {
+			margin-top: 20px;
+		}
+	}
+}
+
+/********
+* CHATS *
+********/
 .chat {
 	--pastel-10: #{$pastel-10};
 	--pastel-20: #{$pastel-20};
