@@ -11,11 +11,13 @@
 			currentEST = new Date(currentEST)
 			let day = currentEST.getDate()
 			let month = currentEST.getMonth()
-			if (day === 28 && month === 10) { // months start at 0 for Jan
-				if (!(this.hpPromo.hide_until && Date.now() <= this.hpPromo.hide_until)) {
-					this.insertPromo()
-				}
+			//if (day === 28 && month === 10) { // months start at 0 for Jan
+			//	if (!(this.hpPromo.hide_until && Date.now() <= this.hpPromo.hide_until)) {
+			if (_row.env != 'prod') {
+				this.insertPromo()
 			}
+			//	}
+			//}
 		},
 
 		insertPromo() {
@@ -26,7 +28,7 @@
 					<use xlink:href="#X"></use>
 				</svg>
 			</div>
-				<iframe src="/wp-content/projects/code/promo/homepage.html" height="175" title="Giving Tuesday"></iframe>
+				<iframe src="/wp-content/projects/code/promo/end-of-year-homepage.html" height="175" title="End of Year Promo"></iframe>
 		</div>
 	`
 			header.insertAdjacentHTML('afterbegin', hpPromoHTML)
