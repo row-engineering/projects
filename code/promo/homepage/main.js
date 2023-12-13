@@ -13,7 +13,7 @@
 			let month = currentEST.getMonth()
 			//if (day === 28 && month === 10) { // months start at 0 for Jan
 			//	if (!(this.hpPromo.hide_until && Date.now() <= this.hpPromo.hide_until)) {
-			if (_row.env != 'prod') {
+			if (_row.env !== 'prod') {
 				this.insertPromo()
 			}
 			//	}
@@ -28,7 +28,7 @@
 					<use xlink:href="#X"></use>
 				</svg>
 			</div>
-				<iframe src="/wp-content/projects/code/promo/end-of-year-homepage.html" height="175" title="End of Year Promo"></iframe>
+				<iframe src="/wp-content/projects/code/promo/end-of-year-homepage.html" height="175" title="End of Year Donation Promo"></iframe>
 		</div>
 	`
 			header.insertAdjacentHTML('afterbegin', hpPromoHTML)
