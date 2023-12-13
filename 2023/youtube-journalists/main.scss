@@ -3,6 +3,15 @@
 @import '../../symlinked-styles/production/variables';
 
 .gallery {
+	&--double,
+	&--small {
+		margin: 0 20px 20px;
+
+		ul.gallery__images {
+			padding: 0;
+		}
+	}
+
 	.image__container {
 		position: relative;
 
@@ -16,14 +25,20 @@
 		}
 	}
 
+	&.gallery--double:not(.gallery--mixed) {
+			.gallery__image {
+				width: calc(50vw - 30px);
+
+				&:last-child::after {
+					content: none;
+				}
+			}
+		}
+
 	@media (max-width: 767px) {
 		.gallery__image .image--portrait {
 			width: 60%;
 			margin: 0 auto;
-		}
-
-		.image--landscape {
-			margin: 0 20px 20px;
 		}
 
 		&:not(.gallery--mixed) {
@@ -52,8 +67,6 @@
 			.gallery__images {
 				display: block;
 				white-space: normal;
-				padding: 0;
-    		margin: 0 20px;
 
 				&-wrapper::before,
 				&-wrapper::after {
@@ -82,16 +95,8 @@
 			margin-left: auto;
 			margin-right: auto;
 
-			.gallery__images {
-				padding: 0;
-			}
-
 			.gallery__image {
 				width: 360px;
-
-				&:last-child::after {
-					content: none;
-				}
 			}
 		}
 	}
