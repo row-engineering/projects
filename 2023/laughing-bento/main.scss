@@ -40,9 +40,15 @@
 		}
 	}
 
-	@media (min-width: $tablet) {
+	@media (min-width: $tablet) and (orientation: portrait) {
 		.post-header__text {
-			bottom: min(13vh, 117px);
+			bottom: min(4vh, 36px);
+		}
+	}
+
+	@media (min-width: $desktop) {
+		.post-header__text {
+			bottom: min(8vh, 72px);
 		}
 	}
 }
