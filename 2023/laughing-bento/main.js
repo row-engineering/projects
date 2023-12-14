@@ -16,7 +16,7 @@ import chatData from './data'
 
 		insertChats() {
 			const insertPt = document.querySelector('hr, .chapter_break')
-			
+
 			let nextSib = insertPt.nextElementSibling
 			while (nextSib && (!nextSib.classList.contains('chapter_break') && nextSib.tagName.toUpperCase() !== 'HR')) {
 				nextSib.parentElement.removeChild(nextSib)
@@ -122,7 +122,7 @@ import chatData from './data'
 					</div>
 				</div>
 			`
-			
+
 			insertPt.insertAdjacentHTML('afterend', chatHTML)
 		},
 

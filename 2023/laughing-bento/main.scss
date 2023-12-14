@@ -471,13 +471,10 @@
 
 		&__msg {
 			opacity: 1;
-			// when the msg auto-shows as the previous one sends, delay long enough for the prev transition to complete
-			transition: opacity 0s ease 500ms;
 
 			// hide next messages until this one has sent
 			&:not(.send) ~ .chat-msgs__msg {
 				opacity: 0;
-				transition-delay: 0ms;
 			}
 
 			&.type {
