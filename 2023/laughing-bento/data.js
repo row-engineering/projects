@@ -17,7 +17,7 @@ const chats = [
 			messages: [
 				{
 					content: 'awdjyt',
-					note: 'Abbreviation of “ah-wa-dee-joke-ya-tall,” used when shocked or amused',
+					note: 'Abbreviation of “a wah di joke yah tarl,” used when shocked or amused',
 				},
 			]
 		},
@@ -27,11 +27,11 @@ const chats = [
 			messages: [
 				{
 					content: 'ههههه',
-					note: '“هه” sounds like “ha,” making this a close equivalent to “haha"',
+					note: 'هه sounds like “ha,” making this a close equivalent to “haha”',
 				},
 				{
 					content: '7777',
-					note: '7 looks like “ح,” which sounds similar to  “ha." Used rarely now',
+					note: '7 looks like ح which sounds similar to “ha.” Used rarely these days',
 				},
 			]
 		},
@@ -65,7 +65,7 @@ const chats = [
 			messages: [
 				{
 					content: 'рофл',
-					note: 'Cyrillic version of a now somewhat vintage expression: “rofl”',
+					note: 'Cyrillic version of a now-somewhat-vintage expression: “rofl”',
 				},
 			]
 		},
@@ -99,7 +99,7 @@ const chats = [
 			messages: [
 				{
 					content: 'h6h6h6',
-					note: 'An ironic laugh written in Estonia, where the number 6 is pronounced “oh”',
+					note: 'An ironic laugh written in Estonian, where the number 6 is pronounced “oh”',
 				},
 			]
 		},
@@ -133,7 +133,7 @@ const chats = [
 			messages: [
 				{
 					content: ':დდდ',
-					note: 'Equivalent to “:DDD” in Georgian',
+					note: 'Equivalent to :DDD in Georgian',
 				},
 			]
 		},
@@ -161,7 +161,7 @@ const chats = [
 			messages: [
 				{
 					content: 'jajaja',
-					note: 'The letter "j" is pronounced the same as "h" in English, making this "hahaha"',
+					note: 'The letter “j” is pronounced the same as “h” in English, making this “hahaha”',
 				},
 			]
 		},
@@ -185,11 +185,11 @@ const chats = [
 				},
 				{
 					content: 'לול',
-					note: '“לול” is a way of saying “lol” in Hebrew',
+					note: 'לול is a way of saying “lol” in Hebrew',
 				},
 				{
 					content: 'למאו',
-					note: '“למאו” can be taken to mean “lmao” in Hebrew',
+					note: 'למאו can be taken to mean “lmao” in Hebrew',
 				},
 			]
 		},
@@ -207,21 +207,21 @@ const chats = [
 			messages: [
 				{
 					content: 'हाहा',
-					note: '“Haha” written in Devanagari script',
+					note: '“Haha” written in the Devanagari script, common in India and Nepal',
 				},
 				{
 					content: 'laul',
-					note: 'Laul, lulwa and lawl are ironic ways of saying “lol” in North Indian slang',
+					note: 'Laul, lulwa, and lawl are ironic ways of saying “lol” in North Indian slang',
 				},
 			]
 		},
 		{
 			emoji: '🇮🇩',
-			origin: 'Indonesian',
+			origin: 'Bahasa Indonesia',
 			messages: [
 				{
 					content: 'wkwkwk',
-					note: 'Known as "duck laugh," popular with Indonesia’s online gaming community',
+					note: 'Known as “duck laugh,” popular with Indonesia’s online gaming community',
 				},
 			]
 		},
@@ -263,7 +263,7 @@ const chats = [
 			messages: [
 				{
 					content: 'dwl',
-					note: 'Short for “dead wild laugh”',
+					note: 'Short for “dead wid laugh”',
 				},
 			]
 		},
@@ -273,11 +273,11 @@ const chats = [
 			messages: [
 				{
 					content: '笑',
-					note: 'The first part of the Japanese word for “laughter,” which is “笑い” or “warau”',
+					note: 'The first part of the Japanese word for “laughter,” which is 笑い or “warau”',
 				},
 				{
 					content: 'www',
-					note: 'A repetition of the “w” sound in the first part of the word for laughter, "warau"',
+					note: 'A repetition of the “w” sound in the first part of the word for laughter, “warau”',
 				},
 				{
 					content: '草',
@@ -295,11 +295,11 @@ const chats = [
 			messages: [
 				{
 					content: 'ㅋㅋㅋㅋ',
-					note: '“ㅋ” in Korean is pronounced “k,” so this reads as “kkkk”',
+					note: 'ㅋ in Korean is pronounced “k,” so this reads as “kkkk”',
 				},
 				{
 					content: 'ㅎㅎㅎ',
-					note: 'Used similarly to "hehe" in English, itʼs not as popular as "ㅋㅋㅋㅋ"',
+					note: 'Used similarly to “hehe” in English, itʼs not as popular as ㅋㅋㅋㅋ',
 				},
 			]
 		},
@@ -313,7 +313,7 @@ const chats = [
 				},
 				{
 					content: '555',
-					note: '5 is pronounced "ha" in Lao, making this "ha ha ha"',
+					note: '5 is pronounced “ha” in Lao, making this “hahaha”',
 				},
 			]
 		},
@@ -323,7 +323,7 @@ const chats = [
 			messages: [
 				{
 					content: 'ha3',
-					note: 'A shorter – if outdated – way of saying "hahaha" ',
+					note: 'A shorter — if outdated — way of saying “hahaha”',
 				},
 			]
 		},
@@ -343,33 +343,33 @@ const chats = [
 			messages: [
 				{
 					content: '2333',
-					note: 'Rarely used nowadays, this refers to a popular forumʼs laughing emoticon, numbered 233',
+					note: 'Refers to a popular forumʼs laughing emoticon, numbered 233',
 				},
 				{
 					content: '哈哈哈',
-					note: '“哈” is pronounced “ha”',
+					note: '哈 is pronounced “ha”',
 				},
 				{
-					content: 'hhhh',
-					note: 'Abbreviation of the romanized version of “哈哈哈” (“hahaha”)',
+					content: 'hhh',
+					note: 'Abbreviation of the romanized version of 哈哈哈 (“hahaha”)',
 				},
 				{
 					content: '笑死',
-					note: 'Means "laugh to death" and pronounced "xiaosi"',
+					note: 'Means “laugh to death” and pronounced “xiaosi”',
 				},
 				{
 					content: 'xs',
-					note: 'A shortened, romanized version of "xiaosi," "laugh to death"',
+					note: 'A shortened, romanized version of “xiaosi” or “laugh to death”',
 				},
 			]
 		},
 		{
 			emoji: '🇳🇿',
-			origin: 'Māori',
+			origin: 'Maori',
 			messages: [
 				{
 					content: 'ktk',
-					note: 'Short for “kaha te katakata,” meaning “to laugh with power”',
+					note: 'Short for “kaha te katakata,” meaning “to laugh with power” and used similarly to “lol”',
 				},
 			]
 		},
@@ -413,8 +413,8 @@ const chats = [
 			origin: 'Oromo',
 			messages: [
 				{
-					content: 'kkkk',
-					note: 'Used to imitate the sound of laughter',
+					content: 'kkk',
+					note: 'Used to imitate laughing',
 				},
 			]
 		},
@@ -424,16 +424,16 @@ const chats = [
 			messages: [
 				{
 					content: 'خخخخخخ',
-					note: '“خ” is pronounced “kha,” making this sound similar to “khakhakha"',
+					note: 'خ is pronounced “kha,” making this sound similar to “khakhakha”',
 				},
 				{
 					content: ' لول',
-					note: 'لول (and لال) are ways of saying “lol"',
+					note: 'لول (and لال) are ways of saying “lol”',
 				},
 			]
 		},
 		{
-			emoji: '🇮🇳',
+			emoji: '🌏',
 			origin: 'Punjabi',
 			messages: [
 				{
@@ -448,7 +448,7 @@ const chats = [
 			messages: [
 				{
 					content: 'xaxaxa',
-					note: '“Hahaha” written in Cyrillic script, used in several Slavic languages',
+					note: '“Hahaha” written in the Cyrillic script, used in several Slavic languages',
 				},
 				{
 					content: 'лол',
@@ -456,7 +456,7 @@ const chats = [
 				},
 				{
 					content: ')))',
-					note: 'In certain Slavic languages, one parenthesis is a smile, so ")))" can represent laughter',
+					note: 'In certain Slavic languages, one parenthesis is a smile, so ))) can represent laughter',
 				},
 			]
 		},
@@ -471,12 +471,12 @@ const chats = [
 			]
 		},
 		{
-			emoji: '🇸🇴',
+			emoji: '🌍',
 			origin: 'Somali',
 			messages: [
 				{
 					content: 'hhhh',
-					note: 'Used in Somali, Kinyarwanda, and other languages to imitate the sound of laughter',
+					note: 'Used in Somali, Kinyarwanda, and other languages to imitate laughing',
 				},
 			]
 		},
@@ -490,7 +490,7 @@ const chats = [
 				},
 				{
 					content: 'jajaja',
-					note: 'The letter "j" is pronounced the same as "h" in English, making this "hahaha"',
+					note: 'The letter “j” is pronounced the same as “h” in English, making this “hahaha”',
 				},
 			]
 		},
@@ -510,7 +510,7 @@ const chats = [
 			messages: [
 				{
 					content: 'ⵀⵀⵀⵀ',
-					note: 'Translated into English, this can be read as “hhhh,” for the sound of laughter',
+					note: 'Translated into English, this can be read as “hhhh”',
 				},
 			]
 		},
@@ -520,7 +520,7 @@ const chats = [
 			messages: [
 				{
 					content: '555',
-					note: '5 is pronounced "ha" in Thai, making this "ha ha ha"',
+					note: '555 is pronounced “hahaha” in Thai',
 				},
 			]
 		},
@@ -534,7 +534,7 @@ const chats = [
 				},
 				{
 					content: 'ohlawdoi',
-					note: '"Oh lord" in Trinidadian Creole, with the suffix "oi" added. Like "ways" in meaning',
+					note: '“Oh lord” in Trinidadian Creole, with the suffix “oi” added. Like “ways” in meaning',
 				},
 			]
 		},
@@ -573,8 +573,8 @@ const chats = [
 			origin: 'Wolof',
 			messages: [
 				{
-					content: 'rtb',
-					note: 'Somewhat rare, an abbreviation of “ree ba tas,” to say “laughing until tiredness”',
+					content: 'rbt',
+					note: 'Somewhat rare, an abbreviation of “ree ba tas,” used to say “laughing until tiredness”',
 				},
 			]
 		},
@@ -584,7 +584,7 @@ const chats = [
 			messages: [
 				{
 					content: 'kkkk',
-					note: 'Used in Zulu, Xhosa, Shona, Oromo, and other languages to imitate the sound of laughter',
+					note: 'Used in Zulu, Xhosa, Shona, Oromo, and other languages to express laughter',
 				},
 			]
 		},
