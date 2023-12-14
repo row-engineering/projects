@@ -15,11 +15,33 @@
 		},
 
 		insertPromo() {
-			let header = document.querySelector('.main')
+			this.header = document.querySelector('.main')
+			this.palette = document.querySelector('html').classList
+			this.darkMode = document.body.classList.contains('dark-mode')
+			if (this.palette.length === 0) {
+				let html = document.querySelector('html')
+				const observer = new MutationObserver((mutations) => {
+					mutations.forEach((mutation) => {
+						if (mutation.attributeName === 'class') {
+							if (mutation.target.classList.length > 0) {
+								this.palette = mutation.target.classList[0]
+								let iframe = this.header.querySelector('iframe')
+								if (iframe) {
+									iframe.setAttribute('src', `/wp-content/projects/code/promo/end-of-year-article.html?dark=${this.darkMode}&palette=${this.palette}`)
+								}
+							}
+						}
+					});
+				});
+				const config = { attributes: true, childList: false, subtree: false };
+				observer.observe(html, config)
+			} else {
+				this.palette = this.palette[0]
+			}
 			let articlePromoHTML = `<div  class="promo">
-				<iframe src="/wp-content/projects/code/promo/end-of-year-article.html" height="67" title="End of Year Donation Promo"></iframe>
+				<iframe src="/wp-content/projects/code/promo/end-of-year-article.html?dark=${this.darkMode}&palette=${this.palette}" height="67" title="End of Year Donation Promo"></iframe>
 			</div>`
-			header.insertAdjacentHTML('beforebegin', articlePromoHTML)
+			this.header.insertAdjacentHTML('beforebegin', articlePromoHTML)
 		},
 	}
 

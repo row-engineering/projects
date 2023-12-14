@@ -64,5 +64,20 @@ body.show-promo {
 			left: 0;
 			margin-left: calc((100vw - $maxwidth) / 2);
 		}
+
+		&[data-template*="full"] {
+			.promo {
+				max-width: $media-max-width;
+				margin-left: 0;
+			}
+		}
+	}
+
+	@media (min-width: $media-max-width) {
+		&[data-template*="full"] {
+			.promo {
+				margin-left: calc((100vw - $media-max-width) / 2);
+			}
+		}
 	}
 }

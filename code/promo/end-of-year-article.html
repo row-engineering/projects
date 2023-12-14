@@ -1,5 +1,15 @@
 <html>
   <head>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const darkMode = params.get('dark');
+      const palette = params.get('palette');
+      let body = document.documentElement;
+      body.classList.add(palette);
+      if (darkMode === 'true') {
+        body.classList.add('dark-mode');
+      }
+    </script>
     <style>
       @font-face {
         font-family: "Input Mono";
@@ -37,9 +47,92 @@
         overflow: hidden;
       }
 
+      .palette-10 {
+        --bright: #0043ef;
+        --accent: #ffe0e0;
+        --body: #fff3f3;
+        --pastel: #b0c6ff;
+        --dmb: #0043ef;
+        --dma: #ffe0e0;
+        --dmo: #fff3f3;
+      }
+
+      .palette-20 {
+        --bright: #0dcc6c;
+        --accent: #ffe3f4;
+        --body: #fff3fa;
+        --pastel: #78ffbb;
+        --dmb: #0dcc6c;
+        --dma: #ffe3f4;
+        --dmo: #fff3fa;
+      }
+
+      .palette-30 {
+        --bright: #3ab091;
+        --accent: #f4e3ff;
+        --body: #fbf3ff;
+        --pastel: #87ffe2;
+        --dmb: #3ab091;
+        --dma: #f4e3ff;
+        --dmo: #fbf3ff;
+      }
+      .palette-40 {
+        --bright: #a732d0;
+        --accent: #ffe9cf;
+        --body: #fffbf3;
+        --pastel: #e496ff;
+        --dmb: #a732d0;
+        --dma: #ffe9cf;
+        --dmo: #fffbf3;
+      }
+      .palette-50 {
+        --bright: #d231a0;
+        --accent: #e3fff7;
+        --body: #f3fffc;
+        --pastel: #ff9ce0;
+        --dmb: #d231a0;
+        --dma: #e3fff7;
+        --dmo: #f3fffc;
+      }
+
+      .palette-60 {
+        --bright: #ef7f31;
+        --accent: #e3fff0;
+        --body: #f3fff9;
+        --pastel: #ffb886;
+        --dmb: #ef7f31;
+        --dma: #e3fff0;
+        --dmo: #f3fff9;
+      }
+
+      .palette-70 {
+        --bright: #d74e45;
+        --accent: #e3eeff;
+        --body: #f3f7ff;
+        --pastel: #ff8c85;
+        --dmb: #d74e45;
+        --dma: #e3eeff;
+        --dmo: #f3f7ff;
+      }
+
+      .dark-mode {
+        --white: #262626;
+        --black: #eee;
+        --charcoal: #ddd;
+        --basalt: #ddd;
+        --ash: #cacaca;
+        --pumice: #555555;
+        --body: var(--white, #262626);
+        --bright: var(--dma);
+        --accent: var(--pumice);
+        --mast-accent: var(--dma);
+        --mast-color: var(--black);
+        color: var(--black);
+      }
+
       body {
-        background-color: #0043ef;
-        color: white;
+        background-color: var(--bright);
+        color: var(--white, white);
       }
 
       .promo {
@@ -54,7 +147,7 @@
         font-size: 15px;
         margin: 0;
         text-align: left;
-        color: white;
+        color: var(--white, white);
         max-width: 160px;
       }
 
@@ -69,16 +162,16 @@
         padding: 5px 10px 3px 10px;
         border-radius: 5px;
         background: transparent;
-        color: #0043ef;
-        background: white;
-        border: 0.5px solid white;
+        color: var(--bright);
+        background: var(--white, white);
+        border: 0.5px solid var(--white, white);
         cursor: pointer;
         transition: color 150ms ease-out;
       }
 
       .promo .button:hover {
-        color: white;
-        background: #0043ef;
+        color: var(--white, white);
+        background: var(--bright);
       }
 
       #img-mobile {
@@ -97,7 +190,7 @@
           font-size: 12px;
           line-height: 22px;
           padding: 1px 13px 0;
-          border: 1px solid white;
+          border: 1px solid var(--white, white);
           margin-right: 40px;
         }
 

@@ -2,7 +2,7 @@
 	const HomepagePromo = {
 		init() {
 			this.hpPromo = {}
-
+			this.palette = ''
 			if (localStorage.getItem('hpPromo')) {
 				this.hpPromo = JSON.parse(localStorage.getItem('hpPromo'))
 			}
@@ -21,7 +21,32 @@
 		},
 
 		insertPromo() {
-			let header = document.querySelector('.main')
+			this.header = document.querySelector('.main')
+			this.palette = document.querySelector('html').classList
+			this.darkMode = document.body.classList.contains('dark-mode')
+
+			if (this.palette.length === 0) {
+				let html = document.querySelector('html')
+				const observer = new MutationObserver((mutations) => {
+					mutations.forEach((mutation) => {
+						if (mutation.attributeName === 'class') {
+							if (mutation.target.classList.length > 0) {
+								this.palette = mutation.target.classList[0]
+								let iframe = this.header.querySelector('iframe')
+								if (iframe) {
+									iframe.setAttribute('src', `/wp-content/projects/code/promo/end-of-year-homepage.html?dark=${this.darkMode}&palette=${this.palette}`)
+								}
+					
+							}
+						}
+					});
+				});
+				const config = { attributes: true, childList: false, subtree: false };
+				observer.observe(html, config)
+
+			} else {
+				this.palette = this.palette[0]
+			}
 			let hpPromoHTML = `	<div  class="promo">
 			<div class="closeBtn">
 				<svg aria-label="Close">
@@ -31,7 +56,7 @@
 				<iframe src="/wp-content/projects/code/promo/end-of-year-homepage.html" height="175" title="End of Year Donation Promo"></iframe>
 		</div>
 	`
-			header.insertAdjacentHTML('afterbegin', hpPromoHTML)
+			this.header.insertAdjacentHTML('afterbegin', hpPromoHTML)
 
 			let closeBtn = document.querySelector('.promo .closeBtn')
 			if (closeBtn) {
