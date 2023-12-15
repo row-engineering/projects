@@ -10,8 +10,10 @@
     },
 
 		addGalleryClasses(gallery) {
-			if (gallery.querySelector('.image--landscape') && gallery.querySelector('.image--portrait')) {
-				gallery.classList.add('gallery--mixed')
+			const imageCount = gallery.querySelectorAll('.image').length
+			const allPortrait = !gallery.querySelector('.image--landscape')
+			if (imageCount === 2 && allPortrait) {
+				gallery.classList.add('gallery--narrow')
 			}
 		},
 
