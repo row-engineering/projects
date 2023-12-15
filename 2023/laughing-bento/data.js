@@ -197,7 +197,7 @@ const chats = [
 			messages: [
 				{
 					content: '<-- meme-2.jpg -->',
-					alt: 'Alt text for meme'
+					// alt: 'Alt text for meme'
 				}
 			]
 		},
@@ -384,7 +384,7 @@ const chats = [
 			]
 		},
 		{
-			emoji: '🇳🇪',
+			emoji: '🇳🇬',
 			origin: 'Nigerian Pidgin',
 			messages: [
 				{
@@ -400,11 +400,8 @@ const chats = [
 		{
 			messages: [
 				{
-					content: '🚽🧻',
-				},
-				{
-					content: '<-- meme-1.jpg -->',
-					alt: 'Alt text for meme'
+					content: '<-- meme-3.jpg -->',
+					// alt: 'Alt text for meme'
 				}
 			]
 		},

@@ -52,7 +52,7 @@ import chatData from './data'
 						if (filenameMatches) {
 							isImg = true
 							imgPath = `/wp-content/projects/2023/laughing-bento/assets/${filenameMatches[1]}`
-							alt = msg.alt ? msg.alt : 'Silly meme'
+							alt = msg.alt ? msg.alt : ''
 							content = `<figure class="unloaded"><img data-src="${imgPath}" alt="${alt}"></figure>`
 						}
 					} else {
