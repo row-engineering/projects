@@ -7,7 +7,7 @@ const chats = [
 				},
 				{
 					content: '<-- meme-1.jpg -->',
-					alt: 'A grid of chihuaha faces and blueberry muffins, looking very much alike.'
+					alt: 'A grid of 16 images showing either blueberry muffins or the face of a chihuahua dog; visually, the two are oddly similar in appearance'
 				}
 			]
 		},
@@ -197,7 +197,7 @@ const chats = [
 			messages: [
 				{
 					content: '<-- meme-2.jpg -->',
-					// alt: 'Alt text for meme'
+					alt: 'Two images of musical artist Drake from the Hotline Bling music video, first expressing disapproval for the smiley face emoji, then approval of the smiley face emoticon; a popular meme template'
 				}
 			]
 		},
@@ -401,7 +401,7 @@ const chats = [
 			messages: [
 				{
 					content: '<-- meme-3.jpg -->',
-					// alt: 'Alt text for meme'
+					alt: 'An infamous meme known as the Distracted Boyfriend; a man casts an admiring glance at a woman while his girlfriend reacts with horror. The girlfriend has the text “haha” on her while the target of the manʼs gaze has the text of the Nigerian laugh expression “lwkmd”'
 				}
 			]
 		},
