@@ -11,13 +11,11 @@
 			currentEST = new Date(currentEST)
 			let day = currentEST.getDate()
 			let month = currentEST.getMonth()
-			//if (day === 28 && month === 10) { // months start at 0 for Jan
-			//	if (!(this.hpPromo.hide_until && Date.now() <= this.hpPromo.hide_until)) {
-			if (_row.env !== 'prod') {
-				this.insertPromo()
+			if (!(this.hpPromo.hide_until && Date.now() <= this.hpPromo.hide_until)) {
+				if (_row.env !== 'prod' || (day === 30 && month === 11) || (day === 31 && month === 11)) { // months start at 0 for Jan
+					this.insertPromo()
+				}
 			}
-			//	}
-			//}
 		},
 
 		insertPromo() {
@@ -36,7 +34,7 @@
 								if (iframe) {
 									iframe.setAttribute('src', `/wp-content/projects/code/promo/end-of-year-homepage.html?dark=${this.darkMode}&palette=${this.palette}`)
 								}
-					
+
 							}
 						}
 					});
