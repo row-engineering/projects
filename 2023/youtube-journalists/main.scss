@@ -39,7 +39,8 @@
 			margin: 0 auto;
 		}
 
-		&.gallery--narrow {
+		&.gallery--narrow,
+		&.gallery--small {
 			li.gallery__image {
 				margin: 0 0 -20%;
 
