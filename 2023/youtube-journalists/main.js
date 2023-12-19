@@ -32,7 +32,7 @@
 			const container = img.querySelector('.image__container')
 			if (container) {
 				const videoHTML = `
-					<iframe width="100%" height="100%" scrolling="no" frameborder="0" src="https://player.vimeo.com/video/${vimeoID}?loop=1&amp;playsinline=1&amp;autoplay=1&amp;autopause=0&amp;background=1"></iframe>
+					<iframe width="100%" height="100%" scrolling="no" frameborder="0" data-src="https://player.vimeo.com/video/${vimeoID}?loop=1&amp;playsinline=1&amp;autoplay=1&amp;autopause=0&amp;background=1"></iframe>
 				`
 				container.insertAdjacentHTML('beforeend', videoHTML)
 			}
