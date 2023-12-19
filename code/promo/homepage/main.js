@@ -12,7 +12,7 @@
 			let day = currentEST.getDate()
 			let month = currentEST.getMonth()
 			if (!(this.hpPromo.hide_until && Date.now() <= this.hpPromo.hide_until)) {
-				if (_row.env !== 'prod' || (day === 30 && month === 11) || (day === 31 && month === 11)) { // months start at 0 for Jan
+				if (location.host !== 'restofworld.org' || (day === 30 && month === 11) || (day === 31 && month === 11)) { // months start at 0 for Jan
 					this.insertPromo()
 				}
 			}
