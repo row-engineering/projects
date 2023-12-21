@@ -141,7 +141,7 @@
 		position: absolute;
 		width: 675px;
 		height: 400px;
-		left: -180px;
+		left: -150px;
 		bottom: 190px;
 		overflow: hidden;
 		padding: 10px 0 0 365px;
@@ -239,9 +239,6 @@
 			width: 740px;
 		}
 
-		#page-flip {
-			left: -150px;
-		}
 	}
 
 	@media (min-width: 400px) and (max-width: $tablet) {
@@ -249,7 +246,7 @@
 		margin: auto;
 
 		#page-flip {
-			left: -150px;
+			left: -170px;
 		}
 
 		.text p {
