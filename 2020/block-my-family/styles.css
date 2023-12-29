@@ -192,7 +192,7 @@ footer.footer,
 @media (max-width: 1000px) and (min-width: 470px) {
 	#ibmf-share-tools {
 		position: relative;
-		margin-top: 40px;
+		margin-top: 10px;
 	}
 
 	#custom-header img {
