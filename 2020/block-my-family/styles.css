@@ -130,6 +130,7 @@ footer.footer,
 #custom-header {
 	position: fixed;
 	width: 50%;
+	max-width: 660px;
 	min-height: 240px;
 	left: 0;
 }
@@ -192,6 +193,10 @@ footer.footer,
 	.footer {
 		margin-left: calc((100vw - 1320px) / -2);
 	}
+
+	#custom-header {
+		left: calc((100vw - 1320px)/2);
+	}
 }
 
 @media only screen and (max-width: 420px) {
@@ -209,6 +214,7 @@ footer.footer,
 
 	#custom-header {
 		width: 100%;
+		max-width: none;
 		position: unset;
 		min-height: initial;
 		background-color: var(--body);
