@@ -189,7 +189,7 @@ footer.footer,
 
 /* Mobile */
 
-@media (min-width: 1000px) {
+@media (max-width: 1000px) and (min-width: 470px) {
 	#ibmf-share-tools {
 		position: relative;
 		margin-top: 40px;
@@ -197,6 +197,7 @@ footer.footer,
 
 	#custom-header img {
 		float: none;
+		margin: 0;
 	}
 }
 @media (min-width: 1320px) {
