@@ -189,6 +189,16 @@ footer.footer,
 
 /* Mobile */
 
+@media (min-width: 1000px) {
+	#ibmf-share-tools {
+		position: relative;
+		margin-top: 40px;
+	}
+
+	#custom-header img {
+		float: none;
+	}
+}
 @media (min-width: 1320px) {
 	.footer {
 		margin-left: calc((100vw - 1320px) / -2);
@@ -199,7 +209,7 @@ footer.footer,
 	}
 }
 
-@media only screen and (max-width: 420px) {
+@media only screen and (max-width: 470px) {
 	.post-content {
 		margin-bottom: 30px;
 	}
