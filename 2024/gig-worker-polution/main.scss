@@ -1,0 +1,49 @@
+@import '../../symlinked-styles/production/variables';
+
+body {
+  --bright: #AE77C1;
+  --mast-accent: #AE77C1;
+
+  .post-header__text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: calc(var(--vh, 1vh) * 100);
+    bottom: 0;
+    padding-bottom: 0;
+
+    &__title {
+      filter: blur(var(--idx, 0));
+      -webkit-filter: blur(var(--idx, 0));
+      transition: filter 500ms linear;
+
+      &:hover {
+        filter: blur(0);
+      }
+    }
+  }
+
+  .post-content {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      color: var(--bright);
+      filter: blur(var(--idx, 0));
+      -webkit-filter: blur(var(--idx, 0));
+      transition: filter 500ms linear;
+
+      &:hover {
+        filter: blur(0);
+      }
+    }
+  }
+
+  .article--full .post-header__text::before,
+  .article--full .post-image-credit::before,
+  .article--full .post-subheader::before {
+    content: none;
+  }
+}
