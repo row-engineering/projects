@@ -41,9 +41,9 @@ body {
     }
   }
 
-  .article--full .post-header__text::before,
-  .article--full .post-image-credit::before,
-  .article--full .post-subheader::before {
+  &.article--full .post-header__text::before,
+  &.article--full .post-image-credit::before,
+  &.article--full .post-subheader::before {
     content: none;
   }
 }

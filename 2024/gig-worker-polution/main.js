@@ -15,7 +15,7 @@
               let element = entry.target
               let totalHeight = window.innerHeight
               if (element === that.title) {
-                totalHeight = (totalHeight / 2) - 100
+                totalHeight = (totalHeight / 2) - that.title.getBoundingClientRect().height
               }
 
               let percent = 5 - ((element.getBoundingClientRect().y / totalHeight) * 5)
