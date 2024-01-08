@@ -86,7 +86,6 @@
 		proceed() {
 			this.addNavigation()
 			this.addTableOfContents()
-			this.addSeriesExplainer()
 			this.addFooterRecirc()
 			this.addEventListeners()
 		},
@@ -188,32 +187,6 @@
 					</ul>
 				</div>
 			`
-		},
-
-		addSeriesExplainer() {
-			const seriesExplainer = `
-				<div class="gig-workers__explainer">
-					<div class="gig-workers__explainer-wrapper">
-						<a href="/2021/the-global-gig-workers/">
-							<svg class="gig-workers__explainer-arrow" width="26" height="15" viewBox="0 0 26 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L13 13L25 1" stroke="var(--bright)" stroke-width="2"></path></svg>
-							<h3>
-								<span>The Global Gig Workers</span>
-								This project examines, through the experience of gig workers, how digitization is reshaping working patterns, lifestyles and livelihoods.
-							</h3>
-						</a>
-					</div>
-				</div>
-			`
-
-			const postSubheader = document.querySelector('.post-subheader')
-			if (postSubheader) {
-				postSubheader.insertAdjacentHTML('beforeend', seriesExplainer)
-			}
-
-			const readingHeader = document.querySelector('.reading-header')
-			if (readingHeader) {
-				readingHeader.insertAdjacentHTML('beforeend', seriesExplainer)
-			}
 		},
 
 		addCustomStyles() {

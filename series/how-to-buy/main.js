@@ -221,35 +221,8 @@ import ajax from '../../shared/utils/ajax'
      *****************/
 
     customMarkup() {
-      this.addSeriesExplainer()
       this.addTableOfContents()
       //this.addNewsletterSignup()
-    },
-
-    addSeriesExplainer(container = document) {
-      const seriesExplainer = `
-        <div class="h2b__explainer">
-          <div class="h2b__explainer-wrapper">
-            <a href="/series/how-to-buy">
-              <svg class="h2b__explainer-arrow" width="26" height="15" viewBox="0 0 26 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L13 13L25 1" stroke="var(--bright)" stroke-width="2"></path></svg>
-              <h3>
-                <span>How to Buy</span>
-                From fresh meat in Bengaluru to old clothes in Florianópolis.
-              </h3>
-            </a>
-          </div>
-        </div>
-      `
-
-      const postSubheader = container.querySelector('.post-subheader')
-      if (postSubheader) {
-        postSubheader.insertAdjacentHTML('beforeend', seriesExplainer)
-      }
-
-      const readingHeader = container.querySelector('.reading-header')
-      if (readingHeader) {
-        readingHeader.insertAdjacentHTML('beforeend', seriesExplainer)
-      }
     },
 
     addTableOfContents() {

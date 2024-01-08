@@ -32,7 +32,7 @@ import ajax from '../../shared/utils/ajax'
     init(articles) {
       this.initHistory()
       this.initArticleLazyLoading(articles)
-      this.customMarkup()
+      this.addTableOfContents()
       this.addEventListeners()
 
       document.body.classList.add('gig-workers')
@@ -219,37 +219,6 @@ import ajax from '../../shared/utils/ajax'
     /*****************
      * CUSTOM MARKUP *
      *****************/
-
-    customMarkup() {
-      this.addSeriesExplainer()
-      this.addTableOfContents()
-    },
-
-    addSeriesExplainer(container = document) {
-      const seriesExplainer = `
-        <div class="gig-workers__explainer">
-          <div class="gig-workers__explainer-wrapper">
-            <a href="/series/life-as-a-gig-worker">
-              <svg class="gig-workers__explainer-arrow" width="26" height="15" viewBox="0 0 26 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L13 13L25 1" stroke="var(--bright)" stroke-width="2"></path></svg>
-              <h3>
-                <span>Life as a gig worker</span>
-                From ride-hailing in Pakistan to domestic work in Vietnam, here's what a day looks like for platform workers.
-              </h3>
-            </a>
-          </div>
-        </div>
-      `
-
-      const postSubheader = container.querySelector('.post-subheader')
-      if (postSubheader) {
-        postSubheader.insertAdjacentHTML('beforeend', seriesExplainer)
-      }
-
-      const readingHeader = container.querySelector('.reading-header')
-      if (readingHeader) {
-        readingHeader.insertAdjacentHTML('beforeend', seriesExplainer)
-      }
-    },
 
     addTableOfContents() {
       const siteMenu = document.getElementById('hamburger-menu')
