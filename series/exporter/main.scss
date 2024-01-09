@@ -116,6 +116,11 @@
   }
 
   @media (min-width: $desktop) {
-    float: none;
+    .article--contributor &.series-callout {
+      float: none;
+      max-width: $content-width;
+      margin-left: auto;
+      margin-right: auto;  
+    }
   }
 }
