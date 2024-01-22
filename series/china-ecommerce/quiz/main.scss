@@ -17,8 +17,8 @@ body:not(.china-ecommerce) .post-header__image {
 	.post{
 		&-header__image {
 			background-color: var(--dmb);
-			width: 70vh;
-			max-width: min(calc(100% - 40px), 500px);
+			width: min(70vh, min(100% - 40px, 500px));
+			height: auto;
 			margin: 70px auto 40px;
 			border: 3px solid var(--black, black);
 			border-radius: 20px;
