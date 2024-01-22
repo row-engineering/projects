@@ -37,8 +37,12 @@ body.dark-mode:not(.shadow-ban) {
 	/**********
 	*	BAUBLES *
 	**********/
-	.image-baubles .image__container {
-		position: relative;
+	.image-baubles {
+		overflow: visible;
+
+		.image__container {
+			position: relative;
+		}
 	}
 
 	.bauble {
@@ -60,11 +64,11 @@ body.dark-mode:not(.shadow-ban) {
 			&.bounce .bauble {
 				animation: bounce 500ms ease infinite alternate-reverse;
 			}
-	
+
 			&.wiggle .bauble {
 				animation: wiggle 500ms ease infinite alternate-reverse;
 			}
-	
+
 			&.swell .bauble {
 				animation: swell 1s ease infinite;
 			}
