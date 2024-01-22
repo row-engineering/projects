@@ -25,7 +25,7 @@ body:not(.china-ecommerce) .post-subheader {
 .article--full .post-header__text::before,
 .article--full .post-image-credit::before,
 .article--full .post-subheader::before {
-	background: transparent;
+	display: none;
 }
 
 .ecommerce-video {
@@ -220,13 +220,6 @@ body:not(.china-ecommerce) .post-subheader {
 
 		&__contributors {
 			border-top: 1px solid var(--black, black);
-		}
-	}
-
-	@media (min-width: $fullwell) {
-		.post-header__text {
-			max-width: $content-width;
-			margin-left: calc(50vw - $half-content-width);
 		}
 	}
 
