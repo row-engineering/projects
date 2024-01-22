@@ -40,7 +40,7 @@ body:not(.china-ecommerce) .post-subheader {
     min-height: calc(var(--vh, 1vh) * 100);
     overflow: hidden;
     max-width: $media-max-width;
-    width: 100vw;    
+    width: 100vw;
 
     .post-header__text {
       max-width: $media-max-width;
@@ -253,15 +253,28 @@ body:not(.china-ecommerce) .post-subheader {
     }
 
     .post-header {
-      .post-header__text {
-        padding-bottom: 0;
+			height: 56.25vw;
+			min-height: auto;
 
-        &__title {
-          font-size: 6rem;
-          /* stylelint-disable-next-line declaration-no-important */
-          max-width: 700px !important;
-        }
-      }
+			&__text {
+				padding-bottom: 0;
+
+				&__title {
+					font-size: 6rem;
+					/* stylelint-disable-next-line declaration-no-important */
+					max-width: 700px !important;
+				}
+			}
+
+			&__image {
+				.image__container {
+					padding-bottom: 56.25vw;
+				}
+				
+				img {
+					height: 100%;
+				}
+			}
     }
   }
 
@@ -295,7 +308,31 @@ body:not(.china-ecommerce) .post-subheader {
 
   @media (min-width: $media-max-width) {
     .post-header {
+			height: calc($media-max-width * .5625);
       margin-left: -290px;
+
+			&__image {
+				.image__container {
+					padding-bottom: calc($media-max-width * .5625);
+				}
+			}
+    }
+  }
+
+  @media (min-height: 900px) {
+    .post-header {
+      &__image {
+				.image__container {
+					padding-bottom: calc(var(--vh, 1vh) * 100);
+				}
+
+				#featured-video-player iframe {
+					width: 100vw;
+					height: 177.77vw;
+					min-height: calc(var(--vh, 1vh) * 100);
+					min-width: calc(var(--vh, 1vh) * 56.25);
+				}
+			}
     }
   }
 
@@ -313,38 +350,6 @@ body:not(.china-ecommerce) .post-subheader {
         min-height: calc(var(--vh, 1vh) * 100);
         min-width: calc(var(--vh, 1vh) * 56.25);
       }
-    }
-  }
-
-  @media (min-height: 900px) {
-    .post-header {
-      &__image .image__container {
-        padding-bottom: calc(var(--vh, 1vh) * 100);
-      }
-    }
-
-    .post-header__image #featured-video-player iframe {
-      width: 100vw;
-      height: 177.77vw;
-      min-height: calc(var(--vh, 1vh) * 100);
-      min-width: calc(var(--vh, 1vh) * 56.25);
-    }
-  }
-
-  @media (min-width: $tablet) and (max-aspect-ratio: 1.78) {
-    .post-header {
-      height: 56.25vw;
-      min-height: auto;
-
-      &__image {
-				.image__container {
-					padding-bottom: 56.25vw;
-				}
-				
-				img {
-					height: 100%;
-				}
-			}
     }
   }
 }
