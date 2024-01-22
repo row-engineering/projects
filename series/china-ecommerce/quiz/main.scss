@@ -2,8 +2,7 @@
 
 body:not(.china-ecommerce) .post-header__image {
 	opacity: 0;
-	height: 70vh;
-	max-height: min(100% - 40px, 500px);
+	height: min(70vh, min(100% - 40px, 500px));
 }
 
 .quiz {
