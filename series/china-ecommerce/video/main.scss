@@ -48,9 +48,14 @@ body:not(.china-ecommerce) .post-subheader {
     }
 
     &__image {
+			width: 100%;
       height: 100%;
       max-width: initial;
       margin: auto;
+
+			.image__container {
+				padding-bottom: max(177.77vw, calc(100 * var(--vh, 1vh)));
+			}
     }
 
     #featured-video-player {
@@ -288,12 +293,18 @@ body:not(.china-ecommerce) .post-subheader {
 
   @media (min-width: $tablet) and (max-aspect-ratio: 1.78) {
     .post-header {
-      height: calc(var(--vw, 1vw) * 56.25);
+      height: 56.25vw;
       min-height: auto;
 
-      &__image .image__container {
-        padding-bottom: calc(var(--vw, 1vw) * 56.25);
-      }
+      &__image {
+				.image__container {
+					padding-bottom: 56.25vw;
+				}
+				
+				img {
+					height: 100%;
+				}
+			}
     }
   }
 

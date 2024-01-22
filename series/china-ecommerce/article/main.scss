@@ -382,13 +382,6 @@
 		}
 	}
 
-	@media (min-width: 1220px) {
-		article:not(.post--full):not(.quiz) .post-header__image {
-			margin: 0 auto 10px;
-			width: 100%;
-		}
-	}
-
 	@media (min-width: $maxwidth) {
 		.progress-bar {
 			max-width: none;
@@ -397,6 +390,13 @@
 
 		&__nav-header {
 			left: 0;
+		}
+	}
+
+	@media (min-width: $mw-plus) {
+		article:not(.post--full):not(.quiz) .post-header__image {
+			margin: 0 auto 10px;
+			width: 100%;
 		}
 	}
 }
