@@ -29,43 +29,8 @@ body:not(.china-ecommerce) .post-subheader {
 }
 
 .ecommerce-video {
-
   &.post {
     overflow-x: visible;
-  }
-
-  .post-header {
-    color: white;
-    position: relative;
-    min-height: calc(var(--vh, 1vh) * 100);
-    overflow: hidden;
-    max-width: $media-max-width;
-    width: 100vw;
-
-    .post-header__text {
-      max-width: $media-max-width;
-      z-index: 10;
-    }
-
-    &__image {
-			width: 100%;
-      height: 100%;
-      max-width: initial;
-      margin: auto;
-
-			.image__container {
-				padding-bottom: max(177.77vw, calc(100 * var(--vh, 1vh)));
-			}
-    }
-
-    #featured-video-player {
-      background: var(--white, white);
-    }
-  }
-
-  .post-image-credit,
-  .post-subheader {
-    position: relative;
   }
 
   &.playing {
@@ -105,7 +70,14 @@ body:not(.china-ecommerce) .post-subheader {
   }
 
   .post-header {
-    .post-header__text {
+    color: white;
+    position: relative;
+    min-height: calc(var(--vh, 1vh) * 100);
+    overflow: hidden;
+    max-width: $media-max-width;
+    width: 100vw;
+
+    &__text {
       position: absolute;
       display: grid;
       top: 0;
@@ -118,6 +90,7 @@ body:not(.china-ecommerce) .post-subheader {
       margin-left: 0;
       padding-bottom: 0;
       padding-top: 40px;
+      z-index: 10;
 
       &__section {
         a {
@@ -192,6 +165,25 @@ body:not(.china-ecommerce) .post-subheader {
         }
       }
     }
+
+    &__image {
+			width: 100%;
+      height: 100%;
+      max-width: initial;
+      margin: auto;
+
+			.image__container {
+				padding-bottom: max(177.77vw, calc(100 * var(--vh, 1vh)));
+			}
+
+			#featured-video-player {
+				background: var(--white, white);
+			}
+    }
+  }
+
+  .post-image-credit {
+    position: relative;
   }
 
   .post-subheader {
@@ -221,12 +213,12 @@ body:not(.china-ecommerce) .post-subheader {
   }
 
   .post-footer {
-    .post-footer__donate,
-    .post-footer__authors {
+    &__donate,
+    &__authors {
       display: none;
     }
 
-    .post-footer__contributors {
+    &__contributors {
       border-top: 1px solid var(--black, black);
     }
   }
@@ -279,7 +271,7 @@ body:not(.china-ecommerce) .post-subheader {
   }
 
   @media (min-width: $tablet) and (max-width: $desktop) {
-    .post-header .post-header__text .play_button {
+    .post-header__text .play_button {
       margin-top: 20px;
 
       svg {
