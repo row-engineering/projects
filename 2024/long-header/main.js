@@ -13,7 +13,7 @@
     replaceImg() {
       const headerPic = document.querySelector('.post-header picture')
       if (headerPic) {
-        headerPic.innerHTML = '<img src="https://149346090.v2.pressablecdn.com/wp-content/uploads/2021/11/Sketch-4-final-1200x2133.jpg">'
+        headerPic.innerHTML = '<img src="https://restofworld.xyz/wp-content/uploads/2024/01/riders-in-smog.jpg">'
       }
     },
 
