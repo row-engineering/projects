@@ -1,0 +1,54 @@
+/* stylelint-disable declaration-no-important */
+
+.article.article--full {
+  .post-header__text,
+  .post-subheader {
+    &::before {
+      content: none;
+    }
+  }
+
+  .post-header {
+    height: auto;
+
+    &__text {
+      opacity: 0;
+      transition: opacity 1s ease;
+
+      &.fixed {
+        position: fixed;
+      }
+
+      &.fadein {
+        opacity: 1;
+      }
+    }
+
+    &__image {
+      .image__container {
+        height: auto;
+        padding: 0;
+      }
+
+      .image__wrapper,
+      img {
+        position: relative;
+      }
+
+      .image__wrapper {
+        top: 0px;
+        left: 0px;
+        width: 100%;
+        height: 100%;
+        transform: none !important;
+      }
+
+      img {
+        transform: none !important;
+        width: 100vw;
+      }
+    }
+  }
+}
+
+/* stylelint-enable */
