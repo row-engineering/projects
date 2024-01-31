@@ -49,8 +49,8 @@
           let fallbackVideo = this.article.querySelector('#featured-video-player iframe')
           let portraitVideo = this.article.querySelector('figure.post-header__image').getAttribute('data-video-portrait')
           if (fallbackVideo && portraitVideo) {
-            fallbackVideo.setAttribute('data-src', `https://player.vimeo.com/video/${portraitVideo}?autoplay=1&loop=1&autopause=0&background=1`)
-            fallbackVideo.setAttribute('src', `https://player.vimeo.com/video/${portraitVideo}?autoplay=1&loop=1&autopause=0&background=1`)  
+            fallbackVideo.setAttribute('data-src', portraitVideo)
+            fallbackVideo.setAttribute('src', portraitVideo)  
           }
         }
 

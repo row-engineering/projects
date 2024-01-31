@@ -58,14 +58,14 @@
         let portraitVideo = header.querySelector('figure.post-header__image').getAttribute('data-video-portrait')
         let fallbackVideo = header.querySelector('#featured-video-player iframe')
         if (fallbackVideo && portraitVideo) {
-          fallbackVideo.setAttribute('data-src', `https://player.vimeo.com/video/${portraitVideo}?autoplay=1&loop=1&autopause=0&background=1`)
-          fallbackVideo.setAttribute('src', `https://player.vimeo.com/video/${portraitVideo}?autoplay=1&loop=1&autopause=0&background=1`)  
+          fallbackVideo.setAttribute('data-src', portraitVideo)
+          fallbackVideo.setAttribute('src', portraitVideo)  
         } else {
           window.addEventListener('featuredvideo', function(e){
             fallbackVideo = header.querySelector('#featured-video-player iframe')
             if (fallbackVideo) {
-              fallbackVideo.setAttribute('data-src', `https://player.vimeo.com/video/${portraitVideo}?autoplay=1&loop=1&autopause=0&background=1`)
-              fallbackVideo.setAttribute('src', `https://player.vimeo.com/video/${portraitVideo}?autoplay=1&loop=1&autopause=0&background=1`)      
+              fallbackVideo.setAttribute('data-src', portraitVideo)
+              fallbackVideo.setAttribute('src', portraitVideo)      
             }
           })
         }
