@@ -1,6 +1,6 @@
 @import '../../symlinked-styles/production/variables';
 
-body {
+body.article--full {
   --bright: #AE77C1;
   --mast-accent: #AE77C1;
 
@@ -11,29 +11,53 @@ body {
     height: calc(var(--vh, 1vh) * 100);
     bottom: 0;
     padding-bottom: 0;
+    filter: blur(var(--idx, 0));
+    -webkit-filter: blur(var(--idx, 0));
 
     &__title {
-      filter: blur(var(--idx, 0));
-      -webkit-filter: blur(var(--idx, 0));
       transition: filter 500ms linear;
+      color: white;
+      font-size: 8rem;
+      text-transform: uppercase;
+      text-align: center;
+      /* stylelint-disable declaration-no-important */
+      max-width: 800px!important;
+      width: calc(100% - 40px);
 
       &:hover {
-        filter: blur(0);
+        //filter: blur(0);
       }
+    }
+
+    &__title,
+    &__dek {
+      color: white;
+      text-align: center;
+    }
+
+    &__section {
+      text-align: center;
+    }
+  }
+
+  .conveyor {
+    .conveyor-screen__text {
+      display: none;
     }
   }
 
   .post-content {
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
+    > h1,
+    > h2,
+    > h3,
+    > h4,
+    > h5,
+    > h6 {
       color: var(--bright);
       filter: blur(var(--idx, 0));
       -webkit-filter: blur(var(--idx, 0));
       transition: filter 500ms linear;
+      text-align: center;
 
       &:hover {
         filter: blur(0);
@@ -41,9 +65,40 @@ body {
     }
   }
 
-  &.article--full .post-header__text::before,
-  &.article--full .post-image-credit::before,
-  &.article--full .post-subheader::before {
-    content: none;
+  main .post {
+    &.left,
+    &.right,
+    &.center {
+      .post-header--conveyor .post-header__text {
+        position: absolute;
+        top: 260vh;
+    
+        &.fixed {
+          position: fixed;
+          top: 0;  
+        }
+      }
+    }
+  }
+
+  @media (min-width: $tablet) {
+    main .post {
+      &.left,
+      &.right,
+      &.center {
+        .post-header--conveyor .post-header__text {
+          position: absolute;
+          top: 260vh;
+          margin-left: 0;
+          max-width: 800px;
+          left: calc(50vw - 400px);
+
+          &.fixed {
+            position: fixed;
+            top: 0;  
+          }
+        }
+      }
+    }  
   }
 }

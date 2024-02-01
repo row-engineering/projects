@@ -2,7 +2,16 @@
   const Polution = {
     init() {
       this.title = document.querySelector('.post-header__text__title')
+      this.header = document.querySelector('.post-header__text')
+      this.conveyor = document.querySelector('.conveyor')
+      this.lastScreen = this.conveyor.querySelectorAll('.conveyor-screen')
+      if (this.lastScreen) {
+        this.lastScreen = this.lastScreen[this.lastScreen.length - 1]
+        this.conveyorHeight = this.conveyor.getBoundingClientRect().height
+      }
+      this.addHeaderFade()
       this.addBlurTextEffect()
+      this.addHeader()
     },
 
     addBlurTextEffect() {
@@ -33,7 +42,30 @@
       headings.forEach((heading) => {
         headerObserver.observe(heading)
       })
-      headerObserver.observe(this.title)
+    },
+
+    addHeader() {
+      const observer = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+          if (mutation.attributeName === 'class' && mutation.target.classList.contains('conveyor--fixed')) {
+            this.header.classList.add('fixed')
+          } else {
+            this.header.classList.remove('fixed')
+          }
+        });
+      });
+
+      const config = { attributes: true, childList: false, subtree: false };
+      observer.observe(this.conveyor, config)
+      window.addEventListener('scroll', () =>  this.addHeaderFade())
+    },
+
+    addHeaderFade() {
+      let bottom = this.lastScreen.getBoundingClientRect().bottom
+      if (bottom > 0) {
+        let percent = 10 - ((this.lastScreen.getBoundingClientRect().bottom / this.conveyorHeight) * 10) 
+        this.header.setAttribute('style', `--idx: ${percent}px`)  
+      }
     }
   }
   Polution.init()
