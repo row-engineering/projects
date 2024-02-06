@@ -28,7 +28,7 @@
               }
 
               let percent = 5 - ((element.getBoundingClientRect().y / totalHeight) * 5)
-              element.setAttribute('style', `--idx: ${percent}px`)
+              element.setAttribute('style', `--blur: ${percent}px;`)
               if (element.getBoundingClientRect().y < 0) {
                 window.removeEventListener('scroll', scrollFade);
               }
@@ -64,7 +64,7 @@
       let bottom = this.lastScreen.getBoundingClientRect().bottom
       if (bottom > 0) {
         let percent = 10 - ((this.lastScreen.getBoundingClientRect().bottom / this.conveyorHeight) * 10) 
-        this.header.setAttribute('style', `--idx: ${percent}px`)  
+        this.header.setAttribute('style', `--blur: ${percent}px; --opacity: calc(1 - ${percent}/10);`)  
       }
     }
   }
