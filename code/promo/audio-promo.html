@@ -25,6 +25,17 @@
         font-style: normal;
         font-display: swap;
       }
+
+      @font-face {
+        font-family: "Moderat";
+        src: url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/Moderat-Bold.woff2") format("woff2"), 
+        url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/Moderat-Bold.woff") format("woff"), 
+        url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/Moderat-Bold.eot?#iefix") format("embedded-opentype");
+        font-weight: bold;
+        font-style: normal;
+        font-display: swap; 
+      }
+
       html,
       body {
         margin: 0;
@@ -70,14 +81,15 @@
 
       .podcast-player--promo .podcast-player__episode-title {
         font-family: Moderat, sans-serif;
-        font-size: 24px;
+        font-size: 16px;
         margin-top: 0;
         margin-bottom: 9px;
+        font-weight: bold;
       }
 
       .podcast-player__episode-desc {
         display: -webkit-box;
-        -webkit-line-clamp: 3;
+        -webkit-line-clamp: 4;
         -webkit-box-orient: vertical;
         overflow: hidden;
         margin: 5px 0 0;
@@ -96,6 +108,7 @@
         display: flex;
         justify-content: space-between;
         margin-top: 15px;
+        padding-bottom: 5px;
       }
 
       .social_links {
@@ -137,7 +150,30 @@
         background-color: white;
       }
 
-      @media (min-width: 400px) {
+      @media (max-width: 250px) {
+        .podcast-player--promo .podcast-player__episode-title {
+          display: none;
+        }
+        .podcast-player__episode-desc p {
+          line-height: 1.1;
+        }
+
+        .podcast-player--promo .podcast-player__episode-title {
+          margin-bottom: 5px;
+        }
+
+        .podcast-player--promo .podcast-player__thumbnail {
+          width: 85px;
+          height: 85px;
+        }
+
+        .podcast-player__episode-desc {
+          margin-top: 0;
+          -webkit-line-clamp: 5;
+        }
+      }
+
+      @media (min-width: 520px) {
         .podcast-player--promo .podcast-player__thumbnail {
           width: 115px;
           height: 115px;
@@ -154,6 +190,7 @@
 
         .podcast-player--promo .podcast-player__episode-title {
           margin-bottom: 17px;
+          font-size: 24px;
         }
 
         .social_links span {
@@ -166,6 +203,10 @@
 
         .button {
           padding: 0 35px;
+        }
+
+        .podcast-player__episode-desc {
+          -webkit-line-clamp: 3;
         }
       }
     </style>
