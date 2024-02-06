@@ -1,9 +1,12 @@
 @import '../../symlinked-styles/production/variables';
 
 body.article--full {
-  --bright: #AE77C1;
-  --mast-accent: #AE77C1;
+  --bright: #804F91;
+  --mast-accent: #804F91;
+  --body: #FAF7F1;
 
+  background: #FAF7F1;
+  
   .post-header__text {
     display: flex;
     flex-direction: column;
@@ -11,18 +14,35 @@ body.article--full {
     height: calc(var(--vh, 1vh) * 100);
     bottom: 0;
     padding-bottom: 0;
-    filter: blur(var(--idx, 0));
-    -webkit-filter: blur(var(--idx, 0));
 
     &__title {
       transition: filter 500ms linear;
       color: white;
-      font-size: 8rem;
+      font-size: 4.5rem;
+      letter-spacing: 10px;
+      text-indent: -30px;
+      direction: rtl;
+      display: block;
       text-transform: uppercase;
       text-align: center;
       /* stylelint-disable declaration-no-important */
       max-width: 800px!important;
       width: calc(100% - 40px);
+
+      span {
+        font-size: min(10vw, 20rem);
+        letter-spacing: 5rem;
+        text-indent: -5rem;
+        direction: rtl;
+        display: block;
+        margin-top: 30px;
+        margin-bottom: 45px;      
+        -webkit-filter: blur(var(--blur, 0));
+        filter: blur(var(--blur, 0));
+        opacity: var(--opacity, 1);
+        transition: filter 500ms linear, opacity 500ms linear, color 500ms linear;  
+        text-shadow: 0px 0px calc(var(--blur) * 4) #E4E4E4 !important;
+      }
 
       &:hover {
         //filter: blur(0);
@@ -37,6 +57,7 @@ body.article--full {
 
     &__section {
       text-align: center;
+      margin-bottom: 80px;
     }
   }
 
@@ -54,12 +75,18 @@ body.article--full {
     > h5,
     > h6 {
       color: var(--bright);
-      filter: blur(var(--idx, 0));
-      -webkit-filter: blur(var(--idx, 0));
-      transition: filter 500ms linear;
+      -webkit-filter: blur(var(--blur, 0));
+      filter: blur(var(--blur, 0));
+      opacity: var(--opacity, 1);
+      transition: filter 500ms linear, opacity 500ms linear, color 500ms linear;  
+      text-shadow: 0px 0px calc(var(--blur) * 4) #E4E4E4 !important;
       text-align: center;
+      padding-top: 15px;
+      padding-bottom: 5px;
+
 
       &:hover {
+        -webkit-filter: blur(0);
         filter: blur(0);
       }
     }
