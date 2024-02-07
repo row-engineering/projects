@@ -8,8 +8,15 @@ if (mainCC) {
         if (darkMode) { darkMode = 'false' }    
         stub.classList.add('promo__container')
      
-        stub.innerHTML = `<div  class="promo">
-        <iframe src="/wp-content/projects/code/promo/audio-promo.html?dark=${darkMode}" height="183" title="Long Reads Audio Articles Promo"></iframe>
-    </div>`
+        stub.innerHTML = `<div class="promo">
+            <iframe src="/wp-content/projects/code/promo/audio-promo.html?dark=${darkMode}" height="156" title="Long Reads Audio Articles Promo"></iframe>
+        </div>`
+
+        const iframe = document.querySelector('.promo__container .promo iframe')
+        window.addEventListener('message', e => {
+            if (e.origin === location.origin && iframe) {
+                iframe.height = `${e.data}px`
+            }
+        })
     }
 }

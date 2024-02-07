@@ -1,5 +1,16 @@
 <html>
   <head>
+    <script>
+      let container = ''
+      document.addEventListener("DOMContentLoaded", function(){
+        container = document.querySelector('.podcast-player--promo')
+        window.parent.postMessage(container.clientHeight, location.origin)
+      });
+
+      window.addEventListener('resize', () => {
+        window.parent.postMessage(container.clientHeight, location.origin)
+      })  
+    </script>
     <style>
       @font-face {
         font-family: "Input Mono";
