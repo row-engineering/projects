@@ -9,6 +9,9 @@
 		padding-bottom: 30px;
 		border-bottom: 1px solid var(--pumice);
 	}
+	iframe {
+		width: 100%;
+	}
 
 	@media (min-width: $tablet) and (max-width: 991px) {
 		padding: 25px 0;

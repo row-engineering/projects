@@ -64,8 +64,8 @@
 
       .podcast-player--promo .podcast-player__thumbnail {
         grid-area: thumb;
-        width: 94px;
-        height: 94px;
+        width: 80px;
+        height: 80px;
         margin: 0;
       }
 
@@ -83,15 +83,11 @@
         font-family: Moderat, sans-serif;
         font-size: 16px;
         margin-top: 0;
-        margin-bottom: 9px;
+        margin-bottom: 8px;
         font-weight: bold;
       }
 
       .podcast-player__episode-desc {
-        display: -webkit-box;
-        -webkit-line-clamp: 4;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
         margin: 5px 0 0;
         font-size: 12px;
       }
@@ -99,7 +95,8 @@
       .podcast-player__episode-desc p {
         color: var(--white, white);
         font-family: Moderat, sans-serif;
-        font-size: 14px;
+        font-size: 12px;
+        line-height: 1.25;
         margin: 0;
       }
 
@@ -151,25 +148,28 @@
       }
 
       @media (max-width: 250px) {
-        .podcast-player--promo .podcast-player__episode-title {
-          display: none;
-        }
-        .podcast-player__episode-desc p {
-          line-height: 1.1;
+        .podcast-player__wrapper {
+          padding: 15px;
         }
 
         .podcast-player--promo .podcast-player__episode-title {
           margin-bottom: 5px;
+          font-size: 14px;
         }
 
         .podcast-player--promo .podcast-player__thumbnail {
-          width: 85px;
-          height: 85px;
+          width: 75px;
+          height: 75px;
         }
 
         .podcast-player__episode-desc {
           margin-top: 0;
-          -webkit-line-clamp: 5;
+        }
+      }
+
+      @media (min-width: 320px) and (max-width: 520px) {
+        .podcast-player__episode-desc p {
+          font-size: 14px;
         }
       }
 
@@ -189,8 +189,12 @@
         }
 
         .podcast-player--promo .podcast-player__episode-title {
-          margin-bottom: 17px;
-          font-size: 24px;
+          margin-bottom: 10px;
+          font-size: 22px;
+        }
+
+        .podcast-player__episode-desc p {
+          font-size: 16px;
         }
 
         .social_links span {
@@ -203,10 +207,6 @@
 
         .button {
           padding: 0 35px;
-        }
-
-        .podcast-player__episode-desc {
-          -webkit-line-clamp: 3;
         }
       }
     </style>
@@ -225,7 +225,7 @@
             <h3 class="podcast-player__episode-title">Long Reads</h3>
             <div class="podcast-player__episode-desc">
               <p>
-                In this new audio series, we bring you Rest of World's best feature-length articles, narrated by us.
+                In this new audio series, we bring you our best feature-length articles, narrated by us.
               </p>
             </div>
           </div>
