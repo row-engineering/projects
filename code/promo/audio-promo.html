@@ -1,15 +1,15 @@
 <html>
   <head>
     <script>
-      let container = ''
-      document.addEventListener("DOMContentLoaded", function(){
-        container = document.querySelector('.podcast-player--promo')
-        window.parent.postMessage(container.clientHeight, location.origin)
+      let container = "";
+      document.addEventListener("DOMContentLoaded", function () {
+        container = document.querySelector(".podcast-player--promo");
+        window.parent.postMessage(container.clientHeight, location.origin);
       });
 
-      window.addEventListener('resize', () => {
-        window.parent.postMessage(container.clientHeight, location.origin)
-      })  
+      window.addEventListener("resize", () => {
+        window.parent.postMessage(container.clientHeight, location.origin);
+      });
     </script>
     <style>
       @font-face {
@@ -39,12 +39,15 @@
 
       @font-face {
         font-family: "Moderat";
-        src: url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/Moderat-Bold.woff2") format("woff2"), 
-        url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/Moderat-Bold.woff") format("woff"), 
-        url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/Moderat-Bold.eot?#iefix") format("embedded-opentype");
+        src: url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/Moderat-Bold.woff2")
+            format("woff2"),
+          url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/Moderat-Bold.woff")
+            format("woff"),
+          url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/Moderat-Bold.eot?#iefix")
+            format("embedded-opentype");
         font-weight: bold;
         font-style: normal;
-        font-display: swap; 
+        font-display: swap;
       }
 
       html,
@@ -87,7 +90,7 @@
 
       .podcast-player__episode {
         grid-area: episode;
-        color: var(--white, white);
+        color: white;
       }
 
       .podcast-player--promo .podcast-player__episode-title {
@@ -98,17 +101,27 @@
         font-weight: bold;
       }
 
+      .podcast-player--promo .podcast-player__episode-title a {
+        color: white;
+        text-decoration: none;
+      }
+
       .podcast-player__episode-desc {
         margin: 5px 0 0;
         font-size: 12px;
       }
 
       .podcast-player__episode-desc p {
-        color: var(--white, white);
+        color: white;
         font-family: Moderat, sans-serif;
         font-size: 12px;
         line-height: 1.25;
         margin: 0;
+      }
+
+      .podcast-player__episode-desc p a {
+        text-decoration: none;
+        color: white;
       }
 
       .podcast-player__links {
@@ -130,7 +143,7 @@
       }
 
       .social_links svg {
-        fill: var(--white, white);
+        fill: white;
         width: 15px;
         height: 15px;
       }
@@ -226,17 +239,24 @@
     <div class="podcast-player__container">
       <div class="podcast-player podcast-player--promo">
         <div class="podcast-player__wrapper">
-          <figure class="podcast-player__thumbnail">
-            <img
-              alt="Long Reads thumbnail"
-              src="/wp-content/uploads/listen/remainder-of-world/thumbnail.jpg"
-            />
-          </figure>
+          <a href="/listen/long-reads" target="_parent">
+            <figure class="podcast-player__thumbnail">
+              <img
+                alt="Long Reads thumbnail"
+                src="/wp-content/uploads/listen/remainder-of-world/thumbnail.jpg"
+              />
+            </figure>
+          </a>
           <div class="podcast-player__episode">
-            <h3 class="podcast-player__episode-title">Long Reads</h3>
+            <h3 class="podcast-player__episode-title">
+              <a href="/listen/long-reads" target="_parent">Long Reads</a>
+            </h3>
             <div class="podcast-player__episode-desc">
               <p>
-                In this new audio series, we bring you our best feature-length articles, narrated by us.
+                <a href="/listen/long-reads" target="_parent">
+                  In this new audio series, we bring you our best feature-length
+                  articles, narrated by us.  
+                </a>
               </p>
             </div>
           </div>
@@ -245,8 +265,8 @@
               <span>SUBSCRIBE</span>
               <a
                 class="spotify-link meta"
-                href="https://open.spotify.com/show/1oadBQaubZZpsHiVfVsXHs"
-                target="_blank"
+                href="https://open.spotify.com/show/4mqFZZV8DMVeN80VwUumP4"
+                target="_parent"
                 rel="noopener noreferrer"
               >
                 <svg
@@ -273,8 +293,8 @@
               </a>
               <a
                 class="apple-podcasts-link meta"
-                href="https://open.spotify.com/show/1oadBQaubZZpsHiVfVsXHs"
-                target="_blank"
+                href="https://podcasts.apple.com/us/podcast/long-reads/id1729547310"
+                target="_parent"
                 rel="noopener noreferrer"
               >
                 <svg
@@ -294,8 +314,8 @@
               </a>
               <a
                 class="rss-link meta"
-                href="https://open.spotify.com/show/1oadBQaubZZpsHiVfVsXHs"
-                target="_blank"
+                href="/feed/listen/long-reads/"
+                target="_parent"
                 rel="noopener noreferrer"
               >
                 <svg
@@ -322,9 +342,7 @@
               </a>
             </div>
           </div>
-          <a
-            class="button"
-            href="http://restofworld.org/listen/remainder-of-world/"
+          <a class="button" target="_parent" href="/listen/long-reads/"
             >LISTEN</a
           >
         </div>
