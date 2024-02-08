@@ -52,6 +52,11 @@
     },
 
     addHeader() {
+      let isFixed = document.querySelector('.conveyor--fixed')
+      if (isFixed) {
+        this.header.classList.add('fixed')
+      }
+      
       const observer = new MutationObserver((mutations) => {
         mutations.forEach((mutation) => {
           if (mutation.attributeName === 'class' && mutation.target.classList.contains('conveyor--fixed')) {
