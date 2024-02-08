@@ -10,6 +10,7 @@
 
   .post-header {
     height: auto;
+		min-height: calc(var(--vh, 1vh) * 100);
 
     &__text {
       opacity: 0;
