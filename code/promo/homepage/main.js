@@ -51,7 +51,7 @@
 					<use xlink:href="#X"></use>
 				</svg>
 			</div>
-				<iframe src="/wp-content/projects/code/promo/end-of-year-homepage.html" height="175" title="End of Year Donation Promo"></iframe>
+				<iframe src="/wp-content/projects/code/promo/end-of-year-homepage.html?location=homepage" height="175" title="End of Year Donation Promo"></iframe>
 		</div>
 	`
 			this.header.insertAdjacentHTML('afterbegin', hpPromoHTML)

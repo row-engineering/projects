@@ -9,7 +9,7 @@ if (mainCC) {
         stub.classList.add('promo__container')
      
         stub.innerHTML = `<div class="promo">
-            <iframe src="/wp-content/projects/code/promo/audio-promo.html?dark=${darkMode}" height="156" title="Long Reads Audio Articles Promo"></iframe>
+            <iframe src="/wp-content/projects/code/promo/audio-promo.html?location=homepage" height="156" title="Long Reads Audio Articles Promo"></iframe>
         </div>`
 
         const iframe = document.querySelector('.promo__container .promo iframe')

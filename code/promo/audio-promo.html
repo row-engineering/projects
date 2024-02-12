@@ -4,11 +4,18 @@
       let container = "";
       document.addEventListener("DOMContentLoaded", function () {
         container = document.querySelector(".podcast-player--promo");
-        window.parent.postMessage(container.clientHeight, location.origin);
+        window.parent.postMessage(container.clientHeight + 5, location.origin);
+
+        const params = new URLSearchParams(location.search);
+        const viewFrom = params.get('location');
+        let links = container.querySelectorAll('.promo-link');
+        links.forEach((link) => {
+          link.href = link.href + '?location=' + viewFrom
+        })
       });
 
       window.addEventListener("resize", () => {
-        window.parent.postMessage(container.clientHeight, location.origin);
+        window.parent.postMessage(container.clientHeight + 5, location.origin);
       });
     </script>
     <style>
@@ -74,6 +81,10 @@
         grid-template-columns: auto 1fr;
         grid-column-gap: 15px;
         padding: 20px;
+      }
+
+      .podcast-player__wrapper > a:first-child {
+        grid-area: thumb;
       }
 
       .podcast-player--promo .podcast-player__thumbnail {
@@ -239,21 +250,21 @@
     <div class="podcast-player__container">
       <div class="podcast-player podcast-player--promo">
         <div class="podcast-player__wrapper">
-          <a href="/listen/long-reads" target="_parent">
+          <a href="/listen/long-reads" target="_parent" class="promo-link">
             <figure class="podcast-player__thumbnail">
               <img
                 alt="Long Reads thumbnail"
-                src="/wp-content/uploads/listen/remainder-of-world/thumbnail.jpg"
+                src="/wp-content/uploads/listen/long-reads/thumbnail.jpg"
               />
             </figure>
           </a>
           <div class="podcast-player__episode">
             <h3 class="podcast-player__episode-title">
-              <a href="/listen/long-reads" target="_parent">Long Reads</a>
+              <a href="/listen/long-reads" target="_parent" class="promo-link">Long Reads</a>
             </h3>
             <div class="podcast-player__episode-desc">
               <p>
-                <a href="/listen/long-reads" target="_parent">
+                <a href="/listen/long-reads" target="_parent" class="promo-link">
                   In this new audio series, we bring you our best feature-length
                   articles, narrated by us.  
                 </a>
@@ -342,7 +353,7 @@
               </a>
             </div>
           </div>
-          <a class="button" target="_parent" href="/listen/long-reads/"
+          <a class="button promo-link" target="_parent" href="/listen/long-reads/"
             >LISTEN</a
           >
         </div>
