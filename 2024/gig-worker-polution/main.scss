@@ -1,4 +1,5 @@
 @import '../../symlinked-styles/production/variables';
+@import '../../symlinked-styles/production/helpers';
 
 body.article--full {
   --bright: #804F91;
@@ -7,6 +8,9 @@ body.article--full {
 
   background: #FAF7F1;
 
+	/*******************
+	 * CONVEYOR HEADER *
+	 *******************/
   .post-header--conveyor {
     .post-header__text {
       display: flex;
@@ -64,21 +68,81 @@ body.article--full {
       }
     }
 
+		.conveyor {
+			.conveyor-screen__text {
+				display: none;
+			}
+		}
   }
 
-  .conveyor {
-    .conveyor-screen__text {
-      display: none;
+  main .post {
+    &.left,
+    &.right,
+    &.center {
+      .post-header--conveyor .post-header__text {
+        position: absolute;
+        top: calc((250 * var(--vh, 1vh)) + 80px);
+        margin: 0 20px;
+
+        &.fixed {
+          position: fixed;
+          top: 0;
+        }
+
+				@media (min-width: $fullwell) {
+					margin-left: calc(50vw - $half-content-width);
+
+          &__title {
+            font-size: 3.4rem;
+
+            span {
+              letter-spacing: 6rem;
+              text-indent: calc(-6rem - 15px);
+              font-size: 13rem;
+						}
+          }
+
+          &__dek {
+            font-size: 2rem;
+            margin-top: 15px;
+          }
+				}
+
+				@media (min-width: $tablet) {
+					position: absolute;
+          top: calc((250 * var(--vh, 1vh)) + 120px);
+          margin-left: 0;
+          margin-right: 0;
+          max-width: 800px;
+          width: 800px;
+          left: calc(50vw - 400px);
+
+          &.fixed {
+            position: fixed;
+            top: 0;
+          }
+
+          &__dek {
+            margin: 20px 40px;
+          }
+      	}
+
+				@media (min-width: $desktop) {
+					&__title span {
+						font-size: 16rem;
+					}
+				}
+      }
     }
   }
 
+	/*******************
+	 * BLURRY HEADINGS *
+	 *******************/
   .post-content {
     >h1,
     >h2,
-    >h3,
-    >h4,
-    >h5,
-    >h6 {
+    >h3 {
       color: var(--bright);
       -webkit-filter: blur(var(--blur, 0));
       filter: blur(var(--blur, 0));
@@ -98,86 +162,44 @@ body.article--full {
     }
   }
 
-  main .post {
-    &.left,
-    &.right,
-    &.center {
-      .post-header--conveyor .post-header__text {
-        position: absolute;
-        top: calc((250 * var(--vh, 1vh)) + 80px);
-        margin: 0 20px;
+	/*****************
+	 * INLINE VIDEOS *
+	 *****************/
+	.smog-video {
+		max-width: 1000px;
+	
+		&__heading {
+			font-size: 2rem;
+    	line-height: 1.6;
+			text-transform: uppercase;
 
-        &.fixed {
-          position: fixed;
-          top: 0;
-        }
-      }
-    }
-  }
+			.video-place {
+				color: var(--bright);
+				margin-right: 10px;
+			}
 
-  @media (min-width: $fullwell) {
-    main .post {
-      &.left,
-      &.right,
-      &.center {
-        .post-header--conveyor .post-header__text {
-          margin-left: calc(50vw - $half-content-width);
+			.video-time {
+				color: var(--ash, $ash);
+				font-weight: normal;
+			}
+		}
 
-          &__title {
-            font-size: 3.4rem;
+		.image__container {
+			position: relative;
+			margin: 20px 0;
+		}
 
-            span {
-              letter-spacing: 6rem;
-              text-indent: calc(-6rem - 15px);
-              font-size: 13rem;
-                      }
-          }
+		iframe {
+			width: min(100vw, 1000px);
+			max-width: none;
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
 
-          &__dek {
-            font-size: 2rem;
-            margin-top: 15px;
-          }
-        }
-      }
-    }
-  }
-
-  @media (min-width: $tablet) {
-    main .post {
-      &.left,
-      &.right,
-      &.center {
-        .post-header--conveyor .post-header__text {
-          position: absolute;
-          top: calc((250 * var(--vh, 1vh)) + 120px);
-          margin-left: 0;
-          margin-right: 0;
-          max-width: 800px;
-          width: 800px;
-          left: calc(50vw - 400px);
-
-          &.fixed {
-            position: fixed;
-            top: 0;
-          }
-
-          &__dek {
-            margin: 20px 40px;
-          }
-        }
-      }
-    }
-  }
-
-  @media (min-width: $desktop) {
-    main .post {
-      &.left,
-      &.right,
-      &.center {
-        .post-header--conveyor .post-header__text__title span {
-            font-size: 16rem;
-        }
-      }
-  }
-}
+			&.video-landscape {
+				height: min(56.25vw, 562px);
+			}
+		}
+	}
 }
