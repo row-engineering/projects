@@ -29,7 +29,7 @@
       this.title.innerHTML = words.join(' ') + ' <span class="highlight">' + lastWord + '</span>'
     },
 
-    blurHeaderOnScroll() {
+    blurHeaderOnScroll() {		
       let isFixed = document.querySelector('.conveyor--fixed')
       if (isFixed) {
         this.header.classList.add('fixed')
@@ -56,6 +56,13 @@
         let percent = 10 - ((this.lastScreen.getBoundingClientRect().bottom / this.conveyorHeight) * 10)
         this.header.setAttribute('style', `--blur: ${percent}px; --opacity: calc(1 - ${percent}/10);`)
       }
+
+	  // fix bug where if user scrolls up to quickly, conveyor isn't fixed
+	  let headerTop = this.conveyor.getBoundingClientRect().top
+
+	  if (headerTop > window.innerHeight * -1 && headerTop <= 0) {
+		this.header.classList.add('fixed')
+	  } 
     },
 
     blurHeadings() {
