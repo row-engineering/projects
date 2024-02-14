@@ -30,23 +30,6 @@
     },
 
     blurHeaderOnScroll() {		
-      //let isFixed = document.querySelector('.conveyor--fixed')
-      //if (isFixed) {
-      //  this.header.classList.add('fixed')
-      //}
-
-      const observer = new MutationObserver((mutations) => {
-        mutations.forEach((mutation) => {
-          if (mutation.attributeName === 'class' && mutation.target.classList.contains('conveyor--fixed')) {
-            this.header.classList.add('fixed')
-          } else {
-            this.header.classList.remove('fixed')
-          }
-        });
-      });
-
-      //const config = { attributes: true, childList: false, subtree: false };
-      //observer.observe(this.conveyor, config)
       window.addEventListener('scroll', () =>  this.blurHeader())
     },
 
@@ -59,7 +42,7 @@
 
 	  // fix bug where if user scrolls up to quickly, conveyor isn't fixed
 	  let conveyor = this.conveyor.getBoundingClientRect()
-	  if (conveyor.top <= 0 && conveyor.bottom >= window.innerHeight) {
+	  if (conveyor.bottom >= window.innerHeight) {
 		this.header.classList.add('fixed')
 	  } else {
 		this.header.classList.remove('fixed')
