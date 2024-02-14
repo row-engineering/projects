@@ -10,7 +10,7 @@
         const viewFrom = params.get('location');
         let links = container.querySelectorAll('.promo-link');
         links.forEach((link) => {
-          link.href = link.href + '?location=' + viewFrom
+          link.href = link.href + '?utm_location=' + viewFrom + '_promo&utm_campaign=long_reads'
         })
       });
 
