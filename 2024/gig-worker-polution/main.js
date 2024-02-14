@@ -151,7 +151,7 @@
 				this.videos.containers.forEach(contObj => {
 					if (contObj.iframe && contObj.portraitID) {	// if no portrait ID, then it's not responsive anyway so we skip
 						const newURL = orientation === 'portrait' ? this.getVimeoURL(contObj.portraitID) : this.getVimeoURL(contObj.landscapeID)
-						iframe.className = `video-${orientation}`
+						contObj.iframe.className = `video-${orientation}`
 						if (contObj.iframe.src) {
 							contObj.iframe.src = newURL
 						} else {
