@@ -170,9 +170,9 @@ body.article--full {
 	 * INLINE VIDEOS *
 	 *****************/
 	.smog-video {
-		max-width: 1000px;
-		margin: 0 0 20px;
-	
+		max-width: none;
+		margin: 0 auto 20px;
+
 		&__heading {
 			font-size: 2rem;
     	line-height: 1.6;
@@ -204,17 +204,30 @@ body.article--full {
 			transform: translate(-50%, -50%);
 		}
 
-		&.video-landscape .image__container {
+		&.video-landscape {
 			width: min(100vw, 1000px);
-			height: min(56.25vw, 562px);
+
+			.image__container {
+				height: min(56.25vw, 562px);
+			}
 		}
 
-		&.video-portrait .image__container {
-			height: 177.78vw;
+		&.video-portrait {
+			.image__container {
+				height: 177.78vw;
+			}
+
+			img {
+				display: none;
+			}
 
 			@media (min-aspect-ratio: .42) {
-				width: calc(80 * var(--vh, 1vh) / 16 * 9);
-				height: calc(80 * var(--vh, 1vh));
+				width: calc(85 * var(--vh, 1vh) / 16 * 9);
+				margin-left: 20px;
+
+				.image__container {
+					height: calc(85 * var(--vh, 1vh));
+				}
 			}
 		}
 	}
