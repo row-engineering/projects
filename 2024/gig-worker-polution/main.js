@@ -113,15 +113,17 @@
 				if (container) {
 					const videoHTML = '<iframe width="100%" height="100%" scrolling="no" frameborder="0"></iframe>'
 					container.insertAdjacentHTML('beforeend', videoHTML)
-					
+
 					contObj.iframe = container.querySelector('iframe')
 
 					if (this.videos.orientation === 'portrait' && contObj.portraitID) {
 						contObj.iframe.dataset.src = this.getVimeoURL(contObj.portraitID)
-						contObj.iframe.className = 'video-portrait'
+						contObj.el.classList.remove('video-landscape')
+						contObj.el.classList.add('video-portrait')
 					} else {
 						contObj.iframe.dataset.src = this.getVimeoURL(contObj.landscapeID)
-						contObj.iframe.className = 'video-landscape'
+						contObj.el.classList.remove('video-portrait')
+						contObj.el.classList.add('video-landscape')
 					}
 
 				}
@@ -141,8 +143,17 @@
 			if (this.videos.orientation !== orientation) {
 				this.videos.containers.forEach(contObj => {
 					if (contObj.iframe && contObj.portraitID) {	// if no portrait ID, then it's not responsive anyway so we skip
-						const newURL = orientation === 'portrait' ? this.getVimeoURL(contObj.portraitID) : this.getVimeoURL(contObj.landscapeID)
-						contObj.iframe.className = `video-${orientation}`
+						let newURL
+						if (orientation === 'portrait') {
+							newURL = this.getVimeoURL(contObj.portraitID)
+							contObj.el.classList.remove('video-landscape')
+							contObj.el.classList.add('video-portrait')
+						} else {
+							newURL = this.getVimeoURL(contObj.landscapeID)
+							contObj.el.classList.remove('video-portrait')
+							contObj.el.classList.add('video-landscape')
+						}
+
 						if (contObj.iframe.src) {
 							contObj.iframe.src = newURL
 						} else {
@@ -161,7 +172,7 @@
 				if (bits.length >= 3) {
 					const time = bits.pop()
 					const place = bits.join(', ')
-					
+
 					const headingHTML = `
 						<h5 class="smog-video__heading">
 							<span class="video-place">${place}</span>
