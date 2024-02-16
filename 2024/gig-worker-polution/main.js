@@ -1,3 +1,5 @@
+import loadScript from '../../shared/utils/load-script'
+
 (function () {
   const Pollution = {
     init() {
@@ -29,7 +31,7 @@
       this.title.innerHTML = words.join(' ') + ' <span class="highlight">' + lastWord + '</span>'
     },
 
-    blurHeaderOnScroll() {		
+    blurHeaderOnScroll() {
       window.addEventListener('scroll', () =>  this.blurHeader())
     },
 
@@ -40,13 +42,13 @@
         this.header.setAttribute('style', `--blur: ${percent}px; --opacity: calc(1 - ${percent}/10);`)
       }
 
-	  // fix bug where if user scrolls up to quickly, conveyor isn't fixed
-	  let conveyor = this.conveyor.getBoundingClientRect()
-	  if (conveyor.bottom >= window.innerHeight) {
-		this.header.classList.add('fixed')
-	  } else {
-		this.header.classList.remove('fixed')
-	  }
+			// fix bug where if user scrolls up to quickly, conveyor isn't fixed
+			let conveyor = this.conveyor.getBoundingClientRect()
+			if (conveyor.bottom >= window.innerHeight) {
+				this.header.classList.add('fixed')
+			} else {
+				this.header.classList.remove('fixed')
+			}
     },
 
     blurHeadings() {
@@ -89,6 +91,8 @@
 				this.insertVideo(contObj)
 				this.styleHeading(contObj.el)
 			})
+
+			loadScript( 'vimeo/player.min.js', () => this.addPauseAbility() )
 
 			window.addEventListener('debouncedresize', () => this.setVideoOrientation())
 		},
@@ -169,7 +173,7 @@
 			const placeTime = el.querySelector('.figcaption__caption strong')
 			if (placeTime) {
 				const bits = placeTime.innerText.split(', ')
-				if (bits.length >= 3) {
+				if (bits.length >= 2) {
 					const time = bits.pop()
 					const place = bits.join(', ')
 
@@ -185,6 +189,62 @@
 				}
 			}
 		},
+
+		addPauseAbility() {
+			if (window.Vimeo && Vimeo.Player) {
+				this.videos.containers.forEach(contObj => {
+					if (contObj.iframe.src)	{
+						this.initVimeoObject(contObj)
+					} else {
+						const observer = new MutationObserver(mutations => {
+							mutations.forEach(mutationRecord => {
+								const iframe = mutationRecord.target
+								if (!!iframe.src) {
+									this.initVimeoObject(contObj)
+								}
+							})
+						})
+						observer.observe(contObj.iframe, { attributes : true, attributeFilter : ['src'] })
+					}
+				})
+			}
+		},
+
+		initVimeoObject(contObj) {
+			contObj.vimeo = new Vimeo.Player(contObj.iframe)
+			contObj.vimeo.getAutopause().then(paused => {
+				this.addPauseBtn(contObj, paused)
+				this.addPauseBtnListener(contObj)
+			})
+		},
+
+		addPauseBtn(contObj, paused) {
+			const container = contObj.el
+			const playState = paused ? 'paused' : 'playing'
+
+			const buttonHTML = `
+				<button class="smog-video__pause-btn" data-state="${playState}" aria-label="toggle playing video">
+					<svg class="play-icon"><use xlink:href="#play"></use></svg>
+					<svg class="pause-icon"><use xlink:href="#pause"></use></svg>
+				</button>
+			`
+			container.insertAdjacentHTML('afterbegin', buttonHTML)
+		},
+
+		addPauseBtnListener(contObj) {
+			const btn = contObj.el.querySelector('.smog-video__pause-btn')
+			btn.addEventListener('click', () => {
+				contObj.vimeo.getPaused().then(paused => {
+					if (paused) {
+						contObj.vimeo.play()
+						btn.dataset.state = 'playing'
+					} else {
+						contObj.vimeo.pause()
+						btn.dataset.state = 'paused'
+					}
+				})
+			})
+		}
   }
 
   Pollution.init()

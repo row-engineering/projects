@@ -170,6 +170,7 @@ body.article--full {
 	 * INLINE VIDEOS *
 	 *****************/
 	.smog-video {
+		position: relative;
 		max-width: none;
 		margin: 0 auto 20px;
 
@@ -186,6 +187,39 @@ body.article--full {
 			.video-time {
 				color: var(--ash, $ash);
 				font-weight: normal;
+			}
+		}
+
+		&__pause-btn {
+			position: absolute;
+			top: -55px;
+			right: 20px;
+			width: 37px;
+			height: 37px;
+			border-radius: 50%;
+			border: 1px solid var(--ash, $ash);
+			cursor: pointer;
+
+			svg {
+				width: 15px;
+				height: 100%;
+				fill: var(--ash, $ash);
+			}
+
+			&[data-state="paused"] {
+				.pause-icon {
+					display: none;
+				}
+
+				.play-icon {
+					transform: translateX(2px);
+				}
+			}
+
+			&[data-state="playing"] {
+				.play-icon {
+					display: none;
+				}
 			}
 		}
 
@@ -221,14 +255,14 @@ body.article--full {
 				display: none;
 			}
 
-			@media (min-aspect-ratio: .42) {
-				width: calc(85 * var(--vh, 1vh) / 16 * 9);
-				margin-left: 20px;
+			// @media (min-aspect-ratio: .42) {
+			// 	width: calc(85 * var(--vh, 1vh) / 16 * 9);
+			// 	margin-left: 20px;
 
-				.image__container {
-					height: calc(85 * var(--vh, 1vh));
-				}
-			}
+			// 	.image__container {
+			// 		height: calc(85 * var(--vh, 1vh));
+			// 	}
+			// }
 		}
 	}
 }
