@@ -8,7 +8,7 @@ body.article--full {
 
   background: #FAF7F1;
 
-  .masthead {
+  &:not(.mast-ahoy) .masthead {
     z-index: 101;
   }
 	/*******************
