@@ -177,25 +177,25 @@
 			}
 		}
 	}
-	
+
 	&.tech-markets--nav-open {
 		overflow: hidden;
-	
+
 		.nav__background {
 			opacity: .4;
 			pointer-events: all;
 		}
-	
+
 		.tech-markets__nav {
 			&-toggle svg {
 				transform: rotate(180deg) scaleX(0.8);
 			}
-	
+
 			&-menu {
 				pointer-events: all;
 				transform: scaleX(1);
 				transition: transform 300ms $outexpo;
-	
+
 				.tech-markets__toc {
 					opacity: 1;
 					transition: opacity 300ms ease-in 250ms;
@@ -207,19 +207,19 @@
   .post-content>p.has-drop-cap>span:first-child {
     color: $basalt;
   }
-	
+
 	@media (min-width: $desktop) {
 		.tech-markets__nav {
 			&-header {
 				transition: top 1s $outexpo;
 				pointer-events: none;
 			}
-			
+
 			&-toggle {
 				width: 400px;
 				pointer-events: all;
 			}
-	
+
 			&-menu {
 				width: 400px;
 			}
@@ -262,7 +262,7 @@
 							}
 						}
 					}
-	
+
 					svg {
 						fill: black;
 						padding: 2px;
@@ -271,7 +271,7 @@
 			}
 		}
 	}
-	
+
 	@media (min-width: $maxwidth) {
 		.tech-markets__nav {
 			&-header,
@@ -622,7 +622,7 @@
     .post-header__text__title {
       text-align: center;
     }
-    
+
     .post-header__text__title {
       font-size: 6rem;
     }
@@ -635,7 +635,7 @@
           max-width: 600px;
           margin: auto;
         }
-      }  
+      }
     }
   }
 
@@ -710,7 +710,7 @@
           margin: 0;
           margin-left: 0;
         }
-      }  
+      }
     }
   }
 
@@ -923,6 +923,7 @@
       }
     }
   }
+
   &:last-of-type {
     .post-footer {
       display: block;

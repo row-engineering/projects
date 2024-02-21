@@ -248,21 +248,12 @@ body.article--full {
 
 		&.video-portrait {
 			.image__container {
-				height: 177.78vw;
+				height: 140vw;
 			}
 
 			img {
 				display: none;
 			}
-
-			// @media (min-aspect-ratio: .42) {
-			// 	width: calc(85 * var(--vh, 1vh) / 16 * 9);
-			// 	margin-left: 20px;
-
-			// 	.image__container {
-			// 		height: calc(85 * var(--vh, 1vh));
-			// 	}
-			// }
 		}
 	}
 }
