@@ -1,0 +1,33 @@
+.post-header--conveyor {
+	.conveyor-screen {
+		margin-bottom: 0;
+	
+		&,
+		&:last-child {
+			.conveyor-screen__text-container {
+				bottom: calc(50 * var(--vh, 1vh));
+				top: auto;
+				transform: translate(-50%, 50%);
+			}
+		}
+
+		&:not(:last-child) .figcaption {
+			display: none;
+		}
+
+		&:last-child {
+			height: calc(100 * var(--vh, 1vh));
+			padding: 0;
+		}
+	}
+
+	.conveyor--fixed {
+		.conveyor-screen {
+			opacity: 1;
+
+			&__asset {
+				position: relative;
+			}
+		}
+	}
+}
