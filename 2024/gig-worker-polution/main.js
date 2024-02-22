@@ -195,23 +195,27 @@ import loadScript from '../../shared/utils/load-script'
 				this.videos.containers.forEach(contObj => {
 					if (contObj.iframe.src)	{
 						this.initVimeoObject(contObj)
-					} else {
-						const observer = new MutationObserver(mutations => {
-							mutations.forEach(mutationRecord => {
-								const iframe = mutationRecord.target
-								if (!!iframe.src) {
-									this.initVimeoObject(contObj)
-								}
-							})
-						})
-						observer.observe(contObj.iframe, { attributes : true, attributeFilter : ['src'] })
 					}
+
+					const observer = new MutationObserver(mutations => {
+						mutations.forEach(mutationRecord => {
+							const iframe = mutationRecord.target
+							if (iframe.src && iframe.src.indexOf('vimeo') > -1) {
+								this.initVimeoObject(contObj)
+								if (contObj.pauseBtn) {
+									contObj.pauseBtn.dataset.state = 'playing'
+								}
+							}
+						})
+					})
+					observer.observe(contObj.iframe, { attributes : true, attributeFilter : ['src'] })
 				})
 			}
 		},
 
 		initVimeoObject(contObj) {
 			contObj.vimeo = new Vimeo.Player(contObj.iframe)
+			// getAutopause only completes the first time the video is loaded on the page
 			contObj.vimeo.getAutopause().then(paused => {
 				this.addPauseBtn(contObj, paused)
 				this.addPauseBtnListener(contObj)
@@ -229,18 +233,18 @@ import loadScript from '../../shared/utils/load-script'
 				</button>
 			`
 			container.insertAdjacentHTML('afterbegin', buttonHTML)
+			contObj.pauseBtn = container.querySelector('.smog-video__pause-btn')
 		},
 
 		addPauseBtnListener(contObj) {
-			const btn = contObj.el.querySelector('.smog-video__pause-btn')
-			btn.addEventListener('click', () => {
+			contObj.pauseBtn.addEventListener('click', () => {
 				contObj.vimeo.getPaused().then(paused => {
 					if (paused) {
 						contObj.vimeo.play()
-						btn.dataset.state = 'playing'
+						contObj.pauseBtn.dataset.state = 'playing'
 					} else {
 						contObj.vimeo.pause()
-						btn.dataset.state = 'paused'
+						contObj.pauseBtn.dataset.state = 'paused'
 					}
 				})
 			})
