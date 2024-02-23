@@ -259,6 +259,7 @@ import loadScript from '../../shared/utils/load-script'
 						const iframe = embed.querySelector('iframe')
 						if (iframe && iframe.contentWindow === e.source) {
 							if (typeof e.data === 'number') {
+								console.log(iframe.src, e.data)
 								iframe.height = `${e.data}px`
 							}
 						}
