@@ -1,46 +1,47 @@
 import loadScript from '../../shared/utils/load-script'
 
 (function () {
-  const Pollution = {
-    init() {
+	const Pollution = {
+		init() {
 			this.smoggyText()
 			this.videoStyling()
-    },
+			this.embedSizeListener()
+		},
 
 		smoggyText() {
 			this.saveHeaderVars()
-      this.styleHeadline()
-      this.blurHeader()
-      this.blurHeadings()
-      this.blurHeaderOnScroll()
+			this.styleHeadline()
+			this.blurHeader()
+			this.blurHeadings()
+			this.blurHeaderOnScroll()
 		},
 
 		saveHeaderVars() {
-      this.title = document.querySelector('.post-header__text__title')
-      this.header = document.querySelector('.post-header__text')
-      this.conveyor = document.querySelector('.conveyor')
+			this.title = document.querySelector('.post-header__text__title')
+			this.header = document.querySelector('.post-header__text')
+			this.conveyor = document.querySelector('.conveyor')
 			if (this.conveyor) {
 				this.lastScreen = this.conveyor.querySelector('.conveyor .conveyor-screen:last-child')
 				this.conveyorHeight = this.conveyor.clientHeight
 			}
 		},
 
-    styleHeadline() {
-      let words = this.title.innerText.split(' ')
-      let lastWord = words.pop()
-      this.title.innerHTML = words.join(' ') + ' <span class="highlight">' + lastWord + '</span>'
-    },
+		styleHeadline() {
+			let words = this.title.innerText.split(' ')
+			let lastWord = words.pop()
+			this.title.innerHTML = words.join(' ') + ' <span class="highlight">' + lastWord + '</span>'
+		},
 
-    blurHeaderOnScroll() {
-      window.addEventListener('scroll', () =>  this.blurHeader())
-    },
+		blurHeaderOnScroll() {
+			window.addEventListener('scroll', () =>  this.blurHeader())
+		},
 
-    blurHeader() {
-      let bottom = this.lastScreen.getBoundingClientRect().bottom
-      if (bottom > 0) {
-        let percent = 10 - ((this.lastScreen.getBoundingClientRect().bottom / this.conveyorHeight) * 10)
-        this.header.setAttribute('style', `--blur: ${percent}px; --opacity: calc(1 - ${percent}/10);`)
-      }
+		blurHeader() {
+			let bottom = this.lastScreen.getBoundingClientRect().bottom
+			if (bottom > 0) {
+				let percent = 10 - ((this.lastScreen.getBoundingClientRect().bottom / this.conveyorHeight) * 10)
+				this.header.setAttribute('style', `--blur: ${percent}px; --opacity: calc(1 - ${percent}/10);`)
+			}
 
 			// fix bug where if user scrolls up to quickly, conveyor isn't fixed
 			let conveyor = this.conveyor.getBoundingClientRect()
@@ -49,37 +50,37 @@ import loadScript from '../../shared/utils/load-script'
 			} else {
 				this.header.classList.remove('fixed')
 			}
-    },
+		},
 
-    blurHeadings() {
-      let headings = document.querySelectorAll('.post-content h1, .post-content h2, .post-content h3')
-      let that = this
-      const blurOut = function (entries) {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            function scrollFade() {
-              let element = entry.target
-              let totalHeight = window.innerHeight
-              if (element === that.title) {
-                totalHeight = (totalHeight / 2) - that.title.getBoundingClientRect().height
-              }
+		blurHeadings() {
+			let headings = document.querySelectorAll('.post-content h1, .post-content h2, .post-content h3')
+			let that = this
+			const blurOut = function (entries) {
+				entries.forEach((entry) => {
+					if (entry.isIntersecting) {
+						function scrollFade() {
+							let element = entry.target
+							let totalHeight = window.innerHeight
+							if (element === that.title) {
+								totalHeight = (totalHeight / 2) - that.title.getBoundingClientRect().height
+							}
 
-              let percent = 5 - ((element.getBoundingClientRect().y / totalHeight) * 5)
-              element.setAttribute('style', `--blur: ${percent}px; --opacity: calc(1 - ${percent}/10);`)
-              if (element.getBoundingClientRect().y < 0) {
-                window.removeEventListener('scroll', scrollFade);
-              }
-            }
-            window.addEventListener('scroll', scrollFade);
-          }
-        })
-      }
+							let percent = 5 - ((element.getBoundingClientRect().y / totalHeight) * 5)
+							element.setAttribute('style', `--blur: ${percent}px; --opacity: calc(1 - ${percent}/10);`)
+							if (element.getBoundingClientRect().y < 0) {
+								window.removeEventListener('scroll', scrollFade);
+							}
+						}
+						window.addEventListener('scroll', scrollFade);
+					}
+				})
+			}
 
-      const headerObserver = new IntersectionObserver((entries) => blurOut(entries), { threshold: [0, .5, 1] })
-      headings.forEach((heading) => {
-        headerObserver.observe(heading)
-      })
-    },
+			const headerObserver = new IntersectionObserver((entries) => blurOut(entries), { threshold: [0, .5, 1] })
+			headings.forEach((heading) => {
+				headerObserver.observe(heading)
+			})
+		},
 
 		videoStyling() {
 			this.videos = {
@@ -248,8 +249,24 @@ import loadScript from '../../shared/utils/load-script'
 					}
 				})
 			})
-		}
-  }
+		},
 
-  Pollution.init()
+		embedSizeListener() {
+			const dataEmbeds = document.querySelectorAll('.embed--restofworld')
+			window.addEventListener('message', e => {
+				if (e.origin === location.origin) {
+					dataEmbeds.forEach(embed => {
+						const iframe = embed.querySelector('iframe')
+						if (iframe && iframe.contentWindow === e.source) {
+							if (typeof e.data === 'number') {
+								iframe.height = `${e.data}px`
+							}
+						}
+					})
+				}
+			})
+		}
+	}
+
+	Pollution.init()
 }())
