@@ -4,9 +4,12 @@
 body.article--full {
   --bright: #804F91;
   --mast-accent: #804F91;
-  --body: #FAF7F1;
 
-  background: #FAF7F1;
+
+  &:not(.dark-mode) {
+    --body: #FAF7F1;
+    background: #FAF7F1;
+  }
 
   &:not(.mast-ahoy) .masthead {
     z-index: 101;
