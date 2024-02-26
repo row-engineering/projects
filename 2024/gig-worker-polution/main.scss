@@ -169,6 +169,18 @@ body.article--full {
     }
   }
 
+	/************************************
+	 * GLOSSARY & INLINE VIDEO HEADINGS *
+	 ************************************/
+	.smog-video__heading,
+	.glossary-headline {
+		color: var(--bright);
+		font-size: 1.8rem;
+		line-height: 1.6;
+		letter-spacing: 2px;
+		text-transform: uppercase;
+	}
+
 	/*****************
 	 * INLINE VIDEOS *
 	 *****************/
@@ -178,12 +190,7 @@ body.article--full {
 		margin: 0 auto 20px;
 
 		&__heading {
-			font-size: 2rem;
-    	line-height: 1.6;
-			text-transform: uppercase;
-
 			.video-place {
-				color: var(--bright);
 				margin-right: 10px;
 			}
 
