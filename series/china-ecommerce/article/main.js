@@ -153,7 +153,6 @@ import Baubles from '../baubles/main'
 					loaded: false,
 					el: false
 				})
-
 			})
 		},
 
