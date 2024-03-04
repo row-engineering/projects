@@ -1,7 +1,10 @@
 .post-header--conveyor {
+	/********************
+	 * STACKED CONVEYOR *
+	 ********************/
 	.conveyor-screen {
 		margin-bottom: 0;
-	
+
 		&,
 		&:last-child {
 			.conveyor-screen__text-container {
@@ -29,5 +32,72 @@
 				position: relative;
 			}
 		}
+	}
+
+	/********************
+	 * TRACKING SQUARES *
+	 ********************/
+	.image__wrapper.animatable {
+		.targeting-layer {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background-size: contain;
+			background-repeat: no-repeat;
+			background-position: center;
+			mix-blend-mode: multiply;
+		}
+
+		&.animating .targeting-layer {
+			&:nth-of-type(1) {
+				animation: hone-1 2s ease-in forwards;
+			}
+
+			&:nth-of-type(2) {
+				animation: hone-2 2s 1s ease-in forwards;
+			}
+			
+			&:nth-of-type(3) {
+				animation: hone-1 2s 2s ease-in forwards;
+			}
+
+			&:nth-of-type(4) {
+				animation: hone-2 2s 3s ease-in forwards;
+			}
+		}
+	}
+
+	@keyframes hone-1 {
+		0% { transform: translate(1%, -5%); }
+		25% { transform: translate(4%, 1%); }
+		50% { transform: translate(-3%, -1%); }
+		75% { transform: translate(0%, 3%); }
+		100% { transform: translate(0, 0); }
+	}
+
+	@keyframes hone-2 {
+		0% { transform: translate(0%, 3%); }
+		25% { transform: translate(4%, 1%); }
+		50% { transform: translate(1%, -5%); }
+		75% { transform: translate(-3%, -1%); }
+		100% { transform: translate(0, 0); }
+	}
+
+	@keyframes hone-3 {
+		0% { transform: translate(4%, 1%); }
+		25% { transform: translate(-3%, -1%); }
+		50% { transform: translate(0%, 3%); }
+		75% { transform: translate(1%, -5%); }
+		100% { transform: translate(0, 0); }
+	}
+
+	@keyframes hone-4 {
+		0% { transform: translate(-3%, -1%); }
+		25% { transform: translate(1%, -5%); }
+		50% { transform: translate(4%, 1%); }
+		75% { transform: translate(0%, 3%); }
+		100% { transform: translate(0, 0); }
 	}
 }
