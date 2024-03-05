@@ -25,11 +25,31 @@
 			padding: 0;
 		}
 
+		&__text-container {
+			background: #00FFD1CC;
+			color: black;
+			font-family: $moderat;
+			font-size: 1.8rem;
+			text-align: center;
+			text-shadow: none;
+			padding: 30px;
+			/* stylelint-disable-next-line declaration-no-important */
+			max-width: 650px !important;
+			border: 4px solid black;
+		}
+
 		@media (min-width: $fullwell) {
 			&,
 			&:last-child,
 			&__asset img {
 				height: auto;
+			}
+		}
+	
+		@media (min-width: $desktop) {
+			&__text-container {
+				font-size: 3rem;
+				padding: 70px 80px 60px;
 			}
 		}
 	}
