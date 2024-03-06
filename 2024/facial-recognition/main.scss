@@ -1,9 +1,40 @@
 @import '../../symlinked-styles/production/variables';
+@import '../../symlinked-styles/production/helpers';
 
+/*********************
+* ARTICLE OVERRIDES *
+*********************/
+body.facial-recognition,
+body.facial-recognition.dark-mode {
+	--dmb: #00FFD1;
+
+	// perpetual darkness
+	--white: #{$basalt};
+	--black: #EEE;
+	--charcoal: #DDD;
+	--basalt: #DDD;
+	--ash: #{$pumice};
+	--pumice: #{$ash};
+	--body: var(--white);
+	--mast-color: var(--black);
+	--bright: var(--dmb);
+	--accent: var(--pumice);
+	color: var(--black);
+
+	.progress-bar {
+		background: white;
+
+		&--completed {
+			background: var(--dmb);
+		}
+	}
+}
+
+/**********
+* HEADER *
+**********/
 .post-header--conveyor {
-	/********************
-	 * STACKED CONVEYOR *
-	 ********************/
+	 /*************** STACKED CONVEYOR ***************/
 	.conveyor-screen {
 		margin-bottom: 0;
 
@@ -16,13 +47,13 @@
 			}
 		}
 
-		&:not(:last-child) .figcaption {
-			display: none;
-		}
-
 		&:last-child {
 			height: calc(100 * var(--vh, 1vh));
 			padding: 0;
+		}
+
+		&:not(:last-child) .figcaption {
+			display: none;
 		}
 
 		&__text-container {
@@ -54,19 +85,15 @@
 		}
 	}
 
-	.conveyor--fixed {
-		.conveyor-screen {
-			opacity: 1;
+	.conveyor--fixed .conveyor-screen {
+		opacity: 1;
 
-			&__asset {
-				position: relative;
-			}
+		&__asset {
+			position: relative;
 		}
 	}
 
-	/********************
-	 * TRACKING SQUARES *
-	 ********************/
+	/*************** TRACKING SQUARES ***************/
 	.image__wrapper {
 		.targeting-layer {
 			position: absolute;
@@ -95,5 +122,272 @@
 		61% { transform: translate(.67%, 1.06%) scale(0.84) }
 		73% { transform: translate(.32%, .97%) scale(0.97) }
 		80% { transform: translate(0%, 0%) scale(1) }
+	}
+}
+
+.facial-recognition {
+	/**************
+	* NAVIGATION *
+	**************/
+	/*************** HEADER ***************/
+	&__toc {
+		position: relative;
+		margin-top: 60px;
+		padding: 20px 0;
+
+		&::before {
+			content: '';
+			display: block;
+			position: absolute;
+			top: 0;
+			width: 50px;
+			border: $default-border;
+		}
+
+		a {
+			border-bottom: none;
+		}
+
+		li {
+			font-family: $monospace;
+			text-transform: uppercase;
+			font-size: 1.2rem;
+			letter-spacing: 1px;
+			margin-bottom: 20px;
+
+			> span {
+				display: block;
+			}
+		}
+
+		@media (min-width: $tablet) {
+			&::before {
+				content: none;
+			}
+
+			ul {
+				display: grid;
+				grid-template-columns: repeat(5, 1fr);
+				grid-gap: 20px;
+
+				a {
+					position: relative;
+
+					&::after {
+						content: '';
+						display: block;
+						position: absolute;
+						top: 0;
+						right: -10px;
+						height: 50px;
+						border: $default-border;
+					}
+
+					&:last-child::after {
+						content: none;
+					}
+				}
+			}
+		}
+	}
+
+	/*************** STICKY ***************/
+	&__nav {
+		li {
+			--complete: 0;
+
+			font-family: $moderat;
+			font-size: 1.6rem;
+			line-height: 1.125;
+			font-weight: bold;
+			position: relative;
+			padding-left: 20px;
+			margin-bottom: 30px;
+
+			// bullet points
+			&::before {
+				content: '';
+				width: 10px;
+				height: 10px;
+				display: block;
+				background: var(--dmb);
+				position: absolute;
+				top: 3px;
+				left: 0;
+				opacity: 0.25;
+			}
+
+			a {
+				border-bottom: none;
+			}
+
+			&.active {
+				&::before {
+					opacity: 1;
+				}
+			}
+		}
+
+		&--desktop {
+			li {
+				// nav progress bars
+				&::after {
+					content: '';
+					height: 1px;
+					background: var(--dmb);
+					width: calc(100% - 20px);
+					position: absolute;
+					bottom: -10px;
+					left: 20px;
+					will-change: transform;
+					transform-origin: 0% 50%;
+					transform-style: preserve-3d;
+					transform: scale3d(var(--complete), 1, 1);
+					transition: transform 100ms ease;
+				}
+			}
+		}
+
+		&--mobile {
+			position: fixed;
+			top: -100px;
+			width: 100vw;
+			background: var(--body);
+			z-index: 17;
+			transition: top 500ms $outexpo;
+
+			.show-progress & {
+				top: 0;
+			}
+
+			.facial-recognition__nav__header {
+				min-height: 60px;
+				width: 100%;
+				text-align: left;
+				background: var(--body);
+				position: relative;
+				z-index: 1;
+				appearance: none;
+				cursor: pointer;
+
+				span {
+					@extend li;
+					display: block;
+					font-weight: bold;
+					line-height: 1.25;
+					padding: 20px 40px 15px 0;
+					margin: 0 20px;
+					border-bottom: 2px solid var(--dmb);
+				}
+
+				svg {
+					position: absolute;
+					right: 20px;
+					top: 20px;
+					height: 20px;
+					width: 20px;
+					transition: opacity 100ms ease-out;
+					pointer-events: none;
+
+					&.chevron {
+						stroke: var(--dmb);
+						opacity: 1;
+					}
+
+					&.x {
+						fill: var(--dmb);
+						opacity: 0;
+					}
+				}
+			}
+
+			ul {
+				display: flex;
+				flex-direction: column;
+				width: 100%;
+				padding: 30px 20px 0;
+				position: absolute;
+				background: var(--body);
+				bottom: 0;
+				border-bottom: 2px solid var(--bright);
+				transform: translateY(0%);
+				transition: transform 300ms $outexpo;
+
+				a {
+					border-bottom: none;
+
+					li {
+						margin-bottom: 16px;
+					}
+				}
+			}
+
+			&.open {
+				ul {
+					transform: translateY(100%);
+				}
+
+				svg {
+					transition: opacity 100ms ease-in 200ms;
+
+					&.chevron { opacity: 0; }
+					&.x { opacity: 1; }
+				}
+			}
+		}
+
+		@media (min-width: $desktop) {
+			&--mobile {
+				display: none;
+			}
+		}
+	}
+
+	/***********
+	* SECTIONS *
+	***********/
+	&__section {
+		width: calc(100vw - 40px);
+		max-width: $mw-minus;
+
+		> * {
+			@include article-width;
+			margin-bottom: 20px;
+		}
+
+		> h2 {
+      padding-top: 50px; // extra padding for the sake of the anchor links
+      scroll-margin-top: 60px;
+		}
+
+		> h5 {
+			font-family: $monospace;
+			color: var(--bright);
+			font-size: 1.2rem;
+			letter-spacing: 1px;
+			text-transform: uppercase;
+			transform: translateY(40px);
+		}
+
+		.endmark {
+			white-space: nowrap;
+
+			&__background {
+				display: inline-flex;
+				justify-content: center;
+				align-items: center;
+				width: 24px;
+				height: 24px;
+				background-color: var(--bright);
+				margin-left: 10px;
+				position: relative;
+				top: 2px;
+
+				svg {
+					width: 18px;
+					height: 18px;
+				}
+			}
+		}
 	}
 }

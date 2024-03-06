@@ -1,17 +1,34 @@
 (function() {
-	const FacialRecHeader = {
+	const FacialRecognition = {
 		layers: [0, 0, 0, 3, 6],
 
 		init() {
-			this.header = document.querySelector('.post-header--conveyor')
-			if (this.header) {
+      document.body.classList.add('facial-recognition')
+		
+			this.conveyorHeader = document.querySelector('.post-header--conveyor')
+			this.headings = [...document.querySelectorAll('.post-content h5 + h2')]
+      this.sections = []
+
+      this.initHeader()
+      this.initNavs()
+      this.initContent()
+      this.scrollToSection()
+      this.updateSectionState()
+			this.addEventListeners()
+		},
+
+		/**********
+		 * HEADER *
+		 **********/
+		initHeader() {
+			if (this.conveyorHeader) {
 				this.insertTransparentLayers()
 				this.addAnimationListeners()
 			}
 		},
 
 		insertTransparentLayers() {
-			const headerImgs = this.header.querySelectorAll('.conveyor-screen__asset .image__wrapper')
+			const headerImgs = this.conveyorHeader.querySelectorAll('.conveyor-screen__asset .image__wrapper')
 			headerImgs.forEach((img, idx) => {
 				if (this.layers[idx]) {
 					for (let i = 1, l = this.layers[idx]; i <= l; i++) {
@@ -35,7 +52,7 @@
       }, { threshold: .01, rootMargin: '34%' })
 
       const firstInteractionCB = () => {
-				const animatableImgs = this.header.querySelectorAll('.conveyor-screen__asset .image__wrapper.js-animate')
+				const animatableImgs = this.conveyorHeader.querySelectorAll('.conveyor-screen__asset .image__wrapper.js-animate')
 				animatableImgs.forEach(el => {
 					if (r.inView(el)) {
 						r.classList.add('animating')
@@ -46,8 +63,236 @@
       }
 
       window.addEventListener('scroll', firstInteractionCB)
-    }
+    },
+
+		/********
+		 * NAVS *
+		 ********/
+		initNavs() {
+      this.createNavs()
+
+      this.mobileNav = document.querySelector('.facial-recognition__nav--mobile')
+      this.mobileNavItems = document.querySelectorAll('.facial-recognition__nav--mobile li')
+      this.mobileNavLinks = document.querySelectorAll('.facial-recognition__nav--mobile a')
+      this.desktopNavItems = document.querySelectorAll('.facial-recognition__nav--desktop li')
+      this.mobileNavHeader = document.querySelector('.facial-recognition__nav__header span')
+
+      this.updateNavs()
+    },
+
+    createNavs() {
+      let markup = '<ul>'
+      this.headings.forEach(heading => {
+        markup += `<a href="#${heading.id}"><li>${heading.innerText}</li></a>`
+      })
+      markup += '</ul>'
+
+			const headerText = document.querySelector('.post-header__text')
+			if (headerText) {
+				const headerNav = `<div class="facial-recognition__toc">${markup}</div>`
+				headerText.insertAdjacentHTML('beforeend', headerNav)
+			}
+
+      const postContainer = document.querySelector('.post-container')
+      if (postContainer) {
+        const mobileNav = `
+          <div class="facial-recognition__nav facial-recognition__nav--mobile">
+            <button class="facial-recognition__nav__header" aria-label="Toggle section menu">
+              <span></span>
+              <svg class="chevron"><use xlink:href='#chevron'></use></svg>
+              <svg class="x"><use xlink:href='#X'></use></svg>
+            </button>
+            ${markup}
+          </div>
+        `
+        postContainer.insertAdjacentHTML('afterbegin', mobileNav)
+      }
+
+      const readingHeader = document.querySelector('.reading-header')
+      if (readingHeader) {
+        const desktopNav = `
+					<h2 class="reading-header__headline">Facial Recognition</h2>
+          <div class="facial-recognition__nav facial-recognition__nav--desktop">
+            ${markup}
+          </div>
+        `
+        readingHeader.insertAdjacentHTML('afterbegin', desktopNav)
+      }
+    },
+
+    updateNavs(activeIdx = false) {
+      this.headings.forEach((heading, idx) => {
+        if (idx === activeIdx || activeIdx === false && location.hash.indexOf(heading.id) > 0) {
+          this.setNavItem(idx, true)
+        } else {
+          this.setNavItem(idx, false)
+        }
+      })
+    },
+
+    setNavItem(idx, active) {
+      if (active) {
+        this.mobileNavItems[idx].classList.add('active')
+        this.desktopNavItems[idx].classList.add('active')
+        this.mobileNavHeader.innerText = this.mobileNavItems[idx].innerText
+      } else {
+        this.mobileNavItems[idx].classList.remove('active')
+        this.desktopNavItems[idx].classList.remove('active')
+      }
+    },
+
+    updateNavProgressBar(idx) {
+      this.headings.forEach((h, i) => {
+        if (i === idx) {
+          const section = this.sections[i]
+          if (section) {
+            let portionRead = Math.abs(section.el.getBoundingClientRect().top) / section.height
+            if (portionRead > 1) portionRead = 1
+            this.mobileNavItems[i].style = `--complete: ${portionRead}`
+            this.desktopNavItems[i].style = `--complete: ${portionRead}`
+          }
+        } else {
+          this.mobileNavItems[i].style = '--complete: 0'
+          this.desktopNavItems[i].style = '--complete: 0'
+        }
+      })
+    },
+
+		/************
+		 * CHAPTERS *
+		 ************/
+    initContent() {
+      // wait for endmark to load, since it only targets direct children of .post-content
+      if (document.querySelector('.endmark')) {
+        this.groupContent()
+      } else {
+        const interval = setInterval(() => {
+          if (document.querySelector('.endmark')) {
+            this.groupContent()
+            clearInterval(interval)
+          }
+        }, 100)
+      }
+    },
+
+    groupContent() {
+      const postContent = document.querySelector('.post-content')
+      this.headings.forEach(heading => {
+        this.headingMarkup(heading)
+        this.sectionMarkup(heading, postContent)
+      })
+    },
+
+    headingMarkup(heading) {
+      heading.innerHTML = `<span>${heading.innerText}</span>`
+      const span = heading.querySelector('span')
+      span.dataset.content = span.innerText
+    },
+
+    sectionMarkup(heading, postContent) {
+      const section = document.createElement('section')
+      section.className = 'facial-recognition__section'
+      section.dataset.section = heading.id
+
+      section.appendChild(heading.previousElementSibling)  // start with the pre-header (e.g. Part 1, Part 2, etc)
+
+      let el = heading
+      while (el && !this.headings.includes(el.nextElementSibling)) {
+        const next = el.nextElementSibling
+        section.appendChild(el)
+        el = next
+      }
+
+      if (el && el.nextElementSibling) {
+        postContent.insertBefore(section, el)
+      } else {
+        postContent.appendChild(section)
+      }
+
+      this.sections.push({
+        el: section,
+        height: section.clientHeight
+      })
+    },
+
+    scrollToSection() {
+      const hash = location.hash.replace('#/', '')
+      const sectionHeader = document.getElementById(hash)
+      if (sectionHeader) {
+        const top = sectionHeader.getBoundingClientRect().top
+        scrollTo(0, scrollY + top)
+      }
+    },
+
+    findActiveSection() {
+      let active = false
+      for (let i = this.headings.length - 1; i >= 0; i--) {
+        const heading = this.headings[i]
+        const rect = heading.getBoundingClientRect()
+        if (rect.top <= innerHeight * .333) {
+          active = i
+          break
+        }
+      }
+      return active
+    },
+
+    updateActiveSection(idx) {
+      if (idx !== false) {
+        const slug = this.headings[idx].id
+        if (location.hash.indexOf(slug) < 0) {  // only update when the in-view section is not the current one
+          location.hash = `#/${slug}`
+          this.updateNavs(idx)
+        }
+      } else {
+        history.pushState('', document.title, location.pathname + location.search)
+      }
+    },
+
+		/**********
+		 * EVENTS *
+		 **********/
+		addEventListeners() {
+      // on scroll
+      window.addEventListener('throttledscroll', () => {
+        this.updateSectionState()
+        this.mobileNav.classList.remove('open')
+      })
+
+      // toggling mobile nav
+      this.mobileNavHeader.addEventListener('click', () => {
+        this.mobileNav.classList.toggle('open')
+      })
+
+      const postContent = document.querySelector('.post-content')
+      postContent.addEventListener('click', () => {
+        if (this.mobileNav.classList.contains('open')) {
+          this.mobileNav.classList.remove('open')
+        }
+      })
+
+      // clicking on nav items
+      this.desktopNavItems.forEach((item, idx) => item.addEventListener('click', () => {
+        this.updateNavs(idx)
+      }))
+
+      this.mobileNavLinks.forEach((item, idx) => item.addEventListener('click', () => {
+        this.mobileNav.classList.remove('open')
+        this.updateNavs(idx)
+      }))
+
+      document.querySelectorAll('.facial-recognition__toc ul a').forEach((item, idx) => item.addEventListener('click', () => {
+        this.mobileNav.classList.remove('open')
+        this.updateNavs(idx)
+      }))
+    },
+
+    updateSectionState() {
+      const activeIdx = this.findActiveSection()
+      this.updateActiveSection(activeIdx)
+      this.updateNavProgressBar(activeIdx)
+    },
 	}
 
-	FacialRecHeader.init()
+	FacialRecognition.init()
 }())
