@@ -64,8 +64,10 @@
 			const scaleEyeCB = () => {
 				let bottom = this.firstScreen.getBoundingClientRect().bottom
 				if (bottom > 0) {
-					let scale = 1 + (( 1 - (this.firstScreen.getBoundingClientRect().bottom / this.screenHeight) ) / 2)
-					this.conveyor.setAttribute('style', `--scale: ${scale};`)
+					const percent = ( 1 - (this.firstScreen.getBoundingClientRect().bottom / this.screenHeight) ) / 2
+					const scale = 1 + percent
+					const translate = percent * 37 * -1
+					this.conveyor.setAttribute('style', `--scale: ${scale}; --translate: ${translate}%`)
 				}
 			}
 

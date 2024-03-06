@@ -137,7 +137,7 @@ body.facial-recognition.dark-mode {
 			background-position: center;
 
 			&.eye-layer {
-				transform: scale(var(--scale, 1));
+				transform: scale(var(--scale, 1)) translateY(var(--translate, 0%));
 				transition: transform 100ms ease;
 			}
 
