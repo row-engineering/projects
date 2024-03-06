@@ -102,9 +102,31 @@ body.facial-recognition.dark-mode {
 		}
 	}
 
-	/*************** TRACKING SQUARES ***************/
+	/*************** ANIMATED LAYERS ***************/
+	.conveyor {
+		background-color: black;
+
+		&-screen {
+			&:not(:nth-child(1)) {
+				z-index: 1;
+			}
+
+			&:nth-child(1) {
+				.image__wrapper {
+					overflow: visible;
+				}
+			}
+
+			&:nth-child(2) {
+				.conveyor-screen__asset {
+					background-color: transparent;
+				}
+			}
+		}
+	}
+
 	.image__wrapper {
-		.targeting-layer {
+		.facial-recognition__header-layer {
 			position: absolute;
 			top: 0;
 			left: 0;
@@ -113,10 +135,18 @@ body.facial-recognition.dark-mode {
 			background-size: cover;
 			background-repeat: no-repeat;
 			background-position: center;
-			mix-blend-mode: multiply;
+
+			&.eye-layer {
+				transform: scale(var(--scale, 1));
+				transition: transform 100ms ease;
+			}
+
+			&.target-layer {
+				mix-blend-mode: multiply;
+			}
 		}
 
-		&.animating .targeting-layer {
+		&.animating .target-layer {
 			animation: hone-1 5s ease alternate infinite;
 		}
 	}
@@ -369,8 +399,8 @@ body.facial-recognition.dark-mode {
 		}
 
 		> h2 {
-      padding-top: 50px; // extra padding for the sake of the anchor links
-      scroll-margin-top: 60px;
+			padding-top: 50px; // extra padding for the sake of the anchor links
+			scroll-margin-top: 60px;
 		}
 
 		> h5 {
