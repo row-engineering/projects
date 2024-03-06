@@ -17,6 +17,7 @@ body.facial-recognition.dark-mode {
 	--pumice: #{$ash};
 	--body: var(--white);
 	--mast-color: var(--black);
+	--mast-accent: var(--dmb);
 	--bright: var(--dmb);
 	--accent: var(--pumice);
 	color: var(--black);
@@ -44,6 +45,14 @@ body.facial-recognition.dark-mode {
 				bottom: 50%;
 				top: auto;
 				transform: translate(-50%, 50%);
+			}
+		}
+
+		&:first-child {
+			.conveyor-screen__text-container {
+				color: white;
+				background: transparent;
+				border: none;
 			}
 		}
 
@@ -203,6 +212,10 @@ body.facial-recognition.dark-mode {
 			position: relative;
 			padding-left: 20px;
 			margin-bottom: 30px;
+
+			.chapter-prefix {
+				display: none;
+			}
 
 			// bullet points
 			&::before {

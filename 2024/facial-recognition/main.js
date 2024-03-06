@@ -83,7 +83,14 @@
     createNavs() {
       let markup = '<ul>'
       this.headings.forEach(heading => {
-        markup += `<a href="#${heading.id}"><li>${heading.innerText}</li></a>`
+        markup += `
+					<a href="#${heading.id}">
+						<li>
+							<span class="chapter-prefix">${heading.previousElementSibling.innerText}:</span> 
+							<span class="chapter-title">${heading.innerText}</span>
+						</li>
+					</a>
+				`
       })
       markup += '</ul>'
 
@@ -134,7 +141,7 @@
       if (active) {
         this.mobileNavItems[idx].classList.add('active')
         this.desktopNavItems[idx].classList.add('active')
-        this.mobileNavHeader.innerText = this.mobileNavItems[idx].innerText
+        this.mobileNavHeader.innerText = this.mobileNavItems[idx].querySelector('.chapter-title').innerText
       } else {
         this.mobileNavItems[idx].classList.remove('active')
         this.desktopNavItems[idx].classList.remove('active')
@@ -177,16 +184,7 @@
 
     groupContent() {
       const postContent = document.querySelector('.post-content')
-      this.headings.forEach(heading => {
-        this.headingMarkup(heading)
-        this.sectionMarkup(heading, postContent)
-      })
-    },
-
-    headingMarkup(heading) {
-      heading.innerHTML = `<span>${heading.innerText}</span>`
-      const span = heading.querySelector('span')
-      span.dataset.content = span.innerText
+      this.headings.forEach(heading => this.sectionMarkup(heading, postContent))
     },
 
     sectionMarkup(heading, postContent) {
