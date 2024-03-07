@@ -152,23 +152,23 @@ body.facial-recognition.dark-mode {
 			}
 
 			&:nth-of-type(2) {
-				animation: hone-2 2s 100ms ease-in alternate infinite;
+				animation: hone-2 2s .5s ease-in alternate infinite;
 			}
 
 			&:nth-of-type(3) {
-				animation: hone-3 2s 200ms ease-in alternate infinite;
+				animation: hone-3 2s 1s ease-in alternate infinite;
 			}
 
 			&:nth-of-type(4) {
-				animation: hone-4 2s 300ms ease-in alternate infinite;
+				animation: hone-4 2s 1.5s ease-in alternate infinite;
 			}
 
 			&:nth-of-type(5) {
-				animation: hone-5 2s 400ms ease-in alternate infinite;
+				animation: hone-5 2s 2s ease-in alternate infinite;
 			}
 
 			&:nth-of-type(6) {
-				animation: hone-6 2s 500ms ease-in alternate infinite;
+				animation: hone-6 2s 2.5s ease-in alternate infinite;
 			}
 		}
 	}
