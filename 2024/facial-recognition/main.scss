@@ -136,14 +136,15 @@ body.facial-recognition.dark-mode {
 			background-repeat: no-repeat;
 			background-position: center;
 
+			&.eye-layer {
+				filter: drop-shadow(0px 0px var(--filter, 0px) var(--dmb));
+				transform: scale(var(--scale, 1)) translateY(var(--translate, 0%));
+				transition: transform 100ms ease, filter 100ms ease;
+			}
+
 			&.target-layer {
 				mix-blend-mode: multiply;
 			}
-		}
-
-		&.animating .eye-layer {
-			transform: scale(var(--scale, 1)) translateY(var(--translate, 0%));
-			transition: transform 100ms ease;
 		}
 
 		&.animating .target-layer {

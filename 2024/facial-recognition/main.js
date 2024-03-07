@@ -93,7 +93,8 @@
 					const percent = ( 1 - (this.firstScreen.getBoundingClientRect().bottom / this.screenHeight) ) / 2
 					const scale = 1 + percent
 					const translate = percent * 37 * -1
-					this.conveyor.setAttribute('style', `--scale: ${scale}; --translate: ${translate}%`)
+					const filter = percent * 300
+					this.conveyor.setAttribute('style', `--scale: ${scale}; --translate: ${translate}%; --filter: ${filter}px;`)
 				}
 			}
 
