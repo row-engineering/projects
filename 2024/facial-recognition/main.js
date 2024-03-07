@@ -37,6 +37,7 @@
 			if (topHeaderImg) {
 				const layerHTML = '<div class="facial-recognition__header-layer eye-layer" style="background-image: url(/wp-content/projects/2024/facial-recognition/layers/eye.png)"></div>'
 				topHeaderImg.insertAdjacentHTML('afterbegin', layerHTML)
+				topHeaderImg.classList.add('js-animate')
 			}
 		},
 
@@ -54,27 +55,11 @@
 		},
 
 		addAnimationListeners() {
-			this.addEyeAnimationListener()
-			this.addTargetAnimationListeners()
+			this.animateWhenInView()
+			this.scaleEyeOnScroll()
 		},
 
-		addEyeAnimationListener() {
-			this.screenHeight = window.innerHeight
-
-			const scaleEyeCB = () => {
-				let bottom = this.firstScreen.getBoundingClientRect().bottom
-				if (bottom > 0) {
-					const percent = ( 1 - (this.firstScreen.getBoundingClientRect().bottom / this.screenHeight) ) / 2
-					const scale = 1 + percent
-					const translate = percent * 37 * -1
-					this.conveyor.setAttribute('style', `--scale: ${scale}; --translate: ${translate}%`)
-				}
-			}
-
-			window.addEventListener('scroll', scaleEyeCB)
-		},
-
-		addTargetAnimationListeners() {
+		animateWhenInView() {
 			const observer = new IntersectionObserver((entries) => {
 				const entry = entries[0]
 				const el = entry.target
@@ -97,6 +82,22 @@
 			}
 
 			window.addEventListener('scroll', firstInteractionCB)
+		},
+
+		scaleEyeOnScroll() {
+			this.screenHeight = window.innerHeight
+
+			const scaleEyeCB = () => {
+				let bottom = this.firstScreen.getBoundingClientRect().bottom
+				if (bottom > 0) {
+					const percent = ( 1 - (this.firstScreen.getBoundingClientRect().bottom / this.screenHeight) ) / 2
+					const scale = 1 + percent
+					const translate = percent * 37 * -1
+					this.conveyor.setAttribute('style', `--scale: ${scale}; --translate: ${translate}%`)
+				}
+			}
+
+			window.addEventListener('scroll', scaleEyeCB)
 		},
 
 		/********

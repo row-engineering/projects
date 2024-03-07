@@ -136,37 +136,37 @@ body.facial-recognition.dark-mode {
 			background-repeat: no-repeat;
 			background-position: center;
 
-			&.eye-layer {
-				transform: scale(var(--scale, 1)) translateY(var(--translate, 0%));
-				transition: transform 100ms ease;
-			}
-
 			&.target-layer {
 				mix-blend-mode: multiply;
 			}
+		}
+
+		&.animating .eye-layer {
+			transform: scale(var(--scale, 1)) translateY(var(--translate, 0%));
+			transition: transform 100ms ease;
 		}
 
 		&.animating .target-layer {
 			&:nth-of-type(1) {
 				animation: hone-1 2s 0ms ease-in alternate infinite;
 			}
-			
+
 			&:nth-of-type(2) {
 				animation: hone-2 2s 100ms ease-in alternate infinite;
 			}
-			
+
 			&:nth-of-type(3) {
 				animation: hone-3 2s 200ms ease-in alternate infinite;
 			}
-			
+
 			&:nth-of-type(4) {
 				animation: hone-4 2s 300ms ease-in alternate infinite;
 			}
-			
+
 			&:nth-of-type(5) {
 				animation: hone-5 2s 400ms ease-in alternate infinite;
 			}
-			
+
 			&:nth-of-type(6) {
 				animation: hone-6 2s 500ms ease-in alternate infinite;
 			}
@@ -175,7 +175,7 @@ body.facial-recognition.dark-mode {
 
 	// @function randomTranslate() {
 	// 	$translate: 0%;
-		
+
 	// 	$randomFloat: random();
 	// 	@if ($randomFloat > .5) {
 	// 		$translate: calc($randomFloat * 1%);
@@ -205,7 +205,7 @@ body.facial-recognition.dark-mode {
 		61% { transform: translate(0.9088719734%, -0.4761630096%); }
 		70% { transform: translate(0%, 0%); }
 	}
-	
+
 	@keyframes hone-2 {
 		0% { transform: translate(-0.271222571%, -0.0736966349%); }
 		11% { transform: translate(-0.073609146%, 0.9384590314%); }
@@ -216,7 +216,7 @@ body.facial-recognition.dark-mode {
 		61% { transform: translate(0.5836570825%, -0.0995451554%); }
 		70% { transform: translate(0%, 0%); }
 	}
-	
+
 	@keyframes hone-3 {
 		0% { transform: translate(-0.4088070266%, 0.7828815848%); }
 		9% { transform: translate(-0.4273733858%, -0.4375121393%); }
@@ -227,7 +227,7 @@ body.facial-recognition.dark-mode {
 		59% { transform: translate(0.720793485%, 0.8353880524%); }
 		70% { transform: translate(0%, 0%); }
 	}
-	
+
 	@keyframes hone-4 {
 		0% { transform: translate(-0.2324654268%, -0.4478410021%); }
 		10% { transform: translate(-0.2537672565%, -0.2332168864%); }
@@ -238,7 +238,7 @@ body.facial-recognition.dark-mode {
 		62% { transform: translate(0.6912238863%, 0.6728922592%); }
 		70% { transform: translate(0%, 0%); }
 	}
-	
+
 	@keyframes hone-5 {
 		0% { transform: translate(0.6610593449%, -0.0826987104%); }
 		8% { transform: translate(-0.4565253001%, 0.5067553373%); }
@@ -249,7 +249,7 @@ body.facial-recognition.dark-mode {
 		60% { transform: translate(-0.4389326856%, 0.7390289917%); }
 		70% { transform: translate(0%, 0%); }
 	}
-	
+
 	@keyframes hone-6 {
 		0% { transform: translate(0.8544753901%, -0.0056725028%); }
 		12% { transform: translate(-0.1873934214%, -0.2258330692%); }
