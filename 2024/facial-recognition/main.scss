@@ -35,8 +35,9 @@ body.facial-recognition.dark-mode {
 * HEADER *
 **********/
 .post-header--conveyor {
-	 /*************** STACKED CONVEYOR ***************/
+	/*************** STACKED CONVEYOR ***************/
 	.conveyor-screen {
+		min-height: calc(100vw / 16 * 9);
 		margin-bottom: 0;
 
 		&,
@@ -140,6 +141,7 @@ body.facial-recognition.dark-mode {
 				filter: drop-shadow(0px 0px var(--filter, 0px) var(--dmb));
 				transform: scale(var(--scale, 1)) translateY(var(--translate, 0%));
 				transition: transform 100ms ease, filter 100ms ease;
+				z-index: 1;
 			}
 
 			&.target-layer {
