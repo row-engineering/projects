@@ -147,20 +147,118 @@ body.facial-recognition.dark-mode {
 		}
 
 		&.animating .target-layer {
-			animation: hone-1 5s ease alternate infinite;
+			&:nth-of-type(1) {
+				animation: hone-1 5s 0ms ease-in alternate infinite;
+			}
+			
+			&:nth-of-type(2) {
+				animation: hone-2 5s 100ms ease-in alternate infinite;
+			}
+			
+			&:nth-of-type(3) {
+				animation: hone-3 5s 200ms ease-in alternate infinite;
+			}
+			
+			&:nth-of-type(4) {
+				animation: hone-4 5s 300ms ease-in alternate infinite;
+			}
+			
+			&:nth-of-type(5) {
+				animation: hone-5 5s 400ms ease-in alternate infinite;
+			}
+			
+			&:nth-of-type(6) {
+				animation: hone-6 5s 500ms ease-in alternate infinite;
+			}
 		}
 	}
 
+	@function randomTranslate() {
+		$translate: 0%;
+		
+		$randomFloat: random();
+		@if ($randomFloat > .5) {
+			$translate: calc($randomFloat * 1%);
+		}
+		@else {
+			$translate: calc($randomFloat * -1%);
+		}
+
+		@return $translate;
+	}
+
+	// @function randomOpacity() {
+	// 	@return .7 + calc(random() / 10);
+	// }
+
+	// @function randomScale() {
+	// 	@return .9 + calc(random() / 10);
+	// }
+
 	@keyframes hone-1 {
-		0% { transform: translate(-1.18%, -.15%) scale(0.85) }
-		11% { transform: translate(-1.15%, 0%) scale(.95) }
-		20% { transform: translate(-.85%, 0%) scale(0.92) }
-		32% { transform: translate(.3%, -.56%) scale(1.1) }
-		41% { transform: translate(.54%, 0.58%) scale(1) }
-		50% { transform: translate(.63%, .91%) scale(0.86) }
-		61% { transform: translate(.67%, 1.06%) scale(0.84) }
-		73% { transform: translate(.32%, .97%) scale(0.97) }
-		80% { transform: translate(0%, 0%) scale(1) }
+		0% { transform: translate(randomTranslate(), randomTranslate()) }
+		11% { transform: translate(randomTranslate(), randomTranslate()) }
+		20% { transform: translate(randomTranslate(), randomTranslate()) }
+		32% { transform: translate(randomTranslate(), randomTranslate()) }
+		41% { transform: translate(randomTranslate(), randomTranslate()) }
+		50% { transform: translate(randomTranslate(), randomTranslate()) }
+		61% { transform: translate(randomTranslate(), randomTranslate()) }
+		70% { transform: translate(0%, 0%) }
+	}
+
+	@keyframes hone-2 {
+		0% { transform: translate(randomTranslate(), randomTranslate()) }
+		11% { transform: translate(randomTranslate(), randomTranslate()) }
+		20% { transform: translate(randomTranslate(), randomTranslate()) }
+		32% { transform: translate(randomTranslate(), randomTranslate()) }
+		41% { transform: translate(randomTranslate(), randomTranslate()) }
+		50% { transform: translate(randomTranslate(), randomTranslate()) }
+		61% { transform: translate(randomTranslate(), randomTranslate()) }
+		70% { transform: translate(0%, 0%) }
+	}
+
+	@keyframes hone-3 {
+		0% { transform: translate(randomTranslate(), randomTranslate()) }
+		9% { transform: translate(randomTranslate(), randomTranslate()) }
+		19% { transform: translate(randomTranslate(), randomTranslate()) }
+		31% { transform: translate(randomTranslate(), randomTranslate()) }
+		42% { transform: translate(randomTranslate(), randomTranslate()) }
+		50% { transform: translate(randomTranslate(), randomTranslate()) }
+		59% { transform: translate(randomTranslate(), randomTranslate()) }
+		70% { transform: translate(0%, 0%) }
+	}
+
+	@keyframes hone-4 {
+		0% { transform: translate(randomTranslate(), randomTranslate()) }
+		10% { transform: translate(randomTranslate(), randomTranslate()) }
+		21% { transform: translate(randomTranslate(), randomTranslate()) }
+		30% { transform: translate(randomTranslate(), randomTranslate()) }
+		42% { transform: translate(randomTranslate(), randomTranslate()) }
+		51% { transform: translate(randomTranslate(), randomTranslate()) }
+		62% { transform: translate(randomTranslate(), randomTranslate()) }
+		70% { transform: translate(0%, 0%) }
+	}
+
+	@keyframes hone-5 {
+		0% { transform: translate(randomTranslate(), randomTranslate()) }
+		8% { transform: translate(randomTranslate(), randomTranslate()) }
+		19% { transform: translate(randomTranslate(), randomTranslate()) }
+		29% { transform: translate(randomTranslate(), randomTranslate()) }
+		40% { transform: translate(randomTranslate(), randomTranslate()) }
+		49% { transform: translate(randomTranslate(), randomTranslate()) }
+		60% { transform: translate(randomTranslate(), randomTranslate()) }
+		70% { transform: translate(0%, 0%) }
+	}
+
+	@keyframes hone-6 {
+		0% { transform: translate(randomTranslate(), randomTranslate()) }
+		12% { transform: translate(randomTranslate(), randomTranslate()) }
+		21% { transform: translate(randomTranslate(), randomTranslate()) }
+		30% { transform: translate(randomTranslate(), randomTranslate()) }
+		43% { transform: translate(randomTranslate(), randomTranslate()) }
+		52% { transform: translate(randomTranslate(), randomTranslate()) }
+		63% { transform: translate(randomTranslate(), randomTranslate()) }
+		70% { transform: translate(0%, 0%) }
 	}
 }
 

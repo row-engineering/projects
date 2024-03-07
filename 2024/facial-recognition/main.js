@@ -89,7 +89,7 @@
 				const animatableImgs = this.conveyorHeader.querySelectorAll('.conveyor-screen__asset .image__wrapper.js-animate')
 				animatableImgs.forEach(el => {
 					if (r.inView(el)) {
-						r.classList.add('animating')
+						el.classList.add('animating')
 					}
 					observer.observe(el)
 				})
