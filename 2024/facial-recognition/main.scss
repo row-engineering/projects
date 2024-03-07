@@ -151,27 +151,27 @@ body.facial-recognition.dark-mode {
 
 		&.animating .target-layer {
 			&:nth-of-type(1) {
-				animation: hone-1 2s 0ms ease-in alternate infinite;
+				animation: hone-1 1.5s 0ms ease-in alternate infinite;
 			}
 
 			&:nth-of-type(2) {
-				animation: hone-2 2s .5s ease-in alternate infinite;
+				animation: hone-2 1.5s .5s ease-in alternate infinite;
 			}
 
 			&:nth-of-type(3) {
-				animation: hone-3 2s 1s ease-in alternate infinite;
+				animation: hone-3 1.5s 1s ease-in alternate infinite;
 			}
 
 			&:nth-of-type(4) {
-				animation: hone-4 2s 1.5s ease-in alternate infinite;
+				animation: hone-4 1.5s 1.5s ease-in alternate infinite;
 			}
 
 			&:nth-of-type(5) {
-				animation: hone-5 2s 2s ease-in alternate infinite;
+				animation: hone-5 1.5s 2s ease-in alternate infinite;
 			}
 
 			&:nth-of-type(6) {
-				animation: hone-6 2s 2.5s ease-in alternate infinite;
+				animation: hone-6 1.5s 2.5s ease-in alternate infinite;
 			}
 		}
 	}
@@ -198,64 +198,84 @@ body.facial-recognition.dark-mode {
 	// 	@return .9 + calc(random() / 10);
 	// }
 
+	// function generateRandomFloats(steps) {
+	// 	for (let i = steps; i > 0; i--) {
+	// 		let upperBound = i * .15;
+	// 		let lowerBound = (i - 1) * .15;
+
+	// 		// Generate random numbers within adjusted bounds
+	// 		const random1 = Math.random() * (upperBound - lowerBound) + lowerBound;
+	// 		const random2 = Math.random() * (upperBound - lowerBound) + lowerBound;
+
+	// 		// Round to 3 decimal places
+	// 		const rounded1 = random1.toFixed(3);
+	// 		const rounded2 = random2.toFixed(3);
+
+	// 		const final1 = (Math.random() < .5) ? rounded1 * -1 : rounded1
+	// 		const final2 = (Math.random() < .5) ? rounded2 * -1 : rounded2
+
+	// 		console.log(`Random #${i}: ${final1}, ${final2}`);
+	// 	}
+	// }
+
 	@keyframes hone-1 {
-		0% { transform: translate(-0.1231291734%, -0.3071836817%); }
-		7% { transform: translate(-0.4628014748%, 0.8897272177%); }
-		14% { transform: translate(0.523587236%, -0.2474701826%); }
-		21% { transform: translate(-0.0507216108%, 0.8375613567%); }
-		35% { transform: translate(-0.1012052648%, -0.2721990348%); }
-		42% { transform: translate(0.9088719734%, -0.4761630096%); }
-		63% { transform: translate(0%, 0%); }
+		0% { transform: translate(-0.828%, 0.819%); filter: blur(6px) }
+		7% { transform: translate(-0.722%, 0.723%); filter: blur(5px) }
+		14% { transform: translate(-0.494%, 0.525); filter: blur(4px) }
+		21% { transform: translate(0.414%, 0.445%); filter: blur(3px) }
+		35% { transform: translate(0.161%, 0.176%); filter: blur(2px) }
+		42% { transform: translate(0.062%, 0.003); filter: blur(1px) }
+		63% { transform: translate(0%, 0%); filter: blur(0px) }
 	}
 
 	@keyframes hone-2 {
-		0% { transform: translate(-0.271222571%, -0.0736966349%); }
-		7% { transform: translate(-0.073609146%, 0.9384590314%); }
-		14% { transform: translate(-0.0938389277%, -0.3809497998%); }
-		21% { transform: translate(-0.0392430367%, 0.8851851863%); }
-		35% { transform: translate(-0.1093129686%, -0.4710430227%); }
-		42% { transform: translate(0.5836570825%, -0.0995451554%); }
-		63% { transform: translate(0%, 0%); }
+		0% { transform: translate(0.834%, -0.871%); filter: blur(6px) }
+		7% { transform: translate(0.738%, -0.689%); filter: blur(5px) }
+		14% { transform: translate(0.594%, -0.477%); filter: blur(4px) }
+		21% { transform: translate(0.409%, 0.394%); filter: blur(3px) }
+		35% { transform: translate(-0.207%, 0.267%); filter: blur(2px) }
+		42% { transform: translate(-0.104%, -0.062%); filter: blur(1px) }
+		63% { transform: translate(0%, 0%); filter: blur(0px) }
 	}
 
 	@keyframes hone-3 {
-		0% { transform: translate(-0.4088070266%, 0.7828815848%); }
-		7% { transform: translate(-0.4273733858%, -0.4375121393%); }
-		14% { transform: translate(0.614612043%, -0.4527189279%); }
-		21% { transform: translate(-0.2428225058%, 0.9794636627%); }
-		35% { transform: translate(0.80237438%, 0.544767091%); }
-		42% { transform: translate(0.720793485%, 0.8353880524%); }
-		63% { transform: translate(0%, 0%); }
+		0% { transform: translate(0.857%, 0.764%); filter: blur(6px) }
+		7% { transform: translate(0.743%, 0.735%); filter: blur(5px) }
+		14% { transform: translate(0.509%, 0.537%); filter: blur(4px) }
+		21% { transform: translate(-0.362%, -0.401%); filter: blur(3px) }
+		35% { transform: translate(-0.154%, -0.269%); filter: blur(2px) }
+		42% { transform: translate(-0.12%, -0.141%); filter: blur(1px) }
+		63% { transform: translate(0%, 0%); filter: blur(0px) }
 	}
 
 	@keyframes hone-4 {
-		0% { transform: translate(-0.2324654268%, -0.4478410021%); }
-		7% { transform: translate(-0.2537672565%, -0.2332168864%); }
-		14% { transform: translate(-0.4603704282%, 0.9808425556%); }
-		21% { transform: translate(0.6239610992%, 0.7483256884%); }
-		35% { transform: translate(0.9679743228%, -0.4990971398%); }
-		42% { transform: translate(0.6912238863%, 0.6728922592%); }
-		63% { transform: translate(0%, 0%); }
+		0% { transform: translate(-0.82%, -0.82%); filter: blur(6px) }
+		7% { transform: translate(-0.742%, -0.681%); filter: blur(5px) }
+		14% { transform: translate(-0.452%, -0.475%); filter: blur(4px) }
+		21% { transform: translate(0.414%, -0.438%); filter: blur(3px) }
+		35% { transform: translate(0.225%, -0.227%); filter: blur(2px) }
+		42% { transform: translate(0.118%, -0.006%); filter: blur(1px) }
+		63% { transform: translate(0%, 0%); filter: blur(0px) }
 	}
 
 	@keyframes hone-5 {
-		0% { transform: translate(0.6610593449%, -0.0826987104%); }
-		7% { transform: translate(-0.4565253001%, 0.5067553373%); }
-		14% { transform: translate(0.6416098257%, 0.9574650307%); }
-		21% { transform: translate(-0.4244110873%, -0.1772602447%); }
-		35% { transform: translate(-0.0109789421%, -0.3056851241%); }
-		42% { transform: translate(-0.4389326856%, 0.7390289917%); }
-		63% { transform: translate(0%, 0%); }
+		0% { transform: translate(0.797%, 0.806%); filter: blur(6px) }
+		7% { transform: translate(0.695%, 0.633%); filter: blur(5px) }
+		14% { transform: translate(-0.474%, -0.459%); filter: blur(4px) }
+		21% { transform: translate(-0.389%, -0.346%); filter: blur(3px) }
+		35% { transform: translate(-0.252%, 0.188%); filter: blur(2px) }
+		42% { transform: translate(0.102%, 0.129%); filter: blur(1px) }
+		63% { transform: translate(0%, 0%); filter: blur(0px) }
 	}
 
 	@keyframes hone-6 {
-		0% { transform: translate(0.8544753901%, -0.0056725028%); }
-		7% { transform: translate(-0.1873934214%, -0.2258330692%); }
-		14% { transform: translate(0.5346930766%, 0.8572793502%); }
-		21% { transform: translate(-0.0647819354%, 0.774682409%); }
-		35% { transform: translate(-0.1232435672%, 0.8919304626%); }
-		42% { transform: translate(0.599173115%, -0.4713430431%); }
-		63% { transform: translate(0%, 0%); }
+		0% { transform: translate(0.895%, -0.817%); filter: blur(6px) }
+		7% { transform: translate(0.614%, -0.695%); filter: blur(5px) }
+		14% { transform: translate(0.506%, -0.473%); filter: blur(4px) }
+		21% { transform: translate(-0.302%, -0.326%); filter: blur(3px) }
+		35% { transform: translate(-0.296%, -0.238%); filter: blur(2px) }
+		42% { transform: translate(0.016%, 0.134%); filter: blur(1px) }
+		63% { transform: translate(0%, 0%); filter: blur(0px) }
 	}
 }
 
