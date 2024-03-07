@@ -136,11 +136,11 @@ body.facial-recognition.dark-mode {
 			background-size: cover;
 			background-repeat: no-repeat;
 			background-position: center;
+			transition: transform 100ms ease, filter 100ms ease;
 
 			&.eye-layer {
 				filter: drop-shadow(0px 0px var(--filter, 0px) var(--dmb));
 				transform: scale(var(--scale, 1)) translateY(var(--translate, 0%));
-				transition: transform 100ms ease, filter 100ms ease;
 				z-index: 1;
 			}
 
@@ -357,7 +357,7 @@ body.facial-recognition.dark-mode {
 			line-height: 1.125;
 			font-weight: bold;
 			position: relative;
-			padding-left: 20px;
+			padding-left: 25px;
 			margin-bottom: 30px;
 
 			.chapter-prefix {
@@ -367,24 +367,26 @@ body.facial-recognition.dark-mode {
 			// bullet points
 			&::before {
 				content: '';
-				width: 10px;
-				height: 10px;
+				width: 15px;
+				height: 15px;
 				display: block;
-				background: var(--dmb);
 				position: absolute;
-				top: 3px;
+				top: 0;
 				left: 0;
-				opacity: 0.25;
+				background-size: contain;
+				background-repeat: no-repeat;
 			}
 
 			a {
 				border-bottom: none;
 			}
 
-			&.active {
-				&::before {
-					opacity: 1;
-				}
+			&.active::before {
+				background-image: url(/wp-content/projects/2024/facial-recognition/layers/bullet-active.png);
+			}
+			
+			&:not(.active)::before {
+				background-image: url(/wp-content/projects/2024/facial-recognition/layers/bullet-default.png);
 			}
 		}
 
@@ -398,7 +400,7 @@ body.facial-recognition.dark-mode {
 					width: calc(100% - 20px);
 					position: absolute;
 					bottom: -10px;
-					left: 20px;
+					left: 25px;
 					will-change: transform;
 					transform-origin: 0% 50%;
 					transform-style: preserve-3d;
