@@ -1,6 +1,23 @@
 (function() {
 	const FacialRecognition = {
-		targetLayers: [0, 0, 0, 3, 6],
+		targetLayers: [
+			false,
+			false,
+			false,
+			false,
+			[
+				{ b: 4, l: 12, s: 11 },
+				{ b: 24, l: 40, s: 9 },
+				{ b: 10, l: 55, s: 11 },
+			],
+			[
+				{ b: 72, l: 12, s: 12 },
+				{ b: 36, l: 8, s: 16 },
+				{ b: 4, l: 41, s: 18 },
+				{ b: 12, l: 82, s: 15 },
+				{ b: 48, l: 78, s: 13 },
+			],
+		],
 
 		init() {
 			document.body.classList.add('facial-recognition')
@@ -45,8 +62,9 @@
 			const headerImgs = this.conveyorHeader.querySelectorAll('.conveyor-screen__asset .image__wrapper')
 			headerImgs.forEach((img, idx) => {
 				if (this.targetLayers[idx]) {
-					for (let i = 1, l = this.targetLayers[idx]; i <= l; i++) {
-						const layerHTML = `<div class="facial-recognition__header-layer target-layer" style="background-image: url(/wp-content/projects/2024/facial-recognition/layers/squares-${idx + 1}-${i}.png)"></div>`
+					for (let i = 0, l = this.targetLayers[idx].length; i < l; i++) {
+						const pos = this.targetLayers[idx][i]
+						const layerHTML = `<div class="facial-recognition__header-layer target-layer" style="--bottom: ${pos.b}%; --left: ${pos.l}%; --size: ${pos.s}vw;"></div>`
 						img.insertAdjacentHTML('beforeend', layerHTML)
 					}
 					img.classList.add('js-animate')
