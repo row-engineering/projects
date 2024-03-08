@@ -54,6 +54,26 @@
           }
         }
 
+        // check resizing
+        window.addEventListener('debouncedresize', () => {
+          let fallbackVideo = this.article.querySelector('#featured-video-player iframe')
+
+          if (r.isMobile()) {
+            let portraitVideo = this.article.querySelector('figure.post-header__image').getAttribute('data-video-portrait')
+            if (fallbackVideo && portraitVideo) {
+              fallbackVideo.setAttribute('data-src', portraitVideo)
+              fallbackVideo.setAttribute('src', portraitVideo)  
+            }  
+          } else {
+            let landscapeVideo = this.article.querySelector('figure.post-header__image').getAttribute('data-video-landscape')
+            if (fallbackVideo && landscapeVideo) {
+              fallbackVideo.setAttribute('data-src', landscapeVideo)
+              fallbackVideo.setAttribute('src', landscapeVideo)  
+            }  
+          }
+        })
+  
+
         // add play button
         let headerText = this.article.querySelector('.post-header__text')
         headerText.insertAdjacentHTML('beforeend', '<div class="play_button"><svg xmlns="http://www.w3.org/2000/svg" width="63" height="79" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg><span>Play video</span></div>')
