@@ -57,16 +57,16 @@
         // check resizing
         window.addEventListener('debouncedresize', () => {
           let fallbackVideo = this.article.querySelector('#featured-video-player iframe')
-
+          let src = fallbackVideo.getAttribute('src')
           if (r.isMobile()) {
             let portraitVideo = this.article.querySelector('figure.post-header__image').getAttribute('data-video-portrait')
-            if (fallbackVideo && portraitVideo) {
+            if (fallbackVideo && portraitVideo && portraitVideo !== src) {
               fallbackVideo.setAttribute('data-src', portraitVideo)
               fallbackVideo.setAttribute('src', portraitVideo)  
             }  
           } else {
             let landscapeVideo = this.article.querySelector('figure.post-header__image').getAttribute('data-video-landscape')
-            if (fallbackVideo && landscapeVideo) {
+            if (fallbackVideo && landscapeVideo && landscapeVideo !== src) {
               fallbackVideo.setAttribute('data-src', landscapeVideo)
               fallbackVideo.setAttribute('src', landscapeVideo)  
             }  
