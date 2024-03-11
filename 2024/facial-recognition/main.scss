@@ -62,12 +62,16 @@ body.facial-recognition.dark-mode {
 			padding: 0;
 		}
 
-		&:not(:last-child) .figcaption {
+		.image__wrapper {
+			margin-bottom: -1px;
+		}
+
+		.figcaption {
 			display: none;
 		}
 
 		&__text-container {
-			background: #00FFD1CC;
+			background: #00FFD1E3;
 			color: black;
 			font-family: $moderat;
 			font-size: 1.8rem;
@@ -89,8 +93,8 @@ body.facial-recognition.dark-mode {
 
 		@media (min-width: $desktop) {
 			&__text-container {
-				font-size: 3rem;
-				padding: 70px 80px 60px;
+				font-size: 2.4rem;
+				padding: 70px 30px 60px;
 			}
 		}
 	}
@@ -303,10 +307,6 @@ body.facial-recognition.dark-mode {
 			border: $default-border;
 		}
 
-		a {
-			border-bottom: none;
-		}
-
 		li {
 			font-family: $monospace;
 			text-transform: uppercase;
@@ -314,8 +314,8 @@ body.facial-recognition.dark-mode {
 			letter-spacing: 1px;
 			margin-bottom: 20px;
 
-			> span {
-				display: block;
+			a {
+				border-bottom: none;
 			}
 		}
 
@@ -331,7 +331,7 @@ body.facial-recognition.dark-mode {
 				grid-template-columns: repeat(5, 1fr);
 				grid-gap: 20px;
 
-				a {
+				li {
 					position: relative;
 
 					&::after {
