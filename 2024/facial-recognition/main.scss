@@ -117,12 +117,6 @@ body.facial-recognition.dark-mode {
 				z-index: 1;
 			}
 
-			&:nth-child(1) {
-				.image__wrapper {
-					overflow: visible;
-				}
-			}
-
 			&:nth-child(2) {
 				.conveyor-screen__asset {
 					background-color: transparent;
@@ -132,9 +126,16 @@ body.facial-recognition.dark-mode {
 	}
 
 	.eye-layer {
-		filter: drop-shadow(0px 0px var(--filter, 0px) var(--dmb));
-		transform: scale(var(--scale, 1)) translateY(var(--translate, 0%));
 		z-index: 1;
+
+		.image__wrapper {
+			overflow: visible;
+		}
+
+		img {
+			filter: drop-shadow(0px 0px var(--filter, 0px) var(--dmb));
+			transform: scale(var(--scale, 1)) translateY(var(--translate, 0%));
+		}
 	}
 
 	.target-layer {

@@ -50,9 +50,9 @@
 		},
 
 		insertEyeAnimLayer() {
-			const topHeaderImg = this.firstScreen.querySelector('img')
-			topHeaderImg.className = 'eye-layer'
-			topHeaderImg.parentElement.classList.add('js-animate')
+			const topHeaderImg = this.firstScreen.querySelector('.image__wrapper')
+			topHeaderImg.classList.add('js-animate')
+			this.firstScreen.classList.add('eye-layer')
 			// const topHeaderImg = this.conveyorHeader.querySelector('.conveyor-screen__asset .image__wrapper')
 			// if (topHeaderImg) {
 			// 	const layerHTML = '<div class="facial-recognition__header-layer eye-layer" style="background-image: url(/wp-content/projects/2024/facial-recognition/layers/eye.png)"></div>'
@@ -106,16 +106,17 @@
 		},
 
 		scaleEyeOnScroll() {
-			this.screenHeight = window.innerHeight
+			this.scrollHeight = window.innerWidth / 16 * 9
 
 			const scaleEyeCB = () => {
 				let bottom = this.firstScreen.getBoundingClientRect().bottom
 				if (bottom > 0) {
-					const percent = ( 1 - (this.firstScreen.getBoundingClientRect().bottom / this.screenHeight) ) / 2
+					const percent = ( 1 - (this.firstScreen.getBoundingClientRect().bottom / this.scrollHeight) ) / 2
 					const scale = 1 + percent
+					// const scale = percent < .25 ? 1 + percent : 1.25
 					const translate = percent * 37 * -1
 					const filter = percent * 300
-					this.conveyor.setAttribute('style', `--scale: ${scale}; --translate: ${translate}%; --filter: ${filter}px;`)
+					this.firstScreen.setAttribute('style', `--scale: ${scale}; --translate: ${translate}%; --filter: ${filter}px;`)
 				}
 			}
 
