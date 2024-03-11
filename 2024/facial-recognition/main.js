@@ -138,12 +138,12 @@
 			let markup = '<ul>'
 			this.headings.forEach(heading => {
 				markup += `
+				<li>
 					<a href="#${heading.id}">
-						<li>
 							<span class="chapter-prefix">${heading.previousElementSibling.innerText}:</span>
 							<span class="chapter-title">${heading.innerText}</span>
-						</li>
-					</a>
+						</a>
+					</li>
 				`
 			})
 			markup += '</ul>'
