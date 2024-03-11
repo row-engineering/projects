@@ -1,7 +1,7 @@
 (function() {
 	const FacialRecognition = {
 		targetLayers: [
-			// false,
+			false,
 			false,
 			false,
 			false,
@@ -50,12 +50,15 @@
 		},
 
 		insertEyeAnimLayer() {
-			const topHeaderImg = this.conveyorHeader.querySelector('.conveyor-screen__asset .image__wrapper')
-			if (topHeaderImg) {
-				const layerHTML = '<div class="facial-recognition__header-layer eye-layer" style="background-image: url(/wp-content/projects/2024/facial-recognition/layers/eye.png)"></div>'
-				topHeaderImg.insertAdjacentHTML('afterbegin', layerHTML)
-				topHeaderImg.classList.add('js-animate')
-			}
+			const topHeaderImg = this.firstScreen.querySelector('img')
+			topHeaderImg.className = 'eye-layer'
+			topHeaderImg.parentElement.classList.add('js-animate')
+			// const topHeaderImg = this.conveyorHeader.querySelector('.conveyor-screen__asset .image__wrapper')
+			// if (topHeaderImg) {
+			// 	const layerHTML = '<div class="facial-recognition__header-layer eye-layer" style="background-image: url(/wp-content/projects/2024/facial-recognition/layers/eye.png)"></div>'
+			// 	topHeaderImg.insertAdjacentHTML('afterbegin', layerHTML)
+			// 	topHeaderImg.classList.add('js-animate')
+			// }
 		},
 
 		insertTargetAnimLayers() {
