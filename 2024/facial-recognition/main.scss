@@ -285,17 +285,23 @@ body.facial-recognition.dark-mode {
 	**************/
 	/*************** HEADER ***************/
 	&__toc {
-		position: relative;
-		margin-top: 20px;
 		padding: 20px 0;
+		margin: 10px auto 40px;
+		border-bottom: 3px solid var(--bright);
 
-		&::before {
-			content: '';
-			display: block;
-			position: absolute;
-			top: 0;
-			width: 50px;
-			border: $default-border;
+		ul {
+			position: relative;
+			padding-left: 20px;
+
+			&::before {
+				content: '';
+				display: block;
+				position: absolute;
+				top: 0;
+				left: 0;
+				height: 100%;
+				border-left: $default-border;
+			}
 		}
 
 		li {
@@ -313,26 +319,27 @@ body.facial-recognition.dark-mode {
 		@media (min-width: $tablet) {
 			margin-top: 0;
 
-			&::before {
-				content: none;
-			}
-
 			ul {
 				display: grid;
 				grid-template-columns: repeat(5, 1fr);
 				grid-gap: 20px;
+				padding-left: 15px;
+
+				&::before {
+					content: none;
+				}
 
 				li {
 					position: relative;
 
-					&::after {
+					&::before {
 						content: '';
 						display: block;
 						position: absolute;
 						top: 0;
-						right: -10px;
+						left: -15px;
 						height: 50px;
-						border: $default-border;
+						border-left: $default-border;
 					}
 
 					&:last-child::after {
