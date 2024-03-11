@@ -43,25 +43,51 @@
 				this.firstScreen = this.conveyorHeader.querySelector('.conveyor-screen')
 				this.conveyorHeight = this.conveyor.clientHeight
 
-				this.insertEyeAnimLayer()
-				this.insertTargetAnimLayers()
-				this.addAnimationListeners()
+				this.animateEye()
+				this.animateTargets()
 			}
 		},
 
-		insertEyeAnimLayer() {
-			const topHeaderImg = this.firstScreen.querySelector('.image__wrapper')
-			topHeaderImg.classList.add('js-animate')
-			this.firstScreen.classList.add('eye-layer')
-			// const topHeaderImg = this.conveyorHeader.querySelector('.conveyor-screen__asset .image__wrapper')
-			// if (topHeaderImg) {
-			// 	const layerHTML = '<div class="facial-recognition__header-layer eye-layer" style="background-image: url(/wp-content/projects/2024/facial-recognition/layers/eye.png)"></div>'
-			// 	topHeaderImg.insertAdjacentHTML('afterbegin', layerHTML)
-			// 	topHeaderImg.classList.add('js-animate')
-			// }
+		animateEye() {
+			this.firstScreen.classList.add('eye-screen')
+			this.animateEyeOnScroll()
 		},
 
-		insertTargetAnimLayers() {
+		animateEyeOnScroll() {
+			const eyeImg = this.firstScreen.querySelector('img')
+			this.scrollHeight = window.innerWidth / 16 * 9
+
+			const scaleEyeCB = () => {
+				let bottom = this.firstScreen.getBoundingClientRect().bottom
+				if (bottom > (innerHeight * -1)) {
+					// transition scale, transform, green glow
+					const percent = ( 1 - (this.firstScreen.getBoundingClientRect().bottom / this.scrollHeight) ) / 2
+					const scale = 1 + percent
+					// const scale = percent < .25 ? 1 + percent : 1.25
+					const translate = percent * 37 * -1
+					const filter = percent * 300
+					this.firstScreen.setAttribute('style', `--scale: ${scale}; --translate: ${translate}%; --filter: ${filter}px;`)
+
+					// remove fixed positioning at a certain point
+					if (bottom < innerHeight * .2 && !eyeImg.classList.contains('unstick')) {
+						const top = this.firstScreen.getBoundingClientRect().top * -1
+						eyeImg.classList.add('unstick')
+						eyeImg.setAttribute('style', `--top: ${top}px;`)
+					} else if (bottom >= innerHeight * .2 && eyeImg.classList.contains('unstick')) {
+						eyeImg.classList.remove('unstick')
+					}
+				}
+			}
+
+			window.addEventListener('scroll', scaleEyeCB)
+		},
+
+		animateTargets() {
+			this.insertTargetLayers()
+			this.animateTargetsInView()
+		},
+
+		insertTargetLayers() {
 			const headerImgs = this.conveyorHeader.querySelectorAll('.conveyor-screen__asset .image__wrapper')
 			headerImgs.forEach((img, idx) => {
 				if (this.targetLayers[idx]) {
@@ -75,12 +101,7 @@
 			})
 		},
 
-		addAnimationListeners() {
-			this.animateWhenInView()
-			this.scaleEyeOnScroll()
-		},
-
-		animateWhenInView() {
+		animateTargetsInView() {
 			const observer = new IntersectionObserver((entries) => {
 				const entry = entries[0]
 				const el = entry.target
@@ -103,24 +124,6 @@
 			}
 
 			window.addEventListener('scroll', firstInteractionCB)
-		},
-
-		scaleEyeOnScroll() {
-			this.scrollHeight = window.innerWidth / 16 * 9
-
-			const scaleEyeCB = () => {
-				let bottom = this.firstScreen.getBoundingClientRect().bottom
-				if (bottom > 0) {
-					const percent = ( 1 - (this.firstScreen.getBoundingClientRect().bottom / this.scrollHeight) ) / 2
-					const scale = 1 + percent
-					// const scale = percent < .25 ? 1 + percent : 1.25
-					const translate = percent * 37 * -1
-					const filter = percent * 300
-					this.firstScreen.setAttribute('style', `--scale: ${scale}; --translate: ${translate}%; --filter: ${filter}px;`)
-				}
-			}
-
-			window.addEventListener('scroll', scaleEyeCB)
 		},
 
 		/********
