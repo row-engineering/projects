@@ -1,3 +1,5 @@
+import loadScript from '../../shared/utils/load-script'
+
 (function() {
 	const FacialRecognition = {
 		targetLayers: {
@@ -62,10 +64,10 @@
 
 				const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 				if (!reducedMotion) {
+					loadScript('scroll-timeline/scroll-timeline.min.js', () => this.animateEye())
 					this.setScreenVars()
-					this.animateEye()
 					this.animateTargets()
-					
+
 					window.addEventListener('debouncedresize', () => {
 						this.setScreenVars()
 						this.animateTargets(true)
@@ -104,16 +106,26 @@
 		animateEyeOnScroll() {
 			const eyeImg = this.firstScreen.querySelector('img')
 
+			// eyeImg.animate([
+			// 	{ transform: 'scale(1) translateY(0%)', filter: 'drop-shadow(0px 0px 0px var(--dmb))' },
+			// 	{ transform: 'scale(1.25) translateY(-25%)', filter: 'drop-shadow(0px 0px 200px var(--dmb))' }
+			// ], {
+			// 	timeline: new ViewTimeline({
+			// 		source: this.firstScreen,
+			// 	}),
+			// 	rangeEnd: 'exit',
+			// });
+
 			const scaleEyeCB = () => {
 				let bottom = this.firstScreen.getBoundingClientRect().bottom
 				if (bottom > (innerHeight * -1)) {
-					// transition scale, transform, green glow
-					const percent = ( 1 - (this.firstScreen.getBoundingClientRect().bottom / this.screenHeight) ) / 2
-					// const scale = 1 + percent
-					const scale = percent < .25 ? 1 + percent : 1.25
-					const translate = percent * 37 * -1
-					const filter = percent * 300
-					this.firstScreen.setAttribute('style', `--scale: ${scale}; --translate: ${translate}%; --filter: ${filter}px;`)
+					// // transition scale, transform, green glow
+					// const percent = ( 1 - (this.firstScreen.getBoundingClientRect().bottom / this.screenHeight) ) / 2
+					// // const scale = 1 + percent
+					// const scale = percent < .25 ? 1 + percent : 1.25
+					// const translate = percent * 37 * -1
+					// const filter = percent * 300
+					// this.firstScreen.setAttribute('style', `--scale: ${scale}; --translate: ${translate}%; --filter: ${filter}px;`)
 
 					// remove fixed positioning at a certain point
 					if (bottom < innerHeight * .2 && !eyeImg.classList.contains('unstick')) {
@@ -122,6 +134,7 @@
 						eyeImg.setAttribute('style', `--top: ${top}px;`)
 					} else if (bottom >= innerHeight * .2 && eyeImg.classList.contains('unstick')) {
 						eyeImg.classList.remove('unstick')
+						eyeImg.setAttribute('style', '--top: 0px;')
 					}
 				}
 			}
