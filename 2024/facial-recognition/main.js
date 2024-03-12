@@ -38,6 +38,11 @@
 		 * HEADER *
 		 **********/
 		initHeader() {
+			const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (reducedMotion) {
+        return
+      }
+
 			if (this.conveyorHeader) {
 				this.conveyor = this.conveyorHeader.querySelector('.conveyor')
 				this.firstScreen = this.conveyorHeader.querySelector('.conveyor-screen')
