@@ -62,8 +62,8 @@
 				if (bottom > (innerHeight * -1)) {
 					// transition scale, transform, green glow
 					const percent = ( 1 - (this.firstScreen.getBoundingClientRect().bottom / this.scrollHeight) ) / 2
-					const scale = 1 + percent
-					// const scale = percent < .25 ? 1 + percent : 1.25
+					// const scale = 1 + percent
+					const scale = percent < .25 ? 1 + percent : 1.25
 					const translate = percent * 37 * -1
 					const filter = percent * 300
 					this.firstScreen.setAttribute('style', `--scale: ${scale}; --translate: ${translate}%; --filter: ${filter}px;`)
