@@ -1,28 +1,44 @@
 (function() {
 	const FacialRecognition = {
-		targetLayers: [
-			false,
-			false,
-			false,
-			false,
-			[
-				{ b: 7, l: 12.5, s: 11 },
-				{ b: 28, l: 40, s: 9 },
-				{ b: 11, l: 56, s: 12 },
+		targetLayers: {
+			landscape: [
+				false,
+				false,
+				false,
+				false,
+				[
+					{ b: 7, l: 12.5, s: 11 },
+					{ b: 28, l: 40, s: 9 },
+					{ b: 11, l: 56, s: 12 },
+				],
+				[
+					{ b: 73, l: 12.5, s: 13 },
+					{ b: 37, l: 9, s: 17 },
+					{ b: 7, l: 42, s: 18 },
+					{ b: 13, l: 83, s: 15 },
+					{ b: 52, l: 79, s: 13 },
+				],
 			],
-			[
-				{ b: 73, l: 12.5, s: 13 },
-				{ b: 37, l: 9, s: 17 },
-				{ b: 7, l: 42, s: 18 },
-				{ b: 13, l: 83, s: 15 },
-				{ b: 52, l: 79, s: 13 },
-			],
-		],
+			portrait: [
+				false,
+				false,
+				false,
+				false,
+				false,
+				[
+					{ b: 78, l: 1, s: 14 },
+					{ b: 82, l: 58, s: 14 },
+					{ b: 55, l: 3, s: 14 },
+					{ b: 29, l: -2, s: 18 },
+					{ b: 7, l: 42, s: 20 },
+					{ b: 13, l: 83, s: 15 },
+				],
+			]
+		},
 
 		init() {
 			document.body.classList.add('facial-recognition')
 
-			this.conveyorHeader = document.querySelector('.post-header--conveyor')
 			this.headings = [...document.querySelectorAll('.post-content h5 + h2')]
 			this.sections = []
 
@@ -38,35 +54,61 @@
 		 * HEADER *
 		 **********/
 		initHeader() {
-			const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      if (reducedMotion) {
-        return
-      }
+			const conveyorHeader = document.querySelector('.post-header--conveyor')
+			if (conveyorHeader) {
+				this.conveyor = conveyorHeader.querySelector('.conveyor')
 
-			if (this.conveyorHeader) {
-				this.conveyor = this.conveyorHeader.querySelector('.conveyor')
-				this.firstScreen = this.conveyorHeader.querySelector('.conveyor-screen')
-				this.conveyorHeight = this.conveyor.clientHeight
+				this.hideUnusedThings()
 
-				this.animateEye()
-				this.animateTargets()
+				const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+				if (!reducedMotion) {
+					this.setScreenVars()
+					this.animateEye()
+					this.animateTargets()
+					
+					window.addEventListener('debouncedresize', () => {
+						this.setScreenVars()
+						this.animateTargets(true)
+					})
+				}
 			}
 		},
 
+		hideUnusedThings() {
+			const screens = this.conveyor.querySelectorAll('.conveyor-screen')
+			screens.forEach(screen => {
+				// some conveyors don't have text, hide the text box
+				const text = screen.querySelector('.conveyor-screen__text-container')
+				if (text.innerText.trim() === '') {
+					text.classList.add('hidden')
+				}
+				// the long illustration requires more screens on desktop than on mobile
+				// if the screen doesn't have a responsive image, then it should be hidden on mobile
+				if (!screen.querySelector('picture')) {
+					screen.classList.add('desktop-only')
+				}
+			})
+		},
+
+		setScreenVars() {
+			this.isPortrait = window.matchMedia('(orientation: portrait) and (max-height: 899px)').matches
+			this.screenHeight = this.isPortrait ? innerWidth : innerWidth / 16 * 9
+		},
+
 		animateEye() {
+			this.firstScreen = this.conveyor.querySelector('.conveyor-screen')
 			this.firstScreen.classList.add('eye-screen')
 			this.animateEyeOnScroll()
 		},
 
 		animateEyeOnScroll() {
 			const eyeImg = this.firstScreen.querySelector('img')
-			this.scrollHeight = window.innerWidth / 16 * 9
 
 			const scaleEyeCB = () => {
 				let bottom = this.firstScreen.getBoundingClientRect().bottom
 				if (bottom > (innerHeight * -1)) {
 					// transition scale, transform, green glow
-					const percent = ( 1 - (this.firstScreen.getBoundingClientRect().bottom / this.scrollHeight) ) / 2
+					const percent = ( 1 - (this.firstScreen.getBoundingClientRect().bottom / this.screenHeight) ) / 2
 					// const scale = 1 + percent
 					const scale = percent < .25 ? 1 + percent : 1.25
 					const translate = percent * 37 * -1
@@ -87,18 +129,29 @@
 			window.addEventListener('scroll', scaleEyeCB)
 		},
 
-		animateTargets() {
+		animateTargets(resize) {
 			this.insertTargetLayers()
-			this.animateTargetsInView()
+
+			if (!resize) {
+				this.animateTargetsInView()
+			}
 		},
 
 		insertTargetLayers() {
-			const headerImgs = this.conveyorHeader.querySelectorAll('.conveyor-screen__asset .image__wrapper')
+			const headerImgs = this.conveyor.querySelectorAll('.conveyor-screen .image__wrapper')
 			headerImgs.forEach((img, idx) => {
-				if (this.targetLayers[idx]) {
-					for (let i = 0, l = this.targetLayers[idx].length; i < l; i++) {
-						const pos = this.targetLayers[idx][i]
-						const layerHTML = `<div class="facial-recognition__header-layer target-layer" style="--bottom: ${pos.b}%; --left: ${pos.l}%; --size: ${pos.s}vw;"></div>`
+				// if triggering this function after a resize, delete old layers
+				const existingLayers = img.querySelectorAll('.target-layer')
+				if (existingLayers) {
+					existingLayers.forEach(l => l.parentElement.removeChild(l))
+				}
+
+				const key = this.isPortrait ? 'portrait' : 'landscape'
+				if (this.targetLayers[key][idx]) {
+					for (let i = 0, l = this.targetLayers[key][idx].length; i < l; i++) {
+						const pos = this.targetLayers[key][idx][i]
+						const style = `--bottom: ${pos.b}%; --left: ${pos.l}%; --size: ${pos.s}vw;`
+						const layerHTML = `<div class="target-layer" style="${style}"></div>`
 						img.insertAdjacentHTML('beforeend', layerHTML)
 					}
 					img.classList.add('js-animate')
@@ -118,7 +171,7 @@
 			}, { threshold: .01, rootMargin: '34%' })
 
 			const firstInteractionCB = () => {
-				const animatableImgs = this.conveyorHeader.querySelectorAll('.conveyor-screen__asset .image__wrapper.js-animate')
+				const animatableImgs = this.conveyor.querySelectorAll('.conveyor-screen__asset .image__wrapper.js-animate')
 				animatableImgs.forEach(el => {
 					if (r.inView(el)) {
 						el.classList.add('animating')
