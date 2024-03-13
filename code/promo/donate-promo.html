@@ -1,0 +1,255 @@
+<html>
+  <head>
+    <script>
+      let container = "";
+      document.addEventListener("DOMContentLoaded", function () {
+        const params = new URLSearchParams(location.search);
+        const palette = params.get("palette");
+        let body = document.documentElement;
+        if (palette) {
+          body.classList.add(palette);
+        }
+        const viewFrom = params.get("location");
+        container = document.querySelector(".donate__container");
+        let data = { height: container.clientHeight + 5, placement: viewFrom };
+        window.parent.postMessage(JSON.stringify(data), location.origin);
+        let links = container.querySelectorAll("a");
+        links.forEach((link) => {
+          link.href =
+            link.href +
+            "?utm_location=" +
+            viewFrom +
+            "_promo&utm_campaign=donate";
+        });
+      });
+
+      window.addEventListener("resize", () => {
+        const params = new URLSearchParams(location.search);
+        const viewFrom = params.get("location");
+        let data = { height: container.clientHeight + 5, placement: viewFrom };
+        window.parent.postMessage(JSON.stringify(data), location.origin);
+      });
+    </script>
+    <style>
+      @font-face {
+        font-family: "Input Mono";
+        src: url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/InputMono-Regular.woff2")
+            format("woff2"),
+          url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/InputMono-Regular.woff")
+            format("woff"),
+          url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/InputMono-Regular.eot?#iefix")
+            format("embedded-opentype");
+        font-weight: normal;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Moderat";
+        src: url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/Moderat-Regular.woff2")
+            format("woff2"),
+          url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/Moderat-Regular.woff")
+            format("woff"),
+          url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/Moderat-Regular.eot?#iefix")
+            format("embedded-opentype");
+        font-weight: normal;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Moderat";
+        src: url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/Moderat-Bold.woff2")
+            format("woff2"),
+          url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/Moderat-Bold.woff")
+            format("woff"),
+          url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/Moderat-Bold.eot?#iefix")
+            format("embedded-opentype");
+        font-weight: bold;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .palette-10 {
+        --bright: #0043ef;
+        --accent: #ffe0e0;
+        --body: #fff3f3;
+        --pastel: #b0c6ff;
+        --dmb: #0043ef;
+        --dma: #ffe0e0;
+        --dmo: #fff3f3;
+      }
+
+      .palette-20 {
+        --bright: #0dcc6c;
+        --accent: #ffe3f4;
+        --body: #fff3fa;
+        --pastel: #78ffbb;
+        --dmb: #0dcc6c;
+        --dma: #ffe3f4;
+        --dmo: #fff3fa;
+      }
+
+      .palette-30 {
+        --bright: #3ab091;
+        --accent: #f4e3ff;
+        --body: #fbf3ff;
+        --pastel: #87ffe2;
+        --dmb: #3ab091;
+        --dma: #f4e3ff;
+        --dmo: #fbf3ff;
+      }
+
+      .palette-40 {
+        --bright: #a732d0;
+        --accent: #ffe9cf;
+        --body: #fffbf3;
+        --pastel: #e496ff;
+        --dmb: #a732d0;
+        --dma: #ffe9cf;
+        --dmo: #fffbf3;
+      }
+
+      .palette-50 {
+        --bright: #d231a0;
+        --accent: #e3fff7;
+        --body: #f3fffc;
+        --pastel: #ff9ce0;
+        --dmb: #d231a0;
+        --dma: #e3fff7;
+        --dmo: #f3fffc;
+      }
+
+      .palette-60 {
+        --bright: #ef7f31;
+        --accent: #e3fff0;
+        --body: #f3fff9;
+        --pastel: #ffb886;
+        --dmb: #ef7f31;
+        --dma: #e3fff0;
+        --dmo: #f3fff9;
+      }
+
+      .palette-70 {
+        --bright: #d74e45;
+        --accent: #e3eeff;
+        --body: #f3f7ff;
+        --pastel: #ff8c85;
+        --dmb: #d74e45;
+        --dma: #e3eeff;
+        --dmo: #f3f7ff;
+      }
+
+      .donate__container {
+        display: grid;
+        grid-template-areas:
+          "smallText"
+          "largeText"
+          "button";
+        padding: 20px;
+        background-color: var(--bright, #0043ef);
+        border-radius: 10px;
+      }
+
+      .donate__container .subhead {
+        grid-area: smallText;
+        font-size: 12px;
+        font-family: "Input Mono", monospace;
+        text-align: center;
+        color: white;
+      }
+
+      .donate__container p {
+        grid-area: largeText;
+        font-family: Moderat, sans-serif;
+        font-size: 22px;
+        font-weight: bold;
+        color: white;
+        text-decoration: none;
+        margin: 9px 0 18px;
+        text-align: center;
+      }
+
+      .donate__container a {
+        color: white;
+        text-decoration: none;
+      }
+
+      .donate__container .button {
+        display: flex;
+        justify-content: center;
+        grid-area: button;
+        font-size: 12px;
+        font-family: "Input Mono", monospace;
+        letter-spacing: 1px;
+        background-color: var(--bright, #0043ef);
+        color: white;
+        border: 1px solid white;
+        border-radius: 5px;
+        height: 23px;
+        line-height: 23px;
+        white-space: nowrap;
+        padding: 0 10px;
+        text-decoration: none;
+        text-align: center;
+      }
+
+      .button:hover {
+        color: var(--bright, #0043ef);
+        background-color: white;
+      }
+
+      @media (min-width: 540px) {
+        .donate__container {
+          grid-template-areas:
+            "largeText smallText"
+            "largeText button";
+          padding: 20px 30px;
+          grid-template-columns: auto 1fr;
+          grid-column-gap: 30px;
+        }
+
+        .button {
+          padding: 0 35px;
+        }
+
+        .donate__container p {
+          max-width: 310px;
+          text-align: left;
+        }
+
+        .donate__container .subhead {
+          text-align: left;
+          align-self: end;
+          margin-bottom: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="donate__container">
+      <span class="subhead">Keep our articles free ✨</span>
+      <p>
+        <a
+          href="https://open.spotify.com/show/4mqFZZV8DMVeN80VwUumP4"
+          target="_parent"
+          class="promo-link"
+        >
+          Support quality journalism by making a monthly gift
+        </a>
+      </p>
+      <a class="button promo-link" target="_parent" href="/donate">
+        <span>DONATE</span></a
+      >
+    </div>
+  </body>
+</html>
