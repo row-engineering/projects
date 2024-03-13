@@ -297,23 +297,47 @@ import loadScript from '../../shared/utils/load-script'
 			})
 		},
 
-		/************
-		 * CHAPTERS *
-		 ************/
+		/***********
+		 * CONTENT *
+		 ***********/
 		initContent() {
-			// wait for endmark to load, since it only targets direct children of .post-content
-			if (document.querySelector('.endmark')) {
+			const endmark = document.getElementsByClassName('endmark')
+			const chapterBreaks = document.getElementsByClassName('chapter_break')
+			let contentGrouped = false
+			let chapterBreaksSwitched = false
+			
+			// endmark only targets direct children of .post-content, so wait for it before grouping content
+			if (endmark.length) {
 				this.groupContent()
-			} else {
+				contentGrouped = true
+			}
+
+			// wait for JS to insert our chapter breaks before switching them out
+			if (chapterBreaks.length) {
+				this.replaceChapterBreaks(chapterBreaks)
+				chapterBreaksSwitched = true
+			}
+
+			if (!contentGrouped || !chapterBreaksSwitched) {
 				const interval = setInterval(() => {
-					if (document.querySelector('.endmark')) {
+					if (endmark.length && !contentGrouped) {
 						this.groupContent()
+						contentGrouped = true
+					}
+					if (chapterBreaks.length && !chapterBreaksSwitched) {
+						this.replaceChapterBreaks(chapterBreaks)
+						chapterBreaksSwitched = true
+					}
+					if (contentGrouped && chapterBreaksSwitched) {
 						clearInterval(interval)
 					}
 				}, 100)
 			}
 		},
 
+		/************
+		 * CHAPTERS *
+		 ************/
 		groupContent() {
 			const postContent = document.querySelector('.post-content')
 			this.headings.forEach(heading => this.sectionMarkup(heading, postContent))
@@ -378,6 +402,18 @@ import loadScript from '../../shared/utils/load-script'
 				history.pushState('', document.title, location.pathname + location.search)
 			}
 		},
+
+		/************
+		 * ENDMARKS *
+		 ************/
+    replaceChapterBreaks(chapterBreaks) {
+      Array.from(chapterBreaks).forEach((cb, i) => {
+				cb.innerHTML = ''
+				for (let i = 0, t = 3; i < t; i++) {
+					cb.innerHTML += '<img src="/wp-content/projects/2024/facial-recognition/layers/bullet-active.png">'
+				}
+      })
+    },
 
 		/**********
 		 * EVENTS *

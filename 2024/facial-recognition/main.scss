@@ -148,7 +148,7 @@ body.facial-recognition.dark-mode {
 					animation-fill-mode: forwards;
 					animation-timeline: --looming-eye;
 					animation-range: exit;
-	
+
 					&.unstick {
 						position: absolute;
 						top: var(--top, 80vh);
@@ -528,9 +528,9 @@ body.facial-recognition.dark-mode {
 		}
 	}
 
-	/***********
-	* SECTIONS *
-	***********/
+	/**********
+	* CONTENT *
+	**********/
 	&__section {
 		width: calc(100vw - 40px);
 		max-width: $mw-minus;
@@ -538,11 +538,6 @@ body.facial-recognition.dark-mode {
 		> * {
 			@include article-width;
 			margin-bottom: 20px;
-		}
-
-		> h2 {
-			padding-top: 50px; // extra padding for the sake of the anchor links
-			scroll-margin-top: 60px;
 		}
 
 		> h5 {
@@ -554,6 +549,20 @@ body.facial-recognition.dark-mode {
 			transform: translateY(40px);
 		}
 
+		> h2 {
+			padding-top: 50px; // extra padding for the sake of the anchor links
+			scroll-margin-top: 60px;
+		}
+
+		/*************** CHAPTER BREAKS ***************/
+		.chapter_break img {
+			display: inline-block;
+			width: 22px;
+			height: 22px;
+			margin: 0 10px;
+		}
+
+		/*************** ENDMARK ***************/
 		.endmark {
 			white-space: nowrap;
 
