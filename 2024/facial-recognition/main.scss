@@ -554,6 +554,40 @@ body.facial-recognition.dark-mode {
 			scroll-margin-top: 60px;
 		}
 
+		/*************** IMAGE FLOURISH ***************/
+		figure.image--right-rail {
+			.image__container {
+				position: relative;
+
+				&::after {
+					content: '';
+					background-image: url(/wp-content/projects/2024/facial-recognition/layers/image-corners.png);
+					background-size: contain;
+					background-repeat: no-repeat;
+					background-position: center;
+					display: block;
+					position: absolute;
+					top: -2.5%;
+					left: -2.5%;
+					width: 105%;
+					height: 105%;
+					z-index: 1;
+					pointer-events: none;
+				}
+			}
+
+			&.image--portrait {
+				.image__container::after {
+					transform: rotate(90deg);
+					transform: rotate(90deg);
+					width: 155%;
+					height: 155%;
+					top: -27.5%;
+					left: -27.5%;
+				}
+			}
+		}
+
 		/*************** CHAPTER BREAKS ***************/
 		.chapter_break img {
 			display: inline-block;
