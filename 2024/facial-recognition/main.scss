@@ -144,11 +144,14 @@ body.facial-recognition.dark-mode {
 			.image.loaded {
 				img {
 					position: fixed;
-					animation: loom linear;
-					animation-fill-mode: forwards;
-					animation-timeline: --looming-eye;
-					animation-range: exit;
 
+					&.animating {
+						animation: loom linear;
+						animation-fill-mode: forwards;
+						animation-timeline: --looming-eye;
+						animation-range: exit;
+					}
+	
 					&.unstick {
 						position: absolute;
 						top: var(--top, 80vh);

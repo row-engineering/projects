@@ -67,10 +67,11 @@ import loadScript from '../../shared/utils/load-script'
 					loadScript('scroll-timeline/scroll-timeline.min.js', () => this.animateEye())
 					this.setScreenVars()
 					this.animateTargets()
+					this.animateElsInView()
 
 					window.addEventListener('debouncedresize', () => {
 						this.setScreenVars()
-						this.animateTargets(true)
+						this.animateTargets()
 					})
 				}
 			}
@@ -97,9 +98,36 @@ import loadScript from '../../shared/utils/load-script'
 			this.screenHeight = this.isPortrait ? innerWidth : innerWidth / 16 * 9
 		},
 
+		animateElsInView() {
+			const observer = new IntersectionObserver((entries) => {
+				const entry = entries[0]
+				const el = entry.target
+				if (entry.isIntersecting) {
+					el.classList.add('animating')
+				} else {
+					el.classList.remove('animating')
+				}
+			}, { threshold: .01, rootMargin: '34%' })
+
+			const firstInteractionCB = () => {
+				const animatableImgs = this.conveyor.querySelectorAll('.conveyor-screen__asset .js-animate')
+				animatableImgs.forEach(el => {
+					if (r.inView(el)) {
+						el.classList.add('animating')
+					}
+					observer.observe(el)
+				})
+				window.removeEventListener('scroll', firstInteractionCB)
+			}
+
+			window.addEventListener('scroll', firstInteractionCB)
+		},
+
 		animateEye() {
 			this.firstScreen = this.conveyor.querySelector('.conveyor-screen')
 			this.firstScreen.classList.add('eye-screen')
+			const img = this.firstScreen.querySelector('img')
+			img.classList.add('js-animate')
 			this.animateEyeOnScroll()
 		},
 
@@ -142,15 +170,7 @@ import loadScript from '../../shared/utils/load-script'
 			window.addEventListener('scroll', scaleEyeCB)
 		},
 
-		animateTargets(resize) {
-			this.insertTargetLayers()
-
-			if (!resize) {
-				this.animateTargetsInView()
-			}
-		},
-
-		insertTargetLayers() {
+		animateTargets() {
 			const headerImgs = this.conveyor.querySelectorAll('.conveyor-screen .image__wrapper')
 			headerImgs.forEach((img, idx) => {
 				// if triggering this function after a resize, delete old layers
@@ -158,7 +178,7 @@ import loadScript from '../../shared/utils/load-script'
 				if (existingLayers) {
 					existingLayers.forEach(l => l.parentElement.removeChild(l))
 				}
-
+	
 				const key = this.isPortrait ? 'portrait' : 'landscape'
 				if (this.targetLayers[key][idx]) {
 					for (let i = 0, l = this.targetLayers[key][idx].length; i < l; i++) {
@@ -170,31 +190,6 @@ import loadScript from '../../shared/utils/load-script'
 					img.classList.add('js-animate')
 				}
 			})
-		},
-
-		animateTargetsInView() {
-			const observer = new IntersectionObserver((entries) => {
-				const entry = entries[0]
-				const el = entry.target
-				if (entry.isIntersecting) {
-					el.classList.add('animating')
-				} else {
-					el.classList.remove('animating')
-				}
-			}, { threshold: .01, rootMargin: '34%' })
-
-			const firstInteractionCB = () => {
-				const animatableImgs = this.conveyor.querySelectorAll('.conveyor-screen__asset .image__wrapper.js-animate')
-				animatableImgs.forEach(el => {
-					if (r.inView(el)) {
-						el.classList.add('animating')
-					}
-					observer.observe(el)
-				})
-				window.removeEventListener('scroll', firstInteractionCB)
-			}
-
-			window.addEventListener('scroll', firstInteractionCB)
 		},
 
 		/********
