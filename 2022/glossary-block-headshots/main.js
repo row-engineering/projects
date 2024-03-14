@@ -1,3 +1,5 @@
+// https://restofworld.org/2022/the-return-of-austin-li/
+
 (function() {
   const GlossaryHeadshots = {
     init() {

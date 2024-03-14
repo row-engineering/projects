@@ -127,47 +127,58 @@ import loadScript from '../../shared/utils/load-script'
 			this.firstScreen = this.conveyor.querySelector('.conveyor-screen')
 			this.firstScreen.classList.add('eye-screen')
 			const img = this.firstScreen.querySelector('img')
-			img.classList.add('js-animate')
-			this.animateEyeOnScroll()
+
+			if (img.height) {
+				img.classList.add('js-animate')
+				this.animateEyeOnScroll()
+			} else {
+				let count = 1
+				const interval = setInterval(() => {
+					if (img.height) {
+						img.classList.add('js-animate')
+						this.animateEyeOnScroll()
+						clearInterval(interval)
+					} else if (count > 10) {
+						clearInterval(interval)
+					} else {
+						count++
+					}
+				}, 100)
+			}
 		},
 
 		animateEyeOnScroll() {
 			const eyeImg = this.firstScreen.querySelector('img')
 
-			// eyeImg.animate([
-			// 	{ transform: 'scale(1) translateY(0%)', filter: 'drop-shadow(0px 0px 0px var(--dmb))' },
-			// 	{ transform: 'scale(1.25) translateY(-25%)', filter: 'drop-shadow(0px 0px 200px var(--dmb))' }
-			// ], {
-			// 	timeline: new ViewTimeline({
-			// 		source: this.firstScreen,
-			// 	}),
-			// 	rangeEnd: 'exit',
-			// });
+			eyeImg.animate(
+				{
+					filter: ['drop-shadow(0px 0px 0px var(--dmb))', 'drop-shadow(0px 0px 200px var(--dmb))'],
+					transform: ['scale(1) translateY(0%)', 'scale(1.25) translateY(-25%)'],
+				},
+				{
+					fill: 'forwards',
+					timeline: new ViewTimeline({
+						subject: this.firstScreen
+					}),
+					rangeStart: 'exit',
+					rangeEnd: 'exit',
+				}
+			)
 
-			const scaleEyeCB = () => {
+			// remove eye's fixed positioning at a certain point
+			const unstickTheEye = () => {
 				let bottom = this.firstScreen.getBoundingClientRect().bottom
-				if (bottom > (innerHeight * -1)) {
-					// // transition scale, transform, green glow
-					// const percent = ( 1 - (this.firstScreen.getBoundingClientRect().bottom / this.screenHeight) ) / 2
-					// // const scale = 1 + percent
-					// const scale = percent < .25 ? 1 + percent : 1.25
-					// const translate = percent * 37 * -1
-					// const filter = percent * 300
-					// this.firstScreen.setAttribute('style', `--scale: ${scale}; --translate: ${translate}%; --filter: ${filter}px;`)
-
-					// remove fixed positioning at a certain point
-					if (bottom < innerHeight * .2 && !eyeImg.classList.contains('unstick')) {
-						const top = this.firstScreen.getBoundingClientRect().top * -1
-						eyeImg.classList.add('unstick')
-						eyeImg.setAttribute('style', `--top: ${top}px;`)
-					} else if (bottom >= innerHeight * .2 && eyeImg.classList.contains('unstick')) {
-						eyeImg.classList.remove('unstick')
-						eyeImg.setAttribute('style', '--top: 0px;')
-					}
+				if (bottom < innerHeight * .2 && !eyeImg.classList.contains('unstick')) {
+					const top = this.firstScreen.getBoundingClientRect().top * -1
+					eyeImg.classList.add('unstick')
+					eyeImg.setAttribute('style', `--top: ${top}px;`)
+				} else if (bottom >= innerHeight * .2 && eyeImg.classList.contains('unstick')) {
+					eyeImg.classList.remove('unstick')
+					eyeImg.setAttribute('style', '--top: 0px;')
 				}
 			}
 
-			window.addEventListener('scroll', scaleEyeCB)
+			window.addEventListener('scroll', unstickTheEye)
 		},
 
 		animateTargets() {

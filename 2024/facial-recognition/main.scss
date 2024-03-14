@@ -132,42 +132,12 @@ body.facial-recognition.dark-mode {
 	/*************** ANIMATED LAYERS ***************/
 	.eye-screen {
 		background-color: black;
-		view-timeline: --looming-eye;
 
 		.conveyor-screen__asset {
 			z-index: 1;
 
 			.image__wrapper {
 				overflow: visible;
-			}
-
-			.image.loaded {
-				img {
-					position: fixed;
-
-					&.animating {
-						animation: loom linear;
-						animation-fill-mode: forwards;
-						animation-timeline: --looming-eye;
-						animation-range: exit;
-					}
-	
-					&.unstick {
-						position: absolute;
-						top: var(--top, 80vh);
-					}
-				}
-			}
-
-			@keyframes loom {
-				from {
-					transform: scale(1) translateY(0%);
-					filter: drop-shadow(0px 0px 0px var(--dmb));
-				}
-				to {
-					transform: scale(1.25) translateY(-25%);
-					filter: drop-shadow(0px 0px 200px var(--dmb));
-				}
 			}
 		}
 
