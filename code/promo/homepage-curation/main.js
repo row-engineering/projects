@@ -17,19 +17,28 @@ if (mainCC) {
 					mutations.forEach((mutation) => {
 						if (mutation.attributeName === 'class') {
 							if (mutation.target.classList.length > 0) {
-								palette = mutation.target.classList[0]
+								if (mutation.target.classList.value.includes('palette')) {
+									palette = mutation.target.classList[0]
+								}
+
 								if (document.body.classList.value.includes('dark-mode')) {
 									darkMode = true
 								} else {
 									darkMode = false
 								}
 								let promo_iframe = stub.querySelector('iframe')
+								if (promo_iframe.getAttribute('src')) {
+									promo_iframe.setAttribute('src', `/wp-content/projects/code/promo/donate-promo.html?location=homepage&palette=${palette}&dark=${darkMode}`)
+								} else {
+									promo_iframe.setAttribute('data-src', `/wp-content/projects/code/promo/donate-promo.html?location=homepage&palette=${palette}&dark=${darkMode}`)
+								}
 							}
 						}
 					});
 				});
 				const config = { attributes: true, childList: false, subtree: false };
 				observer.observe(html, config)
+				observer.observe(document.body, config)
 			} else {
 				palette = palette[0]
 			}
