@@ -33,6 +33,10 @@ body.facial-recognition.dark-mode {
 	}
 }
 
+.inline-newsletter__container--stick {
+	top: 80px;	
+}
+
 /**********
 * HEADER *
 **********/
@@ -145,6 +149,17 @@ body.facial-recognition.dark-mode {
 			position: absolute;
 			bottom: 0;
 			z-index: 2;
+		}
+	}
+
+	.conveyor--fixed .eye-screen {
+		.image.loaded img {
+			position: fixed;
+
+			&.unstick {
+				position: absolute;
+				top: var(--top, 80vh);
+			}
 		}
 	}
 
@@ -531,6 +546,7 @@ body.facial-recognition.dark-mode {
 		figure.image--right-rail {
 			.image__container {
 				position: relative;
+				overflow: hidden;
 
 				&::after {
 					content: '';
