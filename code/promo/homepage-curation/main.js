@@ -5,7 +5,6 @@ if (mainCC) {
 	if (stubLink) {
 		const stub = stubLink.parentElement
 		let darkMode = document.body.classList.contains('dark-mode')
-		if (darkMode) { darkMode = 'false' }
 		stub.classList.add('promo__container')
 		let iframeHTML = '<iframe data-src="/wp-content/projects/code/promo/audio-promo.html?location=homepage" height="156" title="Long Reads Audio Articles Promo"></iframe>'
 		const startDate = new Date('March 18, 2024 00:00:00');
@@ -19,7 +18,12 @@ if (mainCC) {
 						if (mutation.attributeName === 'class') {
 							if (mutation.target.classList.length > 0) {
 								palette = mutation.target.classList[0]
-								iframeHTML = `<iframe data-src="/wp-content/projects/code/promo/donate-promo.html?location=homepage&palette=${palette}" height="187" title="Donate Promo"></iframe>`
+								if (document.body.classList.value.includes('dark-mode')) {
+									darkMode = true
+								} else {
+									darkMode = false
+								}
+								let promo_iframe = stub.querySelector('iframe')
 							}
 						}
 					});
@@ -29,7 +33,7 @@ if (mainCC) {
 			} else {
 				palette = palette[0]
 			}
-			iframeHTML = `<iframe data-src="/wp-content/projects/code/promo/donate-promo.html?location=homepage&palette=${palette}" height="187" title="Donate Promo"></iframe>`
+			iframeHTML = `<iframe data-src="/wp-content/projects/code/promo/donate-promo.html?location=homepage&palette=${palette}&dark=${darkMode}" height="187" title="Donate Promo"></iframe>`
 		}
 
 		stub.innerHTML = `

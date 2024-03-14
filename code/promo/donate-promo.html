@@ -6,6 +6,13 @@
         const params = new URLSearchParams(location.search);
         const palette = params.get("palette");
         let body = document.documentElement;
+        const darkMode = params.get('dark');
+        if (darkMode === 'true') {
+          body.classList.add('dark-mode');
+        } else if (darkMode === 'false') {
+          body.classList.remove('dark-mode')
+        }
+
         if (palette) {
           body.classList.add(palette);
         }
@@ -149,6 +156,21 @@
         --dmo: #f3f7ff;
       }
 
+      .dark-mode {
+        --white: #262626;
+        --black: #eee;
+        --charcoal: #ddd;
+        --basalt: #ddd;
+        --ash: #cacaca;
+        --pumice: #555555;
+        --body: var(--white, #262626);
+        --bright: var(--dma);
+        --accent: var(--pumice);
+        --mast-accent: var(--dma);
+        --mast-color: var(--black);
+        color: var(--black);
+      }
+
       .donate__container {
         display: grid;
         grid-template-areas:
@@ -165,7 +187,7 @@
         font-size: 12px;
         font-family: "Input Mono", monospace;
         text-align: center;
-        color: white;
+        color: var(--white, white);
       }
 
       .donate__container p {
@@ -173,14 +195,14 @@
         font-family: Moderat, sans-serif;
         font-size: 22px;
         font-weight: bold;
-        color: white;
+        color: var(--white, white);
         text-decoration: none;
         margin: 9px 0 18px;
         text-align: center;
       }
 
       .donate__container a {
-        color: white;
+        color: var(--white, white);
         text-decoration: none;
       }
 
@@ -191,9 +213,9 @@
         font-size: 12px;
         font-family: "Input Mono", monospace;
         letter-spacing: 1px;
-        background-color: var(--bright, #0043ef);
-        color: white;
-        border: 1px solid white;
+        background-color: var(--white, white);
+        color: var(--bright, #0043ef);
+        border: 1px solid var(--white, white);
         border-radius: 5px;
         height: 23px;
         line-height: 23px;
@@ -201,11 +223,39 @@
         padding: 0 10px;
         text-decoration: none;
         text-align: center;
+        transition: background-color ease-out 150ms, color ease-out 150ms;
+      }
+
+      .dark-mode .donate__container .button {
+        color: black;
+        background-color: var(--bright);
+      }
+
+      .dark-mode .donate__container .button:hover {
+        color: var(--bright);
+        background-color: black;
       }
 
       .button:hover {
-        color: var(--bright, #0043ef);
-        background-color: white;
+        color: var(--white, white);
+        background-color: var(--bright, #0043ef);
+      }
+
+      @media (min-width: 226px) and (max-width: 236px) {
+        .donate__container p {
+          font-size: 18px;
+        }
+
+        .donate__container {
+          padding: 20px 18px;
+        }
+      }
+
+      @media (min-width: 237px) and (max-width: 312px) {
+        .donate__container p {
+          font-size: 20px;
+        }
+
       }
 
       @media (min-width: 540px) {
@@ -225,10 +275,10 @@
         .donate__container p {
           max-width: 310px;
           text-align: left;
+          font-size: 22px;
         }
 
         .donate__container .subhead {
-          text-align: left;
           align-self: end;
           margin-bottom: 10px;
         }
@@ -244,7 +294,7 @@
           target="_parent"
           class="promo-link"
         >
-          Support quality journalism by making a monthly gift
+          Support global tech stories that can't be found elsewhere
         </a>
       </p>
       <a class="button promo-link" target="_parent" href="/donate">
