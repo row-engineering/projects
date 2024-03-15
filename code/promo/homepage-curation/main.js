@@ -9,7 +9,8 @@ if (mainCC) {
 		let iframeHTML = '<iframe data-src="/wp-content/projects/code/promo/audio-promo.html?location=homepage" height="156" title="Long Reads Audio Articles Promo"></iframe>'
 		const startDate = new Date('March 18, 2024 00:00:00');
 		const now = new Date()
-		if (_row.env !== 'prod' || now > startDate) {
+		const env = document.querySelector('html').getAttribute('data-env')
+		if ((env && env !== 'prod') || now > startDate) {
 			let palette = document.querySelector('html').classList
 			if (palette.length === 0) {
 				let html = document.querySelector('html')
