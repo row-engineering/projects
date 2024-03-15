@@ -50,6 +50,7 @@ import loadScript from '../../shared/utils/load-script'
 			this.scrollToSection()
 			this.updateSectionState()
 			this.addNavEventListeners()
+			this.addEmbedHeightListener()
 		},
 
 		/**********
@@ -464,6 +465,21 @@ import loadScript from '../../shared/utils/load-script'
 			this.updateActiveSection(activeIdx)
 			this.updateNavProgressBar(activeIdx)
 		},
+
+		addEmbedHeightListener() {
+			const embeds = document.querySelectorAll('.embed--restofworld iframe')
+      window.addEventListener('message', e => {
+        if (e.origin === location.origin) {
+          embeds.forEach(embed => {
+            if (embed.contentWindow === e.source) {
+              if (typeof e.data === 'number') {
+								embed.height = `${e.data}px`
+							}
+            }
+          })
+        }
+      })
+		}
 	}
 
 	FacialRecognition.init()
