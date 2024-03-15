@@ -131,6 +131,13 @@ body.facial-recognition.dark-mode {
 		}
 
 		/*************** ANIMATED LAYERS ***************/
+		// set the size without waiting for .eye-screen class to be added
+		.conveyor-screen:first-child img {
+			width: 70vw;
+			margin-left: 15vw;
+			margin-top: calc(50% - (70vw / 16 * 4.5));
+		}
+
 		.eye-screen {
 			background-color: black;
 
@@ -140,23 +147,25 @@ body.facial-recognition.dark-mode {
 				.image__wrapper {
 					overflow: visible;
 				}
+
+				.image.loaded img {
+					position: absolute;
+
+					&.animating {
+						position: fixed;
+
+						&.unstick {
+							position: absolute;
+							top: var(--top, 80vh);
+						}
+					}
+				}
 			}
 
 			+ .conveyor-screen .conveyor-screen__text {
 				position: absolute;
 				bottom: 0;
 				z-index: 2;
-			}
-		}
-
-		.conveyor--fixed .eye-screen {
-			.image.loaded img {
-				position: fixed;
-
-				&.unstick {
-					position: absolute;
-					top: var(--top, 80vh);
-				}
 			}
 		}
 
@@ -191,6 +200,13 @@ body.facial-recognition.dark-mode {
 		}
 
 		@media (orientation: landscape), (min-height: 900px) {
+			.conveyor-screen:first-child img {
+				width: 50vw;
+				margin-left: 25vw;
+				// transform and top properties are used in animation so we're left with convoluted margin math
+				margin-top: calc(100vw / 16 * 4.5 - (50vw / 16 * 4.5));
+			}
+
 			.eye-screen {
 				background-image: url('https://149346090.v2.pressablecdn.com/wp-content/projects/2024/facial-recognition/layers/black-sky-bg.jpg');
 				background-size: contain;
