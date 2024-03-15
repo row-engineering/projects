@@ -102,7 +102,7 @@ body.facial-recognition.dark-mode {
 				max-width: 650px;
 			}
 
-			@media (orientation: landscape), (min-height: 900px) {
+			@media (orientation: landscape) {
 				min-height: calc(100vw / 16 * 9);
 
 				&.desktop-only {
@@ -199,7 +199,7 @@ body.facial-recognition.dark-mode {
 			&:nth-of-type(6) { animation: hone-6 1.5s 2.5s ease-in alternate infinite; }
 		}
 
-		@media (orientation: landscape), (min-height: 900px) {
+		@media (orientation: landscape) {
 			.conveyor-screen:first-child img {
 				width: 50vw;
 				margin-left: 25vw;
