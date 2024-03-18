@@ -142,6 +142,8 @@ body.facial-recognition.dark-mode {
 			background-color: black;
 
 			.conveyor-screen__asset {
+				position: sticky;
+				top: 0;
 				z-index: 1;
 
 				.image__wrapper {
@@ -152,7 +154,7 @@ body.facial-recognition.dark-mode {
 					position: absolute;
 
 					&.animating {
-						animation: pulse 1s ease-in alternate infinite;
+						animation: pulse 2s ease-out alternate infinite;
 					}
 
 					// &.animating {
@@ -232,8 +234,8 @@ body.facial-recognition.dark-mode {
 				transform: scale(1);
 			}
 			100% {
-				filter: drop-shadow(0px 0px 14vw var(--dmb));
-				transform: scale(1.15);
+				filter: drop-shadow(0px 0px 1vw var(--dmb));
+				transform: scale(1.1);
 			}
 		}
 
