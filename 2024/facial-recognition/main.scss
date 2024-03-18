@@ -151,6 +151,10 @@ body.facial-recognition.dark-mode {
 				.image.loaded img {
 					position: absolute;
 
+					&.animating {
+						animation: pulse 1s ease-in alternate infinite;
+					}
+
 					// &.animating {
 					// 	position: fixed;
 
@@ -219,6 +223,17 @@ body.facial-recognition.dark-mode {
 				--blurStep4: 3px;
 				--blurStep5: 2px;
 				--blurStep6: 1px;
+			}
+		}
+
+		@keyframes pulse {
+			0% {
+				filter: drop-shadow(0px 0px 0px var(--dmb));
+				transform: scale(1);
+			}
+			100% {
+				filter: drop-shadow(0px 0px 14vw var(--dmb));
+				transform: scale(1.15);
 			}
 		}
 

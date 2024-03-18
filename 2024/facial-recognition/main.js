@@ -131,13 +131,13 @@ import loadScript from '../../shared/utils/load-script'
 
 			if (img.height) {
 				img.classList.add('js-animate')
-				this.animateEyeOnScroll()
+				// this.animateEyeOnScroll()
 			} else {
 				let count = 1
 				const interval = setInterval(() => {
 					if (img.height) {
 						img.classList.add('js-animate')
-						this.animateEyeOnScroll()
+						// this.animateEyeOnScroll()
 						clearInterval(interval)
 					} else if (count > 10) {
 						clearInterval(interval)
