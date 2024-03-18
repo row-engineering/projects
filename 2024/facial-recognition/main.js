@@ -154,7 +154,7 @@ import loadScript from '../../shared/utils/load-script'
 			eyeImg.animate(
 				{
 					filter: ['drop-shadow(0px 0px 0px var(--dmb))', 'drop-shadow(0px 0px 200px var(--dmb))'],
-					transform: ['scale(1) translateY(0%)', 'scale(1.25) translateY(-25%)'],
+					transform: ['scale(1) translateY(0%)', 'scale(1.5) translateY(-50%)'],
 				},
 				{
 					fill: 'forwards',
@@ -179,7 +179,7 @@ import loadScript from '../../shared/utils/load-script'
 				}
 			}
 
-			window.addEventListener('scroll', unstickTheEye)
+			// window.addEventListener('scroll', unstickTheEye)
 		},
 
 		animateTargets() {

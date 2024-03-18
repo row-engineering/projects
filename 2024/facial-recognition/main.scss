@@ -151,14 +151,14 @@ body.facial-recognition.dark-mode {
 				.image.loaded img {
 					position: absolute;
 
-					&.animating {
-						position: fixed;
+					// &.animating {
+					// 	position: fixed;
 
-						&.unstick {
-							position: absolute;
-							top: var(--top, 80vh);
-						}
-					}
+					// 	&.unstick {
+					// 		position: absolute;
+					// 		top: var(--top, 80vh);
+					// 	}
+					// }
 				}
 			}
 
