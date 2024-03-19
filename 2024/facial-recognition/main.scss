@@ -534,7 +534,6 @@ body.facial-recognition.dark-mode {
 	&__section {
 		width: calc(100vw - 40px);
 		max-width: $mw-minus;
-		overflow: hidden; 	// for the rotated image borders div
 
 		> * {
 			@include article-width;
@@ -562,7 +561,6 @@ body.facial-recognition.dark-mode {
 
 				&::after {
 					content: '';
-					background-image: url('https://149346090.v2.pressablecdn.com/wp-content/projects/2024/facial-recognition/layers/image-corners.png');
 					background-size: contain;
 					background-repeat: no-repeat;
 					background-position: center;
@@ -577,13 +575,15 @@ body.facial-recognition.dark-mode {
 				}
 			}
 
+			&.image--landscape {
+				.image__container::after {
+					background-image: url('https://149346090.v2.pressablecdn.com/wp-content/projects/2024/facial-recognition/layers/image-corners-landscape.png');
+				}
+			}
+
 			&.image--portrait {
 				.image__container::after {
-					transform: rotate(90deg);
-					width: 155%;
-					height: 155%;
-					top: -27.5%;
-					left: -27.5%;
+					background-image: url('https://149346090.v2.pressablecdn.com/wp-content/projects/2024/facial-recognition/layers/image-corners-portrait.png');
 				}
 			}
 		}
