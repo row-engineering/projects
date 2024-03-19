@@ -65,8 +65,8 @@ import loadScript from '../../shared/utils/load-script'
 
 				const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 				if (!reducedMotion) {
-					loadScript('scroll-timeline/scroll-timeline.min.js', () => this.animateEye())
-					// this.animateEye()
+					// loadScript('scroll-timeline/scroll-timeline.min.js', () => this.animateEye())
+					this.animateEye()
 					this.setScreenVars()
 					this.animateTargets()
 					this.animateElsInView()
@@ -132,19 +132,19 @@ import loadScript from '../../shared/utils/load-script'
 
 			if (img.height) {
 				img.classList.add('js-animate')
-				// if (r.inView(img)) {
-				// 	img.classList.add('animating')
-				// }
-				this.animateEyeOnScroll()
+				if (r.inView(img)) {
+					img.classList.add('animating')
+				}
+				// this.animateEyeOnScroll()
 			} else {
 				let count = 1
 				const interval = setInterval(() => {
 					if (img.height) {
 						img.classList.add('js-animate')
-						// if (r.inView(img)) {
-						// 	img.classList.add('animating')
-						// }
-						this.animateEyeOnScroll()
+						if (r.inView(img)) {
+							img.classList.add('animating')
+						}
+						// this.animateEyeOnScroll()
 						clearInterval(interval)
 					} else if (count > 10) {
 						clearInterval(interval)
