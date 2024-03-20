@@ -35,6 +35,13 @@ body.facial-recognition.dark-mode {
 	top: 80px;
 }
 
+@media (max-width: 767px) {
+	.placement .recirc {
+		margin-left: auto;
+		margin-right: auto;
+	}
+}
+
 .facial-recognition {
 	/**********
 	* HEADER *
