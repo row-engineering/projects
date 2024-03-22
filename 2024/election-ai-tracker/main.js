@@ -4,7 +4,17 @@ import ajax from '../../shared/utils/ajax'
   const ElectionAITracker = {
 		data: {
 			items: {},
-			filters: []
+			filters: {
+				country: [],
+				tag: [],
+				month: []
+			}
+		},
+
+		selectedFilters: {
+			country: [],
+			tag: [],
+			month: []
 		},
 
     loadData() {
@@ -31,6 +41,8 @@ import ajax from '../../shared/utils/ajax'
 
 			this.cleanData(data)
 			this.insertContent()
+			this.saveSelectors()
+			this.addEventListeners()
 
 			if (window.LazyLoad) {
 				LazyLoad.observe()
@@ -39,6 +51,9 @@ import ajax from '../../shared/utils/ajax'
 			}
 		},
 
+		/*******************
+		 * DATA VALIDATION *
+		 *******************/
 		cleanData(items) {
 			const necessaryKeys = ['incident-date', 'publish-date', 'title', 'content']
 			const excludedKeys = ['field', 'description', 'keywords', 'thumbnail']
@@ -82,6 +97,39 @@ import ajax from '../../shared/utils/ajax'
 					}
 				})
 
+				// split comma-separate values into arrays
+				tidiedItem.platform = item.platform.split(',').map(p => p.trim())
+				tidiedItem.country = item.country.split(',').map(c => c.trim())
+				tidiedItem.format = item.format.split(',').map(f => f.trim())
+
+				// normalize platform values
+				tidiedItem.platform = tidiedItem.platform.map(p => {
+					switch (p.toLowerCase()) {
+						case 'youtube':
+							p = 'YouTube'
+							break
+						case 'instagram':
+							p = 'Instagram'
+							break
+						case 'tiktok':
+							p = 'TikTok'
+							break
+						case 'x':
+							p = 'X'
+							break
+						case 'facebook':
+						case 'fb':
+							p = 'Facebook'
+							break
+						case 'unknown':
+							p = 'Unknown'
+							break
+						default:
+							p = p
+					}
+					return p
+				})
+
 				// group by month
 				const month = new Intl.DateTimeFormat('en-US', { month: 'short' }).format(item['incident-date'])
 				if (!this.data.items[month]) {
@@ -92,8 +140,24 @@ import ajax from '../../shared/utils/ajax'
 				// order months
 				const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
+				// save available filter values: platform, country, month
+				tidiedItem['platform'].forEach(p => {
+					if (this.data.filters.tag.indexOf(p) < 0) {
+						this.data.filters.tag.push(p)
+					}
+				})
+				tidiedItem['country'].forEach(c => {
+					if (this.data.filters.country.indexOf(c) < 0) {
+						this.data.filters.country.push(c)
+					}
+				})
+				const fullMonth = new Intl.DateTimeFormat('en-US', { month: 'long' }).format(tidiedItem['incident-date'])
+				if (this.data.filters.month.indexOf(fullMonth) < 0) {
+					this.data.filters.month.push(fullMonth)
+				}
 			})
 
+			// arrange monthly items in reverse chronological order
 			Object.values(this.data.items).map(monthlyItems => {
 				return monthlyItems.sort((a, b) => { return b['incident-date'] - a['incident-date']})
 			})
@@ -104,35 +168,110 @@ import ajax from '../../shared/utils/ajax'
 
 		isInvalidString(value) {
 			let isInvalid = false
-			if (typeof value === 'string' && value.match(/\b[tk]+\b/i)) {
+			if (typeof value === 'string' && value.match(/\b(tk)+\b/i)) {
 				isInvalid = true
 			}
 			return isInvalid
 		},
 
+		/***********
+		 * CONTENT *
+		 ***********/
 		insertContent() {
 			const postContent = document.querySelector('.post-content')
+
+			this.insertFilters(postContent)
+			this.insertItems(postContent)
+		},
+
+		insertFilters(postContent) {
+			let filtersHTML = ''
+			Object.keys(this.data.filters).forEach(category => {
+				let categoryName
+				switch(category) {
+					case 'tag':
+						categoryName = 'Platform'
+						break
+					default:
+						categoryName = category.charAt(0).toUpperCase() + category.slice(1)
+				}
+
+				let optionsHTML = ''
+				this.data.filters[category].forEach(option => {
+					optionsHTML += `
+						<li class="election-ai__filters-option"><button data-key="${category}" data-val="${option.toLowerCase()}">${option}</button></li>
+					`
+				})
+
+				filtersHTML += `
+				<li class="election-ai__filters-category">
+					<h5 class="election-ai__filters-category__title">${categoryName}</h5>
+					<div class="election-ai__filters-category__options">
+						<ul>
+							${optionsHTML}
+						</ul>
+					</div>
+				</li>
+				`
+			})
+
+			const filtersBarHTML = `
+			<div class="election-ai__filters">
+				<div class="election-ai__filters-row election-ai__filters-select">
+					<div class="election-ai__filters-wrapper">
+						<h4 class="election-ai__filters-label">
+							Filters
+						</h4>
+						<ul class="election-ai__filters-categories">
+							${filtersHTML}
+						</ul>
+					</div>
+				</div>
+				<div class="election-ai__filters-row election-ai__filters-selected empty">
+					<div class="election-ai__filters-wrapper">
+						<ul></ul>
+					</div>
+				</div>
+			</div>
+			`
+			postContent.insertAdjacentHTML('beforeend', filtersBarHTML)
+		},
+
+		insertItems(postContent) {
+			let monthsHTML = '<div class="election-ai__months">'
+
 			Object.keys(this.data.items).forEach(month => {
+				// month group/column
 				let monthHTML = `
 				<div class="election-ai__month">
 					<div class="election-ai__month-header">
 						<div class="election-ai__month-header__wrapper">
 							<h2 class="election-ai__month-name">${month}.</h2>
 							<div class="election-ai__month-viz">
-								${this.data.items[month].map(i => '<span class="election-ai__month-viz__dot"></span>').join('')}
+								${this.data.items[month].map(i => {
+									return `<span class="election-ai__month-viz__dot ${this.getItemColorPalette(i)}"></span>`
+								}).join('')}
 							</div>
 						</div>
 					</div>
 					<ul class="election-ai__items">
 				`
 
+				// monthly items
 				this.data.items[month].forEach(item => {
+					const monthIdx = item['incident-date'].getMonth()
+					const countryList = item['country'].map(c => c.toLowerCase()).join('|')
+					const tagsList = this.getTags(item).map(t => t.toLowerCase()).join('|')
+
+					const dateObj = item['incident-date']
+					const date = `${dateObj.getDate()} ${dateObj.toLocaleDateString('en-US', {month: 'long', year: 'numeric'})}`
+
 					const itemHTML = `
-					<li class="election-ai__item">
+					<li class="election-ai__item ${this.getItemColorPalette(item)}" data-month="${monthIdx}" data-country="${countryList}" data-tag="${tagsList}">
 						<div class="election-ai__item__col-1">
 							<div class="election-ai__item-meta meta">
-								<span class="election-ai__item-meta__date">${this.formatDate(item['incident-date'])}</span>
-								${item['country'] ? `<span class="election-ai__item-meta__country">${item['country']}</span>` : ''}
+								<span class="election-ai__item-meta__date">${date}</span>
+								${item['country'] ? `<span class="election-ai__item-meta__country">${item['country'].join(', ')}</span>` : ''}
 							</div>
 							<h3 class="election-ai__item-head">${item['title']}</h3>
 							<ul class="election-ai__item-tags">${this.getTagsHTML(item)}</ul>
@@ -147,23 +286,32 @@ import ajax from '../../shared/utils/ajax'
 					monthHTML += itemHTML
 				})
 				monthHTML += '</ul></div>'
-				postContent.insertAdjacentHTML('beforeend', monthHTML)
+				monthsHTML += monthHTML
 			})
+
+			monthsHTML += '</div>'
+			postContent.insertAdjacentHTML('beforeend', monthsHTML)
 		},
 
-		formatDate(dateObj) {
-			return `${dateObj.getDate()} ${dateObj.toLocaleDateString('en-US', {month: 'long', year: 'numeric'})}`
+		getItemColorPalette(item) {
+			const paletteIdx = this.data.filters.tag.indexOf(item.platform[0]) + 1
+			return `palette-${paletteIdx}0`
+		},
+
+		getTags(item) {
+			let tags = []
+			tags = tags.concat(item.country)
+			tags = tags.concat(item.format)
+			tags = tags.concat(item.platform)
+			return tags
 		},
 
 		getTagsHTML(item) {
-			let tags = []
-			tags = tags.concat(item.country.split(',').map(t => t.trim()))
-			tags = tags.concat(item.format.split(',').map(t => t.trim()))
-			tags = tags.concat(item.platform.split(',').map(t => t.trim()))
+			const tags = this.getTags(item)
 
 			let tagsHTML = ''
 			if (tags.length) {
-				tagsHTML = `<li>#${tags.join('</li><li>#')}</li>`
+				tagsHTML = `<li>${tags.join('</li><li>')}</li>`
 			}
 
 			return tagsHTML
@@ -253,7 +401,7 @@ import ajax from '../../shared/utils/ajax'
 
 		getRelatedHTML(item) {
 			let relatedLinks = []
-			for (let i = 1; i < 5; i++) {
+			for (let i = 1; i < 5; i++) {	// max 4 related links
 				const value = item[`link-${i}`]
 				if (value) {
 					relatedLinks.push(value)
@@ -267,22 +415,27 @@ import ajax from '../../shared/utils/ajax'
 					let linkHTML = ''
 					let href = ''
 					let site = ''
-					const linkMatches = link.match(/href=["|']([^"']+)/)
-					if (linkMatches) {
-						href = linkMatches[1]
+
+					const linkedText = link.match(/href=["|']([^"']+)/)
+					// check if it's linked text...
+					if (linkedText) {
+						href = linkedText[1]
 						try {
 							const url = new URL(href)
-							site = url.host.replace('www.', '')
-						} catch (e) {
-							return
-						}
-					} else {
-						try {
-							site = link.replace(/https?:\/\//, '')
+							site = url.host.replace('www.', '')	// twitter.com
 						} catch (e) {
 							return
 						}
 					}
+					// ...or a simple URL
+					else {
+						try {
+							site = link.replace(/https?:\/\//, '')	// www.newswebsite.com/2024/etc-etc-etc
+						} catch (e) {
+							return
+						}
+					}
+					// Tweet from @sfdjsdfjhs (twitter.com) || www.newswebsite.com/2024/etc-etc-etc
 					if (site) {
 						linkHTML = href ? `${link} <span class="site">(${site})</span>` : `<a href="${link}" target="_blank">${site}</a>`
 						linksHTML += `<li>${linkHTML}</li>`
@@ -299,6 +452,123 @@ import ajax from '../../shared/utils/ajax'
 			}
 
 			return relatedLinksHTML
+		},
+
+		saveSelectors() {
+			this.monthGroups = document.querySelectorAll('.election-ai__month')
+			this.itemEls = document.querySelectorAll('.election-ai__item')
+			this.filterCategories = document.querySelectorAll('.election-ai__filters-category')
+			this.filterCategoryTitles = document.querySelectorAll('.election-ai__filters-category__title')
+			this.filterBtns = document.querySelectorAll('.election-ai__filters-category__options button')
+			this.selectedFiltersRow = document.querySelector('.election-ai__filters-selected')
+			this.selectedFiltersList = this.selectedFiltersRow.querySelector('ul')
+		},
+
+		/*************
+		 * FILTERING *
+		 *************/
+		displayFilterBtns(categoryTitle) {
+			const category = categoryTitle.parentElement
+			category.classList.toggle('category-open')
+		},
+
+		closeOpenFilterCategories(el) {
+			if (!el.closest('.election-ai__filters-category')) {
+				this.filterCategories.forEach(cat => cat.classList.remove('category-open'))
+			}
+		},
+
+		filterItems(btn) {
+			const cat = btn.dataset.key
+			const val = btn.dataset.val
+
+			const filterSelected = this.selectedFilters[cat].indexOf(val) > -1
+			filterSelected ? this.deselectFilter(cat, val) : this.selectFilter(cat, val, btn)
+			btn.classList.toggle('filter-selected')
+
+			this.updateResults()
+		},
+
+		selectFilter(cat, val, btn) {
+			this.selectedFilters[cat].push(val)
+
+			const selectedFilterHTML = `<li>
+				<button data-key="${cat}" data-val="${val}">
+					${btn.innerText} <svg class="x"><use xlink:href='#X'></use></svg>
+				</button>
+			</li>`
+			this.selectedFiltersList.insertAdjacentHTML('beforeend', selectedFilterHTML)
+			this.selectedFiltersRow.classList.remove('empty')
+		},
+
+		deselectFilter(cat, val) {
+			const valIdx = this.selectedFilters[cat].indexOf(val)
+			this.selectedFilters[cat].splice(valIdx, 1)
+
+			const selectedFilterBtn = this.selectedFiltersList.querySelector(`button[data-key="${cat}"][data-val="${val}"]`)
+			this.selectedFiltersList.removeChild(selectedFilterBtn.parentElement)
+			if (!this.selectedFiltersList.children.length) {
+				this.selectedFiltersRow.classList.add('empty')
+			}
+		},
+
+		updateResults() {
+			this.displayHideItems()
+			this.displayHideGroups()
+		},
+
+		displayHideItems() {
+			// loop through each item
+			this.itemEls.forEach(item => {
+				let filterMatch = true
+				// loop through each filter category
+				Object.keys(this.selectedFilters).forEach(cat => {
+					let categoryMatch = false
+					// get the selected filter values
+					const vals = this.selectedFilters[cat]
+					if (!vals.length) {
+						// if nothing is selected in this filter category, it's an automatic match
+						categoryMatch = true
+					} else {
+						// loop through each selected filter value
+						vals.forEach(val => {
+							// if the item matches any of the values, it is a category match
+							let valList
+							try {
+								valList = item.dataset[cat].split('|')
+							} catch (e) {
+								console.warn(e)
+								debugger
+							}
+							if (valList.indexOf(val.toLowerCase()) > -1) {
+								categoryMatch = true
+							}
+						})
+					}
+					// if the item fails to match a single one of the categories, it isn't a filter match
+					if (!categoryMatch) {
+						filterMatch = false
+					}
+				})
+				filterMatch ? item.classList.remove('hidden') : item.classList.add('hidden')
+			})
+		},
+
+		displayHideGroups() {
+			// hide empty months
+			this.monthGroups.forEach(g => {
+				if (!g.querySelector('.election-ai__item:not(.hidden)')) {
+					g.classList.add('hidden')
+				} else {
+					g.classList.remove('hidden')
+				}
+			})
+		},
+
+		addEventListeners() {
+			this.filterCategoryTitles.forEach(title => title.addEventListener('click', (e) => this.displayFilterBtns(e.currentTarget)))
+			this.filterBtns.forEach(btn => btn.addEventListener('click', (e) => this.filterItems(e.currentTarget)))
+			document.body.addEventListener('click', (e) => this.closeOpenFilterCategories(e.target))
 		}
   }
 
