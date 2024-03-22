@@ -55,115 +55,105 @@ import ajax from '../../shared/utils/ajax'
 		 * DATA VALIDATION *
 		 *******************/
 		cleanData(items) {
-			const necessaryKeys = ['incident-date', 'publish-date', 'title', 'content']
-			const excludedKeys = ['field', 'description', 'keywords', 'thumbnail']
+			// tidy items, set basic item & filter data
 			items.forEach(item => {
-				let valid = true
-
-				// make sure the values we need are not empty or TK
-				necessaryKeys.forEach(key => {
-					if (!item[key] || this.isInvalidString(item[key])) {
-						valid = false
-					}
-				})
-
+				const valid = this.isItemValid(item)
 				if (!valid) return
 
-				// make sure the dates are a valid format
-				try {
-					item['incident-date'] = new Date(item['incident-date'])
-					item['publish-date'] = new Date(item['publish-date'])
-				} catch (e) {
-					console.warn(e)
-					valid = false
-				}
-
-				if (!valid) return
-
-				// make sure the publish date isn't in the future
-				if (item['publish-date'] > Date.now()) {
-					valid = false
-				}
-
-				if (!valid) return
-
-				// remove unneeded, empty or TK values
-				let tidiedItem = {}
-				Object.keys(item).forEach(key => {
-					if (item[key] && !this.isInvalidString(item[key])) {
-						if (excludedKeys.indexOf(key) < 0) {
-							tidiedItem[key] = item[key]
-						}
-					}
-				})
-
-				// split comma-separate values into arrays
-				tidiedItem.platform = item.platform.split(',').map(p => p.trim())
-				tidiedItem.country = item.country.split(',').map(c => c.trim())
-				tidiedItem.format = item.format.split(',').map(f => f.trim())
-
-				// normalize platform values
-				tidiedItem.platform = tidiedItem.platform.map(p => {
-					switch (p.toLowerCase()) {
-						case 'youtube':
-							p = 'YouTube'
-							break
-						case 'instagram':
-							p = 'Instagram'
-							break
-						case 'tiktok':
-							p = 'TikTok'
-							break
-						case 'x':
-							p = 'X'
-							break
-						case 'facebook':
-						case 'fb':
-							p = 'Facebook'
-							break
-						case 'unknown':
-							p = 'Unknown'
-							break
-						default:
-							p = p
-					}
-					return p
-				})
-
-				// group by month
-				const month = new Intl.DateTimeFormat('en-US', { month: 'short' }).format(item['incident-date'])
-				if (!this.data.items[month]) {
-					this.data.items[month] = []
-				}
-				this.data.items[month].push(tidiedItem)
-
-				// order months
-				const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-
-				// save available filter values: platform, country, month
-				tidiedItem['platform'].forEach(p => {
-					if (this.data.filters.tag.indexOf(p) < 0) {
-						this.data.filters.tag.push(p)
-					}
-				})
-				tidiedItem['country'].forEach(c => {
-					if (this.data.filters.country.indexOf(c) < 0) {
-						this.data.filters.country.push(c)
-					}
-				})
-				const fullMonth = new Intl.DateTimeFormat('en-US', { month: 'long' }).format(tidiedItem['incident-date'])
-				if (this.data.filters.month.indexOf(fullMonth) < 0) {
-					this.data.filters.month.push(fullMonth)
-				}
+				const tidyItem = this.tidyItemFields(item)
+				this.groupItemByMonth(tidyItem)
+				this.updateAvailableFilterValues(tidyItem)
 			})
 
-			// arrange monthly items in reverse chronological order
-			Object.values(this.data.items).map(monthlyItems => {
-				return monthlyItems.sort((a, b) => { return b['incident-date'] - a['incident-date']})
-			})
+			// order months & items in reverse chron order
+			this.arrangeItemsChronologically()
 
 			console.log(this.data.items)
 			// debugger
+		},
+
+		isItemValid(item) {
+			let valid = true
+
+			// make sure the values we need are not empty or TK
+			const necessaryKeys = ['incident-date', 'publish-date', 'title', 'content']
+			necessaryKeys.forEach(key => {
+				if (!item[key] || this.isInvalidString(item[key])) {
+					valid = false
+				}
+			})
+
+			// make sure the dates are a valid format
+			try {
+				item['incident-date'] = new Date(item['incident-date'])
+				item['publish-date'] = new Date(item['publish-date'])
+			} catch (e) {
+				console.warn(e)
+				valid = false
+			}
+
+			// make sure the publish date isn't in the future
+			if (item['publish-date'] > Date.now()) {
+				valid = false
+			}
+
+			return valid
+		},
+
+		tidyItemFields(item) {
+			let tidyItem = {}
+
+			// remove unneeded, empty or TK values
+			const excludedKeys = ['field', 'description', 'keywords', 'thumbnail']
+			Object.keys(item).forEach(key => {
+				if (item[key] && !this.isInvalidString(item[key])) {
+					if (excludedKeys.indexOf(key) < 0) {
+						tidyItem[key] = item[key]
+					}
+				}
+			})
+
+			// split comma-separate values into arrays
+			tidyItem.platform = item.platform.split(',').map(p => p.trim())
+			tidyItem.country = item.country.split(',').map(c => c.trim())
+			tidyItem.format = item.format.split(',').map(f => f.trim())
+
+			// convert date strings to Date objects
+			tidyItem['incident-date'] = new Date(item['incident-date'])
+			tidyItem['publish-date'] = new Date(item['publish-date'])
+
+			// save the month separately, b/c we use it so much
+			tidyItem['month'] = new Intl.DateTimeFormat('en-US', { month: 'long' }).format(tidyItem['incident-date'])
+
+			// normalize platform values
+			tidyItem.platform = tidyItem.platform.map(p => {
+				switch (p.toLowerCase()) {
+					case 'youtube':
+						p = 'YouTube'
+						break
+					case 'instagram':
+						p = 'Instagram'
+						break
+					case 'tiktok':
+						p = 'TikTok'
+						break
+					case 'x':
+						p = 'X'
+						break
+					case 'facebook':
+					case 'fb':
+						p = 'Facebook'
+						break
+					case 'unknown':
+						p = 'Unknown'
+						break
+					default:
+						p = p
+				}
+				return p
+			})
+
+			return tidyItem
 		},
 
 		isInvalidString(value) {
@@ -172,6 +162,46 @@ import ajax from '../../shared/utils/ajax'
 				isInvalid = true
 			}
 			return isInvalid
+		},
+
+		groupItemByMonth(item) {
+			// group by month
+			const month = new Intl.DateTimeFormat('en-US', { month: 'short' }).format(item['incident-date'])
+			if (!this.data.items[month]) {
+				this.data.items[month] = []
+			}
+			this.data.items[month].push(item)
+		},
+
+		updateAvailableFilterValues(item) {
+			// save available filter values: platform, country, month
+			
+			item['platform'].forEach(p => {
+				if (this.data.filters.tag.indexOf(p) < 0) {
+					this.data.filters.tag.push(p)
+				}
+			})
+			
+			item['country'].forEach(c => {
+				if (this.data.filters.country.indexOf(c) < 0) {
+					this.data.filters.country.push(c)
+				}
+			})
+			
+			const fullMonth = item['month']
+			if (this.data.filters.month.indexOf(fullMonth) < 0) {
+				this.data.filters.month.push(fullMonth)
+			}
+		},
+
+		arrangeItemsChronologically() {
+			// arrange monthly items in reverse chronological order
+			Object.values(this.data.items).map(monthlyItems => {
+				return monthlyItems.sort((a, b) => { return b['incident-date'] - a['incident-date']})
+			})
+
+			// TO DO: order months chronologically 
+			const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 		},
 
 		/***********
@@ -207,7 +237,7 @@ import ajax from '../../shared/utils/ajax'
 				<li class="election-ai__filters-category">
 					<h5 class="election-ai__filters-category__title">${categoryName}</h5>
 					<div class="election-ai__filters-category__options">
-						<ul>
+						<ul class="filters-list">
 							${optionsHTML}
 						</ul>
 					</div>
@@ -229,7 +259,8 @@ import ajax from '../../shared/utils/ajax'
 				</div>
 				<div class="election-ai__filters-row election-ai__filters-selected empty">
 					<div class="election-ai__filters-wrapper">
-						<ul></ul>
+						<ul class="filters-list"></ul>
+						<button class="filters-clear">Clear All</button>
 					</div>
 				</div>
 			</div>
@@ -259,7 +290,7 @@ import ajax from '../../shared/utils/ajax'
 
 				// monthly items
 				this.data.items[month].forEach(item => {
-					const monthIdx = item['incident-date'].getMonth()
+					const month = item['month'].toLowerCase()
 					const countryList = item['country'].map(c => c.toLowerCase()).join('|')
 					const tagsList = this.getTags(item).map(t => t.toLowerCase()).join('|')
 
@@ -267,7 +298,7 @@ import ajax from '../../shared/utils/ajax'
 					const date = `${dateObj.getDate()} ${dateObj.toLocaleDateString('en-US', {month: 'long', year: 'numeric'})}`
 
 					const itemHTML = `
-					<li class="election-ai__item ${this.getItemColorPalette(item)}" data-month="${monthIdx}" data-country="${countryList}" data-tag="${tagsList}">
+					<li class="election-ai__item ${this.getItemColorPalette(item)}" data-month="${month}" data-country="${countryList}" data-tag="${tagsList}">
 						<div class="election-ai__item__col-1">
 							<div class="election-ai__item-meta meta">
 								<span class="election-ai__item-meta__date">${date}</span>
@@ -366,6 +397,7 @@ import ajax from '../../shared/utils/ajax'
 					`
 					galleryHTML += imageHTML
 				} else if (mediaType === 'audio') {
+					// TO DO: what does the audio look like?
 					const audioHTML = `
 						<figure class="election-ai__item-gallery__media election-ai__item-gallery__media--audio">
 							<div class="audio-player unloaded">
@@ -437,7 +469,7 @@ import ajax from '../../shared/utils/ajax'
 					}
 					// Tweet from @sfdjsdfjhs (twitter.com) || www.newswebsite.com/2024/etc-etc-etc
 					if (site) {
-						linkHTML = href ? `${link} <span class="site">(${site})</span>` : `<a href="${link}" target="_blank">${site}</a>`
+						linkHTML = href ? `${link} <span class="site">(${site})</span>` : `<a class="straight-url" href="${link}" target="_blank">${site}</a>`
 						linksHTML += `<li>${linkHTML}</li>`
 					}
 				})
@@ -490,26 +522,48 @@ import ajax from '../../shared/utils/ajax'
 		},
 
 		selectFilter(cat, val, btn) {
+			// add to selected filters on the backend
 			this.selectedFilters[cat].push(val)
 
+			// add to selected filters list on the front end
 			const selectedFilterHTML = `<li>
 				<button data-key="${cat}" data-val="${val}">
 					${btn.innerText} <svg class="x"><use xlink:href='#X'></use></svg>
 				</button>
 			</li>`
 			this.selectedFiltersList.insertAdjacentHTML('beforeend', selectedFilterHTML)
+
+			// add event listener to clear this filter
+			this.addSelectedFilterClearListener(cat, val)
+
+			// unmark the selected filters area as empty
 			this.selectedFiltersRow.classList.remove('empty')
 		},
 
 		deselectFilter(cat, val) {
+			// remove from selected filters on the backend
 			const valIdx = this.selectedFilters[cat].indexOf(val)
 			this.selectedFilters[cat].splice(valIdx, 1)
 
+			// remove from selected filters list on the front end
 			const selectedFilterBtn = this.selectedFiltersList.querySelector(`button[data-key="${cat}"][data-val="${val}"]`)
 			this.selectedFiltersList.removeChild(selectedFilterBtn.parentElement)
 			if (!this.selectedFiltersList.children.length) {
 				this.selectedFiltersRow.classList.add('empty')
 			}
+		},
+
+		clearAllFilters() {
+			// clear the app state
+			Object.keys(this.selectedFilters).forEach(cat => this.selectedFilters[cat] = [])
+			// clear the selected state in the filter options
+			this.filterBtns.forEach(btn => btn.classList.remove('filter-selected'))
+			// clear the selected filters bar
+			this.selectedFiltersList.childNodes.forEach(btn => btn.remove())
+			// set the selected filters bar state to empty
+			this.selectedFiltersRow.classList.add('empty')
+			// update the items list
+			this.updateResults()
 		},
 
 		updateResults() {
@@ -538,7 +592,6 @@ import ajax from '../../shared/utils/ajax'
 								valList = item.dataset[cat].split('|')
 							} catch (e) {
 								console.warn(e)
-								debugger
 							}
 							if (valList.indexOf(val.toLowerCase()) > -1) {
 								categoryMatch = true
@@ -565,10 +618,28 @@ import ajax from '../../shared/utils/ajax'
 			})
 		},
 
+		/*******************
+		 * EVENT LISTENERS *
+		 *******************/
 		addEventListeners() {
+			// show the filter buttons for a category
 			this.filterCategoryTitles.forEach(title => title.addEventListener('click', (e) => this.displayFilterBtns(e.currentTarget)))
-			this.filterBtns.forEach(btn => btn.addEventListener('click', (e) => this.filterItems(e.currentTarget)))
+			
+			// hide the category filter buttons on outside click
 			document.body.addEventListener('click', (e) => this.closeOpenFilterCategories(e.target))
+			
+			// click on a filter button to filter
+			this.filterBtns.forEach(btn => btn.addEventListener('click', (e) => this.filterItems(e.currentTarget)))
+
+			// clear all the applied filters
+			const clearFiltersBtn = document.querySelector('.filters-clear')
+			clearFiltersBtn.addEventListener('click', () => this.clearAllFilters())
+		},
+
+		addSelectedFilterClearListener(cat, val) {
+			// since these buttons are dynamically created & destroyed, we need to set the event listener as we go
+			const clearFilterBtn = this.selectedFiltersList.querySelector(`button[data-key="${cat}"][data-val="${val}"]`)
+			clearFilterBtn.addEventListener('click', () => this.filterItems(clearFilterBtn))
 		}
   }
 

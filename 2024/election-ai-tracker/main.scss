@@ -34,7 +34,8 @@
 
 		h4,
 		h5,
-		li {
+		li,
+		.filters-clear {
 			font-family: $monospace;
 			font-size: 1.4rem;
 			font-weight: normal;
@@ -48,6 +49,12 @@
 			border-radius: 10px;
 			cursor: pointer;
 			transition: all 300ms ease-out;
+		}
+
+		.filters-list {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 20px;
 		}
 
 		&-wrapper {
@@ -67,7 +74,7 @@
 		&-select {
 			background: var(--body);
 			border-top: 1px solid var(--black, black);
-			border-bottom: 3px solid var(--black, black);			
+			border-bottom: 3px solid var(--black, black);
 		}
 
 		&-label,
@@ -92,18 +99,17 @@
 				position: absolute;
 				background: var(--black, black);
 				width: 425px;
-				top: 50px;
+				top: 55px;
 				left: 50%;
 				transform: translateX(-50%);
 				border-radius: 5px;
 				opacity: 0;
 				pointer-events: none;
 				transition: opacity 300ms ease-in;
+				z-index: 10;
 
-				ul {
-					display: flex;
-					flex-wrap: wrap;
-					gap: 20px;
+				.filters-list {
+					position: relative;
 					padding: 25px;
 				}
 
@@ -122,10 +128,23 @@
 
 			&:hover,
 			&.category-open {
+				text-decoration: underline;
+
 				.election-ai__filters-category__options {
 					opacity: 1;
 					pointer-events: all;
-					z-index: 10;
+
+					.filters-list::before {
+						content: '';
+						display: block;
+						position: absolute;
+						top: -30px;
+						left: calc(50% - 10px);
+    				border-top: 15px solid transparent;
+						border-bottom: 15px solid var(--black, black);
+						border-left: 10px solid transparent;
+    				border-right: 10px solid transparent;
+					}
 				}
 			}
 		}
@@ -133,27 +152,47 @@
 		/************************************* SELECTED FILTERS ROW *************************************/
 		&-selected {
 			padding: 15px 0 45px;
-			
+
+			&.empty .filters-clear {
+				display: none;
+			}
+
 			&:not(.empty) {
 				background: linear-gradient(0deg, transparent, var(--body));
 			}
 
-			button {
+			.election-ai__filters-wrapper {
+				display: flex;
+				gap: 25px;
+			}
+
+			.filters-list button {
 				color: var(--black, black);
 				background-color: var(--white, white);
 				border-color: var(--black, black);
-
-				&:hover,
-				&.filter-selected {
-					color: var(--white, white);
-					background-color: var(--black, black);
-				}
 
 				svg.x {
 					width: 10px;
 					height: 10px;
 					stroke: var(--black, black);
 				}
+
+				&:hover,
+				&.filter-selected {
+					color: var(--white, white);
+					background-color: var(--black, black);
+
+					svg.x {
+						stroke: var(--white, white);
+					}
+				}
+			}
+
+			.filters-clear {
+				text-transform: uppercase;
+				padding-left: 0;
+				padding-right: 0;
+				border: none;
 			}
 		}
 	}
@@ -309,6 +348,10 @@
 			ul li {
 				font-family: $moderat;
 				font-size: 1.8rem;
+
+				a.straight-url {
+					word-break: break-all;
+				}
 
 				.site {
 					color: var(--ash, $ash);
