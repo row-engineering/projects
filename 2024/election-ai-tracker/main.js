@@ -240,6 +240,7 @@ import ajax from '../../shared/utils/ajax'
 						<ul class="filters-list">
 							${optionsHTML}
 						</ul>
+						<button class="filters-close"><svg class="x"><use xlink:href='#X'></use></svg></button>
 					</div>
 				</li>
 				`
@@ -491,7 +492,8 @@ import ajax from '../../shared/utils/ajax'
 			this.itemEls = document.querySelectorAll('.election-ai__item')
 			this.filterCategories = document.querySelectorAll('.election-ai__filters-category')
 			this.filterCategoryTitles = document.querySelectorAll('.election-ai__filters-category__title')
-			this.filterBtns = document.querySelectorAll('.election-ai__filters-category__options button')
+			this.filterBtns = document.querySelectorAll('.election-ai__filters-category__options .filters-list button')
+			this.filterCloseBtns = document.querySelectorAll('.election-ai__filters-category__options .filters-close')
 			this.selectedFiltersRow = document.querySelector('.election-ai__filters-selected')
 			this.selectedFiltersList = this.selectedFiltersRow.querySelector('ul')
 		},
@@ -502,6 +504,13 @@ import ajax from '../../shared/utils/ajax'
 		displayFilterBtns(categoryTitle) {
 			const category = categoryTitle.parentElement
 			category.classList.toggle('category-open')
+		},
+
+		closeFilterCategory(el) {
+			const category = el.closest('.election-ai__filters-category')
+			if (category) {
+				category.classList.remove('category-open')
+			}
 		},
 
 		closeOpenFilterCategories(el) {
@@ -624,11 +633,14 @@ import ajax from '../../shared/utils/ajax'
 		addEventListeners() {
 			// show the filter buttons for a category
 			this.filterCategoryTitles.forEach(title => title.addEventListener('click', (e) => this.displayFilterBtns(e.currentTarget)))
+
+			// hide the filters popup when the X button is clicked
+			this.filterCloseBtns.forEach(btn => btn.addEventListener('click', (e) => this.closeFilterCategory(e.currentTarget)))
 			
-			// hide the category filter buttons on outside click
+			// hide the filters popup on outside click
 			document.body.addEventListener('click', (e) => this.closeOpenFilterCategories(e.target))
 			
-			// click on a filter button to filter
+			// apply a filter when the button is clicked
 			this.filterBtns.forEach(btn => btn.addEventListener('click', (e) => this.filterItems(e.currentTarget)))
 
 			// clear all the applied filters
