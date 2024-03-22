@@ -509,9 +509,15 @@ import ajax from '../../shared/utils/ajax'
 		/*************
 		 * FILTERING *
 		 *************/
-		displayFilterBtns(categoryTitle) {
+		openFilterCategory(categoryTitle) {
 			const category = categoryTitle.parentElement
 			category.classList.toggle('category-open')
+
+			this.filterCategoryTitles.forEach(title => {
+				if (title !== categoryTitle) {
+					title.parentElement.classList.remove('category-open')
+				}
+			})
 		},
 
 		closeFilterCategory(el) {
@@ -640,7 +646,7 @@ import ajax from '../../shared/utils/ajax'
 		 *******************/
 		addEventListeners() {
 			// show the filter buttons for a category
-			this.filterCategoryTitles.forEach(title => title.addEventListener('click', (e) => this.displayFilterBtns(e.currentTarget)))
+			this.filterCategoryTitles.forEach(title => title.addEventListener('click', (e) => this.openFilterCategory(e.currentTarget)))
 
 			// hide the filters popup when the X button is clicked
 			this.filterCloseBtns.forEach(btn => btn.addEventListener('click', (e) => this.closeFilterCategory(e.currentTarget)))
