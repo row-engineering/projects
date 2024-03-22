@@ -17,6 +17,8 @@ import ajax from '../../shared/utils/ajax'
 			month: []
 		},
 
+		monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+
     loadData() {
 			// const dataPath = '/wp-content/projects/data/election-ai/index.json'
 			const dataPath = '/wp-content/projects/2024/election-ai-tracker/data.json'
@@ -166,7 +168,7 @@ import ajax from '../../shared/utils/ajax'
 
 		groupItemByMonth(item) {
 			// group by month
-			const month = new Intl.DateTimeFormat('en-US', { month: 'short' }).format(item['incident-date'])
+			const month = item['incident-date'].getMonth().toString()
 			if (!this.data.items[month]) {
 				this.data.items[month] = []
 			}
@@ -175,33 +177,36 @@ import ajax from '../../shared/utils/ajax'
 
 		updateAvailableFilterValues(item) {
 			// save available filter values: platform, country, month
-			
+			// also sort them alphabetically
+
 			item['platform'].forEach(p => {
 				if (this.data.filters.tag.indexOf(p) < 0) {
 					this.data.filters.tag.push(p)
 				}
 			})
-			
+			this.data.filters.tag.sort()
+
 			item['country'].forEach(c => {
 				if (this.data.filters.country.indexOf(c) < 0) {
 					this.data.filters.country.push(c)
 				}
 			})
-			
+			this.data.filters.country.sort()
+
 			const fullMonth = item['month']
 			if (this.data.filters.month.indexOf(fullMonth) < 0) {
 				this.data.filters.month.push(fullMonth)
 			}
+			this.data.filters.month = this.data.filters.month.sort((a, b) => {
+				return this.monthNames.indexOf(a) - this.monthNames.indexOf(b)
+			})
 		},
 
 		arrangeItemsChronologically() {
 			// arrange monthly items in reverse chronological order
 			Object.values(this.data.items).map(monthlyItems => {
-				return monthlyItems.sort((a, b) => { return b['incident-date'] - a['incident-date']})
+				return monthlyItems.sort((a, b) => b['incident-date'] - a['incident-date'])
 			})
-
-			// TO DO: order months chronologically 
-			const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 		},
 
 		/***********
@@ -272,56 +277,59 @@ import ajax from '../../shared/utils/ajax'
 		insertItems(postContent) {
 			let monthsHTML = '<div class="election-ai__months">'
 
-			Object.keys(this.data.items).forEach(month => {
-				// month group/column
-				let monthHTML = `
-				<div class="election-ai__month">
-					<div class="election-ai__month-header">
-						<div class="election-ai__month-header__wrapper">
-							<h2 class="election-ai__month-name">${month}.</h2>
-							<div class="election-ai__month-viz">
-								${this.data.items[month].map(i => {
-									return `<span class="election-ai__month-viz__dot ${this.getItemColorPalette(i)}"></span>`
-								}).join('')}
+			for (let monthIdx = 11; monthIdx >= 0; monthIdx--) {
+				if (this.data.items[monthIdx]) {
+					const monthAbbr = this.monthNames[parseInt(monthIdx)].slice(0,3)
+					// month group/column
+					let monthHTML = `
+					<div class="election-ai__month">
+						<div class="election-ai__month-header">
+							<div class="election-ai__month-header__wrapper">
+								<h2 class="election-ai__month-name">${monthAbbr}.</h2>
+								<div class="election-ai__month-viz">
+									${this.data.items[monthIdx].map(item => {
+										return `<span class="election-ai__month-viz__dot ${this.getItemColorPalette(item)}"></span>`
+									}).join('')}
+								</div>
 							</div>
 						</div>
-					</div>
-					<ul class="election-ai__items">
-				`
-
-				// monthly items
-				this.data.items[month].forEach(item => {
-					const month = item['month'].toLowerCase()
-					const countryList = item['country'].map(c => c.toLowerCase()).join('|')
-					const tagsList = this.getTags(item).map(t => t.toLowerCase()).join('|')
-
-					const dateObj = item['incident-date']
-					const date = `${dateObj.getDate()} ${dateObj.toLocaleDateString('en-US', {month: 'long', year: 'numeric'})}`
-
-					const itemHTML = `
-					<li class="election-ai__item ${this.getItemColorPalette(item)}" data-month="${month}" data-country="${countryList}" data-tag="${tagsList}">
-						<div class="election-ai__item__col-1">
-							<div class="election-ai__item-meta meta">
-								<span class="election-ai__item-meta__date">${date}</span>
-								${item['country'] ? `<span class="election-ai__item-meta__country">${item['country'].join(', ')}</span>` : ''}
-							</div>
-							<h3 class="election-ai__item-head">${item['title']}</h3>
-							<ul class="election-ai__item-tags">${this.getTagsHTML(item)}</ul>
-							<div class="election-ai__item-gallery">${this.getGalleryHTML(item)}</div>
-						</div>
-						<div class="election-ai__item__col-2">
-							<div class="election-ai__item-desc">${item['content']}</div>
-							${this.getRelatedHTML(item)}
-						</div>
-					</li>
+						<ul class="election-ai__items">
 					`
-					monthHTML += itemHTML
-				})
-				monthHTML += '</ul></div>'
-				monthsHTML += monthHTML
-			})
-
+	
+					// monthly items
+					this.data.items[monthIdx].forEach(item => {
+						const month = item['month'].toLowerCase()
+						const countryList = item['country'].map(c => c.toLowerCase()).join('|')
+						const tagsList = this.getTags(item).map(t => t.toLowerCase()).join('|')
+	
+						const dateObj = item['incident-date']
+						const date = `${dateObj.getDate()} ${dateObj.toLocaleDateString('en-US', {month: 'long', year: 'numeric'})}`
+	
+						const itemHTML = `
+						<li class="election-ai__item ${this.getItemColorPalette(item)}" data-month="${month}" data-country="${countryList}" data-tag="${tagsList}">
+							<div class="election-ai__item__col-1">
+								<div class="election-ai__item-meta meta">
+									<span class="election-ai__item-meta__date">${date}</span>
+									${item['country'] ? `<span class="election-ai__item-meta__country">${item['country'].join(', ')}</span>` : ''}
+								</div>
+								<h3 class="election-ai__item-head">${item['title']}</h3>
+								<ul class="election-ai__item-tags">${this.getTagsHTML(item)}</ul>
+								<div class="election-ai__item-gallery">${this.getGalleryHTML(item)}</div>
+							</div>
+							<div class="election-ai__item__col-2">
+								<div class="election-ai__item-desc">${item['content']}</div>
+								${this.getRelatedHTML(item)}
+							</div>
+						</li>
+						`
+						monthHTML += itemHTML
+					})
+					monthHTML += '</ul></div>'
+					monthsHTML += monthHTML
+				}
+			}
 			monthsHTML += '</div>'
+
 			postContent.insertAdjacentHTML('beforeend', monthsHTML)
 		},
 
@@ -636,10 +644,10 @@ import ajax from '../../shared/utils/ajax'
 
 			// hide the filters popup when the X button is clicked
 			this.filterCloseBtns.forEach(btn => btn.addEventListener('click', (e) => this.closeFilterCategory(e.currentTarget)))
-			
+
 			// hide the filters popup on outside click
 			document.body.addEventListener('click', (e) => this.closeOpenFilterCategories(e.target))
-			
+
 			// apply a filter when the button is clicked
 			this.filterBtns.forEach(btn => btn.addEventListener('click', (e) => this.filterItems(e.currentTarget)))
 
