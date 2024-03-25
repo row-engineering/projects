@@ -39,10 +39,10 @@ const Lightbox = {
 	},
 
 	addExpandListeners() {
-		const images = document.querySelectorAll(`${this.containerClass} .image:not(.post-header__image) .image__container`)
-		if (images) {
-			images.forEach(image => {
-				image.addEventListener('click', (e) => this.openLightbox(e))
+		const media = document.querySelectorAll(`${this.containerClass} .image:not(.post-header__image) .image__container, ${this.containerClass} video`)
+		if (media) {
+			media.forEach(item => {
+				item.addEventListener('click', (e) => this.openLightbox(e))
 			})
 		}
 	},
