@@ -1,4 +1,5 @@
 @import '../../symlinked-styles/production/variables';
+@import '../../code/lightbox/main';
 
 /* stylelint-disable declaration-no-important */
 .election-ai {
@@ -116,12 +117,12 @@
 				.filters-list {
 					position: relative;
 					padding: 35px 25px 25px;
-	
+
 					button {
 						color: var(--white, white);
 						background-color: var(--black, black);
 						border-color: var(--white, white);
-	
+
 						&:hover,
 						&.filter-selected {
 							color: var(--black, black);
@@ -138,7 +139,7 @@
 
 					svg.x {
 						stroke: var(--white, white);
-					}	
+					}
 				}
 			}
 
@@ -338,6 +339,8 @@
 			margin-top: 20px;
 
 			&__media {
+				cursor: pointer;
+
 				&:first-child {
 					grid-column: 1 / span 3;
 				}

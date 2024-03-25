@@ -1,4 +1,5 @@
 import ajax from '../../shared/utils/ajax'
+import Lightbox from '../../code/lightbox/main'
 
 (function() {
   const ElectionAITracker = {
@@ -45,6 +46,8 @@ import ajax from '../../shared/utils/ajax'
 			this.insertContent()
 			this.saveSelectors()
 			this.addEventListeners()
+
+			Lightbox.init()
 
 			if (window.LazyLoad) {
 				LazyLoad.observe()
