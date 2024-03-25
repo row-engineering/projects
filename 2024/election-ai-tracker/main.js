@@ -21,8 +21,8 @@ import Lightbox from '../../code/lightbox/main'
 		monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
 
     loadData() {
-			// const dataPath = '/wp-content/projects/data/election-ai/index.json'
-			const dataPath = '/wp-content/projects/2024/election-ai-tracker/data.json'
+			const dataPath = '/wp-content/projects/data/election-ai/index.json'
+			// const dataPath = '/wp-content/projects/2024/election-ai-tracker/data.json'
       ajax(dataPath, this.continue.bind(this), () => console.error('Failed to fetch data') )
     },
 
@@ -117,6 +117,13 @@ import Lightbox from '../../code/lightbox/main'
 					}
 				}
 			})
+			
+			// parse markdown
+			Object.keys(tidyItem).forEach(key => {
+				if (key === 'content' || key.indexOf('link-') === 0) {
+					tidyItem[key] = this.parseMarkdown(tidyItem[key])
+				}
+			})
 
 			// split comma-separate values into arrays
 			tidyItem.platform = item.platform.split(',').map(p => p.trim())
@@ -156,7 +163,7 @@ import Lightbox from '../../code/lightbox/main'
 						p = p
 				}
 				return p
-			})
+			})			
 
 			return tidyItem
 		},
@@ -167,6 +174,27 @@ import Lightbox from '../../code/lightbox/main'
 				isInvalid = true
 			}
 			return isInvalid
+		},
+
+		parseMarkdown(text) {
+			let match
+
+			const boldRegex = new RegExp(/\*\*([^*]+)\*\*/)
+			while (match = text.match(boldRegex)) {
+				text = text.replace(match[0], `<strong>${match[1]}</strong>`)
+			}
+
+			const italicsRegex = new RegExp(/\*([^*]+)\*/)
+			while (match = text.match(italicsRegex)) {
+				text = text.replace(match[0], `<em>${match[1]}</em>`)
+			}
+
+			const linksRegex = new RegExp(/\[([^\]]+)\]\(([^\)]+)\)/)
+			while (match = text.match(linksRegex)) {
+				text = text.replace(match[0], `<a href="${match[2]}" target="_blank">${match[1]}</a>`)
+			}
+
+			return text
 		},
 
 		groupItemByMonth(item) {
