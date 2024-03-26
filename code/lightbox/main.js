@@ -39,9 +39,16 @@ const Lightbox = {
 	},
 
 	addExpandListeners() {
-		const media = document.querySelectorAll(`${this.containerClass} .image:not(.post-header__image) .image__container, ${this.containerClass} video`)
+		const media = document.querySelectorAll(`${this.containerClass} .image:not(.post-header__image) .image__container, ${this.containerClass} video, ${this.containerClass} iframe[data-src*="vimeo"], ${this.containerClass} iframe[src*="vimeo"]`)
 		if (media) {
 			media.forEach(item => {
+				if (item.nodeName === 'IFRAME') {
+					item = item.nextElementSibling // iframe cover
+				}
+				if (item.nodeName === 'VIDEO' || item.classList.contains('youtube')) {
+					item.nextElementSibling.addEventListener('click', (e) => this.openLightbox(e)) //play button
+				}
+				
 				item.addEventListener('click', (e) => this.openLightbox(e))
 			})
 		}
@@ -61,7 +68,12 @@ const Lightbox = {
 
 	fillLightbox(e) {
 		const image = e.currentTarget.parentElement
-		const clone = image.cloneNode(true)
+		let clone
+		if (image.classList.contains('youtube')) {
+			clone = image.cloneNode(false)
+		} else {
+			clone = image.cloneNode(true)
+		}
 		const img = clone.querySelector('img')
 
 		clone.classList.add('lightbox-img')
@@ -72,6 +84,25 @@ const Lightbox = {
 			if (img.dataset.lightboxSrcset) {
 				img.srcset = img.dataset.lightboxSrcset
 			}
+		} else {
+			const video = clone.querySelector('video')
+			if (video) {
+				video.setAttribute('controls','controls')   
+				video.setAttribute('width', '100%')
+			} else {
+				if (clone.classList.contains('youtube')) {
+					clone.classList.remove('image')
+					clone.innerHTML = `<iframe src="https://www.youtube.com/embed/${clone.dataset.id}" width="100%" frameborder="0" referrerpolicy="strict-origin-when-cross-origin"></iframe>`
+				} else {
+					const vimeo = clone.querySelector('iframe')
+					if (vimeo) {
+						let link = new URL((vimeo.src || vimeo.dataSrc))
+						if (link) {
+							vimeo.src = link.origin + link.pathname + '?loop=1&playsinline=1&autoplay=1&autopause=0'
+						}
+					}	
+				}
+			}
 		}
 
 		this.lightboxContainer.insertAdjacentElement('beforeend', clone)
@@ -81,7 +112,7 @@ const Lightbox = {
 		this.closeBtn.addEventListener('click', () => this.close())
 
 		window.addEventListener('click', e => {
-			if ( e.target.closest('.lightbox--open') && !e.target.closest('.image') ) {
+			if ( e.target.closest('.lightbox--open') && !e.target.closest('.image') && !e.target.closest('video') && !e.target.closest('iframe') ) {
 				this.close()
 			}
 		})

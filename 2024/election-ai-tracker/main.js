@@ -21,8 +21,8 @@ import Lightbox from '../../code/lightbox/main'
 		monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
 
     loadData() {
-			const dataPath = '/wp-content/projects/data/election-ai/index.json'
-			// const dataPath = '/wp-content/projects/2024/election-ai-tracker/data.json'
+			//const dataPath = '/wp-content/projects/data/election-ai/index.json'
+			const dataPath = '/wp-content/projects/2024/election-ai-tracker/data.json'
       ajax(dataPath, this.continue.bind(this), () => console.error('Failed to fetch data') )
     },
 
@@ -405,7 +405,7 @@ import Lightbox from '../../code/lightbox/main'
 				const permittedExtensions = ['jpeg', 'jpg', 'png', 'webp', 'mp3', 'mp4']
 				const parts = link.split('.')
 				const extension = parts[parts.length - 1]
-				if (permittedExtensions.indexOf(extension) > -1 || link.indexOf('vimeo.com') > -1) {
+				if (permittedExtensions.indexOf(extension) > -1 || link.indexOf('vimeo.com') > -1 || link.indexOf('youtube.com') > -1) {
 					switch (extension) {
 						case 'jpeg':
 						case 'jpg':
@@ -451,18 +451,48 @@ import Lightbox from '../../code/lightbox/main'
 					let videoHTML
 					if (extension === 'mp4') {
 						videoHTML = `
-							<figure class="election-ai__item-gallery__media election-ai__item-gallery__media--video unloaded">
-								<video width="100%" height="100%">
-									<source data-src="${link}" type="video/${extension}">
-								</video>
+							<figure class="election-ai__item-gallery__media election-ai__item-gallery__media--video unloaded">		
+								<video data-src="${link}"></video>
+								<div class="play_button"><svg xmlns="http://www.w3.org/2000/svg" width="60" height="55" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg></div>
 							</figure>
 						`
-					} else {
+					} else if (link.includes('vimeo')) {
+						const url = new URL(link)
+						let pathName = url.pathname
+						let results = pathName.match(/\/\d+/);
+						let updatedURL = `https://player.vimeo.com/video${results[0]}?autoplay=0&background=1`
 						videoHTML = `
-							<div class="election-ai__item-gallery__media election-ai__item-gallery__media--video unloaded">
-								<iframe width="100%" height="100%" frameborder="0" data-src="${link}"></iframe>
+							<div class="election-ai__item-gallery__media election-ai__item-gallery__media--video embed unloaded">
+								<iframe width="100%" frameborder="0" data-src="${updatedURL}"></iframe>
+								<span class="iframe-cover"><div class="play_button"><svg xmlns="http://www.w3.org/2000/svg" width="60" height="55" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg></div></span>
 							</div>
 						`
+					} else if (link.includes('youtube') || link.includes('youtu.be')) {
+						let videoID
+						const url = new URL(link)
+
+						if (link.includes('embed')) {
+							let results = url.pathname
+							results = results.match(/\/embed\/([\w.-]+)\/?/);
+							videoID = url.pathname.replace('/embed/', '')
+						} else if (link.includes('watch')) {
+							videoID = new URLSearchParams(url.search).get('v')
+						} else if (link.includes('youtu.be')) {
+							videoID = url.pathname.replace('/', '')
+						}
+
+						if (videoID) {
+							videoHTML = `
+							<figure class="election-ai__item-gallery__media election-ai__item-gallery__media--image youtube image unloaded" data-id="${videoID}">
+								<div class="image__container youtube">
+									<div class="image__wrapper">
+										<img data-src="https://i.ytimg.com/vi/${videoID}/hqdefault.jpg">
+									</div>
+								</div>
+								<span class="iframe-cover"><div class="play_button"><svg xmlns="http://www.w3.org/2000/svg" width="60" height="55" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg></div></span>
+							</figure>
+							`	
+						}
 					}
 					galleryHTML += videoHTML
 				}

@@ -26,6 +26,10 @@
 			opacity: 1;
 			visibility: visible;
 
+			.iframe-cover {
+				z-index: -1;
+			}
+
 			.lightbox__expand {
 				display: none;
 			}
@@ -38,8 +42,7 @@
 			height: 100%;
 			padding: 60px 40px;
 
-			.image,
-			video {
+			.image {
 				max-width: 1000px;
 				max-height: 1000px;
 				margin: 0 auto;
@@ -55,6 +58,12 @@
 				img {
 					object-fit: contain;
 				}
+			}
+
+			iframe,
+			video {
+				min-width: 70vw;
+				min-height: 70vh;
 			}
 
 			figcaption {
