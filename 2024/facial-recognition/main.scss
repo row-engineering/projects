@@ -81,16 +81,16 @@ body.facial-recognition.dark-mode {
 				}
 			}
 
-			&:nth-child(1),
-			&:nth-child(2) {
-				.conveyor-screen__text-container {
-					color: white;
-					text-shadow: 1px 1px 8px black;
-					background: transparent;
-					backdrop-filter: none;
-					border: none;
-				}
-			}
+			// &:nth-child(1),
+			// &:nth-child(2) {
+			// 	.conveyor-screen__text-container {
+			// 		color: white;
+			// 		text-shadow: 1px 1px 8px black;
+			// 		background: transparent;
+			// 		backdrop-filter: none;
+			// 		border: none;
+			// 	}
+			// }
 
 			&__asset {
 				background-color: transparent;	// for Safari
@@ -147,7 +147,8 @@ body.facial-recognition.dark-mode {
 		.conveyor-screen:first-child img {
 			width: 70vw;
 			margin-left: 15vw;
-			margin-top: calc(50% - (70vw / 16 * 4.5));
+			// margin-top: calc(50% - (70vw / 16 * 4.5));
+			margin-top: 0;
 		}
 
 		.eye-screen {
@@ -155,7 +156,7 @@ body.facial-recognition.dark-mode {
 
 			.conveyor-screen__asset {
 				position: sticky;
-				top: 0;
+				top: 25%;
 				z-index: 1;
 
 				.image__wrapper {
@@ -228,6 +229,10 @@ body.facial-recognition.dark-mode {
 			.eye-screen {
 				background-image: url('https://149346090.v2.pressablecdn.com/wp-content/projects/2024/facial-recognition/layers/black-sky-bg.jpg');
 				background-size: contain;
+
+				.conveyor-screen__asset {
+					top: 0;
+				}
 			}
 
 			.image__wrapper.animating .target-layer {
