@@ -18,7 +18,7 @@ import Lightbox from '../../code/lightbox/main'
 			month: []
 		},
 
-		monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+		monthNames: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'],
 
     loadData() {
 			//const dataPath = '/wp-content/projects/data/election-ai/index.json'
@@ -150,7 +150,10 @@ import Lightbox from '../../code/lightbox/main'
 						p = 'TikTok'
 						break
 					case 'x':
-						p = 'X'
+					case 'twitter':
+					case 'x/twitter':
+					case 'twitter/x':
+						p = 'X/Twitter'
 						break
 					case 'facebook':
 					case 'fb':
@@ -532,7 +535,7 @@ import Lightbox from '../../code/lightbox/main'
 					// ...or a simple URL
 					else {
 						try {
-							site = link.replace(/https?:\/\//, '')	// www.newswebsite.com/2024/etc-etc-etc
+							site = link.replace(/https?:\/\/(www.)?/, '')	// www.newswebsite.com/2024/etc-etc-etc
 						} catch (e) {
 							return
 						}
