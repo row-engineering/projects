@@ -5,7 +5,8 @@
 		overflow: hidden;
 	}
 
-	.image__container {
+	.image__container,
+	video {
 		position: relative;
 	}
 
@@ -37,7 +38,8 @@
 			height: 100%;
 			padding: 60px 40px;
 
-			.image {
+			.image,
+			video {
 				max-width: 1000px;
 				max-height: 1000px;
 				margin: 0 auto;
