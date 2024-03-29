@@ -274,12 +274,11 @@ import Lightbox from '../../code/lightbox/main'
 
 				filtersHTML += `
 				<li class="election-ai__filters-category">
-					<h5 class="election-ai__filters-category__title">${categoryName}</h5>
+					<h5 class="election-ai__filters-category__title">${categoryName} <svg><use xlink:href='#chevron'></use></svg></h5>
 					<div class="election-ai__filters-category__options">
 						<ul class="filters-list">
 							${optionsHTML}
 						</ul>
-						<button class="filters-close"><svg class="x"><use xlink:href='#X'></use></svg></button>
 					</div>
 				</li>
 				`
@@ -289,9 +288,6 @@ import Lightbox from '../../code/lightbox/main'
 			<div class="election-ai__filters">
 				<div class="election-ai__filters-row election-ai__filters-select">
 					<div class="election-ai__filters-wrapper">
-						<h4 class="election-ai__filters-label">
-							Filters
-						</h4>
 						<ul class="election-ai__filters-categories">
 							${filtersHTML}
 						</ul>
@@ -300,7 +296,7 @@ import Lightbox from '../../code/lightbox/main'
 				<div class="election-ai__filters-row election-ai__filters-selected empty">
 					<div class="election-ai__filters-wrapper">
 						<ul class="filters-list"></ul>
-						<button class="filters-clear">Clear All</button>
+						<button class="filters-clear">Clear</button>
 					</div>
 				</div>
 			</div>

@@ -17,10 +17,20 @@
 	ul {
 		padding-left: 0;
 
+		&.election-ai__filters-categories {
+			width: 100%;
+			max-width: 550px;
+			justify-content: space-between;	
+		}
+
 		li {
 			&::before {
 				content: none;
 			}
+		}
+
+		> li {
+			position: static;
 		}
 	}	  
 
@@ -33,6 +43,12 @@
 		max-width: 100vw;
 		z-index: 15;
 
+		svg {
+			width: 14px;
+			height: 6px;
+			stroke: var(--ash, $pumice);
+		}
+
 		h4,
 		h5,
 		li,
@@ -41,6 +57,14 @@
 			font-size: 1.4rem;
 			font-weight: normal;
 			margin-bottom: 0;
+			white-space: nowrap;
+		}
+
+		li {
+			svg {
+				margin-bottom: 2px;
+				margin-left: 3px;
+			}
 		}
 
 		button {
@@ -52,49 +76,34 @@
 			transition: all 300ms ease-out;
 		}
 
-		&-wrapper {
-			width: calc(100% - 10rem - 50px - 40px);
-			max-width: 1000px;
-			margin-left: auto;
-			margin-right: 20px;
-		}
-
 		.filters-list {
 			display: flex;
-			flex-wrap: wrap;
-			gap: 20px;
-		}
-
-		svg.x {
-			width: 10px;
-			height: 10px;
+			flex-wrap: nowrap;
+			gap: 10px;
+			max-width: 1000px;
 		}
 
 		/************************************* FILTER OPTIONS ROW *************************************/
 		&-select .election-ai__filters-wrapper,
 		&-categories {
 			display: flex;
-			gap: 115px;
+			justify-content: center;
+		}
+
+		&-select .election-ai__filters-wrapper {
+			box-shadow: 0 0 0 0 var(--body), 0 5px 3px rgb(0,0,0,.25);	
 		}
 
 		&-select {
 			background: var(--body);
-			border-top: 1px solid var(--black, black);
-			border-bottom: 3px solid var(--black, black);
-		}
-
-		&-label,
-		&-category {
-			padding: 20px;
-		}
-
-		&-label {
-			color: var(--ash, $ash);
-			padding-left: 0;
 		}
 
 		&-category {
-			position: relative;
+			padding: 15px;
+		}
+
+		&-category {
+			position: static;
 
 			&__title {
 				text-transform: uppercase;
@@ -103,20 +112,21 @@
 
 			&__options {
 				position: absolute;
+				width: 100vw;
+				overflow: hidden;
+				top: 45px;
+				left: 0;
+				transition: transform 0.26s ease;
+				transform: scaleY(0);
+				transform-origin: top;
 				background: var(--black, black);
-				width: 425px;
-				top: 55px;
-				left: 50%;
-				transform: translateX(-50%);
-				border-radius: 5px;
-				opacity: 0;
+				box-shadow: 0 0 0 0 var(--body), 0 5px 8px rgb(0,0,0,.25);	
 				pointer-events: none;
-				transition: opacity 300ms ease-in;
 				z-index: 10;
 
 				.filters-list {
 					position: relative;
-					padding: 35px 25px 25px;
+					margin: 15px auto;
 
 					button {
 						color: var(--white, white);
@@ -130,71 +140,51 @@
 						}
 					}
 				}
-
-				.filters-close {
-					position: absolute;
-					top: 0;
-					right: 5px;
-					padding: 10px;
-
-					svg.x {
-						stroke: var(--white, white);
-					}
-				}
 			}
 
 			&.category-open {
 				text-decoration: underline;
 
-				.election-ai__filters-category__options {
-					opacity: 1;
-					pointer-events: all;
+				h5 svg {
+					transform: rotate(180deg);
+				}
 
-					.filters-list::before {
-						content: '';
-						display: block;
-						position: absolute;
-						top: -30px;
-						left: calc(50% - 10px);
-    				border-top: 15px solid transparent;
-						border-bottom: 15px solid var(--black, black);
-						border-left: 10px solid transparent;
-    				border-right: 10px solid transparent;
-					}
+				.election-ai__filters-category__options {
+					transform: scaleY(1);
+					pointer-events: all;
 				}
 			}
 		}
 
 		/************************************* SELECTED FILTERS ROW *************************************/
 		&-selected {
-			padding: 15px 0 45px;
+			padding: 15px;
 
 			&.empty .filters-clear {
 				display: none;
 			}
 
 			&:not(.empty) {
-				background: linear-gradient(0deg, transparent, var(--body));
+				width: 100vw;
+				border-top: 1px solid $pumice;
+				background:  var(--body);
+				box-shadow: 0 0 0 0 var(--body), 0 8px 8px rgba(0, 0, 0, 0.25);
 			}
 
 			.election-ai__filters-wrapper {
 				display: flex;
-				gap: 25px;
+				max-width: 1000px;
+				margin: auto;
+				gap: 30px;
 			}
 
 			.filters-list button {
 				color: var(--black, black);
-				background-color: var(--white, white);
-				border-color: var(--black, black);
-
-				svg.x {
-					stroke: var(--black, black);
-				}
+				border: none;
 
 				&:hover,
 				&.filter-selected {
 					color: var(--white, white);
-					background-color: var(--black, black);
 
 					svg.x {
 						stroke: var(--white, white);
@@ -208,6 +198,11 @@
 				padding-right: 0;
 				border: none;
 			}
+		}
+
+		@media (min-width: $maxwidth) {
+			width: 100vw;
+			margin-left: calc((100vw - $maxwidth)/-2)
 		}
 	}
 
@@ -232,7 +227,7 @@
 			position: sticky;
 			top: 0;
 			padding: 0 20px;
-			z-index: 1;
+			z-index: 1;		
 
 			&__wrapper {
 				display: flex;
