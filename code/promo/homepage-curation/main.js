@@ -8,9 +8,10 @@ if (mainCC) {
 		stub.classList.add('promo__container')
 		let iframeHTML = '<iframe data-src="/wp-content/projects/code/promo/audio-promo.html?location=homepage" height="156" title="Long Reads Audio Articles Promo"></iframe>'
 		const startDate = new Date('March 18, 2024 00:00:00');
+		const endDate = new Date('April 1, 2024 00:00:00');
 		const now = new Date()
 		const env = document.querySelector('html').getAttribute('data-env')
-		if ((env && env !== 'prod') || now > startDate) {
+		if (now > startDate && now < endDate) {
 			let palette = document.querySelector('html').classList
 			if (palette.length === 0) {
 				let html = document.querySelector('html')
