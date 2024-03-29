@@ -456,7 +456,7 @@ import Lightbox from '../../code/lightbox/main'
 						videoHTML = `
 							<figure class="election-ai__item-gallery__media election-ai__item-gallery__media--video unloaded">		
 								<video data-src="${link}"></video>
-								<div class="play_button"><svg xmlns="http://www.w3.org/2000/svg" width="60" height="55" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg></div>
+								<div class="play_button"><svg xmlns="http://www.w3.org/2000/svg" width="45" height="43" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg></div>
 							</figure>
 						`
 					} else if (link.includes('vimeo')) {
@@ -467,7 +467,7 @@ import Lightbox from '../../code/lightbox/main'
 						videoHTML = `
 							<div class="election-ai__item-gallery__media election-ai__item-gallery__media--video embed unloaded">
 								<iframe width="100%" frameborder="0" data-src="${updatedURL}"></iframe>
-								<span class="iframe-cover"><div class="play_button"><svg xmlns="http://www.w3.org/2000/svg" width="60" height="55" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg></div></span>
+								<span class="iframe-cover"><div class="play_button"><svg xmlns="http://www.w3.org/2000/svg" width="45" height="43" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg></div></span>
 							</div>
 						`
 					} else if (link.includes('youtube') || link.includes('youtu.be')) {
@@ -492,7 +492,7 @@ import Lightbox from '../../code/lightbox/main'
 										<img data-src="https://i.ytimg.com/vi/${videoID}/hqdefault.jpg">
 									</div>
 								</div>
-								<span class="iframe-cover"><div class="play_button"><svg xmlns="http://www.w3.org/2000/svg" width="60" height="55" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg></div></span>
+								<span class="iframe-cover"><div class="play_button"><svg xmlns="http://www.w3.org/2000/svg" width="45" height="43" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg></div></span>
 							</figure>
 							`	
 						}
