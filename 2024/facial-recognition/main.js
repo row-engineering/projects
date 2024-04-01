@@ -1,5 +1,3 @@
-import loadScript from '../../shared/utils/load-script'
-
 (function() {
 	const FacialRecognition = {
 		targetLayers: {

@@ -246,11 +246,11 @@ body.facial-recognition.dark-mode {
 
 	@keyframes pulse {
 		0% {
-			filter: drop-shadow(0px 0px 0px var(--dmb));
+			filter: drop-shadow(0px 0px 0px var(--dmb)) blur(0px);
 			transform: scale(1);
 		}
 		100% {
-			filter: drop-shadow(0px 0px 1vw var(--dmb));
+			filter: drop-shadow(0px 0px 1vw var(--dmb)) blur(0px);
 			transform: scale(1.1);
 		}
 	}
