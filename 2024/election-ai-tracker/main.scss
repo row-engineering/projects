@@ -81,6 +81,10 @@
 			flex-wrap: nowrap;
 			gap: 10px;
 			max-width: 1000px;
+
+			&.selected {
+				max-width: none;
+			}
 		}
 
 		/************************************* FILTER OPTIONS ROW *************************************/
@@ -113,7 +117,6 @@
 			&__options {
 				position: absolute;
 				width: 100vw;
-				overflow: hidden;
 				top: 45px;
 				left: 0;
 				transition: transform 0.26s ease;
@@ -125,8 +128,24 @@
 				z-index: 10;
 
 				.filters-list {
+					overflow-x: scroll;	
+				}
+
+				&:not(.hide-fade):after {
+					content: "";
+					position: absolute;
+					right: 0;
+					top: 0;
+					height: 100%;
+					width: 100px;
+					background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--black, black) 90%);
+					pointer-events: none;
+				}
+
+				.filters-list {
 					position: relative;
 					margin: 15px auto;
+					padding: 0 15px;
 
 					button {
 						color: var(--white, white);
@@ -169,6 +188,19 @@
 				border-top: 1px solid $pumice;
 				background:  var(--body);
 				box-shadow: 0 0 0 0 var(--body), 0 8px 8px rgba(0, 0, 0, 0.25);
+
+				.election-ai__filters-wrapper:not(.hide-fade) {
+					&:after {
+						content: "";
+						position: absolute;
+						right: -20%;
+						top: 47px;
+						height: 58px;
+						width: 80%;
+						background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--body) 100%);
+						pointer-events: none;
+					}					
+				}
 			}
 
 			.election-ai__filters-wrapper {
@@ -176,6 +208,7 @@
 				max-width: 1000px;
 				margin: auto;
 				gap: 30px;
+				overflow: scroll;
 			}
 
 			.filters-list button {

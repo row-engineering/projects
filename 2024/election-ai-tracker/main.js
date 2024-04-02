@@ -295,7 +295,7 @@ import Lightbox from '../../code/lightbox/main'
 				</div>
 				<div class="election-ai__filters-row election-ai__filters-selected empty">
 					<div class="election-ai__filters-wrapper">
-						<ul class="filters-list"></ul>
+						<ul class="filters-list selected"></ul>
 						<button class="filters-clear">Clear</button>
 					</div>
 				</div>
@@ -561,7 +561,6 @@ import Lightbox from '../../code/lightbox/main'
 			this.filterCategories = document.querySelectorAll('.election-ai__filters-category')
 			this.filterCategoryTitles = document.querySelectorAll('.election-ai__filters-category__title')
 			this.filterBtns = document.querySelectorAll('.election-ai__filters-category__options .filters-list button')
-			this.filterCloseBtns = document.querySelectorAll('.election-ai__filters-category__options .filters-close')
 			this.selectedFiltersRow = document.querySelector('.election-ai__filters-selected')
 			this.selectedFiltersList = this.selectedFiltersRow.querySelector('ul')
 		},
@@ -599,14 +598,16 @@ import Lightbox from '../../code/lightbox/main'
 
 			const filterSelected = this.selectedFilters[cat].indexOf(val) > -1
 			filterSelected ? this.deselectFilter(cat, val) : this.selectFilter(cat, val, btn)
-			btn.classList.toggle('filter-selected')
-
+			// check to see if overflows
+			this.toggleFade(this.selectedFiltersList)
+		
 			this.updateResults()
 		},
 
 		selectFilter(cat, val, btn) {
 			// add to selected filters on the backend
 			this.selectedFilters[cat].push(val)
+			btn.classList.add('filter-selected')
 
 			// add to selected filters list on the front end
 			const selectedFilterHTML = `<li>
@@ -615,7 +616,7 @@ import Lightbox from '../../code/lightbox/main'
 				</button>
 			</li>`
 			this.selectedFiltersList.insertAdjacentHTML('beforeend', selectedFilterHTML)
-
+						
 			// add event listener to clear this filter
 			this.addSelectedFilterClearListener(cat, val)
 
@@ -630,6 +631,8 @@ import Lightbox from '../../code/lightbox/main'
 
 			// remove from selected filters list on the front end
 			const selectedFilterBtn = this.selectedFiltersList.querySelector(`button[data-key="${cat}"][data-val="${val}"]`)
+			let button = document.querySelector(`.election-ai__filters-category__options .filters-list button[data-key="${cat}"][data-val="${val}"]`)
+			button.classList.remove('filter-selected')
 			this.selectedFiltersList.removeChild(selectedFilterBtn.parentElement)
 			if (!this.selectedFiltersList.children.length) {
 				this.selectedFiltersRow.classList.add('empty')
@@ -642,7 +645,7 @@ import Lightbox from '../../code/lightbox/main'
 			// clear the selected state in the filter options
 			this.filterBtns.forEach(btn => btn.classList.remove('filter-selected'))
 			// clear the selected filters bar
-			this.selectedFiltersList.childNodes.forEach(btn => btn.remove())
+			this.selectedFiltersList.innerHTML = ''
 			// set the selected filters bar state to empty
 			this.selectedFiltersRow.classList.add('empty')
 			// update the items list
@@ -708,9 +711,6 @@ import Lightbox from '../../code/lightbox/main'
 			// show the filter buttons for a category
 			this.filterCategoryTitles.forEach(title => title.addEventListener('click', (e) => this.openFilterCategory(e.currentTarget)))
 
-			// hide the filters popup when the X button is clicked
-			this.filterCloseBtns.forEach(btn => btn.addEventListener('click', (e) => this.closeFilterCategory(e.currentTarget)))
-
 			// hide the filters popup on outside click
 			document.body.addEventListener('click', (e) => this.closeOpenFilterCategories(e.target))
 
@@ -720,7 +720,46 @@ import Lightbox from '../../code/lightbox/main'
 			// clear all the applied filters
 			const clearFiltersBtn = document.querySelector('.filters-clear')
 			clearFiltersBtn.addEventListener('click', () => this.clearAllFilters())
+
+			// tag divs that overflow - remove fade effect when reaching end
+			let scrollingFilterLists = document.querySelectorAll('.filters-list')
+			scrollingFilterLists.forEach(list => {
+				this.toggleFade(list); 
+				if (list.classList.contains('selected')) {
+					list.parentElement.addEventListener('scroll', () => {
+						if (list.parentElement.scrollWidth < list.parentElement.scrollLeft + list.parentElement.clientWidth + 10) {
+							list.parentElement.classList.add('hide-fade')
+						} else {
+							list.parentElement.classList.remove('hide-fade')
+						}	
+					})
+				} else {
+					list.addEventListener('scroll', () => this.toggleFade(list))
+				}
+			})
+
+			window.addEventListener('debouncedresize', () => {
+				scrollingFilterLists.forEach(list => {
+					this.toggleFade(list); 
+				})	
+			})
 		},
+
+		toggleFade(list) {
+			if (list.classList.contains('selected')) {
+				if ((list.clientWidth + 105 > this.selectedFiltersRow.clientWidth) || (list.clientWidth + 105 > 1000)) {
+					list.parentElement.classList.remove('hide-fade')
+				} else {
+					list.parentElement.classList.add('hide-fade')
+				}	
+			} else {
+				if (list.scrollWidth < list.scrollLeft + list.clientWidth + 10) {
+					list.parentElement.classList.add('hide-fade')
+				} else {
+					list.parentElement.classList.remove('hide-fade')
+				}	
+			}
+		}, 
 
 		addSelectedFilterClearListener(cat, val) {
 			// since these buttons are dynamically created & destroyed, we need to set the event listener as we go
