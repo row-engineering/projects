@@ -517,11 +517,6 @@ import loadScript from '../../shared/utils/load-script'
 				})
 			}
 
-			const imgWrapper = headerImg.querySelector('.image__wrapper.parallax')
-			if (imgWrapper) {
-				imgWrapper.classList.remove('parallax')
-			}
-
 			const img = headerImg.querySelector('img')
 			if (img) {
 				img.classList.add('rellax-mobile')
