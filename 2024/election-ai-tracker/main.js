@@ -393,6 +393,9 @@ import Lightbox from '../../code/lightbox/main'
 			let galleryHTML = ''
 			mediaKeys.forEach(key => {
 				const link = item[key]
+				if (key === 'position-1') {
+					// check ratio to see if vertical grid
+				}
 
 				try {
 					new URL(link)

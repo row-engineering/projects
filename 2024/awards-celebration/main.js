@@ -1,7 +1,8 @@
-(function() {
+(function () {
 	const AwardsCelebration = {
 		init() {
 			this.addText()
+			this.initConfetti()
 		},
 
 		addText() {
@@ -11,10 +12,9 @@
 		},
 
 		initConfetti() {
-			document.body.className += ' celebrate';
 			this.celebrate();
 		},
-	
+
 		celebrate() {
 			var canvas = document.createElement('canvas');
 			canvas.id = 'confetti';
@@ -27,30 +27,30 @@
 				'z-index: 100;',
 				'pointer-events: none;',
 			].join('');
-	
+
 			document.body.insertAdjacentElement('beforeend', canvas)
-	
+
 			var W = window.innerWidth;
 			var H = window.innerHeight;
 			var context = canvas.getContext('2d');
 			var maxConfettis = 150;
 			var particles = [];
 			var possibleColors = ['#0043EF', '#0DCC6C', '#3AB091', '#A732D0', '#D231A0', '#EF7F31', '#D74E45', '#B0C6FF', '#78FFBB', '#87FFE2', '#E496FF', '#FF9CE0', '#FFB886', '#FF8C85'];
-	
+
 			canvas.width = W;
 			canvas.height = H;
-	
+
 			window.addEventListener('debouncedresize', function () {
 				W = window.innerWidth;
 				H = window.innerHeight;
 				canvas.width = window.innerWidth;
 				canvas.height = window.innerHeight;
 			});
-	
+
 			function randomFromTo(from, to) {
 				return Math.floor(Math.random() * (to - from + 1) + from);
 			}
-	
+
 			function confettiParticle() {
 				this.x = Math.random() * W; // x
 				this.y = Math.random() * H - H; // y
@@ -60,7 +60,7 @@
 				this.tilt = Math.floor(Math.random() * 33) - 11;
 				this.tiltAngleIncremental = Math.random() * 0.07 + 0.05;
 				this.tiltAngle = 0;
-	
+
 				this.drawParticle = function () {
 					context.beginPath();
 					context.lineWidth = this.r / 2;
@@ -70,10 +70,10 @@
 					return context.stroke();
 				};
 			}
-	
+
 			function drawConfetti() {
 				var results = [];
-	
+
 				requestAnimationFrame(drawConfetti);
 				context.clearRect(0, 0, W, window.innerHeight);
 				for (var i = 0; i < maxConfettis; i++) {
@@ -83,7 +83,7 @@
 				var remainingFlakes = 0;
 				for (var i = 0; i < maxConfettis; i++) {
 					particle = particles[i];
-	
+
 					particle.tiltAngle += particle.tiltAngleIncremental;
 					particle.y += (Math.cos(particle.d) + 3 + particle.r / 2) / 3.5;
 					particle.tilt = Math.sin(particle.tiltAngle - i / 3) * 15;
@@ -98,15 +98,18 @@
 				}
 				return results;
 			}
-	
+
 			for (var i = 0; i < maxConfettis; i++) {
 				particles.push(new confettiParticle());
 			}
-			console.log(this.text)
-
 			if (this.text) {
-				console.log('hi')
-				this.text.addEventListener('mouseout', drawConfetti());
+				drawConfetti()
+				this.text.addEventListener('mouseout', () => {
+					document.body.classList.add('celebrate');
+					window.setTimeout(() => {
+						document.body.classList.remove('celebrate');
+					}, 2000)
+				});
 			}
 		}
 	}
