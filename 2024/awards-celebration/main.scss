@@ -1,10 +1,12 @@
 @import '../../symlinked-styles/production/variables';
 
 .meta.callout {
-	letter-spacing: .08rem;
-	margin-right: 8px;
+	letter-spacing: 0;
+	margin-right: 15px;
 	border-color: transparent;
 	color: var(--bright);
+    margin-top: 5px;
+	font-size: 1.1rem;
 
 	&:hover {
 		border-bottom: $default-border;

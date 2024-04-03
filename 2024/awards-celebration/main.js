@@ -6,21 +6,13 @@
 
 		addText() {
 			let mastheadNav = document.querySelector('.masthead-navigation')
-			mastheadNav.insertAdjacentHTML('beforeend', '<a href="https://restofworld.org/inside/rest-of-world-has-won-its-first-national-magazine-award/" class="meta callout">Winner of National Magazine award > </a>')
-			let text = document.querySelector('.meta.callout')
-			text.addEventListener('mouseout', this.initConfetti);
+			mastheadNav.insertAdjacentHTML('beforeend', '<a href="https://restofworld.org/inside/rest-of-world-has-won-its-first-national-magazine-award/" class="meta callout">Winner of National Magazine award</a>')
+			this.text = document.querySelector('.meta.callout')
 		},
-		
+
 		initConfetti() {
 			document.body.className += ' celebrate';
-	
-			this.active = true;
 			this.celebrate();
-	
-			setTimeout(function() {
-				document.body.className = document.body.className.replace(' celebrate', '')
-				setTimeout(function() { Confetti.active = false; }, 3000);
-			}, 5000);
 		},
 	
 		celebrate() {
@@ -82,10 +74,6 @@
 			function drawConfetti() {
 				var results = [];
 	
-				if (!Confetti.active) {
-					return;
-				}
-	
 				requestAnimationFrame(drawConfetti);
 				context.clearRect(0, 0, W, window.innerHeight);
 				for (var i = 0; i < maxConfettis; i++) {
@@ -114,8 +102,12 @@
 			for (var i = 0; i < maxConfettis; i++) {
 				particles.push(new confettiParticle());
 			}
-	
-			drawConfetti();
+			console.log(this.text)
+
+			if (this.text) {
+				console.log('hi')
+				this.text.addEventListener('mouseout', drawConfetti());
+			}
 		}
 	}
 
