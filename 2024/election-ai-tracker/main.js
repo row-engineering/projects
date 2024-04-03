@@ -5,6 +5,7 @@ import Lightbox from '../../code/lightbox/main'
   const ElectionAITracker = {
 		data: {
 			items: {},
+			updates: [],
 			filters: {
 				country: [],
 				tag: [],
@@ -21,12 +22,12 @@ import Lightbox from '../../code/lightbox/main'
 		monthNames: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'],
 
     loadData() {
-			//const dataPath = '/wp-content/projects/data/election-ai/index.json'
+			// const dataPath = '/wp-content/projects/data/election-ai/index.json'
 			const dataPath = '/wp-content/projects/2024/election-ai-tracker/data.json'
-      ajax(dataPath, this.continue.bind(this), () => console.error('Failed to fetch data') )
+      ajax(dataPath, this.checkResponse.bind(this), () => console.error('Failed to fetch data') )
     },
 
-		continue(response) {
+		checkResponse(response) {
 			let data
       try {
         data = JSON.parse(response)
@@ -60,6 +61,10 @@ import Lightbox from '../../code/lightbox/main'
 		 * DATA VALIDATION *
 		 *******************/
 		cleanData(items) {
+			// just set this once & use it for the 'Recently Updated' list
+			const aWeekAgo = new Date()
+			aWeekAgo.setDate(aWeekAgo.getDate() - 7)
+
 			// tidy items, set basic item & filter data
 			items.forEach(item => {
 				const valid = this.isItemValid(item)
@@ -68,6 +73,7 @@ import Lightbox from '../../code/lightbox/main'
 				const tidyItem = this.tidyItemFields(item)
 				this.groupItemByMonth(tidyItem)
 				this.updateAvailableFilterValues(tidyItem)
+				this.updateRecentlyUpdatedItems(tidyItem, aWeekAgo)
 			})
 
 			// order months & items in reverse chron order
@@ -117,7 +123,7 @@ import Lightbox from '../../code/lightbox/main'
 					}
 				}
 			})
-			
+
 			// parse markdown
 			Object.keys(tidyItem).forEach(key => {
 				if (key === 'content' || key.indexOf('link-') === 0) {
@@ -133,6 +139,7 @@ import Lightbox from '../../code/lightbox/main'
 			// convert date strings to Date objects
 			tidyItem['incident-date'] = new Date(item['incident-date'])
 			tidyItem['publish-date'] = new Date(item['publish-date'])
+			tidyItem['updated-date'] = new Date(item['updated-date'])
 
 			// save the month separately, b/c we use it so much
 			tidyItem['month'] = new Intl.DateTimeFormat('en-US', { month: 'long' }).format(tidyItem['incident-date'])
@@ -166,7 +173,7 @@ import Lightbox from '../../code/lightbox/main'
 						p = p
 				}
 				return p
-			})			
+			})
 
 			return tidyItem
 		},
@@ -236,11 +243,20 @@ import Lightbox from '../../code/lightbox/main'
 			})
 		},
 
+		updateRecentlyUpdatedItems(item, aWeekAgo) {
+			if (item['updated-date'] && item['updated-date'] >= aWeekAgo) {
+				this.data.updates.push(item)
+			}
+		},
+
 		arrangeItemsChronologically() {
 			// arrange monthly items in reverse chronological order
 			Object.values(this.data.items).map(monthlyItems => {
 				return monthlyItems.sort((a, b) => b['incident-date'] - a['incident-date'])
 			})
+
+			// arrange recently updated items in reverse chronological order
+			this.data.updates.sort((a, b) => b['updated-date'] - a['updated-date'])
 		},
 
 		/***********
@@ -249,8 +265,49 @@ import Lightbox from '../../code/lightbox/main'
 		insertContent() {
 			const postContent = document.querySelector('.post-content')
 
+			this.insertRecentUpdates(postContent)
 			this.insertFilters(postContent)
 			this.insertItems(postContent)
+		},
+
+		insertRecentUpdates(postContent) {
+			const currentDate = new Date()
+
+			let recentUpdatesHTML = ''
+			if (this.data.updates.length) {
+				let updatesListHTML = ''
+				this.data.updates.forEach(item => {
+					let daysAgo = (currentDate.getTime() - item['updated-date'].getTime()) / (1000 * 60 * 60 * 24)
+					daysAgo = Math.floor(daysAgo)
+
+					let timeText = ''
+					if (daysAgo < 1) {
+						timeText = 'Today'
+					} else if (daysAgo === 1) {
+						timeText = '1 day ago'
+					} else {
+						timeText = `${daysAgo} days ago`
+					}
+
+					updatesListHTML += `
+						<li class="election-ai__updated-item">
+							${item.title}
+							<span class="meta">${timeText}</span>
+						</li>
+					`
+				})
+
+				recentUpdatesHTML = `
+					<div class="election-ai__updated">
+						<h5 class="election-ai__updated-header meta">Recently Updated</h5>
+						<ul class="election-ai__updated-list">
+							${updatesListHTML}
+						</ul>
+					</div>
+				`
+			}
+
+			postContent.insertAdjacentHTML('beforeend', recentUpdatesHTML)
 		},
 
 		insertFilters(postContent) {
@@ -325,16 +382,16 @@ import Lightbox from '../../code/lightbox/main'
 						</div>
 						<ul class="election-ai__items">
 					`
-	
+
 					// monthly items
 					this.data.items[monthIdx].forEach(item => {
 						const month = item['month'].toLowerCase()
 						const countryList = item['country'].map(c => c.toLowerCase()).join('|')
 						const tagsList = this.getTags(item).map(t => t.toLowerCase()).join('|')
-	
+
 						const dateObj = item['incident-date']
 						const date = `${dateObj.getDate()} ${dateObj.toLocaleDateString('en-US', {month: 'long', year: 'numeric'})}`
-	
+
 						const itemHTML = `
 						<li class="election-ai__item ${this.getItemColorPalette(item)}" data-month="${month}" data-country="${countryList}" data-tag="${tagsList}">
 							<div class="election-ai__item__col-1">
@@ -456,7 +513,7 @@ import Lightbox from '../../code/lightbox/main'
 					let videoHTML
 					if (extension === 'mp4') {
 						videoHTML = `
-							<figure class="election-ai__item-gallery__media election-ai__item-gallery__media--video unloaded">		
+							<figure class="election-ai__item-gallery__media election-ai__item-gallery__media--video unloaded">
 								<video data-src="${link}"></video>
 								<div class="play_button"><svg xmlns="http://www.w3.org/2000/svg" width="45" height="43" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg></div>
 							</figure>
@@ -496,7 +553,7 @@ import Lightbox from '../../code/lightbox/main'
 								</div>
 								<span class="iframe-cover"><div class="play_button"><svg xmlns="http://www.w3.org/2000/svg" width="45" height="43" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg></div></span>
 							</figure>
-							`	
+							`
 						}
 					}
 					galleryHTML += videoHTML
@@ -606,7 +663,7 @@ import Lightbox from '../../code/lightbox/main'
 			filterSelected ? this.deselectFilter(cat, val) : this.selectFilter(cat, val, btn)
 			// check to see if overflows
 			this.toggleFade(this.selectedFiltersList)
-		
+
 			this.updateResults()
 		},
 
@@ -622,7 +679,7 @@ import Lightbox from '../../code/lightbox/main'
 				</button>
 			</li>`
 			this.selectedFiltersList.insertAdjacentHTML('beforeend', selectedFilterHTML)
-						
+
 			// add event listener to clear this filter
 			this.addSelectedFilterClearListener(cat, val)
 
@@ -730,14 +787,14 @@ import Lightbox from '../../code/lightbox/main'
 			// tag divs that overflow - remove fade effect when reaching end
 			let scrollingFilterLists = document.querySelectorAll('.filters-list')
 			scrollingFilterLists.forEach(list => {
-				this.toggleFade(list); 
+				this.toggleFade(list);
 				if (list.classList.contains('selected')) {
 					list.parentElement.addEventListener('scroll', () => {
 						if (list.parentElement.scrollWidth < list.parentElement.scrollLeft + list.parentElement.clientWidth + 10) {
 							list.parentElement.classList.add('hide-fade')
 						} else {
 							list.parentElement.classList.remove('hide-fade')
-						}	
+						}
 					})
 				} else {
 					list.addEventListener('scroll', () => this.toggleFade(list))
@@ -746,8 +803,8 @@ import Lightbox from '../../code/lightbox/main'
 
 			window.addEventListener('debouncedresize', () => {
 				scrollingFilterLists.forEach(list => {
-					this.toggleFade(list); 
-				})	
+					this.toggleFade(list);
+				})
 			})
 		},
 
@@ -757,15 +814,15 @@ import Lightbox from '../../code/lightbox/main'
 					list.parentElement.classList.remove('hide-fade')
 				} else {
 					list.parentElement.classList.add('hide-fade')
-				}	
+				}
 			} else {
 				if (list.scrollWidth < list.scrollLeft + list.clientWidth + 10) {
 					list.parentElement.classList.add('hide-fade')
 				} else {
 					list.parentElement.classList.remove('hide-fade')
-				}	
+				}
 			}
-		}, 
+		},
 
 		addSelectedFilterClearListener(cat, val) {
 			// since these buttons are dynamically created & destroyed, we need to set the event listener as we go

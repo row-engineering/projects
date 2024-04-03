@@ -3,36 +3,72 @@
 
 /* stylelint-disable declaration-no-important */
 .election-ai {
-	/*******************
-	* STYLE OVERRIDES  *
-	********************/
+	--body: var(--bright);
+	--mast-accent: var(--white);
+	--mast-color: var(--white);
+	color: var(--white);
+
+	/******************
+	* STYLE OVERRIDES *
+	*******************/
 	.masthead {
 		position: relative;
 	}
 
-	.progress-bar {
+	.progress-bar,
+	.post-header__text__section,
+	.post-header__text__dek,
+	.post-subheader {
 		display: none;
 	}
 
-	ul {
+	ul:not(.election-ai__updated-list) {
 		padding-left: 0;
 
-		&.election-ai__filters-categories {
-			width: 100%;
-			max-width: 550px;
-			justify-content: space-between;	
-		}
+		> li {
+			position: static;
 
-		li {
 			&::before {
 				content: none;
 			}
 		}
+	}
 
-		> li {
-			position: static;
+	/*******************
+	* RECENTLY UPDATED *
+	********************/
+	&__updated {
+		// TO DO: change our color variables to RGB values so we can more easily apply opacity?!
+		background-color: rgb(255 243 243 / 10%);
+		padding: 15px 25px;
+		border: 1px solid $bright-20;
+		border-radius: 5px;
+
+		.meta {
+			color: $bright-20;
 		}
-	}	  
+
+		li {
+			position: relative;
+			font-family: $moderat;
+			font-size: 1.8rem;
+			line-height: 1.2;
+
+			&:last-child {
+				margin-bottom: 0;
+			}
+
+			&::before {
+				content: '' !important;
+        width: 6px;
+        height: 6px;
+        display: block;
+        background: $bright-20;
+        top: 5px;
+    		left: -18px !important;
+      }
+		}
+	}
 
 	/**********
 	* FILTERS *
@@ -94,20 +130,23 @@
 			justify-content: center;
 		}
 
-		&-select .election-ai__filters-wrapper {
-			box-shadow: 0 0 0 0 var(--body), 0 5px 3px rgb(0,0,0,.25);	
-		}
-
 		&-select {
 			background: var(--body);
+
+			.election-ai__filters-wrapper {
+				box-shadow: 0 0 0 0 var(--body), 0 5px 3px rgb(0,0,0,.25);
+			}
 		}
 
-		&-category {
-			padding: 15px;
+		&-categories {
+			width: 100%;
+			max-width: 550px;
+			justify-content: space-between;
 		}
 
 		&-category {
 			position: static;
+			padding: 15px;
 
 			&__title {
 				text-transform: uppercase;
@@ -123,13 +162,9 @@
 				transform: scaleY(0);
 				transform-origin: top;
 				background: var(--black, black);
-				box-shadow: 0 0 0 0 var(--body), 0 5px 8px rgb(0,0,0,.25);	
+				box-shadow: 0 0 0 0 var(--body), 0 5px 8px rgb(0,0,0,.25);
 				pointer-events: none;
 				z-index: 10;
-
-				.filters-list {
-					overflow-x: scroll;	
-				}
 
 				&:not(.hide-fade):after {
 					content: "";
@@ -146,6 +181,7 @@
 					position: relative;
 					margin: 15px auto;
 					padding: 0 15px;
+					overflow-x: scroll;
 
 					button {
 						color: var(--white, white);
@@ -199,7 +235,7 @@
 						width: 80%;
 						background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--body) 100%);
 						pointer-events: none;
-					}					
+					}
 				}
 			}
 
@@ -268,7 +304,7 @@
 			position: sticky;
 			top: 0;
 			padding: 0 20px;
-			z-index: 1;		
+			z-index: 1;
 
 			&__wrapper {
 				display: flex;
@@ -327,6 +363,7 @@
 	}
 
 	&__item {
+		color: var(--black);
 		background: var(--white, white);
 		padding: 35px 25px;
 		margin-bottom: 30px;
@@ -385,19 +422,19 @@
 						width: 100%;
 
 						&.embed {
-							position: relative; 
-							padding-bottom: calc(var(--aspect-ratio, .5625) * 100%); 
-							overflow: hidden; 
-							max-width: 100%; 
-							height: auto; 	
-							
+							position: relative;
+							padding-bottom: calc(var(--aspect-ratio, .5625) * 100%);
+							overflow: hidden;
+							max-width: 100%;
+							height: auto;
+
 							iframe {
-								position: absolute; 
-								top: 0; 
-								left: 0; 
-								width: 100%; 
-								height: 100%; 
-								max-width: none;							 
+								position: absolute;
+								top: 0;
+								left: 0;
+								width: 100%;
+								height: 100%;
+								max-width: none;
 							}
 						}
 
@@ -418,7 +455,7 @@
 					height: 0;
 					padding-bottom: 100%;
 					width: 100%;
-				
+
 					&.election-ai__item-gallery__media--video {
 						overflow: hidden;
 
@@ -426,7 +463,7 @@
 							width: 178%;
 						}
 
-						iframe, 
+						iframe,
 						video {
 							position: absolute;
 							top: 50%;
@@ -440,7 +477,7 @@
 						img {
 							height: 100%;
 							aspect-ratio: 1;
-							object-fit: cover;						
+							object-fit: cover;
 						}
 					}
 				}
@@ -457,17 +494,17 @@
 						border: 1px solid white;
 						border-radius: 50%;
 						transition: opacity 150ms ease-out;
-				
+
 						svg {
 							padding-top: 12px;
-							padding-left: 5px;						
+							padding-left: 5px;
 						}
 
 						&:hover {
 							opacity: .5;
 						}
 					}
-		
+
 					.iframe-cover {
 						position: absolute;
 						top: 0;
@@ -501,7 +538,7 @@
 
 							svg {
 								padding-top: 12px;
-								padding-left: 5px;						
+								padding-left: 5px;
 							}
 
 							&:hover {
@@ -542,12 +579,9 @@
 		}
 	}
 
-	@media (min-width: 640px) {
-		.election-ai__item-gallery__media:first-child {
-			&.image {
-				max-width: none;
-
-			}
+	@media (min-width: $fullwell) {
+		&__item-gallery__media.image:first-child {
+			max-width: none;
 		}
 	}
 
@@ -576,8 +610,8 @@
 						iframe {
 							max-width: calc(177.778vh);
 							height: calc(56.25vw);
-							max-height: 260px;					
-						}	
+							max-height: 260px;
+						}
 					}
 			}
 
