@@ -1,0 +1,28 @@
+@import '../../symlinked-styles/production/variables';
+
+.meta.callout {
+	letter-spacing: .08rem;
+	margin-right: 8px;
+	border-color: transparent;
+	color: var(--bright);
+
+	&:hover {
+		border-bottom: $default-border;
+	}
+}
+
+.page--home .masthead-navigation__cta {
+	margin-right: 0;
+}
+
+#confetti {
+	-webkit-transition: opacity 3s ease-in-out;
+	-moz-transition: opacity 3s ease-in-out;
+	-ms-transition: opacity 3s ease-in-out;
+	-o-transition: opacity 3s ease-in-out;
+	opacity: 0;
+}
+
+.celebrate #confetti {
+	opacity: 1;
+}

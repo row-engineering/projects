@@ -396,6 +396,9 @@ import Lightbox from '../../code/lightbox/main'
 
 				try {
 					new URL(link)
+					if (!(link.includes('restofworld') || link.includes('pressable') || link.includes('youtube') || link.includes('youtu.be') || link.includes('vimeo'))) {
+						return
+					}
 				} catch (e) {
 					return
 				}

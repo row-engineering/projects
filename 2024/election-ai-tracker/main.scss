@@ -209,11 +209,18 @@
 				margin: auto;
 				gap: 30px;
 				overflow: scroll;
+				justify-content: center;
 			}
 
 			.filters-list button {
 				color: var(--black, black);
 				border: none;
+
+				svg.x {
+					height: 10px;
+					margin-bottom: 0;
+					margin-left: 0;
+				}
 
 				&:hover,
 				&.filter-selected {
@@ -230,6 +237,7 @@
 				padding-left: 0;
 				padding-right: 0;
 				border: none;
+				color: var(--ash, #CACACA);
 			}
 		}
 
