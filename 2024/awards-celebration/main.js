@@ -104,11 +104,12 @@
 			}
 			if (this.text) {
 				drawConfetti()
-				this.text.addEventListener('mouseout', () => {
+				this.text.addEventListener('mouseenter', () => {
 					document.body.classList.add('celebrate');
-					window.setTimeout(() => {
-						document.body.classList.remove('celebrate');
-					}, 2000)
+				})
+				
+				this.text.addEventListener('mouseout', () => {
+					document.body.classList.remove('celebrate');				
 				});
 			}
 		}
