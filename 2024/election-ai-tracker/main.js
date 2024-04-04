@@ -47,6 +47,7 @@ import Lightbox from '../../code/lightbox/main'
 			this.insertContent()
 			this.saveSelectors()
 			this.addEventListeners()
+			this.readParams()
 
 			Lightbox.init()
 
@@ -123,7 +124,6 @@ import Lightbox from '../../code/lightbox/main'
 					}
 				}
 			})
-
 			// parse markdown
 			Object.keys(tidyItem).forEach(key => {
 				if (key === 'content' || key.indexOf('link-') === 0) {
@@ -382,7 +382,6 @@ import Lightbox from '../../code/lightbox/main'
 						</div>
 						<ul class="election-ai__items">
 					`
-
 					// monthly items
 					this.data.items[monthIdx].forEach(item => {
 						const month = item['month'].toLowerCase()
@@ -663,8 +662,9 @@ import Lightbox from '../../code/lightbox/main'
 			filterSelected ? this.deselectFilter(cat, val) : this.selectFilter(cat, val, btn)
 			// check to see if overflows
 			this.toggleFade(this.selectedFiltersList)
-
+		
 			this.updateResults()
+			this.updateURL()
 		},
 
 		selectFilter(cat, val, btn) {
@@ -679,7 +679,6 @@ import Lightbox from '../../code/lightbox/main'
 				</button>
 			</li>`
 			this.selectedFiltersList.insertAdjacentHTML('beforeend', selectedFilterHTML)
-
 			// add event listener to clear this filter
 			this.addSelectedFilterClearListener(cat, val)
 
@@ -713,6 +712,23 @@ import Lightbox from '../../code/lightbox/main'
 			this.selectedFiltersRow.classList.add('empty')
 			// update the items list
 			this.updateResults()
+			let baseUrl = location.href.split('?')[0];
+			window.history.replaceState(null, null, baseUrl);
+		},
+
+		updateURL() {
+			let baseUrl = location.href.split('?')[0];
+			let parameters = ''
+			Object.keys(this.selectedFilters).forEach((key) => {
+				this.selectedFilters[key].forEach((tag) => {
+					if (parameters === '') {
+						parameters = '?' + tag
+					} else {
+						parameters = parameters + '&' + tag
+					}
+				})
+			}) 
+			window.history.replaceState(null, null, baseUrl + parameters);
 		},
 
 		updateResults() {
@@ -779,7 +795,6 @@ import Lightbox from '../../code/lightbox/main'
 
 			// apply a filter when the button is clicked
 			this.filterBtns.forEach(btn => btn.addEventListener('click', (e) => this.filterItems(e.currentTarget)))
-
 			// clear all the applied filters
 			const clearFiltersBtn = document.querySelector('.filters-clear')
 			clearFiltersBtn.addEventListener('click', () => this.clearAllFilters())
@@ -803,10 +818,37 @@ import Lightbox from '../../code/lightbox/main'
 
 			window.addEventListener('debouncedresize', () => {
 				scrollingFilterLists.forEach(list => {
-					this.toggleFade(list);
-				})
+					this.toggleFade(list); 
+				})	
 			})
 		},
+
+	  readParams() {
+		  const queryString = window.location.search;
+		  const urlParams = new URLSearchParams(queryString);
+		  let keys = urlParams.keys()
+		  let countries  = new RegExp( this.data.filters.country.join( '|' ), 'i');
+		  let tags  = new RegExp( this.data.filters.tag.join( '|' ), 'i');
+		  let months  = new RegExp( this.data.filters.month.join( '|' ), 'i');
+
+		  keys.forEach(key => {
+			  let cat = ''
+			  if (countries.test(key)) {
+				  cat = 'country'
+			  } else if (tags.test(key)) {
+				  cat = 'tag'
+			  } else if (months.test(key)) {
+				  cat = 'month'
+			  }
+
+			  let btn = document.querySelector(`.election-ai__filters-category__options button[data-key="${cat}"][data-val="${key}"]`)
+			  this.selectFilter(cat, key, btn)
+		  })
+
+		  // check to see if overflows
+		  this.toggleFade(this.selectedFiltersList)
+		  this.updateResults()
+	  },
 
 		toggleFade(list) {
 			if (list.classList.contains('selected')) {
@@ -833,4 +875,3 @@ import Lightbox from '../../code/lightbox/main'
 
 	ElectionAITracker.loadData()
 }())
-
