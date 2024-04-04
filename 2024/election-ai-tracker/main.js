@@ -124,6 +124,12 @@ import Lightbox from '../../code/lightbox/main'
 					}
 				}
 			})
+
+			// set a default slug if none is specified
+			if (!tidyItem['slug']) {
+				tidyItem['slug'] = this.generateSlug(tidyItem['title'])
+			}
+
 			// parse markdown
 			Object.keys(tidyItem).forEach(key => {
 				if (key === 'content' || key.indexOf('link-') === 0) {
@@ -184,6 +190,13 @@ import Lightbox from '../../code/lightbox/main'
 				isInvalid = true
 			}
 			return isInvalid
+		},
+
+		generateSlug(title) {
+			// ignored words: the, to, it, a, an
+			// also ignored: anything that isn't a letter, number or space
+			let simplerTitle = title.replaceAll(/\bthe\b|\bto\b|\bit\b|\ban\b|\ba\b|[^\w\s]/g, '')
+			return simplerTitle.split(/[\s]+/).slice(0,5).map(w => w.toLowerCase()).join('-')
 		},
 
 		parseMarkdown(text) {
@@ -291,8 +304,10 @@ import Lightbox from '../../code/lightbox/main'
 
 					updatesListHTML += `
 						<li class="election-ai__updated-item">
-							${item.title}
-							<span class="meta">${timeText}</span>
+							<a href="${location.href}#${item.slug}">
+								${item.title}
+								<span class="meta">${timeText}</span>
+							</a>
 						</li>
 					`
 				})
@@ -392,7 +407,7 @@ import Lightbox from '../../code/lightbox/main'
 						const date = `${dateObj.getDate()} ${dateObj.toLocaleDateString('en-US', {month: 'long', year: 'numeric'})}`
 
 						const itemHTML = `
-						<li class="election-ai__item ${this.getItemColorPalette(item)}" data-month="${month}" data-country="${countryList}" data-tag="${tagsList}">
+						<li id="${item['slug']}" class="election-ai__item ${this.getItemColorPalette(item)}" data-month="${month}" data-country="${countryList}" data-tag="${tagsList}">
 							<div class="election-ai__item__col-1">
 								<div class="election-ai__item-meta meta">
 									<span class="election-ai__item-meta__date">${date}</span>
@@ -433,7 +448,7 @@ import Lightbox from '../../code/lightbox/main'
 		},
 
 		expandDiv(e) {
-			let button = e.target 
+			let button = e.target
 			let item = button.parentElement.parentElement
 			if (item.classList.contains('expanded')) {
 				item.classList.remove('expanded')
@@ -688,7 +703,7 @@ import Lightbox from '../../code/lightbox/main'
 			filterSelected ? this.deselectFilter(cat, val) : this.selectFilter(cat, val, btn)
 			// check to see if overflows
 			this.toggleFade(this.selectedFiltersList)
-		
+
 			this.updateResults()
 			this.updateURL()
 		},
@@ -753,7 +768,7 @@ import Lightbox from '../../code/lightbox/main'
 						parameters = parameters + '&' + tag
 					}
 				})
-			}) 
+			})
 			window.history.replaceState(null, null, baseUrl + parameters);
 		},
 
@@ -844,8 +859,8 @@ import Lightbox from '../../code/lightbox/main'
 
 			window.addEventListener('debouncedresize', () => {
 				scrollingFilterLists.forEach(list => {
-					this.toggleFade(list); 
-				})	
+					this.toggleFade(list);
+				})
 			})
 		},
 

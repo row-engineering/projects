@@ -2,6 +2,10 @@
 @import '../../code/lightbox/main';
 
 /* stylelint-disable declaration-no-important */
+html {
+	scroll-behavior: smooth;
+}
+
 .election-ai {
 	--body: var(--bright);
 	--mast-accent: var(--white);
@@ -67,6 +71,11 @@
         top: 5px;
     		left: -18px !important;
       }
+
+			a {
+				color: var(--white);
+				border-bottom: none;
+			}
 		}
 	}
 
@@ -419,6 +428,7 @@
 		margin-bottom: 30px;
 		border: 1px solid var(--bright);
 		border-radius: 10px;
+		scroll-margin-top: 60px;
 
 		&-meta,
 		&-tags li,
