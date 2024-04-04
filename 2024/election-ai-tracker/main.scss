@@ -362,6 +362,56 @@
 		margin: 0 auto;
 	}
 
+	ul:not(.election-ai__updated-list) > li {
+		&.election-ai__item {
+			&.tall {
+				position: relative;
+				max-height: 500px;
+				overflow: hidden;
+				transition: max-height 300ms cubic-bezier(0.19, 1, 0.22, 1);	
+	
+				&.expanded {
+					max-height: var(--height);
+					padding-bottom: 65px;
+
+					.expand-container  {
+						background: none;
+
+						button svg {
+							transform: rotate(180deg);
+						}
+					}
+				}
+
+				.expand-container {
+					display: flex;
+					position: absolute;
+					bottom: 0;
+					width: 100%;
+					justify-content: center;
+					padding: 50px 0 15px;
+					background: linear-gradient(rgba(255, 255, 255, 0), white, white);
+
+					button {
+						font-family: $monospace;
+						border: 1px solid var(--black);
+						padding: 5px 16px 4px;
+						border-radius: 20px;
+						background: var(--white, white);
+		
+						svg {
+							height: 10px;
+							width: 15px;
+							stroke-width: 2px;
+							stroke: var(--black);
+							margin-top: 5px;
+							margin-left: 10px;
+						}
+					}
+				}
+			}	
+		}
+	}
 	&__item {
 		color: var(--black);
 		background: var(--white, white);

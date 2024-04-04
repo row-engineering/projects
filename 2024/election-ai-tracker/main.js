@@ -417,6 +417,32 @@ import Lightbox from '../../code/lightbox/main'
 			monthsHTML += '</div>'
 
 			postContent.insertAdjacentHTML('beforeend', monthsHTML)
+
+			let items = document.querySelectorAll('.election-ai__item')
+			items.forEach(item => {
+				if (item.clientHeight > 500) {
+					item.classList.add('tall')
+					item.insertAdjacentHTML('beforeend', '<div class="expand-container"><button>READ MORE <svg><use xlink:href="#chevron"></use></svg></button></div>')
+				}
+			})
+
+			let buttons = document.querySelectorAll('.election-ai__item .expand-container button')
+			buttons.forEach(button => {
+				button.addEventListener('click', (e) => this.expandDiv(e))
+			})
+		},
+
+		expandDiv(e) {
+			let button = e.target 
+			let item = button.parentElement.parentElement
+			if (item.classList.contains('expanded')) {
+				item.classList.remove('expanded')
+				button.innerHTML = 'Read More<svg><use xlink:href="#chevron"></use></svg>'
+			} else {
+				item.style.setProperty('--height', `${item.scrollHeight + 70}px`)
+				item.classList.add('expanded')
+				button.innerHTML = 'Collapse<svg><use xlink:href="#chevron"></use></svg>'
+			}
 		},
 
 		getItemColorPalette(item) {
