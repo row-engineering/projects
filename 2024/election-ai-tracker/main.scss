@@ -355,17 +355,22 @@ html {
 				border-radius: 50%;
 			}
 		}
+	}
 
-		@media (min-width: $desktop) {
-			display: grid;
-			grid-template-columns: 10rem 1fr;
-			gap: 50px;
-			width: calc(100vw - 40px);
-			max-width: $xlarge;
+	@media (min-width: $desktop) {
+		&__months {
+			position: relative;
+		}
+
+		&__month {
+    	max-width: calc(100vw - 340px);
 			margin: 0 auto;
 
 			&-header {
-				position: relative;
+				position: absolute;
+				top: 0;
+				left: 0;
+				width: 150px;
 
 				&__wrapper {
 					display: flex;
@@ -380,7 +385,7 @@ html {
 
 	/********************************** MONTHLY ITEMS **********************************/
 	&__items {
-		width: calc(100vw - 40px);
+		width: calc(100% - 40px);
 		max-width: 1000px;
 		margin: 0 auto;
 	}
@@ -708,6 +713,12 @@ html {
 			&-desc {
 				margin-top: 0;
 			}
+		}
+	}
+
+	@media (min-width: $desktop) {
+		&__items {
+			width: 100%;
 		}
 	}
 }
