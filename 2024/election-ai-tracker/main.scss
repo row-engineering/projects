@@ -222,7 +222,9 @@ html {
 			}
 
 			&.category-open {
-				text-decoration: underline;
+				span {
+					text-decoration: underline;
+				}
 
 				h5 svg {
 					transform: rotate(180deg);

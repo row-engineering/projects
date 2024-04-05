@@ -348,7 +348,10 @@ import Lightbox from '../../code/lightbox/main'
 
 				filtersHTML += `
 				<li class="election-ai__filters-category">
-					<h5 class="election-ai__filters-category__title">${categoryName} <svg><use xlink:href='#chevron'></use></svg></h5>
+					<h5 class="election-ai__filters-category__title">
+						<span>${categoryName}</span>
+						<svg><use xlink:href='#chevron'></use></svg>
+					</h5>
 					<div class="election-ai__filters-category__options">
 						<ul class="filters-list">
 							${optionsHTML}
