@@ -278,15 +278,15 @@ import Lightbox from '../../code/lightbox/main'
 		insertContent() {
 			const postContent = document.querySelector('.post-content')
 
-			this.insertRecentUpdates(postContent)
+			this.insertRecentlyUpdated(postContent)
 			this.insertFilters(postContent)
 			this.insertItems(postContent)
 		},
 
-		insertRecentUpdates(postContent) {
+		insertRecentlyUpdated(postContent) {
 			const currentDate = new Date()
 
-			let recentUpdatesHTML = ''
+			let recentlyUpdatedHTML = ''
 			if (this.data.updates.length) {
 				this.data.updates.splice(3)	// 3 items max
 
@@ -306,7 +306,7 @@ import Lightbox from '../../code/lightbox/main'
 
 					updatesListHTML += `
 						<li class="election-ai__updated-item">
-							<a href="${location.href}#${item.slug}">
+							<a href="${location.origin}${location.pathname}#${item.slug}">
 								${item.title}
 							</a>
 							<span class="meta">${timeText}</span>
@@ -314,7 +314,7 @@ import Lightbox from '../../code/lightbox/main'
 					`
 				})
 
-				recentUpdatesHTML = `
+				recentlyUpdatedHTML = `
 					<div class="election-ai__updated">
 						<h5 class="election-ai__updated-header meta">Recently Updated</h5>
 						<ul class="election-ai__updated-list">
@@ -324,7 +324,7 @@ import Lightbox from '../../code/lightbox/main'
 				`
 			}
 
-			postContent.insertAdjacentHTML('beforeend', recentUpdatesHTML)
+			postContent.insertAdjacentHTML('beforeend', recentlyUpdatedHTML)
 		},
 
 		insertFilters(postContent) {
@@ -756,7 +756,7 @@ import Lightbox from '../../code/lightbox/main'
 		},
 
 		updateURL() {
-			let baseUrl = location.href.split('?')[0];
+			let baseUrl = location.origin + location.pathname
 			let parameters = ''
 			Object.keys(this.selectedFilters).forEach((key) => {
 				this.selectedFilters[key].forEach((tag) => {
