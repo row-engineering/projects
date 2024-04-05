@@ -47,7 +47,12 @@ import Lightbox from '../../code/lightbox/main'
 			this.insertContent()
 			this.saveSelectors()
 			this.addEventListeners()
-			this.readParams()
+
+			if (location.search) {
+				this.readParams()
+			} else if (location.hash) {
+				this.scrollToItem()
+			}
 
 			Lightbox.init()
 
@@ -875,6 +880,15 @@ import Lightbox from '../../code/lightbox/main'
 			})
 		},
 
+    scrollToItem() {
+      const hash = location.hash.replace('#', '')
+      const item = document.getElementById(hash)
+      if (item) {
+        const top = item.getBoundingClientRect().top
+        scrollTo(0, scrollY + top)
+      }
+    },
+
 	  readParams() {
 		  const queryString = window.location.search;
 		  const urlParams = new URLSearchParams(queryString);
@@ -882,18 +896,19 @@ import Lightbox from '../../code/lightbox/main'
 		  let countries  = new RegExp( this.data.filters.country.join( '|' ), 'i');
 		  let tags  = new RegExp( this.data.filters.tag.join( '|' ), 'i');
 		  let months  = new RegExp( this.data.filters.month.join( '|' ), 'i');
-		  [...keys].forEach((key) => {
-			let cat = ''
-			if (countries.test(key)) {
-				cat = 'country'
-			} else if (tags.test(key)) {
-				cat = 'tag'
-			} else if (months.test(key)) {
-				cat = 'month'
-			}
+		  
+			[...keys].forEach((key) => {
+				let cat = ''
+				if (countries.test(key)) {
+					cat = 'country'
+				} else if (tags.test(key)) {
+					cat = 'tag'
+				} else if (months.test(key)) {
+					cat = 'month'
+				}
 
-			let btn = document.querySelector(`.election-ai__filters-category__options button[data-key="${cat}"][data-val="${key}"]`)
-			this.selectFilter(cat, key, btn)
+				let btn = document.querySelector(`.election-ai__filters-category__options button[data-key="${cat}"][data-val="${key}"]`)
+				this.selectFilter(cat, key, btn)
 		  })	
 		
 		  // check to see if overflows
