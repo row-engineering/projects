@@ -288,6 +288,8 @@ import Lightbox from '../../code/lightbox/main'
 
 			let recentUpdatesHTML = ''
 			if (this.data.updates.length) {
+				this.data.updates.splice(3)	// 3 items max
+
 				let updatesListHTML = ''
 				this.data.updates.forEach(item => {
 					let daysAgo = (currentDate.getTime() - item['updated-date'].getTime()) / (1000 * 60 * 60 * 24)
