@@ -7,19 +7,19 @@ import Lightbox from '../../code/lightbox/main'
 			items: {},
 			updates: [],
 			filters: {
+				month: [],
 				country: [],
-				tag: [],
-				month: []
+				tag: []
 			}
 		},
 
 		selectedFilters: {
+			month: [],
 			country: [],
-			tag: [],
-			month: []
+			tag: []
 		},
 
-		monthNames: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'],
+		monthNames: ['Janurary', 'Feburary', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
 
     loadData() {
 			// const dataPath = '/wp-content/projects/data/election-ai/index.json'
@@ -390,7 +390,7 @@ import Lightbox from '../../code/lightbox/main'
 								<h2 class="election-ai__month-name">${monthAbbr}.</h2>
 								<div class="election-ai__month-viz">
 									${this.data.items[monthIdx].map(item => {
-										return `<span class="election-ai__month-viz__dot ${this.getItemColorPalette(item)}"></span>`
+										return '<span class="election-ai__month-viz__dot"></span>'
 									}).join('')}
 								</div>
 							</div>
@@ -407,14 +407,14 @@ import Lightbox from '../../code/lightbox/main'
 						const date = `${dateObj.getDate()} ${dateObj.toLocaleDateString('en-US', {month: 'long', year: 'numeric'})}`
 
 						const itemHTML = `
-						<li id="${item['slug']}" class="election-ai__item ${this.getItemColorPalette(item)}" data-month="${month}" data-country="${countryList}" data-tag="${tagsList}">
+						<li id="${item['slug']}" class="election-ai__item" data-month="${month}" data-country="${countryList}" data-tag="${tagsList}">
 							<div class="election-ai__item__col-1">
 								<div class="election-ai__item-meta meta">
 									<span class="election-ai__item-meta__date">${date}</span>
-									${item['country'] ? `<span class="election-ai__item-meta__country">${item['country'].join(', ')}</span>` : ''}
+									${item['country'] ? `<span class="election-ai__item-meta__country">${item['country'][0]}</span>` : ''}
 								</div>
 								<h3 class="election-ai__item-head">${item['title']}</h3>
-								<ul class="election-ai__item-tags">${this.getTagsHTML(item)}</ul>
+								<div class="election-ai__item-tags">${this.getTagsHTML(item)}</div>
 								<div class="election-ai__item-gallery">${this.getGalleryHTML(item)}</div>
 							</div>
 							<div class="election-ai__item__col-2">
@@ -456,13 +456,8 @@ import Lightbox from '../../code/lightbox/main'
 			} else {
 				item.style.setProperty('--height', `${item.scrollHeight + 70}px`)
 				item.classList.add('expanded')
-				button.innerHTML = 'Collapse<svg><use xlink:href="#chevron"></use></svg>'
+				button.innerHTML = 'Read Less<svg><use xlink:href="#chevron"></use></svg>'
 			}
-		},
-
-		getItemColorPalette(item) {
-			const paletteIdx = this.data.filters.tag.indexOf(item.platform[0]) + 1
-			return `palette-${paletteIdx}0`
 		},
 
 		getTags(item) {
@@ -478,7 +473,7 @@ import Lightbox from '../../code/lightbox/main'
 
 			let tagsHTML = ''
 			if (tags.length) {
-				tagsHTML = `<li>${tags.join('</li><li>')}</li>`
+				tagsHTML = `<span>${tags.join('</span><span>')}</span>`
 			}
 
 			return tagsHTML
@@ -871,21 +866,20 @@ import Lightbox from '../../code/lightbox/main'
 		  let countries  = new RegExp( this.data.filters.country.join( '|' ), 'i');
 		  let tags  = new RegExp( this.data.filters.tag.join( '|' ), 'i');
 		  let months  = new RegExp( this.data.filters.month.join( '|' ), 'i');
+		  [...keys].forEach((key) => {
+			let cat = ''
+			if (countries.test(key)) {
+				cat = 'country'
+			} else if (tags.test(key)) {
+				cat = 'tag'
+			} else if (months.test(key)) {
+				cat = 'month'
+			}
 
-		  keys.forEach(key => {
-			  let cat = ''
-			  if (countries.test(key)) {
-				  cat = 'country'
-			  } else if (tags.test(key)) {
-				  cat = 'tag'
-			  } else if (months.test(key)) {
-				  cat = 'month'
-			  }
-
-			  let btn = document.querySelector(`.election-ai__filters-category__options button[data-key="${cat}"][data-val="${key}"]`)
-			  this.selectFilter(cat, key, btn)
-		  })
-
+			let btn = document.querySelector(`.election-ai__filters-category__options button[data-key="${cat}"][data-val="${key}"]`)
+			this.selectFilter(cat, key, btn)
+		  })	
+		
 		  // check to see if overflows
 		  this.toggleFade(this.selectedFiltersList)
 		  this.updateResults()

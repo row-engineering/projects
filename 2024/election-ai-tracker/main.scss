@@ -27,8 +27,6 @@ html {
 	}
 
 	ul:not(.election-ai__updated-list) {
-		padding-left: 0;
-
 		> li {
 			position: static;
 
@@ -36,6 +34,10 @@ html {
 				content: none;
 			}
 		}
+	}
+
+	&.simple-lightbox .lightbox__button--close {
+		border: none;
 	}
 
 	/*******************
@@ -50,6 +52,7 @@ html {
 
 		.meta {
 			color: $bright-20;
+			white-space: nowrap;
 		}
 
 		li {
@@ -91,7 +94,7 @@ html {
 		svg {
 			width: 14px;
 			height: 6px;
-			stroke: var(--ash, $pumice);
+			stroke: var(--white, white);
 		}
 
 		h4,
@@ -126,9 +129,10 @@ html {
 			flex-wrap: nowrap;
 			gap: 10px;
 			max-width: 1000px;
-
+			
 			&.selected {
 				max-width: none;
+				padding-left: 0;
 			}
 		}
 
@@ -143,7 +147,7 @@ html {
 			background: var(--body);
 
 			.election-ai__filters-wrapper {
-				box-shadow: 0 0 0 0 var(--body), 0 5px 3px rgb(0,0,0,.25);
+				border-bottom: 3px solid var(--white);
 			}
 		}
 
@@ -321,7 +325,6 @@ html {
 				padding: 15px 0 10px;
 				margin-bottom: 30px;
 				gap: 20px;
-				border-bottom: 3px solid var(--black, black);
 			}
 		}
 
@@ -335,7 +338,7 @@ html {
 
 			&__dot {
 				display: block;
-				background: var(--bright);
+				background: $bright-20;
 				width: 15px;
 				height: 15px;
 				border-radius: 50%;
@@ -396,6 +399,7 @@ html {
 					display: flex;
 					position: absolute;
 					bottom: 0;
+					left: 0;
 					width: 100%;
 					justify-content: center;
 					padding: 50px 0 15px;
@@ -403,6 +407,7 @@ html {
 
 					button {
 						font-family: $monospace;
+						text-transform: uppercase;
 						border: 1px solid var(--black);
 						padding: 5px 16px 4px;
 						border-radius: 20px;
@@ -454,14 +459,20 @@ html {
 			display: flex;
 			flex-wrap: wrap;
 			gap: 5px;
+			margin-top: 20px;
 
-			li {
-				background-color: var(--bright);
-				color: var(--white, white);
+			span {
+				color: var(--ash, $pumice);
 				font-family: $monospace;
-				text-transform: uppercase;
-				padding: 10px;
-				border-radius: 10px;
+				font-size: 1.1rem;
+
+				&:not(:first-child) {
+					&::before {
+						content: "•";
+						display: inline-block;
+						margin-right: 7px;	
+					}
+				}
 			}
 		}
 
@@ -650,7 +661,6 @@ html {
 			position: relative;
 			width: 100%;
 			padding-top: 50px;
-			border-top: 3px solid var(--black);
 
 			.election-ai__month:first-child & {
 				padding-top: 0;
