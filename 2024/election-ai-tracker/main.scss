@@ -32,7 +32,7 @@ html {
 		padding-left: 0;
 
 		> li {
-			position: static;
+			// position: static;
 
 			&::before {
 				content: none;
@@ -356,7 +356,7 @@ html {
 			}
 		}
 
-		@media (min-width: $tablet) {
+		@media (min-width: $desktop) {
 			display: grid;
 			grid-template-columns: 10rem 1fr;
 			gap: 50px;
@@ -383,59 +383,6 @@ html {
 		width: calc(100vw - 40px);
 		max-width: 1000px;
 		margin: 0 auto;
-	}
-
-	ul:not(.election-ai__updated-list) > li {
-		&.election-ai__item {
-			&.tall {
-				position: relative;
-				max-height: 500px;
-				overflow: hidden;
-				transition: max-height 300ms cubic-bezier(0.19, 1, 0.22, 1);
-
-				&.expanded {
-					max-height: var(--height);
-					padding-bottom: 65px;
-
-					.expand-container  {
-						background: none;
-
-						button svg {
-							transform: rotate(180deg);
-						}
-					}
-				}
-
-				.expand-container {
-					display: flex;
-					position: absolute;
-					bottom: 0;
-					left: 0;
-					width: 100%;
-					justify-content: center;
-					padding: 50px 0 15px;
-					background: linear-gradient(rgba(255, 255, 255, 0), white, white);
-
-					button {
-						font-family: $monospace;
-						text-transform: uppercase;
-						border: 1px solid var(--black);
-						padding: 5px 16px 4px;
-						border-radius: 20px;
-						background: var(--white, white);
-
-						svg {
-							height: 10px;
-							width: 15px;
-							stroke-width: 2px;
-							stroke: var(--black);
-							margin-top: 5px;
-							margin-left: 10px;
-						}
-					}
-				}
-			}
-		}
 	}
 
 	&__item {
@@ -660,6 +607,54 @@ html {
 				}
 			}
 		}
+
+		&.tall {
+			max-height: 500px;
+			overflow: hidden;
+			transition: max-height 300ms cubic-bezier(0.19, 1, 0.22, 1);
+
+			&.expanded {
+				max-height: var(--height);
+				padding-bottom: 65px;
+
+				.expand-container  {
+					background: none;
+
+					button svg {
+						transform: rotate(180deg);
+					}
+				}
+			}
+
+			.expand-container {
+				display: flex;
+				position: absolute;
+				bottom: 0;
+				left: 0;
+				width: 100%;
+				justify-content: center;
+				padding: 50px 0 15px;
+				background: linear-gradient(rgba(255, 255, 255, 0), white, white);
+
+				button {
+					font-family: $monospace;
+					text-transform: uppercase;
+					border: 1px solid var(--black);
+					padding: 5px 16px 4px;
+					border-radius: 20px;
+					background: var(--white, white);
+
+					svg {
+						height: 10px;
+						width: 15px;
+						stroke-width: 2px;
+						stroke: var(--black);
+						margin-top: 5px;
+						margin-left: 10px;
+					}
+				}
+			}
+		}
 	}
 
 	&__nodata {
@@ -669,10 +664,8 @@ html {
 		p {
 			font-family: $moderat;
 			font-size: 1.6rem;
-
 		}
 	}
-
 
 	@media (min-width: $fullwell) {
 		&__item-gallery__media.image:first-child {
@@ -683,7 +676,6 @@ html {
 	@media (min-width: $tablet) {
 		&__items {
 			position: relative;
-			width: 100%;
 			padding-top: 50px;
 
 			.election-ai__month:first-child & {
@@ -697,16 +689,14 @@ html {
 			grid-template-columns: 1fr 1fr;
 			column-gap: 35px;
 
-
 			&-gallery__media:first-child {
-					&.election-ai__item-gallery__media--video:not(.lightbox-img) {
-
-						iframe {
-							max-width: calc(177.778vh);
-							height: calc(56.25vw);
-							max-height: 260px;
-						}
+				&.election-ai__item-gallery__media--video:not(.lightbox-img) {
+					iframe {
+						max-width: calc(177.778vh);
+						height: calc(56.25vw);
+						max-height: 260px;
 					}
+				}
 			}
 
 			&-meta,
