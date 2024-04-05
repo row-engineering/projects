@@ -78,6 +78,10 @@ html {
 			a {
 				color: var(--white);
 				border-bottom: none;
+
+				&:hover {
+					border-bottom: 1px solid var(--white, white);
+				}
 			}
 		}
 	}
@@ -425,6 +429,7 @@ html {
 			}	
 		}
 	}
+
 	&__item {
 		color: var(--black);
 		background: var(--white, white);
@@ -648,6 +653,18 @@ html {
 			}
 		}
 	}
+
+	&__nodata {
+		margin: 150px auto;
+		text-align: center;
+
+		p {
+			font-family: $moderat;
+			font-size: 1.6rem;
+
+		}
+	}
+
 
 	@media (min-width: $fullwell) {
 		&__item-gallery__media.image:first-child {

@@ -306,8 +306,8 @@ import Lightbox from '../../code/lightbox/main'
 						<li class="election-ai__updated-item">
 							<a href="${location.href}#${item.slug}">
 								${item.title}
-								<span class="meta">${timeText}</span>
 							</a>
+							<span class="meta">${timeText}</span>
 						</li>
 					`
 				})
@@ -429,7 +429,7 @@ import Lightbox from '../../code/lightbox/main'
 					monthsHTML += monthHTML
 				}
 			}
-			monthsHTML += '</div>'
+			monthsHTML += '</div><div class="election-ai__nodata hidden"><h3>No results found</h3><p>Try another set of filters to see more posts</p></div>'
 
 			postContent.insertAdjacentHTML('beforeend', monthsHTML)
 
@@ -661,6 +661,7 @@ import Lightbox from '../../code/lightbox/main'
 			this.filterBtns = document.querySelectorAll('.election-ai__filters-category__options .filters-list button')
 			this.selectedFiltersRow = document.querySelector('.election-ai__filters-selected')
 			this.selectedFiltersList = this.selectedFiltersRow.querySelector('ul')
+			this.emptyResultsDiv = document.querySelector('.election-ai__nodata')
 		},
 
 		/*************
@@ -773,6 +774,7 @@ import Lightbox from '../../code/lightbox/main'
 		},
 
 		displayHideItems() {
+			let itemCount = 0
 			// loop through each item
 			this.itemEls.forEach(item => {
 				let filterMatch = true
@@ -805,7 +807,16 @@ import Lightbox from '../../code/lightbox/main'
 					}
 				})
 				filterMatch ? item.classList.remove('hidden') : item.classList.add('hidden')
+				if (filterMatch) {
+					itemCount += 1
+				}
 			})
+
+			if (itemCount === 0) {
+				this.emptyResultsDiv.classList.remove('hidden')
+			} else {
+				this.emptyResultsDiv.classList.add('hidden')
+			}
 		},
 
 		displayHideGroups() {

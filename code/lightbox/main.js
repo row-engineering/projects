@@ -39,7 +39,7 @@ const Lightbox = {
 	},
 
 	addExpandListeners() {
-		const media = document.querySelectorAll(`${this.containerClass} .image:not(.post-header__image) .image__container, ${this.containerClass} video, ${this.containerClass} iframe[data-src*="vimeo"], ${this.containerClass} iframe[src*="vimeo"]`)
+		const media = document.querySelectorAll(`${this.containerClass} .image:not(.post-header__image):not(.recirc-story__image) .image__container, ${this.containerClass} video, ${this.containerClass} iframe[data-src*="vimeo"], ${this.containerClass} iframe[src*="vimeo"]`)
 		if (media) {
 			media.forEach(item => {
 				if (item.nodeName === 'IFRAME') {
