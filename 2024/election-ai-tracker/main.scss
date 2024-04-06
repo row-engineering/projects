@@ -10,6 +10,7 @@ html {
 	/******************
 	* STYLE OVERRIDES *
 	*******************/
+	&.article--full .post-header__text, 
 	.masthead {
 		position: relative;
 	}
@@ -26,6 +27,22 @@ html {
 		--mast-color: var(--white);
 		background-color: var(--bright);
 		color: var(--white);
+
+		> * {
+			max-width: 600px;
+			width: calc(100vw - 40px);
+			margin: 0 auto;
+		}
+
+		p {
+			font-family: $moderat;
+			font-size: 2rem;
+		}
+	}
+
+	.post-content {
+		margin-top: 0;
+		border-top: 1px solid var(--white, white);
 	}
 
 	ul:not(.election-ai__updated-list) {
@@ -53,17 +70,22 @@ html {
 		padding: 15px 25px;
 		border: 1px solid $bright-20;
 		border-radius: 5px;
+		margin-top: 40px!important;
 
 		.meta {
 			color: $bright-20;
 			white-space: nowrap;
 		}
 
+		ul {
+			padding-left: 20px;
+
 		li {
 			position: relative;
 			font-family: $moderat;
 			font-size: 1.8rem;
 			line-height: 1.2;
+				padding-bottom: 10px;
 
 			&:last-child {
 				margin-bottom: 0;
@@ -71,6 +93,7 @@ html {
 
 			&::before {
 				content: '' !important;
+					position: absolute;
         width: 6px;
         height: 6px;
         display: block;
@@ -89,6 +112,7 @@ html {
 			}
 		}
 	}
+	}
 
 	/**********
 	* FILTERS *
@@ -104,7 +128,7 @@ html {
 		svg {
 			width: 14px;
 			height: 6px;
-			stroke: var(--white, white);
+			stroke: $bright-20;
 		}
 
 		h4,
@@ -154,11 +178,11 @@ html {
 		}
 
 		&-select {
-			background: var(--body);
+			background: var(--bright);
 			height: var(--sticky-filter-height);
 
 			.election-ai__filters-wrapper {
-				border-bottom: 3px solid var(--white);
+				border-top: 1px solid var(--white);
 			}
 		}
 
@@ -409,10 +433,13 @@ html {
 		}
 
 		&-meta {
+			color: var(--bright);
+			
 			&__country::before {
 				content: '•';
 				display: inline-block;
 				margin-right: 7px;
+				color: $bright-20;
 			}
 		}
 
@@ -434,7 +461,7 @@ html {
 
 				&:not(:first-child) {
 					&::before {
-						content: "•";
+						content: "|";
 						display: inline-block;
 						margin-right: 7px;
 					}
@@ -604,6 +631,7 @@ html {
 			ul li {
 				font-family: $moderat;
 				font-size: 1.8rem;
+				padding-left: 0;
 
 				a.straight-url {
 					word-break: break-all;

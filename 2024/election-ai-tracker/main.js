@@ -282,10 +282,17 @@ import Lightbox from '../../code/lightbox/main'
 		 ***********/
 		insertContent() {
 			const postContent = document.querySelector('.post-content')
-
-			this.insertRecentlyUpdated(postContent)
+			const postHeader = document.querySelector('.post-header')
+			this.movePostContent(postContent, postHeader)
+			this.insertRecentlyUpdated(postHeader)
 			this.insertFilters(postContent)
 			this.insertItems(postContent)
+		},
+
+		movePostContent(postContent, postHeader) {
+			while (postContent.childNodes.length > 0) {
+				postHeader.appendChild(postContent.childNodes[0]);
+			  }
 		},
 
 		insertRecentlyUpdated(postContent) {
