@@ -1,0 +1,23 @@
+
+.article--full .post.has-gradient .post-header::after {
+	background: none;
+}
+
+.election-ai .post-header > canvas {
+	width: 100%;
+	max-width: 100%;
+	margin: 0;
+}
+
+.article--full .post.center .post-header__text {
+	top: 50px;
+	/* max-width: calc(100vw - 300px); */
+	width: 100%;
+    text-align: center;
+    max-width: 100%;
+    margin: 0;
+}
+
+h1.post-header__text__title {
+	font-size: 2.3em;
+}
