@@ -114,8 +114,6 @@ const AIHeader = {
 		this.addCanvas()
 		this.renderCanvas()
 		this.addEvents()
-
-		// this.updateCard()
 	},
 
 	updateProperties() {
@@ -133,7 +131,8 @@ const AIHeader = {
 			'gridNumCols': 26,
 			'gridNumRows': 12,
 			'gridOffsetX':  0,
-			'gridOffsetY':  -5,
+			'gridOffsetY': -5,
+			'resolution':   4,
 		}
 
 		this.config.numCirclesX = Math.floor(this.width / this.config.blockWidth) + this.config.diff
@@ -152,6 +151,12 @@ const AIHeader = {
 		
 		// let topLeftY = parseInt((this.config.numCirclesY/2), 10) - (this.config.gridNumRows/2) + this.config.gridOffsetY
 		this.config.topLeftY = parseInt((this.config.numCirclesY/2), 10) - (this.config.gridNumRows/2) + this.config.gridOffsetY
+
+		let affectedByResolution = [ 'dotmin', 'dotmax', 'dotsizebase', 'blockWidth', 'diff']
+		for (var i=0; i<affectedByResolution.length; i++) {
+			this.config[affectedByResolution[i]] = this.config[affectedByResolution[i]] * this.config.resolution
+		}
+		//this.canvas.height
 	},
 
 	addEvents(){
@@ -193,15 +198,17 @@ const AIHeader = {
 	},
 
 	addCanvas() {
-		this.header.innerHTML += '<canvas class="canvas-dots" style="background-color: ' + this.colors['blue'] + '"></canvas>'
+		this.header.innerHTML += '<canvas class="canvas-dots" style="width: 100%; background-color: ' + this.colors['blue'] + '"></canvas>'
 	},
 
 	renderCanvas(){
 		console.log('renderCanvas')
 		this.canvas = document.querySelector(".canvas-dots")
 		this.ctx = this.canvas.getContext('2d')
-		this.ctx.canvas.width  = this.width
-		this.ctx.canvas.height = this.height
+		this.ctx.canvas.width  = (this.width * this.config.resolution)
+		this.ctx.canvas.height = (this.height * this.config.resolution)
+		// this.ctx.canvas.width  = this.width
+		// this.ctx.canvas.height = this.height
 		this.ctx.fillStyle = this.colors['blue']
 		this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height)
 		this.drawCanvas(false)
@@ -209,12 +216,14 @@ const AIHeader = {
 
 	drawCanvas(cursor, event) {
 
+		const c = this.config
+
 		if (cursor){
 			posX = this.getPositionX(event);
 			posY = this.getPositionY(event);
 		} else {
-			posX = -200;
-			posY = -200;
+			posX = 0 // -200 * c.resolution;
+			posY = 0 // -200 * c.resolution;
 		}
 
 		locX = this.canvas.getBoundingClientRect().left;
@@ -223,23 +232,21 @@ const AIHeader = {
 		globalX = posX - locX;
 		globalY = posY - locY;
 
-		const c = this.config
-		// const ctx = this.ctx
-		this.ctx.canvas.width  = this.width;
-		this.ctx.canvas.height = this.height;
-
 		const card = this.cards[ this.currentCard ]
+
+		this.ctx.fillStyle = this.colors['blue']
+		this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height)
 
 		for (let iy = 1; iy <= (c.numCirclesY-3); iy++){
 			for (let ix = 1; ix <= (c.numCirclesX-3); ix++){
 
 				this.ctx.fillStyle   = this.colors['grey']
-				this.ctx.strokeStyle = this.colors['white']
 				this.ctx.beginPath();
 
 				let isDrawn = false
-				let scaler  = Math.hypot(globalX/c.blockWidth - ix, globalY/c.blockWidth - iy);
-				let dotsize = c.dotsizebase - scaler * 1.05;
+
+				let scaler  = Math.hypot(globalX/ (c.blockWidth/c.resolution) - ix, globalY/ (c.blockWidth/c.resolution) - iy);
+				let dotsize = c.dotsizebase - scaler * 10.1;
 
 				if (dotsize < c.dotmin){
 					dotsize = c.dotmin;
@@ -258,8 +265,8 @@ const AIHeader = {
 
 						let color = this.colors['grey']
 						if (card[p] && card[p] > 0) {
-							this.ctx.fillStyle = this.colors['green'];
-							// color = this.colors['green']
+
+							this.ctx.fillStyle = this.colors['green']
 							if (dotsize > c.dotmax - 2){
 								dotsize = c.dotmax - 2;
 							}
@@ -276,32 +283,8 @@ const AIHeader = {
 					this.ctx.arc(c.blockWidth * ix - (c.blockWidth/2), c.blockWidth * iy - (c.blockWidth/2), dotsize, 0, 2 * Math.PI);
 				}
 
-				this.ctx.strokeStyle = "#f05c2c"
-				this.ctx.lineWidth = 1
 				this.ctx.fill()
 			}
-		}
-	},
-
-	updateCard(){
-
-		console.log('updateCard')
-		// const ctx = this.ctx
-		// ctx.canvas.width  = this.width;
-		// ctx.canvas.height = this.height;
-		// const c = this.config
-		// ctx.strokeStyle = "#f05c2c"
-		// ctx.lineWidth = 1
-
-		for (let i=0; i<this.queue.length; i++) {
-			const x = this.queue[i]
-			// console.log('x', x)
-			this.ctx.fillStyle = x[0];
-			this.ctx.arc(x[1], x[2], x[3], 0, 2 * Math.PI);
-
-			this.ctx.strokeStyle = "#f05c2c"
-			this.ctx.lineWidth = 1
-			this.ctx.fill()
 		}
 	},
 
