@@ -48,9 +48,7 @@ import Lightbox from '../../code/lightbox/main'
 			this.saveSelectors()
 			this.addEventListeners()
 
-			if (location.search) {
-				this.readParams()
-			} else if (location.hash) {
+			if (location.hash) {
 				this.scrollToItem()
 			}
 
@@ -385,7 +383,7 @@ import Lightbox from '../../code/lightbox/main'
 				<div class="election-ai__filters-row election-ai__filters-selected empty">
 					<div class="election-ai__filters-wrapper">
 						<ul class="filters-list selected"></ul>
-						<button class="filters-clear">Clear</button>
+						<button class="filters-clear"><span>Clear</span></button>
 					</div>
 				</div>
 			</div>
@@ -718,7 +716,6 @@ import Lightbox from '../../code/lightbox/main'
 			this.toggleFade(this.selectedFiltersList)
 
 			this.updateResults()
-			this.updateURL()
 		},
 
 		selectFilter(cat, val, btn) {
@@ -729,7 +726,7 @@ import Lightbox from '../../code/lightbox/main'
 			// add to selected filters list on the front end
 			const selectedFilterHTML = `<li>
 				<button data-key="${cat}" data-val="${val}">
-					${btn.innerText} <svg class="x"><use xlink:href='#X'></use></svg>
+					<span>${btn.innerText}</span><svg class="x"><use xlink:href='#X'></use></svg>
 				</button>
 			</li>`
 			this.selectedFiltersList.insertAdjacentHTML('beforeend', selectedFilterHTML)
@@ -768,21 +765,6 @@ import Lightbox from '../../code/lightbox/main'
 			this.updateResults()
 			let baseUrl = location.href.split('?')[0];
 			window.history.replaceState(null, null, baseUrl);
-		},
-
-		updateURL() {
-			let baseUrl = location.origin + location.pathname
-			let parameters = ''
-			Object.keys(this.selectedFilters).forEach((key) => {
-				this.selectedFilters[key].forEach((tag) => {
-					if (parameters === '') {
-						parameters = '?' + tag
-					} else {
-						parameters = parameters + '&' + tag
-					}
-				})
-			})
-			window.history.replaceState(null, null, baseUrl + parameters);
 		},
 
 		updateResults() {
@@ -897,7 +879,6 @@ import Lightbox from '../../code/lightbox/main'
     },
 
 	  readParams() {
-		  const queryString = window.location.search;
 		  const urlParams = new URLSearchParams(queryString);
 		  let keys = urlParams.keys()
 		  let countries  = new RegExp( this.data.filters.country.join( '|' ), 'i');

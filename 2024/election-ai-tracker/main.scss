@@ -7,6 +7,7 @@ html {
 }
 
 .election-ai {
+	background-color: #f4f4f4;
 	/******************
 	* STYLE OVERRIDES *
 	*******************/
@@ -86,8 +87,43 @@ html {
 		}
 	}
 
+	&.dark-mode:not(.shadow-ban) {
+		background-color: $basalt;
+		--bright: #9FC5FF;
+
+		.election-ai__month-header {
+			background: $basalt;
+		}
+
+		.election-ai__item {
+			filter: drop-shadow(4px 4px rgba(0, 67, 239, 0.2));
+
+			.expand-container {
+				background: linear-gradient(rgba(255, 255, 255, 0), #454545);
+			}
+		}
+	}
+
+	&.dark-mode:not(.shadow-ban) {
+		background-color: $basalt;
+		--bright: #9FC5FF;
+
+		.election-ai__month-header {
+			background: $basalt;
+		}
+
+		.election-ai__item {
+			filter: drop-shadow(4px 4px rgba(0, 67, 239, 0.2));
+
+			.expand-container {
+				background: linear-gradient(rgba(255, 255, 255, 0), #454545);
+			}
+		}
+	}
+
 	.post-content {
 		margin-top: 0;
+		border-top: 1px solid white;
 	}
 
 	ul:not(.election-ai__updated-list) {
@@ -161,7 +197,7 @@ html {
 	/**********
 	* FILTERS *
 	***********/
-	--sticky-filter-height: 50px;
+	--sticky-filter-height: 48px;
 
 	&__filters {
 		color: white;
@@ -172,8 +208,9 @@ html {
 
 		svg {
 			width: 14px;
-			height: 6px;
+			height: 8px;
 			stroke: $bright-20;
+			stroke-width: 3px;
 		}
 
 		h4,
@@ -187,6 +224,10 @@ html {
 			white-space: nowrap;
 		}
 
+		h5 {
+			font-size: 1.6rem;
+		}
+
 		li {
 			svg {
 				margin-bottom: 2px;
@@ -196,9 +237,9 @@ html {
 
 		button {
 			font-size: 1.4rem;
-			padding: 5px 10px;
+			padding: 3px 15px;
 			border: 1px solid;
-			border-radius: 10px;
+			border-radius: 7px;
 			cursor: pointer;
 			transition: all 300ms ease-out;
 		}
@@ -223,11 +264,12 @@ html {
 		}
 
 		&-select {
-			background: var(--bright);
+			background: $bright-10;
 			height: var(--sticky-filter-height);
 
 			.election-ai__filters-wrapper {
-				border-top: 1px solid var(--white);
+				border-top: none;
+				color: white;
 			}
 		}
 
@@ -241,6 +283,12 @@ html {
 			position: static !important;
 			padding: 15px;
 
+			&:hover {
+				h5 span {
+					text-decoration: underline;
+					color: white;
+				}
+			}
 			&__title {
 				text-transform: uppercase;
 				cursor: pointer;
@@ -272,19 +320,26 @@ html {
 
 				.filters-list {
 					position: relative;
-					margin: 15px auto;
+					margin: 8px auto 22px;
 					padding: 0 15px;
 					overflow-x: scroll;
 
 					button {
-						color: var(--white, white);
-						background-color: var(--bright);
-						border-color: var(--white, white);
+						font-size: 1.4rem;
+						color: white;
+						background-color: $bright-10;
+						border-color: $bright-20;
 
-						&:hover,
 						&.filter-selected {
-							color: var(--bright);
-							background-color: var(--white, white);
+							color: $bright-10;
+							background-color: white;
+							border-color: white;
+						}
+
+						&:hover {
+							background-color: rgba(255,255,255, 0.3);
+							color: white;
+							border-color: white;
 						}
 					}
 				}
@@ -294,6 +349,7 @@ html {
 				span {
 					color: $bright-20;
 					text-decoration: underline;
+					color: $bright-20;
 				}
 
 				h5 svg {
@@ -301,6 +357,7 @@ html {
 				}
 
 				.election-ai__filters-category__options {
+					background-color: $bright-10;
 					transform: scaleY(1);
 					pointer-events: all;
 				}
@@ -309,7 +366,7 @@ html {
 
 		/************************************* SELECTED FILTERS ROW *************************************/
 		&-selected {
-			padding: 15px;
+			padding: 5px;
 
 			&.empty .filters-clear {
 				display: none;
@@ -317,8 +374,8 @@ html {
 
 			&:not(.empty) {
 				width: 100vw;
-				border-top: 1px solid $pumice;
-				background:  var(--body);
+				border-top: rgba(255,255,255,0.4) 1px solid;
+				background: $bright-10;
 				box-shadow: 0 0 0 0 var(--body), 0 8px 8px rgba(0, 0, 0, 0.25);
 
 				.election-ai__filters-wrapper:not(.hide-fade) {
@@ -344,31 +401,46 @@ html {
 			}
 
 			.filters-list button {
-				color: var(--black, black);
+				font-size: 1.2rem;
+				color: white;
 				border: none;
 
 				svg.x {
 					height: 10px;
 					margin-bottom: 0;
-					margin-left: 0;
+					margin-left: 10px;
 				}
 
-				&:hover,
 				&.filter-selected {
-					color: var(--white, white);
+					color: var(--bright);
+					border-color: var(--white, white);
 
 					svg.x {
 						stroke: var(--white, white);
 					}
 				}
+
+				&:hover {
+
+					span {
+						border-bottom: 1px solid white;
+					}
+				}
 			}
 
 			.filters-clear {
+				font-size: 1.2rem;
 				text-transform: uppercase;
 				padding-left: 0;
 				padding-right: 0;
 				border: none;
-				color: var(--ash, #CACACA);
+				color: #CACACA;
+
+				&:hover {
+					span {
+						border-bottom: 1px solid #CACACA;
+					}
+				}
 			}
 		}
 
@@ -395,7 +467,7 @@ html {
 
 	&__month {
 		&-header {
-			background: var(--body);
+			background: #f4f4f4;
 			position: sticky;
 			top: var(--sticky-filter-height);
 			padding: 0 20px;
@@ -435,20 +507,34 @@ html {
 		}
 
 		&__month {
-    	max-width: calc(100vw - 340px);
+    		max-width: calc(100vw - 340px);
 			margin: 0 auto;
+			position: relative;
+			border-top: 3px solid var(--bright);
+			margin-top: 50px;
+		
+			&:first-child {
+				border-top: none;
+				margin-top: 0;
 
+				.election-ai__month-header {
+					top: 0;
+				}
+			}
 			&-header {
 				position: absolute;
-				top: 0;
-				left: 0;
+				top: 50px;
+				left: -150px;
 				width: 150px;
 
 				&__wrapper {
 					display: flex;
 					flex-wrap: wrap;
 					justify-content: flex-start;
+					flex-direction: column;
 					align-items: flex-start;
+					padding: 35px 0 10px;
+					color: var(--bright);
 					border-bottom: none;
 				}
 			}
@@ -470,7 +556,11 @@ html {
 		border: 1px solid var(--bright);
 		border-radius: 10px;
 		scroll-margin-top: 60px;
-
+		filter: drop-shadow(4px 4px rgba(0, 67, 239, 0.2));
+		
+		a {
+			border-bottom: 1px solid var(--black, black);
+		}
 		&-meta,
 		&-tags li,
 		&-related-header {
@@ -501,15 +591,17 @@ html {
 			margin-top: 20px;
 
 			span {
-				color: var(--ash, $pumice);
 				font-family: $monospace;
-				font-size: 1.1rem;
+				font-size: 1.2rem;
+				line-height: 1;
+				color: var(--ash, $pumice);
 
 				&:not(:first-child) {
 					&::before {
-						content: "|";
+						content: "•";
 						display: inline-block;
 						margin-right: 7px;
+						color: #0DCC6C;
 					}
 				}
 			}
@@ -716,22 +808,23 @@ html {
 				justify-content: center;
 				padding: 50px 0 15px;
 				background: linear-gradient(rgba(255, 255, 255, 0), white, white);
-
+				 
 				button {
 					font-family: $monospace;
 					text-transform: uppercase;
-					border: 1px solid var(--black);
 					padding: 5px 16px 4px;
 					border-radius: 20px;
 					background: var(--white, white);
+					color: var(--bright);
+					border: $default-border;
 
 					svg {
 						height: 10px;
 						width: 15px;
-						stroke-width: 2px;
-						stroke: var(--black);
+						stroke-width: 3px;
+						stroke: var(--bright);
 						margin-top: 5px;
-						margin-left: 10px;
+						margin-left: 5px;
 					}
 				}
 			}
@@ -747,6 +840,10 @@ html {
 			font-size: 1.6rem;
 		}
 	}
+
+	.post-footer__contributors {
+		border-top: $default-border;
+	}		
 
 	@media (min-width: $fullwell) {
 		&__item-gallery__media.image:first-child {
