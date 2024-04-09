@@ -292,10 +292,10 @@ import Lightbox from '../../code/lightbox/main'
 		movePostContent(postContent, postHeader) {
 			while (postContent.childNodes.length > 0) {
 				postHeader.appendChild(postContent.childNodes[0]);
-			  }
+			}
 		},
 
-		insertRecentlyUpdated(postContent) {
+		insertRecentlyUpdated(postHeader) {
 			const currentDate = new Date()
 
 			let recentlyUpdatedHTML = ''
@@ -336,7 +336,7 @@ import Lightbox from '../../code/lightbox/main'
 				`
 			}
 
-			postContent.insertAdjacentHTML('beforeend', recentlyUpdatedHTML)
+			postHeader.insertAdjacentHTML('beforeend', recentlyUpdatedHTML)
 		},
 
 		insertFilters(postContent) {

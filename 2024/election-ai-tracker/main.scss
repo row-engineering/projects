@@ -18,7 +18,8 @@ html {
 	.progress-bar,
 	.post-header__text__section,
 	.post-header__text__dek,
-	.post-subheader {
+	.post-subheader,
+	.post-image-credit {
 		display: none;
 	}
 
@@ -27,22 +28,66 @@ html {
 		--mast-color: var(--white);
 		background-color: var(--bright);
 		color: var(--white);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		height: auto;
+		min-height: calc(var(--vh, 1vh) * 100);
+		padding-top: calc(50vh - min(40vw, 280px) - 165px);
+		padding-bottom: 80px;
+
+		&::after {
+			content: '';
+			display: block;
+			position: absolute;
+			bottom: 0;
+			left: 0;
+			width: 100%;
+			height: 80px;
+			background: linear-gradient(0deg, var(--bright), $transparent-white);
+		}
 
 		> * {
-			max-width: 600px;
+			position: relative;
+			max-width: $content-width;
 			width: calc(100vw - 40px);
 			margin: 0 auto;
 		}
 
+		&__text {
+			padding: 0;
+			bottom: auto;
+
+			&::before {
+				content: none !important;
+			}
+
+			&__title {
+				text-align: center;
+				font-size: 2.8rem;
+				text-shadow: none;
+				margin: 0;
+			}
+		}
+
 		p {
 			font-family: $moderat;
-			font-size: 2rem;
+			font-size: 1.8rem;
+			text-align: center;
+
+			.endmark__background {
+				display: none;
+			}
+		}
+
+		@media (orientation: landscape), (min-height: 900px) {
+			padding-top: calc(50vh - min(40vw, 280px) - 80px);
 		}
 	}
 
 	.post-content {
 		margin-top: 0;
-		border-top: 1px solid var(--white, white);
 	}
 
 	ul:not(.election-ai__updated-list) {
@@ -65,8 +110,7 @@ html {
 	* RECENTLY UPDATED *
 	********************/
 	&__updated {
-		// TO DO: change our color variables to RGB values so we can more easily apply opacity?!
-		background-color: rgb(255 243 243 / 10%);
+		background-color: var(--bright);
 		padding: 15px 25px;
 		border: 1px solid $bright-20;
 		border-radius: 5px;
@@ -120,6 +164,7 @@ html {
 	--sticky-filter-height: 50px;
 
 	&__filters {
+		color: white;
 		position: sticky;
 		top: 0;
 		max-width: 100vw;
@@ -209,7 +254,7 @@ html {
 				transition: transform 0.26s ease;
 				transform: scaleY(0);
 				transform-origin: top;
-				background: var(--black, black);
+				background: var(--bright);
 				box-shadow: 0 0 0 0 var(--body), 0 5px 8px rgb(0,0,0,.25);
 				pointer-events: none;
 				z-index: 10;
@@ -221,7 +266,7 @@ html {
 					top: 0;
 					height: 100%;
 					width: 100px;
-					background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--black, black) 90%);
+					background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--bright) 90%);
 					pointer-events: none;
 				}
 
@@ -233,12 +278,12 @@ html {
 
 					button {
 						color: var(--white, white);
-						background-color: var(--black, black);
+						background-color: var(--bright);
 						border-color: var(--white, white);
 
 						&:hover,
 						&.filter-selected {
-							color: var(--black, black);
+							color: var(--bright);
 							background-color: var(--white, white);
 						}
 					}
@@ -247,6 +292,7 @@ html {
 
 			&.category-open {
 				span {
+					color: $bright-20;
 					text-decoration: underline;
 				}
 

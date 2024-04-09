@@ -1,5 +1,5 @@
 
-const AIHeader = {
+var AIHeader = {
 	init() {
 		console.log('AIHeader')
 
@@ -17,7 +17,7 @@ const AIHeader = {
 		}
 
 		this.cards = [
-			[ 
+			[
 				0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 				0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 				0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -32,7 +32,7 @@ const AIHeader = {
 				0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 				0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 			],
-			[ 
+			[
 				0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 				0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 8, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 				0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -47,7 +47,7 @@ const AIHeader = {
 				0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 				0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 			],
-			[ 
+			[
 				0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 				0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 				0, 0, 0, 0, 8, 8, 8, 8, 8, 8, 8, 0, 0, 0, 0, 8, 8, 8, 8, 8, 8, 8, 0, 0, 0, 0,
@@ -62,22 +62,22 @@ const AIHeader = {
 				0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 				0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 			],
-			[ 
+			[
 				0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 				0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-				0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-				0, 0, 0, 0, 0, 0, 0, 8, 8, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-				0, 0, 0, 0, 0, 0, 0, 8, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-				0, 0, 0, 0, 0, 0, 0, 8, 8, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-				0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 8, 8, 0, 0, 8, 8, 8, 0, 0,
-				0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 8, 8, 8, 0, 0, 8, 8, 8, 0, 0,
-				0, 0, 0, 8, 8, 8, 8, 8, 8, 8, 8, 8, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 8, 0, 0, 0,
-				0, 0, 0, 0, 8, 8, 8, 8, 8, 8, 8, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 8, 0, 0, 0, 0,
+				0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+				0, 0, 0, 0, 0, 0, 8, 8, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+				0, 0, 0, 0, 0, 0, 8, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+				0, 0, 0, 0, 0, 0, 8, 8, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+				0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 8, 8, 0, 0, 8, 8, 8, 0, 0, 0,
+				0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 8, 8, 8, 0, 0, 8, 8, 8, 0, 0, 0,
+				0, 0, 8, 8, 8, 8, 8, 8, 8, 8, 8, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 8, 0, 0, 0, 0,
+				0, 0, 0, 8, 8, 8, 8, 8, 8, 8, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0,
 				0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 				0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 				0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 			],
-			[ 
+			[
 				0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 				0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 				0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -92,7 +92,7 @@ const AIHeader = {
 				0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 				0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 			],
-			// [ 
+			// [
 			// 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 			// 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 			// 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -118,7 +118,7 @@ const AIHeader = {
 
 	updateProperties() {
 
-		const br = this.header.getBoundingClientRect();
+		var br = this.header.getBoundingClientRect();
 		this.width  = br.width
 		this.height = br.height
 
@@ -131,7 +131,7 @@ const AIHeader = {
 			'gridNumCols': 26,
 			'gridNumRows': 12,
 			'gridOffsetX':  0,
-			'gridOffsetY': -5,
+			'gridOffsetY': window.matchMedia('(orientation: portrait) and (max-height: 900px)').matches ? -12 : -5,
 			'resolution':   4,
 		}
 
@@ -148,11 +148,11 @@ const AIHeader = {
 		this.config.numCirclesY = Math.floor(this.height / this.config.blockWidth) + this.config.diff
 
 		this.config.topLeftX = parseInt((this.config.numCirclesX/2), 10) - (this.config.gridNumCols/2) + this.config.gridOffsetX
-		
-		// let topLeftY = parseInt((this.config.numCirclesY/2), 10) - (this.config.gridNumRows/2) + this.config.gridOffsetY
+
+		// var topLeftY = parseInt((this.config.numCirclesY/2), 10) - (this.config.gridNumRows/2) + this.config.gridOffsetY
 		this.config.topLeftY = parseInt((this.config.numCirclesY/2), 10) - (this.config.gridNumRows/2) + this.config.gridOffsetY
 
-		let affectedByResolution = [ 'dotmin', 'dotmax', 'dotsizebase', 'blockWidth', 'diff']
+		var affectedByResolution = [ 'dotmin', 'dotmax', 'dotsizebase', 'blockWidth', 'diff']
 		for (var i=0; i<affectedByResolution.length; i++) {
 			this.config[affectedByResolution[i]] = this.config[affectedByResolution[i]] * this.config.resolution
 		}
@@ -165,9 +165,9 @@ const AIHeader = {
 		this.canvas.addEventListener('mouseleave', updateOnMovement , false)
 		this.canvas.addEventListener('touchmove',  updateOnMovement , false)
 
-		const self = this
-		let resizeTimeout = false
-		let updateCardInterval = false
+		var self = this
+		var resizeTimeout = false
+		var updateCardInterval = false
 
 		window.onresize = function(){
 			if (self.isUpdating) {
@@ -198,7 +198,14 @@ const AIHeader = {
 	},
 
 	addCanvas() {
-		this.header.innerHTML += '<canvas class="canvas-dots" style="width: 100%; background-color: ' + this.colors['blue'] + '"></canvas>'
+		var style = 'height: calc(100 * var(--vh, 1vh)); width: 100%; max-width: 100%; position: absolute; top: 0; left: 0; background-color: ' + this.colors['blue'];
+		this.header.innerHTML += '<canvas class="canvas-dots" style="' + style + '"></canvas>'
+
+		var animationSpacePlaceholder = '<div class="header-animation-placeholder" style="width: 100%; max-width: 700px; height: calc(100vw / 2.5); max-height: 280px; margin: 40px 0;"></div>'
+		var headerText = document.querySelector('.post-header__text')
+		if (headerText) {
+			headerText.insertAdjacentHTML('afterend', animationSpacePlaceholder)
+		}
 	},
 
 	renderCanvas(){
@@ -216,7 +223,7 @@ const AIHeader = {
 
 	drawCanvas(cursor, event) {
 
-		const c = this.config
+		var c = this.config
 
 		if (cursor){
 			posX = this.getPositionX(event);
@@ -232,21 +239,21 @@ const AIHeader = {
 		globalX = posX - locX;
 		globalY = posY - locY;
 
-		const card = this.cards[ this.currentCard ]
+		var card = this.cards[ this.currentCard ]
 
 		this.ctx.fillStyle = this.colors['blue']
 		this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height)
 
-		for (let iy = 1; iy <= (c.numCirclesY-3); iy++){
-			for (let ix = 1; ix <= (c.numCirclesX-3); ix++){
+		for (var iy = 1; iy <= (c.numCirclesY-3); iy++){
+			for (var ix = 1; ix <= (c.numCirclesX-3); ix++){
 
 				this.ctx.fillStyle   = this.colors['grey']
 				this.ctx.beginPath();
 
-				let isDrawn = false
+				var isDrawn = false
 
-				let scaler  = Math.hypot(globalX/ (c.blockWidth/c.resolution) - ix, globalY/ (c.blockWidth/c.resolution) - iy);
-				let dotsize = c.dotsizebase - scaler * 10.1;
+				var scaler  = Math.hypot(globalX/ (c.blockWidth/c.resolution) - ix, globalY/ (c.blockWidth/c.resolution) - iy);
+				var dotsize = c.dotsizebase - scaler * 10.1;
 
 				if (dotsize < c.dotmin){
 					dotsize = c.dotmin;
@@ -259,11 +266,11 @@ const AIHeader = {
 				if (iy >= c.topLeftY && iy <= (c.topLeftY + c.gridNumRows ) ) {
 					if (ix >= c.topLeftX && ix <= (c.topLeftX + c.gridNumCols - 1) ) {
 
-						let x = (ix - c.topLeftX)
-						let y = (iy - c.topLeftY)
-						let p = (y === 0) ? x : ((c.gridNumCols) * y) + x
+						var x = (ix - c.topLeftX)
+						var y = (iy - c.topLeftY)
+						var p = (y === 0) ? x : ((c.gridNumCols) * y) + x
 
-						let color = this.colors['grey']
+						var color = this.colors['grey']
 						if (card[p] && card[p] > 0) {
 
 							this.ctx.fillStyle = this.colors['green']
@@ -307,12 +314,12 @@ const AIHeader = {
 	},
 
 	getWidth(el) {
-		const r = el.getBoundingClientRect();
+		var r = el.getBoundingClientRect();
 		return r.width;
 	},
 
 	getHeight(el) {
-		const r = el.getBoundingClientRect();
+		var r = el.getBoundingClientRect();
 		return r.height;
 	}
 }
