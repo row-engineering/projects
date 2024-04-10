@@ -739,6 +739,7 @@ import Lightbox from '../../code/lightbox/main'
 
 			// unmark the selected filters area as empty
 			this.selectedFiltersRow.classList.remove('empty')
+			document.body.setAttribute('style', '--sticky-filter-height: 82px')
 		},
 
 		deselectFilter(cat, val) {
@@ -753,6 +754,7 @@ import Lightbox from '../../code/lightbox/main'
 			this.selectedFiltersList.removeChild(selectedFilterBtn.parentElement)
 			if (!this.selectedFiltersList.children.length) {
 				this.selectedFiltersRow.classList.add('empty')
+				document.body.setAttribute('style', '--sticky-filter-height: 48px')
 			}
 		},
 
@@ -765,15 +767,15 @@ import Lightbox from '../../code/lightbox/main'
 			this.selectedFiltersList.innerHTML = ''
 			// set the selected filters bar state to empty
 			this.selectedFiltersRow.classList.add('empty')
+			document.body.setAttribute('style', '--sticky-filter-height: 48px')
 			// update the items list
 			this.updateResults()
-			let baseUrl = location.href.split('?')[0];
-			window.history.replaceState(null, null, baseUrl);
 		},
 
 		updateResults() {
 			this.displayHideItems()
 			this.displayHideGroups()
+			window.lastUpdatedContent = new Date().getTime()
 		},
 
 		displayHideItems() {
@@ -873,10 +875,11 @@ import Lightbox from '../../code/lightbox/main'
 			})
 
 			window.addEventListener('throttledscroll', () => {
-				this.filterCategories.forEach(filter => {
-					filter.classList.remove('category-open')
-				})
-	
+				if (!window.lastUpdatedContent || window.lastUpdatedContent + 500 < new Date().getTime()) {
+					this.filterCategories.forEach(filter => {
+						filter.classList.remove('category-open')
+					})	
+				}
 			})
 		},
 
