@@ -35,20 +35,20 @@ html {
 		justify-content: flex-start;
 		max-width: none;
 		height: auto;
-		min-height: calc(var(--vh, 1vh) * 100 - 50px);
+		min-height: calc(var(--vh, 1vh) * 100);
     padding-top: 20vh;
 		padding-bottom: 80px;
 
 		> * {
-			display: none;
 			position: relative;
 			max-width: $content-width;
 			width: calc(100vw - 40px);
 			margin: 0 auto;
+			opacity: 0;	// hide until everything is in place
 		}
 
 		canvas {
-			display: block;
+			opacity: 1;
 		}
 
 		&__text {
@@ -80,8 +80,12 @@ html {
 			background: linear-gradient(0deg, var(--dmb), $transparent-white);
 		}
 
-		&.complete > * {
-			display: block;
+		&.complete {
+			min-height: calc(var(--vh, 1vh) * 100 - 50px);
+
+			& > * {
+				opacity: 1;
+			}
 		}
 
 		@media (min-width: $maxwidth) {
@@ -138,7 +142,7 @@ html {
 		border: 1px solid $bright-20;
 		border-radius: 5px;
 	}
-	
+
 	/********
 	* INTRO *
 	*********/
@@ -554,7 +558,7 @@ html {
 			.election-ai__items {
 				border-top: 3px solid var(--bright);
 				margin-top: -192px;
-				margin-bottom: 100px;			
+				margin-bottom: 100px;
 			}
 
 			&:first-child {
@@ -605,7 +609,7 @@ html {
 		border-radius: 5px;
 		scroll-margin-top: 60px;
 		filter: drop-shadow(4px 4px rgba(0, 67, 239, 0.2));
-		
+
 		&-meta,
 		&-tags li,
 		&-related-header {
