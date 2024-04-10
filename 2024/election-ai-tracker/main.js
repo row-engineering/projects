@@ -281,9 +281,13 @@ import Lightbox from '../../code/lightbox/main'
 		insertContent() {
 			const postContent = document.querySelector('.post-content')
 			const postHeader = document.querySelector('.post-header')
+			
 			this.movePostContent(postContent, postHeader)
 			this.insertRecentlyUpdated(postHeader)
 			this.insertFilters(postContent)
+			
+			postHeader.classList.add('complete')
+			
 			this.insertItems(postContent)
 		},
 
