@@ -3,6 +3,7 @@
 
 /* stylelint-disable declaration-no-important */
 html {
+	--max-content-width: 1000px;
 	scroll-behavior: smooth;
 }
 
@@ -87,40 +88,6 @@ html {
 		}
 	}
 
-	&.dark-mode:not(.shadow-ban) {
-		background-color: $basalt;
-		--bright: #9FC5FF;
-
-		.election-ai__month-header {
-			background: $basalt;
-		}
-
-		.election-ai__item {
-			filter: drop-shadow(4px 4px rgba(0, 67, 239, 0.2));
-
-			.expand-container {
-				background: linear-gradient(rgba(255, 255, 255, 0), #454545);
-			}
-		}
-	}
-
-	&.dark-mode:not(.shadow-ban) {
-		background-color: $basalt;
-		--bright: #9FC5FF;
-
-		.election-ai__month-header {
-			background: $basalt;
-		}
-
-		.election-ai__item {
-			filter: drop-shadow(4px 4px rgba(0, 67, 239, 0.2));
-
-			.expand-container {
-				background: linear-gradient(rgba(255, 255, 255, 0), #454545);
-			}
-		}
-	}
-
 	.post-content {
 		margin-top: 0;
 		border-top: 1px solid white;
@@ -140,6 +107,23 @@ html {
 
 	&.simple-lightbox .lightbox__button--close {
 		border: none;
+	}
+
+	&.dark-mode:not(.shadow-ban) {
+		background-color: $basalt;
+		--bright: #9FC5FF;
+
+		.election-ai__month-header {
+			background: $basalt;
+		}
+
+		.election-ai__item {
+			filter: drop-shadow(4px 4px rgba(0, 67, 239, 0.2));
+
+			.expand-container {
+				background: linear-gradient($transparent-black, #454545);
+			}
+		}
 	}
 
 	/*******************
@@ -248,7 +232,7 @@ html {
 			display: flex;
 			flex-wrap: nowrap;
 			gap: 10px;
-			max-width: 1000px;
+			max-width: var(--max-content-width);
 
 			&.selected {
 				max-width: none;
@@ -393,7 +377,7 @@ html {
 
 			.election-ai__filters-wrapper {
 				display: flex;
-				max-width: 1000px;
+				max-width: var(--max-content-width);
 				margin: auto;
 				gap: 30px;
 				overflow: scroll;
@@ -506,7 +490,8 @@ html {
 		}
 
 		&__month {
-    		max-width: calc(100vw - 340px);
+			width: calc(100vw - 340px);
+			max-width: var(--max-content-width);
 			margin: 0 auto;
 			position: relative;
 			margin-top: 50px;
@@ -549,7 +534,7 @@ html {
 	/********************************** MONTHLY ITEMS **********************************/
 	&__items {
 		width: calc(100% - 40px);
-		max-width: 1000px;
+		max-width: var(--max-content-width);
 		margin: 0 auto;
 	}
 
