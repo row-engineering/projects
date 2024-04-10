@@ -35,7 +35,6 @@ html {
 		align-items: center;
 		justify-content: center;
 		max-width: none;
-    margin-left: calc((100vw - $maxwidth) / 2 * -1);
 		height: auto;
 		min-height: calc(var(--vh, 1vh) * 100 - 50px);
 		padding-top: calc(50vh - min(40vw, 280px) - 165px);
@@ -96,6 +95,10 @@ html {
 
 		@media (orientation: landscape), (min-height: 900px) {
 			padding-top: calc(50vh - min(40vw, 280px) - 80px);
+		}
+
+		@media (min-width: $maxwidth) {
+			margin-left: calc((100vw - $maxwidth) / 2 * -1);
 		}
 	}
 
