@@ -356,7 +356,7 @@ import Lightbox from '../../code/lightbox/main'
 				let optionsHTML = ''
 				this.data.filters[category].forEach(option => {
 					optionsHTML += `
-						<li class="election-ai__filters-option"><button data-key="${category}" data-val="${option.toLowerCase()}">${option}</button></li>
+						<li class="election-ai__filters-option"><button data-key="${category}" data-val="${option.toLowerCase().replaceAll('.', '')}">${option}</button></li>
 					`
 				})
 
@@ -419,7 +419,7 @@ import Lightbox from '../../code/lightbox/main'
 					// monthly items
 					this.data.items[monthIdx].forEach(item => {
 						const month = item['month'].toLowerCase()
-						const countryList = item['country'].map(c => c.toLowerCase()).join('|')
+						const countryList = item['country'].map(c => c.toLowerCase().replaceAll('.', '')).join('|')
 						const tagsList = this.getTags(item).map(t => t.toLowerCase()).join('|')
 
 						const dateObj = item['incident-date']
@@ -720,6 +720,7 @@ import Lightbox from '../../code/lightbox/main'
 			this.toggleFade(this.selectedFiltersList)
 
 			this.updateResults()
+			this.updateURL()
 		},
 
 		selectFilter(cat, val, btn) {
@@ -770,7 +771,25 @@ import Lightbox from '../../code/lightbox/main'
 			document.body.setAttribute('style', '--sticky-filter-height: 48px')
 			// update the items list
 			this.updateResults()
+			let baseUrl = location.href.split('#')[0];
+			window.history.replaceState(null, null, baseUrl);
 		},
+
+		updateURL() {
+			let baseUrl = location.origin + location.pathname
+			let parameters = ''
+			Object.keys(this.selectedFilters).forEach((key) => {
+				this.selectedFilters[key].forEach((tag) => {
+					if (parameters === '') {
+						parameters = '#filters=' + tag
+					} else {
+						parameters = parameters + '&' + tag
+					}
+				})
+			})
+			window.history.replaceState(null, null, baseUrl + parameters);
+		},
+
 
 		updateResults() {
 			this.displayHideItems()
@@ -884,22 +903,25 @@ import Lightbox from '../../code/lightbox/main'
 		},
 
     scrollToItem() {
-      const hash = location.hash.replace('#', '')
-      const item = document.getElementById(hash)
-      if (item) {
-        const top = item.getBoundingClientRect().top
-        scrollTo(0, scrollY + top)
-      }
+	  if (location.hash.includes('#filters=')) {
+			this.readParams()
+	  } else {
+		const hash = location.hash.replace('#', '')
+		const item = document.getElementById(hash)
+		if (item) {
+		  const top = item.getBoundingClientRect().top
+		  scrollTo(0, scrollY + top)
+		}  
+	  }
     },
 
 	  readParams() {
-		  const urlParams = new URLSearchParams(queryString);
-		  let keys = urlParams.keys()
-		  let countries  = new RegExp( this.data.filters.country.join( '|' ), 'i');
+		const hash = location.hash.replace('#filters=', '')
+		  let filters = hash.split('&')
+		  let countries  = new RegExp( this.data.filters.country.map(v => v.replaceAll('.', '')).join( '|' ), 'i');
 		  let tags  = new RegExp( this.data.filters.tag.join( '|' ), 'i');
-		  let months  = new RegExp( this.data.filters.month.join( '|' ), 'i');
-		  
-			[...keys].forEach((key) => {
+		  let months  = new RegExp( this.data.filters.month.join( '|' ).replaceAll('.', ''), 'i');
+		  	filters.forEach((key) => {
 				let cat = ''
 				if (countries.test(key)) {
 					cat = 'country'
@@ -910,7 +932,9 @@ import Lightbox from '../../code/lightbox/main'
 				}
 
 				let btn = document.querySelector(`.election-ai__filters-category__options button[data-key="${cat}"][data-val="${key}"]`)
-				this.selectFilter(cat, key, btn)
+				if (cat && key && btn) {
+					this.selectFilter(cat, key, btn)
+				}
 		  })	
 		
 		  // check to see if overflows
