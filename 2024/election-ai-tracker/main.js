@@ -948,7 +948,7 @@ import Lightbox from '../../code/lightbox/main'
 			if (location.hash.includes('#filters=')) {
 				this.readParams()
 			} else {
-				const hash = location.hash.replace('#', '')
+				const hash = location.hash.replace('#/', '')
 				const item = document.getElementById(hash)
 				if (item) {
 					const top = item.getBoundingClientRect().top
