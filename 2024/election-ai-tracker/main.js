@@ -871,6 +871,13 @@ import Lightbox from '../../code/lightbox/main'
 					this.toggleFade(list);
 				})
 			})
+
+			window.addEventListener('throttledscroll', () => {
+				this.filterCategories.forEach(filter => {
+					filter.classList.remove('category-open')
+				})
+	
+			})
 		},
 
     scrollToItem() {

@@ -104,7 +104,6 @@ html {
 
 	.post-content {
 		margin-top: 0;
-		border-top: 1px solid white;
 	}
 
 	ul:not(.election-ai__updated-list) {
@@ -202,7 +201,7 @@ html {
 	&__filters {
 		color: white;
 		position: sticky;
-		top: 0;
+		top: -1px;
 		max-width: 100vw;
 		z-index: 15;
 
@@ -268,7 +267,9 @@ html {
 			height: var(--sticky-filter-height);
 
 			.election-ai__filters-wrapper {
-				border-top: none;
+				max-width: 1000px;
+				margin: 0 auto;
+				border-top: 1px solid white;		
 				color: white;
 			}
 		}
@@ -558,7 +559,7 @@ html {
 		padding: 35px 25px;
 		margin-bottom: 1em!important;
 		border: 1px solid var(--bright);
-		border-radius: 10px;
+		border-radius: 5px;
 		scroll-margin-top: 60px;
 		filter: drop-shadow(4px 4px rgba(0, 67, 239, 0.2));
 		
@@ -620,9 +621,19 @@ html {
 			&__media {
 				cursor: pointer;
 
-				> * {
+				.election-ai:not(.lightbox-open) & {
+					transition: opacity 150ms ease-out;
+					opacity: 1;
+
+					&:hover {
+						opacity: .5;
+					}
+				}
+
+				.election-ai:not(.lightbox-open) & > * {
 					border: 1px solid #d4d4d4;
 				}
+
 				&:first-child {
 					grid-column: 1 / span 3;
 					margin-bottom: 20px;
@@ -818,20 +829,26 @@ html {
 				 
 				button {
 					font-family: $monospace;
+					font-size: 1.4rem;
 					text-transform: uppercase;
 					padding: 5px 16px 4px;
 					border-radius: 20px;
 					background: var(--white, white);
 					color: var(--bright);
 					border: $default-border;
+					transition: background-color 150ms ease-out;
 
 					svg {
 						height: 10px;
-						width: 15px;
+						width: 13px;
 						stroke-width: 3px;
 						stroke: var(--bright);
-						margin-top: 5px;
 						margin-left: 5px;
+					}
+
+					&:hover {
+						background-color: #0043EF4D;
+
 					}
 				}
 			}
@@ -873,6 +890,7 @@ html {
 			display: grid;
 			grid-template-columns: 1fr 1fr;
 			column-gap: 35px;
+			border-radius: 10px;
 
 			&-gallery__media:first-child {
 				&.election-ai__item-gallery__media--video:not(.lightbox-img) {
