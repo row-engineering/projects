@@ -292,9 +292,12 @@ import Lightbox from '../../code/lightbox/main'
 		},
 
 		movePostContent(postContent, postHeader) {
+			const container = document.createElement('div')
+			container.className = 'election-ai__intro'
 			while (postContent.childNodes.length > 0) {
-				postHeader.appendChild(postContent.childNodes[0]);
+				container.appendChild(postContent.childNodes[0]);
 			}
+			postHeader.appendChild(container);
 		},
 
 		insertRecentlyUpdated(postHeader) {

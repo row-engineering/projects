@@ -1,10 +1,30 @@
 
 var AIHeader = {
 	init() {
+		this.header = document.querySelector('header.post-header')
+
+		if (this.header.querySelector('p')) {
+			this.run()
+		} else {
+			var count = 0
+			var interval = setInterval(() => {
+				if (this.header.querySelector('p') || count > 10) {
+					clearInterval(interval)
+					if (this.header.querySelector('p')) {
+						this.run()
+					}
+				}
+				count++
+			}, 100)
+		}
+	},
+
+	run() {
+		this.insertAnimationSpaceholder()
+
 		this.queue = []
 		this.isUpdating = false
 
-		this.header = document.querySelector('header.post-header')
 		this.updateProperties()
 
 		this.colors = {
@@ -130,6 +150,14 @@ var AIHeader = {
 		this.addEvents()
 	},
 
+	insertAnimationSpaceholder() {
+		var animationSpacePlaceholder = '<div class="header-animation-placeholder" style="width: 100%; max-width: 820px; height: calc(100vw / 2.8); max-height: calc(820px / 2.8); margin: 80px 0;"></div>'
+		var headerText = this.header.querySelector('.post-header__text')
+		if (headerText) {
+			headerText.insertAdjacentHTML('afterend', animationSpacePlaceholder)
+		}
+	},
+
 	updateProperties() {
 		var br = this.header.getBoundingClientRect();
 		this.width  = br.width
@@ -144,8 +172,6 @@ var AIHeader = {
 			'gridNumCols': 34,
 			'gridNumRows': 12,
 			'gridOffsetX':  0,
-			// 'gridOffsetY': 0,
-			// 'gridOffsetY': window.matchMedia('(orientation: portrait) and (max-height: 900px)').matches ? -12 : -5,
 			'resolution':   4,
 		}
 		this.config.gridOffsetY = this.getGridOffsetY()
@@ -210,7 +236,7 @@ var AIHeader = {
 			self.drawCanvas(true, event)
 		}
 
-		// updateCardInterval = setInterval(updateCardOverTime, 1360);
+		updateCardInterval = setInterval(updateCardOverTime, 1360);
 		function updateCardOverTime() {
 			self.currentCard++
 			if (self.currentCard === self.cards.length) {
@@ -221,14 +247,9 @@ var AIHeader = {
 	},
 
 	addCanvas() {
-		var style = 'height: calc(var(--vh, 1vh) * 100 - 50px); width: 100%; max-width: 100%; position: absolute; top: 0; left: 0; background-color: ' + this.colors['blue'];
-		this.header.innerHTML += '<canvas class="canvas-dots" style="' + style + '"></canvas>'
-
-		var animationSpacePlaceholder = '<div class="header-animation-placeholder" style="width: 100%; max-width: 820px; height: calc(100vw / 2.8); max-height: calc(820px / 2.8); margin: 40px 0; border: 1px solid white; z-index: 100;"></div>'
-		var headerText = document.querySelector('.post-header__text')
-		if (headerText) {
-			headerText.insertAdjacentHTML('afterend', animationSpacePlaceholder)
-		}
+		var style = 'min-height: calc(var(--vh, 1vh) * 100 - 50px); width: 100%; max-width: 100%; position: absolute; top: 0; left: 0; background-color: ' + this.colors['blue'];
+		var canvas = '<canvas class="canvas-dots" style="' + style + '"></canvas>'
+		this.header.insertAdjacentHTML('afterbegin', canvas)
 	},
 
 	renderCanvas(){

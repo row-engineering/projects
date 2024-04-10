@@ -24,7 +24,7 @@ html {
 		display: none;
 	}
 
-	.post-header {
+	.post.center .post-header {
 		--mast-accent: white;
 		--mast-color: white;
 		background-color: var(--dmb);
@@ -32,11 +32,11 @@ html {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		justify-content: center;
+		justify-content: flex-start;
 		max-width: none;
 		height: auto;
 		min-height: calc(var(--vh, 1vh) * 100 - 50px);
-		padding-top: calc(50vh - min(40vw, 280px) - 165px);
+    padding-top: 20vh;
 		padding-bottom: 80px;
 
 		> * {
@@ -47,13 +47,18 @@ html {
 			margin: 0 auto;
 		}
 
+		canvas {
+			display: block;
+		}
+
 		&__text {
 			position: relative;
 			padding: 0;
+			// margin-top: -5vh; // move all the content up to fit around the text animation
 			bottom: auto;
 
 			&::before {
-				content: none !important;
+				content: none;
 			}
 
 			&__title {
@@ -61,20 +66,6 @@ html {
 				font-size: 2.8rem;
 				text-shadow: none;
 				margin: 0;
-			}
-		}
-
-		canvas {
-			display: block;
-		}
-
-		p {
-			font-family: $moderat;
-			font-size: 1.8rem;
-			text-align: center;
-
-			.endmark__background {
-				display: none;
 			}
 		}
 
@@ -91,10 +82,6 @@ html {
 
 		&.complete > * {
 			display: block;
-		}
-
-		@media (orientation: landscape), (min-height: 900px) {
-			padding-top: calc(50vh - min(40vw, 280px) - 80px);
 		}
 
 		@media (min-width: $maxwidth) {
@@ -141,15 +128,44 @@ html {
 }
 
 .election-ai {
+	/***************************
+	* INTRO + RECENTLY UPDATED *
+	****************************/
+	&__intro,
+	&__updated {
+		background-color: var(--dmb);
+		padding: 15px 25px;
+		border: 1px solid $bright-20;
+		border-radius: 5px;
+	}
+	
+	/********
+	* INTRO *
+	*********/
+	&__intro {
+		p {
+			font-family: $moderat;
+			font-size: 1.8rem;
+
+			a {
+				font-family: $monospace;
+				font-size: 1.2rem;
+				text-transform: uppercase;
+				color: white;
+				text-decoration: underline;
+			}
+
+			.endmark__background {
+				display: none;
+			}
+		}
+	}
+
 	/*******************
 	* RECENTLY UPDATED *
 	********************/
 	&__updated {
-		background-color: var(--bright);
-		padding: 15px 25px;
-		border: 1px solid $bright-20;
-		border-radius: 5px;
-		margin-top: 40px!important;
+		margin-top: 40px !important;
 
 		.meta {
 			color: $bright-20;
