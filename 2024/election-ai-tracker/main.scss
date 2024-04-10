@@ -25,10 +25,10 @@ html {
 	}
 
 	.post-header {
-		--mast-accent: var(--white);
-		--mast-color: var(--white);
-		background-color: var(--bright);
-		color: var(--white);
+		--mast-accent: white;
+		--mast-color: white;
+		background-color: var(--dmb);
+		color: white;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -46,7 +46,7 @@ html {
 			left: 0;
 			width: 100%;
 			height: 80px;
-			background: linear-gradient(0deg, var(--bright), $transparent-white);
+			background: linear-gradient(0deg, var(--dmb), $transparent-white);
 		}
 
 		> * {
