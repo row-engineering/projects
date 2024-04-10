@@ -2,7 +2,7 @@ import ajax from '../../shared/utils/ajax'
 import Lightbox from '../../code/lightbox/main'
 
 (function() {
-  const ElectionAITracker = {
+	const ElectionAITracker = {
 		data: {
 			items: {},
 			updates: [],
@@ -21,24 +21,24 @@ import Lightbox from '../../code/lightbox/main'
 
 		monthNames: ['Janurary', 'Feburary', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
 
-    loadData() {
+		loadData() {
 			// const dataPath = '/wp-content/projects/data/election-ai/index.json'
 			const dataPath = '/wp-content/projects/2024/election-ai-tracker/data.json'
-      ajax(dataPath, this.checkResponse.bind(this), () => console.error('Failed to fetch data') )
-    },
+			ajax(dataPath, this.checkResponse.bind(this), () => console.error('Failed to fetch data') )
+		},
 
 		checkResponse(response) {
 			let data
-      try {
-        data = JSON.parse(response)
-      } catch(e) {
-        console.warn('Unable to load other articles in series')
-      }
+			try {
+				data = JSON.parse(response)
+			} catch(e) {
+				console.warn('Unable to load other articles in series')
+			}
 
 			if (data) {
 				this.init(data)
 			}
-    },
+		},
 
 		init(data) {
 			document.body.classList.add('election-ai')
@@ -281,13 +281,13 @@ import Lightbox from '../../code/lightbox/main'
 		insertContent() {
 			const postContent = document.querySelector('.post-content')
 			const postHeader = document.querySelector('.post-header')
-			
+
 			this.movePostContent(postContent, postHeader)
 			this.insertRecentlyUpdated(postHeader)
 			this.insertFilters(postContent)
-			
+
 			postHeader.classList.add('complete')
-			
+
 			this.insertItems(postContent)
 		},
 
@@ -465,11 +465,11 @@ import Lightbox from '../../code/lightbox/main'
 
 			let buttons = document.querySelectorAll('.election-ai__item .expand-container button')
 			buttons.forEach(button => {
-				button.addEventListener('click', (e) => this.expandDiv(e))
+				button.addEventListener('click', (e) => this.expandItem(e))
 			})
 		},
 
-		expandDiv(e) {
+		expandItem(e) {
 			let button = e.target
 			let item = button.parentElement.parentElement
 			if (item.classList.contains('expanded')) {
@@ -713,14 +713,31 @@ import Lightbox from '../../code/lightbox/main'
 			}
 		},
 
+		toggleFiltersFade(list) {
+			if (list.classList.contains('selected')) {
+				if ((list.clientWidth + 105 > this.selectedFiltersRow.clientWidth) || (list.clientWidth + 105 > 1000)) {
+					list.parentElement.classList.remove('hide-fade')
+				} else {
+					list.parentElement.classList.add('hide-fade')
+				}
+			} else {
+				if (list.scrollWidth < list.scrollLeft + list.clientWidth + 10) {
+					list.parentElement.classList.add('hide-fade')
+				} else {
+					list.parentElement.classList.remove('hide-fade')
+				}
+			}
+		},
+
 		filterItems(btn) {
 			const cat = btn.dataset.key
 			const val = btn.dataset.val
 
 			const filterSelected = this.selectedFilters[cat].indexOf(val) > -1
 			filterSelected ? this.deselectFilter(cat, val) : this.selectFilter(cat, val, btn)
+
 			// check to see if overflows
-			this.toggleFade(this.selectedFiltersList)
+			this.toggleFiltersFade(this.selectedFiltersList)
 
 			this.updateResults()
 			this.updateURL()
@@ -792,7 +809,6 @@ import Lightbox from '../../code/lightbox/main'
 			})
 			window.history.replaceState(null, null, baseUrl + parameters);
 		},
-
 
 		updateResults() {
 			this.displayHideItems()
@@ -869,6 +885,7 @@ import Lightbox from '../../code/lightbox/main'
 
 			// apply a filter when the button is clicked
 			this.filterBtns.forEach(btn => btn.addEventListener('click', (e) => this.filterItems(e.currentTarget)))
+
 			// clear all the applied filters
 			const clearFiltersBtn = document.querySelector('.filters-clear')
 			clearFiltersBtn.addEventListener('click', () => this.clearAllFilters())
@@ -876,7 +893,7 @@ import Lightbox from '../../code/lightbox/main'
 			// tag divs that overflow - remove fade effect when reaching end
 			let scrollingFilterLists = document.querySelectorAll('.filters-list')
 			scrollingFilterLists.forEach(list => {
-				this.toggleFade(list);
+				this.toggleFiltersFade(list);
 				if (list.classList.contains('selected')) {
 					list.parentElement.addEventListener('scroll', () => {
 						if (list.parentElement.scrollWidth < list.parentElement.scrollLeft + list.parentElement.clientWidth + 10) {
@@ -886,45 +903,67 @@ import Lightbox from '../../code/lightbox/main'
 						}
 					})
 				} else {
-					list.addEventListener('scroll', () => this.toggleFade(list))
+					list.addEventListener('scroll', () => this.toggleFiltersFade(list))
 				}
 			})
 
 			window.addEventListener('debouncedresize', () => {
 				scrollingFilterLists.forEach(list => {
-					this.toggleFade(list);
+					this.toggleFiltersFade(list);
 				})
 			})
 
 			window.addEventListener('throttledscroll', () => {
-				if (!window.lastUpdatedContent || window.lastUpdatedContent + 500 < new Date().getTime()) {
-					this.filterCategories.forEach(filter => {
-						filter.classList.remove('category-open')
-					})	
-				}
+				this.filterCategories.forEach(filter => filter.classList.remove('category-open'))
+				this.updateActiveItem()
 			})
 		},
 
-    scrollToItem() {
-	  if (location.hash.includes('#filters=')) {
-			this.readParams()
-	  } else {
-		const hash = location.hash.replace('#', '')
-		const item = document.getElementById(hash)
-		if (item) {
-		  const top = item.getBoundingClientRect().top
-		  scrollTo(0, scrollY + top)
-		}  
-	  }
-    },
+		updateActiveItem() {
+			const idx = this.findActiveItem()
+			if (idx !== false) {
+				const slug = this.itemEls[idx].id
+				if (location.hash.indexOf(slug) < 0) {  // only update when the in-view item is not the current one
+					location.hash = `#/${slug}`
+				}
+			} else {
+				history.pushState('', document.title, location.pathname + location.search)
+			}
+		},
 
-	  readParams() {
-		const hash = location.hash.replace('#filters=', '')
-		  let filters = hash.split('&')
-		  let countries  = new RegExp( this.data.filters.country.map(v => v.replaceAll('.', '')).join( '|' ), 'i');
-		  let tags  = new RegExp( this.data.filters.tag.join( '|' ), 'i');
-		  let months  = new RegExp( this.data.filters.month.join( '|' ).replaceAll('.', ''), 'i');
-		  	filters.forEach((key) => {
+		findActiveItem() {
+			let active = false
+			for (let i = this.itemEls.length - 1; i >= 0; i--) {
+				const item = this.itemEls[i]
+				const rect = item.getBoundingClientRect()
+				if (rect.top <= innerHeight * .333) {
+					active = i
+					break
+				}
+			}
+			return active
+		},
+
+		scrollToItem() {
+			if (location.hash.includes('#filters=')) {
+				this.readParams()
+			} else {
+				const hash = location.hash.replace('#', '')
+				const item = document.getElementById(hash)
+				if (item) {
+					const top = item.getBoundingClientRect().top
+					scrollTo(0, scrollY + top)
+				}
+			}
+		},
+
+		readParams() {
+			const hash = location.hash.replace('#filters=', '')
+			let filters = hash.split('&')
+			let countries  = new RegExp( this.data.filters.country.map(v => v.replaceAll('.', '')).join( '|' ), 'i');
+			let tags  = new RegExp( this.data.filters.tag.join( '|' ), 'i');
+			let months  = new RegExp( this.data.filters.month.join( '|' ).replaceAll('.', ''), 'i');
+				filters.forEach((key) => {
 				let cat = ''
 				if (countries.test(key)) {
 					cat = 'country'
@@ -938,27 +977,11 @@ import Lightbox from '../../code/lightbox/main'
 				if (cat && key && btn) {
 					this.selectFilter(cat, key, btn)
 				}
-		  })	
-		
-		  // check to see if overflows
-		  this.toggleFade(this.selectedFiltersList)
-		  this.updateResults()
-	  },
+			})
 
-		toggleFade(list) {
-			if (list.classList.contains('selected')) {
-				if ((list.clientWidth + 105 > this.selectedFiltersRow.clientWidth) || (list.clientWidth + 105 > 1000)) {
-					list.parentElement.classList.remove('hide-fade')
-				} else {
-					list.parentElement.classList.add('hide-fade')
-				}
-			} else {
-				if (list.scrollWidth < list.scrollLeft + list.clientWidth + 10) {
-					list.parentElement.classList.add('hide-fade')
-				} else {
-					list.parentElement.classList.remove('hide-fade')
-				}
-			}
+			// check to see if overflows
+			this.toggleFiltersFade(this.selectedFiltersList)
+			this.updateResults()
 		},
 
 		addSelectedFilterClearListener(cat, val) {
@@ -966,7 +989,7 @@ import Lightbox from '../../code/lightbox/main'
 			const clearFilterBtn = this.selectedFiltersList.querySelector(`button[data-key="${cat}"][data-val="${val}"]`)
 			clearFilterBtn.addEventListener('click', () => this.filterItems(clearFilterBtn))
 		}
-  }
+	}
 
 	ElectionAITracker.loadData()
 }())
