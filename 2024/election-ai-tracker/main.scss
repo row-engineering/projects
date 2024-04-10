@@ -134,7 +134,7 @@ html {
 			filter: drop-shadow(4px 4px rgba(0, 67, 239, 0.2));
 
 			.expand-container {
-				background: linear-gradient($transparent-black, #454545);
+				background: linear-gradient($transparent-black, $basalt, $basalt);
 			}
 		}
 	}
@@ -312,7 +312,7 @@ html {
 					top: 0;
 					height: 100%;
 					width: 100px;
-					background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--bright) 90%);
+					background: linear-gradient(90deg, rgba(255, 255, 255, 0), $bright-10 90%);
 					pointer-events: none;
 				}
 
@@ -369,6 +369,10 @@ html {
 					background-color: $bright-10;
 					transform: scaleY(1);
 					pointer-events: all;
+
+					.filters-list {
+						padding-left: 20px;
+					}
 				}
 			}
 
