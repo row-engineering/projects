@@ -12,9 +12,8 @@ html {
 	/******************
 	* STYLE OVERRIDES *
 	*******************/
-	.post-header__text, 
 	.masthead {
-		position: relative;
+		position: absolute;
 	}
 
 	.progress-bar,
@@ -49,6 +48,7 @@ html {
 		}
 
 		&__text {
+			position: relative;
 			padding: 0;
 			bottom: auto;
 
