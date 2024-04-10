@@ -553,23 +553,22 @@ html {
 
 			.election-ai__items {
 				border-top: 3px solid var(--bright);
+				margin-top: -192px;
+				margin-bottom: 100px;			
 			}
 
 			&:first-child {
 				margin-top: 0;
 
 				.election-ai__items {
-					border-top: none;
-				}
-
-				.election-ai__month-header {
-					top: 0;
+					margin-top: -138px;
 				}
 			}
+
 			&-header {
-				position: absolute;
+				position: sticky;
 				top: 50px;
-				left: -150px;
+				margin-left: -150px;
 				width: 150px;
 
 				&__wrapper {
