@@ -34,7 +34,7 @@ html {
 		align-items: center;
 		justify-content: center;
 		height: auto;
-		min-height: calc(var(--vh, 1vh) * 100);
+		min-height: calc(var(--vh, 1vh) * 100 - 50px);
 		padding-top: calc(50vh - min(40vw, 280px) - 165px);
 		padding-bottom: 80px;
 

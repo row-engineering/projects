@@ -198,7 +198,7 @@ var AIHeader = {
 	},
 
 	addCanvas() {
-		var style = 'height: calc(100 * var(--vh, 1vh)); width: 100%; max-width: 100%; position: absolute; top: 0; left: 0; background-color: ' + this.colors['blue'];
+		var style = 'height: calc(var(--vh, 1vh) * 100 - 50px); width: 100%; max-width: 100%; position: absolute; top: 0; left: 0; background-color: ' + this.colors['blue'];
 		this.header.innerHTML += '<canvas class="canvas-dots" style="' + style + '"></canvas>'
 
 		var animationSpacePlaceholder = '<div class="header-animation-placeholder" style="width: 100%; max-width: 700px; height: calc(100vw / 2.5); max-height: 280px; margin: 40px 0;"></div>'
