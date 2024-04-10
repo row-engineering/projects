@@ -243,6 +243,12 @@ html {
 			transition: all 300ms ease-out;
 		}
 
+		&-wrapper {
+			display: flex;
+			max-width: var(--max-content-width);
+			margin: 0 auto;
+		}
+
 		.filters-list {
 			display: flex;
 			flex-wrap: nowrap;
@@ -256,25 +262,20 @@ html {
 		}
 
 		/************************************* FILTER OPTIONS ROW *************************************/
-		&-select .election-ai__filters-wrapper,
-		&-categories {
-			display: flex;
-			justify-content: center;
-		}
-
 		&-select {
 			background: $bright-10;
 			height: var(--sticky-filter-height);
 
 			.election-ai__filters-wrapper {
-				max-width: 1000px;
-				margin: 0 auto;
-				border-top: 1px solid white;		
-				color: white;
+				justify-content: center;
+				width: calc(100% - 40px);
+				border-top: 1px solid white;
 			}
 		}
 
 		&-categories {
+			display: flex;
+			justify-content: center;
 			width: 100%;
 			max-width: 550px;
 			justify-content: space-between;
@@ -284,12 +285,10 @@ html {
 			position: static !important;
 			padding: 15px;
 
-			&:hover {
-				h5 span {
-					text-decoration: underline;
-					color: white;
-				}
+			&:first-child {
+				margin-left: -15px;
 			}
+
 			&__title {
 				text-transform: uppercase;
 				cursor: pointer;
@@ -345,10 +344,22 @@ html {
 				}
 			}
 
+			&:hover,
+			&.category-open {
+				span {
+					text-decoration: underline;
+				}
+			}
+
+			&:hover {
+				span {
+					color: white;
+				}
+			}
+
 			&.category-open {
 				span {
 					color: $bright-20;
-					text-decoration: underline;
 				}
 
 				h5 svg {
@@ -359,6 +370,14 @@ html {
 					background-color: $bright-10;
 					transform: scaleY(1);
 					pointer-events: all;
+				}
+			}
+
+			@media (hover: none) {
+				&:hover {
+					span {
+						color: $bright-20;
+					}
 				}
 			}
 		}
@@ -391,8 +410,6 @@ html {
 			}
 
 			.election-ai__filters-wrapper {
-				display: flex;
-				max-width: var(--max-content-width);
 				margin: auto;
 				gap: 30px;
 				overflow: scroll;
@@ -419,7 +436,6 @@ html {
 				}
 
 				&:hover {
-
 					span {
 						border-bottom: 1px solid white;
 					}
@@ -514,7 +530,7 @@ html {
 			.election-ai__items {
 				border-top: 3px solid var(--bright);
 			}
-		
+
 			&:first-child {
 				margin-top: 0;
 
@@ -562,7 +578,7 @@ html {
 		border-radius: 5px;
 		scroll-margin-top: 60px;
 		filter: drop-shadow(4px 4px rgba(0, 67, 239, 0.2));
-		
+
 		a {
 			border-bottom: 1px solid var(--black, black);
 		}
@@ -575,7 +591,7 @@ html {
 
 		&-meta {
 			color: var(--bright);
-			
+
 			&__country::before {
 				content: '•';
 				display: inline-block;
@@ -826,7 +842,7 @@ html {
 				justify-content: center;
 				padding: 50px 0 15px;
 				background: linear-gradient(rgba(255, 255, 255, 0), white, white);
-				 
+
 				button {
 					font-family: $monospace;
 					font-size: 1.4rem;
@@ -867,7 +883,7 @@ html {
 
 	.post-footer__contributors {
 		border-top: $default-border;
-	}		
+	}
 
 	@media (min-width: $fullwell) {
 		&__item-gallery__media.image:first-child {
