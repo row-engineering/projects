@@ -7,12 +7,12 @@ html {
 	scroll-behavior: smooth;
 }
 
-.election-ai {
+.article--full {
 	background-color: #f4f4f4;
 	/******************
 	* STYLE OVERRIDES *
 	*******************/
-	&.article--full .post-header__text, 
+	.post-header__text, 
 	.masthead {
 		position: relative;
 	}
@@ -34,6 +34,8 @@ html {
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
+		max-width: none;
+    margin-left: calc((100vw - $maxwidth) / 2 * -1);
 		height: auto;
 		min-height: calc(var(--vh, 1vh) * 100 - 50px);
 		padding-top: calc(50vh - min(40vw, 280px) - 165px);
@@ -125,7 +127,9 @@ html {
 			}
 		}
 	}
+}
 
+.election-ai {
 	/*******************
 	* RECENTLY UPDATED *
 	********************/
