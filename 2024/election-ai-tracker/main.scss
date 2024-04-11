@@ -570,10 +570,8 @@ html {
 			}
 
 			&-header {
-				position: sticky;
-				top: 50px;
-				margin-left: -150px;
-				width: 150px;
+				margin-left: -180px;
+				width: 180px;
 
 				&__wrapper {
 					display: flex;
@@ -611,6 +609,7 @@ html {
 		filter: drop-shadow(4px 4px rgba(0, 67, 239, 0.2));
 
 		&-meta,
+		&-election,
 		&-tags li,
 		&-related-header {
 			font-size: 1.2rem;
@@ -630,7 +629,14 @@ html {
 
 		&-head {
 			font-family: $moderat;
-			margin: 15px 0;
+			margin: 15px 0 !important;
+		}
+		
+		&-election span {
+			color: var(--white, white);
+			background-color: var(--bright);
+			padding: 5px 15px;
+			border-radius: 7px;
 		}
 
 		&-tags {

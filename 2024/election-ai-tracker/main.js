@@ -19,7 +19,8 @@ import Lightbox from '../../code/lightbox/main'
 			tag: []
 		},
 
-		monthNames: ['Janurary', 'Feburary', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+		monthAbbrs: ['Jan', 'Feb', 'March', 'April', 'May', 'June', 'July', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'],
+		fullMonths: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
 
 		loadData() {
 			// const dataPath = '/wp-content/projects/data/election-ai/index.json'
@@ -102,6 +103,11 @@ import Lightbox from '../../code/lightbox/main'
 			try {
 				item['incident-date'] = new Date(item['incident-date'])
 				item['publish-date'] = new Date(item['publish-date'])
+
+				let electionDates = []
+				const dates = item['election-date'].split('-')
+				dates.forEach(date => electionDates.push(new Date(date)))
+				item['election-date'] = electionDates
 			} catch (e) {
 				console.warn(e)
 				valid = false
@@ -151,7 +157,7 @@ import Lightbox from '../../code/lightbox/main'
 			tidyItem['updated-date'] = new Date(item['updated-date'])
 
 			// save the month separately, b/c we use it so much
-			tidyItem['month'] = new Intl.DateTimeFormat('en-US', { month: 'long' }).format(tidyItem['incident-date'])
+			tidyItem['month'] = tidyItem['incident-date'].getMonth()
 
 			// normalize platform values
 			tidyItem.platform = tidyItem.platform.map(p => {
@@ -225,7 +231,7 @@ import Lightbox from '../../code/lightbox/main'
 
 		groupItemByMonth(item) {
 			// group by month
-			const month = item['incident-date'].getMonth().toString()
+			const month = item['month']
 			if (!this.data.items[month]) {
 				this.data.items[month] = []
 			}
@@ -250,12 +256,12 @@ import Lightbox from '../../code/lightbox/main'
 			})
 			this.data.filters.country.sort()
 
-			const fullMonth = item['month']
+			const fullMonth = this.fullMonths[item['month']]
 			if (this.data.filters.month.indexOf(fullMonth) < 0) {
 				this.data.filters.month.push(fullMonth)
 			}
 			this.data.filters.month = this.data.filters.month.sort((a, b) => {
-				return this.monthNames.indexOf(a) - this.monthNames.indexOf(b)
+				return this.fullMonths.indexOf(a) - this.fullMonths.indexOf(b)
 			})
 		},
 
@@ -406,13 +412,13 @@ import Lightbox from '../../code/lightbox/main'
 
 			for (let monthIdx = 11; monthIdx >= 0; monthIdx--) {
 				if (this.data.items[monthIdx]) {
-					const monthAbbr = this.monthNames[parseInt(monthIdx)].slice(0,3)
+					const monthAbbr = this.monthAbbrs[monthIdx]
 					// month group/column
 					let monthHTML = `
 					<div class="election-ai__month">
 						<div class="election-ai__month-header">
 							<div class="election-ai__month-header__wrapper">
-								<h2 class="election-ai__month-name">${monthAbbr}.</h2>
+								<h2 class="election-ai__month-name">${monthAbbr}</h2>
 								<div class="election-ai__month-viz">
 									${this.data.items[monthIdx].map(item => {
 										return '<span class="election-ai__month-viz__dot"></span>'
@@ -424,21 +430,24 @@ import Lightbox from '../../code/lightbox/main'
 					`
 					// monthly items
 					this.data.items[monthIdx].forEach(item => {
-						const month = item['month'].toLowerCase()
+						const fullMonth = this.fullMonths[item['month']].toLowerCase()
 						const countryList = item['country'].map(c => c.toLowerCase().replaceAll('.', '')).join('|')
 						const tagsList = this.getTags(item).map(t => t.toLowerCase()).join('|')
 
 						const dateObj = item['incident-date']
-						const date = `${dateObj.getDate()} ${dateObj.toLocaleDateString('en-US', {month: 'long', year: 'numeric'})}`
+						const date = `${dateObj.getDate()} ${this.monthAbbrs[item['month']]} ${dateObj.getFullYear()}`
+
+						const electionDate = this.getElectionDate(item)
 
 						const itemHTML = `
-						<li id="${item['slug']}" class="election-ai__item" data-month="${month}" data-country="${countryList}" data-tag="${tagsList}">
+						<li id="${item['slug']}" class="election-ai__item" data-month="${fullMonth}" data-country="${countryList}" data-tag="${tagsList}">
 							<div class="election-ai__item__col-1">
 								<div class="election-ai__item-meta meta">
-									<span class="election-ai__item-meta__date">${date}</span>
+									<span class="election-ai__item-meta__date">Published ${date}</span>
 									${item['country'] ? `<span class="election-ai__item-meta__country">${item['country'][0]}</span>` : ''}
 								</div>
 								<h3 class="election-ai__item-head">${item['title']}</h3>
+								<div class="election-ai__item-election meta"><span>Election | ${electionDate}</span></div>
 								<div class="election-ai__item-tags">${this.getTagsHTML(item)}</div>
 								<div class="election-ai__item-gallery">${this.getGalleryHTML(item)}</div>
 							</div>
@@ -470,6 +479,28 @@ import Lightbox from '../../code/lightbox/main'
 			buttons.forEach(button => {
 				button.addEventListener('click', (e) => this.expandItem(e))
 			})
+		},
+
+		getElectionDate(item) {
+			let date
+			let dateString = ''
+			if (item['election-date'].length === 1) {
+				date = item['election-date'][0]
+				dateString = `${date.getDate()} ${this.monthAbbrs[date.getMonth()]} ${date.getFullYear()}`
+			} else if (item['election-date'].length === 2) {
+				const dateStart = item['election-date'][0]
+				const dateEnd = item['election-date'][1]
+				if (item['election-date'][0].getMonth() === item['election-date'][1].getMonth()) {
+					dateString = `
+						${dateStart.getDate()}-${dateEnd.getDate()} ${this.monthAbbrs[dateStart.getMonth()]} ${dateStart.getFullYear()}
+					`
+				} else {
+					dateString = `
+						${dateStart.getDate()} ${this.monthAbbrs[dateStart.getMonth()]} - ${dateEnd.getDate()} ${this.monthAbbrs[dateEnd.getMonth()]} ${dateStart.getFullYear()}
+					`
+				}
+			}
+			return dateString
 		},
 
 		expandItem(e) {
