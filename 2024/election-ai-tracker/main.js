@@ -994,6 +994,9 @@ import Lightbox from '../../code/lightbox/main'
 		}
 	}
 
+	/*******************
+	 * ANIMATED HEADER *
+	 *******************/
 	const AIHeader = {
 		init() {
 			this.header = document.querySelector('header.post-header')
@@ -1129,9 +1132,10 @@ import Lightbox from '../../code/lightbox/main'
 				'gridNumCols': 34,
 				'gridNumRows': 12,
 				'gridOffsetX':  0,
+				'gridOffsetY':  0,
 				'resolution':   4,
 			}
-			this.config.gridOffsetY = this.getGridOffsetY()
+			// this.config.gridOffsetY = this.getGridOffsetY()
 
 			this.config.numCirclesX = Math.floor(this.width / this.config.blockWidth) + this.config.diff
 
@@ -1151,7 +1155,8 @@ import Lightbox from '../../code/lightbox/main'
 
 			this.config.numCirclesY = Math.floor(this.height / this.config.blockWidth) + this.config.diff
 
-			this.config.topLeftY = parseInt((this.config.numCirclesY/2), 10) - (this.config.gridNumRows/2) + this.config.gridOffsetY
+			// this.config.topLeftY = parseInt((this.config.numCirclesY/2), 10) - (this.config.gridNumRows/2) + this.config.gridOffsetY
+			this.config.topLeftY = this.getTopLeftY() * -1 + this.config.gridOffsetY
 
 			const affectedByResolution = [ 'dotmin', 'dotmax', 'dotsizebase', 'blockWidth', 'diff']
 			for (let i=0; i<affectedByResolution.length; i++) {
@@ -1159,8 +1164,9 @@ import Lightbox from '../../code/lightbox/main'
 			}
 		},
 
-		getGridOffsetY() {
-			const pctAdjustment = window.matchMedia('(orientation: portrait) and (max-height: 900px)').matches ? .2 : .1
+		getTopLeftY() {
+			// const pctAdjustment = window.matchMedia('(orientation: portrait) and (max-height: 900px)').matches ? .2 : .1
+			const pctAdjustment = .25
 			// row count: take desired percentage of header height (.2 = 20%, .1 = 10%), divide by row height
 			return Math.round(this.height * pctAdjustment / this.config.blockWidth * -1)
 		},
