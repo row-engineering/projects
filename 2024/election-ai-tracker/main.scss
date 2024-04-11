@@ -121,7 +121,7 @@ html {
 			background: $basalt;
 		}
 
-		.election-ai__item {
+		.election-ai__item-wrapper {
 			filter: drop-shadow(4px 4px rgba(0, 67, 239, 0.2));
 
 			.expand-container {
@@ -599,14 +599,73 @@ html {
 	}
 
 	&__item {
-		color: var(--black);
-		background: var(--white, white);
-		padding: 25px;
-		margin-bottom: 1em!important;
-		border: 1px solid var(--bright);
-		border-radius: 5px;
 		scroll-margin-top: 60px;
-		filter: drop-shadow(4px 4px rgba(0, 67, 239, 0.2));
+		margin-bottom: 1em !important;
+
+		&-wrapper {
+			color: var(--black);
+			background: var(--white, white);
+			padding: 25px;
+			border: 1px solid var(--bright);
+			border-radius: 5px;
+			filter: drop-shadow(4px 4px rgba(0, 67, 239, 0.2));
+
+			&.tall {
+				max-height: 500px;
+				overflow: hidden;
+				transition: max-height 300ms cubic-bezier(0.19, 1, 0.22, 1);
+
+				&.expanded {
+					max-height: var(--height);
+					padding-bottom: 65px;
+
+					.expand-container {
+						background: none;
+
+						button svg {
+							transform: rotate(180deg);
+						}
+					}
+				}
+
+				.expand-container {
+					display: flex;
+					position: absolute;
+					bottom: 0;
+					left: 0;
+					width: 100%;
+					justify-content: center;
+					padding: 50px 0 15px;
+					background: linear-gradient(rgba(255, 255, 255, 0), white, white);
+
+					button {
+						font-family: $monospace;
+						font-size: 1.2rem;
+						text-transform: uppercase;
+						padding: 5px 16px 4px;
+						border-radius: 20px;
+						background: var(--white, white);
+						color: var(--bright);
+						border: $default-border;
+						transition: background-color 150ms ease-out;
+						cursor: pointer;
+
+						svg {
+							height: 10px;
+							width: 13px;
+							stroke-width: 3px;
+							stroke: var(--bright);
+							margin-left: 5px;
+						}
+
+						&:hover {
+							background-color: #0043EF4D;
+
+						}
+					}
+				}
+			}
+		}
 
 		&-meta,
 		&-election,
@@ -631,7 +690,7 @@ html {
 			font-family: $moderat;
 			margin: 15px 0 !important;
 		}
-		
+
 		&-election span {
 			color: var(--white, white);
 			background-color: var(--bright);
@@ -850,58 +909,40 @@ html {
 			}
 		}
 
-		&.tall {
-			max-height: 500px;
-			overflow: hidden;
-			transition: max-height 300ms cubic-bezier(0.19, 1, 0.22, 1);
+		&-link {
+			--feedback: '';
 
-			&.expanded {
-				max-height: var(--height);
-				padding-bottom: 65px;
+			height: 40px;
+			width: 40px;
+			padding: 11px;
+			margin-top: 20px;
+			margin-left: 100%;
+			transform: translateX(-100%);
+			border-radius: 50%;
+			border: 1px solid var(--ash, $ash);
+			cursor: pointer;
 
-				.expand-container  {
-					background: none;
-
-					button svg {
-						transform: rotate(180deg);
-					}
-				}
+			svg {
+				width: 18px;
+				height: 18px;
+				fill: var(--ash, $ash);
 			}
 
-			.expand-container {
-				display: flex;
+			&::before {
+				content: var(--feedback);
+				font-family: $moderat;
+				font-size: 1.1rem;
 				position: absolute;
-				bottom: 0;
-				left: 0;
-				width: 100%;
-				justify-content: center;
-				padding: 50px 0 15px;
-				background: linear-gradient(rgba(255, 255, 255, 0), white, white);
+				top: -20px;
+				left: 50%;
+				width: 10rem;
+				transform: translateX(-50%);
+				opacity: 0;
+				transition: opacity 150ms ease-in;
+			}
 
-				button {
-					font-family: $monospace;
-					font-size: 1.2rem;
-					text-transform: uppercase;
-					padding: 5px 16px 4px;
-					border-radius: 20px;
-					background: var(--white, white);
-					color: var(--bright);
-					border: $default-border;
-					transition: background-color 150ms ease-out;
-
-					svg {
-						height: 10px;
-						width: 13px;
-						stroke-width: 3px;
-						stroke: var(--bright);
-						margin-left: 5px;
-					}
-
-					&:hover {
-						background-color: #0043EF4D;
-
-					}
-				}
+			&.feedback::before {
+				opacity: 1;
 			}
 		}
 	}
@@ -938,11 +979,13 @@ html {
 		}
 
 		&__item {
-			display: grid;
-			grid-template-columns: 1fr 1fr;
-			column-gap: 35px;
-			border-radius: 10px;
-			padding: 35px 25px;
+			&-wrapper {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				column-gap: 35px;
+				padding: 35px 25px;
+				border-radius: 10px;
+			}
 
 			&-gallery__media:first-child {
 				&.election-ai__item-gallery__media--video:not(.lightbox-img) {
@@ -951,12 +994,6 @@ html {
 						height: calc(56.25vw);
 						max-height: 260px;
 					}
-				}
-			}
-
-			&.tall {
-				.expand-container button {
-					font-size: 1.4rem;
 				}
 			}
 
@@ -969,12 +1006,26 @@ html {
 			&-desc {
 				margin-top: 0;
 			}
+
+			&.tall {
+				.expand-container button {
+					font-size: 1.4rem;
+				}
+			}
 		}
 	}
 
 	@media (min-width: $desktop) {
 		&__items {
 			width: 100%;
+		}
+
+		&__item-link {
+			position: absolute;
+			right: -75px;
+			top: 35px;
+			margin: 0;
+			transform: none;
 		}
 	}
 }

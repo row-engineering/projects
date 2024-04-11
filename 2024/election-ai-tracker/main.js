@@ -441,20 +441,25 @@ import Lightbox from '../../code/lightbox/main'
 
 						const itemHTML = `
 						<li id="${item['slug']}" class="election-ai__item" data-month="${fullMonth}" data-country="${countryList}" data-tag="${tagsList}">
-							<div class="election-ai__item__col-1">
-								<div class="election-ai__item-meta meta">
-									<span class="election-ai__item-meta__date">Published ${date}</span>
-									${item['country'] ? `<span class="election-ai__item-meta__country">${item['country'][0]}</span>` : ''}
+							<div class="election-ai__item-wrapper">
+								<div class="election-ai__item__col-1">
+									<div class="election-ai__item-meta meta">
+										<span class="election-ai__item-meta__date">Published ${date}</span>
+										${item['country'] ? `<span class="election-ai__item-meta__country">${item['country'][0]}</span>` : ''}
+									</div>
+									<h3 class="election-ai__item-head">${item['title']}</h3>
+									<div class="election-ai__item-election meta"><span>Election | ${electionDate}</span></div>
+									<div class="election-ai__item-tags">${this.getTagsHTML(item)}</div>
+									<div class="election-ai__item-gallery">${this.getGalleryHTML(item)}</div>
 								</div>
-								<h3 class="election-ai__item-head">${item['title']}</h3>
-								<div class="election-ai__item-election meta"><span>Election | ${electionDate}</span></div>
-								<div class="election-ai__item-tags">${this.getTagsHTML(item)}</div>
-								<div class="election-ai__item-gallery">${this.getGalleryHTML(item)}</div>
+								<div class="election-ai__item__col-2">
+									<div class="election-ai__item-desc">${item['content']}</div>
+									${this.getRelatedHTML(item)}
+								</div>
 							</div>
-							<div class="election-ai__item__col-2">
-								<div class="election-ai__item-desc">${item['content']}</div>
-								${this.getRelatedHTML(item)}
-							</div>
+							<button class="election-ai__item-link">
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.975 14.51a1.05 1.05 0 0 0 0-1.485 2.95 2.95 0 0 1 0-4.172l3.536-3.535a2.95 2.95 0 1 1 4.172 4.172l-1.093 1.092a1.05 1.05 0 0 0 1.485 1.485l1.093-1.092a5.05 5.05 0 0 0-7.142-7.142L9.49 7.368a5.05 5.05 0 0 0 0 7.142c.41.41 1.075.41 1.485 0zm2.05-5.02a1.05 1.05 0 0 0 0 1.485 2.95 2.95 0 0 1 0 4.172l-3.5 3.5a2.95 2.95 0 1 1-4.171-4.172l1.025-1.025a1.05 1.05 0 0 0-1.485-1.485L3.87 12.99a5.05 5.05 0 0 0 7.142 7.142l3.5-3.5a5.05 5.05 0 0 0 0-7.142 1.05 1.05 0 0 0-1.485 0z"/></svg>
+							</button>
 						</li>
 						`
 						monthHTML += itemHTML
@@ -467,7 +472,7 @@ import Lightbox from '../../code/lightbox/main'
 
 			postContent.insertAdjacentHTML('beforeend', monthsHTML)
 
-			let items = document.querySelectorAll('.election-ai__item')
+			let items = document.querySelectorAll('.election-ai__item-wrapper')
 			items.forEach(item => {
 				if (item.clientHeight > 500) {
 					item.classList.add('tall')
@@ -504,8 +509,8 @@ import Lightbox from '../../code/lightbox/main'
 		},
 
 		expandItem(e) {
-			let button = e.target
-			let item = button.parentElement.parentElement
+			const button = e.target
+			const item = button.closest('.election-ai__item-wrapper')
 			if (item.classList.contains('expanded')) {
 				item.classList.remove('expanded')
 				button.innerHTML = 'Read More<svg><use xlink:href="#chevron"></use></svg>'
@@ -924,6 +929,10 @@ import Lightbox from '../../code/lightbox/main'
 			const clearFiltersBtn = document.querySelector('.filters-clear')
 			clearFiltersBtn.addEventListener('click', () => this.clearAllFilters())
 
+			// copy item link to clipboard
+			const copyLinkBtns = document.querySelectorAll('.election-ai__item-link')
+			copyLinkBtns.forEach(btn => btn.addEventListener('click', (e) => this.copyLink(e.currentTarget)))
+
 			// tag divs that overflow - remove fade effect when reaching end
 			let scrollingFilterLists = document.querySelectorAll('.filters-list')
 			scrollingFilterLists.forEach(list => {
@@ -951,6 +960,24 @@ import Lightbox from '../../code/lightbox/main'
 				this.filterCategories.forEach(filter => filter.classList.remove('category-open'))
 				this.updateActiveItem()
 			})
+		},
+
+		copyLink(btn) {
+			const copyContent = (text) => {
+				try {
+					navigator.clipboard.writeText(text);
+					btn.style = '--feedback: \'Link copied!\''
+				} catch (err) {
+					btn.style = '--feedback: \'Couldn\'t copy link :((\''
+				}
+				btn.classList.add('feedback')
+				setTimeout(() => btn.classList.remove('feedback'), 3000)
+			}
+
+			const item = btn.closest('.election-ai__item')
+			const id = item.id
+			const link = location.origin + location.pathname + '#/' + id
+			copyContent(link)
 		},
 
 		updateActiveItem() {
@@ -1142,7 +1169,7 @@ import Lightbox from '../../code/lightbox/main'
 		},
 
 		insertAnimationSpaceholder() {
-			const animationSpacePlaceholder = '<div class="header-animation-placeholder" style="width: 100%; max-width: 820px; height: calc(100vw / 2.8); max-height: calc(820px / 2.8); margin: 80px 0;"></div>'
+			const animationSpacePlaceholder = '<div class="header-animation-placeholder" style="width: 100%; max-width: 820px; height: calc(min(100vw, 820px) / 2.8); margin: 80px 0;"></div>'
 			const headerText = this.header.querySelector('.post-header__text')
 			if (headerText) {
 				headerText.insertAdjacentHTML('afterend', animationSpacePlaceholder)
@@ -1187,7 +1214,7 @@ import Lightbox from '../../code/lightbox/main'
 			this.config.numCirclesY = Math.floor(this.height / this.config.blockWidth) + this.config.diff
 
 			// this.config.topLeftY = parseInt((this.config.numCirclesY/2), 10) - (this.config.gridNumRows/2) + this.config.gridOffsetY
-			this.config.topLeftY = this.getTopLeftY() * -1 + this.config.gridOffsetY
+			this.config.topLeftY = this.getTopLeftY() + this.config.gridOffsetY
 
 			const affectedByResolution = [ 'dotmin', 'dotmax', 'dotsizebase', 'blockWidth', 'diff']
 			for (let i=0; i<affectedByResolution.length; i++) {
@@ -1199,7 +1226,7 @@ import Lightbox from '../../code/lightbox/main'
 			// const pctAdjustment = window.matchMedia('(orientation: portrait) and (max-height: 900px)').matches ? .2 : .1
 			const pctAdjustment = .25
 			// row count: take desired percentage of header height (.2 = 20%, .1 = 10%), divide by row height
-			return Math.round(this.height * pctAdjustment / this.config.blockWidth * -1)
+			return Math.round(this.height * pctAdjustment / this.config.blockWidth)
 		},
 
 		addEvents(){
