@@ -23,8 +23,10 @@ import Lightbox from '../../code/lightbox/main'
 		fullMonths: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
 
 		loadData() {
-			const dataPath = '/wp-content/projects/data/election-ai/index.json'
-			// const dataPath = '/wp-content/projects/2024/election-ai-tracker/data.json'
+			let dataPath = '/wp-content/projects/data/election-ai/index.json'
+			if (window.trackerConfig && trackerConfig === 'test') {
+				dataPath = '/wp-content/projects/2024/election-ai-tracker/data.json'
+			}
 			ajax(dataPath, this.checkResponse.bind(this), () => console.error('Failed to fetch data') )
 		},
 
