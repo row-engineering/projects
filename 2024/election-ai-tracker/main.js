@@ -24,7 +24,7 @@ import Lightbox from '../../code/lightbox/main'
 
 		loadData() {
 			let dataPath = '/wp-content/projects/data/election-ai/index.json'
-			if (window.trackerConfig && trackerConfig === 'test') {
+			if (location.pathname.indexOf('dummy-data') > -1) {
 				dataPath = '/wp-content/projects/2024/election-ai-tracker/data.json'
 			}
 			ajax(dataPath, this.checkResponse.bind(this), () => console.error('Failed to fetch data') )
