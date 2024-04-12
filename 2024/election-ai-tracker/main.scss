@@ -198,7 +198,7 @@ html {
 			font-family: $moderat;
 			font-size: 1.4rem;
 			font-weight: bold;
-			margin: 0 5px 5px 0;
+			margin-bottom: 5px;
 
 			&:last-child {
 				margin-bottom: 0;
@@ -219,6 +219,7 @@ html {
 			a {
 				color: white;
 				border-bottom: none;
+				margin-right: 5px;
 
 				&:hover {
 					border-bottom: 1px solid white;
