@@ -23,8 +23,8 @@ import Lightbox from '../../code/lightbox/main'
 		fullMonths: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
 
 		loadData() {
-			// const dataPath = '/wp-content/projects/data/election-ai/index.json'
-			const dataPath = '/wp-content/projects/2024/election-ai-tracker/data.json'
+			const dataPath = '/wp-content/projects/data/election-ai/index.json'
+			// const dataPath = '/wp-content/projects/2024/election-ai-tracker/data.json'
 			ajax(dataPath, this.checkResponse.bind(this), () => console.error('Failed to fetch data') )
 		},
 
@@ -966,9 +966,9 @@ import Lightbox from '../../code/lightbox/main'
 			const copyContent = (text) => {
 				try {
 					navigator.clipboard.writeText(text);
-					btn.style = '--feedback: \'Link copied!\''
+					btn.style = '--feedback: \'Copied\''
 				} catch (err) {
-					btn.style = '--feedback: \'Couldn\'t copy link :((\''
+					btn.style = '--feedback: \'Couldn\'t copy link\''
 				}
 				btn.classList.add('feedback')
 				setTimeout(() => btn.classList.remove('feedback'), 3000)
