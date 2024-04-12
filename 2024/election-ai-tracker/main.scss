@@ -110,6 +110,10 @@ html {
 		}
 	}
 
+	.post-footer__contributors {
+		border-top: $default-border;
+	}
+
 	&.simple-lightbox .lightbox__button--close {
 		border: none;
 	}
@@ -779,15 +783,15 @@ html {
 					grid-column: 1 / span 2;
 					grid-row: 1 / span 3;
 					margin-bottom: 12px;
-			
+
 					~.election-ai__item-gallery__media {
 						grid-column: 3 / span 1;
 					}
 				}
-			
+
 				&__media {
 					cursor: pointer;
-					
+
 				.election-ai:not(.lightbox-open) & {
 					transition: opacity 150ms ease-out;
 					opacity: 1;
@@ -1013,16 +1017,16 @@ html {
 
 				svg {
 					fill: var(--bright);
-				}				
+				}
 			}
 
 			&:hover {
 				background-color: #0043EF1A;
 			}
-			
+
 			&.feedback {
 				background-color: #0043EF4D;
-			
+
 				&::before {
 					opacity: 1;
 				}
@@ -1040,8 +1044,13 @@ html {
 		}
 	}
 
-	.post-footer__contributors {
-		border-top: $default-border;
+	&__collab {
+		font-family: $moderat;
+
+		svg {
+			display: block;
+			width: 100px;
+		}
 	}
 
 	@media (min-width: $fullwell) {
