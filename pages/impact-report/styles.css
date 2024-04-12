@@ -1,0 +1,91 @@
+/* Over-rides */
+
+/* Title and Nav wrapper */
+body.row div.header-title-nav-wrapper {
+    flex: 1 0 30%;
+}
+
+/* Nav: Sticky */
+
+body .header .header-announcement-bar-wrapper {
+    position: absolute;
+    background-color: rgb(0, 67, 239, 0);
+    -webkit-transition: background-color 320ms linear;
+    -ms-transition: background-color 320ms linear;
+    transition: background-color 320ms linear;
+}
+
+body.row-scrolled-down .header .header-announcement-bar-wrapper {
+    position: fixed;
+    background-color: rgb(0, 67, 239, 0.90);
+}
+
+body.row-scrolled-down ul#row-nav-desktop {
+    visibility: visible;
+}
+
+/* Nav: Desktop */
+
+ul#row-nav-desktop {
+    visibility: hidden;
+    list-style: none;
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+    justify-content: center;
+    flex-wrap: wrap;
+    overflow: hidden;
+    height: 1.4rem;
+}
+
+ul#row-nav-desktop li {
+    line-height: 1.8em;
+    letter-spacing: .08rem;
+    white-space: nowrap;
+    padding-bottom: 10px;
+    font-family: 'Moderat';
+    letter-spacing: 0;
+    display: inline-block;
+    font-size: 1.1rem;
+    font-size: 18px;
+    margin: 0 12px 0 0;
+    color: white;
+}
+
+ul#row-nav-desktop li a:hover {
+    text-decoration: underline;
+}
+
+/* Nav: Mobile */
+
+ul#row-nav-mobile li {
+    line-height: 1;
+    letter-spacing: .08rem;
+    white-space: nowrap;
+    padding-bottom: 10px;
+    font-family: 'Moderat';
+    letter-spacing: 0;
+    display: block;
+    font-size: 1.1rem;
+    font-size: 18px;
+    margin: 1.2em 1.6em
+}
+
+ul#row-nav-mobile li a {
+    line-height: 1;
+    letter-spacing: .08rem;
+    white-space: nowrap;
+    padding-bottom: 10px;
+    font-family: 'Moderat';
+    letter-spacing: 0;
+    display: block;
+    font-size: 1.1rem;
+    font-size: 18px;
+    margin: 1.2em 1.6em
+}
+
+div.header-menu-cta {
+    display : none;
+}
+
+/* End: Nav: Mobile */
