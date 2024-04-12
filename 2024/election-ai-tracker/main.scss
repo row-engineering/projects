@@ -153,26 +153,37 @@ html {
 			font-size: 1.8rem;
 			margin-bottom: .5em;
 
-			a {
-				font-family: $monospace;
-				font-size: 1.2rem;
-				letter-spacing: 1px;
-				text-transform: uppercase;
-				color: white;
-				border-color: white;
-				margin-right: 20px;
-
-				&:last-child {
-					margin-right: 0;
-				}
-			}
-
 			.endmark__background {
 				display: none;
 			}
 
+			&.has-text-align-center {
+				text-align: left;
+
+				a {
+					font-family: $monospace;
+					font-size: 1.2rem;
+					letter-spacing: 1px;
+					text-transform: uppercase;
+					color: white;
+					border-color: white;
+					margin: 0 20px 20px 0;
+					white-space: nowrap;
+
+					&:last-child {
+						margin-right: 0;
+					}
+				}
+			}
+
 			&:last-child {
 				margin-bottom: 0;
+			}
+		}
+
+		@media (min-width: $fullwell) {
+			p.has-text-align-center {
+				text-align: center;
 			}
 		}
 	}
@@ -722,7 +733,8 @@ html {
 		&-election span {
 			color: var(--white, white);
 			background-color: var(--bright);
-			padding: 5px 15px;
+			letter-spacing: 0;
+			padding: 6px 10px 5px;
 			border-radius: 7px;
 		}
 
