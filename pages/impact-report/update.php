@@ -49,7 +49,7 @@ class Impact_Report {
 		$tmp = explode('/wp-content/', dirname(__FILE__) );
 		$dir = $tmp[0] . '/impact-report/';
 		if (!is_dir($dir)) {
-			mkdir($directory, 0755, false);
+			mkdir($dir, 0755, false);
 		}
 		return $dir;
 	}
