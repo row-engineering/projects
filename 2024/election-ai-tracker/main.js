@@ -101,17 +101,15 @@ import Lightbox from '../../code/lightbox/main'
 				}
 			})
 
-			// make sure the dates are a valid format
-			try {
-				item['incident-date'] = new Date(item['incident-date'])
-				item['publish-date'] = new Date(item['publish-date'])
-
-				let electionDates = []
-				const dates = item['election-date'].split('-')
-				dates.forEach(date => electionDates.push(new Date(date)))
-				item['election-date'] = electionDates
-			} catch (e) {
-				console.warn(e)
+			// make sure the required dates are in a valid format
+			const incidentDate = new Date(item['incident-date'])
+			const publishDate = new Date(item['publish-date'])
+			if (isNaN(incidentDate.getMonth())) {
+				console.warn('Incident date is not valid')
+				valid = false
+			}
+			if (isNaN(publishDate.getMonth())) {
+				console.warn('Publish date is not valid')
 				valid = false
 			}
 
@@ -127,7 +125,7 @@ import Lightbox from '../../code/lightbox/main'
 			let tidyItem = {}
 
 			// remove unneeded, empty or TK values
-			const excludedKeys = ['field', 'description', 'keywords', 'thumbnail']
+			const excludedKeys = ['field', 'description', 'keywords', 'thumbnail', 'reporter']
 			Object.keys(item).forEach(key => {
 				if (item[key] && !this.isInvalidString(item[key])) {
 					if (excludedKeys.indexOf(key) < 0) {
@@ -156,7 +154,15 @@ import Lightbox from '../../code/lightbox/main'
 			// convert date strings to Date objects
 			tidyItem['incident-date'] = new Date(item['incident-date'])
 			tidyItem['publish-date'] = new Date(item['publish-date'])
-			tidyItem['updated-date'] = new Date(item['updated-date'])
+			if (item['updated-date']) {
+				tidyItem['updated-date'] = new Date(item['updated-date'])
+			}
+			if (item['election-date']) {
+				let electionDates = []
+				const dates = item['election-date'].split('-')
+				dates.forEach(date => electionDates.push(new Date(date)))
+				tidyItem['election-date'] = electionDates
+			}
 
 			// save the month separately, b/c we use it so much
 			tidyItem['month'] = tidyItem['incident-date'].getMonth()
@@ -439,8 +445,6 @@ import Lightbox from '../../code/lightbox/main'
 						const dateObj = item['incident-date']
 						const date = `${dateObj.getDate()} ${this.monthAbbrs[item['month']]} ${dateObj.getFullYear()}`
 
-						const electionDate = this.getElectionDate(item)
-
 						const itemHTML = `
 						<li id="${item['slug']}" class="election-ai__item" data-month="${fullMonth}" data-country="${countryList}" data-tag="${tagsList}">
 							<div class="election-ai__item-wrapper">
@@ -450,7 +454,7 @@ import Lightbox from '../../code/lightbox/main'
 										${item['country'] ? `<span class="election-ai__item-meta__country">${item['country'][0]}</span>` : ''}
 									</div>
 									<h3 class="election-ai__item-head">${item['title']}</h3>
-									<div class="election-ai__item-election meta"><span>Election <span class="pipe">|</span> ${electionDate}</span></div>
+									${this.getElectionDateHTML(item)}
 									<div class="election-ai__item-tags">${this.getTagsHTML(item)}</div>
 									<div class="election-ai__item-gallery">${this.getGalleryHTML(item)}</div>
 								</div>
@@ -488,26 +492,35 @@ import Lightbox from '../../code/lightbox/main'
 			})
 		},
 
-		getElectionDate(item) {
+		getElectionDateHTML(item) {
 			let date
 			let dateString = ''
-			if (item['election-date'].length === 1) {
-				date = item['election-date'][0]
-				dateString = `${date.getDate()} ${this.monthAbbrs[date.getMonth()]} ${date.getFullYear()}`
-			} else if (item['election-date'].length === 2) {
-				const dateStart = item['election-date'][0]
-				const dateEnd = item['election-date'][1]
-				if (item['election-date'][0].getMonth() === item['election-date'][1].getMonth()) {
-					dateString = `
-						${dateStart.getDate()}-${dateEnd.getDate()} ${this.monthAbbrs[dateStart.getMonth()]} ${dateStart.getFullYear()}
-					`
-				} else {
-					dateString = `
-						${dateStart.getDate()} ${this.monthAbbrs[dateStart.getMonth()]} - ${dateEnd.getDate()} ${this.monthAbbrs[dateEnd.getMonth()]} ${dateStart.getFullYear()}
-					`
+			let dateHTML = ''
+
+			if (item['election-date']) {
+				if (item['election-date'].length === 1) {
+					date = item['election-date'][0]
+					dateString = `${date.getDate()} ${this.monthAbbrs[date.getMonth()]} ${date.getFullYear()}`
+				} else if (item['election-date'].length === 2) {
+					const dateStart = item['election-date'][0]
+					const dateEnd = item['election-date'][1]
+					if (item['election-date'][0].getMonth() === item['election-date'][1].getMonth()) {
+						dateString = `
+							${dateStart.getDate()}-${dateEnd.getDate()} ${this.monthAbbrs[dateStart.getMonth()]} ${dateStart.getFullYear()}
+						`
+					} else {
+						dateString = `
+							${dateStart.getDate()} ${this.monthAbbrs[dateStart.getMonth()]} - ${dateEnd.getDate()} ${this.monthAbbrs[dateEnd.getMonth()]} ${dateStart.getFullYear()}
+						`
+					}
+				}
+
+				if (dateString) {
+					dateHTML = `<div class="election-ai__item-election meta"><span>Election <span class="pipe">|</span> ${dateString}</span></div>`
 				}
 			}
-			return dateString
+
+			return dateHTML
 		},
 
 		expandItem(e) {
