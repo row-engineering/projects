@@ -444,7 +444,7 @@ import Lightbox from '../../code/lightbox/main'
 							<div class="election-ai__item-wrapper">
 								<div class="election-ai__item__col-1">
 									<div class="election-ai__item-meta meta">
-										<span class="election-ai__item-meta__date">Published ${date}</span>
+										<span class="election-ai__item-meta__date">${date}</span>
 										${item['country'] ? `<span class="election-ai__item-meta__country">${item['country'][0]}</span>` : ''}
 									</div>
 									<h3 class="election-ai__item-head">${item['title']}</h3>
