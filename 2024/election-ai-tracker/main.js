@@ -545,16 +545,13 @@ import Lightbox from '../../code/lightbox/main'
 
 			let galleryHTML = ''
 			mediaKeys.forEach(key => {
-				const link = item[key]
-				if (key === 'position-1') {
-					// check ratio to see if vertical grid
-				}
+				let link = item[key]
 
 				try {
 					new URL(link)
 					if (!(link.includes('restofworld') || link.includes('pressable') || link.includes('youtube') || link.includes('youtu.be') || link.includes('vimeo'))) {
 						return
-					}
+					} 
 				} catch (e) {
 					return
 				}
@@ -584,11 +581,27 @@ import Lightbox from '../../code/lightbox/main'
 				if (!mediaType) return
 
 				if (mediaType === 'image') {
+					let imgHTML = `<img data-src="${link}">`
+					let verticalClass = ''
+					if (item['assets'] && item['assets'][key]) {
+						if (key === 'position-1' && item['assets'][key]['height'] > item['assets'][key]['width']) {
+							// check ratio to see if vertical grid					
+							verticalClass = 'vertical'
+						}
+
+						if (key !== 'position-1' && r.isMobile) {
+							link = item['assets'][key]['280']
+						} else {
+							link = item['assets'][key]['900']
+						}
+						imgHTML = `<img data-src=${link} data-largesrc="${item['assets'][key]['original']}">`
+					}
+	
 					const imageHTML = `
-						<figure class="election-ai__item-gallery__media election-ai__item-gallery__media--image image unloaded">
+						<figure class="election-ai__item-gallery__media ${verticalClass} election-ai__item-gallery__media--image image unloaded">
 							<div class="image__container">
 								<div class="image__wrapper">
-									<img data-src="${link}">
+								  ${imgHTML}
 								</div>
 							</div>
 						</figure>
@@ -611,7 +624,7 @@ import Lightbox from '../../code/lightbox/main'
 						videoHTML = `
 							<figure class="election-ai__item-gallery__media election-ai__item-gallery__media--video unloaded">
 								<video data-src="${link}"></video>
-								<div class="play_button"><svg xmlns="http://www.w3.org/2000/svg" width="45" height="43" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg></div>
+								<span class="iframe-cover"><div class="play_button"><svg xmlns="http://www.w3.org/2000/svg" width="45" height="43" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg></div></span>
 							</figure>
 						`
 					} else if (link.includes('vimeo')) {
