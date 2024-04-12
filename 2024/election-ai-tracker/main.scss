@@ -8,7 +8,7 @@ html {
 }
 
 .article--full {
-	background-color: #f4f4f4;
+	background-color: #F4F4F4;
 	/******************
 	* STYLE OVERRIDES *
 	*******************/
@@ -138,7 +138,7 @@ html {
 	****************************/
 	&__intro,
 	&__updated {
-		background-color: #0043efd1;
+		background-color: #0043EFD1;
 		padding: 25px 25px 20px;
 		border: 1px solid $bright-20;
 		border-radius: 5px;
@@ -510,11 +510,11 @@ html {
 				padding-left: 0;
 				padding-right: 0;
 				border: none;
-				color: #CACACA;
+				color: $pumice;
 
 				&:hover {
 					span {
-						border-bottom: 1px solid #CACACA;
+						border-bottom: 1px solid $pumice;
 					}
 				}
 			}
@@ -549,7 +549,7 @@ html {
 
 	&__month {
 		&-header {
-			background: #f4f4f4;
+			background: #F4F4F4;
 			position: sticky;
 			top: var(--sticky-filter-height);
 			padding: 0 20px;
@@ -764,7 +764,7 @@ html {
 						content: "•";
 						display: inline-block;
 						margin-right: 7px;
-						color: #0DCC6C;
+						color: $bright-20;
 					}
 				}
 			}
@@ -802,7 +802,7 @@ html {
 				}
 
 				.election-ai:not(.lightbox-open) & > * {
-					border: 1px solid #d4d4d4;
+					border: 1px solid #D4D4D4;
 				}
 
 				&:first-child {
@@ -982,7 +982,9 @@ html {
 			margin-left: 100%;
 			transform: translateX(-100%);
 			border-radius: 50%;
+			background-color: transparent;
 			border: 1px solid var(--ash, $ash);
+			transition: all 150ms ease-in;
 			cursor: pointer;
 
 			svg {
@@ -1005,8 +1007,25 @@ html {
 				transition: opacity 150ms ease-in;
 			}
 
-			&.feedback::before {
-				opacity: 1;
+			&:hover,
+			&.feedback {
+				border-color: var(--bright);
+
+				svg {
+					fill: var(--bright);
+				}				
+			}
+
+			&:hover {
+				background-color: #0043EF1A;
+			}
+			
+			&.feedback {
+				background-color: #0043EF4D;
+			
+				&::before {
+					opacity: 1;
+				}
 			}
 		}
 	}
