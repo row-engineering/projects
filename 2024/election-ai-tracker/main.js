@@ -23,7 +23,7 @@ import Lightbox from '../../code/lightbox/main'
 		fullMonths: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
 
 		loadData() {
-			let dataPath = '/wp-content/projects/data/election-ai/index.json'
+			let dataPath = '/wp-content/projects/data/election-ai/data-full.json'
 			if (location.pathname.indexOf('dummy-data') > -1) {
 				dataPath = '/wp-content/projects/2024/election-ai-tracker/data.json'
 			}
@@ -605,9 +605,13 @@ import Lightbox from '../../code/lightbox/main'
 						}
 
 						if (key !== 'position-1' && r.isMobile) {
-							link = item['assets'][key]['280']
+							if (item['assets'][key]['280']) {
+								link = item['assets'][key]['280']
+							}
 						} else {
-							link = item['assets'][key]['900']
+							if (item['assets'][key]['900']) {
+								link = item['assets'][key]['900']
+							}
 						}
 						imgHTML = `<img data-src=${link} data-largesrc="${item['assets'][key]['original']}">`
 					}
