@@ -14,7 +14,7 @@
 		position: fixed;
 		top: 0;
 		left: 0;
-		height: calc(var(--vh, 1vh) * 100);
+		height: calc(100vh - calc(100vh - 100%));
 		width: 100vw;
 		background: rgba(0, 0, 0, .9);
 		z-index: 200;

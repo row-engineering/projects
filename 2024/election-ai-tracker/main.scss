@@ -20,7 +20,8 @@ html {
 	.post-header__text__section,
 	.post-header__text__dek,
 	.post-subheader,
-	.post-image-credit {
+	.post-image-credit,
+	&.lightbox-open .election-ai__item-gallery__media--video .play_button  {
 		display: none;
 	}
 
@@ -486,6 +487,12 @@ html {
 			}
 		}
 
+		@media (min-width: $desktop) {
+			&-selected {
+				margin-bottom: -3px;
+			}
+		}
+
 		@media (min-width: $maxwidth) {
 			width: 100vw;
 			margin-left: calc((100vw - $maxwidth)/-2)
@@ -642,7 +649,7 @@ html {
 						font-family: $monospace;
 						font-size: 1.2rem;
 						text-transform: uppercase;
-						padding: 5px 16px 4px;
+						padding: 5px 16px 2px;
 						border-radius: 20px;
 						background: var(--white, white);
 						color: var(--bright);
