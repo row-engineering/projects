@@ -730,12 +730,16 @@ html {
 			margin: 15px 0 !important;
 		}
 
-		&-election span {
+		&-election > span {
 			color: var(--white, white);
 			background-color: var(--bright);
 			letter-spacing: 0;
-			padding: 6px 10px 5px;
-			border-radius: 7px;
+			padding: 6px 8px 5px;
+			border-radius: 5px;
+
+			.pipe {
+				color: $bright-20;
+			}
 		}
 
 		&-tags {

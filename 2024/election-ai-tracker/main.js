@@ -448,7 +448,7 @@ import Lightbox from '../../code/lightbox/main'
 										${item['country'] ? `<span class="election-ai__item-meta__country">${item['country'][0]}</span>` : ''}
 									</div>
 									<h3 class="election-ai__item-head">${item['title']}</h3>
-									<div class="election-ai__item-election meta"><span>Election | ${electionDate}</span></div>
+									<div class="election-ai__item-election meta"><span>Election <span class="pipe">|</span> ${electionDate}</span></div>
 									<div class="election-ai__item-tags">${this.getTagsHTML(item)}</div>
 									<div class="election-ai__item-gallery">${this.getGalleryHTML(item)}</div>
 								</div>
