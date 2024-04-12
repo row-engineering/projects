@@ -163,7 +163,6 @@ html {
 				a {
 					font-family: $monospace;
 					font-size: 1.2rem;
-					letter-spacing: 1px;
 					text-transform: uppercase;
 					color: white;
 					border-color: white;
@@ -197,6 +196,8 @@ html {
 		&-header {
 			color: $bright-20;
 			font-weight: normal;
+			font-size: 1.2rem;
+			letter-spacing: 0;
 			white-space: nowrap;
 			margin-bottom: 10px;
 		}
@@ -574,6 +575,7 @@ html {
 
 		&-viz {
 			display: flex;
+			flex-wrap: wrap;
 			gap: 5px;
 
 			&__dot {
@@ -643,7 +645,7 @@ html {
 
 	&__item {
 		scroll-margin-top: 60px;
-		margin-bottom: 1em !important;
+		margin-bottom: 25px !important;
 
 		&-wrapper {
 			color: var(--black);
@@ -703,7 +705,6 @@ html {
 
 						&:hover {
 							background-color: #0043EF4D;
-
 						}
 					}
 				}
@@ -716,6 +717,7 @@ html {
 		&-related-header {
 			font-size: 1.2rem;
 			line-height: 1;
+			letter-spacing: 0;
 		}
 
 		&-meta {
@@ -737,7 +739,6 @@ html {
 		&-election > span {
 			color: var(--white, white);
 			background-color: var(--bright);
-			letter-spacing: 0;
 			padding: 6px 8px 5px;
 			border-radius: 5px;
 
@@ -977,7 +978,7 @@ html {
 			height: 40px;
 			width: 40px;
 			padding: 11px;
-			margin-top: 20px;
+			margin-top: 10px;
 			margin-left: 100%;
 			transform: translateX(-100%);
 			border-radius: 50%;
@@ -992,13 +993,14 @@ html {
 
 			&::before {
 				content: var(--feedback);
-				font-family: $moderat;
-				font-size: 1.1rem;
+				color: var(--ash, $ash);
+				font-family: $monospace;
+				font-size: 1.2rem;
+				text-transform: uppercase;
 				position: absolute;
-				top: -20px;
-				left: 50%;
-				width: 10rem;
-				transform: translateX(-50%);
+    		right: calc(100% + 15px);
+				top: 50%;
+				transform: translateY(-50%);
 				opacity: 0;
 				transition: opacity 150ms ease-in;
 			}
@@ -1092,6 +1094,13 @@ html {
 			top: 35px;
 			margin: 0;
 			transform: none;
+
+			&::before {
+				top: calc(100% + 15px);
+				left: 50%;
+				width: 10rem;
+				transform: translateX(-50%);
+			}
 		}
 	}
 }
