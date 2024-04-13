@@ -554,7 +554,7 @@ import Lightbox from '../../code/lightbox/main'
 					new URL(link)
 					if (!(link.includes('restofworld') || link.includes('pressable') || link.includes('youtube') || link.includes('youtu.be') || link.includes('vimeo'))) {
 						return
-					} 
+					}
 				} catch (e) {
 					return
 				}
@@ -588,7 +588,7 @@ import Lightbox from '../../code/lightbox/main'
 					let verticalClass = ''
 					if (item['assets'] && item['assets'][key]) {
 						if (key === 'position-1' && item['assets'][key]['height'] > item['assets'][key]['width']) {
-							// check ratio to see if vertical grid					
+							// check ratio to see if vertical grid
 							verticalClass = 'vertical'
 						}
 
@@ -603,7 +603,7 @@ import Lightbox from '../../code/lightbox/main'
 						}
 						imgHTML = `<img data-src=${link} data-largesrc="${item['assets'][key]['original']}">`
 					}
-	
+
 					const imageHTML = `
 						<figure class="election-ai__item-gallery__media ${verticalClass} election-ai__item-gallery__media--image image unloaded">
 							<div class="image__container">
@@ -1303,19 +1303,23 @@ import Lightbox from '../../code/lightbox/main'
 				self.drawCanvas(true, event)
 			}
 
+			const canvas = document.getElementById('header-canvas')
 			updateCardInterval = setInterval(updateCardOverTime, 1360);
 			function updateCardOverTime() {
-				self.currentCard++
-				if (self.currentCard === self.cards.length) {
-					self.currentCard = 0
+				if (r.inView(canvas)) {
+					console.log('drawCanvas')
+					self.currentCard++
+					if (self.currentCard === self.cards.length) {
+						self.currentCard = 0
+					}
+					self.drawCanvas(false)
 				}
-				self.drawCanvas(false)
 			}
 		},
 
 		addCanvas() {
 			const style = 'min-height: calc(var(--vh, 1vh) * 100 - 50px); width: 100%; max-width: 100%; position: absolute; top: 0; left: 0; background-color: ' + this.colors['blue'];
-			const canvas = '<canvas class="canvas-dots" style="' + style + '"></canvas>'
+			const canvas = '<canvas id="header-canvas" class="canvas-dots" style="' + style + '"></canvas>'
 			this.header.insertAdjacentHTML('afterbegin', canvas)
 		},
 
@@ -1360,7 +1364,7 @@ import Lightbox from '../../code/lightbox/main'
 
 					let isDrawn = false
 
-					const scaler  = Math.hypot(globalX/ (c.blockWidth/c.resolution) - ix, globalY/ (c.blockWidth/c.resolution) - iy);
+					const scaler  = Math.hypot(globalX / (c.blockWidth/c.resolution) - ix, globalY / (c.blockWidth/c.resolution) - iy);
 					let dotsize = c.dotsizebase - scaler * 10.1;
 
 					if (dotsize < c.dotmin){
