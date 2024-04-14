@@ -1307,7 +1307,6 @@ import Lightbox from '../../code/lightbox/main'
 			updateCardInterval = setInterval(updateCardOverTime, 1360);
 			function updateCardOverTime() {
 				if (r.inView(canvas)) {
-					console.log('drawCanvas')
 					self.currentCard++
 					if (self.currentCard === self.cards.length) {
 						self.currentCard = 0

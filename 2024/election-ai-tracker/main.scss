@@ -9,7 +9,7 @@ html {
 
 .article--full {
 	background-color: #F4F4F4;
-	
+
 	/******************
 	* STYLE OVERRIDES *
 	*******************/
@@ -72,6 +72,7 @@ html {
 				font-size: 2.8rem;
 				text-shadow: none;
 				margin: 0;
+				max-width: none !important;
 			}
 		}
 
@@ -653,6 +654,8 @@ html {
 	}
 
 	&__item {
+		display: flex;
+		flex-direction: column;
 		scroll-margin-top: 60px;
 		margin-bottom: 25px !important;
 
@@ -669,19 +672,6 @@ html {
 				overflow: hidden;
 				transition: max-height 300ms cubic-bezier(0.19, 1, 0.22, 1);
 
-				&.expanded {
-					max-height: var(--height);
-					padding-bottom: 65px;
-
-					.expand-container {
-						background: none;
-
-						button svg {
-							transform: rotate(180deg);
-						}
-					}
-				}
-
 				.expand-container {
 					display: flex;
 					position: absolute;
@@ -691,6 +681,7 @@ html {
 					justify-content: center;
 					padding: 50px 0 15px;
 					background: linear-gradient(rgba(255, 255, 255, 0), white, white);
+					pointer-events: none;
 
 					button {
 						font-family: $monospace;
@@ -703,6 +694,7 @@ html {
 						border: $default-border;
 						transition: background-color 150ms ease-out;
 						cursor: pointer;
+						pointer-events: all;
 
 						svg {
 							height: 10px;
@@ -714,6 +706,19 @@ html {
 
 						&:hover {
 							background-color: #0043EF4D;
+						}
+					}
+				}
+
+				&.expanded {
+					max-height: var(--height);
+					padding-bottom: 65px;
+
+					.expand-container {
+						background: none;
+
+						button svg {
+							transform: rotate(180deg);
 						}
 					}
 				}
@@ -761,6 +766,8 @@ html {
 			flex-wrap: wrap;
 			gap: 5px;
 			margin-top: 20px;
+			max-height: 2em;
+			overflow: hidden;
 
 			span {
 				font-family: $monospace;
@@ -953,6 +960,7 @@ html {
 
 		&-desc {
 			margin-top: 20px;
+			font-size: 1.8rem;
 			line-height: 1.4em;
 		}
 
@@ -968,7 +976,7 @@ html {
 
 			ul li {
 				font-family: $moderat;
-				font-size: 1.8rem;
+				font-size: 1.6rem;
 				padding-left: 0;
 
 				a.straight-url {
@@ -984,12 +992,11 @@ html {
 		&-link {
 			--feedback: '';
 
+			align-self: flex-end;
 			height: 40px;
 			width: 40px;
 			padding: 11px;
 			margin-top: 10px;
-			margin-left: 100%;
-			transform: translateX(-100%);
 			border-radius: 50%;
 			background-color: transparent;
 			border: 1px solid var(--ash, $ash);
