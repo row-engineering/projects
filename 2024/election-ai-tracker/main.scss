@@ -1106,7 +1106,7 @@ html {
 	}
 
 	@media (min-width: $fullwell) {
-		&__item-gallery__media.image:first-child {
+		&__item-gallery__media:not(.lightbox-img):first-child {
 			max-width: none;
 		}
 	}

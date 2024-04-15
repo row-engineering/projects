@@ -42,6 +42,10 @@
 			height: 100%;
 			padding: 60px 40px;
 
+			* {
+				max-height: calc(var(--vh, 1vh) * 100 - 120px);
+			}
+
 			.image {
 				max-width: 1000px;
 				max-height: 1000px;
@@ -62,8 +66,8 @@
 
 			iframe,
 			video {
-				min-width: 70vw;
-				min-height: 70vh;
+				width: 100%;
+				height: auto;
 			}
 
 			figcaption {
