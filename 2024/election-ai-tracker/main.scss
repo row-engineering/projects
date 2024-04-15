@@ -763,13 +763,16 @@ html {
 		}
 
 		&-election > span {
+			display: inline-block;
 			color: var(--white, white);
 			background-color: var(--bright);
 			padding: 6px 8px 5px;
 			border-radius: 5px;
 
 			.pipe {
+				display: inline-block;
 				color: $bright-20;
+				transform: translateY(-1px);
 			}
 		}
 
