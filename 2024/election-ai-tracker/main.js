@@ -481,7 +481,7 @@ import Lightbox from '../../code/lightbox/main'
 
 			let items = document.querySelectorAll('.election-ai__item-wrapper')
 			items.forEach(item => {
-				if (item.clientHeight > 500) {
+				if ((item.clientHeight > 700 && r.isMobile()) || (item.clientHeight > 500 && !r.isMobile()) ) {
 					item.classList.add('tall')
 					item.insertAdjacentHTML('beforeend', '<div class="expand-container"><button>READ MORE <svg><use xlink:href="#chevron"></use></svg></button></div>')
 				}
