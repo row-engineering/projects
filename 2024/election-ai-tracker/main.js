@@ -693,7 +693,7 @@ import Lightbox from '../../code/lightbox/main'
 				let linksHTML = ''
 				relatedLinks.forEach(link => {
 					let linkHTML = ''
-					let href = ''
+					let href = false
 					let site = ''
 
 					const linkedText = link.match(/href=["|']([^"']+)/)
@@ -717,7 +717,11 @@ import Lightbox from '../../code/lightbox/main'
 					}
 					// Tweet from @sfdjsdfjhs (twitter.com) || www.newswebsite.com/2024/etc-etc-etc
 					if (site) {
-						linkHTML = href ? `${link} <span class="site">(${site})</span>` : `<a class="straight-url" href="${link}" target="_blank">${site}</a>`
+						if (href) {
+							linkHTML = `${link} <span class="site">(${site})</span>`
+						} else {
+							linkHTML = `<a class="straight-url" href="${link}" target="_blank"><span>${site}</span></a>`
+						}
 						linksHTML += `<li>${linkHTML}</li>`
 					}
 				})
