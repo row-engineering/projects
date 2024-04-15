@@ -133,8 +133,6 @@ html {
 		}
 
 		.election-ai__item-wrapper {
-			filter: drop-shadow(4px 4px rgba(0, 67, 239, 0.2));
-
 			.expand-container {
 				background: linear-gradient($transparent-black, $basalt, $basalt);
 			}
@@ -660,12 +658,13 @@ html {
 		margin-bottom: 25px !important;
 
 		&-wrapper {
+			position: relative;
 			color: var(--black);
 			background: var(--white, white);
 			padding: 25px;
 			border: 1px solid var(--bright);
 			border-radius: 5px;
-			filter: drop-shadow(4px 4px rgba(0, 67, 239, 0.2));
+			filter: drop-shadow(4px 4px #0043EF33);
 
 			&.tall {
 				max-height: 700px;
