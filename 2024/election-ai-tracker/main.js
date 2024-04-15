@@ -783,6 +783,8 @@ import Lightbox from '../../code/lightbox/main'
 				const expandBtnHTML = '<div class="expand-container"><button>READ MORE <svg><use xlink:href="#chevron"></use></svg></button></div>'
 				item.classList.add('tall')
 				item.insertAdjacentHTML('beforeend', expandBtnHTML)
+				const expandBtn = item.querySelector('.expand-container button')
+				expandBtn.addEventListener('click', (e) => this.toggleExpandedItem(e))
 			}
 		},
 
@@ -1013,10 +1015,6 @@ import Lightbox from '../../code/lightbox/main'
 			// clear all the applied filters
 			const clearFiltersBtn = document.querySelector('.filters-clear')
 			clearFiltersBtn.addEventListener('click', () => this.clearAllFilters())
-
-			// expand/collapse tall items
-			const buttons = document.querySelectorAll('.election-ai__item .expand-container button')
-			buttons.forEach(button => button.addEventListener('click', (e) => this.toggleExpandedItem(e)))
 
 			// copy item link to clipboard
 			const copyLinkBtns = document.querySelectorAll('.election-ai__item-link')
