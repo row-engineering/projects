@@ -902,6 +902,12 @@ html {
 							left: 50%;
 							transform: translate(-50%, -50%);
 							height: 100%;
+
+							+ .iframe-cover .no-preview {
+								svg {
+
+								}
+							}
 						}
 					}
 
@@ -931,6 +937,10 @@ html {
 					&:not(.lightbox-img) video + .iframe-cover .play_button {
 						top: calc(50% - 28px);
 						margin-top: 0!important;
+					}
+
+					video.ios-video {
+						background-color: var(--ash, $ash);
 					}
 
 					.play_button {

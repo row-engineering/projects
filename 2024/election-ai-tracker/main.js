@@ -644,8 +644,8 @@ import Lightbox from '../../code/lightbox/main'
 						if (isIOS()) {
 							videoHTML = `
 							<figure class="election-ai__item-gallery__media election-ai__item-gallery__media--video unloaded">
-								<video data-src="${link}"></video>
-								<span class="iframe-cover"><div class="play_button"><svg xmlns="http://www.w3.org/2000/svg" width="45" height="43" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg></div></span>
+								<video preload="metadata" data-src="${link}" class="ios-video"></video>
+								<span class="iframe-cover"><div class="play_button no_preview"><svg xmlns="http://www.w3.org/2000/svg" width="45" height="43" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg></div></span>
 							</figure>
 						`
 						} 
