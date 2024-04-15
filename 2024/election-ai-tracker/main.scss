@@ -16,6 +16,12 @@ html {
 	*******************/
 	.masthead {
 		position: absolute;
+		pointer-events: none;	// for header animation
+
+		button,
+		a {
+			pointer-events: all;
+		}
 	}
 
 	.progress-bar,
@@ -53,7 +59,8 @@ html {
 		canvas {
 			opacity: 1;
 
-			~ * {
+			~ .post-header__text,
+			~ .header-animation-placeholder {
 				pointer-events: none;
 			}
 		}
