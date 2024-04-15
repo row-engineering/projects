@@ -1074,7 +1074,7 @@ import Lightbox from '../../code/lightbox/main'
 					btn.style = '--feedback: \'Couldn\'t copy link\''
 				}
 				btn.classList.add('feedback')
-				setTimeout(() => btn.classList.remove('feedback'), 3000)
+				setTimeout(() => btn.classList.remove('feedback'), 2000)
 			}
 
 			const item = btn.closest('.election-ai__item')
