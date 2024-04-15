@@ -594,6 +594,15 @@ import Lightbox from '../../code/lightbox/main'
 								link = item['assets'][key]['900']
 							}
 						}
+
+						if (link.includes('restofworld.org/')) {
+							link = link.replace('restofworld.org/', '149346090.v2.pressablecdn.com/')
+						}
+
+						if (item['assets'][key]['original'].includes('restofworld.org/')) {
+							link = item['assets'][key]['original'].replace('restofworld.org/', '149346090.v2.pressablecdn.com/')
+						}			
+
 						imgHTML = `<img data-src=${link} data-lightbox-src="${item['assets'][key]['original']}">`
 					}
 
@@ -623,10 +632,23 @@ import Lightbox from '../../code/lightbox/main'
 					if (extension === 'mp4') {
 						videoHTML = `
 							<figure class="election-ai__item-gallery__media election-ai__item-gallery__media--video unloaded">
+								<video preload="metadata" data-src="${link}"></video>
+								<span class="iframe-cover"><div class="play_button"><svg xmlns="http://www.w3.org/2000/svg" width="45" height="43" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg></div></span>
+							</figure>
+						`
+
+						function isIOS() {
+							return /iPhone|iPad|iPod/i.test(navigator.userAgent);
+						}
+
+						if (isIOS()) {
+							videoHTML = `
+							<figure class="election-ai__item-gallery__media election-ai__item-gallery__media--video unloaded">
 								<video data-src="${link}"></video>
 								<span class="iframe-cover"><div class="play_button"><svg xmlns="http://www.w3.org/2000/svg" width="45" height="43" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg></div></span>
 							</figure>
 						`
+						} 
 					} else if (link.includes('vimeo')) {
 						const url = new URL(link)
 						let pathName = url.pathname
