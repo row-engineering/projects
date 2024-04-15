@@ -460,6 +460,7 @@ html {
 			&.empty {
 				padding: 1px;
 				background-color: $bright-10;
+				opacity: 0;
 
 				.filters-clear {
 					display: none;
@@ -473,7 +474,7 @@ html {
 				border-top: rgba(255,255,255,0.4) 1px solid;
 				background: $bright-10;
 				z-index: -2;
-			
+				opacity: 1;
 				.election-ai__filters-wrapper:not(.hide-fade) {
 					&:after {
 						content: "";
