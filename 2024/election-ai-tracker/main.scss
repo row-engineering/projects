@@ -774,12 +774,13 @@ html {
 				font-size: 1.2rem;
 				line-height: 1;
 				color: var(--ash, $pumice);
+				white-space: nowrap;
 
-				&:not(:first-child) {
-					&::before {
+				&:not(:last-child) {
+					&::after {
 						content: "•";
 						display: inline-block;
-						margin-right: 7px;
+						margin-left: 7px;
 						color: $bright-20;
 					}
 				}
