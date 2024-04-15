@@ -305,7 +305,7 @@ html {
 
 		button {
 			font-size: 1.4rem;
-			padding: 3px 15px;
+			padding: 3px 15px 1px;
 			border: 1px solid;
 			border-radius: 7px;
 			cursor: pointer;
@@ -697,8 +697,9 @@ html {
 					button {
 						font-family: $monospace;
 						font-size: 1.2rem;
+						line-height: 1;
 						text-transform: uppercase;
-						padding: 5px 16px 2px;
+						padding: 5px 16px 4px;
 						border-radius: 20px;
 						background: var(--white, white);
 						color: var(--bright);
@@ -766,7 +767,7 @@ html {
 			display: inline-block;
 			color: var(--white, white);
 			background-color: var(--bright);
-			padding: 6px 8px 5px;
+			padding: 6px 8px 4px;
 			border-radius: 5px;
 
 			.pipe {
