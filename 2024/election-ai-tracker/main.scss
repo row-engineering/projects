@@ -843,7 +843,7 @@ html {
 						}
 					}
 
-					> *:not(.iframe-cover) {
+					> *:not(.iframe-cover):not(.vsc-controller) {
 						border: 1px solid #D4D4D4;
 					}
 				}
