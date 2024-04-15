@@ -127,6 +127,9 @@ const Lightbox = {
 	close() {
 		this.lightbox.classList.remove('lightbox--open')
 		document.body.classList.remove('lightbox-open')
+		if (this.lightbox.querySelector('video, iframe')) {
+			this.clearLightbox()
+		}
 	}
 }
 

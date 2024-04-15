@@ -366,14 +366,13 @@ html {
 			&__options {
 				position: absolute;
 				width: 100vw;
-				top: 45px;
-				left: 0;
-				transition: transform 0.26s ease;
-				transform: scaleY(0);
-				transform-origin: top;
-				background: var(--bright);
+				top: 0;
+				left: 0;	
+				padding-left: 20px;
+				background-color: $bright-10;
+				//transition: top 0.26s ease, z-index 0s .5s ease;
 				pointer-events: none;
-				z-index: 10;
+				z-index: -1;
 
 				&:not(.hide-fade):after {
 					content: "";
@@ -388,8 +387,8 @@ html {
 
 				.filters-list {
 					position: relative;
-					margin: 8px auto 22px;
-					padding: 0 15px;
+					margin: 0;
+					padding: 0 20px 15px 15px;
 					overflow-x: scroll;
 
 					button {
@@ -436,12 +435,15 @@ html {
 				}
 
 				.election-ai__filters-category__options {
-					background-color: $bright-10;
-					transform: scaleY(1);
+					top: 45px;
 					pointer-events: all;
+					z-index: 10;
+					//transition: top 0.26s ease, z-index 0s ease;
 
 					.filters-list {
 						padding-left: 20px;
+						padding-bottom: 15px;
+						margin: 8px auto 5px;
 					}
 				}
 			}
@@ -458,6 +460,7 @@ html {
 		/************************************* SELECTED FILTERS ROW *************************************/
 		&-selected {
 			padding: 5px;
+			padding-bottom: 0;
 
 			&.empty {
 				padding: 1px;
@@ -478,10 +481,10 @@ html {
 						content: "";
 						position: absolute;
 						right: -20%;
-						top: 47px;
-						height: 58px;
-						width: 80%;
-						background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--body) 100%);
+						top: 50px;
+						height: 33px;
+						width: 70%;
+						background: linear-gradient(90deg, rgba(255, 255, 255, 0), $bright-10 100%);
 						pointer-events: none;
 					}
 				}
@@ -489,6 +492,7 @@ html {
 
 			.election-ai__filters-wrapper {
 				margin: auto;
+				padding-bottom: 5px;
 				gap: 30px;
 				overflow: scroll;
 			}

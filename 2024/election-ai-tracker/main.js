@@ -601,7 +601,7 @@ import Lightbox from '../../code/lightbox/main'
 								link = item['assets'][key]['900']
 							}
 						}
-						imgHTML = `<img data-src=${link} data-largesrc="${item['assets'][key]['original']}">`
+						imgHTML = `<img data-src=${link} data-lightbox-src="${item['assets'][key]['original']}">`
 					}
 
 					const imageHTML = `
