@@ -748,6 +748,7 @@ html {
 
 		&-meta {
 			color: var(--bright);
+			margin-bottom: 8px;
 
 			&__date::before {
 				content: '•';
@@ -760,20 +761,24 @@ html {
 		&-head {
 			font-family: $moderat;
 			font-size: 2.2rem;
-			margin: 8px 0 12px !important;
+			margin-bottom: 12px !important;
 		}
 
-		&-election > span {
-			display: inline-block;
-			color: var(--white, white);
-			background-color: var(--bright);
-			padding: 6px 8px 4px;
-			border-radius: 5px;
+		&-election {
+			margin-bottom: 15px;
 
-			.pipe {
+			> span {
 				display: inline-block;
-				color: $bright-20;
-				transform: translateY(-1px);
+				color: var(--white, white);
+				background-color: var(--bright);
+				padding: 6px 8px 4px;
+				border-radius: 5px;
+
+				.pipe {
+					display: inline-block;
+					color: $bright-20;
+					transform: translateY(-1px);
+				}
 			}
 		}
 
@@ -1122,8 +1127,12 @@ html {
 				}
 			}
 
+			&-meta {
+				margin-bottom: 10px;
+			}
+
 			&-head {
-				margin: 10px 0 15px !important;
+				margin-bottom: 15px !important;
 			}
 
 			&-gallery__media:first-child {
