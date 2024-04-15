@@ -306,6 +306,8 @@ import Lightbox from '../../code/lightbox/main'
 			postHeader.classList.add('complete')
 
 			this.insertItems(postContent)
+			this.collapseTallItems()
+
 			this.insertCollabCredit()
 		},
 
@@ -478,19 +480,6 @@ import Lightbox from '../../code/lightbox/main'
 			monthsHTML += '</div><div class="election-ai__nodata hidden"><h3>No results found</h3><p>Try another set of filters to see more posts</p></div>'
 
 			postContent.insertAdjacentHTML('beforeend', monthsHTML)
-
-			let items = document.querySelectorAll('.election-ai__item-wrapper')
-			items.forEach(item => {
-				if ((item.clientHeight > 700 && r.isMobile()) || (item.clientHeight > 500 && !r.isMobile()) ) {
-					item.classList.add('tall')
-					item.insertAdjacentHTML('beforeend', '<div class="expand-container"><button>READ MORE <svg><use xlink:href="#chevron"></use></svg></button></div>')
-				}
-			})
-
-			let buttons = document.querySelectorAll('.election-ai__item .expand-container button')
-			buttons.forEach(button => {
-				button.addEventListener('click', (e) => this.expandItem(e))
-			})
 		},
 
 		getElectionDateHTML(item) {
@@ -738,6 +727,39 @@ import Lightbox from '../../code/lightbox/main'
 			return relatedLinksHTML
 		},
 
+		collapseTallItems() {
+				// when gallery media loads, check if the containing item has become too tall, and collapse it
+				const observer = new MutationObserver(mutations => {
+				mutations.forEach(mutationRecord => {
+					const item = mutationRecord.target.closest('.election-ai__item-wrapper')
+					this.collapseTallItem(item)
+				})
+			})
+
+			const items = document.querySelectorAll('.election-ai__item-wrapper')
+			items.forEach(item => {
+				this.collapseTallItem(item)
+
+				const galleryItems = item.querySelectorAll('.election-ai__item-gallery figure')
+				galleryItems.forEach(media => {
+					if (media.classList.contains('loaded')) {
+						this.collapseTallItem(item)
+					} else {
+						observer.observe(media, { attributes : true, attributeFilter : ['class', 'className'] })
+					}
+				})
+			})
+		},
+
+		collapseTallItem(item) {
+			const tooTall = r.isMobile() ? item.clientHeight > 700 : item.clientHeight > 500
+			if (tooTall && !item.classList.contains('tall')) {
+				const expandBtnHTML = '<div class="expand-container"><button>READ MORE <svg><use xlink:href="#chevron"></use></svg></button></div>'
+				item.classList.add('tall')
+				item.insertAdjacentHTML('beforeend', expandBtnHTML)
+			}
+		},
+
 		insertCollabCredit() {
 			const collabHTML = `
 				<div class="election-ai__collab">
@@ -748,19 +770,6 @@ import Lightbox from '../../code/lightbox/main'
 			const addtlContribs = document.querySelector('.post-footer__contributors')
 			if (addtlContribs) {
 				addtlContribs.insertAdjacentHTML('beforeend', collabHTML)
-			}
-		},
-
-		expandItem(e) {
-			const button = e.target
-			const item = button.closest('.election-ai__item-wrapper')
-			if (item.classList.contains('expanded')) {
-				item.classList.remove('expanded')
-				button.innerHTML = 'Read More<svg><use xlink:href="#chevron"></use></svg>'
-			} else {
-				item.style.setProperty('--height', `${item.scrollHeight + 70}px`)
-				item.classList.add('expanded')
-				button.innerHTML = 'Read Less<svg><use xlink:href="#chevron"></use></svg>'
 			}
 		},
 
@@ -979,6 +988,10 @@ import Lightbox from '../../code/lightbox/main'
 			const clearFiltersBtn = document.querySelector('.filters-clear')
 			clearFiltersBtn.addEventListener('click', () => this.clearAllFilters())
 
+			// expand/collapse tall items
+			const buttons = document.querySelectorAll('.election-ai__item .expand-container button')
+			buttons.forEach(button => button.addEventListener('click', (e) => this.toggleExpandedItem(e)))
+
 			// copy item link to clipboard
 			const copyLinkBtns = document.querySelectorAll('.election-ai__item-link')
 			copyLinkBtns.forEach(btn => btn.addEventListener('click', (e) => this.copyLink(e.currentTarget)))
@@ -1013,6 +1026,19 @@ import Lightbox from '../../code/lightbox/main'
 					})	
 				}
 			})
+		},
+
+		toggleExpandedItem(e) {
+			const button = e.target
+			const item = button.closest('.election-ai__item-wrapper')
+			if (item.classList.contains('expanded')) {
+				item.classList.remove('expanded')
+				button.innerHTML = 'Read More<svg><use xlink:href="#chevron"></use></svg>'
+			} else {
+				item.style.setProperty('--height', `${item.scrollHeight + 70}px`)
+				item.classList.add('expanded')
+				button.innerHTML = 'Read Less<svg><use xlink:href="#chevron"></use></svg>'
+			}
 		},
 
 		copyLink(btn) {
