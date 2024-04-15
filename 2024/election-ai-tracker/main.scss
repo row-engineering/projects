@@ -737,7 +737,7 @@ html {
 		&-meta {
 			color: var(--bright);
 
-			&__country::before {
+			&__date::before {
 				content: '•';
 				display: inline-block;
 				margin-right: 7px;

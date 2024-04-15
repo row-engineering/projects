@@ -444,15 +444,15 @@ import Lightbox from '../../code/lightbox/main'
 						const tagsList = this.getTags(item).map(t => t.toLowerCase()).join('|')
 
 						const dateObj = item['incident-date']
-						const date = `${dateObj.getDate()} ${this.monthAbbrs[item['month']]} ${dateObj.getFullYear()}`
+						const date = dateObj.getDate() !== 1 ? `${dateObj.getDate()} ${this.monthAbbrs[item['month']]} ${dateObj.getFullYear()}` : ''
 
 						const itemHTML = `
 						<li id="${item['slug']}" class="election-ai__item" data-month="${fullMonth}" data-country="${countryList}" data-tag="${tagsList}">
 							<div class="election-ai__item-wrapper">
 								<div class="election-ai__item__col-1">
 									<div class="election-ai__item-meta meta">
-										<span class="election-ai__item-meta__date">${date}</span>
 										${item['country'] ? `<span class="election-ai__item-meta__country">${item['country'][0]}</span>` : ''}
+										${date ? `<span class="election-ai__item-meta__date">${date}</span>` : ''}
 									</div>
 									<h3 class="election-ai__item-head">${item['title']}</h3>
 									${this.getElectionDateHTML(item)}
