@@ -480,6 +480,17 @@ import Lightbox from '../../code/lightbox/main'
 			monthsHTML += '</div><div class="election-ai__nodata hidden"><h3>No results found</h3><p>Try another set of filters to see more posts</p></div>'
 
 			postContent.insertAdjacentHTML('beforeend', monthsHTML)
+
+			let videos = document.querySelectorAll('.election-ai__item-gallery__media--video:not(:first-child) video') 
+			videos.forEach((video) => {
+				video.addEventListener( 'loadedmetadata', function (e) {
+					let width = this.videoWidth
+					let height = this.videoHeight
+					if (height > width) {
+						video.style.height = (height / width) * 100 + '%'
+					}
+				}, false );
+            })
 		},
 
 		getElectionDateHTML(item) {
@@ -631,9 +642,9 @@ import Lightbox from '../../code/lightbox/main'
 					let videoHTML
 					if (extension === 'mp4') {
 						videoHTML = `
-							<figure class="election-ai__item-gallery__media election-ai__item-gallery__media--video unloaded">
+						<figure class="election-ai__item-gallery__media election-ai__item-gallery__media--video unloaded">
 							<video preload="metadata" data-src="${link}#t=0.001" class="ios-video"></video>
-								<span class="iframe-cover"><div class="play_button no_preview"><svg xmlns="http://www.w3.org/2000/svg" width="45" height="43" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg></div></span>
+							<span class="iframe-cover"><div class="play_button no_preview"><svg xmlns="http://www.w3.org/2000/svg" width="45" height="43" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg></div></span>
 						</figure>`
 					} else if (link.includes('vimeo')) {
 						const url = new URL(link)
