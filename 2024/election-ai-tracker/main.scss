@@ -1111,7 +1111,10 @@ html {
 
 	&__collab {
 		font-family: $moderat;
-
+		a {
+			text-decoration: none;
+			border-bottom: 0;
+		}
 		svg {
 			display: block;
 			width: 100px;
