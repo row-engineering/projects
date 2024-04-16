@@ -293,34 +293,34 @@ import Lightbox from '../../code/lightbox/main'
 		 * CONTENT *
 		 ***********/
 		insertContent() {
-			const postContent = document.querySelector('.post-content')
-			const postHeader = document.querySelector('.post-header')
+			this.postContent = document.querySelector('.post-content')
+			this.postHeader = document.querySelector('.post-header')
 
-			this.movePostContent(postContent, postHeader)
-			this.insertRecentlyUpdated(postHeader)
+			this.movePostContent()
+			this.insertRecentlyUpdated()
 
 			AIHeader.init()
 
-			this.insertFilters(postContent)
+			this.insertFilters()
 
-			postHeader.classList.add('complete')
+			this.postHeader.classList.add('complete')
 
-			this.insertItems(postContent)
+			this.insertItems()
 			this.collapseTallItems()
 
 			this.insertCollabCredit()
 		},
 
-		movePostContent(postContent, postHeader) {
+		movePostContent() {
 			const container = document.createElement('div')
 			container.className = 'election-ai__intro'
-			while (postContent.childNodes.length > 0) {
-				container.appendChild(postContent.childNodes[0]);
+			while (this.postContent.childNodes.length > 0) {
+				container.appendChild(this.postContent.childNodes[0]);
 			}
-			postHeader.appendChild(container);
+			this.postHeader.appendChild(container);
 		},
 
-		insertRecentlyUpdated(postHeader) {
+		insertRecentlyUpdated() {
 			const currentDate = new Date()
 
 			let recentlyUpdatedHTML = ''
@@ -361,10 +361,10 @@ import Lightbox from '../../code/lightbox/main'
 				`
 			}
 
-			postHeader.insertAdjacentHTML('beforeend', recentlyUpdatedHTML)
+			this.postHeader.insertAdjacentHTML('beforeend', recentlyUpdatedHTML)
 		},
 
-		insertFilters(postContent) {
+		insertFilters() {
 			let filtersHTML = ''
 			Object.keys(this.data.filters).forEach(category => {
 				let categoryName
@@ -415,10 +415,10 @@ import Lightbox from '../../code/lightbox/main'
 				</div>
 			</div>
 			`
-			postContent.insertAdjacentHTML('beforeend', filtersBarHTML)
+			this.postContent.insertAdjacentHTML('beforeend', filtersBarHTML)
 		},
 
-		insertItems(postContent) {
+		insertItems() {
 			let monthsHTML = '<div class="election-ai__months">'
 
 			for (let monthIdx = 11; monthIdx >= 0; monthIdx--) {
@@ -479,7 +479,7 @@ import Lightbox from '../../code/lightbox/main'
 			}
 			monthsHTML += '</div><div class="election-ai__nodata hidden"><h3>No results found</h3><p>Try another set of filters to see more posts</p></div>'
 
-			postContent.insertAdjacentHTML('beforeend', monthsHTML)
+			this.postContent.insertAdjacentHTML('beforeend', monthsHTML)
 
 			let videos = document.querySelectorAll('.election-ai__item-gallery__media--video:not(:first-child) video') 
 			videos.forEach((video) => {
@@ -490,7 +490,7 @@ import Lightbox from '../../code/lightbox/main'
 						video.style.height = (height / width) * 100 + '%'
 					}
 				}, false );
-            })
+			})
 
 			let featuredVids = document.querySelectorAll('.election-ai__item-gallery__media--video:first-child video') 
 			featuredVids.forEach((video) => {
@@ -501,7 +501,7 @@ import Lightbox from '../../code/lightbox/main'
 						video.parentElement.classList.add('vertical')
 					}
 				}, false );
-            })
+			})
 		},
 
 		getElectionDateHTML(item) {
@@ -871,7 +871,10 @@ import Lightbox from '../../code/lightbox/main'
 			const filterSelected = this.selectedFilters[cat].indexOf(val) > -1
 			filterSelected ? this.deselectFilter(cat, val) : this.selectFilter(cat, val, btn)
 
-			// check to see if overflows
+			// scroll to top
+			scrollTo(0, this.postHeader.clientHeight)
+
+			// check to see if selected filters overflow
 			this.toggleFiltersFade(this.selectedFiltersList)
 
 			this.updateResults()
