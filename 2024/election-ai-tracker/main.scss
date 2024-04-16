@@ -45,7 +45,7 @@ html {
 		max-width: none;
 		height: auto;
 		min-height: calc(var(--vh, 1vh) * 100);
-    padding-top: 20vh;
+    padding-top: calc(25vh - 70px);	// 70px = 40px text animation top margin + 30px approx. height of title
 		padding-bottom: 80px;
 
 		> * {
@@ -100,6 +100,12 @@ html {
 
 			& > * {
 				opacity: 1;
+			}
+		}
+
+		@media (min-width: $tablet) {
+			&__text__title {
+				font-size: 4.4rem;
 			}
 		}
 

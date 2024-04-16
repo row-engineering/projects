@@ -307,6 +307,7 @@ import Lightbox from '../../code/lightbox/main'
 
 			this.insertItems()
 			this.collapseTallItems()
+			this.sizeVideoThumbnails()
 
 			this.insertCollabCredit()
 		},
@@ -480,28 +481,6 @@ import Lightbox from '../../code/lightbox/main'
 			monthsHTML += '</div><div class="election-ai__nodata hidden"><h3>No results found</h3><p>Try another set of filters to see more posts</p></div>'
 
 			this.postContent.insertAdjacentHTML('beforeend', monthsHTML)
-
-			let videos = document.querySelectorAll('.election-ai__item-gallery__media--video:not(:first-child) video') 
-			videos.forEach((video) => {
-				video.addEventListener( 'loadedmetadata', function (e) {
-					let width = this.videoWidth
-					let height = this.videoHeight
-					if (height > width) {
-						video.style.height = (height / width) * 100 + '%'
-					}
-				}, false );
-			})
-
-			let featuredVids = document.querySelectorAll('.election-ai__item-gallery__media--video:first-child video') 
-			featuredVids.forEach((video) => {
-				video.addEventListener( 'loadedmetadata', function (e) {
-					let width = this.videoWidth
-					let height = this.videoHeight
-					if (height > width) {
-						video.parentElement.classList.add('vertical')
-					}
-				}, false );
-			})
 		},
 
 		getElectionDateHTML(item) {
@@ -623,7 +602,7 @@ import Lightbox from '../../code/lightbox/main'
 
 						if (item['assets'][key]['original'].includes('restofworld.org/')) {
 							link = item['assets'][key]['original'].replace('restofworld.org/', '149346090.v2.pressablecdn.com/')
-						}			
+						}
 
 						imgHTML = `<img data-src=${link} data-lightbox-src="${item['assets'][key]['original']}">`
 					}
@@ -759,6 +738,24 @@ import Lightbox from '../../code/lightbox/main'
 			}
 
 			return relatedLinksHTML
+		},
+
+		sizeVideoThumbnails() {
+			let videos = document.querySelectorAll('.election-ai__item-gallery__media--video video') 
+			videos.forEach((video) => {
+				video.addEventListener( 'loadedmetadata', function (e) {
+					let width = this.videoWidth
+					let height = this.videoHeight
+					if (height > width) {
+						const isFeaturedMedia = (video === video.parentElement.firstElementChild)
+						if (isFeaturedMedia) {
+							video.parentElement.classList.add('vertical')
+						} else {
+							video.style.height = (height / width) * 100 + '%'
+						}
+					}
+				}, false );
+			})
 		},
 
 		collapseTallItems() {
@@ -1285,7 +1282,7 @@ import Lightbox from '../../code/lightbox/main'
 		},
 
 		insertAnimationSpaceholder() {
-			const animationSpacePlaceholder = '<div class="header-animation-placeholder" style="width: 100%; max-width: 820px; height: calc(min(100vw, 820px) / 2.8); margin: 80px 0;"></div>'
+			const animationSpacePlaceholder = '<div class="header-animation-placeholder" style="width: 100%; max-width: 820px; height: calc(min(100vw, 820px) / 2.8); margin: 40px 0;"></div>'
 			const headerText = this.header.querySelector('.post-header__text')
 			if (headerText) {
 				headerText.insertAdjacentHTML('afterend', animationSpacePlaceholder)
