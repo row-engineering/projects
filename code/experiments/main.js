@@ -91,9 +91,6 @@ var labs = {
 	getDarkModeToggle: function() {
 		return `
 			<div class="dm-select" data-selected="auto">
-				<input type="radio" name="dark-mode" value="off">
-				<input type="radio" name="dark-mode" value="auto" checked>
-				<input type="radio" name="dark-mode" value="on">
 				<div class="dm-select__slider">
 					<span class="dm-select__toggle">
 						<svg data-icon="daymode" aria-label="Turn night mode off"><use xlink:href="#daymode"></use></svg>
