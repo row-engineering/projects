@@ -491,6 +491,17 @@ import Lightbox from '../../code/lightbox/main'
 					}
 				}, false );
             })
+
+			let featuredVids = document.querySelectorAll('.election-ai__item-gallery__media--video:first-child video') 
+			featuredVids.forEach((video) => {
+				video.addEventListener( 'loadedmetadata', function (e) {
+					let width = this.videoWidth
+					let height = this.videoHeight
+					if (height > width) {
+						video.parentElement.classList.add('vertical')
+					}
+				}, false );
+            })
 		},
 
 		getElectionDateHTML(item) {
