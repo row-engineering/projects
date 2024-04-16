@@ -575,6 +575,7 @@ html {
 	/********************************** MONTH GROUP **********************************/
 	&__months {
 		max-width: 100vw;
+		min-height: calc(100 * var(--vh, 1vh));
 	}
 
 	&__month {
