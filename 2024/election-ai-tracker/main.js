@@ -1048,7 +1048,8 @@ import Lightbox from '../../code/lightbox/main'
 				if (!window.lastUpdatedContent || window.lastUpdatedContent + 500 < new Date().getTime()) {
 					this.filterCategories.forEach(filter => {
 						filter.classList.remove('category-open')
-					})	
+					})
+					this.updateActiveItem()
 				}
 			})
 		},
