@@ -25,7 +25,7 @@ import Lightbox from '../../code/lightbox/main'
 		loadData() {
 			let dataPath = '/wp-content/projects/data/election-ai/data-full.json'
 			if (location.pathname.indexOf('dummy-data') > -1) {
-				dataPath = '/wp-content/projects/2024/election-ai-tracker/data.json'
+				dataPath = '/wp-content/projects/2024/election-ai-tracker/dummy-data.json'
 			}
 			ajax(dataPath, this.checkResponse.bind(this), () => console.error('Failed to fetch data') )
 		},
@@ -503,7 +503,9 @@ import Lightbox from '../../code/lightbox/main'
 
 			monthsHTML += `
 				<div class="election-ai__nodata hidden">
-					<h3>No results found</h3><p>Try another set of filters to see more posts</p>
+					<img src="/wp-content/projects/2024/election-ai-tracker/womp-womp.svg">
+					<h3>No results found</h3>
+					<p>Try another set of filters to see more posts</p>
 				</div>
 			`
 
@@ -828,7 +830,7 @@ import Lightbox from '../../code/lightbox/main'
 			this.filterBtns = document.querySelectorAll('.election-ai__filters-category__options .filters-list button')
 			this.selectedFiltersRow = document.querySelector('.election-ai__filters-selected')
 			this.selectedFiltersList = this.selectedFiltersRow.querySelector('ul')
-			this.emptyResultsDiv = document.querySelector('.election-ai__nodata')
+			this.noResultsMsg = document.querySelector('.election-ai__nodata')
 		},
 
 		/*************
@@ -961,11 +963,10 @@ import Lightbox from '../../code/lightbox/main'
 		updateResults() {
 			this.displayHideItems()
 			this.displayHideGroups()
-			window.lastUpdatedContent = new Date().getTime()
+			this.displayHideNoResultsMsg()
 		},
 
 		displayHideItems() {
-			let itemCount = 0
 			// loop through each item
 			this.itemEls.forEach(item => {
 				let filterMatch = true
@@ -998,16 +999,7 @@ import Lightbox from '../../code/lightbox/main'
 					}
 				})
 				filterMatch ? item.classList.remove('hidden') : item.classList.add('hidden')
-				if (filterMatch) {
-					itemCount += 1
-				}
 			})
-
-			if (itemCount === 0) {
-				this.emptyResultsDiv.classList.remove('hidden')
-			} else {
-				this.emptyResultsDiv.classList.add('hidden')
-			}
 		},
 
 		displayHideGroups() {
@@ -1019,6 +1011,17 @@ import Lightbox from '../../code/lightbox/main'
 					g.classList.remove('hidden')
 				}
 			})
+		},
+
+		displayHideNoResultsMsg() {
+			let noResults = true
+			for (let i = 0, l = this.monthGroups.length; i < l; i++) {
+				if (!this.monthGroups[i].classList.contains('hidden')) {
+					noResults = false
+					break
+				}
+			}
+			noResults ? this.noResultsMsg.classList.remove('hidden') : this.noResultsMsg.classList.add('hidden')
 		},
 
 		/*******************
@@ -1067,12 +1070,10 @@ import Lightbox from '../../code/lightbox/main'
 			})
 
 			window.addEventListener('throttledscroll', () => {
-				if (!window.lastUpdatedContent || window.lastUpdatedContent + 500 < new Date().getTime()) {
-					this.filterCategories.forEach(filter => {
-						filter.classList.remove('category-open')
-					})
-					this.updateActiveItem()
-				}
+				this.filterCategories.forEach(filter => {
+					filter.classList.remove('category-open')
+				})
+				this.updateActiveItem()
 			})
 		},
 
