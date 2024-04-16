@@ -3,6 +3,7 @@
 .simple-lightbox {
 	&.lightbox-open {
 		overflow: hidden;
+		touch-action:none;
 	}
 
 	.image__container,
