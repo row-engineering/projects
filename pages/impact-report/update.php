@@ -61,6 +61,12 @@ class Impact_Report {
 			"<!-- This is Squarespace. -->" => "",
 			"https://sunfish-arugula-22c3.squarespace.com" => $this->config['canonical_url'],
 		);
+
+		// Don't index unless Production
+		if ($this->config['env'] !== 'org') {
+			$html = str_replace("</title>", "</title>\n<meta name='robots' content='noindex, nofollow' />", $html);
+		}
+
 		foreach ($findReplaceList as $find => $replace) {
 			$html = str_replace($find, $replace, $html);
 		}
