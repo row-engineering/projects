@@ -3,7 +3,7 @@
 (function() {
 	const OfficeHours = {
 		init() {
-			this.container = document.querySelector('.image__wrapper.parallax')
+			this.container = document.querySelector('.post-header__image .image__wrapper')
 
 			if (!this.container) return
 

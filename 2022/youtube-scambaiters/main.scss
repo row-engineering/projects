@@ -74,7 +74,7 @@ article:not(.mast-ahoy) .masthead-eyebrow {
 		}
 
 		&__image {
-			.image__wrapper.parallax img {
+			.post-header__image .image__wrapper img {
 				/* stylelint-disable-next-line declaration-no-important */
 				transform: none !important;
 			}

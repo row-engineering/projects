@@ -117,23 +117,14 @@
 				height: fit-content;
 				padding-bottom: 0;
 
-				&.image__container--parallax {
-					height: fit-content;
-					padding-bottom: 0;
-				}
-
 				.image__wrapper {
-					position: absolute;
+					position: relative;
 					display: grid;
 					grid-template-columns: repeat(12, 1fr);
+					height: fit-content;
 					z-index: 100;
 					pointer-events: none;
 					overflow: visible;
-
-					&.parallax {
-						height: fit-content;
-						position: relative;
-					}
 
 					.internet-cafes__header-text {
 						color: transparent;
