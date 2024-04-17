@@ -400,38 +400,22 @@ const TechMarkets = {
 
     updateCurrentArticle(article) {
       const pageTitle = article.hed
-			this.mastHed.innerHTML = article.hed
+		this.mastHed.innerHTML = article.hed
 
-			if (!this.navigating) {
-				history.pushState({ article: pageTitle }, '', article.path)
-				document.title = window.dataLayer.title = pageTitle
-			}
+		if (!this.navigating) {
+			history.pushState({ article: pageTitle }, '', article.path)
+			document.title = window.dataLayer.title = pageTitle
+		}
 
-			window.dataLayer.location = location.href
-			window.dataLayer.page = location.pathname
-
-			gtag('event', 'page_view', {
-				page_title: pageTitle,
-				page_location: location.href,
-				page_path: location.pathname,
-			})
-			gtag('event', `Dynamic PV - ${r.isMobile() ? 'Mobile' : 'Desktop'}`, {
-				'event_category': 'Infinite Scroll - Package',
-				'event_label': location.pathname,
-				'value': this.currentIdx + 1
-			})
-
-			// if we're still on the same article after 10 sec, not speed-scrolling, send a 'quality pageview'
-			const prevArticle = pageTitle
-			setTimeout(() => {
-				if (prevArticle === document.title) {
-					gtag('event', `Engaged PV - ${r.isMobile() ? 'Mobile' : 'Desktop'}`, {
-						'event_category': 'Infinite Scroll - Package',
-						'event_label': location.pathname,
-						'value': this.currentIdx + 1
-					})
+		window.dataLayer.location = location.href
+		window.dataLayer.page = location.pathname
+		const pageloadEvent = new CustomEvent('new_pageload', { 
+			detail: {
+				'prevArticle' : pageTitle
 				}
-			}, 10000)
+			})
+			
+		window.dispatchEvent(pageloadEvent)
     },
 
     manageHistory(event) {

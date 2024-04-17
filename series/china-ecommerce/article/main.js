@@ -266,19 +266,12 @@ import Baubles from '../baubles/main'
 			window.dataLayer.location = location.href
 			window.dataLayer.page = location.pathname
 
-			gtag('event', 'page_view', {
-				page_title: pageTitle
-			})
-
-			// if we're still on the same article after 10 sec, not speed-scrolling, send a 'quality pageview'
-			const prevArticle = pageTitle
-			setTimeout(() => {
-				if (prevArticle === document.title) {
-					gtag('event', 'enagaged_pageview', {
-						page_title: pageTitle
-					})
+			const pageloadEvent = new CustomEvent('new_pageload', { 
+				detail: {
+				  'prevArticle' : pageTitle
 				}
-			}, 10000)
+			})
+			window.dispatchEvent(pageloadEvent)				
 		},
 
 		manageHistory(event) {
