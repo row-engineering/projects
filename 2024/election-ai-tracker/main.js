@@ -85,9 +85,6 @@ import Lightbox from '../../code/lightbox/main'
 
 			// order months & items in reverse chron order
 			this.arrangeItemsChronologically()
-
-			console.log(this.data.items)
-			// debugger
 		},
 
 		isItemValid(item) {
