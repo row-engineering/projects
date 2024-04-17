@@ -5,10 +5,11 @@
 }
 
 .embed--restofworld.embed--fullwidth {
-	height: calc(100 * var(--vh, 1vh) - 20px);
+	height: calc(100 * var(--vh, 1vh));
 	width: 100vw;
 	max-width: none;
 	padding: 0;
+	// top: 0;
 	margin-left: calc((100vw - $maxwidth) / 2 * -1);
 
 	.embed__wrapper,
