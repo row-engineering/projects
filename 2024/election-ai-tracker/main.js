@@ -1088,6 +1088,14 @@ import Lightbox from '../../code/lightbox/main'
 				item.style.setProperty('--height', `${item.scrollHeight + 70}px`)
 				item.classList.add('expanded')
 				button.innerHTML = 'Read Less<svg><use xlink:href="#chevron"></use></svg>'
+				const itemContainer = item.closest('.election-ai__item')
+				const id = itemContainer.id
+				const link = location.origin + location.pathname + '#/' + id
+				const cardTitle = item.querySelector('.election-ai__item-head').innerText
+				gtag('event', 'click_read_more', {
+					'link_id': link,
+					'link_text': cardTitle,
+				})
 			}
 		},
 
@@ -1104,9 +1112,14 @@ import Lightbox from '../../code/lightbox/main'
 			}
 
 			const item = btn.closest('.election-ai__item')
+			const itemTitle = item.querySelector('.election-ai__item-head').innerText
 			const id = item.id
 			const link = location.origin + location.pathname + '#/' + id
 			copyContent(link)
+			gtag('event', 'copy_anchor_link', {
+				'link_id': link,
+				'link_text': itemTitle,
+			})
 		},
 
 		updateActiveItem() {
