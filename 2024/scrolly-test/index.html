@@ -18,13 +18,15 @@
 
 	<script>
 		(function(){
-			// document.body.addEventListener('scroll', function() {
-			// 	var scrollHeight = document.body.scrollHeight
-			// 	if (document.documentElement.scrollTop === 0 || document.documentElement.scrollTop === scrollHeight) {
-			// 		console.log('release')
-			// 		parent.postMessage('release')
-			// 	}
-			// })
+			var screenHeight = innerHeight
+			var scrollHeight = document.body.scrollHeight
+			window.addEventListener('scroll', function() {
+				var scrollTop = document.documentElement.scrollTop
+				if (scrollTop === 0 || scrollTop + screenHeight === scrollHeight) {
+					// debugger
+					parent.postMessage('release', '*')
+				}
+			})
 		})()
 	</script>
 </body>
