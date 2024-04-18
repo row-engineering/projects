@@ -28,17 +28,6 @@ body {
 	}
 }
 
-/* Nav: Mobile */
-
-.header {
-	.header-burger .top-bun,
-	.header-burger .patty,
-	.header-burger .bottom-bun {
-		background-color: white;
-		height: 3px;
-	}
-}
-
 /* Nav: Desktop */
 
 ul#row-nav-desktop {
@@ -74,6 +63,15 @@ ul#row-nav-desktop {
 }
 
 /* Nav: Mobile */
+
+.header .header-announcement-bar-wrapper {
+	.header-burger .top-bun,
+	.header-burger .patty,
+	.header-burger .bottom-bun {
+		background-color: white;
+		height: 3px;
+	}
+}
 
 ul#row-nav-mobile li,
 ul#row-nav-mobile li a {
