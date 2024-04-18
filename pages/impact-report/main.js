@@ -7,7 +7,7 @@ const Row = {
 	},
 
 	addNavigation(){
-		const sections = this.getNavigationItems(true)
+		const sections = this.getNavigationItems(false)
 		this.renderNavigation(sections)
 	},
 
