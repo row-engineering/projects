@@ -413,7 +413,6 @@ html {
 					position: relative;
 					margin: 8px auto 0;
 					padding: 0 20px 15px 15px;
-					overflow-x: scroll;
 
 					button {
 						font-size: 1.4rem;
@@ -467,6 +466,7 @@ html {
 					.filters-list {
 						padding-bottom: 10px;
 						margin: 8px auto 0;
+						overflow-x: scroll;
 					}
 				}
 			}
@@ -514,6 +514,10 @@ html {
 						background: linear-gradient(90deg, rgba(255, 255, 255, 0), $bright-10 100%);
 						pointer-events: none;
 					}
+				}
+
+				.election-ai__filters-wrapper.hide-fade {
+					scrollbar-width: none;
 				}
 			}
 
