@@ -40,7 +40,7 @@
 			this.container = document.querySelector('.placement[data-position="1"]')
       let markup = `
       <div class="inline-newsletter inline-newsletter--exporter inline-newsletter--exporter-series">
-        <p>Sign up to our weekly newsletter featuring the latest on U.S. tech giants and their impact outside the West.</p>
+        <p>Like what you're reading? Sign up to our newsletter featuring the latest on U.S. tech giants and their impact outside the West.</p>
           <div class="inline-newsletter__form">
             <form data-newsletter-id="exporter" class="newsletter-form form form--short form--bright" action="https://gmail.us20.list-manage.com/subscribe/post?u=c76200c89df50977d8e39d720&amp;id=b91e039431" method="post" data-location="Contributor Callout">
               <div class="newsletter-form__field form__field form__field--email">
