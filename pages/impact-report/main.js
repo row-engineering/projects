@@ -25,8 +25,10 @@ const Row = {
 				if (ancestor) {
 					//  Add ID so anchor links will work
 					const id = 'section-' + label.toLowerCase().replaceAll(' ', '-')
+					if (id === 'section-impact-report') {
+						continue
+					}
 					ancestor.id = id
-					
 					const menuItem = `<li class="section-link"><a href="#${id}">${label}</a></li>`
 					sections.push(menuItem)
 				}
