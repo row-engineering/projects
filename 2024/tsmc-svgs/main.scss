@@ -1,21 +1,42 @@
-.svg-image-fade.loaded {
-	.image__wrapper::after {
-		content: '';
-    background: var(--urlPortrait);
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-		opacity: 1;
-		transition: opacity 500ms ease-in;
+@import '../../symlinked-styles/production/variables';
 
-		@media (orientation: landscape), (min-height: 900px) {
-			background: var(--urlLandscape);
+.svg-image-fade.loaded {
+	.image__wrapper {
+		&::before,
+		&::after {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+		}
+
+		&::before {
+			background: $charcoal;
+			opacity: 0;
+			transition: opacity 300ms ease-out;
+			z-index: 1;
+		}
+
+		&::after {
+			background: var(--urlPortrait);
+			opacity: 1;
+			transition: opacity 500ms ease-in 150ms;
+
+			@media (orientation: landscape), (min-height: 900px) {
+				background: var(--urlLandscape);
+			}
 		}
 	}
 
-	&.invisible .image__wrapper::after {
-		opacity: 0;
+	&.invisible .image__wrapper {
+		&::before {
+			opacity: .75;
+		}
+
+		&::after {
+			opacity: 0;
+		}
 	}
 }
