@@ -3,25 +3,57 @@
 		init() {
 			this.images = document.querySelectorAll('.image.svg-image')
 			this.insertSVGs()
+			this.addFadeInObserver()
 		},
 
 		insertSVGs() {
 			this.images.forEach(figure => {
 				const indexMatch = figure.className.match(/\bsvg\-image\-([\d]+)\b/)
 				if (indexMatch) {
+					const index = indexMatch[1]
 					const img = figure.querySelector('img')
 					const loaded = !img.dataset.src
 					const dataAttr = loaded ? '' : 'data-'
-					
+					const ext = figure.classList.contains('svg-image-fade') ? 'jpg' : 'svg'
+
 					const imgWrapper = figure.querySelector('.image__wrapper')
 					const imgHTML = `
 						<picture>
-							<source media="(orientation: landscape), (min-height: 900px)" ${dataAttr}srcset="${_row.cdn}/wp-content/projects/2024/tsmc-svgs/assets/tsmc-${indexMatch[1]}-landscape.svg">
-							<source ${dataAttr}srcset="${_row.cdn}/wp-content/projects/2024/tsmc-svgs/assets/tsmc-${indexMatch[1]}-portrait.svg">
-							<img ${dataAttr}src="${loaded ? img.src : img.dataset.src}" sizes="${img.sizes}">
+							<source media="(orientation: landscape), (min-height: 900px)" ${dataAttr}srcset="${_row.cdn}/wp-content/projects/2024/tsmc-svgs/assets/tsmc-${index}-landscape.${ext}">
+							<source ${dataAttr}srcset="${_row.cdn}/wp-content/projects/2024/tsmc-svgs/assets/tsmc-${index}-portrait.${ext}">
+							<img ${dataAttr}src="${loaded ? img.src : img.dataset.src}" sizes="${img.sizes}" alt="${img.alt}">
 						</picture>
 					`
 					imgWrapper.innerHTML = imgHTML
+
+					if (figure.classList.contains('svg-image-fade')) {
+						figure.style = `
+							--urlPortrait: url(${_row.cdn}/wp-content/projects/2024/tsmc-svgs/assets/tsmc-${index}-annotations-portrait.svg);
+							--urlLandscape: url(${_row.cdn}/wp-content/projects/2024/tsmc-svgs/assets/tsmc-${index}-annotations-landscape.svg);
+						`
+					}
+				}
+			})
+		},
+
+		addFadeInObserver() {
+			const fadein = function(entries) {
+        entries.forEach((entry) => {
+          if (entry.intersectionRatio === 0) {
+            return false
+          } else {
+            const el = entry.target
+            el.classList.remove('invisible')
+            observer.unobserve(el)
+          }
+        })
+      }
+      const observer = new IntersectionObserver((entries) => fadein(entries), { threshold: .25, rootMargin: '0px 0px' })
+
+			this.images.forEach(img => {
+				if (img.classList.contains('svg-image-fade')) {
+					img.classList.add('invisible')
+					observer.observe(img)
 				}
 			})
 		}

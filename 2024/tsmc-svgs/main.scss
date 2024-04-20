@@ -1,0 +1,21 @@
+.svg-image-fade.loaded {
+	.image__wrapper::after {
+		content: '';
+    background: var(--urlPortrait);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+		opacity: 1;
+		transition: opacity 500ms ease-in;
+
+		@media (orientation: landscape), (min-height: 900px) {
+			background: var(--urlLandscape);
+		}
+	}
+
+	&.invisible .image__wrapper::after {
+		opacity: 0;
+	}
+}
