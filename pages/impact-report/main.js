@@ -71,9 +71,10 @@ const Row = {
 
 		const customCodeBlocks = document.querySelectorAll('.sqs-block.code-block .sqs-block-content')
 		customCodeBlocks.forEach(function(block) {
-			if (block.firstElementChild && !block.querySelector('.preFade')) {
-				block.firstElementChild.classList.add('preFade');
-				observer.observe(block)
+			const fadeInEl = block.firstElementChild
+			if (fadeInEl && !block.querySelector('.preFade')) {
+				fadeInEl.classList.add('preFade');
+				observer.observe(fadeInEl)
 			}
 		});
 	},
