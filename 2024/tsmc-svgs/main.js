@@ -1,3 +1,5 @@
+import Annotations from './annotations'
+
 (function() {
 	const TSMC = {
 		init() {
@@ -10,27 +12,27 @@
 			this.images.forEach(figure => {
 				const indexMatch = figure.className.match(/\bsvg\-image\-([\d]+)\b/)
 				if (indexMatch) {
-					const index = indexMatch[1]
+					const index = parseInt(indexMatch[1])
 					const img = figure.querySelector('img')
 					const loaded = !img.dataset.src
 					const dataAttr = loaded ? '' : 'data-'
-					const ext = figure.classList.contains('svg-image-fade') ? 'jpg' : 'svg'
 
 					const imgWrapper = figure.querySelector('.image__wrapper')
 					const imgHTML = `
 						<img
-							${dataAttr}src="${_row.cdn}/wp-content/projects/2024/tsmc-svgs/assets/tsmc-${index}-1000.${ext}"
-							${dataAttr}srcset="${_row.cdn}/wp-content/projects/2024/tsmc-svgs/assets/tsmc-${index}-2000.${ext} 2000w, ${_row.cdn}/wp-content/projects/2024/tsmc-svgs/assets/tsmc-${index}-1000.${ext} 1000w"
+							${dataAttr}src="${_row.cdn}/wp-content/projects/2024/tsmc-svgs/assets/tsmc-${index}-1000.jpg"
+							${dataAttr}srcset="${_row.cdn}/wp-content/projects/2024/tsmc-svgs/assets/tsmc-${index}-2000.jpg 2000w, ${_row.cdn}/wp-content/projects/2024/tsmc-svgs/assets/tsmc-${index}-1000.jpg 1000w"
 							sizes="${img.sizes}" alt="${img.alt}"
 						>
+						${Annotations[index - 1]}
 					`
 					imgWrapper.innerHTML = imgHTML
 
-					if (figure.classList.contains('svg-image-fade')) {
-						figure.style = `
-							--url: url(${_row.cdn}/wp-content/projects/2024/tsmc-svgs/assets/tsmc-${index}-annotations.svg);
-						`
-					}
+					// if (figure.classList.contains('svg-image-fade')) {
+					// 	figure.style = `
+					// 		--url: url(${_row.cdn}/wp-content/projects/2024/tsmc-svgs/assets/tsmc-${index}-annotations.svg);
+					// 	`
+					// }
 
 					// const imgHTML = `
 					// 	<picture>

@@ -1,10 +1,9 @@
 @import '../../symlinked-styles/production/variables';
 
-.svg-image-fade.loaded {
+.svg-image.loaded {
 	.image__wrapper {
 		&::before,
-		&::after {
-			content: '';
+		svg {
 			position: absolute;
 			top: 0;
 			left: 0;
@@ -13,21 +12,16 @@
 		}
 
 		&::before {
+			content: '';
 			background: $charcoal;
 			opacity: 0;
 			transition: opacity 300ms ease-out;
 			z-index: 1;
 		}
 
-		&::after {
-			// background: var(--urlPortrait);
-			background: var(--url);
+		svg {
 			opacity: 1;
 			transition: opacity 700ms ease 150ms;
-
-			// @media (orientation: landscape), (min-height: 900px) {
-			// 	background: var(--urlLandscape);
-			// }
 		}
 	}
 
@@ -36,7 +30,7 @@
 			opacity: .75;
 		}
 
-		&::after {
+		svg {
 			opacity: 0;
 		}
 	}
