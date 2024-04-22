@@ -3,6 +3,7 @@ const Row = {
 	init() {
 		document.body.classList.add('row')
 		this.addNavigation()
+		this.addFadeinClass()
 		this.addEvents()
 	},
 
@@ -54,6 +55,25 @@ const Row = {
 				}
 			}
 		}
+	},
+
+	addFadeinClass() {
+		const fadein = function(entries) {
+			entries.forEach((entry) => {
+				const el = entry.target
+				if (entry.isIntersecting) {
+					el.classList.add('fadeIn')
+					observer.unobserve(el)
+				}
+			})
+		}
+		const observer = new IntersectionObserver((entries) => fadein(entries), { threshold: .5, rootMargin: '0px 0px' })
+
+		const customCodeBlocks = document.querySelectorAll('.sqs-block.code-block .sqs-block-content:not(.preFade)')
+		customCodeBlocks.forEach(function(block) {
+			block.classList.add('.preFade');
+			observer.observe(el)
+		});
 	},
 
 	addEvents() {

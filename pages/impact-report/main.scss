@@ -101,3 +101,12 @@ div.header-menu-cta {
 #section-impact-report h1 {
 	margin: 0;
 }
+
+/* Custom code elements */
+.sqs-block.code-block .sqs-block-content {
+	.preFade {
+		transition-timing-function: ease;
+    transition-duration: 0.9s;
+    transition-delay: 100ms;
+	}
+}
