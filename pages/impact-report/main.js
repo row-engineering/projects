@@ -69,10 +69,12 @@ const Row = {
 		}
 		const observer = new IntersectionObserver((entries) => fadein(entries), { threshold: .5, rootMargin: '0px 0px' })
 
-		const customCodeBlocks = document.querySelectorAll('.sqs-block.code-block .sqs-block-content:not(.preFade)')
+		const customCodeBlocks = document.querySelectorAll('.sqs-block.code-block .sqs-block-content')
 		customCodeBlocks.forEach(function(block) {
-			block.classList.add('preFade');
-			observer.observe(block)
+			if (block.firstElementChild && !block.querySelector('.preFade')) {
+				block.firstElementChild.classList.add('preFade');
+				observer.observe(block)
+			}
 		});
 	},
 
