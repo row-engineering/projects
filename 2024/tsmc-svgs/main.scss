@@ -1,6 +1,14 @@
 @import '../../symlinked-styles/production/variables';
 
-.svg-image.loaded {
+.embed--datawrapper {
+	padding: 0;
+
+	.embed__wrapper {
+		margin: -15px;	// counteract 15px padding within iframe
+	}
+}
+
+.svg-image {
 	.image__wrapper {
 		&::before,
 		svg {
