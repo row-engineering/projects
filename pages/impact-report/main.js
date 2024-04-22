@@ -72,7 +72,7 @@ const Row = {
 		const customCodeBlocks = document.querySelectorAll('.sqs-block.code-block .sqs-block-content:not(.preFade)')
 		customCodeBlocks.forEach(function(block) {
 			block.classList.add('.preFade');
-			observer.observe(el)
+			observer.observe(block)
 		});
 	},
 
@@ -93,6 +93,5 @@ const Row = {
 }
 
 document.addEventListener('DOMContentLoaded', function(){
-	console.log('Row init')
 	Row.init()
 })
