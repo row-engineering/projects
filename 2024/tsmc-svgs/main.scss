@@ -20,13 +20,14 @@
 		}
 
 		&::after {
-			background: var(--urlPortrait);
+			// background: var(--urlPortrait);
+			background: var(--url);
 			opacity: 1;
-			transition: opacity 500ms ease-in 150ms;
+			transition: opacity 700ms ease 150ms;
 
-			@media (orientation: landscape), (min-height: 900px) {
-				background: var(--urlLandscape);
-			}
+			// @media (orientation: landscape), (min-height: 900px) {
+			// 	background: var(--urlLandscape);
+			// }
 		}
 	}
 

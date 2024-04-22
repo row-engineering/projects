@@ -18,20 +18,34 @@
 
 					const imgWrapper = figure.querySelector('.image__wrapper')
 					const imgHTML = `
-						<picture>
-							<source media="(orientation: landscape), (min-height: 900px)" ${dataAttr}srcset="${_row.cdn}/wp-content/projects/2024/tsmc-svgs/assets/tsmc-${index}-landscape.${ext}">
-							<source ${dataAttr}srcset="${_row.cdn}/wp-content/projects/2024/tsmc-svgs/assets/tsmc-${index}-portrait.${ext}">
-							<img ${dataAttr}src="${loaded ? img.src : img.dataset.src}" sizes="${img.sizes}" alt="${img.alt}">
-						</picture>
+						<img
+							${dataAttr}src="${_row.cdn}/wp-content/projects/2024/tsmc-svgs/assets/tsmc-${index}.${ext}"
+							sizes="${img.sizes}" alt="${img.alt}"
+						>
 					`
 					imgWrapper.innerHTML = imgHTML
 
 					if (figure.classList.contains('svg-image-fade')) {
 						figure.style = `
-							--urlPortrait: url(${_row.cdn}/wp-content/projects/2024/tsmc-svgs/assets/tsmc-${index}-annotations-portrait.svg);
-							--urlLandscape: url(${_row.cdn}/wp-content/projects/2024/tsmc-svgs/assets/tsmc-${index}-annotations-landscape.svg);
+							--url: url(${_row.cdn}/wp-content/projects/2024/tsmc-svgs/assets/tsmc-${index}-annotations.svg);
 						`
 					}
+
+					// const imgHTML = `
+					// 	<picture>
+					// 		<source media="(orientation: landscape), (min-height: 900px)" ${dataAttr}srcset="${_row.cdn}/wp-content/projects/2024/tsmc-svgs/assets/tsmc-${index}-landscape.${ext}">
+					// 		<source ${dataAttr}srcset="${_row.cdn}/wp-content/projects/2024/tsmc-svgs/assets/tsmc-${index}-portrait.${ext}">
+					// 		<img ${dataAttr}src="${loaded ? img.src : img.dataset.src}" sizes="${img.sizes}" alt="${img.alt}">
+					// 	</picture>
+					// `
+					// imgWrapper.innerHTML = imgHTML
+
+					// if (figure.classList.contains('svg-image-fade')) {
+					// 	figure.style = `
+					// 		--urlPortrait: url(${_row.cdn}/wp-content/projects/2024/tsmc-svgs/assets/tsmc-${index}-annotations-portrait.svg);
+					// 		--urlLandscape: url(${_row.cdn}/wp-content/projects/2024/tsmc-svgs/assets/tsmc-${index}-annotations-landscape.svg);
+					// 	`
+					// }
 				}
 			})
 		},
@@ -39,16 +53,11 @@
 		addFadeInObserver() {
 			const fadein = function(entries) {
         entries.forEach((entry) => {
-          if (entry.intersectionRatio === 0) {
-            return false
-          } else {
-            const el = entry.target
-            el.classList.remove('invisible')
-            observer.unobserve(el)
-          }
+					const el = entry.target
+          entry.isIntersecting ? el.classList.remove('invisible') : el.classList.add('invisible')
         })
       }
-      const observer = new IntersectionObserver((entries) => fadein(entries), { threshold: .25, rootMargin: '0px 0px' })
+      const observer = new IntersectionObserver((entries) => fadein(entries), { threshold: .5, rootMargin: '0px 0px' })
 
 			this.images.forEach(img => {
 				if (img.classList.contains('svg-image-fade')) {
