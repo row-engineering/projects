@@ -19,7 +19,8 @@
 					const imgWrapper = figure.querySelector('.image__wrapper')
 					const imgHTML = `
 						<img
-							${dataAttr}src="${_row.cdn}/wp-content/projects/2024/tsmc-svgs/assets/tsmc-${index}.${ext}"
+							${dataAttr}src="${_row.cdn}/wp-content/projects/2024/tsmc-svgs/assets/tsmc-${index}-1000.${ext}"
+							${dataAttr}srcset="${_row.cdn}/wp-content/projects/2024/tsmc-svgs/assets/tsmc-${index}-2000.${ext} 2000w, ${_row.cdn}/wp-content/projects/2024/tsmc-svgs/assets/tsmc-${index}-1000.${ext} 1000w"
 							sizes="${img.sizes}" alt="${img.alt}"
 						>
 					`
