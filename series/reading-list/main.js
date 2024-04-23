@@ -36,16 +36,22 @@
 		positionBookInfo() {
 			const items = document.querySelectorAll('.reading-list__item')
 			items.forEach((item) => {
-				const cover = item.querySelector('.image img')
+				let cover = item.querySelector('.image img')
 				const bookInfo = item.querySelector('ul')
-				if (bookInfo.querySelectorAll('li').length > 3) {
-					const genre = bookInfo.querySelector('li')
-					bookInfo.classList.add('has-genre')
-					const container = document.createElement('div')
-					container.classList.add('genre')
-					const text = document.createElement('span')
-					text.innerText = genre.innerText
-					container.insertAdjacentElement('afterbegin', text)
+				const genre = bookInfo.querySelector('li')
+				const container = document.createElement('div')
+				container.classList.add('genre')
+				const text = document.createElement('span')
+				text.innerText = genre.innerText
+				container.insertAdjacentElement('afterbegin', text)
+				let recommendedBy = item.querySelector('.image + h6')
+				if (recommendedBy) {
+					item.classList.add('recommended')
+					recommendedBy.insertAdjacentHTML('beforebegin', '<p class="recommended-text">RECOMMENDED BY</p>')
+					let bookImage = item.querySelector('.image:nth-of-type(2)')
+					cover = bookImage.querySelector('img')
+					bookImage.insertAdjacentElement('beforebegin', container)
+				} else {
 					bookInfo.insertAdjacentElement('afterend', container)
 				}
 
@@ -54,6 +60,14 @@
 					if (cover) {
 						if (cover.complete) {
 							top = cover.clientHeight + 15
+							if (recommendedBy) {
+								let buyLink = item.querySelector('p:nth-last-of-type(1)')
+								let linkTop = cover.parentElement.parentElement.parentElement.offsetTop + cover.clientHeight + 15
+								if (!r.isMobile()) {
+									linkTop += bookInfo.clientHeight + 10
+								}
+								buyLink.setAttribute('style', `--height: ${linkTop}px`)
+							}
 						} else {
 							cover.addEventListener('load', () => {
 								top = cover.clientHeight + 15
@@ -61,6 +75,14 @@
 								if (bookInfo.getBoundingClientRect().bottom > item.getBoundingClientRect().bottom) {
 									item.style.paddingBottom = parseInt(window.getComputedStyle(item).paddingBottom) + (bookInfo.getBoundingClientRect().bottom - item.getBoundingClientRect().bottom) + 'px'
 								}			
+								if (recommendedBy) {
+									let buyLink = item.querySelector('p:nth-last-of-type(1)')
+									let linkTop = cover.parentElement.parentElement.parentElement.offsetTop + cover.clientHeight + 15
+									if (!r.isMobile()) {
+										linkTop += bookInfo.clientHeight + 10
+									}
+									buyLink.setAttribute('style', `--height: ${linkTop}px`)
+								}	
 							})
 						}
 					}
@@ -68,6 +90,21 @@
 					if (bookInfo.getBoundingClientRect().bottom > item.getBoundingClientRect().bottom) {
 						item.style.paddingBottom = parseInt(window.getComputedStyle(item).paddingBottom) + (bookInfo.getBoundingClientRect().bottom - item.getBoundingClientRect().bottom) + 'px'
 					}
+
+					window.addEventListener('debouncedresize', () => {
+						if (cover) {
+							if (cover.complete) {
+								if (recommendedBy) {
+									let buyLink = item.querySelector('p:nth-last-of-type(1)')
+									let linkTop = cover.parentElement.parentElement.parentElement.offsetTop + cover.clientHeight + 15
+									if (!r.isMobile()) {
+										linkTop += bookInfo.clientHeight + 10
+									}
+									buyLink.setAttribute('style', `--height: ${linkTop}px`)
+								}	
+							}
+						}	
+					})
 				}
 			})
 		}
