@@ -135,6 +135,8 @@
 				}
 			}
 
+			p:nth-last-of-type(1),
+			p:nth-last-of-type(2),
 			p:nth-last-of-type(1) a,
 			p:nth-last-of-type(2) a {
 				font-family: $moderat;
@@ -143,7 +145,7 @@
 				color: var(--ash, $ash);
 			}
 
-			p:nth-last-of-type(1) a {
+			p:nth-last-of-type(1) {
 				position: absolute;
 				top: var(--height, 392px);
 				right: 0;
@@ -289,7 +291,7 @@
 		}
 
 		.reading-list__item.recommended {
-			p:nth-last-of-type(1) a {
+			p:nth-last-of-type(1) {
 				left: 0;	
 				margin-left: 0;
 			}
@@ -346,7 +348,7 @@
 				}
 
 				&.recommended {
-					p:nth-last-of-type(1) a {
+					p:nth-last-of-type(1) {
 						margin-left: 30px;
 					}
 				}
