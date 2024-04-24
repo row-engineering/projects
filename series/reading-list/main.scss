@@ -7,7 +7,8 @@
 	}
 
 	#placement-2,
-	#placement-3 { // hide telegram and newsletter promos
+	#placement-3,
+	#placement-4 { // hide telegram and newsletter promos
 		display: none!important;
 	}
 
@@ -81,71 +82,94 @@
 		}
 
 		&.recommended {
-			h6 {
-				font-size: 1.6rem;
-				margin-bottom: 0;
-			}
-
 			> ul {
 				> li {
 					&:nth-child(2) {
-						font-size: 1.8rem;
+						font-size: 2rem;
 						font-family: $moderat;
+						line-height: 1.2;
 						text-transform: none;
 						font-weight: bold;
 						letter-spacing: normal;
-						margin-bottom: 0;
+						margin-bottom: 5px;
 					}
 	
 					&:nth-child(3) {
-						font-size: 1.8rem;
+						font-size: 1.6rem;
 						font-weight: normal;
 						margin-bottom: 0;
 					}
 				}
 			}
 		
-			.recommended-text {
-				font-family: $monospace;
-				font-size: 1.4rem;
-				letter-spacing: 1px;
-				margin-bottom: 0;
+			.recommended-container {
+				display: flex;
+				justify-content: space-between;
+				align-items: flex-end;
+				border-bottom: 1px solid $pumice;
 				border-top: 1px solid $pumice;
-				padding-top: 20px;
-				padding-bottom: 8px;
+				margin-bottom: 24px;
+				padding-bottom: 20px;
 
-				& + h6 + p {
-					font-family: $moderat;
+				h6 {
 					font-size: 1.6rem;
-					margin-bottom: 24px;
-					padding-bottom: 20px;
-					border-bottom: 1px solid $pumice;
+					margin-bottom: 5px;
+				}	
+
+				.recommended-text {
+					font-family: $monospace;
+					font-size: 1.1rem;
+					letter-spacing: 1px;
+					margin-bottom: 0;
+					padding-bottom: 8px;
+	
+					& + h6 + p {
+						font-family: $moderat;
+						font-size: 1.6rem;
+						line-height: 1.2;
+						max-width: 300px;
+						margin-bottom: 0;
+					}
+				}	
+
+				.image {
+					float: right;
+					width: 64px;
+					height: 64px;
+					min-width: 64px;
+					min-height: 64px;
+					margin-top: 20px;
+					margin-left: 20px;
+	
+					img {
+						border-radius: 50%;
+					}
 				}
 			}
 
-			.image:nth-of-type(1) {
-				float: right;
-				width: 64px;
-				height: 64px;
-				margin-top: 20px;
-				margin-left: 0;
+			
+			
+			
+			> p:nth-last-of-type(2) a,
+			a {
+				border-bottom: $default-border;
 
-				img {
-					border-radius: 50%;
+				&:hover {
+					color: var(--bright);
 				}
 			}
 
-			p:nth-last-of-type(1),
-			p:nth-last-of-type(2),
-			p:nth-last-of-type(1) a,
-			p:nth-last-of-type(2) a {
+			> p:nth-last-of-type(1),
+			> p:nth-last-of-type(2),
+			> p:nth-last-of-type(1) a,
+			> p:nth-last-of-type(2) a {
 				font-family: $moderat;
 				font-size: 1.6rem;
 				border: none;
 				color: var(--ash, $ash);
 			}
 
-			p:nth-last-of-type(1) {
+			> p:nth-last-of-type(1) {
 				position: absolute;
 				top: var(--height, 392px);
 				right: 0;
@@ -190,6 +214,12 @@
 			float: right;
 			width: 150px;
 			margin: 0 20px 20px;
+		}
+
+		&.recommended {
+			> .image--inline {
+				margin: 0 20px 40px;
+			}
 		}
 
 		&:not(.recommended) .image + p + p,
@@ -269,8 +299,8 @@
 				margin: 0;
 			}
 
-			p,
-			&.recommended h6 {
+			> p,
+			&.recommended .recommended-container {
 				margin-left: 175px;
 			}
 
@@ -279,19 +309,37 @@
 			}
 
 			.image + p + p,
-			p:nth-last-of-type(2) {
+			> p:nth-last-of-type(2) {
 				font-size: 1.6rem;
 			}
 
 			&.recommended {
-				.recommended-text {
+				.recommended-container {
 					border-top: none;
+					align-items: flex-start;
+
+					.image {
+						margin-top: 0;
+					}
+
+					.recommended-text {
+						border-top: none;
+						font-size: 1.2rem;
+					}
+				}
+
+				> ul {
+					> li {
+						&:nth-child(2) {
+							font-size: 1.9rem;
+						}
+					}
 				}
 			}
 		}
 
 		.reading-list__item.recommended {
-			p:nth-last-of-type(1) {
+			> p:nth-last-of-type(1) {
 				left: 0;	
 				margin-left: 0;
 			}
@@ -348,7 +396,7 @@
 				}
 
 				&.recommended {
-					p:nth-last-of-type(1) {
+					> p:nth-last-of-type(1) {
 						margin-left: 30px;
 					}
 				}

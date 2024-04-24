@@ -47,10 +47,22 @@
 				let recommendedBy = item.querySelector('.image + h6')
 				if (recommendedBy) {
 					item.classList.add('recommended')
-					recommendedBy.insertAdjacentHTML('beforebegin', '<p class="recommended-text">RECOMMENDED BY</p>')
+					const recommendedByContainer = document.createElement('div')
+					const recommendedByTextContainer = document.createElement('div')
+					recommendedByContainer.classList.add('recommended-container')
+					recommendedByTextContainer.classList.add('recommender-text')
 					let bookImage = item.querySelector('.image:nth-of-type(2)')
 					cover = bookImage.querySelector('img')
 					bookImage.insertAdjacentElement('beforebegin', container)
+
+					let headshot = item.querySelector('.image')
+					let recommenderInfo = item.querySelector('h6 + p')
+					recommendedByContainer.insertAdjacentElement('afterbegin', headshot)
+					recommendedByTextContainer.insertAdjacentElement('afterbegin', recommenderInfo)
+					recommendedByTextContainer.insertAdjacentElement('afterbegin', recommendedBy)
+					recommendedByContainer.insertAdjacentElement('afterbegin', recommendedByTextContainer)
+					bookInfo.insertAdjacentElement('afterend', recommendedByContainer)
+					recommendedByTextContainer.insertAdjacentHTML('afterbegin', '<p class="recommended-text">RECOMMENDED BY</p>')
 				} else {
 					bookInfo.insertAdjacentElement('afterend', container)
 				}
@@ -61,13 +73,16 @@
 						if (cover.complete) {
 							top = cover.clientHeight + 15
 							if (recommendedBy) {
-								let buyLink = item.querySelector('p:nth-last-of-type(1)')
+								let buyLink = item.querySelectorAll('p:nth-last-of-type(1)')
+								if (buyLink.length > 0) {
+									buyLink = buyLink[buyLink.length - 1]
+								}
 								let linkTop = cover.parentElement.parentElement.parentElement.offsetTop + cover.clientHeight + 15
 								if (!r.isMobile()) {
 									linkTop += bookInfo.clientHeight + 10
 								}
 								buyLink.setAttribute('style', `--height: ${linkTop}px`)
-							}
+						}
 						} else {
 							cover.addEventListener('load', () => {
 								top = cover.clientHeight + 15
@@ -76,7 +91,10 @@
 									item.style.paddingBottom = parseInt(window.getComputedStyle(item).paddingBottom) + (bookInfo.getBoundingClientRect().bottom - item.getBoundingClientRect().bottom) + 'px'
 								}			
 								if (recommendedBy) {
-									let buyLink = item.querySelector('p:nth-last-of-type(1)')
+									let buyLink = item.querySelectorAll('p:nth-last-of-type(1)')
+									if (buyLink.length > 0) {
+										buyLink = buyLink[buyLink.length - 1]
+									}
 									let linkTop = cover.parentElement.parentElement.parentElement.offsetTop + cover.clientHeight + 15
 									if (!r.isMobile()) {
 										linkTop += bookInfo.clientHeight + 10
@@ -95,7 +113,10 @@
 						if (cover) {
 							if (cover.complete) {
 								if (recommendedBy) {
-									let buyLink = item.querySelector('p:nth-last-of-type(1)')
+									let buyLink = item.querySelectorAll('p:nth-last-of-type(1)')
+									if (buyLink.length > 0) {
+										buyLink = buyLink[buyLink.length - 1]
+									}
 									let linkTop = cover.parentElement.parentElement.parentElement.offsetTop + cover.clientHeight + 15
 									if (!r.isMobile()) {
 										linkTop += bookInfo.clientHeight + 10
