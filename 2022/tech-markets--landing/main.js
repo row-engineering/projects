@@ -47,6 +47,7 @@ const TechMarkets = {
 
 	init(articles) {
 		this.addCustomHeader()
+		this.fadeInImages(document)
 		this.initHistory()
 		this.saveArticlesData(articles)
 		this.addCustomNav()

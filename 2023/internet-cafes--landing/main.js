@@ -45,6 +45,7 @@ import social from '../../shared/social'
 			window.addEventListener('imagesloaded', () => document.body.classList.add('internet-cafes'))
 
 			this.addCustomHeader()
+			this.fadeInImages(document)
 			this.initHistory()
 			this.saveArticlesData(articles)
 			this.addCustomNav()
