@@ -17,7 +17,6 @@ body.row div.header-title-nav-wrapper {
 body {
 	.header .header-announcement-bar-wrapper {
 		position: absolute;
-		background-color: rgba(0, 67, 239, 0.9);
 		-webkit-transition: background-color 320ms linear;
 		-ms-transition: background-color 320ms linear;
 		transition: background-color 320ms linear;
@@ -30,6 +29,7 @@ body {
 
 	&.row-scrolled-down .header .header-announcement-bar-wrapper {
 		position: fixed;
+		background-color: rgba(0, 67, 239, 0.9);
 	}
 }
 
