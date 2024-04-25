@@ -192,4 +192,14 @@
 		padding-bottom: 2em;
     border-bottom: 3px solid var(--bright);
 	}
+
+	// fade in photos
+	.post-content .image {
+		opacity: 1;
+		transition: opacity 500ms ease-in;
+
+		&.invisible {
+			opacity: 0;
+		}
+	}
 }

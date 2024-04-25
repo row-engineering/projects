@@ -348,7 +348,7 @@ import social from '../../shared/social'
 						return false
 					} else {
 						const el = entry.target
-						el.classList.add('fadein')
+						el.classList.remove('invisible')
 						observer.unobserve(el)
 					}
 				})
@@ -356,7 +356,10 @@ import social from '../../shared/social'
 			const observer = new IntersectionObserver((entries) => fadein(entries), { threshold: .25, rootMargin: '0px 0px' })
 
 			const imgs = articleEl.querySelectorAll('.post-content .image')
-			imgs.forEach((s) => observer.observe(s))
+			imgs.forEach((img) => {
+				img.classList.add('invisible')
+				observer.observe(img)
+			})
 		},
 
 		findCurrentArticle() {

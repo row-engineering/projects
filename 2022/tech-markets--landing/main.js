@@ -372,15 +372,18 @@ const TechMarkets = {
             return false
           } else {
             const el = entry.target
-            el.classList.add('fadein')
+            el.classList.add('invisible')
             observer.unobserve(el)
           }
         })
       }
       const observer = new IntersectionObserver((entries) => fadein(entries), { threshold: .25, rootMargin: '0px 0px' })
 
-			const imgs = articleEl.querySelectorAll('.post-content .image')
-      imgs.forEach((s) => observer.observe(s))
+	  const imgs = articleEl.querySelectorAll('.post-content .image')
+      imgs.forEach((img) => {
+				img.classList.add('invisible')
+				observer.observe(img)
+			})
 		},
 
     findCurrentArticle() {
