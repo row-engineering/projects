@@ -372,7 +372,7 @@ const TechMarkets = {
             return false
           } else {
             const el = entry.target
-            el.classList.add('invisible')
+				el.classList.remove('invisible')
             observer.unobserve(el)
           }
         })
