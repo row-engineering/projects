@@ -35,7 +35,7 @@ import Lightbox from '../../code/lightbox/main'
 			try {
 				data = JSON.parse(response)
 			} catch(e) {
-				console.warn('Unable to load other articles in series')
+				console.warn('Unable to load tracker data')
 			}
 
 			if (data) {
@@ -102,11 +102,11 @@ import Lightbox from '../../code/lightbox/main'
 			const incidentDate = new Date(item['incident-date'])
 			const publishDate = new Date(item['publish-date'])
 			if (isNaN(incidentDate.getMonth())) {
-				console.warn('Incident date is not valid')
+				console.warn(`Incident date is not valid: "${item['title']}"`)
 				valid = false
 			}
 			if (isNaN(publishDate.getMonth())) {
-				console.warn('Publish date is not valid')
+				console.warn(`Publish date is not valid: "${item['title']}"`)
 				valid = false
 			}
 
