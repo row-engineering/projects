@@ -1,3 +1,5 @@
+// https://restofworld.org/2023/delivery-driver-hit-song-soy-rappi-motoboy/
+
 import examples from './data'
 
 (function() {
@@ -7,7 +9,6 @@ import examples from './data'
 
 			this.findVerses()
 			this.insertTranslations()
-			// this.setHeights()
 			this.addEventListeners()
     },
 
@@ -72,30 +73,6 @@ import examples from './data'
 			verse.container.innerHTML = verseHTML
 		},
 
-		// setHeights() {
-		// 	const chatExchanges = document.querySelectorAll('.chat-exchange')
-		// 	chatExchanges.forEach(exchange => {
-		// 		exchange.style = `--h: ${exchange.offsetHeight}px`
-
-		// 		const chatMsgs = exchange.querySelectorAll('.chat-msg--translation .chat-msg__content-container')
-		// 		chatMsgs.forEach(msg => {
-		// 			const originalText = msg.querySelector('.chat-msg__content--original span')
-		// 			const translatedText = msg.querySelector('.chat-msg__content--translated span')
-		// 			msg.style = `--og-h: ${originalText.offsetHeight + 39}px; --tr-h: ${translatedText.offsetHeight + 39}px;`
-
-		// 			if (originalText.offsetHeight > translatedText.offsetHeight) {
-		// 				msg.classList.add('og-taller')
-		// 			} else {
-		// 				msg.classList.add('tr-taller')
-		// 			}
-
-		// 			if ( !msg.classList.contains('translated') ) {
-		// 				msg.classList.add('original')
-		// 			}
-		// 		})
-		// 	})
-		// },
-
 		addEventListeners() {
 			// toggle translated lyrics when they cross the 60% viewport point
 			const verses = document.querySelectorAll('.verse-lyrics')
@@ -119,9 +96,6 @@ import examples from './data'
 			verses.forEach(verse => {
 				verse.addEventListener('click', () => this.toggleTranslation(verse))
 			})
-
-			// adjust heights on window resize
-			// window.addEventListener('debouncedresize', () => this.setHeights())
 		},
 
 		toggleTranslation(verse) {

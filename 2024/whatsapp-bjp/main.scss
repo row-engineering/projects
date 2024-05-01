@@ -1,0 +1,118 @@
+@import '../../symlinked-styles/production/variables';
+
+.article--full {
+	.post-header__text::before,
+	.post-subheader::before,
+	.post-image-credit::before,
+	.post-header__text__section,
+	.post-header__image {
+		display: none;
+	}
+
+	.post.has-gradient .post-header::after {
+		background: linear-gradient(to top, var(--body) 0%, rgba(255, 255, 255, 0) 100%);
+		height: 100px;
+	}
+
+	.post-header {
+		height: auto;
+		min-height: calc(var(--vh, 1vh) * 100);
+		padding-top: 30vh;
+		background-image: url(/wp-content/projects/2024/whatsapp-bjp/assets/whatsapp-bg.png);
+		background-size: cover;
+		background-repeat: repeat-y;
+
+		&__text {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			padding-bottom: 115px;
+
+			.intro {
+				&-date {
+					color: $ash;
+					background: white;
+					padding: 10px 12px 8px;
+					margin-bottom: 30px;
+					border-radius: 10px;
+				}
+
+				&-msg {
+					padding: 50px 35px 25px;
+					margin-bottom: 40px;
+					background-color: #E7FFD9;
+					border: 1px solid var(--dmb);
+					border-radius: 10px;
+					box-shadow: 10px 10px 0px 0px rgba(0, 0, 0, .25);
+					opacity: .5;
+					transition: opacity ease-in 300ms;
+
+					&.received {
+						opacity: 1;
+					}
+
+					&.read {
+						.intro-msg__meta-status svg {
+							fill: #00A3FF;
+						} 
+					}
+
+					&,
+					& p {
+						color: $ash;
+						font-family: $moderat;
+						font-size: 2.4rem;
+						line-height: 1.4;
+					}
+
+					&__text {
+						margin-bottom: 20px;
+					}
+
+					&__meta {
+						text-align: right;
+
+						&-time {
+							color: #AAA;
+							line-height: 1;
+						}
+
+						&-status {
+							display: inline-block;
+							width: 30px;
+    					height: 15px;
+
+							svg {
+								fill: #AAA;
+								width: 100%;
+								height: 100%;
+							}
+						}
+					}
+
+					&--header {
+						background-color: white;
+						text-align: center;
+
+						.post-header__text__title,
+						.post-header__text__dek {
+							text-shadow: none;
+						}
+
+						.post-header__text__title {
+							color: black;
+							font-size: 4.4rem;
+							/* stylelint-disable-next-line declaration-no-important */
+							max-width: none !important;
+						}
+					}
+				}
+			}
+		}
+
+		&:not(.ready) .post-header__text {
+			display: none;
+		}
+	}
+}

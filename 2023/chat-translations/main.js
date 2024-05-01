@@ -1,3 +1,5 @@
+// https://restofworld.org/2023/chatgpt-problems-global-language-testing/
+
 import chatData from './data'
 
 (function() {
