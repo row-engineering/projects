@@ -1,5 +1,5 @@
 import introMsgs from './data'
-import checkmarksSVG from './assets/checkmarksSVG'
+import svgs from './assets/svgs'
 
 (function() {
   const WhatsAppIntro = {
@@ -28,7 +28,7 @@ import checkmarksSVG from './assets/checkmarksSVG'
 					const headerMsgMeta = `
 						<div class="intro-msg__meta">
 							<span class="intro-msg__meta-time">${this.getMessageTime(time)}</span>
-							<span class="intro-msg__meta-status">${checkmarksSVG}</span>
+							<span class="intro-msg__meta-status">${svgs.checkmark}</span>
 						</div>
 					`
 					headerMsg.insertAdjacentHTML('beforeend', headerMsgMeta)
@@ -49,11 +49,14 @@ import checkmarksSVG from './assets/checkmarksSVG'
 						const msgTime = this.getMessageTime(time)
 						const msgHTML = `
 							<div class="intro-msg">
-								<p class="intro-msg__text">${m}</p>
-								<div class="intro-msg__meta">
-									<span class="intro-msg__meta-time">${msgTime}</span>
-									<span class="intro-msg__meta-status">${checkmarksSVG}</span>
+								<div class="intro-msg__wrapper">
+									<p class="intro-msg__text">${m}</p>
+									<div class="intro-msg__meta">
+										<span class="intro-msg__meta-time">${msgTime}</span>
+										<span class="intro-msg__meta-status">${svgs.checkmark}</span>
+									</div>
 								</div>
+								<span class="intro-msg__swoop">${svgs.swoop}</span>
 							</div>
 						`
 						headerText.insertAdjacentHTML('beforeend', msgHTML)
