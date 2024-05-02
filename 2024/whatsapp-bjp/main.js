@@ -89,9 +89,14 @@ import checkmarksSVG from './assets/checkmarksSVG'
 			const timeString = time.toLocaleTimeString()
 			const timeParts = timeString.split(' ')
 			const [hr, min, sec] = timeParts[0].split(':')
-			const AMPM = timeParts[1]
 
-			return `${hr}:${min} ${AMPM}`
+			let timeStamp = `${hr}:${min}`
+			if (timeParts.length === 2) {
+				const AMPM = timeParts[1]
+				timeStamp += ` ${AMPM}`
+			}
+
+			return  timeStamp
 		},
 
 		addEventListeners() {
