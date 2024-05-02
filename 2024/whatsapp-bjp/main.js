@@ -97,31 +97,27 @@ import checkmarksSVG from './assets/checkmarksSVG'
 		addEventListeners() {
 			const msgs = document.querySelectorAll('.intro-msg')
 
-			// fade in msg when it crosses the 47% viewport point
+			// fade in msg when it crosses the 37% viewport point
 			const receivedObserver = new IntersectionObserver(entries => {
 				entries.forEach(entry => {
 					const msg = entry.target
-					const top = msg.getBoundingClientRect().top
-					const triggerPt = innerHeight * .53
 
-					const enteringFromBelow = !msg.classList.contains('received') && top <= triggerPt && entry.isIntersecting
-					const exitingFromAbove = msg.classList.contains('received') && top >= triggerPt && !entry.isIntersecting
+					const enteringFromBelow = !msg.classList.contains('received') && entry.isIntersecting
+					const exitingFromAbove = msg.classList.contains('received') && !entry.isIntersecting
 
 					if (enteringFromBelow || exitingFromAbove) {
 						msg.classList.toggle('received')
 					}
         })
-			}, { threshold: 0, rootMargin: '0px 0px -47% 0px' })
+			}, { threshold: 0, rootMargin: '0px 0px -37% 0px' })
       msgs.forEach(msg => receivedObserver.observe(msg))
 
 			// turn checkmarks blue when msgs cross the 67% viewport point
 			const readObserver = new IntersectionObserver(entries => {
 				entries.forEach(entry => {
 					const msg = entry.target
-					const top = msg.getBoundingClientRect().top
-					const triggerPt = innerHeight * .33
 
-					const markRead = !msg.classList.contains('read') && top <= triggerPt && entry.isIntersecting
+					const markRead = !msg.classList.contains('read') && entry.isIntersecting
 
 					if (markRead) {
 						msg.classList.add('read')
