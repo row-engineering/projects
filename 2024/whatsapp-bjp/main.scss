@@ -33,7 +33,7 @@
 				&-date {
 					color: $ash;
 					background: white;
-					padding: 10px 12px 8px;
+					padding: 10px 20px 8px;
 					margin-bottom: 30px;
 					border-radius: 10px;
 				}
@@ -62,12 +62,12 @@
 					& p {
 						color: $ash;
 						font-family: $moderat;
-						font-size: 2.4rem;
+						font-size: 2.1rem;
 						line-height: 1.4;
 					}
 
 					&__text {
-						margin-bottom: 20px;
+						margin-bottom: 5px;
 					}
 
 					&__meta {
@@ -105,6 +105,11 @@
 							font-size: 4.4rem;
 							/* stylelint-disable-next-line declaration-no-important */
 							max-width: none !important;
+						}
+
+						.post-header__text__dek {
+							font-size: 2.4rem;
+							line-height: 1.3;
 						}
 					}
 				}
