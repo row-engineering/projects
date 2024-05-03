@@ -19,19 +19,8 @@ import svgs from './assets/svgs'
 					const time = new Date()
 
 					// place usual header text into a message div
-					const headerMsg = document.createElement('div')
-					const headerMsgText = document.createElement('div')
-					headerMsg.className = 'intro-msg intro-msg--header'
-					headerMsgText.className = 'intro-msg__text'
-					Array.from(headerText.children).forEach(c => headerMsgText.insertAdjacentElement('beforeend', c))
-					headerMsg.insertAdjacentElement('beforeend', headerMsgText)
-					const headerMsgMeta = `
-						<div class="intro-msg__meta">
-							<span class="intro-msg__meta-time">${this.getMessageTime(time)}</span>
-							<span class="intro-msg__meta-status">${svgs.checkmark}</span>
-						</div>
-					`
-					headerMsg.insertAdjacentHTML('beforeend', headerMsgMeta)
+					this.introMsgs.push(headerText.innerHTML)
+					headerText.innerHTML = ''
 
 					// insert date
 					let dateHTML = ''
@@ -45,12 +34,15 @@ import svgs from './assets/svgs'
 					time.setMinutes(time.getMinutes() - this.introMsgs.length)
 
 					// insert intro messages
-					this.introMsgs.forEach(m => {
+					this.introMsgs.forEach((m, idx) => {
+						const isHeaderMsg = idx === this.introMsgs.length - 1
 						const msgTime = this.getMessageTime(time)
 						const msgHTML = `
-							<div class="intro-msg">
+							<div class="intro-msg ${isHeaderMsg ? 'intro-msg--header' : ''}">
 								<div class="intro-msg__wrapper">
-									<p class="intro-msg__text">${m}</p>
+									<div class="intro-msg__text">
+										<p>${m}</p>
+									</div>
 									<div class="intro-msg__meta">
 										<span class="intro-msg__meta-time">${msgTime}</span>
 										<span class="intro-msg__meta-status">${svgs.checkmark}</span>
@@ -64,9 +56,6 @@ import svgs from './assets/svgs'
 						// add one minute for the next message
 						time.setMinutes(time.getMinutes() + 1)
 					})
-
-					// re-add the header text, along with
-					headerText.insertAdjacentElement('beforeend', headerMsg)
 				}
 
 				header.classList.add('ready')
