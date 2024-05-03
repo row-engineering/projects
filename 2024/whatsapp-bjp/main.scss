@@ -75,6 +75,7 @@
 
 						svg {
 							fill: #E7FFD9;
+							stroke: var(--dmb);
 						}
 					}
 
@@ -122,6 +123,7 @@
 						.intro-msg {
 							&__wrapper {
 								background-color: white;
+								border-color: $pumice;
 							}
 
 							&__swoop {
@@ -131,6 +133,7 @@
 
 								svg {
 									fill: white;
+									stroke: $pumice;
 								}
 							}
 

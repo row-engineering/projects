@@ -18,7 +18,7 @@ import svgs from './assets/svgs'
 					// get current user time
 					const time = new Date()
 
-					// place usual header text into a message div
+					// move header text into a message
 					this.introMsgs.push(headerText.innerHTML)
 					headerText.innerHTML = ''
 
@@ -33,7 +33,7 @@ import svgs from './assets/svgs'
 					// set time of first message
 					time.setMinutes(time.getMinutes() - this.introMsgs.length)
 
-					// insert intro messages
+					// insert messages
 					this.introMsgs.forEach((m, idx) => {
 						const isHeaderMsg = idx === this.introMsgs.length - 1
 						const msgTime = this.getMessageTime(time)
