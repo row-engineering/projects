@@ -25,9 +25,9 @@ import svgs from './assets/svgs'
 
 					// insert date
 					let dateHTML = ''
-					const publishDate = this.getPublishDate()
+					const publishDate = document.querySelector('.post-subheader__meta-date time')
 					if (publishDate) {
-						dateHTML = `<div class="whatsapp-date">${publishDate}</div>`
+						dateHTML = `<div class="whatsapp-date">${publishDate.innerHTML}</div>`
 					}
 					headerText.insertAdjacentHTML('afterbegin', dateHTML)
 
@@ -61,21 +61,6 @@ import svgs from './assets/svgs'
 
 				header.classList.add('ready')
 			}
-		},
-
-		getPublishDate() {
-			let dateString = ''
-
-			const dateEl = document.querySelector('.post-subheader__meta-date time')
-			if (dateEl) {
-				const dateParts = dateEl.innerHTML.split(' ')
-				if (dateParts.length === 3) {
-					const [day, month, year] = dateParts
-					dateString = `${month} ${day}, ${year}`
-				}
-			}
-
-			return dateString
 		},
 
 		getMessageTime(time) {
