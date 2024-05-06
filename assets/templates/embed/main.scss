@@ -1,0 +1,118 @@
+/********************************************* BREAKPOINTS *********************************************/
+$fullwell:  640px;
+$tablet:    768px;
+$desktop:   992px;
+$xlarge:   1200px;
+$maxwidth: 1320px;
+$media-max-width: 1900px;
+
+
+/********************************************* FONTS *********************************************/
+$moderat:   'Moderat',    sans-serif;
+$gtsectra:  'GT Sectra',  serif;
+$monospace: 'Input Mono', 'SFMono-Regular', 'Roboto Mono', 'Lucida Console', Monaco, Courier, monospace;
+
+
+/********************************************* COLORS *********************************************/
+
+/*----------- 
+ * Palettes *
+ -----------*/
+
+/* Blue/Peach */
+.palette-10 {  
+	--bright: #0043EF;
+	--accent: #FFE0E0;
+	--body:   #FFF3F3;
+	--pastel: #B0C6FF;
+	--dmb:    #0043EF;
+	--dma:    #FFE0E0;
+}
+/* Green/Rose */
+.palette-20 {  
+	--bright: #0DCC6C;
+	--accent: #FFE3F4;
+	--body:   #FFF3FA;
+	--pastel: #78FFBB;
+	--dmb:    #0DCC6C;
+	--dma:    #FFE3F4;
+}
+/* Teal/Lilac */
+.palette-30 {  
+	--bright: #3AB091;
+	--accent: #F4E3FF;
+	--body:   #FBF3FF;
+	--pastel: #87FFE2;
+	--dmb:    #3AB091;
+	--dma:    #F4E3FF;
+}
+/* Purple/Ivory */
+.palette-40 {  
+	--bright: #A732D0;
+	--accent: #FFE9CF;
+	--body:   #FFFBF3;
+	--pastel: #E496FF;
+	--dmb:    #A732D0;
+	--dma:    #FFE9CF;
+}
+/* Magenta/Azure */
+.palette-50 {  
+	--bright: #D231A0;
+	--accent: #E3FFF7;
+	--body:   #F3FFFC;
+	--pastel: #FF9CE0;
+	--dmb:    #D231A0;
+	--dma:    #E3FFF7;
+}
+/* Orange/Mint */
+.palette-60 {  
+	--bright: #EF7F31;
+	--accent: #E3FFF0;
+	--body:   #F3FFF9;
+	--pastel: #FFB886;
+	--dmb:    #EF7F31;
+	--dma:    #E3FFF0;
+}
+/* Red/Powder Blue */
+.palette-70 {  
+	--bright: #D74E45;
+	--accent: #E3EEFF;
+	--body:   #F3F7FF;
+	--pastel: #FF8C85;
+	--dmb:    #D74E45;
+	--dma:    #E3EEFF;
+}
+
+/*------------------ 
+ * Standard Colors *
+ ------------------*/
+
+$charcoal:  #111111;
+$basalt:    #262626;
+$ash:       #555555;
+$pumice:    #CACACA;
+
+body {
+	--white:   white;
+	--black:   black;
+	--charcoal:  var(--charcoal);
+	--basalt:    var(--basalt);
+	--ash:       var(--ash);
+	--pumice:    var(--pumice);
+
+	/* Dark Mode */
+	&.dark-mode {
+		--white: #{$basalt};
+		--black:     #EEE;
+		--charcoal:  #DDD;
+		--basalt:    #DDD;
+		--ash:   #{$pumice};
+		--pumice:   #{$ash};
+
+		--body:   var(--white);
+		--bright: var(--dma);
+		--accent: var(--pumice);
+		
+		color:    var(--black);
+	}
+}
