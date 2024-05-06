@@ -231,7 +231,7 @@
 
 		.image__container {
 			background: var(--msgColor);
-			padding: 10px;
+			padding: 20px;
 			border: 1px solid var(--dmb);
 			filter: drop-shadow(10px 10px 0px rgba(0, 0, 0, 0.25));
 			transform: translate3d(0, 0, 0); // safari fix for drop-shadow
@@ -243,8 +243,8 @@
 
 		.whatsapp-msg__meta {
 			position: absolute;
-			bottom: 10px;
-			right: 10px;
+			bottom: 20px;
+			right: 20px;
 			background: radial-gradient(ellipse at center bottom, rgba(0, 0, 0, 0.25), transparent 70%);
 			padding: 20px 5px 5px 30px;
 
