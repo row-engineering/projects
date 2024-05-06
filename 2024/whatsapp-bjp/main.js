@@ -2,11 +2,12 @@ import introMsgs from './data'
 import svgs from './assets/svgs'
 
 (function() {
-  const WhatsAppIntro = {
+  const WhatsAppBJP = {
     init() {
 			this.introMsgs = introMsgs
 
 			this.insertMsgs()
+			this.styleMessageMedia()
 			this.addEventListeners()
     },
 
@@ -26,29 +27,29 @@ import svgs from './assets/svgs'
 					let dateHTML = ''
 					const publishDate = this.getPublishDate()
 					if (publishDate) {
-						dateHTML = `<div class="intro-date">${publishDate}</div>`
+						dateHTML = `<div class="whatsapp-date">${publishDate}</div>`
 					}
 					headerText.insertAdjacentHTML('afterbegin', dateHTML)
 
 					// set time of first message
-					time.setMinutes(time.getMinutes() - this.introMsgs.length)
+					time.setMinutes(time.getMinutes() - this.introMsgs.length + 1)
 
 					// insert messages
 					this.introMsgs.forEach((m, idx) => {
 						const isHeaderMsg = idx === this.introMsgs.length - 1
 						const msgTime = this.getMessageTime(time)
 						const msgHTML = `
-							<div class="intro-msg ${isHeaderMsg ? 'intro-msg--header' : ''}">
-								<div class="intro-msg__wrapper">
-									<div class="intro-msg__text">
+							<div class="whatsapp-msg ${isHeaderMsg ? 'whatsapp-msg--header' : ''}">
+								<div class="whatsapp-msg__wrapper">
+									<div class="whatsapp-msg__text">
 										<p>${m}</p>
 									</div>
-									<div class="intro-msg__meta">
-										<span class="intro-msg__meta-time">${msgTime}</span>
-										<span class="intro-msg__meta-status">${svgs.checkmark}</span>
+									<div class="whatsapp-msg__meta">
+										<span class="whatsapp-msg__meta-time">${msgTime}</span>
+										<span class="whatsapp-msg__meta-status">${svgs.checkmark}</span>
 									</div>
 								</div>
-								<span class="intro-msg__swoop">${svgs.swoop}</span>
+								<span class="whatsapp-msg__swoop">${svgs.swoop}</span>
 							</div>
 						`
 						headerText.insertAdjacentHTML('beforeend', msgHTML)
@@ -91,8 +92,24 @@ import svgs from './assets/svgs'
 			return  timeStamp
 		},
 
+		styleMessageMedia() {
+			const time = new Date()
+			const msgMedia = document.querySelectorAll('.post-content figure.whatsapp-msg .image__container')
+			msgMedia.forEach((m, idx) => {
+				time.setMinutes(time.getMinutes() + idx + 1)
+				const msgTime = this.getMessageTime(time)
+				const metaHTML = `
+					<div class="whatsapp-msg__meta">
+						<span class="whatsapp-msg__meta-time">${msgTime}</span>
+						<span class="whatsapp-msg__meta-status">${svgs.checkmark}</span>
+					</div>
+				`
+				m.insertAdjacentHTML('beforeend', metaHTML)
+			})
+		},
+
 		addEventListeners() {
-			const msgs = document.querySelectorAll('.intro-msg')
+			const msgs = document.querySelectorAll('.whatsapp-msg')
 
 			// fade in msg when it crosses the 37% viewport point
 			const receivedObserver = new IntersectionObserver(entries => {
@@ -126,5 +143,5 @@ import svgs from './assets/svgs'
 		}
   }
 
-  WhatsAppIntro.init()
+  WhatsAppBJP.init()
 }())

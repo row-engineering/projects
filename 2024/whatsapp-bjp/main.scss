@@ -1,6 +1,57 @@
 @import '../../symlinked-styles/production/variables';
 
 .article--full {
+	--msgColor: #E7FFD9;
+
+	/*****************
+	* MSG COMPONENTS *
+	******************/
+	.whatsapp-msg {
+		&__swoop {
+			position: absolute;
+			width: 25px;
+			height: 28px;
+			left: 100%;
+			margin-left: -1px;
+			bottom: 8px;
+
+			svg {
+				fill: var(--msgColor);
+				stroke: var(--dmb);
+			}
+		}
+
+		&__meta {
+			text-align: right;
+
+			&-time {
+				color: #AAA;
+				line-height: 1;
+			}
+
+			&-status {
+				display: inline-block;
+				width: 30px;
+				height: 15px;
+
+				svg {
+					fill: #AAA;
+					width: 100%;
+					height: 100%;
+				}
+			}
+		}
+
+		&.read {
+			.whatsapp-msg__meta-status svg {
+				fill: #00A3FF;
+			}
+		}
+	}
+
+	/*********
+	* HEADER *
+	**********/
 	.post-header__text::before,
 	.post-subheader::before,
 	.post-image-credit::before,
@@ -29,8 +80,8 @@
 			align-items: center;
 			padding-bottom: 115px;
 
-			.intro {
-				/*** DATE ***/
+			.whatsapp {
+				/****************************** DATE ******************************/
 				&-date {
 					color: $ash;
 					background: white;
@@ -39,7 +90,7 @@
 					border-radius: 10px;
 				}
 
-				/*** MESSAGES ***/
+				/**************************** MESSAGES ****************************/
 				&-msg {
 					position: relative;
 					width: calc(100% - 30px);
@@ -53,15 +104,9 @@
 						opacity: 1;
 					}
 
-					&.read {
-						.intro-msg__meta-status svg {
-							fill: #00A3FF;
-						}
-					}
-
 					&__wrapper {
 						padding: 40px 25px 15px;
-						background-color: #E7FFD9;
+						background-color: var(--msgColor);
 						border: 1px solid var(--dmb);
 						border-radius: 10px;
 					}
@@ -75,7 +120,7 @@
 						bottom: 8px;
 
 						svg {
-							fill: #E7FFD9;
+							fill: var(--msgColor);
 							stroke: var(--dmb);
 						}
 					}
@@ -96,32 +141,11 @@
 						}
 					}
 
-					&__meta {
-						text-align: right;
-
-						&-time {
-							color: #AAA;
-							line-height: 1;
-						}
-
-						&-status {
-							display: inline-block;
-							width: 30px;
-    					height: 15px;
-
-							svg {
-								fill: #AAA;
-								width: 100%;
-								height: 100%;
-							}
-						}
-					}
-
 					// HEADER MESSAGE
 					&--header {
 						text-align: center;
 
-						.intro-msg {
+						.whatsapp-msg {
 							&__wrapper {
 								background-color: white;
 								border-color: $pumice;
@@ -136,6 +160,10 @@
 									fill: white;
 									stroke: $pumice;
 								}
+							}
+
+							&__meta-status {
+								display: none;
 							}
 
 							&__text .post-header__text {
@@ -170,11 +198,11 @@
 						}
 
 						&--header {
-							.intro-msg__text .post-header__text {
+							.whatsapp-msg__text .post-header__text {
 								&__title {
 									font-size: 3.8rem;
 								}
-								
+
 								&__dek {
 									margin: 15px 0 5px;
 								}
@@ -187,6 +215,42 @@
 
 		&:not(.ready) .post-header__text {
 			display: none;
+		}
+	}
+
+	/***************
+	* INLINE MEDIA *
+	****************/
+	.post-content figure.whatsapp-msg {
+		margin-bottom: 40px;
+
+		.image__container,
+		.image__wrapper {
+			border-radius: 10px;
+		}
+
+		.image__container {
+			background: var(--msgColor);
+			padding: 10px;
+			border: 1px solid var(--dmb);
+			filter: drop-shadow(10px 10px 0px rgba(0, 0, 0, 0.25));
+			transform: translate3d(0, 0, 0); // safari fix for drop-shadow
+		}
+
+		figcaption {
+			margin-top: 20px;
+		}
+
+		.whatsapp-msg__meta {
+			position: absolute;
+			bottom: 10px;
+			right: 10px;
+			background: radial-gradient(ellipse at center bottom, rgba(0, 0, 0, 0.25), transparent 70%);
+			padding: 20px 5px 5px 30px;
+
+			&-time {
+				color: white;
+			}
 		}
 	}
 }
