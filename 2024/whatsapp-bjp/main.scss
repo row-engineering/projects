@@ -218,45 +218,108 @@
 		}
 	}
 
-	/***************
-	* INLINE MEDIA *
-	****************/
-	.post-content figure.whatsapp-msg {
-    margin-bottom: 40px;
+	.post-content {
+		/***************
+		* INLINE MEDIA *
+		****************/
+		figure.whatsapp-msg {
+			margin-bottom: 40px;
 
-		.image__container,
-		.image__wrapper {
-			border-radius: 10px;
-		}
+			.image__container,
+			.image__wrapper {
+				border-radius: 10px;
+			}
 
-		.image__container {
-			background: var(--msgColor);
-			padding: 20px;
-			border: 1px solid var(--dmb);
-			filter: drop-shadow(10px 10px 0px rgba(0, 0, 0, 0.25));
-			transform: translate3d(0, 0, 0); // safari fix for drop-shadow
-		}
+			.image__container {
+				background: var(--msgColor);
+				padding: 20px;
+				border: 1px solid var(--dmb);
+				filter: drop-shadow(10px 10px 0px rgba(0, 0, 0, 0.25));
+				transform: translate3d(0, 0, 0); // safari fix for drop-shadow
+			}
 
-		figcaption {
-			margin-top: 20px;
-		}
+			figcaption {
+				margin-top: 20px;
+			}
 
-		.whatsapp-msg__meta {
-			position: absolute;
-			bottom: 20px;
-			right: 20px;
-			background: radial-gradient(ellipse at center bottom, rgba(0, 0, 0, 0.25), transparent 70%);
-			padding: 20px 12px 5px 30px;
+			.whatsapp-msg__meta {
+				position: absolute;
+				bottom: 20px;
+				right: 20px;
+				background: radial-gradient(ellipse at center bottom, rgba(0, 0, 0, 0.25), transparent 70%);
+				padding: 20px 12px 5px 30px;
 
-			&-time {
-				color: white;
+				&-time {
+					color: white;
+				}
+			}
+
+			@media (max-width: 599px) {
+				width: calc(100vw - 40px);
+				margin-left: auto;
+				margin-right: auto;
 			}
 		}
 
-		@media (max-width: 599px) {
-			width: calc(100vw - 40px);
-			margin-left: auto;
-			margin-right: auto;
+		/***********
+		* CONVEYOR *
+		************/
+		.conveyor {
+			.conveyor-screen--portrait {
+				.image__wrapper,
+				.video {
+					display: flex;
+					justify-content: center;
+					align-items: center;
+				}
+
+				.image,
+				.image__container {
+					height: 100%;
+				}
+
+				.video__container {
+					position: relative;
+					top: auto;
+					left: auto;
+					transform: none;
+				}
+
+				img,
+				.video__container {
+					width: 90%;
+					height: 90vh;
+				}
+
+				img,
+				video {
+					object-fit: contain;
+				}
+			}
+
+			@media (orientation: portrait) {
+				&.conveyor--text-bg.conveyor--bg-body {
+					.conveyor-screen--portrait {
+						.conveyor-screen__text-container {
+							background: rgba(0, 0, 0, .5);
+							color: white;
+							backdrop-filter: blur(2px);
+						}
+					}
+				}
+			}
+
+			@media (orientation: portrait) and (min-width: $tablet) {
+				&.conveyor--text-right {
+					.conveyor-screen--portrait {
+						.conveyor-screen__text-container {
+							left: 50%;
+							right: auto;
+							transform: translateX(-50%);
+						}
+					}
+				}
+			}
 		}
 	}
 }
