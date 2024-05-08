@@ -41,8 +41,6 @@ For any assets that might go into the embed itself (as opposed to fallback image
 
 * You should be given access to our [GitHub repo](https://github.com/row-engineering/projects) for custom projects. Someone one our team will tell you which directory contains the code for the project you're contributing to, e.g. `/2024/facial-recognition/`.
 * Within the project directory, create an `embeds/` subdirectory and add your HTML, JS, CSS and any asset files there (no need to upload screenshots or social images—we’ll add those within our CMS). Within `embeds/`, you can use any kind of file structure that works best for you.
-* Once you’ve pushed up your initial code, let our team know and we will add the embeds to a test article/page in our [staging environment](https://restofworld.xyz/). After that, you’ll be able to push up your latest code and view changes on our staging site without depending on our team to make any updates.
-    * The password for viewing our staging environment is `oxfordcomma!`
-    
-    
+* Once you’ve pushed up your initial code, let our team know and we will add the embeds to a test article/page in our staging environment. After that, you’ll be able to push up your latest code and view changes on our staging site without depending on our team to make any updates. Ask for details.
+
 That should be all the information you need to get started! If any questions arise, please don't hesitate to reach out—we're happy to support.
