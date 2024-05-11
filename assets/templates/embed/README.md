@@ -4,15 +4,17 @@
 
 * You'll find a starter index file in this directory, which will include basic tags for the `<head>`. *Note the link to the stylesheet containing our site fonts.*
 
+The standard HTML also contains a reference to generic CSS and a basic JS file hosted on our server. These files will be versioned so as not to break older embeds as we make changes. The latest version is 'v1'.
+
 ### JavaScript
 
 Each embed should handle two things in its JavaScript: 
 * Sending us its height using `parent.postMessage`
-  * e.g. `parent.postMessage(document.body.clientHeight, '*')`
+  * e.g. `parent.postMessage(<MESSAGE>, '<ORIGIN>')`
   * Remember to add a resize listener and re-send the document height when it changes
     ```
     window.addEventListener('resize', function() {
-      parent.postMessage(document.body.clientHeight, '*')
+      parent.postMessage(<MESSAGE>, '<ORIGIN>')
     });
     ```
 * Checking the embed URL for the dark mode parameter (`?dark=1`) and adjusting styling accordingly
@@ -21,7 +23,22 @@ Each embed should handle two things in its JavaScript:
   if (params.get('dark') === '1') {
     document.body.classList.add('dark-mode')
   }
-  
+
+#### Global
+In the JS we also set a global variable, `window._row`, with useful information:
+
+`cdn`
+The CDN should be used when referencing any static assets (images, fonts, video, audio, etc.) that are hosted on our site. In not-Production envionrments this will default to the domain that the embed is running on.
+
+`env`
+On our site we have three different enviorment values (_dev_, _staging_, and _prod_) but here this only indicaites if you are on production server or not, in which case it will return `prod`.
+
+`id`
+This will be based on the embeds filename. For `2024/dir/your-example.html` the id is `your-example`. This is also used in any postMessage communications so we can ensure the correct embed (if more than one) is referenced.
+
+#### Let Us Know
+If you plan to not use the JS file please let us know the reason. Its permissible to inline parts of this JS as needed and disragard the file. Our main concern is that if the CDN host were to change this JS allows a central place to update that. Likewise, we may look to add analytics based behavior in the future.
+
 ### CSS
 
 * The editor you're working with should communicate the color palette we'll be using for the page your embed will live in. You can find more information on our color palettes here: https://restofworld.org/style-guide/#color.

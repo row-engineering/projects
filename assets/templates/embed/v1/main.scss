@@ -6,15 +6,12 @@ $xlarge:   1200px;
 $maxwidth: 1320px;
 $media-max-width: 1900px;
 
-
 /********************************************* FONTS *********************************************/
 $moderat:   'Moderat',    sans-serif;
 $gtsectra:  'GT Sectra',  serif;
 $monospace: 'Input Mono', 'SFMono-Regular', 'Roboto Mono', 'Lucida Console', Monaco, Courier, monospace;
 
-
 /********************************************* COLORS *********************************************/
-
 /*----------- 
  * Palettes *
  -----------*/
@@ -87,10 +84,10 @@ $monospace: 'Input Mono', 'SFMono-Regular', 'Roboto Mono', 'Lucida Console', Mon
  * Standard Colors *
  ------------------*/
 
-$charcoal:  #111111;
-$basalt:    #262626;
-$ash:       #555555;
-$pumice:    #CACACA;
+$charcoal: #111111;
+$basalt:   #262626;
+$ash:      #555555;
+$pumice:   #CACACA;
 
 body {
 	--white:   white;
@@ -102,17 +99,17 @@ body {
 
 	/* Dark Mode */
 	&.dark-mode {
-		--white: #{$basalt};
+		--white:  #{$basalt};
 		--black:     #EEE;
 		--charcoal:  #DDD;
 		--basalt:    #DDD;
-		--ash:   #{$pumice};
-		--pumice:   #{$ash};
+		--ash:    #{$pumice};
+		--pumice: #{$ash};
 
 		--body:   var(--white);
 		--bright: var(--dma);
 		--accent: var(--pumice);
-		
+
 		color:    var(--black);
 	}
 }
