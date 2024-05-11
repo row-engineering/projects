@@ -265,6 +265,16 @@
 		* CONVEYOR *
 		************/
 		.conveyor {
+			strong {
+				font-family: $moderat;
+				background: var(--bright);
+				color: white;
+				font-weight: normal;
+				white-space: nowrap;
+				padding: 6px 10px 5px;
+				border-radius: 5px;
+			}
+
 			.conveyor-screen--portrait {
 				.image__wrapper,
 				.video {
