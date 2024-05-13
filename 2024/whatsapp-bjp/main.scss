@@ -266,12 +266,13 @@
 		************/
 		.conveyor {
 			strong {
-				font-family: $moderat;
 				background: var(--bright);
 				color: white;
+				font-family: $moderat;
+				font-size: 2rem;
 				font-weight: normal;
 				white-space: nowrap;
-				padding: 6px 10px 5px;
+				padding: 6px 6px 5px;
 				border-radius: 5px;
 			}
 
