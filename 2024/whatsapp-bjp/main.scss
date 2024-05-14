@@ -300,11 +300,17 @@
 				.video__container {
 					width: 95%;
 					height: 95vh;
+					max-width: 600px;
+					max-height: 900px;
 				}
 
 				img,
 				video {
 					object-fit: contain;
+				}
+
+				.conveyor-screen__text-container {
+					max-width: 600px;
 				}
 
 				@media (orientation: landscape) {
