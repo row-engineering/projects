@@ -50,7 +50,6 @@
       if (llContainer) {
         llContainer.classList.add('loaded')
         llContainer.classList.remove('unloaded')
-        llContainer.classList.remove('preload')
       }
     },
 

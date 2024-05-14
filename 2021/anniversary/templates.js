@@ -31,8 +31,8 @@ Templates.editorsNote = `
 		}) %>
 		<div class="anniversary-section__content">
 			<div class="editors-note__editor">
-				<div class="unloaded preload">
-					<img src="<% this.content.headshot.preload %>" data-src="<% this.content.headshot.src %>">
+				<div class="unloaded image">
+					<img src="<% this.content.headshot.src %>">
 				</div>
 				<span class="meta">Executive Editor</span>
 				<h4>Anup Kaphle</h4>
@@ -49,8 +49,8 @@ Templates.editorsNote = `
 							</blockquote>
 						</figure>
 					<%= } else if (block.element === 'img') { %>
-						<div class="editors-note__note__img unloaded preload">
-							<img src="<% block.img.preload %>" data-src="<% block.img.src %>" data-srcset="<% block.img.srcset %>">
+						<div class="editors-note__note__img unloaded image">
+							<img src="<% block.img.src %>" data-srcset="<% block.img.srcset %>">
 						</div>
 					<%= } %>
 				<%= } %>
@@ -217,11 +217,10 @@ Templates.behindTheShot = `
 `
 
 Templates.btsImage = `
-<figure class="bts-gallery__image unloaded preload">
+<figure class="bts-gallery__image unloaded image">
 	<a href="<% this.link %>">
 		<img 
-			src="<% this.image.preload %>" 
-			data-src="<% this.image.src %>" 
+			src="<% this.image.src %>" 
 			data-srcset="<% this.image.srcset %>" 
 			sizes="(min-width: 1440px) 720px, (min-width: 1200px) 50vw, (min-width: 768px) 60vw, calc(100vw - 40px)"
 		/>
@@ -268,8 +267,8 @@ Templates.exploreBtn = `
 
 Templates.headshot = `
 <%= for (var i = 0, l = this.headshots.length; i < l; i++) { %>
-	<div class="lp-art__headshot unloaded preload">
-		<img src="<% this.headshots[i].preload %>" data-src="<% this.headshots[i].src %>">
+	<div class="lp-art__headshot unloaded image">
+		<img src="<% this.headshots[i].src %>">
 	</div>
 <%= } %>
 `
@@ -281,8 +280,8 @@ Templates.quoteCards = `
 			<%= var item = this.items[i]; %>
 			<div class="lp-quote">
 				<%= if (item.image) { %>
-					<div class="unloaded preload">
-					<a href="<% item.storyLink %>" target="_blank"><img class="lp-quote__image" src="<% item.image.preload %>" data-src="<% item.image.src %>"></a>
+					<div class="unloaded image">
+					<a href="<% item.storyLink %>" target="_blank"><img class="lp-quote__image image" src="<% item.image.src %>"></a>
 					</div>
 				<%= } %>
 				<div class="lp-quote__header">

@@ -13,7 +13,6 @@ const data = {
 				hed: 'How to bring a language to the future',
 				storyLink: 'https://restofworld.org/2021/bringing-urdu-into-the-digital-age/',
 				image: {
-					preload: _row.cdn + '/wp-content/uploads/2021/02/header-051-40x23.jpg',
 					src: _row.cdn + '/wp-content/uploads/2021/02/header-051-768x432.jpg'
 				}
 			},
@@ -24,7 +23,6 @@ const data = {
 				hed: 'Loans that hijack your phone are coming to India',
 				storyLink: 'https://restofworld.org/2021/loans-that-hijack-your-phone-are-coming-to-india/',
 				image: {
-					preload: _row.cdn + '/wp-content/uploads/2021/03/GettyImages-1163006262-40x27.jpg',
 					src: _row.cdn + '/wp-content/uploads/2021/03/GettyImages-1163006262-768x432.jpg'
 				}
 			},
@@ -35,7 +33,6 @@ const data = {
 				hed: 'Would you climb a mountain for internet access?',
 				storyLink: 'https://restofworld.org/2020/the-hills-are-alive/',
 				image: {
-					preload: _row.cdn + '/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_16-40x27.jpg',
 					src: _row.cdn + '/wp-content/uploads/2020/11/INTERNET_ROW_PAKISTAN_16-768x432.jpg'
 				}
 			},
@@ -46,7 +43,6 @@ const data = {
 				hed: 'Meet the most famous North Korean on YouTube',
 				storyLink: 'https://restofworld.org/2021/north-korea-pivot-to-video/',
 				image: {
-					preload: _row.cdn + '/wp-content/uploads/2021/01/dayone-heojun-seoul-8-40x27.jpg',
 					src: _row.cdn + '/wp-content/uploads/2021/01/dayone-heojun-seoul-8-768x432.jpg'
 				}
 			},
@@ -57,7 +53,6 @@ const data = {
 				hed: 'Delivery wars',
 				storyLink: 'https://restofworld.org/2020/turkey-getir-grocery-delivery/',
 				image: {
-					preload: _row.cdn + '/wp-content/uploads/2020/08/NTung-IstanbulDelivery_22-40x27.jpg',
 					src: _row.cdn + '/wp-content/uploads/2020/08/NTung-IstanbulDelivery_22-768x432.jpg'
 				}
 			},
@@ -68,7 +63,6 @@ const data = {
 				hed: 'Facebook’s underground obituary pages',
 				storyLink: 'https://restofworld.org/2021/facebooks-underground-obituary-pages/',
 				image: {
-					preload: _row.cdn + '/wp-content/uploads/2021/02/RoW_Marcio_Pimenta-1-40x27.jpg',
 					src: _row.cdn + '/wp-content/uploads/2021/02/RoW_Marcio_Pimenta-1-768x432.jpg'
 				}
 			},
@@ -79,7 +73,6 @@ const data = {
 				hed: 'Don’t pick up! The rise and fall of a massive industry based on missed calls',
 				storyLink: 'https://restofworld.org/2021/the-rise-and-fall-of-missed-calls-in-india/',
 				image: {
-					preload: _row.cdn + '/wp-content/uploads/2021/03/MissedCall-40x23.jpg',
 					src: _row.cdn + '/wp-content/uploads/2021/03/MissedCall-768x432.jpg'
 				}
 			},
@@ -90,7 +83,6 @@ const data = {
 				hed: '(Not so) free encyclopedia',
 				storyLink: 'https://restofworld.org/2020/sarah-hegazi-wikipedia-arabic/',
 				image: {
-					preload: _row.cdn + '/wp-content/uploads/2020/07/4480x20441-40x18.jpg',
 					src: _row.cdn + '/wp-content/uploads/2020/07/4480x20441-768x432.jpg'
 				}
 			},
@@ -101,7 +93,6 @@ const data = {
 				hed: '"Feminist" Ponzi schemes are sweeping through Argentina',
 				storyLink: 'https://restofworld.org/2020/the-social-pyramid-scheme/',
 				image: {
-					preload: _row.cdn + '/wp-content/uploads/2020/12/GettyImages-1149090978-40x27.jpg',
 					src:  _row.cdn + '/wp-content/uploads/2020/12/GettyImages-1149090978-768x432.jpg'
 				}
 			},
@@ -112,7 +103,6 @@ const data = {
 				hed: 'Inside Israel’s lucrative — and secretive — cybersurveillance industry',
 				storyLink: 'https://restofworld.org/2021/inside-israels-lucrative-and-secretive-cybersurveillance-talent-pipeline/',
 				image: {
-					preload: _row.cdn + '/wp-content/uploads/2021/03/rest_HAT_6719-40x27.jpg',
 					src: _row.cdn + '/wp-content/uploads/2021/03/rest_HAT_6719-768x432.jpg'
 				}
 			},
@@ -127,7 +117,6 @@ const data = {
 		content: {
 			headshot: {
 				src: _row.cdn + '/wp-content/uploads/2021/05/Anup-Kaphle_015-320x320.jpg',
-				preload: _row.cdn + '/wp-content/uploads/2021/05/Anup-Kaphle_015-40x40.jpg',
 			},
 			letter: [
 				{
@@ -149,7 +138,6 @@ const data = {
 				{
 					element: 'img',
 					img: {
-						preload: _row.cdn + '/wp-content/uploads/2021/05/anup-merge-scaled-1-40x27.png',
 						src: _row.cdn + '/wp-content/uploads/2021/05/anup-merge-scaled-1-600x400.png',
 						srcset: _row.cdn + '/wp-content/uploads/2021/05/anup-merge-scaled-1-400x267.png 400w,' +  _row.cdn + '/wp-content/uploads/2021/05/anup-merge-scaled-1-600x400.png 600w,' +  _row.cdn + '/wp-content/uploads/2021/05/anup-merge-scaled-1-1000x667.png 1000w,' +  _row.cdn + '/wp-content/uploads/2021/05/anup-merge-scaled-1-1600x1067.png 1600w'
 					}
@@ -165,7 +153,6 @@ const data = {
 				{
 					element: 'img',
 					img: {
-						preload: _row.cdn + '/wp-content/uploads/2021/05/DSC_2196-40x50.jpg',
 						src: _row.cdn + '/wp-content/uploads/2021/05/DSC_2196-600x750.jpg',
 						srcset: _row.cdn + '/wp-content/uploads/2021/05/DSC_2196-400x500.jpg 400w,' +  _row.cdn + '/wp-content/uploads/2021/05/DSC_2196-600x750.jpg 600w,' +  _row.cdn + '/wp-content/uploads/2021/05/DSC_2196-1000x1250.jpg 1000w,' +  _row.cdn + '/wp-content/uploads/2021/05/DSC_2196-1600x2000.jpg 1600w'
 					}
@@ -231,7 +218,6 @@ const data = {
 				hed: 'Facebook’s underground obituary pages',
 				storyLink: 'https://restofworld.org/2021/facebooks-underground-obituary-pages/',
 				image: {
-					preload: _row.cdn + '/wp-content/uploads/2021/02/RoW_Marcio_Pimenta-1-40x27.jpg',
 					src: _row.cdn + '/wp-content/uploads/2021/02/RoW_Marcio_Pimenta-1-768x432.jpg'
 				}
 			},
@@ -242,7 +228,6 @@ const data = {
 				hed: 'How vaccine misinformation spreads on Facebook in Spanish',
 				storyLink: 'https://restofworld.org/2021/vaccine-misinformation-facebook-spanish/',
 				image: {
-					preload: _row.cdn + '/wp-content/uploads/2021/01/GettyImages-1230344872-40x27.jpg',
 					src: _row.cdn + '/wp-content/uploads/2021/01/GettyImages-1230344872-768x432.jpg'
 				}
 			},
@@ -253,7 +238,6 @@ const data = {
 				hed: 'The cutthroat war to dominate China’s grocery delivery industry',
 				storyLink: 'https://restofworld.org/2021/chinas-grocery-delivery-war/',
 				image: {
-					preload: _row.cdn + '/wp-content/uploads/2021/01/GettyImages-1230610941-40x27.jpg',
 					src: _row.cdn + '/wp-content/uploads/2021/01/GettyImages-1230610941-768x432.jpg'
 				}
 			},
@@ -264,7 +248,6 @@ const data = {
 				hed: 'The cost of convenience',
 				storyLink: 'https://restofworld.org/2020/the-cost-of-convenience/',
 				image: {
-					preload: _row.cdn + '/wp-content/uploads/2020/11/JC_COUPANG_046-40x27.jpg',
 					src: _row.cdn + '/wp-content/uploads/2020/11/JC_COUPANG_046-768x432.jpg'
 				}
 			},
@@ -275,7 +258,6 @@ const data = {
 				hed: 'The road to electric is filled with tiny cars',
 				storyLink: 'https://restofworld.org/2021/tesla-vs-tiny-cars/',
 				image: {
-					preload: _row.cdn + '/wp-content/uploads/2021/02/EVBeijing_01-40x27.jpg',
 					src: _row.cdn + '/wp-content/uploads/2021/02/EVBeijing_01-768x432.jpg'
 				}
 			},
@@ -286,7 +268,6 @@ const data = {
 				hed: 'How Koo became India’s Hindu nationalist-approved Twitter alternative',
 				storyLink: 'https://restofworld.org/2021/how-koo-became-a-right-wing-darling-in-india/',
 				image: {
-					preload: _row.cdn + '/wp-content/uploads/2021/02/Koo4-40x27.png',
 					src: _row.cdn + '/wp-content/uploads/2021/02/Koo4-768x432.png'
 				}
 			},
@@ -297,7 +278,6 @@ const data = {
 				hed: 'Facebook’s experimental hate-speech policy seems to be working',
 				storyLink: 'https://restofworld.org/2020/pressing-pause-on-fake-news-in-myanmar/',
 				image: {
-					preload: _row.cdn + '/wp-content/uploads/2020/11/GettyImages-1025453404-40x27.jpg',
 					src: _row.cdn + '/wp-content/uploads/2020/11/GettyImages-1025453404-768x432.jpg'
 				}
 			},
@@ -308,7 +288,6 @@ const data = {
 				hed: 'Social media influencers in the Gulf are breaking their silence',
 				storyLink: 'https://restofworld.org/2021/social-media-influencers-in-the-gulf-are-breaking-their-silence/',
 				image: {
-					preload: _row.cdn + '/wp-content/uploads/2021/02/metoo2-40x27.png',
 					src: _row.cdn + '/wp-content/uploads/2021/02/metoo2-768x432.png'
 				}
 			},
@@ -319,7 +298,6 @@ const data = {
 				hed: 'Selfies and Sharia police',
 				storyLink: 'https://restofworld.org/2020/selfies-and-sharia-police/',
 				image: {
-					preload: _row.cdn + '/wp-content/uploads/2020/11/h_15077311-40x27.jpg',
 					src: _row.cdn + '/wp-content/uploads/2020/11/h_15077311-768x432.jpg'
 				}
 			},
@@ -330,7 +308,6 @@ const data = {
 				hed: 'How K-pop fans mobilized globally to change Twitter’s policy',
 				storyLink: 'https://restofworld.org/2020/kpop-jonghyun-twitter-policy/',
 				image: {
-					preload: _row.cdn + '/wp-content/uploads/2020/03/kpop-afterlives-scaled-2-40x27.jpg',
 					src: _row.cdn + '/wp-content/uploads/2020/03/kpop-afterlives-scaled-2-768x432.jpg'
 				}
 			},
@@ -341,7 +318,6 @@ const data = {
 				hed: 'For Indian women, rideshare apps are a lifeline',
 				storyLink: 'https://restofworld.org/2021/how-rideshare-apps-have-changed-the-lives-of-indian-women/',
 				image: {
-					preload: _row.cdn + '/wp-content/uploads/2021/02/Menka_0025-40x27.jpg',
 					src: _row.cdn + '/wp-content/uploads/2021/02/Menka_0025-768x432.jpg'
 				}
 			},
@@ -352,7 +328,6 @@ const data = {
 				hed: 'How Uyghurs in exile are fighting back against China',
 				storyLink: 'https://restofworld.org/2020/counter-surveillance-revolution/',
 				image: {
-					preload: _row.cdn + '/wp-content/uploads/2020/09/Lead_Illo_1_v2-40x27.jpg',
 					src: _row.cdn + '/wp-content/uploads/2020/09/Lead_Illo_1_v2-768x432.jpg'
 				}
 			},
@@ -363,7 +338,6 @@ const data = {
 				hed: 'India, according to Kunal Shah',
 				storyLink: 'https://restofworld.org/2021/india-according-to-kunal-shah/',
 				image: {
-					preload: _row.cdn + '/wp-content/uploads/2021/01/KUNAL-SHAH_CRED_0F9A0924-copy-40x27.jpg',
 					src: _row.cdn + '/wp-content/uploads/2021/01/KUNAL-SHAH_CRED_0F9A0924-copy-768x432.jpg'
 				}
 			},
@@ -374,7 +348,6 @@ const data = {
 				hed: 'Rise and fall of the house of Bitcoin',
 				storyLink: 'https://restofworld.org/2021/rise-and-fall-of-the-house-of-bitcoin/',
 				image: {
-					preload: _row.cdn + '/wp-content/uploads/2021/02/Screen-Shot-2021-01-29-at-7.47.57-AM-40x27.png',
 					src: _row.cdn + '/wp-content/uploads/2021/02/Screen-Shot-2021-01-29-at-7.47.57-AM-768x432.png'
 				}
 			},
@@ -392,31 +365,24 @@ const data = {
 		headshots: [
 			{
 				src: _row.cdn + '/wp-content/uploads/2021/05/Snigda_Poonam-320x320.jpeg',
-				preload: _row.cdn + '/wp-content/uploads/2021/05/Snigda_Poonam-40x40.jpeg',
 			},
 			{
 				src: _row.cdn + '/wp-content/uploads/2021/05/Mariya-Karimjee-320x320.jpg',
-				preload: _row.cdn + '/wp-content/uploads/2021/05/Mariya-Karimjee-40x40.jpg',
 			},
 			{
 				src: _row.cdn + '/wp-content/uploads/2021/05/Kirsten-Han-1-scaled-320x320.jpg',
-				preload: _row.cdn + '/wp-content/uploads/2021/05/Kirsten-Han-1-scaled-40x40.jpg',
 			},
 			{
 				src: _row.cdn + '/wp-content/uploads/2021/05/Atul-Bhattarai-320x320.jpg',
-				preload: _row.cdn + '/wp-content/uploads/2021/05/Atul-Bhattarai-40x40.jpg',
 			},
 			{
 				src: _row.cdn + '/wp-content/uploads/2021/05/Danielle-Mackey-scaled-320x320.jpg',
-				preload: _row.cdn + '/wp-content/uploads/2021/05/Danielle-Mackey-scaled-40x40.jpg',
 			},
 			{
 				src: _row.cdn + '/wp-content/uploads/2021/05/YiLing_02-scaled-320x320.jpg',
-				preload: _row.cdn + '/wp-content/uploads/2021/05/YiLing_02-scaled-40x40.jpg',
 			},
 			{
 				src: _row.cdn + '/wp-content/uploads/2021/05/Leonid-Ragozin-scaled-320x320.jpg',
-				preload: _row.cdn + '/wp-content/uploads/2021/05/Leonid-Ragozin-scaled-40x40.jpg',
 			},
 		]
 	},
@@ -429,15 +395,12 @@ const data = {
 		headshots: [
 			{
 				src: _row.cdn + '/wp-content/uploads/2021/05/JEAN-CHUNG-PROFILE-2-320x320.jpg',
-				preload: _row.cdn + '/wp-content/uploads/2021/05/JEAN-CHUNG-PROFILE-2-40x40.jpg',
 			},
 			{
 				src: _row.cdn + '/wp-content/uploads/2021/05/Oksana-Parafeniuk-headshot-1-320x320.jpg',
-				preload: _row.cdn + '/wp-content/uploads/2021/05/Oksana-Parafeniuk-headshot-1-40x40.jpg',
 			},
 			{
 				src: _row.cdn + '/wp-content/uploads/2021/05/Saumya_Headshot-320x320.jpg',
-				preload: _row.cdn + '/wp-content/uploads/2021/05/Saumya_Headshot-40x40.jpg',
 			},
 		]
 	},
@@ -587,7 +550,6 @@ const data = {
 		images: [
 			{
 				image: {
-					preload: _row.cdn + '/wp-content/uploads/2021/05/INTERNET_ROW_PAKISTAN_91-40x27.jpg',
 					src: _row.cdn + '/wp-content/uploads/2021/05/INTERNET_ROW_PAKISTAN_91-768x432.jpg',
 					srcset: _row.cdn + '/wp-content/uploads/2021/05/INTERNET_ROW_PAKISTAN_91-400x267.jpg 400w,' +_row.cdn + '/wp-content/uploads/2021/05/INTERNET_ROW_PAKISTAN_91-600x400.jpg 600w,' +_row.cdn + '/wp-content/uploads/2021/05/INTERNET_ROW_PAKISTAN_91-1000x667.jpg 1000w,' +_row.cdn + '/wp-content/uploads/2021/05/INTERNET_ROW_PAKISTAN_91-1600x1067.jpg 1600w,' +_row.cdn + '/wp-content/uploads/2021/05/INTERNET_ROW_PAKISTAN_91-2800x1867.jpg 2800w'
 				},
@@ -597,7 +559,6 @@ const data = {
 			},
 			{
 				image: {
-					preload: _row.cdn + '/wp-content/uploads/2021/05/rest_HAT_8501-40x27.jpg',
 					src: _row.cdn + '/wp-content/uploads/2021/05/rest_HAT_8501-768x432.jpg',
 					srcset: _row.cdn + '/wp-content/uploads/2021/05/rest_HAT_8501-400x267.jpg 400w,' + _row.cdn + '/wp-content/uploads/2021/05/rest_HAT_8501-600x400.jpg 600w,' + _row.cdn + '/wp-content/uploads/2021/05/rest_HAT_8501-1000x667.jpg 1000w,' + _row.cdn + '/wp-content/uploads/2021/05/rest_HAT_8501-1600x1067.jpg 1600w,' + _row.cdn + '/wp-content/uploads/2021/05/rest_HAT_8501-2800x1867.jpg 2800w'
 				},
@@ -607,7 +568,6 @@ const data = {
 			},
 			{
 				image: {
-					preload: _row.cdn + '/wp-content/uploads/2021/05/ED_Russia-Innopolis-25-40x27.jpg',
 					src: _row.cdn + '/wp-content/uploads/2021/05/ED_Russia-Innopolis-25-768x432.jpg',
 					srcset: _row.cdn + '/wp-content/uploads/2021/05/ED_Russia-Innopolis-25-400x267.jpg 400w,' + _row.cdn + '/wp-content/uploads/2021/05/ED_Russia-Innopolis-25-600x400.jpg 600w,' + _row.cdn + '/wp-content/uploads/2021/05/ED_Russia-Innopolis-25-1000x667.jpg 1000w,' + _row.cdn + '/wp-content/uploads/2021/05/ED_Russia-Innopolis-25-1600x1067.jpg 1600w,' + _row.cdn + '/wp-content/uploads/2021/05/ED_Russia-Innopolis-25-2800x1867.jpg 2800w'
 				},
@@ -617,7 +577,6 @@ const data = {
 			},
 			{
 				image: {
-					preload: _row.cdn + '/wp-content/uploads/2021/05/Day-03b_TA153-40x27.jpg',
 					src: _row.cdn + '/wp-content/uploads/2021/05/Day-03b_TA153-768x432.jpg',
 					srcset: _row.cdn + '/wp-content/uploads/2021/05/Day-03b_TA153-400x267.jpg 400w,' + _row.cdn + '/wp-content/uploads/2021/05/Day-03b_TA153-600x400.jpg 600w,' + _row.cdn + '/wp-content/uploads/2021/05/Day-03b_TA153-1000x667.jpg 1000w,' + _row.cdn + '/wp-content/uploads/2021/05/Day-03b_TA153-1600x1067.jpg 1600w'
 				},
@@ -627,7 +586,6 @@ const data = {
 			},
 			{
 				image: {
-					preload: _row.cdn + '/wp-content/uploads/2021/05/NTung-IstanbulDelivery_06-40x27.jpg',
 					src: _row.cdn + '/wp-content/uploads/2021/05/NTung-IstanbulDelivery_06-768x432.jpg',
 					srcset: _row.cdn + '/wp-content/uploads/2021/05/NTung-IstanbulDelivery_06-400x267.jpg 400w,' + _row.cdn + '/wp-content/uploads/2021/05/NTung-IstanbulDelivery_06-600x400.jpg 600w,' + _row.cdn + '/wp-content/uploads/2021/05/NTung-IstanbulDelivery_06-1000x667.jpg 1000w,' + _row.cdn + '/wp-content/uploads/2021/05/NTung-IstanbulDelivery_06-1600x1067.jpg 1600w,' + _row.cdn + '/wp-content/uploads/2021/05/NTung-IstanbulDelivery_06-2800x1867.jpg 2800w'
 				},

@@ -345,7 +345,6 @@
 				}
 				if (loaded) {
 					figure.classList.remove('unloaded')
-					figure.classList.remove('preload')
 					img.srcset = newSrcset
 				} else {
 					img.dataset.srcset = newSrcset

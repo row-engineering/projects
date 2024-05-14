@@ -26,7 +26,7 @@
 				const graphicClass = v.className.match(/iit-graphic--([\w]+)/)
 				if (graphicClass) {
 					const graphic = graphicClass[1]
-					v.className = `image unloaded preload iit-graphic iit-graphic--${graphic}`
+					v.className = `image unloaded iit-graphic iit-graphic--${graphic}`
 					if (this.graphics.indexOf(graphic) > -1) {
 						const alt = v.querySelector('img').alt
 						v.innerHTML = `

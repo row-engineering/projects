@@ -38,8 +38,7 @@ import '../../shared/utils/template'
       let requiredFields = [
         'name',
         'profile-image',
-        'profile-image-thumbnail',
-        'profile-image-preload'
+        'profile-image-thumbnail'
       ]
       // filter out entries that don't have all required fields
       data = data.filter(inf => {
