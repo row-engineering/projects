@@ -277,10 +277,6 @@
 			}
 
 			.conveyor-screen--portrait {
-				.conveyor-screen__asset {
-					background: linear-gradient(90deg, var(--dmo) 50%, var(--body) 50%);
-				}
-
 				.image__wrapper,
 				.video {
 					display: flex;
@@ -309,6 +305,12 @@
 				img,
 				video {
 					object-fit: contain;
+				}
+
+				@media (orientation: landscape) {
+					.conveyor-screen__asset {
+						background: linear-gradient(90deg, var(--dmo) 50%, var(--body) 50%);	// keep image background light in dark mode
+					}
 				}
 			}
 
@@ -340,7 +342,7 @@
 		/*********
 		* EMBEDS *
 		**********/
-		.embed--datawrapper {
+		.embed--datawrapper.loaded {
 			.embed__wrapper {
 				margin: -15px;
 			}
