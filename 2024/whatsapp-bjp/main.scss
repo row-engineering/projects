@@ -277,6 +277,10 @@
 			}
 
 			.conveyor-screen--portrait {
+				.conveyor-screen__asset {
+					background: linear-gradient(90deg, var(--dmo) 50%, var(--body) 50%);
+				}
+
 				.image__wrapper,
 				.video {
 					display: flex;
@@ -298,8 +302,8 @@
 
 				img,
 				.video__container {
-					width: 90%;
-					height: 90vh;
+					width: 95%;
+					height: 95vh;
 				}
 
 				img,
