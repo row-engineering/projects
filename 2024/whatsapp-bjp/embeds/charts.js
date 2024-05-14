@@ -9355,10 +9355,10 @@ function n1(e, t, n) {
       `
     },
     groups: {
-      title: "BJP groups and how they target voters",
-      subtitle: "In Mandi, the BJP promotes WhatsApp groups to people based on factors including geography, with some groups covering a whole district and others aimed at a single voting booth. This breakdown shows the geographical hierarchy of groups observed by Digital Witness Lab and Rest of World.",
+      title: "How the BJP organizes its WhatsApp machine",
+      subtitle: "In Mandi, the BJP creates WhatsApp groups based on factors including geography and identity characteristics, with some groups covering a whole district and others aimed at a single voting booth. This breakdown shows the geographical hierarchy of groups observed by Digital Witness Lab and Rest of World. Click on the dots to see group names.",
       footer: `
-      Notes: This visualization includes groups observed by Rest Of World in five WhatsApp Communities created by the BJP. Geographic groups and constituency-level groups were labeled based on their names. Third-party groups were labeled as such based on interviews with BJP workers.
+      Notes: This visualization includes groups observed by Rest of World in five WhatsApp Communities created by the BJP. Geographic groups and constituency-level groups were labeled based on their names. Third-party groups were labeled as such based on interviews with BJP workers.
       `
     },
     error: { title: "", subtitle: "", footer: "" }
