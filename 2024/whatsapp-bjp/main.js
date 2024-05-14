@@ -125,6 +125,25 @@ import svgs from './assets/svgs'
         })
 			}, { threshold: 0, rootMargin: '0px 0px -67% 0px' })
       msgs.forEach(msg => readObserver.observe(msg))
+
+			// embed size listener
+			this.embedSizeListener()
+		},
+
+		embedSizeListener() {
+			const dataEmbeds = document.querySelectorAll('.embed--restofworld')
+			window.addEventListener('message', e => {
+				if (e.origin === location.origin) {
+					dataEmbeds.forEach(embed => {
+						const iframe = embed.querySelector('iframe')
+						if (iframe && iframe.contentWindow === e.source) {
+							if (typeof e.data === 'number') {
+								iframe.height = `${e.data}px`
+							}
+						}
+					})
+				}
+			})
 		}
   }
 
