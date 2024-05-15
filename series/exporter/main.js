@@ -68,7 +68,7 @@
         that.container.style.display = 'block'
         that.initNewsletterForm() 
         document.querySelector('#most-popular').remove()
-        that.container.classList.remove('clear-max-width')
+        that.container.id = 'exporter-signup'
       })
     },
 
