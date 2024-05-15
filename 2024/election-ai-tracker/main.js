@@ -810,7 +810,7 @@ import Lightbox from '../../code/lightbox/main'
 		},
 
 		collapseTallItem(item) {
-			const tooTall = r.isMobile() ? item.clientHeight > 700 : item.clientHeight > 500
+			const tooTall = r.isMobile() ? item.clientHeight > 700 : item.clientHeight > 650
 			if (tooTall && !item.classList.contains('tall')) {
 				const expandBtnHTML = '<div class="expand-container"><button>READ MORE <svg><use xlink:href="#chevron"></use></svg></button></div>'
 				item.classList.add('tall')
