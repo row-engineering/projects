@@ -172,62 +172,6 @@
 		}
 	}
 
-  // content 
-  .post-content {
-    >p.has-drop-cap {
-      font-family: $gtsectra;
-      font-size: 2.4rem;
-
-      &>span:first-child {
-        font-family: $moderat;
-        text-align: left;
-        min-width: fit-content;
-        color: transparent;
-        -webkit-text-stroke-color: var(--bright);
-        -webkit-text-stroke-width: 1px;
-        background: none;
-        font-size: 7.5rem;
-        line-height: 4.5rem;
-      }  
-    }
-
-    p + h3 {
-      padding-top: 10px;
-    }
-
-    h3 {
-      font-size: 2.5rem;
-      text-align: center;  
-    }
-
-    h6 {
-      font-size: 1.4rem;
-      text-align: center;
-      margin-bottom: 30px;
-      color: var(--bright);
-      font-family: $monospace;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-  }
-  
-  @media (min-width: $tablet) {
-    .post-content {
-      &>p.has-drop-cap {
-        font-size: 2.6rem;
-
-        &>span:first-child {
-          font-size: 12.5rem;
-          line-height: 8.5rem;
-        }
-      }
-      
-      h3 {
-        font-size: 4rem;
-      }
-    }
-  }
-
 	@media (min-width: $desktop) {
 		.labor-aging__nav {
 			&-header {
