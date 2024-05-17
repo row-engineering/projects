@@ -159,6 +159,7 @@ import social from '../../shared/social'
 			this.articles[prevIdx].el.classList.remove('loading-next')
 			this.endOfPage.insertAdjacentElement('beforebegin', content)
 
+			new Article(content)
 			LazyLoad.observe(content)
 			Sharing.customize(content)
 

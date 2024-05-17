@@ -7,11 +7,7 @@
 	 * ARTICLE OVERRIDES *
 	 *********************/
 	.progress-bar,
-	.masthead-eyebrow,
-	&.show-nav .masthead,
-	.post-content > p .endmark__background,
-	.post-footer,
-	.post + .post .post-subheader__meta-date {
+	&.show-nav .masthead {
 		display: none;
 	}
 
