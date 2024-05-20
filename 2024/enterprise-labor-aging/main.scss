@@ -11,7 +11,8 @@
 		display: none;
 	}
 
-	.inline-newsletter {
+	.inline-newsletter__container {
+		position: relative;
 		z-index: 200;
 	}
 
@@ -162,10 +163,6 @@
 		.labor-aging__nav {
 			&-toggle svg {
 				transform: rotate(180deg) scaleX(0.8);
-			}
-
-			&-toggle .hed {
-				@include overflow-line-ellipsis(2);
 			}
 	
 			&-menu {
