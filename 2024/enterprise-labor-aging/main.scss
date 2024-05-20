@@ -11,6 +11,10 @@
 		display: none;
 	}
 
+	.inline-newsletter {
+		z-index: 200;
+	}
+
 	// WHILE LAZY-LOADING
 	.post.loading-next {
 		margin-bottom: 100vh;
@@ -63,12 +67,17 @@
 			cursor: pointer;
 
 			svg {
+				min-width: 15px;
 				width: 15px;
 				height: 8px;
 				stroke: var(--white, white);
 				stroke-width: 3px;
 				margin: 0 10px;
         transform: scaleX(.8);
+			}
+
+			.hed {
+				@include overflow-line-ellipsis(1);
 			}
 		}
 
@@ -153,6 +162,10 @@
 		.labor-aging__nav {
 			&-toggle svg {
 				transform: rotate(180deg) scaleX(0.8);
+			}
+
+			&-toggle .hed {
+				@include overflow-line-ellipsis(2);
 			}
 	
 			&-menu {
