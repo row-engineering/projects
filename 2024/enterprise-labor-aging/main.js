@@ -15,7 +15,7 @@ import social from '../../shared/social'
 		endOfPage: document.getElementById('bottom-article-recirc'),
 
 		fetchFeed() {
-			let feedPath = '/feed/series/labor-aging/json'
+			let feedPath = '/feed/series/graying-gig-workers/json'
 			let backupFeed = '/wp-content/projects/2024/enterprise-labor-aging/articles.json'
 
 			ajax(
