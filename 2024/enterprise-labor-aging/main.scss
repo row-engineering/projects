@@ -15,11 +15,6 @@
 		top: 60px;
 	}
 
-	// hide photo credits in staggered galleries
-	.gallery--staggered .image__container + .figcaption > .figcaption__credit:first-child {
-		display: none;
-	}
-
 	// WHILE LAZY-LOADING
 	.post.loading-next {
 		margin-bottom: 100vh;
@@ -182,11 +177,6 @@
 		}
 	}
 
-	@media (min-width: $tablet) {
-		.inline-newsletter__container--stick {
-			top: 20px;
-		}	
-	}
 	@media (min-width: $desktop) {
 		.labor-aging__nav {
 			&-header {
