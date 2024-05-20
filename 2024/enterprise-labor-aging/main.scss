@@ -11,9 +11,13 @@
 		display: none;
 	}
 
-	.inline-newsletter__container {
-		position: relative;
-		z-index: 200;
+	.inline-newsletter__container--stick {
+		top: 60px;
+	}
+
+	// hide photo credits in staggered galleries
+	.gallery--staggered .image__container + .figcaption > .figcaption__credit:first-child {
+		display: none;
 	}
 
 	// WHILE LAZY-LOADING
@@ -178,6 +182,11 @@
 		}
 	}
 
+	@media (min-width: $tablet) {
+		.inline-newsletter__container--stick {
+			top: 20px;
+		}	
+	}
 	@media (min-width: $desktop) {
 		.labor-aging__nav {
 			&-header {
