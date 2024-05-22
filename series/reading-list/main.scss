@@ -265,7 +265,14 @@
 
 	.post-content > hr,
 	span.chapter_break {
-		display: none;
+		width: 100%;
+		border-bottom: 2px solid var(--bright);
+		margin-top: 0;
+		margin-bottom: 0;
+		 
+		svg {
+			display: none;
+		}
 	}
 
 	#most-popular,
@@ -356,10 +363,10 @@
 	}
 
 	@media (min-width: $xlarge) {
-		.post.center .post-header__text,
-		.post-subheader {
-			width: calc((100vw - 290px) / 2);
-			margin-left: 450px;
+		.post-content > p {
+			width: 600px;
+			max-width: $content-width--full;
+			margin: 0 calc((100% - $content-width) / 2) 20px;
 		}
 
 		.post-content {
@@ -369,7 +376,7 @@
 			margin-right: 20px;
 
 			& > * {
-				max-width: calc(100vw - 40px);
+				max-width: $content-width--full;
 			}
 		}
 
@@ -377,7 +384,16 @@
 			flex-basis: 50%;
 			margin-bottom: 0;
 
-			&:nth-child(odd) {
+			&:last-of-type:nth-of-type(odd) {
+				flex-basis: 100%;
+				padding-right: calc(50% + 30px);
+	
+				&::after {
+					right: 50%;
+				}
+			}
+
+			&:nth-of-type(odd) {
 				padding-right: 30px;
 
 				&::after {
@@ -391,7 +407,7 @@
 				}
 			}
 
-			&:nth-child(even) {
+			&:nth-of-type(even) {
 				padding-left: 30px;
 
 				ul,
@@ -413,16 +429,12 @@
 
 			&:last-of-type {
 				margin-left: 0;
-				& + p {
-					margin-left: 0;
-				}
 			}
 		}
 
 		.post-footer {
-			margin-left: 270px;
-			margin-right: 20px;
-			max-width: calc(100vw - 40px);
+			width: $content-width;
+			max-width: $content-width--full;
 
 			&__authors {
 				max-width: 600px;
