@@ -88,7 +88,7 @@
 								top = cover.clientHeight + 15
 								bookInfo.style.top = `${top}px`
 								if (bookInfo.getBoundingClientRect().bottom > item.getBoundingClientRect().bottom) {
-									item.style.paddingBottom = parseInt(window.getComputedStyle(item).paddingBottom) + (bookInfo.getBoundingClientRect().bottom - item.getBoundingClientRect().bottom) + 'px'
+									item.style.paddingBottom = parseInt(window.getComputedStyle(item).paddingBottom) + (bookInfo.getBoundingClientRect().bottom - item.getBoundingClientRect().bottom) + 40 + 'px'
 								}			
 								if (recommendedBy) {
 									let buyLink = item.querySelectorAll('p:nth-last-of-type(1)')
@@ -106,7 +106,7 @@
 					}
 					bookInfo.style.top = `${top}px`
 					if (bookInfo.getBoundingClientRect().bottom > item.getBoundingClientRect().bottom) {
-						item.style.paddingBottom = parseInt(window.getComputedStyle(item).paddingBottom) + (bookInfo.getBoundingClientRect().bottom - item.getBoundingClientRect().bottom) + 'px'
+						item.style.paddingBottom = parseInt(window.getComputedStyle(item).paddingBottom) + (bookInfo.getBoundingClientRect().bottom - item.getBoundingClientRect().bottom) + 40 + 'px'
 					}
 
 					window.addEventListener('debouncedresize', () => {
