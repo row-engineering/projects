@@ -73,7 +73,11 @@
 						if (cover.complete) {
 							top = cover.clientHeight + 15
 							if (bookInfo.getBoundingClientRect().bottom > item.getBoundingClientRect().bottom) {
-								item.style.paddingBottom = parseInt(window.getComputedStyle(item).paddingBottom) + (bookInfo.getBoundingClientRect().bottom - item.getBoundingClientRect().bottom) + 'px'
+								if (recommendedBy && !r.isMobile()) {
+									item.style.paddingBottom = parseInt(window.getComputedStyle(item).paddingBottom) + (bookInfo.getBoundingClientRect().bottom - item.getBoundingClientRect().bottom) + 60 + 'px'
+								} else {
+									item.style.paddingBottom = parseInt(window.getComputedStyle(item).paddingBottom) + (bookInfo.getBoundingClientRect().bottom - item.getBoundingClientRect().bottom) + 20 + 'px'
+								}
 							}
 		
 							if (recommendedBy) {
@@ -86,13 +90,17 @@
 									linkTop += bookInfo.clientHeight + 10
 								}
 								buyLink.setAttribute('style', `--height: ${linkTop}px`)
-						}
+							}
 						} else {
 							cover.addEventListener('load', () => {
 								top = cover.clientHeight + 15
 								bookInfo.style.top = `${top}px`
 								if (bookInfo.getBoundingClientRect().bottom > item.getBoundingClientRect().bottom) {
-									item.style.paddingBottom = parseInt(window.getComputedStyle(item).paddingBottom) + (bookInfo.getBoundingClientRect().bottom - item.getBoundingClientRect().bottom) + 'px'
+									if (recommendedBy && !r.isMobile()) {
+										item.style.paddingBottom = parseInt(window.getComputedStyle(item).paddingBottom) + (bookInfo.getBoundingClientRect().bottom - item.getBoundingClientRect().bottom) + 60 + 'px'
+									} else {
+										item.style.paddingBottom = parseInt(window.getComputedStyle(item).paddingBottom) + (bookInfo.getBoundingClientRect().bottom - item.getBoundingClientRect().bottom) + 20 + 'px'
+									}
 								}			
 								if (recommendedBy) {
 									let buyLink = item.querySelectorAll('p:nth-last-of-type(1)')
@@ -113,6 +121,14 @@
 					window.addEventListener('debouncedresize', () => {
 						if (cover) {
 							if (cover.complete) {
+								if (bookInfo.getBoundingClientRect().bottom > item.getBoundingClientRect().bottom) {
+									if (recommendedBy && !r.isMobile()) {
+										item.style.paddingBottom = 15 + (bookInfo.getBoundingClientRect().bottom - item.getBoundingClientRect().bottom) + 60 + 'px'
+									} else {
+										item.style.paddingBottom = 15 + (bookInfo.getBoundingClientRect().bottom - item.getBoundingClientRect().bottom) + 20 + 'px'
+									}
+								}
+	
 								if (recommendedBy) {
 									let buyLink = item.querySelectorAll('p:nth-last-of-type(1)')
 									if (buyLink.length > 0) {
