@@ -17,6 +17,7 @@
 		padding-bottom: 15px;
 		border-bottom: 2px solid var(--bright);
 		position: relative;
+		overflow: auto;
 
 		&:last-of-type,
 		&:nth-last-of-type(2) {
@@ -282,6 +283,8 @@
 
 	@media (min-width: $tablet) {
 		.reading-list__item {
+			overflow: visible;
+			
 			ul,
 			.image--inline {
 				position: absolute;
