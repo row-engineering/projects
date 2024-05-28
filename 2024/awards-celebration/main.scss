@@ -36,3 +36,10 @@
 .celebrate #confetti {
 	opacity: 1;
 }
+
+@media (min-width: $maxwidth) {
+	#confetti {
+		/* stylelint-disable-next-line declaration-no-important */
+		margin-left: calc((100vw - $maxwidth)/-2)!important;
+	}
+}
