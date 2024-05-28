@@ -54,16 +54,19 @@
 					let bookImage = item.querySelector('.image:nth-of-type(2)')
 					cover = bookImage.querySelector('img')
 					bookImage.insertAdjacentElement('beforebegin', container)
-
+					this.updateImgSize(true, cover)
 					let headshot = item.querySelector('.image')
 					let recommenderInfo = item.querySelector('h6 + p')
 					recommendedByContainer.insertAdjacentElement('afterbegin', headshot)
+					let headshotImage = headshot.querySelector('img')
+					this.updateImgSize(true, headshotImage)
 					recommendedByTextContainer.insertAdjacentElement('afterbegin', recommenderInfo)
 					recommendedByTextContainer.insertAdjacentElement('afterbegin', recommendedBy)
 					recommendedByContainer.insertAdjacentElement('afterbegin', recommendedByTextContainer)
 					bookInfo.insertAdjacentElement('afterend', recommendedByContainer)
 					recommendedByTextContainer.insertAdjacentHTML('afterbegin', '<p class="recommended-text">RECOMMENDED BY</p>')
 				} else {
+					this.updateImgSize(true, cover)
 					bookInfo.insertAdjacentElement('afterend', container)
 				}
 
@@ -145,6 +148,10 @@
 					})
 				}
 			})
+		},
+
+		updateImgSize(isCover, image) {
+			if (image) image.sizes = isCover ? '150px' : '65px'
 		}
 	}
 
