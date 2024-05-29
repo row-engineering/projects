@@ -5,7 +5,10 @@
 /* stylelint-disable declaration-no-important */
 html {
 	--max-content-width: 1000px;
-	scroll-behavior: smooth;
+
+	&.smooth-scroll {
+		scroll-behavior: smooth;
+	}
 }
 
 .article--full {

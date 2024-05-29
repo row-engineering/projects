@@ -54,6 +54,7 @@ import Lightbox from '../../code/lightbox/main'
 			if (location.hash) {
 				this.scrollToItem()
 			}
+			document.documentElement.classList.add('smooth-scroll')	// wait until after the page has scrolled to the hash link
 
 			Lightbox.init()
 
@@ -1151,8 +1152,9 @@ import Lightbox from '../../code/lightbox/main'
 				const hash = location.hash.replace('#/', '')
 				const item = document.getElementById(hash)
 				if (item) {
+					const scrollMarginTop = 60
 					const top = item.getBoundingClientRect().top
-					scrollTo(0, scrollY + top)
+					scrollTo(0, scrollY + top - scrollMarginTop)
 				}
 			}
 		},
