@@ -182,23 +182,23 @@ import loadScript from '../../shared/utils/load-script'
     },
 
     insertContent(response) {
-      const div = document.createElement('div')
-      div.innerHTML = response
+      const article = document.createElement('div')
+      article.innerHTML = response
 
-			const customStyles = div.querySelectorAll('style')
+			const customStyles = article.querySelectorAll('style')
 			customStyles.forEach(style => {
 				if (style.innerHTML.indexOf('--bg') > -1) {
 					document.head.appendChild(style)
 				}
 			})
 
-      const content = div.querySelector('article.post')
+      const content = article.querySelector('article.post')
 			const prevIdx = this.loadedIdx > 0 ? this.loadedIdx - 1 : this.articles.length - 1
 			this.articles[prevIdx].el.classList.remove('loading-next')
-      this.endOfPage.insertAdjacentElement('beforebegin', content)
+      this.endOfPage.insertAdjacentElement('beforebegin', content.cloneNode(true))
 
       this.articles[this.loadedIdx].id = parseInt(content.id.replace('post-', ''))
-      this.articles[this.loadedIdx].socialHed = div.querySelector('title').innerText
+      this.articles[this.loadedIdx].socialHed = article.querySelector('title').innerText
       this.articles[this.loadedIdx].el = content
       this.articles[this.loadedIdx].height = content.clientHeight
       this.articles[this.loadedIdx].headerImg = content.querySelector('.post-header__image')
@@ -207,7 +207,7 @@ import loadScript from '../../shared/utils/load-script'
 			this.customHeader()
 			this.setEmbedFallbackImgs()
 
-			new Article(content)
+			new Article(article)
       LazyLoad.observe(content)
       Sharing.customize(content)
 
