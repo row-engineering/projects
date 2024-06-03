@@ -14,8 +14,9 @@
 			this.moveMeta()
 
 			// init intersection listeners for desktop scroll
-			const isDesktop = r.isDesktop()
-			if (isDesktop) this.initStickyImage()
+			if (r.isDesktop()) {
+				this.initStickyImage()
+			}
 			this.addResizeListener()
 
 			// init lazy-loading
@@ -45,8 +46,12 @@
 		},
 
 		groupEntries() {
-			const dividers = document.querySelectorAll('.chapter_break')
-			dividers.forEach(d => d.innerHTML = '')	// remove hidden SVG diacritics
+			const dividers = document.querySelectorAll('.chapter_break, hr')
+			dividers.forEach(d => {
+				// remove hidden SVG diacritics AND/OR ensure separators have received the chapter_break class
+				d.innerHTML = ''
+				d.className = 'chapter_break'
+			})
 			const content = document.querySelector('.post-content')
 			const entries = content.innerHTML.split('<span class="chapter_break"></span>')
 			let count = 1

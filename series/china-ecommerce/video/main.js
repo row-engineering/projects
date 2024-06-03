@@ -1,3 +1,5 @@
+// https://restofworld.org/2023/china-shopping-streaming-influencers/
+
 (function () {
   const VimeoFullscreen = {
     init() {

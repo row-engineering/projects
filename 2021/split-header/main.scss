@@ -50,8 +50,12 @@
 			}
 		}
 
-		&-subheader__meta {
-			border-bottom: 0;
+		&-subheader {
+			padding-top: 30px;
+
+			&__meta {
+				border-bottom: 0;
+			}
 		}
 
 		&-image-credit {
@@ -80,7 +84,6 @@
 					flex-direction: column;
 					justify-content: center;
 					margin: 0 20px 0 0;
-					padding: 0;
 					border: 0;
 				}
 

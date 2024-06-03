@@ -286,6 +286,8 @@
 	}
 
 	.post-subheader {
+		padding-top: 0;
+
 		&,
 		& a {
 			color: white;
@@ -311,11 +313,11 @@
 					&:nth-child(2) {
 						margin-top: 85%;
 					}
-					
+
 					&:nth-child(5) {
 						margin-top: 100%;
 					}
-	
+
 					&:nth-child(6) {
 						margin-top: -590%;
 					}
@@ -326,7 +328,7 @@
 
 	@media (min-width: 600px) {
 		.post-header__image .image__container .image__wrapper .internet-cafes__header-image {
-			
+
 			&:nth-child(2) {
 				margin-top: 50%;
 			}
@@ -466,10 +468,8 @@
 			}
 		}
 
-		.post-subheader {
-			&__meta {
-				font-size: 2.1rem;
-			}
+		.post-subheader__meta {
+			font-size: 2.1rem;
 		}
 	}
 
@@ -553,7 +553,7 @@
 		padding-top: 40px;
 		width: calc(100vw - 40px);
 		max-width: 1200px;
-	
+
 		&__text {
 			position: relative;
 			max-width: 100%;
@@ -572,13 +572,13 @@
 				max-width: none;
 				margin: 0;
 			}
-						
+
 			.image__container {
 				position: relative;
 				overflow: hidden;
 				height: auto;
 				padding-bottom: 0;
-			
+
 				.image__wrapper {
 					overflow: visible;
 				}

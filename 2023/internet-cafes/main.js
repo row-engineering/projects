@@ -1,4 +1,4 @@
-// https://restofworld.org/2023/internet-cafes/
+// https://restofworld.org/2023/internet-cafes-kampala-uganda/
 
 import cafes from './data'
 import ajax from '../../shared/utils/ajax'

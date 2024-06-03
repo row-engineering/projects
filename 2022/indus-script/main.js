@@ -1,3 +1,5 @@
+// https://restofworld.org/2022/indus-translation-ai-code-script/
+
 import shuffle from '../../shared/utils/shuffle'
 
 (function() {
