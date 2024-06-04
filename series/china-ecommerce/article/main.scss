@@ -190,7 +190,7 @@
 				padding: 15px 0;
 				margin: 0 25px;
 				max-width: 500px;
-				border-bottom: 3px solid var(--bright);
+				border-bottom: $accent-border;
 				opacity: 0;
 				transition: opacity 150ms ease-in;
 			}

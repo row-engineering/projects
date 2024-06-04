@@ -589,7 +589,7 @@
 	.post-subheader {
 		padding-top: 40px;
 		margin-top: 30px;
-		border-top: 3px solid var(--bright);
+		border-top: $accent-border;
 
 		&__meta {
 			display: none;
