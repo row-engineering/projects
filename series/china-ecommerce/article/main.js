@@ -201,10 +201,10 @@ import Baubles from '../baubles/main'
 		},
 
 		insertContent(response) {
-			const div = document.createElement('div')
-			div.innerHTML = response
-			const content = div.querySelector('article.post')
-			const customJS = div.querySelector('#custom-article-js')
+			const article = document.createElement('div')
+			article.innerHTML = response
+			const content = article.querySelector('article.post').cloneNode(true)
+			const customJS = article.querySelector('#custom-article-js')
 			if (customJS) {
 				var script = document.createElement('script')
 				script.src = customJS.src
@@ -213,7 +213,7 @@ import Baubles from '../baubles/main'
 				document.body.insertAdjacentElement('beforeend', script)
 			}
 
-			const customCSS = div.querySelector('#custom-article-css')
+			const customCSS = article.querySelector('#custom-article-css')
 			if (customCSS) {
 				document.head.insertAdjacentElement('beforeend', customCSS)
 			}
@@ -222,14 +222,8 @@ import Baubles from '../baubles/main'
 			const prevIdx = this.loadedIdx > 0 ? this.loadedIdx - 1 : this.articles.length - 1
 			this.articles[prevIdx].el.classList.remove('loading-next')
 			this.endOfPage.insertAdjacentElement('beforebegin', content)
-			const rowObj = div.querySelector('script#row_')
-			try {
-				window._row = JSON.parse(rowObj.innerHTML)
-			} catch (e) {
-				console.error('Unable to get window._row data for lazy-loaded article, some article components may not function properly', e)
-			}
 
-			new Article(content)
+			new Article(article)
 			LazyLoad.observe(content)
 			Sharing.customize(content)
 			this.addFlameDropcap(content)
