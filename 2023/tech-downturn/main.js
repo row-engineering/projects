@@ -192,10 +192,10 @@ import loadScript from '../../shared/utils/load-script'
 				}
 			})
 
-      const content = article.querySelector('article.post')
+			const content = article.querySelector('article.post').cloneNode(true)
 			const prevIdx = this.loadedIdx > 0 ? this.loadedIdx - 1 : this.articles.length - 1
 			this.articles[prevIdx].el.classList.remove('loading-next')
-      this.endOfPage.insertAdjacentElement('beforebegin', content.cloneNode(true))
+      this.endOfPage.insertAdjacentElement('beforebegin', content)
 
       this.articles[this.loadedIdx].id = parseInt(content.id.replace('post-', ''))
       this.articles[this.loadedIdx].socialHed = article.querySelector('title').innerText

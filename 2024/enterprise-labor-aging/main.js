@@ -152,12 +152,12 @@ import social from '../../shared/social'
 		insertContent(response) {
 			const article = document.createElement('div')
 			article.innerHTML = response
-			const content = article.querySelector('article.post')
+			const content = article.querySelector('article.post').cloneNode(true)
 			this.articles[this.loadedIdx].el = content
 
 			const prevIdx = this.loadedIdx > 0 ? this.loadedIdx - 1 : this.articles.length - 1
 			this.articles[prevIdx].el.classList.remove('loading-next')
-			this.endOfPage.insertAdjacentElement('beforebegin', content.cloneNode(true))
+			this.endOfPage.insertAdjacentElement('beforebegin', content)
 
 			new Article(article)
 			LazyLoad.observe(content)

@@ -203,7 +203,7 @@ import Baubles from '../baubles/main'
 		insertContent(response) {
 			const article = document.createElement('div')
 			article.innerHTML = response
-			const content = article.querySelector('article.post')
+			const content = article.querySelector('article.post').cloneNode(true)
 			const customJS = article.querySelector('#custom-article-js')
 			if (customJS) {
 				var script = document.createElement('script')
@@ -221,7 +221,7 @@ import Baubles from '../baubles/main'
 			this.articles[this.loadedIdx].el = content
 			const prevIdx = this.loadedIdx > 0 ? this.loadedIdx - 1 : this.articles.length - 1
 			this.articles[prevIdx].el.classList.remove('loading-next')
-			this.endOfPage.insertAdjacentElement('beforebegin', content.cloneNode(true))
+			this.endOfPage.insertAdjacentElement('beforebegin', content)
 
 			new Article(article)
 			LazyLoad.observe(content)
