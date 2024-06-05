@@ -1,475 +1,469 @@
 // https://restofworld.org/2022/blackouts/
 
 (function () {
-  window.Blackouts = {
-    init() {
-      document.body.classList.add('blackouts')
+	window.Blackouts = {
+		init() {
+			document.body.classList.add('blackouts')
 
-      this.headings = [...document.querySelectorAll('.post-content h5 + h2')]
-      this.sections = []
+			this.headings = [...document.querySelectorAll('.post-content h5 + h2')]
+			this.sections = []
 
-      this.initHeader()
-      this.initNavs()
-      this.initContent()
-      this.scrollToSection()
-      this.updateSectionState()
-      this.setEmbedFallbackImgs()
-      this.addEventListeners()
-      this.recircObserver()
-      this.manageGlitchImages()
-    },
+			this.initHeader()
+			this.initNavs()
+			this.initContent()
+			this.scrollToSection()
+			this.updateSectionState()
+			this.setEmbedFallbackImgs()
+			this.addEventListeners()
+			this.recircObserver()
+			this.manageGlitchImages()
+		},
 
-    /* HEADER */
-    initHeader() {
-      const header = document.querySelector('.post-header')
-      const headerText = header.querySelector('.post-header__text')
+		/* HEADER */
+		initHeader() {
+			const header = document.querySelector('.post-header')
+			const headerText = header.querySelector('.post-header__text')
 
-      // add <span>s for black text background
-      const hed = headerText.querySelector('.post-header__text__title')
-      const dek = headerText.querySelector('.post-header__text__dek')
-      hed.innerHTML = `<span class="black-bar">${hed.innerHTML}</span>`
-      dek.innerHTML = `<span class="black-bar">${dek.innerHTML}</span>`
+			// add <span>s for black text background
+			const hed = headerText.querySelector('.post-header__text__title')
+			const dek = headerText.querySelector('.post-header__text__dek')
+			hed.innerHTML = `<span class="black-bar">${hed.innerHTML}</span>`
+			dek.innerHTML = `<span class="black-bar">${dek.innerHTML}</span>`
 
-      // insert header TOC
-      let headerTOC = '<div class="blackouts__toc"><ul>'
-      this.headings.forEach(heading => {
-        const chapter = heading.previousElementSibling
-        const headingWithSpans = '<span>' + heading.innerText.split(' ').join('</span> <span>') + '</span>'
-        headerTOC += `
-          <a href="#${heading.id}">
-            <li>
-              <span><span class="black-bar">${chapter.innerText}:</span></span>
-              <span><span class="black-bar black-bar__spacing">${headingWithSpans}</span></span>
-            </li>
-          </a>
-        `
-      })
-      headerTOC += '</ul></div>'
-      headerText.insertAdjacentHTML('beforeend', headerTOC)
+			// insert header TOC
+			let headerTOC = '<div class="blackouts__toc"><ul>'
+			this.headings.forEach(heading => {
+				const chapter = heading.previousElementSibling
+				const headingWithSpans = '<span>' + heading.innerText.split(' ').join('</span> <span>') + '</span>'
+				headerTOC += `
+					<a href="#${heading.id}">
+						<li>
+							<span><span class="black-bar">${chapter.innerText}:</span></span>
+							<span><span class="black-bar black-bar__spacing">${headingWithSpans}</span></span>
+						</li>
+					</a>
+				`
+			})
+			headerTOC += '</ul></div>'
+			headerText.insertAdjacentHTML('beforeend', headerTOC)
 
-      // init header video
-      this.header = {
-        background: header.querySelector('.post-header__image') || false,
-        text: headerText,
-        inFullView: null
-      }
+			// init header video
+			this.header = {
+				background: header.querySelector('.post-header__image') || false,
+				text: headerText,
+				inFullView: null
+			}
 
-      if (r.isMobile() || window.innerHeight > window.innerWidth) {
-        let portraitVideo = header.querySelector('figure.post-header__image').getAttribute('data-video-portrait')
-        let fallbackVideo = header.querySelector('#featured-video-player iframe')
-        if (fallbackVideo && portraitVideo) {
-          fallbackVideo.setAttribute('data-src', portraitVideo)
-          fallbackVideo.setAttribute('src', portraitVideo)  
-        } else {
-          window.addEventListener('featuredvideo', function(e){
-            fallbackVideo = header.querySelector('#featured-video-player iframe')
-            if (fallbackVideo) {
-              fallbackVideo.setAttribute('data-src', portraitVideo)
-              fallbackVideo.setAttribute('src', portraitVideo)      
-            }
-          })
-        }
-      }
+			if (r.isMobile() || window.innerHeight > window.innerWidth) {
+				let portraitVideo = header.querySelector('figure.post-header__image').getAttribute('data-video-portrait')
+				let fallbackVideo = header.querySelector('#featured-video-player iframe')
+				if (fallbackVideo && portraitVideo) {
+					fallbackVideo.setAttribute('data-src', portraitVideo)
+					fallbackVideo.setAttribute('src', portraitVideo)  
+				} else {
+					window.addEventListener('featuredvideo', function(e){
+						fallbackVideo = header.querySelector('#featured-video-player iframe')
+						if (fallbackVideo) {
+							fallbackVideo.setAttribute('data-src', portraitVideo)
+							fallbackVideo.setAttribute('src', portraitVideo)      
+						}
+					})
+				}
+			}
 
-      this.setActiveHeader()
-    },
+			this.setActiveHeader()
+		},
 
-    setActiveHeader() {
-      const rect = this.header.text.getBoundingClientRect()
-      const inFullView = rect.top <= 0 && rect.bottom > window.innerHeight
+		setActiveHeader() {
+			const rect = this.header.text.getBoundingClientRect()
+			const inFullView = rect.top <= 0 && rect.bottom > window.innerHeight
 
-      if (inFullView !== this.header.inFullView) {
-        inFullView ? this.header.background.classList.add('active') : this.header.background.classList.remove('active')
-        this.header.inFullView = inFullView
-      }
-    },
+			if (inFullView !== this.header.inFullView) {
+				inFullView ? this.header.background.classList.add('active') : this.header.background.classList.remove('active')
+				this.header.inFullView = inFullView
+			}
+		},
 
-    /* NAVIGATION */
-    initNavs() {
-      this.createNavs()
+		/* NAVIGATION */
+		initNavs() {
+			this.createNavs()
 
-      this.mobileNav = document.querySelector('.blackouts__nav--mobile')
-      this.mobileNavItems = document.querySelectorAll('.blackouts__nav--mobile li')
-      this.mobileNavLinks = document.querySelectorAll('.blackouts__nav--mobile a')
-      this.desktopNavItems = document.querySelectorAll('.blackouts__nav--desktop li')
-      this.mobileNavHeader = document.querySelector('.blackouts__nav__header span')
+			this.mobileNav = document.querySelector('.blackouts__nav--mobile')
+			this.mobileNavItems = document.querySelectorAll('.blackouts__nav--mobile li')
+			this.mobileNavLinks = document.querySelectorAll('.blackouts__nav--mobile a')
+			this.desktopNavItems = document.querySelectorAll('.blackouts__nav--desktop li')
+			this.mobileNavHeader = document.querySelector('.blackouts__nav__header span')
 
-      this.updateNavs()
-    },
+			this.updateNavs()
+		},
 
-    createNavs() {
-      let markup = '<ul>'
-      this.headings.forEach(heading => {
-        markup += `<a href="#${heading.id}"><li>${heading.innerText}</li></a>`
-      })
-      markup += '</ul>'
+		createNavs() {
+			let markup = '<ul>'
+			this.headings.forEach(heading => {
+				markup += `<a href="#${heading.id}"><li>${heading.innerText}</li></a>`
+			})
+			markup += '</ul>'
 
-      const postContainer = document.querySelector('.post-container')
-      if (postContainer) {
-        const mobileNav = `
-          <div class="blackouts__nav blackouts__nav--mobile">
-            <button class="blackouts__nav__header" aria-label="Toggle section menu">
-              <span></span>
-              <svg class="chevron"><use xlink:href='#chevron'></use></svg>
-              <svg class="x"><use xlink:href='#X'></use></svg>
-            </button>
-            ${markup}
-          </div>
-        `
-        postContainer.insertAdjacentHTML('afterbegin', mobileNav)
-      }
+			const postContainer = document.querySelector('.post-container')
+			if (postContainer) {
+				const mobileNav = `
+					<div class="blackouts__nav blackouts__nav--mobile">
+						<button class="blackouts__nav__header" aria-label="Toggle section menu">
+							<span></span>
+							<svg class="chevron"><use xlink:href='#chevron'></use></svg>
+							<svg class="x"><use xlink:href='#X'></use></svg>
+						</button>
+						${markup}
+					</div>
+				`
+				postContainer.insertAdjacentHTML('afterbegin', mobileNav)
+			}
 
-      const readingHeader = document.querySelector('.reading-header')
-      if (readingHeader) {
-        const desktopNav = `
+			const readingHeader = document.querySelector('.reading-header')
+			if (readingHeader) {
+				const desktopNav = `
 					<h2 class="reading-header__headline">Blackouts</h2>
-          <div class="blackouts__nav blackouts__nav--desktop">
-            ${markup}
-          </div>
-        `
-        readingHeader.insertAdjacentHTML('afterbegin', desktopNav)
-      }
-    },
+					<div class="blackouts__nav blackouts__nav--desktop">
+						${markup}
+					</div>
+				`
+				readingHeader.insertAdjacentHTML('afterbegin', desktopNav)
+			}
+		},
 
-    updateNavs(activeIdx = false) {
-      this.headings.forEach((heading, idx) => {
-        if (idx === activeIdx || activeIdx === false && location.hash.indexOf(heading.id) > 0) {
-          this.setNavItem(idx, true)
-        } else {
-          this.setNavItem(idx, false)
-        }
-      })
-    },
+		updateNavs(activeIdx = false) {
+			this.headings.forEach((heading, idx) => {
+				if (idx === activeIdx || activeIdx === false && location.hash.indexOf(heading.id) > 0) {
+					this.setNavItem(idx, true)
+				} else {
+					this.setNavItem(idx, false)
+				}
+			})
+		},
 
-    setNavItem(idx, active) {
-      if (active) {
-        this.mobileNavItems[idx].classList.add('active')
-        this.desktopNavItems[idx].classList.add('active')
-        this.mobileNavHeader.innerText = this.mobileNavItems[idx].innerText
-      } else {
-        this.mobileNavItems[idx].classList.remove('active')
-        this.desktopNavItems[idx].classList.remove('active')
-      }
-    },
+		setNavItem(idx, active) {
+			if (active) {
+				this.mobileNavItems[idx].classList.add('active')
+				this.desktopNavItems[idx].classList.add('active')
+				this.mobileNavHeader.innerText = this.mobileNavItems[idx].innerText
+			} else {
+				this.mobileNavItems[idx].classList.remove('active')
+				this.desktopNavItems[idx].classList.remove('active')
+			}
+		},
 
-    updateNavProgressBar(idx) {
-      this.headings.forEach((h, i) => {
-        if (i === idx) {
-          const section = this.sections[i]
-          if (section) {
-            let portionRead = Math.abs(section.el.getBoundingClientRect().top) / section.height
-            if (portionRead > 1) portionRead = 1
-            this.mobileNavItems[i].style = `--complete: ${portionRead}`
-            this.desktopNavItems[i].style = `--complete: ${portionRead}`
-          }
-        } else {
-          this.mobileNavItems[i].style = '--complete: 0'
-          this.desktopNavItems[i].style = '--complete: 0'
-        }
-      })
-    },
+		updateNavProgressBar(idx) {
+			this.headings.forEach((h, i) => {
+				if (i === idx) {
+					const section = this.sections[i]
+					if (section) {
+						let portionRead = Math.abs(section.el.getBoundingClientRect().top) / section.height
+						if (portionRead > 1) portionRead = 1
+						this.mobileNavItems[i].style = `--complete: ${portionRead}`
+						this.desktopNavItems[i].style = `--complete: ${portionRead}`
+					}
+				} else {
+					this.mobileNavItems[i].style = '--complete: 0'
+					this.desktopNavItems[i].style = '--complete: 0'
+				}
+			})
+		},
 
-    /* CHAPTERS */
-    initContent() {
-      // wait for endmark to load, since it only targets direct children of .post-content
-      if (document.querySelector('.endmark')) {
-        this.groupContent()
-      } else {
-        const interval = setInterval(() => {
-          if (document.querySelector('.endmark')) {
-            this.groupContent()
-            clearInterval(interval)
-          }
-        }, 100)
-      }
-    },
+		/* CHAPTERS */
+		initContent() {
+			// wait for endmark to load, since it only targets direct children of .post-content
+			if (document.querySelector('.endmark')) {
+				this.groupContent()
+			} else {
+				const interval = setInterval(() => {
+					if (document.querySelector('.endmark')) {
+						this.groupContent()
+						clearInterval(interval)
+					}
+				}, 100)
+			}
+		},
 
-    groupContent() {
-      const postContent = document.querySelector('.post-content')
-      this.headings.forEach(heading => {
-        this.headingMarkup(heading)
-        this.sectionMarkup(heading, postContent)
-      })
-      this.createStepThrough()
-    },
+		groupContent() {
+			const postContent = document.querySelector('.post-content')
+			this.headings.forEach(heading => {
+				this.headingMarkup(heading)
+				this.sectionMarkup(heading, postContent)
+			})
+			this.createStepThrough()
+		},
 
-    headingMarkup(heading) {
-      heading.innerHTML = `<span>${heading.innerText}</span>`
-      const span = heading.querySelector('span')
-      span.dataset.content = span.innerText
-    },
+		headingMarkup(heading) {
+			heading.innerHTML = `<span>${heading.innerText}</span>`
+			const span = heading.querySelector('span')
+			span.dataset.content = span.innerText
+		},
 
-    sectionMarkup(heading, postContent) {
-      const section = document.createElement('section')
-      section.className = 'blackouts__section'
-      section.dataset.section = heading.id
+		sectionMarkup(heading, postContent) {
+			const section = document.createElement('section')
+			section.className = 'blackouts__section'
+			section.dataset.section = heading.id
 
-      section.appendChild(heading.previousElementSibling)  // start with the pre-header (e.g. Part 1, Part 2, etc)
+			section.appendChild(heading.previousElementSibling)  // start with the pre-header (e.g. Part 1, Part 2, etc)
 
-      let el = heading
-      while (el && !this.headings.includes(el.nextElementSibling)) {
-        const next = el.nextElementSibling
-        section.appendChild(el)
-        el = next
-      }
+			let el = heading
+			while (el && !this.headings.includes(el.nextElementSibling)) {
+				const next = el.nextElementSibling
+				section.appendChild(el)
+				el = next
+			}
 
-      if (el && el.nextElementSibling) {
-        postContent.insertBefore(section, el)
-      } else {
-        postContent.appendChild(section)
-      }
+			if (el && el.nextElementSibling) {
+				postContent.insertBefore(section, el)
+			} else {
+				postContent.appendChild(section)
+			}
 
-      this.sections.push({
-        el: section,
-        height: section.clientHeight
-      })
-    },
+			this.sections.push({
+				el: section,
+				height: section.clientHeight
+			})
+		},
 
-    scrollToSection() {
-      const hash = location.hash.replace('#/', '')
-      const sectionHeader = document.getElementById(hash)
-      if (sectionHeader) {
-        const top = sectionHeader.getBoundingClientRect().top
-        scrollTo(0, scrollY + top)
-      }
-    },
+		scrollToSection() {
+			const hash = location.hash.replace('#/', '')
+			const sectionHeader = document.getElementById(hash)
+			if (sectionHeader) {
+				const top = sectionHeader.getBoundingClientRect().top
+				scrollTo(0, scrollY + top)
+			}
+		},
 
-    findActiveSection() {
-      let active = false
-      for (let i = this.headings.length - 1; i >= 0; i--) {
-        const heading = this.headings[i]
-        const rect = heading.getBoundingClientRect()
-        if (rect.top <= innerHeight * .333) {
-          active = i
-          break
-        }
-      }
-      return active
-    },
+		findActiveSection() {
+			let active = false
+			for (let i = this.headings.length - 1; i >= 0; i--) {
+				const heading = this.headings[i]
+				const rect = heading.getBoundingClientRect()
+				if (rect.top <= innerHeight * .333) {
+					active = i
+					break
+				}
+			}
+			return active
+		},
 
-    updateActiveSection(idx) {
-      if (idx !== false) {
-        const slug = this.headings[idx].id
-        if (location.hash.indexOf(slug) < 0) {  // only update when the in-view section is not the current one
-          location.hash = `#/${slug}`
-          this.updateNavs(idx)
-        }
-      } else {
-        history.pushState('', document.title, location.pathname + location.search)
-      }
-    },
+		updateActiveSection(idx) {
+			if (idx !== false) {
+				const slug = this.headings[idx].id
+				if (location.hash.indexOf(slug) < 0) {  // only update when the in-view section is not the current one
+					location.hash = `#/${slug}`
+					this.updateNavs(idx)
+				}
+			} else {
+				history.pushState('', document.title, location.pathname + location.search)
+			}
+		},
 
-    /* STEP THROUGH */
+		/* STEP THROUGH */
 
-    createStepThrough() {
-      let instructionsHTML = document.createElement('div')
-      instructionsHTML.classList.add('blackouts__aside', 'blackouts__aside--stepthrough');
-      const list = document.querySelector('h3 + p + ol')
-      if (list) {
-        const listItems = list.querySelectorAll('li')
-        const description = list.previousElementSibling
-        const title = description.previousElementSibling
-        list.parentElement.removeChild(title)
-        list.parentElement.removeChild(description)
+		createStepThrough() {
+			let instructionsHTML = document.createElement('div')
+			instructionsHTML.classList.add('blackouts__aside', 'blackouts__aside--stepthrough');
+			const list = document.querySelector('h3 + p + ol')
+			if (list) {
+				const listItems = list.querySelectorAll('li')
+				const description = list.previousElementSibling
+				const title = description.previousElementSibling
+				list.parentElement.removeChild(title)
+				list.parentElement.removeChild(description)
 
-        let innerHTML = `
-          <div class="aside__wrapper">
-            <div class="step_container aside__item title_box">
-              <h3>${title.innerText}</h3>
-              <p>${description.innerText}</p>
-            </div>
-        `
-        for (let i = 0; i < listItems.length; i++) {
-          innerHTML += `
-              <div class="step_container aside__item">
-                <span>${i + 1}</span>
-                <p>${listItems[i].innerText}</p>
-              </div>
-            `
-        }
-        innerHTML += '</div>'
+				let innerHTML = `
+					<div class="aside__wrapper">
+						<div class="step_container aside__item title_box">
+							<h3>${title.innerText}</h3>
+							<p>${description.innerText}</p>
+						</div>
+				`
+				for (let i = 0; i < listItems.length; i++) {
+					innerHTML += `
+							<div class="step_container aside__item">
+								<span>${i + 1}</span>
+								<p>${listItems[i].innerText}</p>
+							</div>
+						`
+				}
+				innerHTML += '</div>'
 
-        instructionsHTML.innerHTML = innerHTML
-        list.parentElement.replaceChild(instructionsHTML, list)
-      }
-    },
+				instructionsHTML.innerHTML = innerHTML
+				list.parentElement.replaceChild(instructionsHTML, list)
+			}
+		},
 
-    /* EMBEDS */
-    setEmbedFallbackImgs() {
-      this.embeds = document.querySelectorAll('.embed--restofworld')
-      this.embeds.forEach(embed => {
-        if (embed.classList.contains('embed--fallback')) {
-          this.setEmbedFallbackImg(embed)
-        }
-      })
-      
-      if (window.LazyLoad) {
-        LazyLoad.observe()
-      } else {
-        window.addEventListener('lazyloadReady', () => LazyLoad.observe())
-      }
-    },
+		/* EMBEDS */
+		setEmbedFallbackImgs() {
+			this.embeds = document.querySelectorAll('.embed--restofworld')
+			this.embeds.forEach(embed => {
+				if (embed.classList.contains('embed--fallback')) {
+					this.setEmbedFallbackImg(embed)
+				}
+			})
+			
+			if (window.LazyLoad) {
+				LazyLoad.observe()
+			} else {
+				window.addEventListener('lazyloadReady', () => LazyLoad.observe())
+			}
+		},
 
-    setEmbedFallbackImg(embed) {
-      const image = embed.querySelector('.image')
-      if (image) {
-        const imageWrapper = image.querySelector('.image__wrapper')
-        const embedWrapper = embed.querySelector('.embed__wrapper')
-        const embedId = embedWrapper.id.replace('-index', '')
-        const img = imageWrapper.querySelector('img')
-        const loaded = !image.classList.contains('unloaded')
-        const imgDir = `/wp-content/projects/2022/internet-blackouts/embeds/${embedId}/fallbacks`
-  
-        let src, srcset
-        if (!loaded) {
-          src = 'data-src'
-          srcset = 'data-srcset'
-        } else {
-          src = 'src'
-          srcset = 'srcset'
-        }
-  
-        imageWrapper.innerHTML = `
-          <picture>
-            <source ${srcset}="${imgDir}/desktop.png" media="(min-width: 768px)">
-            <source ${srcset}="${imgDir}/mobile.png" media="(max-width: 768px)">
-            <img sizes="${img.sizes}" ${src}="${imgDir}/mobile.png">
-          </picture>
-        `
-      }
-    },
+		setEmbedFallbackImg(embed) {
+			const image = embed.querySelector('.image')
+			if (image) {
+				const imageWrapper = image.querySelector('.image__wrapper')
+				const embedWrapper = embed.querySelector('.embed__wrapper')
+				const embedId = embedWrapper.id.replace('-index', '')
+				const img = imageWrapper.querySelector('img')
+				const loaded = !image.classList.contains('unloaded')
+				const imgDir = `/wp-content/projects/2022/internet-blackouts/embeds/${embedId}/fallbacks`
+	
+				let src, srcset
+				if (!loaded) {
+					src = 'data-src'
+					srcset = 'data-srcset'
+				} else {
+					src = 'src'
+					srcset = 'srcset'
+				}
+	
+				imageWrapper.innerHTML = `
+					<picture>
+						<source ${srcset}="${imgDir}/desktop.png" media="(min-width: 768px)">
+						<source ${srcset}="${imgDir}/mobile.png" media="(max-width: 768px)">
+						<img sizes="${img.sizes}" ${src}="${imgDir}/mobile.png">
+					</picture>
+				`
+			}
+		},
 
-    /* EVENTS */
-    addEventListeners() {
-      // on scroll
-      window.addEventListener('throttledscroll', () => {
-        this.updateSectionState()
-        this.setActiveHeader()
-        this.mobileNav.classList.remove('open')
-      })
+		/* EVENTS */
+		addEventListeners() {
+			// on scroll
+			window.addEventListener('throttledscroll', () => {
+				this.updateSectionState()
+				this.setActiveHeader()
+				this.mobileNav.classList.remove('open')
+			})
 
-      // toggling mobile nav
-      this.mobileNavHeader.addEventListener('click', () => {
-        this.mobileNav.classList.toggle('open')
-      })
+			// toggling mobile nav
+			this.mobileNavHeader.addEventListener('click', () => {
+				this.mobileNav.classList.toggle('open')
+			})
 
-      const postContent = document.querySelector('.post-content')
-      postContent.addEventListener('click', () => {
-        if (this.mobileNav.classList.contains('open')) {
-          this.mobileNav.classList.remove('open')
-        }
-      })
+			const postContent = document.querySelector('.post-content')
+			postContent.addEventListener('click', () => {
+				if (this.mobileNav.classList.contains('open')) {
+					this.mobileNav.classList.remove('open')
+				}
+			})
 
-      // clicking on nav items
-      this.desktopNavItems.forEach((item, idx) => item.addEventListener('click', () => {
-        this.updateNavs(idx)
-      }))
+			// clicking on nav items
+			this.desktopNavItems.forEach((item, idx) => item.addEventListener('click', () => {
+				this.updateNavs(idx)
+			}))
 
-      this.mobileNavLinks.forEach((item, idx) => item.addEventListener('click', () => {
-        this.mobileNav.classList.remove('open')
-        this.updateNavs(idx)
-      }))
+			this.mobileNavLinks.forEach((item, idx) => item.addEventListener('click', () => {
+				this.mobileNav.classList.remove('open')
+				this.updateNavs(idx)
+			}))
 
-      document.querySelectorAll('.blackouts__toc ul a').forEach((item, idx) => item.addEventListener('click', () => {
-        this.mobileNav.classList.remove('open')
-        this.updateNavs(idx)
-      }))
+			document.querySelectorAll('.blackouts__toc ul a').forEach((item, idx) => item.addEventListener('click', () => {
+				this.mobileNav.classList.remove('open')
+				this.updateNavs(idx)
+			}))
 
-      // setting iframe sizes
-      window.addEventListener('message', e => {
-        if (e.origin === location.origin) {
-          this.embeds.forEach(embed => {
-            const iframe = embed.querySelector('iframe')
-            if (iframe.contentWindow === e.source) {
-              const message = JSON.parse(e.data)
-              iframe.height = `${message.content}px`
-            }
-          })
-        }
-      })
-    },
+			// setting iframe sizes
+			window.addEventListener('message', e => {
+				if (e.origin === location.origin) {
+					this.embeds.forEach(embed => {
+						const iframe = embed.querySelector('iframe')
+						if (iframe.contentWindow === e.source) {
+							const message = JSON.parse(e.data)
+							iframe.height = `${message.content}px`
+						}
+					})
+				}
+			})
+		},
 
-    recircObserver() {
-      // TO DO: If/when this is formalized within the CMS, incorporate this within reading header logic
-      if (r.isDesktop()) {
-        const recirc = document.querySelector('.footer-recirc')
-        if (recirc) {
-          // hide the desktop sharing icons when recirc comes into view
-          const setRecircClass = function () {
-            const recircInView = recirc.getBoundingClientRect().top <= window.innerHeight
-            if (recircInView) {
-              document.body.classList.add('recirc-in-view')
-            } else {
-              document.body.classList.remove('recirc-in-view')
-            }
-          }
-          window.addEventListener('throttledscroll', setRecircClass)
-        }
-      }
-    },
+		recircObserver() {
+			// TO DO: If/when this is formalized within the CMS, incorporate this within reading header logic
+			if (r.isDesktop()) {
+				const recirc = document.querySelector('.footer-recirc')
+				if (recirc) {
+					// hide the desktop sharing icons when recirc comes into view
+					const setRecircClass = function () {
+						const recircInView = recirc.getBoundingClientRect().top <= window.innerHeight
+						if (recircInView) {
+							document.body.classList.add('recirc-in-view')
+						} else {
+							document.body.classList.remove('recirc-in-view')
+						}
+					}
+					window.addEventListener('throttledscroll', setRecircClass)
+				}
+			}
+		},
 
-    updateSectionState() {
-      const activeIdx = this.findActiveSection()
-      this.updateActiveSection(activeIdx)
-      this.updateNavProgressBar(activeIdx)
-    },
+		updateSectionState() {
+			const activeIdx = this.findActiveSection()
+			this.updateActiveSection(activeIdx)
+			this.updateNavProgressBar(activeIdx)
+		},
 
-    manageGlitchImages() {
-      const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-      if (mediaQuery.matches) {
-        console.log('prefers-reduced-motion')
-        return
-      }
+		manageGlitchImages() {
+			const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+			if (mediaQuery.matches) {
+				console.log('prefers-reduced-motion')
+				return
+			}
 
-      const self = this
-      let observer = new MutationObserver(function(mutations) {
-        mutations.forEach(function(mutationRecord) {
-          const figureEl = mutationRecord.target
-          const isGlitched = figureEl.getAttribute('data-glitched') || false
-          const isLoaded = (figureEl.className.indexOf(' loaded') > -1)
-          if (!isGlitched && isLoaded) {
-            figureEl.setAttribute('data-glitched', true)
-            self.renderGlitchedImage(figureEl)
-          }
-        })
-      })
+			const self = this
+			let observer = new MutationObserver(function(mutations) {
+				mutations.forEach(function(mutationRecord) {
+					const figureEl = mutationRecord.target
+					const isGlitched = figureEl.getAttribute('data-glitched') || false
+					const isLoaded = (figureEl.className.indexOf(' loaded') > -1)
+					if (!isGlitched && isLoaded) {
+						figureEl.setAttribute('data-glitched', true)
+						self.renderGlitchedImage(figureEl)
+					}
+				})
+			})
 
-      const glitchImageEls = document.querySelectorAll('.glitch-this')
-      if (glitchImageEls.length) {
-        const l = glitchImageEls.length
-        for (let i=0; i<l; i++) {
-          let figureEl = glitchImageEls[i]
-          observer.observe(figureEl, { attributes : true, attributeFilter : ['style', 'class', 'className'] })
-        }
-      }
-    },
+			const glitchImageEls = document.querySelectorAll('.glitch-this')
+			glitchImageEls.forEach(el => observer.observe(el, { attributes : true, attributeFilter : ['style', 'class', 'className'] }))
+		},
 
-    renderGlitchedImage(figureEl) {
-      const wrapperEl = figureEl.querySelector('.image__wrapper')
-      const img = wrapperEl.querySelector('img')
-      const currentSrc = img.currentSrc || false
-      if (currentSrc) {
-        if (img.naturalWidth > 40) {
-          this.replaceGlitchedImageHTML(img, wrapperEl, currentSrc)
-        } else {
-          img.addEventListener('load', () => this.replaceGlitchedImageHTML(img, wrapperEl, img.currentSrc))
-        }
-      }
-    },
+		renderGlitchedImage(figureEl) {
+			const wrapperEl = figureEl.querySelector('.image__wrapper')
+			const img = wrapperEl.querySelector('img')
+			const currentSrc = img.currentSrc || false
+			if (currentSrc) {
+				if (img.naturalWidth > 40) {
+					this.replaceGlitchedImageHTML(img, wrapperEl, currentSrc)
+				} else {
+					img.addEventListener('load', () => this.replaceGlitchedImageHTML(img, wrapperEl, img.currentSrc))
+				}
+			}
+		},
 
-    replaceGlitchedImageHTML(img, wrapper, src) {
-      const w = img.width
-      const h = img.height
-      wrapper.style.width = `${w}px`
-      wrapper.style.height = `${h}px`
+		replaceGlitchedImageHTML(img, wrapper, src) {
+			const w = img.width
+			const h = img.height
+			wrapper.style.width = `${w}px`
+			wrapper.style.height = `${h}px`
 
-      img.parentElement.removeChild(img);
-      const itemHTML = `<div class="glitch__item" style="background-image: url(${src});"></div>`
-      wrapper.innerHTML = [
-        itemHTML, itemHTML, itemHTML, itemHTML, itemHTML
-      ].join('')
-    }
-  }
+			img.parentElement.removeChild(img);
+			const itemHTML = `<div class="glitch__item" style="background-image: url(${src});"></div>`
+			wrapper.innerHTML = [
+				itemHTML, itemHTML, itemHTML, itemHTML, itemHTML
+			].join('')
+		}
+	}
 
-  Blackouts.init()
+	Blackouts.init()
 }())

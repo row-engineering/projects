@@ -52,7 +52,7 @@ import Lightbox from '../../code/lightbox/main'
 			this.addEventListeners()
 
 			if (location.hash) {
-				this.scrollToItem()
+				this.readHash()
 			}
 			document.documentElement.classList.add('smooth-scroll')	// wait until after the page has scrolled to the hash link
 
@@ -1145,16 +1145,14 @@ import Lightbox from '../../code/lightbox/main'
 			return active
 		},
 
-		scrollToItem() {
+		readHash() {
 			if (location.hash.includes('#filters=')) {
 				this.readParams()
 			} else {
 				const hash = location.hash.replace('#/', '')
 				const item = document.getElementById(hash)
 				if (item) {
-					const scrollMarginTop = 60
-					const top = item.getBoundingClientRect().top
-					scrollTo(0, scrollY + top - scrollMarginTop)
+					this.scrollToItem(item, true)
 				}
 			}
 		},
@@ -1184,6 +1182,43 @@ import Lightbox from '../../code/lightbox/main'
 			// check to see if overflows
 			this.toggleFiltersFade(this.selectedFiltersList)
 			this.updateResults()
+		},
+
+		scrollToItem(item, firstLoad = false) {
+			const scrollMarginTop = r.isDesktop() ? 60 : 120
+			const top = item.getBoundingClientRect().top
+			const scrollTop = Math.floor(scrollY + top - scrollMarginTop)
+
+			scrollTo(0, scrollTop)
+
+			if (firstLoad) {
+				this.adjustScrollOnMediaLoad(item, scrollTop)
+			}
+		},
+
+		adjustScrollOnMediaLoad(item, scrollTop) {
+			let prevItem = item.previousElementSibling
+			if (!prevItem) {
+				const prevMonth = item.closest('.election-ai__month').previousElementSibling
+				if (prevMonth) {
+					prevItem = prevMonth.querySelector('.election-ai__item:last-child')
+				}
+			}
+
+			if (prevItem) {
+				const mainMedia = prevItem.querySelector('.election-ai__item-gallery__media:first-child')
+				if (mainMedia.classList.contains('unloaded')) {
+					const observer = new MutationObserver(mutations => {
+						mutations.forEach(() => {
+							// only adjust the scroll if the user hasn't already started scrolling
+							if (scrollY === scrollTop) {
+								this.scrollToItem(item)
+							}
+						})
+					})
+					observer.observe(mainMedia, { attributes : true, attributeFilter : ['class', 'className'] })
+				}
+			}
 		},
 
 		addSelectedFilterClearListener(cat, val) {
