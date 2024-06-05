@@ -145,9 +145,9 @@ import Lightbox from '../../code/lightbox/main'
 			})
 
 			// split comma-separate values into arrays
-			tidyItem.platform = item.platform.split(',').map(p => p.trim())
-			tidyItem.country = item.country.split(',').map(c => c.trim())
-			tidyItem.format = item.format.split(',').map(f => f.trim())
+			tidyItem.platform = item.platform.split(',').map(p => p.trim()).filter(p => p.length)
+			tidyItem.country = item.country.split(',').map(c => c.trim()).filter(c => c.length)
+			tidyItem.format = item.format.split(',').map(f => f.trim()).filter(f => f.length)
 
 			// convert date strings to Date objects
 			tidyItem['incident-date'] = new Date(item['incident-date'])
