@@ -128,7 +128,7 @@ import Baubles from '../baubles/main'
 					chapterBreakEl.className = 'chapter_break'
 					chapterBreakEl.innerHTML = baubleSVG + baubleSVG + baubleSVG + baubleSVG
 					chapterBreak.parentNode.replaceChild( chapterBreakEl.cloneNode(true), chapterBreak )
-				}				
+				}
 			})
 		},
 
@@ -203,7 +203,10 @@ import Baubles from '../baubles/main'
 		insertContent(response) {
 			const article = document.createElement('div')
 			article.innerHTML = response
-			const content = article.querySelector('article.post').cloneNode(true)
+
+			const content = article.querySelector('article.post')
+			const rowObj = article.querySelector('script#row_')
+
 			const customJS = article.querySelector('#custom-article-js')
 			if (customJS) {
 				var script = document.createElement('script')
@@ -223,7 +226,7 @@ import Baubles from '../baubles/main'
 			this.articles[prevIdx].el.classList.remove('loading-next')
 			this.endOfPage.insertAdjacentElement('beforebegin', content)
 
-			new Article(article)
+			new Article(content, rowObj)
 			LazyLoad.observe(content)
 			Sharing.customize(content)
 			this.addFlameDropcap(content)
@@ -260,12 +263,12 @@ import Baubles from '../baubles/main'
 			window.dataLayer.location = location.href
 			window.dataLayer.page = location.pathname
 
-			const pageloadEvent = new CustomEvent('new_pageload', { 
+			const pageloadEvent = new CustomEvent('new_pageload', {
 				detail: {
 				  'prevArticle' : pageTitle
 				}
 			})
-			window.dispatchEvent(pageloadEvent)				
+			window.dispatchEvent(pageloadEvent)
 		},
 
 		manageHistory(event) {

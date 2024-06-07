@@ -30,13 +30,13 @@ import social from '../../shared/social'
 		},
 
 		getArticles(responseText, liveFeed) {
-			// live feed or draft mode? 
+			// live feed or draft mode?
 			// in draft mode, we can't rely on article paths and must adjust accordingly
 			this.liveFeed = liveFeed
 			if (!liveFeed) {
 				console.log('Series: using hard-coded feed')
 			} else {
-				console.log('Series: using live feed')				
+				console.log('Series: using live feed')
 			}
 
 			let response
@@ -152,14 +152,16 @@ import social from '../../shared/social'
 		insertContent(response) {
 			const article = document.createElement('div')
 			article.innerHTML = response
-			const content = article.querySelector('article.post').cloneNode(true)
-			this.articles[this.loadedIdx].el = content
 
+			const content = article.querySelector('article.post')
+			const rowObj = article.querySelector('script#row_')
+
+			this.articles[this.loadedIdx].el = content
 			const prevIdx = this.loadedIdx > 0 ? this.loadedIdx - 1 : this.articles.length - 1
 			this.articles[prevIdx].el.classList.remove('loading-next')
 			this.endOfPage.insertAdjacentElement('beforebegin', content)
 
-			new Article(article)
+			new Article(content, rowObj)
 			LazyLoad.observe(content)
 			Sharing.customize(content)
 
@@ -192,12 +194,12 @@ import social from '../../shared/social'
 
 			window.dataLayer.location = location.href
 			window.dataLayer.page = location.pathname
-			const pageloadEvent = new CustomEvent('new_pageload', { 
+			const pageloadEvent = new CustomEvent('new_pageload', {
 				detail: {
 					'prevArticle' : pageTitle
 					}
 				})
-				
+
 			window.dispatchEvent(pageloadEvent)
 		},
 

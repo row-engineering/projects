@@ -192,7 +192,9 @@ import loadScript from '../../shared/utils/load-script'
 				}
 			})
 
-			const content = article.querySelector('article.post').cloneNode(true)
+			const content = article.querySelector('article.post')
+			const rowObj = article.querySelector('script#row_')
+
 			const prevIdx = this.loadedIdx > 0 ? this.loadedIdx - 1 : this.articles.length - 1
 			this.articles[prevIdx].el.classList.remove('loading-next')
       this.endOfPage.insertAdjacentElement('beforebegin', content)
@@ -207,7 +209,7 @@ import loadScript from '../../shared/utils/load-script'
 			this.customHeader()
 			this.setEmbedFallbackImgs()
 
-			new Article(article)
+			new Article(content, rowObj)
       LazyLoad.observe(content)
       Sharing.customize(content)
 
