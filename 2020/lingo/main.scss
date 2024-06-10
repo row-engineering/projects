@@ -76,6 +76,7 @@
 			}
 
 			.chapter_break {
+				background-color: none;	// in case they're still WP <hr>s when the JS runs and are keeping that default styling
 				height: 1px;
 				width: 100%;
 				margin: 30px auto;
