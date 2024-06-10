@@ -424,7 +424,7 @@ import Lightbox from '../../code/lightbox/main'
 		},
 
 		showPubDate() {
-			const date = document.querySelector('.post-subheader__meta-date time')
+			const date = document.querySelector('.post-subheader__meta-dateline time')
 			const headerText = document.querySelector('.post-header__text')
 			const dateDiv = document.createElement('div')
 			dateDiv.className = 'post-header__text__date meta'

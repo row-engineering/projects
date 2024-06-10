@@ -119,7 +119,7 @@ const RoW40 = {
 			`
 		}
 
-		const date = document.querySelector('.post-subheader__meta-date')
+		const date = document.querySelector('.post-subheader__meta-dateline')
 		if (date) {
 			const metaHTML = `
 				<div class="row-40__meta">

@@ -25,7 +25,7 @@ import svgs from './assets/svgs'
 
 					// insert date
 					let dateHTML = ''
-					const publishDate = document.querySelector('.post-subheader__meta-date time')
+					const publishDate = document.querySelector('.post-subheader__meta-dateline time')
 					if (publishDate) {
 						dateHTML = `<div class="whatsapp-date">${publishDate.innerHTML}</div>`
 					}

@@ -115,7 +115,7 @@ var WF_Loader = {
 		var headline = document.querySelector('h1').innerText || false;
 		var dek = document.querySelector('.post-header__text__dek').innerText || false;
 		var byline = document.querySelector('.post-subheader__byline').innerHTML || false;
-		var pubishDate = document.querySelector('.post-subheader__meta-date').innerHTML || false;
+		var pubishDate = document.querySelector('.post-subheader__meta-dateline').innerHTML || false;
 		var elContributors = document.querySelector('.post-footer__contributors') || false;
 
 		if (elContributors) {
