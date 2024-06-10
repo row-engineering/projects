@@ -498,7 +498,7 @@ html {
 		.post {
 			&-header {
 				flex-direction: row;
-				border-bottom: 3px solid var(--bright);
+				border-bottom: $accent-border;
 				max-height: 75vw;
 
 				&__text {

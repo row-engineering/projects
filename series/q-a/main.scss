@@ -18,7 +18,7 @@
 			&__text {
 				margin-top: 20px;
 				padding-bottom: 30px;
-				border-bottom: 3px solid var(--bright);
+				border-bottom: $accent-border;
 				
 				&__section {
 					margin: 0;
@@ -75,7 +75,7 @@
 				width: calc(100vw - 40px);
 				margin: 0 20px;
 				padding-bottom: 5px;
-				border-bottom: 3px solid var(--bright);
+				border-bottom: $accent-border;
 
 				&__text {
 					flex-basis: calc(50% - 100px);
@@ -84,7 +84,6 @@
 					flex-direction: column;
 					justify-content: center;
 					margin: 0 20px 0 0;
-					padding: 0;
 					border: 0;
 					
 					&__section a {

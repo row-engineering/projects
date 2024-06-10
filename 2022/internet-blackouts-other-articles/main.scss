@@ -17,10 +17,8 @@ body.blackouts.dark-mode {
   --accent: var(--pumice);
   color: var(--black);
 
-	&.article .post {
-		.post-subheader__meta {
-			border-bottom: none;
-		}
+	.post-subheader__meta {
+		border-bottom: none;
 	}
 
 	&.recirc-in-view .series-callout {

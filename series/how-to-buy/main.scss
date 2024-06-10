@@ -31,7 +31,7 @@
 			.post-header {
 				padding-top: 60px;
 				margin-top: 30px;
-				border-top: 3px solid var(--bright);
+				border-top: $accent-border;
 			}
 		}
 	}
@@ -191,7 +191,7 @@
 				padding: 15px 0;
 				margin: 0 20px 80px;
 				max-width: 500px;
-				border-bottom: 3px solid var(--bright);
+				border-bottom: $accent-border;
 				opacity: 0;
 				transition: opacity 150ms ease-in;
 			}

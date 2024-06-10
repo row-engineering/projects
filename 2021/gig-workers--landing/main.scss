@@ -176,11 +176,9 @@ html {
 
 		.post-subheader {
 			max-width: none;
+			padding: 10px 0;
 			margin: 0 0 10px;
-
-			&__meta {
-				border-bottom: 3px solid var(--bright);
-			}
+			border-bottom: $accent-border;
 
 			a {
 				color: white;

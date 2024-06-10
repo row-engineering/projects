@@ -92,6 +92,10 @@ body:not(.china-ecommerce) .post-subheader {
 			padding-top: 40px;
 			z-index: 10;
 
+			::before {
+				content: none;
+			}
+
 			&__section {
 				a {
 					background: transparent;
@@ -123,26 +127,6 @@ body:not(.china-ecommerce) .post-subheader {
 
 			&__dek {
 				display: none;
-			}
-
-			::before {
-				content: none;
-			}
-
-			.post-subheader__byline {
-				font-size: 1.6rem;
-				grid-row: auto;
-				padding-top: 10px;
-
-				a {
-					color: white;
-				}
-			}
-
-			.post-subheader__meta-date {
-				font-size: 1.2rem;
-				font-family: $monospace;
-				text-transform: uppercase;
 			}
 
 			.play_button {

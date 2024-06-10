@@ -100,6 +100,8 @@
 	}
 
 	.post-subheader {
+		padding-top: 0;
+
 		&,
 		& a {
 			color: white;
@@ -190,7 +192,7 @@
 
 	.post-subheader__meta {
 		padding-bottom: 2em;
-    border-bottom: 3px solid var(--bright);
+    border-bottom: $accent-border;
 	}
 
 	// fade in photos

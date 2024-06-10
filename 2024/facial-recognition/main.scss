@@ -324,7 +324,7 @@ body.facial-recognition.dark-mode {
 	&__toc {
 		padding: 20px 0;
 		margin: 10px auto 40px;
-		border-bottom: 3px solid var(--bright);
+		border-bottom: $accent-border;
 
 		ul {
 			position: relative;

@@ -1,4 +1,4 @@
-// https://restofworld.org/2022/tech-markets/
+// https://restofworld.org/2022/tech-markets-hong-kong/
 
 import markets from './data'
 import ajax from '../../shared/utils/ajax'

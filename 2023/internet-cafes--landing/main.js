@@ -1,3 +1,5 @@
+// https://restofworld.org/2023/internet-cafes/
+
 import cafes from '../internet-cafes/data'
 import headerImages from './header-images'
 import ajax from '../../shared/utils/ajax'

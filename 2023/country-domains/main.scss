@@ -27,7 +27,7 @@
     width: 900px;
     max-width: calc(100vw - 40px);
     margin: 140px auto 46px;
-    border-bottom: 3px solid var(--bright);
+    border-bottom: $accent-border;
 
     & + p {
       position: relative;

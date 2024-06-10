@@ -1,4 +1,4 @@
-// https://restofworld.org/2021/the-global-gig-workers/
+// https://restofworld.org/2023/life-of-a-gig-worker-vietnam-tiktok-driver/
 
 import ajax from '../../shared/utils/ajax'
 

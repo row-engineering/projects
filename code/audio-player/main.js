@@ -1,3 +1,5 @@
+// https://restofworld.org/2021/south-korean-blind-activists-fight-for-digital-equality/
+
 import sprite from './assets/sprite.svg.js'
 
 (function() {
