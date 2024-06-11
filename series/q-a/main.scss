@@ -6,8 +6,18 @@
 		padding-top: 0;
 	}
 
-	.reading-header__headshot {
-		margin-bottom: 20px;
+	.reading-header {
+		width: 230px;
+		margin-right: 20px;
+
+		&__headshot {
+			margin-bottom: 20px;
+		}
+
+		&__section + .reading-header__headline {
+			font-size: 2.4rem;
+			line-height: 1.2;
+		}
 	}
 
 	.post {
@@ -19,21 +29,17 @@
 				margin-top: 20px;
 				padding-bottom: 30px;
 				border-bottom: $accent-border;
-				
+
 				&__section {
 					margin: 0;
-				
-					a {
-						font-size: 1.8rem;
-					}
 				}
-				
+
 				&__title {
 					margin: 20px 0 0;
 				}
-				
+
 				&__dek {
-					margin: 10px 0 0;
+					margin: 15px 0 0;
 				}
 			}
 
@@ -52,14 +58,23 @@
 
 		&-subheader__meta {
 			border-bottom: 0;
+			padding-bottom: 0;
 		}
 
 		&-image-credit {
 			display: none;
 		}
 
-		&-content > p:first-child {
-			font-family: $gtsectra;
+		&-content {
+			> p:first-child {
+				font-family: $gtsectra;
+			}
+
+			h4 {
+				font-size: 2rem;
+        line-height: 1.4;
+        margin-bottom: 20px;
+			}
 		}
 	}
 
@@ -85,35 +100,23 @@
 					justify-content: center;
 					margin: 0 20px 0 0;
 					border: 0;
-					
-					&__section a {
-						font-size: 2.4rem;
-					}
 				}
 
 				&__image {
 					flex-basis: 50%;
 					flex-shrink: 1;
 					max-width: calc(100vh - var(--masthead-height) - 20px);
-					
+
 					figcaption {
 						font-size: 1rem;
 					}
 				}
-			}
-
-			&-content {
-				margin-top: 0;
 			}
 		}
 	}
 
 	@media (min-width: $tablet) and (max-width: $desktop) {
 		.post-header__text {
-			&__section a {
-				font-size: 1.8rem;
-			}
-
 			&__title {
 				font-size: 3.6rem;
 			}
