@@ -179,11 +179,15 @@ import shuffle from '../../shared/utils/shuffle'
       if (tracklistEl) {
         let html = ''
         this.tracks.forEach((track, i) => {
+					const trackCountries = track.country.split(', ')
+					const nowrap = `<span class="nowrap">${trackCountries.pop()} ${track.flag}</span>`
+					const trackOrigin = trackCountries.concat(nowrap).join(', ')
+
           html += `
             <li class="playlist__player-list__track" data-title="${track.title}" data-track-index="${i}">
               <div class="playlist__player-list__track-info">
                 <h2 class="song-title">${track.title}</h2>
-                <h3 class="song-meta">${track.artist} (${track.country} ${track.flag})</h3>
+                <h3 class="song-meta">${track.artist} (${trackOrigin})</h3>
               </div>
               <div class="playlist__player-list__track-etc">
                 <span class="song-duration meta">${track.duration}</span>

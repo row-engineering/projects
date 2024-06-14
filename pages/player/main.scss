@@ -503,6 +503,10 @@ body.hide-tracklist {
           padding-right: 10px;
         }
 
+				.song-meta .nowrap {
+					white-space: nowrap;
+				}
+
         .song-duration,
         .song-link {
           opacity: .5;
