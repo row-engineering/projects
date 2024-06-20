@@ -1,0 +1,47 @@
+@import '../../symlinked-styles/production/variables';
+
+body, 
+header, 
+.masthead-content {
+	background-color: white !important;
+}
+
+.masthead {
+	position: absolute;
+}
+
+article.post {
+	height: 100dvh;
+	width: 100%;
+	scroll-snap-type: y mandatory;
+	scroll-snap-stop: always;
+	overflow-y: scroll;
+	overflow-x: hidden;
+	z-index: 10;
+	transition: opacity 200ms;
+
+	> * {
+		min-height: 100vh;
+		scroll-snap-align: start;
+		margin-left: auto;
+		margin-right: auto;
+		scroll-snap-stop: normal;
+		scroll-snap-align: center;
+		scroll-snap-align: start;
+	}
+
+	img {
+		max-width: 1200px;
+		margin-left: auto;
+		margin-right: auto;
+	}
+	
+	figure.image,
+	figure.gallery,
+	p {
+		min-height: 100vh;
+		scroll-snap-align: start;
+		margin-left: auto;
+		margin-right: auto;
+	}
+}
