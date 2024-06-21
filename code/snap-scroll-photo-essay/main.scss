@@ -4,42 +4,132 @@
 
 /* stylelint-disable declaration-no-important */
 
-html {
-	--body: white !important;
+.article--full {
+	max-width: $media-max-width;
+
+	&:not(.mast-ahoy) .masthead {
+		&-content {
+			border-bottom: 2px solid var(--bright);
+		}
+
+		@media (orientation: portrait) {
+			--bright: var(--accent);
+			--mast-color: white;
+		}
+	}
 }
 
-main {
-	margin: 0;
-	padding: 0;
-}
-
-.post {
-	height: 100vh;
+.main {
+	height: calc(100 * var(--vh, 1vh));
 	scroll-snap-type: y mandatory;
 	scroll-snap-stop: always;
 	overflow-y: scroll;
 	overflow-x: hidden;
-	z-index: 10;
 	transition: opacity 200ms;
-
-	&-header {
-		padding-top: calc(var(--masthead-height) + 40px);
-	}
 
 	> *,
 	.essay__block {
-		min-height: 100vh;
-		margin-left: auto;
-		margin-right: auto;
+		min-height: calc(100 * var(--vh, 1vh));
 		scroll-snap-align: start;
 		scroll-snap-stop: normal;
 	}
+
+	/*********
+	*	HEADER *
+	*********/
+
+	.post-header {
+		height: calc(100 * var(--vh, 1vh));
+		margin-left: auto;
+	}
+
+	.post-header__text,
+	.post-subheader {
+		&::before {
+			content: none;
+		}
+	}
+
+	.post-header__text {
+		text-align: center;
+
+		&__title {
+			max-width: none !important;
+		}
+	}
+
+	.post-subheader {
+		margin: 0;
+
+		&__meta {
+			justify-content: center;
+		}
+
+		a {
+			color: white;
+		}
+	}
+
+	.post-image-credit {
+		display: none;
+	}
+
+	@media (orientation: portrait) {
+		.post-header {
+			--bright: var(--accent);
+
+			&__text__section {
+				span,
+				a {
+					color: black;
+				}
+			}
+		}
+	}
+
+	@media (orientation: landscape) {
+		.post-header {
+			display: flex;
+			flex-direction: row-reverse;
+			justify-content: center;
+			align-items: center;
+
+			&::after {
+				content: none !important;
+			}
+
+			&__text,
+			.post-subheader a {
+				color: var(--black, black);
+			}
+
+			&__text {
+				position: relative;
+    		margin: 0 20px;
+				padding-bottom: 0 !important;
+
+				&__title,
+				&__dek {
+					text-shadow: none;
+				}
+			}
+
+			&__image {
+				width: auto;
+				height: calc(100vh - var(--masthead-height) - 100px);
+				margin: calc(var(--masthead-height) + 40px) 40px 40px 60px;
+			}
+		}
+	}
+
+	/**********
+	*	CONTENT *
+	**********/
 
 	.essay__block {
 		display: flex;
     flex-direction: column;
     justify-content: center;
-		height: 100vh;
 		max-width: none;
 		padding-top: var(--masthead-height);
 		margin-bottom: 0;
@@ -48,6 +138,14 @@ main {
 		> .pullquote,
 		> .image--inline {
 			@include article-width;
+		}
+
+		.gallery--default.gallery--double.width-adjusted .gallery__images {
+			justify-content: center;
+
+			img {
+				width: auto !important;
+			}
 		}
 
 		.image {
@@ -81,6 +179,18 @@ main {
 				font-size: 1.8rem;
 				font-style: normal;
 				margin-top: 30px;
+			}
+		}
+
+		@media (orientation: portrait) {
+			&--portrait-gallery {
+				&-2 {
+					height: 200vh;
+				}
+
+				&-3 {
+					height: 300vh;
+				}
 			}
 		}
 
