@@ -1,0 +1,66 @@
+@import '../../symlinked-styles/production/variables';
+@import '../../symlinked-styles/production/helpers';
+@import '../../code/lightbox/main';
+
+/* stylelint-disable declaration-no-important */
+
+html {
+	--body: white !important;
+}
+
+main {
+	margin: 0;
+	padding: 0;
+}
+
+.post {
+	height: 100vh;
+	scroll-snap-type: y mandatory;
+	scroll-snap-stop: always;
+	overflow-y: scroll;
+	overflow-x: hidden;
+	z-index: 10;
+	transition: opacity 200ms;
+
+	&-header {
+		padding-top: calc(var(--masthead-height) + 40px);
+	}
+
+	> *,
+	.essay__block {
+		min-height: 100vh;
+		margin-left: auto;
+		margin-right: auto;
+		scroll-snap-align: start;
+		scroll-snap-stop: normal;
+	}
+
+	.essay__block {
+		display: flex;
+    flex-direction: column;
+    justify-content: center;
+		height: 100vh;
+		max-width: none;
+		padding-top: var(--masthead-height);
+		margin-bottom: 0;
+
+		> p,
+		> .pullquote,
+		> .image--inline {
+			@include article-width;
+		}
+
+		> .image {
+			max-height: 100%;
+			width: auto;
+		}
+
+		.image {
+			cursor: pointer;
+		}
+
+		.image--portrait img {
+			max-height: calc(100vh - 120px);
+		}
+	}
+}
