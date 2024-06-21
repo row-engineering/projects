@@ -58,6 +58,11 @@ main {
 			&--portrait img {
 				max-height: calc(100vh - 120px);
 			}
+
+			&--wide {
+				margin-left: auto;
+				margin-right: auto;
+			}
 		}
 
 		.pullquote {
