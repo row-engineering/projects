@@ -65,14 +65,23 @@ main {
 				display: flex;
 				flex-direction: column;
 				border: none;
+			}
 
-				p {
-					color: var(--black);
-				}
+			p {
+				color: var(--black);
+				font-size: 3rem;
+			}
 
-				cite {
-					font-style: normal;
-				}
+			cite {
+				font-size: 1.8rem;
+				font-style: normal;
+				margin-top: 30px;
+			}
+		}
+
+		@media (min-width: $tablet) {
+			.pullquote p {
+				font-size: 4.2rem;
 			}
 		}
 	}
