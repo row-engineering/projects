@@ -5,11 +5,11 @@ import Lightbox from '../../code/lightbox/main'
 		init() {
 			this.insertContainers()
 
-			if (window.LazyLoad) {
-				LazyLoad.observe()
-			} else {
-				window.addEventListener('lazyloadReady', function() { LazyLoad.observe() })
-			}
+			// if (window.LazyLoad) {
+			// 	LazyLoad.observe()
+			// } else {
+			// 	window.addEventListener('lazyloadReady', function() { LazyLoad.observe() })
+			// }
 
 			Lightbox.init()
 		},
