@@ -4,8 +4,15 @@
 
 /* stylelint-disable declaration-no-important */
 
-html {
-	--body: white !important;
+.article--full:not(.mast-ahoy) .masthead {
+	&-content {
+		border-bottom: 2px solid var(--bright);
+	}
+
+	@media (orientation: portrait) {
+		--bright: var(--accent);
+		--mast-color: white;
+	}
 }
 
 main {
@@ -19,12 +26,94 @@ main {
 	scroll-snap-stop: always;
 	overflow-y: scroll;
 	overflow-x: hidden;
-	z-index: 10;
 	transition: opacity 200ms;
 
-	&-header {
-		padding-top: calc(var(--masthead-height) + 40px);
+	/*********
+	*	HEADER *
+	*********/
+
+	.post-header__text,
+	.post-subheader {
+		&::before {
+			content: none;
+		}
 	}
+
+	.post-header__text {
+		text-align: center;
+
+		&__title {
+			max-width: none !important;
+		}
+	}
+
+	.post-subheader {
+		margin: 0;
+
+		&__meta {
+			justify-content: center;
+		}
+
+		a {
+			color: white;
+		}
+	}
+
+	.post-image-credit {
+		display: none;
+	}
+
+	@media (orientation: portrait) {
+		.post-header {
+			--bright: var(--accent);
+
+			&__text__section {
+				span,
+				a {
+					color: black;
+				}
+			}
+		}
+	}
+
+	@media (orientation: landscape) {
+		.post-header {
+			display: flex;
+			flex-direction: row-reverse;
+			justify-content: center;
+			align-items: center;
+
+			&::after {
+				content: none !important;
+			}
+
+			&__text,
+			.post-subheader a {
+				color: var(--black, black);
+			}
+
+			&__text {
+				position: relative;
+    		margin: 0 20px;
+				padding-bottom: 0 !important;
+
+				&__title,
+				&__dek {
+					text-shadow: none;
+				}
+			}
+
+			&__image {
+				width: auto;
+				height: calc(100vh - var(--masthead-height) - 100px);
+				margin: calc(var(--masthead-height) + 40px) 40px 40px 60px;
+			}
+		}
+	}
+
+	/**********
+	*	CONTENT *
+	**********/
 
 	> *,
 	.essay__block {
