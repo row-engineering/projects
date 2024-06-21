@@ -34,8 +34,6 @@
 				display: none;
 
 				#featured-video-player {
-					height: calc(100% - 20px);
-
 					iframe {
 						height: 100%;
 					}
@@ -92,6 +90,10 @@
 					flex-shrink: 1;
 					max-width: calc(100vh - var(--masthead-height) - 20px);
 
+					#featured-video-player {
+						height: calc(100% - 20px);
+					}			
+
 					figcaption {
 						font-size: 1rem;
 					}
@@ -103,6 +105,13 @@
 			}
 		}
 	}
+
+	@media (min-width: 840px) {
+		.post-header__image {
+			height: unset;
+		}
+	}
+
 
 	@media (min-width: $tablet) and (max-width: $desktop) {
 		.post {
