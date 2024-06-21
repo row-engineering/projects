@@ -50,17 +50,30 @@ main {
 			@include article-width;
 		}
 
-		> .image {
+		.image {
 			max-height: 100%;
 			width: auto;
-		}
-
-		.image {
 			cursor: pointer;
+
+			&--portrait img {
+				max-height: calc(100vh - 120px);
+			}
 		}
 
-		.image--portrait img {
-			max-height: calc(100vh - 120px);
+		.pullquote {
+			blockquote {
+				display: flex;
+				flex-direction: column;
+				border: none;
+
+				p {
+					color: var(--black);
+				}
+
+				cite {
+					font-style: normal;
+				}
+			}
 		}
 	}
 }
