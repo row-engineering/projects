@@ -18,10 +18,19 @@ import Lightbox from '../../code/lightbox/main'
 			const blocks = document.querySelectorAll('.post-content > *')
 			blocks.forEach(b => {
 				const container = document.createElement('div')
-				container.className = 'essay__block'
+				container.className = this.getContainerClasses(b)				
 				b.insertAdjacentElement('beforebegin', container)
 				container.insertAdjacentElement('afterbegin', b)
 			})
+		},
+
+		getContainerClasses(block) {
+			let classes = 'essay__block'
+			const portraitImgs = block.querySelectorAll('.image--portrait')
+			if (portraitImgs.length > 1) {
+				classes += ` essay__block--portrait-gallery essay__block--portrait-gallery-${portraitImgs.length}`
+			}
+			return classes
 		}
 	}
 
