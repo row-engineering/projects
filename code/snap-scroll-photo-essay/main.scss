@@ -6,6 +6,7 @@
 
 .article--full {
 	max-width: $media-max-width;
+	overflow: auto; // iOS bugfix (🙄)
 
 	&:not(.mast-ahoy) .masthead {
 		&-content {
@@ -31,7 +32,7 @@
 	.essay__block {
 		min-height: calc(100 * var(--vh, 1vh));
 		scroll-snap-align: start;
-		scroll-snap-stop: normal;
+		scroll-snap-stop: always;
 	}
 
 	/*********
