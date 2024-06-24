@@ -1,10 +1,12 @@
-import Lightbox from '../../code/lightbox/main'
+// import Lightbox from '../../code/lightbox/main'
 
 (function() {
 	const PhotoEssay = {
 		init() {
-			this.modifyHeader()
-			this.insertContainers()
+			this.headerLayout()
+			this.blockContainers()
+			this.mainScrollContainer()
+			// this.mastheadScrollListener()
 
 			// if (window.LazyLoad) {
 			// 	LazyLoad.observe()
@@ -12,10 +14,10 @@ import Lightbox from '../../code/lightbox/main'
 			// 	window.addEventListener('lazyloadReady', function() { LazyLoad.observe() })
 			// }
 
-			Lightbox.init()
+			// Lightbox.init()
 		},
 
-		modifyHeader() {
+		headerLayout() {
 			this.switchFeaturedImage()
 			this.moveSubheader()
 		},
@@ -42,7 +44,7 @@ import Lightbox from '../../code/lightbox/main'
 			}
 		},
 
-		insertContainers() {
+		blockContainers() {
 			const blocks = document.querySelectorAll('.post-content > *')
 			blocks.forEach(b => {
 				const container = document.createElement('div')
@@ -59,6 +61,26 @@ import Lightbox from '../../code/lightbox/main'
 				classes += ` essay__block--portrait-gallery essay__block--portrait-gallery-${portraitImgs.length}`
 			}
 			return classes
+		},
+
+		mainScrollContainer() {
+			const scrollContainer = document.querySelector('.post-content')
+			const header = document.querySelector('.post-header')
+			const footer = document.querySelector('.post-footer')
+			const recirc = document.querySelector('.footer-recirc')
+
+			scrollContainer.insertAdjacentElement('afterbegin', header)
+			scrollContainer.insertAdjacentElement('beforeend', footer)
+			scrollContainer.insertAdjacentElement('beforeend', recirc)
+		},
+
+		mastheadScrollListener() {
+			const postContent = document.querySelector('.post-content')
+			const observer = new IntersectionObserver(entries => {
+				const inView = entries[0].intersectionRatio > 0
+				inView ? document.body.classList.add('hide-masthead') : document.body.classList.remove('hide-masthead')
+			}, { root: null, rootMargin: '0px', threshold: 0.01 })
+			observer.observe(postContent)
 		}
 	}
 

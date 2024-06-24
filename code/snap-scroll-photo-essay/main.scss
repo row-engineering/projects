@@ -1,12 +1,11 @@
 @import '../../symlinked-styles/production/variables';
 @import '../../symlinked-styles/production/helpers';
-@import '../../code/lightbox/main';
+// @import '../../code/lightbox/main';
 
 /* stylelint-disable declaration-no-important */
 
 .article--full {
 	max-width: $media-max-width;
-	overflow: auto; // iOS bugfix (🙄)
 
 	&:not(.mast-ahoy) .masthead {
 		&-content {
@@ -20,7 +19,7 @@
 	}
 }
 
-.main {
+.post-content {
 	height: calc(100 * var(--vh, 1vh));
 	scroll-snap-type: y mandatory;
 	scroll-snap-stop: always;
@@ -28,8 +27,7 @@
 	overflow-x: hidden;
 	transition: opacity 200ms;
 
-	> *,
-	.essay__block {
+	> * {
 		min-height: calc(100 * var(--vh, 1vh));
 		scroll-snap-align: start;
 		scroll-snap-stop: always;
