@@ -4,8 +4,19 @@
 
 /* stylelint-disable declaration-no-important */
 
+
+.show-progress .progress-bar,
+.post-image-credit {
+	display: none;
+}
+
 .article--full {
 	max-width: $media-max-width;
+
+	.masthead {
+		opacity: 1;
+		transition: opacity 250ms ease-out;
+	}
 
 	&:not(.mast-ahoy) .masthead {
 		&-content {
@@ -17,10 +28,15 @@
 			--mast-color: white;
 		}
 	}
+
+	&.hide-masthead .masthead {
+		opacity: 0;
+	}
 }
 
 .post-content {
 	height: calc(100 * var(--vh, 1vh));
+	margin-top: 0;
 	scroll-snap-type: y mandatory;
 	scroll-snap-stop: always;
 	overflow-y: scroll;
@@ -202,5 +218,28 @@
 				font-size: 4.2rem;
 			}
 		}
+	}
+
+	/*********
+	*	FOOTER *
+	*********/
+
+	.post-footer,
+	.footer-recirc,
+	.footer {
+		min-height: unset;
+	}
+
+	.footer-recirc,
+	.footer {
+		width: 100%;
+	}
+	
+	.footer-recirc {
+    max-width: calc(100% - 40px);
+	}
+
+	.footer {
+		max-width: unset;
 	}
 }

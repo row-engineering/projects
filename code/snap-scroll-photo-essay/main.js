@@ -6,7 +6,7 @@
 			this.headerLayout()
 			this.blockContainers()
 			this.mainScrollContainer()
-			// this.mastheadScrollListener()
+			this.mastheadScrollListener()
 
 			// if (window.LazyLoad) {
 			// 	LazyLoad.observe()
@@ -68,19 +68,21 @@
 			const header = document.querySelector('.post-header')
 			const footer = document.querySelector('.post-footer')
 			const recirc = document.querySelector('.footer-recirc')
+			const siteFooter = document.querySelector('.footer')
 
 			scrollContainer.insertAdjacentElement('afterbegin', header)
 			scrollContainer.insertAdjacentElement('beforeend', footer)
 			scrollContainer.insertAdjacentElement('beforeend', recirc)
+			scrollContainer.insertAdjacentElement('beforeend', siteFooter)
 		},
 
 		mastheadScrollListener() {
-			const postContent = document.querySelector('.post-content')
+			const postHeader = document.querySelector('.post-header')
 			const observer = new IntersectionObserver(entries => {
-				const inView = entries[0].intersectionRatio > 0
-				inView ? document.body.classList.add('hide-masthead') : document.body.classList.remove('hide-masthead')
+				const inView = entries[0].isIntersecting
+				inView ? document.body.classList.remove('hide-masthead') : document.body.classList.add('hide-masthead')
 			}, { root: null, rootMargin: '0px', threshold: 0.01 })
-			observer.observe(postContent)
+			observer.observe(postHeader)
 		}
 	}
 
