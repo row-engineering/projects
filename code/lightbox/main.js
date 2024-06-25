@@ -77,12 +77,23 @@ const Lightbox = {
 		const img = clone.querySelector('img')
 
 		clone.classList.add('lightbox-img')
-		if (img && (img.dataset.lightboxSrc || img.dataset.lightboxSrcset)) {
-			if (img.dataset.lightboxSrc) {
-				img.src = img.dataset.lightboxSrc
+		if (img) {
+			img.sizes = '(min-width: 1200px) 1000px, (min-width: 768px) calc(100vw - 200px), calc(100vw - 80px)'
+
+			if (img.style.width) {
+				img.style.width = ''
 			}
-			if (img.dataset.lightboxSrcset) {
-				img.srcset = img.dataset.lightboxSrcset
+			if (img.style.height) {
+				img.style.height = ''
+			}
+
+			if (img.dataset.lightboxSrc || img.dataset.lightboxSrcset) {
+				if (img.dataset.lightboxSrc) {
+					img.src = img.dataset.lightboxSrc
+				}
+				if (img.dataset.lightboxSrcset) {
+					img.srcset = img.dataset.lightboxSrcset
+				}
 			}
 		} else {
 			const video = clone.querySelector('video')
