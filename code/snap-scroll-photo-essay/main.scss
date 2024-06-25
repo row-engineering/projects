@@ -26,15 +26,8 @@
 		transition: opacity 250ms ease-out;
 	}
 
-	&:not(.mast-ahoy) .masthead {
-		&-content {
-			border-bottom: 2px solid var(--bright);
-		}
-
-		@media (orientation: portrait) {
-			--bright: var(--accent);
-			--mast-color: white;
-		}
+	&:not(.mast-ahoy) .masthead-content {
+		border-bottom: 2px solid var(--bright);
 	}
 
 	&.hide-masthead .masthead {
@@ -89,19 +82,6 @@
 
 		a {
 			color: white;
-		}
-	}
-
-	@media (orientation: portrait) {
-		.post-header {
-			--bright: var(--accent);
-
-			&__text__section {
-				span,
-				a {
-					color: black;
-				}
-			}
 		}
 	}
 
