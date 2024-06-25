@@ -18,13 +18,17 @@
 .article--full {
 	max-width: $media-max-width;
 
-	.masthead {
+	&:not(.mast-ahoy) .masthead {
+    position: absolute;
+		width: 100%;
+		max-width: none;
+    min-height: unset;
 		opacity: 1;
 		transition: opacity 250ms ease-out;
-	}
 
-	&:not(.mast-ahoy) .masthead-content {
-		border-bottom: 2px solid var(--bright);
+		&-content {
+			border-bottom: 2px solid var(--bright);
+		}
 	}
 
 	&.hide-masthead .masthead {

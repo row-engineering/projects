@@ -4,6 +4,9 @@ import Lightbox from '../../code/lightbox/main'
 	const PhotoEssay = {
 		init() {
 			document.body.classList.add('dark-mode')
+			// cheat the reading state, don't show the downpage masthead version
+			document.body.classList.add('show-progress')
+			document.body.classList.remove('mast-ahoy')
 
 			this.headerLayout()
 			this.blockContainers()
@@ -70,14 +73,14 @@ import Lightbox from '../../code/lightbox/main'
 
 		mainScrollContainer() {
 			const scrollContainer = document.querySelector('.post-content')
-			// const masthead = document.querySelector('.masthead')
+			const masthead = document.querySelector('.masthead')
 			const header = document.querySelector('.post-header')
 			const footer = document.querySelector('.post-footer')
 			const recirc = document.querySelector('.footer-recirc')
 			const siteFooter = document.querySelector('.footer')
 
 			scrollContainer.insertAdjacentElement('afterbegin', header)
-			// scrollContainer.insertAdjacentElement('afterbegin', masthead)
+			scrollContainer.insertAdjacentElement('afterbegin', masthead)
 			scrollContainer.insertAdjacentElement('beforeend', footer)
 			scrollContainer.insertAdjacentElement('beforeend', recirc)
 			scrollContainer.insertAdjacentElement('beforeend', siteFooter)
