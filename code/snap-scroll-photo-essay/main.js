@@ -8,11 +8,11 @@
 			this.mainScrollContainer()
 			this.mastheadScrollListener()
 
-			// if (window.LazyLoad) {
-			// 	LazyLoad.observe()
-			// } else {
-			// 	window.addEventListener('lazyloadReady', function() { LazyLoad.observe() })
-			// }
+			if (window.LazyLoad) {
+				this.adjustLazyLoading()
+			} else {
+				window.addEventListener('lazyloadReady', () => this.adjustLazyLoading())
+			}
 
 			// Lightbox.init()
 		},
@@ -51,7 +51,7 @@
 			const blocks = document.querySelectorAll('.post-content > *')
 			blocks.forEach(b => {
 				const container = document.createElement('div')
-				container.className = this.getContainerClasses(b)				
+				container.className = this.getContainerClasses(b)
 				b.insertAdjacentElement('beforebegin', container)
 				container.insertAdjacentElement('afterbegin', b)
 			})
@@ -88,6 +88,23 @@
 				inView ? document.body.classList.remove('hide-masthead') : document.body.classList.add('hide-masthead')
 			}, { root: null, rootMargin: '0px', threshold: 0.01 })
 			observer.observe(postHeader)
+		},
+
+		adjustLazyLoading() {
+			const postContent = document.querySelector('.post-content')
+			const els = postContent.querySelectorAll('.post-content [data-src]')
+			
+			const options = { root: null, rootMargin: '100%', threshold: 0.01 }
+			const observer = new IntersectionObserver(entries => {
+				if (entries[0].isIntersecting) {
+					console.log(entries[0].target)
+					const el = entries[0].target
+					LazyLoad.loadSrc(el)
+					observer.unobserve(el)
+				}
+			}, options)
+
+			els.forEach(el => observer.observe(el))
 		}
 	}
 
