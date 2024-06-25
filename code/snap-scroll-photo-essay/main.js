@@ -93,15 +93,16 @@
 		adjustLazyLoading() {
 			const postContent = document.querySelector('.post-content')
 			const els = postContent.querySelectorAll('.post-content [data-src]')
-			
-			const options = { root: null, rootMargin: '100%', threshold: 0.01 }
+
+			const options = { root: postContent, rootMargin: '100% 0%', threshold: .01 }
 			const observer = new IntersectionObserver(entries => {
-				if (entries[0].isIntersecting) {
-					console.log(entries[0].target)
-					const el = entries[0].target
-					LazyLoad.loadSrc(el)
-					observer.unobserve(el)
-				}
+				entries.forEach(entry => {
+					if (entry.isIntersecting) {
+						const el = entries[0].target
+						LazyLoad.loadSrc(el)
+						observer.unobserve(el)
+					}
+				})
 			}, options)
 
 			els.forEach(el => observer.observe(el))
