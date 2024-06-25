@@ -1,4 +1,4 @@
-// import Lightbox from '../../code/lightbox/main'
+import Lightbox from '../../code/lightbox/main'
 
 (function() {
 	const PhotoEssay = {
@@ -16,7 +16,7 @@
 				window.addEventListener('lazyloadReady', () => this.adjustLazyLoading())
 			}
 
-			// Lightbox.init()
+			Lightbox.init()
 		},
 
 		headerLayout() {
