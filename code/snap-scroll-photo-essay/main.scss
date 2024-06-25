@@ -149,7 +149,6 @@
     flex-direction: column;
     justify-content: center;
 		max-width: none;
-		padding-top: var(--masthead-height);
 		margin-bottom: 0;
 
 		> p,
@@ -178,6 +177,10 @@
 			&--wide {
 				margin-left: auto;
 				margin-right: auto;
+			}
+
+			.figcaption {
+				display: none;
 			}
 		}
 

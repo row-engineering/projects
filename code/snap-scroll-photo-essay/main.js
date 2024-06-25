@@ -3,6 +3,8 @@
 (function() {
 	const PhotoEssay = {
 		init() {
+			document.body.classList.add('dark-mode')
+
 			this.headerLayout()
 			this.blockContainers()
 			this.mainScrollContainer()
