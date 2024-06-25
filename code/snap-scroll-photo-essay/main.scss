@@ -207,6 +207,10 @@
 		max-width: none;
 		margin-bottom: 0;
 
+		> * {
+			margin-bottom: 0;
+		}
+
 		> p,
 		> .pullquote,
 		> .image--inline {
@@ -290,16 +294,22 @@
 		min-height: unset;
 	}
 
-	.footer-recirc,
-	.footer {
-		width: 100%;
+	.post-footer {
+		padding-top: 35px;
+		margin-bottom: 30px;
+
+		@media (min-width: $tablet) {
+			margin-bottom: 60px;
+		}
 	}
 
 	.footer-recirc {
-		max-width: calc(100% - 40px);
+		width: calc(100% - 40px);
+		max-width: 1100px;
 	}
 
 	.footer {
+		width: 100%;
 		max-width: unset;
 	}
 }
