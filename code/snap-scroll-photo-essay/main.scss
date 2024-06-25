@@ -4,10 +4,18 @@
 
 /* stylelint-disable declaration-no-important */
 
-
 .show-progress .progress-bar,
 .post-image-credit {
 	display: none;
+}
+
+.post-header {
+	opacity: 0;
+	transition: opacity 250ms ease-in;
+
+	&.header-ready {
+		opacity: 1;
+	}
 }
 
 .article--full {
@@ -53,11 +61,6 @@
 	*	HEADER *
 	*********/
 
-	.post-header {
-		height: calc(100 * var(--vh, 1vh));
-		margin-left: auto;
-	}
-
 	.post-header__text,
 	.post-subheader {
 		&::before {
@@ -87,10 +90,6 @@
 		a {
 			color: white;
 		}
-	}
-
-	.post-image-credit {
-		display: none;
 	}
 
 	@media (orientation: portrait) {

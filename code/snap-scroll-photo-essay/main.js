@@ -20,6 +20,9 @@
 		headerLayout() {
 			this.switchFeaturedImage()
 			this.moveSubheader()
+
+			const header = document.querySelector('.post-header')
+			header.classList.add('header-ready')
 		},
 
 		switchFeaturedImage() {
@@ -65,12 +68,14 @@
 
 		mainScrollContainer() {
 			const scrollContainer = document.querySelector('.post-content')
+			// const masthead = document.querySelector('.masthead')
 			const header = document.querySelector('.post-header')
 			const footer = document.querySelector('.post-footer')
 			const recirc = document.querySelector('.footer-recirc')
 			const siteFooter = document.querySelector('.footer')
 
 			scrollContainer.insertAdjacentElement('afterbegin', header)
+			// scrollContainer.insertAdjacentElement('afterbegin', masthead)
 			scrollContainer.insertAdjacentElement('beforeend', footer)
 			scrollContainer.insertAdjacentElement('beforeend', recirc)
 			scrollContainer.insertAdjacentElement('beforeend', siteFooter)
