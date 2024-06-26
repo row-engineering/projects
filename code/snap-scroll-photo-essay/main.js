@@ -24,6 +24,7 @@ import Lightbox from '../../code/lightbox/main'
 
 		headerLayout() {
 			this.switchFeaturedImage()
+			this.addPhotogByline()
 			this.moveSubheader()
 
 			const header = document.querySelector('.post-header')
@@ -41,6 +42,13 @@ import Lightbox from '../../code/lightbox/main'
 					img.srcset = portraitSrcset
 					sources.forEach(s => s.remove())
 				}
+			}
+		},
+
+		addPhotogByline() {
+			const byline = document.querySelector('.post-subheader__byline')
+			if (byline) {
+				byline.innerHTML = byline.innerHTML.replace(' and ', '<br/>Photography by ')
 			}
 		},
 
