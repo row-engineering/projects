@@ -11,6 +11,10 @@
 .article--full {
 	max-width: $media-max-width;
 
+	.post {
+		padding-bottom: 0;
+	}
+
 	/***********
 	*	MASTHEAD *
 	***********/
@@ -234,12 +238,15 @@
 **********/
 
 .post-content {
+	> * {
+		margin-bottom: 0;
+	}
+
 	.essay__block {
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
 		max-width: none;
-		margin-bottom: 0;
 
 		> * {
 			margin-bottom: 0;
@@ -329,7 +336,7 @@
 	}
 
 	.post-footer {
-		padding-top: 35px;
+		padding-top: calc(var(--masthead-height) + 35px);
 		margin-bottom: 30px;
 
 		@media (min-width: $tablet) {
