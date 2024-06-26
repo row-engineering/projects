@@ -1,5 +1,3 @@
-import Lightbox from '../../code/lightbox/main'
-
 (function() {
 	const PhotoEssay = {
 		init() {
@@ -18,20 +16,19 @@ import Lightbox from '../../code/lightbox/main'
 			} else {
 				window.addEventListener('lazyloadReady', () => this.adjustLazyLoading())
 			}
-
-			Lightbox.init()
 		},
 
 		headerLayout() {
-			this.switchFeaturedImage()
+			this.switchFeaturedImageSrc()
 			this.addPhotogByline()
 			this.moveSubheader()
+			this.addChevron()
 
 			const header = document.querySelector('.post-header')
 			header.classList.add('header-ready')
 		},
 
-		switchFeaturedImage() {
+		switchFeaturedImageSrc() {
 			const featuredImage = document.querySelector('.post-header__image')
 			if (featuredImage) {
 				const sources = featuredImage.querySelectorAll('source')
@@ -58,6 +55,12 @@ import Lightbox from '../../code/lightbox/main'
 			if (subheader && headerText) {
 				headerText.insertAdjacentElement('beforeend', subheader)
 			}
+		},
+
+		addChevron() {
+			const headerText = document.querySelector('.post-header__text')
+			const chevronHTML = '<div class="post-header__text__chevron"><svg><use xlink:href="#chevron"></use></svg></div>'
+			headerText.insertAdjacentHTML('beforeend', chevronHTML)
 		},
 
 		blockContainers() {
@@ -95,12 +98,21 @@ import Lightbox from '../../code/lightbox/main'
 		},
 
 		mastheadScrollListener() {
+			// position masthead so it can fade in at the footer
 			const postHeader = document.querySelector('.post-header')
-			const observer = new IntersectionObserver(entries => {
+			const observer1 = new IntersectionObserver(entries => {
 				const inView = entries[0].isIntersecting
-				inView ? document.body.classList.remove('hide-masthead') : document.body.classList.add('hide-masthead')
-			}, { root: null, rootMargin: '0px', threshold: 0.01 })
-			observer.observe(postHeader)
+				inView ? document.body.classList.remove('sticky-masthead') : document.body.classList.add('sticky-masthead')
+			}, { threshold: 0.01 })
+			observer1.observe(postHeader)
+			
+			// fade in sticky masthead at the footer (which includes .post-footer, .footer-recirc, and .footer)
+			const postFooter = document.querySelector('.post-footer')
+			const observer2 = new IntersectionObserver(entries => {
+				const footerView = entries[0].isIntersecting || entries[0].boundingClientRect.top < 0
+				footerView ? document.body.classList.add('fadein-masthead') : document.body.classList.remove('fadein-masthead')
+			}, { threshold: 0.5 })
+			observer2.observe(postFooter)
 		},
 
 		adjustLazyLoading() {
