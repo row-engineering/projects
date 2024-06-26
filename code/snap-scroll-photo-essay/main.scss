@@ -321,18 +321,6 @@
 			}
 		}
 
-		@media (orientation: portrait) {
-			&--portrait-gallery {
-				&-2 {
-					height: 200vh;
-				}
-
-				&-3 {
-					height: 300vh;
-				}
-			}
-		}
-
 		@media (min-width: $fullwell) {
 			.gallery--default .gallery__image:not(:last-child) {
 				margin-right: 30px;

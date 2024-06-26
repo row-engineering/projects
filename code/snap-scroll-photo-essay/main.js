@@ -73,20 +73,30 @@
 		blockContainers() {
 			const blocks = document.querySelectorAll('.post-content > *')
 			blocks.forEach(b => {
-				const container = document.createElement('div')
-				container.className = this.getContainerClasses(b)
-				b.insertAdjacentElement('beforebegin', container)
-				container.insertAdjacentElement('afterbegin', b)
+				if (b.classList.contains('gallery') && innerWidth < 640) {
+					this.handleGalleryImages(b)
+				} else {
+					this.containBlock(b)
+				}
 			})
 		},
 
-		getContainerClasses(block) {
-			let classes = 'essay__block'
-			const portraitImgs = block.querySelectorAll('.image--portrait')
-			if (portraitImgs.length > 1) {
-				classes += ` essay__block--portrait-gallery essay__block--portrait-gallery-${portraitImgs.length}`
+		handleGalleryImages(gallery) {
+			// if images won't fit vertically within the viewport on mobile, separate them
+			const images = gallery.querySelectorAll('.image')
+			if (gallery.querySelector('.image--portrait') || images.length > 2) {
+				images.forEach(fig => this.containBlock(fig, gallery))
+				gallery.remove()
+			} else {
+				this.containBlock(gallery)
 			}
-			return classes
+		},
+
+		containBlock(el, insertionPoint = el) {
+			const container = document.createElement('div')
+			container.className = 'essay__block'
+			insertionPoint.insertAdjacentElement('beforebegin', container)
+			container.insertAdjacentElement('afterbegin', el)
 		},
 
 		backToTopBtn() {
