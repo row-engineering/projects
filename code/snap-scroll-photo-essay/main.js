@@ -7,16 +7,14 @@
 			document.body.classList.remove('mast-ahoy')
 
 			this.headerLayout()
-			this.blockContainers()
+			this.contentLayout()
 			this.mainScrollContainer()
-			this.mastheadScrollListener()
-
-			if (window.LazyLoad) {
-				this.adjustLazyLoading()
-			} else {
-				window.addEventListener('lazyloadReady', () => this.adjustLazyLoading())
-			}
+			this.addEvents()
 		},
+
+		/*********
+		*	HEADER *
+		*********/
 
 		headerLayout() {
 			this.switchFeaturedImageSrc()
@@ -59,8 +57,17 @@
 
 		addChevron() {
 			const headerText = document.querySelector('.post-header__text')
-			const chevronHTML = '<div class="post-header__text__chevron"><svg><use xlink:href="#chevron"></use></svg></div>'
+			const chevronHTML = '<div class="post-header__text__chevron"><svg class="chevron"><use xlink:href="#chevron"></use></svg></div>'
 			headerText.insertAdjacentHTML('beforeend', chevronHTML)
+		},
+
+		/**********
+		*	CONTENT *
+		**********/
+
+		contentLayout() {
+			this.blockContainers()
+			this.backToTopBtn()
 		},
 
 		blockContainers() {
@@ -82,6 +89,19 @@
 			return classes
 		},
 
+		backToTopBtn() {
+			const blocks = document.querySelectorAll('.essay__block')
+			const lastBlock = Array.from(blocks).pop()
+			const buttonHTML = `
+				<button class="essay__back-to-top" aria-label="Return to top of article">
+					<svg class="chevron"><use xlink:href="#chevron"></use></svg>
+					<span class="meta">Back to top</span>
+				</button>
+			`
+			lastBlock.insertAdjacentHTML('beforeend', buttonHTML)
+			lastBlock.classList.add('essay__block--last')
+		},
+
 		mainScrollContainer() {
 			const scrollContainer = document.querySelector('.post-content')
 			const masthead = document.querySelector('.masthead')
@@ -97,7 +117,22 @@
 			scrollContainer.insertAdjacentElement('beforeend', siteFooter)
 		},
 
-		mastheadScrollListener() {
+		/*********
+		*	EVENTS *
+		*********/
+
+		addEvents() {
+			this.mastheadObserver()
+			this.backToTopListeners()
+
+			if (window.LazyLoad) {
+				this.adjustLazyLoading()
+			} else {
+				window.addEventListener('lazyloadReady', () => this.adjustLazyLoading())
+			}
+		},
+
+		mastheadObserver() {
 			// position masthead so it can fade in at the footer
 			const postHeader = document.querySelector('.post-header')
 			const observer1 = new IntersectionObserver(entries => {
@@ -105,7 +140,7 @@
 				inView ? document.body.classList.remove('sticky-masthead') : document.body.classList.add('sticky-masthead')
 			}, { threshold: 0.01 })
 			observer1.observe(postHeader)
-			
+
 			// fade in sticky masthead at the footer (which includes .post-footer, .footer-recirc, and .footer)
 			const postFooter = document.querySelector('.post-footer')
 			const observer2 = new IntersectionObserver(entries => {
@@ -113,6 +148,19 @@
 				footerView ? document.body.classList.add('fadein-masthead') : document.body.classList.remove('fadein-masthead')
 			}, { threshold: 0.5 })
 			observer2.observe(postFooter)
+		},
+
+		backToTopListeners() {
+			const btn = document.querySelector('.essay__back-to-top')
+			if (btn) {
+				const observer = new IntersectionObserver(entries => {
+					const inView = entries[0].isIntersecting
+					inView ? btn.classList.add('in-view') : btn.classList.remove('in-view')
+				})
+				observer.observe(btn)
+
+				btn.addEventListener('click', () => { btn.closest('.post-content').scrollTop = 0 })
+			}
 		},
 
 		adjustLazyLoading() {
