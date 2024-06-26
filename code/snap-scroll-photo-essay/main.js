@@ -134,6 +134,7 @@
 		addEvents() {
 			this.mastheadObserver()
 			this.backToTopListeners()
+			this.keyboardListeners()
 
 			if (window.LazyLoad) {
 				this.adjustLazyLoading()
@@ -171,6 +172,19 @@
 
 				btn.addEventListener('click', () => { btn.closest('.post-content').scrollTop = 0 })
 			}
+		},
+
+		keyboardListeners() {
+			const postContent = document.querySelector('.post-content')
+			window.addEventListener('keyup', e => {
+				if (document.activeElement === document.body) {
+					if (e.key === 'ArrowRight') {
+						postContent.scrollTop += innerHeight
+					} else if (e.key === 'ArrowLeft') {
+						postContent.scrollTop -= innerHeight
+					}
+				}
+			})
 		},
 
 		adjustLazyLoading() {
