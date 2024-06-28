@@ -43,7 +43,8 @@
 		addPhotogByline() {
 			const byline = document.querySelector('.post-subheader__byline')
 			if (byline) {
-				byline.innerHTML = byline.innerHTML.replace(' and ', '<br/>Photography by ')
+				byline.innerHTML = byline.innerHTML.replace('By ', 'Photography by ')
+				byline.innerHTML = byline.innerHTML.replace(' and ', '<br/>Text by ')
 			}
 		},
 

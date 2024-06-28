@@ -108,7 +108,7 @@
 			}
 
 			&__title {
-				font-size: min(2.6rem, 5.2vh);
+				font-size: min(2.8rem, 5.6vh);
 				line-height: 1.15;
 				margin: 10px 0 0;
 				max-width: none !important;
@@ -116,15 +116,15 @@
 
 			&__dek {
 				font-family: $gtsectra;
-				font-size: min(1.6rem, 3.2vh);
+				font-size: min(2rem, 4vh);
 				line-height: 1.2;
-				margin: 10px 0 min(35px, 7vh);
+				margin: 10px 0 min(20px, 4vh);
 			}
 
 			&__chevron {
 				display: flex;
 				justify-content: center;
-				margin-top: 30px;
+				margin-top: min(25px, 5vh);
 			}
 		}
 
@@ -140,11 +140,10 @@
 
 	.post-subheader {
 		margin: 0;
-		padding-top: min(25px, 5vh);
+		padding-top: min(20px, 4vh);
 		border-top: 1px solid $pumice;
 
 		&__byline {
-			font-size: 1.4rem;
 			line-height: 1.4;
 		}
 
@@ -276,13 +275,13 @@
 		.image {
 			max-height: 100%;
 			width: auto;
-			cursor: pointer;
 
 			&--landscape img {
 				max-height: calc(100vh - 200px);
 			}
 
 			&--portrait img {
+				width: auto;
 				max-height: calc(100vh - 100px);
 			}
 
