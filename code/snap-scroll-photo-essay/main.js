@@ -78,7 +78,7 @@
 
 		contentLayout() {
 			this.blockContainers()
-			this.backToTopBtn()
+			this.lastBlock()
 		},
 
 		blockContainers() {
@@ -110,9 +110,39 @@
 			container.insertAdjacentElement('afterbegin', el)
 		},
 
-		backToTopBtn() {
+		lastBlock() {
 			const blocks = document.querySelectorAll('.essay__block')
 			const lastBlock = Array.from(blocks).pop()
+
+			this.addEndmark(lastBlock)
+			this.backToTopBtn(lastBlock)
+		},
+
+		addEndmark(lastBlock) {
+			const lastParagraph = lastBlock.querySelector('p')
+			if (lastParagraph) {
+				const diacritics = ['circumflex-tilde', 'circumflex-hook', 'caron', 'breve', 'cedilla', 'tilde']
+				const random = Math.floor(Math.random() * diacritics.length)
+				const diacritic = diacritics[random]
+
+				const wordsHTML = lastParagraph.innerHTML.split(' ')
+				const lastWord = wordsHTML.pop().replaceAll('&nbsp;', ' ').trim()
+				const lastWordText = lastWord.replace(/<\/?[\w]+>/, '')
+
+				const lastWordEndmark = lastWord.replace(lastWordText, `
+					<span class="endmark">
+						${lastWordText}
+						<span class="endmark__background">
+							<svg><use xlink:href="#${diacritic}"></use></svg>
+						</span>
+					</span>
+				`)
+				wordsHTML.push(lastWordEndmark)
+				lastParagraph.innerHTML = wordsHTML.join(' ')
+			}
+		},
+
+		backToTopBtn(lastBlock) {
 			const buttonHTML = `
 				<button class="essay__back-to-top" aria-label="Return to top of article">
 					<svg class="chevron"><use xlink:href="#chevron"></use></svg>

@@ -326,6 +326,29 @@
 			}
 		}
 
+		.endmark {
+			white-space: nowrap;
+
+			&__background {
+				display: inline-flex;
+				justify-content: center;
+				align-items: center;
+				width: 24px;
+				height: 24px;
+				background-color: var(--bright);
+				margin-left: 10px;
+				position: relative;
+				top: 2px;
+
+				svg {
+					fill: var(--white, white);
+					stroke: var(--white, white);
+					width: 18px;
+					height: 18px;
+				}
+			}
+		}
+
 		@media (min-width: $fullwell) {
 			.gallery--default .gallery__image:not(:last-child) {
 				margin-right: 30px;
