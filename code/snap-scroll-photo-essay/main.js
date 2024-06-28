@@ -6,10 +6,22 @@
 			document.body.classList.add('show-progress')
 			document.body.classList.remove('mast-ahoy')
 
+			this.saveSelectors()
 			this.headerLayout()
 			this.contentLayout()
 			this.mainScrollContainer()
 			this.addEvents()
+
+			this.container.scrollTop = 0
+			this.container.classList.add('essay-ready')
+		},
+
+		saveSelectors() {
+			this.container  = document.querySelector('.post-content')
+			this.header     = document.querySelector('.post-header')
+			this.headerText = this.header.querySelector('.post-header__text')
+			this.subheader  = document.querySelector('.post-subheader')
+			this.footer     = document.querySelector('.post-footer')
 		},
 
 		/*********
@@ -22,12 +34,11 @@
 			this.moveSubheader()
 			this.addChevron()
 
-			const header = document.querySelector('.post-header')
-			header.classList.add('header-ready')
+			this.header.classList.add('header-ready')
 		},
 
 		switchFeaturedImageSrc() {
-			const featuredImage = document.querySelector('.post-header__image')
+			const featuredImage = this.header.querySelector('.post-header__image')
 			if (featuredImage) {
 				const sources = featuredImage.querySelectorAll('source')
 				const portraitSource = Array.from(sources).filter(s => s.media.indexOf('orientation: portrait') > -1)
@@ -41,7 +52,7 @@
 		},
 
 		addPhotogByline() {
-			const byline = document.querySelector('.post-subheader__byline')
+			const byline = this.subheader.querySelector('.post-subheader__byline')
 			if (byline) {
 				byline.innerHTML = byline.innerHTML.replace('By ', 'Photography by ')
 				byline.innerHTML = byline.innerHTML.replace(' and ', '<br/>Text by ')
@@ -49,17 +60,16 @@
 		},
 
 		moveSubheader() {
-			const subheader = document.querySelector('.post-subheader')
-			const headerText = document.querySelector('.post-header__text')
-			if (subheader && headerText) {
-				headerText.insertAdjacentElement('beforeend', subheader)
+			if (this.subheader && this.headerText) {
+				this.headerText.insertAdjacentElement('beforeend', this.subheader)
 			}
 		},
 
 		addChevron() {
-			const headerText = document.querySelector('.post-header__text')
-			const chevronHTML = '<div class="post-header__text__chevron"><svg class="chevron"><use xlink:href="#chevron"></use></svg></div>'
-			headerText.insertAdjacentHTML('beforeend', chevronHTML)
+			if (this.headerText) {
+				const chevronHTML = '<div class="post-header__text__chevron"><svg class="chevron"><use xlink:href="#chevron"></use></svg></div>'
+				this.headerText.insertAdjacentHTML('beforeend', chevronHTML)
+			}
 		},
 
 		/**********
@@ -114,18 +124,15 @@
 		},
 
 		mainScrollContainer() {
-			const scrollContainer = document.querySelector('.post-content')
 			const masthead = document.querySelector('.masthead')
-			const header = document.querySelector('.post-header')
-			const footer = document.querySelector('.post-footer')
 			const recirc = document.querySelector('.footer-recirc')
 			const siteFooter = document.querySelector('.footer')
 
-			scrollContainer.insertAdjacentElement('afterbegin', header)
-			scrollContainer.insertAdjacentElement('afterbegin', masthead)
-			scrollContainer.insertAdjacentElement('beforeend', footer)
-			scrollContainer.insertAdjacentElement('beforeend', recirc)
-			scrollContainer.insertAdjacentElement('beforeend', siteFooter)
+			this.container.insertAdjacentElement('afterbegin', this.header)
+			this.container.insertAdjacentElement('afterbegin', masthead)
+			this.container.insertAdjacentElement('beforeend', this.footer)
+			this.container.insertAdjacentElement('beforeend', recirc)
+			this.container.insertAdjacentElement('beforeend', siteFooter)
 		},
 
 		/*********
@@ -146,20 +153,18 @@
 
 		mastheadObserver() {
 			// position masthead so it can fade in at the footer
-			const postHeader = document.querySelector('.post-header')
 			const observer1 = new IntersectionObserver(entries => {
 				const inView = entries[0].isIntersecting
 				inView ? document.body.classList.remove('sticky-masthead') : document.body.classList.add('sticky-masthead')
 			}, { threshold: 0.01 })
-			observer1.observe(postHeader)
+			observer1.observe(this.header)
 
 			// fade in sticky masthead at the footer (which includes .post-footer, .footer-recirc, and .footer)
-			const postFooter = document.querySelector('.post-footer')
 			const observer2 = new IntersectionObserver(entries => {
 				const footerView = entries[0].isIntersecting || entries[0].boundingClientRect.top < 0
 				footerView ? document.body.classList.add('fadein-masthead') : document.body.classList.remove('fadein-masthead')
 			}, { threshold: 0.5 })
-			observer2.observe(postFooter)
+			observer2.observe(this.footer)
 		},
 
 		backToTopListeners() {
@@ -176,23 +181,20 @@
 		},
 
 		keyboardListeners() {
-			const postContent = document.querySelector('.post-content')
 			window.addEventListener('keyup', e => {
 				if (document.activeElement === document.body) {
 					if (e.key === 'ArrowRight') {
-						postContent.scrollTop += innerHeight
+						this.container.scrollTop += innerHeight
 					} else if (e.key === 'ArrowLeft') {
-						postContent.scrollTop -= innerHeight
+						this.container.scrollTop -= innerHeight
 					}
 				}
 			})
 		},
 
 		adjustLazyLoading() {
-			const postContent = document.querySelector('.post-content')
-			const els = postContent.querySelectorAll('.post-content [data-src]')
-
-			const options = { root: postContent, rootMargin: '100% 0%', threshold: .01 }
+			const els = this.container.querySelectorAll('.post-content [data-src]')
+			const options = { root: this.container, rootMargin: '100% 0%', threshold: .01 }
 			const observer = new IntersectionObserver(entries => {
 				entries.forEach(entry => {
 					if (entry.isIntersecting) {

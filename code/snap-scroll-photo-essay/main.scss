@@ -9,8 +9,6 @@
 }
 
 .chevron {
-	width: 20px;
-	height: 10px;
 	stroke: var(--bright);
 	stroke-width: 2;
 }
@@ -63,10 +61,13 @@
 	margin-top: 0;
 	scroll-snap-type: y mandatory;
 	scroll-snap-stop: always;
-	scroll-behavior: smooth;
 	overflow-y: scroll;
 	overflow-x: hidden;
 	transition: opacity 200ms;
+
+	&.essay-ready {
+		scroll-behavior: smooth;
+	}
 
 	> * {
 		min-height: calc(100 * var(--vh, 1vh));
@@ -125,6 +126,11 @@
 				display: flex;
 				justify-content: center;
 				margin-top: min(25px, 5vh);
+
+				svg {
+					width: 30px;
+					height: 15px;
+				}
 			}
 		}
 
@@ -357,6 +363,8 @@
 		cursor: pointer;
 
 		svg {
+			width: 20px;
+			height: 10px;
 			transform: rotate(180deg);
 		}
 
