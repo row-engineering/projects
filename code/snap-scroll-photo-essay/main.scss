@@ -32,6 +32,8 @@
 		opacity: 1;
 
 		&-content {
+			width: calc(100% - 40px);
+			max-width: $media-max-width;
 			border-bottom: 2px solid var(--bright);
 		}
 	}
@@ -48,6 +50,12 @@
 			opacity: 1;
 			transition: opacity 250ms ease-out;
 			pointer-events: all;
+		}
+	}
+
+	@media (orientation: landscape) {
+		.masthead {
+			background: none !important;
 		}
 	}
 }
