@@ -171,6 +171,7 @@
 
 		addEvents() {
 			this.mastheadObserver()
+			this.downChevronListener()
 			this.backToTopListeners()
 			this.keyboardListeners()
 
@@ -195,6 +196,13 @@
 				footerView ? document.body.classList.add('fadein-masthead') : document.body.classList.remove('fadein-masthead')
 			}, { threshold: 0.5 })
 			observer2.observe(this.footer)
+		},
+
+		downChevronListener() {
+			const chevron = document.querySelector('.post-header__text__chevron')
+			if (chevron) {
+				chevron.addEventListener('click', () => { chevron.closest('.post-content').scrollTop += innerHeight })
+			}
 		},
 
 		backToTopListeners() {

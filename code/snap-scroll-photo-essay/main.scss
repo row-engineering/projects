@@ -134,6 +134,7 @@
 				display: flex;
 				justify-content: center;
 				margin-top: min(25px, 5vh);
+				cursor: pointer;
 
 				svg {
 					width: 30px;
@@ -298,6 +299,7 @@
 			&--portrait img {
 				width: auto;
 				max-height: calc(100vh - 100px);
+				margin: 0 auto;
 			}
 
 			&--wide {
