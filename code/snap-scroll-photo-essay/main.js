@@ -236,7 +236,7 @@
 			const observer = new IntersectionObserver(entries => {
 				entries.forEach(entry => {
 					if (entry.isIntersecting) {
-						const el = entries[0].target
+						const el = entry.target
 						LazyLoad.loadSrc(el)
 						observer.unobserve(el)
 					}
