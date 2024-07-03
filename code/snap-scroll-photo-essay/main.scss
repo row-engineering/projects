@@ -303,14 +303,19 @@
 			max-height: 100%;
 			width: auto;
 
+			img {
+				width: auto;
+				height: auto;
+				margin: 0 auto;
+			}
+
 			&--landscape img {
+				max-width: 100%;
 				max-height: calc(100vh - 200px);
 			}
 
 			&--portrait img {
-				width: auto;
 				max-height: calc(100vh - 100px);
-				margin: 0 auto;
 			}
 
 			&--wide {
