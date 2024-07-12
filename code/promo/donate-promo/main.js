@@ -73,9 +73,16 @@ if (mainCC) {
 		const iframe = document.querySelector('.promo__container .promo iframe')
 		window.addEventListener('message', e => {
 			if (e.origin === location.origin) {
-				let data = JSON.parse(e.data);
-				if (iframe && data.placement === 'homepage') {
-					iframe.height = `${data.height}px`
+				let data
+				try {
+					data = JSON.parse(e.data);
+				} catch (e) {
+					return
+				}
+				if (data && data.height && data.placement) {
+					if (iframe && data.placement === 'homepage') {
+						iframe.height = `${data.height}px`
+					}
 				}
 			}
 		})
