@@ -32,7 +32,7 @@
  * TAKEAWAYS
  * always name your primary style/script files main.scss and main.js
  * always run `gulp` while developing
- * 
+ *
  * DOCS
  * Primer on blobs: https://github.com/isaacs/node-glob#glob-primer
  *
@@ -40,16 +40,13 @@
 ************************************/
 
 const gulp = require('gulp'),
-	browserify = require('browserify'),             // bundle packages for client-side use
-	{ glob } = require('glob'),                     // enable glob use for JS entrypoints
-	stream = require('vinyl-source-stream'),        // convert to vinyl-backed stream
-	buffer = require('vinyl-buffer'),               // convert to buffered vinyl file object
-	mergeStream = require('merge-stream'),          // merge event streams from compiling multiple JS scripts
-	fs = require('fs'),                             // access filesystem
+	eslint = require('gulp-eslint'),                // lint JS
+	babel = require('gulp-babel'),                  // transform JS for browsers
 	uglify = require('gulp-uglify'),                // minify scripts
+	fs = require('fs'),                             // access filesystem
 	stylelint = require('gulp-stylelint'),          // lint SCSS
-	scss = require('gulp-sass')(require('sass')),   // compile SCSS files to CSS
 	autoprefixer = require('gulp-autoprefixer'),    // auto-prefix CSS
+	scss = require('gulp-sass')(require('sass')),   // compile SCSS files to CSS
 	cleanCSS = require('gulp-clean-css'),           // minify styles
 	rename = require('gulp-rename');                // rename files when saving to build
 
@@ -70,6 +67,22 @@ function failOnError(error) {
 /*
 	Styles
 */
+const compileCSS = () => {
+	return gulp.src(['@(code|20**|series|pages)/**/main.scss', '!**/node_modules/**/main.scss'], { since: gulp.lastRun(compileCSS) })
+		.pipe(scss())
+		.on('error', streamError)
+		.pipe(stylelint({ reporters: [{formatter: 'string', console: true }] }))
+		.pipe(autoprefixer())
+		.pipe(rename({ basename: 'style' }))
+		.pipe(gulp.dest('.'))
+}
+const minifyCSS = () => {
+	return gulp.src(['@(code|20**|series|pages)/**/style.css', '!**/node_modules/**/style.css'], { since: gulp.lastRun(minifyCSS) })
+		.pipe(cleanCSS())
+		.on('error', streamError)
+		.pipe(rename({ suffix: '.min' }))
+		.pipe(gulp.dest('.'))
+}
 const resolveSymlinks = () => {
 	return new Promise((resolve, reject) => {
 		fs.copyFile('symlinked-styles/_variables.scss', 'symlinked-styles/production/_variables.scss', (err) => {
@@ -84,53 +97,24 @@ const resolveSymlinks = () => {
 		resolve('all global SASS rules resolved succesfully')
 	})
 }
-const compileCSS = () => {
-	return gulp.src(['@(code|20**|series|pages)/**/main.scss', '!**/node_modules/**/main.scss'], {base: './'})
-		.pipe(scss())
-		.on('error', streamError)
-		.pipe(stylelint({ reporters: [{formatter: 'string', console: true }] }))
-		.pipe(autoprefixer())
-		.pipe(rename({ basename: 'style' }))
-		.pipe(gulp.dest('.'))
-}
-const minifyCSS = () => {
-	return gulp.src(['@(code|20**|series|pages)/**/style.css', '!**/node_modules/**/style.css'], {base: './'})
-		.pipe(cleanCSS())
-		.on('error', streamError)
-		.pipe(rename({ suffix: '.min' }))
-		.pipe(gulp.dest('.'))
-}
 
 /*
 	Scripts
 */
 const compileJS = () => {
-	return glob('@(code|20**|series|pages)/**/main.js', { ignore: '**/node_modules/**/main.js' }, (err, entries) => {
-		const streams = entries.map((entry) => {
-			return browserify({ entries: [entry] })
-				.transform('eslintify')
-				.transform('babelify')
-				.bundle()
-				.on('error', streamError)
-				.pipe(stream(entry))
-				.pipe(rename({ basename: 'script' }))
-				.pipe(gulp.dest('.'))
-			})
-		return mergeStream(streams)
-	})
+	return gulp.src(['@(code|20**|series|pages)/**/main.js', '!**/node_modules/**/main.js'], { since: gulp.lastRun(compileJS) })
+		.pipe(eslint())
+		.pipe(eslint.formatEach())
+		.pipe(babel())
+		.pipe(rename({ basename: 'script' }))
+		.pipe(gulp.dest('.'))
 }
 const minifyJS = () => {
-	return glob('@(code|20**|series|pages)/**/script.js', { ignore: '**/node_modules/**/script.js' }, (err, entries) => {
-		const streams = entries.map((entry) => {
-			return gulp.src(entry)
-				.on('error', streamError)
-				.pipe(buffer())
-				.pipe(uglify())
-				.pipe(rename({ suffix: '.min' }))
-				.pipe(gulp.dest(file => { return file.base }))
-			})
-		return mergeStream(streams)
-	})
+	return gulp.src(['@(code|20**|series|pages)/**/script.js', '!**/node_modules/**/script.js'], { since: gulp.lastRun(minifyJS) })
+		.on('error', streamError)
+		.pipe(uglify())
+		.pipe(rename({ suffix: '.min' }))
+		.pipe(gulp.dest(file => { return file.base }))
 }
 
 /*
@@ -138,8 +122,8 @@ const minifyJS = () => {
 */
 const watch = () => {
 	gulp.watch(['(code|20**|series|pages)/**/main.js', 'shared/**/*.js'], compileJS)
-	gulp.watch('symlinked-styles/*.scss', resolveSymlinks)
 	gulp.watch(['(code|20**|series|pages)/**/main.scss', 'shared/**/*.scss'], compileCSS)
+	gulp.watch('symlinked-styles/*.scss', resolveSymlinks)
 }
 
 /***************************** Exported Tasks *****************************/
