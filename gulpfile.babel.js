@@ -33,23 +33,20 @@
  * always name your primary style/script files main.scss and main.js
  * always run `gulp` while developing
  *
- * DOCS
- * Primer on blobs: https://github.com/isaacs/node-glob#glob-primer
- *
  * Go forth and prosper!
 ************************************/
 
-const gulp = require('gulp'),
-	eslint = require('gulp-eslint'),                // lint JS
-	babel = require('gulp-babel'),                  // transform JS for browsers
-	uglify = require('gulp-uglify'),                // minify scripts
-	fs = require('fs'),                             // access filesystem
-	stylelint = require('gulp-stylelint'),          // lint SCSS
-	autoprefixer = require('gulp-autoprefixer'),    // auto-prefix CSS
-	scss = require('gulp-sass')(require('sass')),   // compile SCSS files to CSS
-	cleanCSS = require('gulp-clean-css'),           // minify styles
-	rename = require('gulp-rename');                // rename files when saving to build
-
+const gulp     = require('gulp'),
+	tap          = require('gulp-tap'),                    // transform file object for browserify
+	buffer       = require('vinyl-buffer'),                // convert to buffered vinyl file object
+	browserify   = require('browserify'),                  // bundle packages for client-side use
+	uglify       = require('gulp-uglify'),                 // minify scripts
+	scss         = require('gulp-sass')(require('sass')),  // compile SCSS files to CSS
+	stylelint    = require('gulp-stylelint'),              // lint SCSS
+	autoprefixer = require('gulp-autoprefixer'),           // auto-prefix CSS
+	cleanCSS     = require('gulp-clean-css'),              // minify styles
+	rename       = require('gulp-rename'),                 // rename files when saving to build
+	fs           = require('fs');                          // access filesystem
 
 /*
 	Error-Handling
@@ -85,15 +82,8 @@ const minifyCSS = () => {
 }
 const resolveSymlinks = () => {
 	return new Promise((resolve, reject) => {
-		fs.copyFile('symlinked-styles/_variables.scss', 'symlinked-styles/production/_variables.scss', (err) => {
-			if (err) reject(err)
-			console.log('SASS variables symlinks resolved succesfully')
-		})
-		fs.copyFile('symlinked-styles/_helpers.scss', 'symlinked-styles/production/_helpers.scss', (err) => {
-				if (err) reject(err)
-				console.log('SASS helpers symlinks resolved succesfully')
-			}
-		)
+		fs.copyFile('symlinked-styles/_variables.scss', 'symlinked-styles/production/_variables.scss', (err) => { if (err) reject(err) })
+		fs.copyFile('symlinked-styles/_helpers.scss', 'symlinked-styles/production/_helpers.scss', (err) => { if (err) reject(err) })
 		resolve('all global SASS rules resolved succesfully')
 	})
 }
@@ -103,9 +93,11 @@ const resolveSymlinks = () => {
 */
 const compileJS = () => {
 	return gulp.src(['@(code|20**|series|pages)/**/main.js', '!**/node_modules/**/main.js'], { since: gulp.lastRun(compileJS) })
-		.pipe(eslint())
-		.pipe(eslint.formatEach())
-		.pipe(babel())
+		.pipe(tap(file => {
+			file.contents = browserify(file.path).transform('eslintify').transform('babelify').bundle()
+		}))
+		.pipe(buffer())
+		.on('error', streamError)
 		.pipe(rename({ basename: 'script' }))
 		.pipe(gulp.dest('.'))
 }
