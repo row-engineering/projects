@@ -37,7 +37,7 @@ article.page--event {
     }
 
     .event__header__dek {
-        font-family: 'moderat', sans-serif;
+        font-family: $moderat;
         font-weight: normal;
         font-size: 2rem;
     }
@@ -63,7 +63,7 @@ article.page--event {
 }
 
 
-// speaker headshots (aka Anna's code)
+// speaker headshots
 .speaker-headshot {
 	position: absolute;
 	width: 85px;
