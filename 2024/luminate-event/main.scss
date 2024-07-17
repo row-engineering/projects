@@ -15,7 +15,7 @@ body.page--event.dark-mode {
 	--charcoal: #DDD;
 	--basalt: #DDD;
 	--ash: #{$pumice};
-	--pumice: #{$ash};
+	--pumice: rgb(68,68,68,.7);
 	--body: var(--white);
 	--mast-color: var(--black);
 	--mast-accent: var(--dmb);
