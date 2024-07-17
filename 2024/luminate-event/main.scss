@@ -1,4 +1,3 @@
-
 @import '../../symlinked-styles/production/variables';
 @import '../../symlinked-styles/production/helpers';
 
@@ -8,58 +7,57 @@
 
 body.page--event,
 body.page--event.dark-mode {
-
-	--dmb: #0DCC6C;
+	--dmb: #{$bright-20};
 	--white: #{$charcoal};
 	--black: #EEE;
 	--charcoal: #DDD;
 	--basalt: #DDD;
 	--ash: #{$pumice};
-	--pumice: rgb(68,68,68,.7);
-	--body: var(--white);
+	--pumice: rgb(68, 68, 68, .7);
+	--body: #{$basalt};
 	--mast-color: var(--black);
 	--mast-accent: var(--dmb);
 	--bright: var(--dmb);
 	--accent: var(--pumice);
 	color: var(--black);
-
 }
 
 .masthead-navigation__cta .button.campaign {
-    color: (var(--black));
+	color: (var(--black));
 }
 
 // style overrides
 article.page--event {
-    .event__header__title {
-        font-weight: bold;
-        padding-bottom: 15px;
-    }
+	.event__header__title {
+		font-weight: bold;
+		padding-bottom: 15px;
+	}
 
-    .event__header__dek {
-        font-family: $moderat;
-        font-weight: normal;
-        font-size: 2rem;
-    }
+	.event__header__dek {
+		font-family: $moderat;
+		font-weight: normal;
+		font-size: 2rem;
+	}
 
-    .event__header__rubric {
-        span {
-            color: var(--black);
-        }
-    }
+	.event__header__rubric {
+		span {
+			color: var(--black);
+		}
+	}
 
-    .event__content figure.image {
-        padding: 20px 0px 10px 0px;
-    }
-    .event__content {
-        .events-fullwidth-section {
-            .section_content {
-                .header {
-                    color: var(--dmb);
-                }
-            }
-        }
-    }
+	.event__content figure.image {
+		padding: 20px 0px 10px 0px;
+	}
+
+	.event__content {
+		.events-fullwidth-section {
+			.section_content {
+				.header {
+					color: var(--dmb);
+				}
+			}
+		}
+	}
 }
 
 
@@ -73,18 +71,18 @@ article.page--event {
 	border: 1px solid var(--dmb);
 }
 
-.has-headshots .speaker-headshot ~ * {
+.has-headshots .speaker-headshot~* {
 	margin-left: 105px;
 }
 
 @media (min-width: 768px) {
 	.has-headshots article.page--event .event__content .events-fullwidth-section.speakers .section_content .speakers-wrapper {
-		grid-template-columns: repeat(2,minmax(0,1fr));
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
 @media (min-width: 992px) {
 	.has-headshots article.page--event .event__content .events-fullwidth-section.speakers .section_content .speakers-wrapper {
-		grid-template-columns: repeat(3,minmax(0,1fr));
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 }
