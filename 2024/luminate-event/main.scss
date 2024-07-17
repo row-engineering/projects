@@ -1,0 +1,90 @@
+
+@import '../../symlinked-styles/production/variables';
+@import '../../symlinked-styles/production/helpers';
+
+/***********************
+* EVENT POST OVERRIDES *
+***********************/
+
+body.page--event,
+body.page--event.dark-mode {
+
+	--dmb: #0DCC6C;
+	--white: #{$charcoal};
+	--black: #EEE;
+	--charcoal: #DDD;
+	--basalt: #DDD;
+	--ash: #{$pumice};
+	--pumice: #{$ash};
+	--body: var(--white);
+	--mast-color: var(--black);
+	--mast-accent: var(--dmb);
+	--bright: var(--dmb);
+	--accent: var(--pumice);
+	color: var(--black);
+
+}
+
+.masthead-navigation__cta .button.campaign {
+    color: (var(--black));
+}
+
+// style overrides
+article.page--event {
+    .event__header__title {
+        font-weight: bold;
+        padding-bottom: 15px;
+    }
+
+    .event__header__dek {
+        font-family: 'moderat', sans-serif;
+        font-weight: normal;
+        font-size: 2rem;
+    }
+
+    .event__header__rubric {
+        span {
+            color: var(--black);
+        }
+    }
+
+    .event__content figure.image {
+        padding: 20px 0px 10px 0px;
+    }
+    .event__content {
+        .events-fullwidth-section {
+            .section_content {
+                .header {
+                    color: var(--dmb);
+                }
+            }
+        }
+    }
+}
+
+
+// speaker headshots (aka Anna's code)
+.speaker-headshot {
+	position: absolute;
+	width: 85px;
+	height: 85px;
+	border-radius: 50%;
+	overflow: hidden;
+	border: 1px solid var(--dmb);
+}
+
+.has-headshots .speaker-headshot ~ * {
+	margin-left: 105px;
+}
+
+@media (min-width: 768px) {
+	.has-headshots article.page--event .event__content .events-fullwidth-section.speakers .section_content .speakers-wrapper {
+		grid-template-columns: repeat(2,minmax(0,1fr));
+	}
+}
+
+@media (min-width: 992px) {
+	.has-headshots article.page--event .event__content .events-fullwidth-section.speakers .section_content .speakers-wrapper {
+		grid-template-columns: repeat(3,minmax(0,1fr));
+	}
+}
