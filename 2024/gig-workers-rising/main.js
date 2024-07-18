@@ -1,0 +1,203 @@
+import ajax from '../../shared/utils/ajax'
+
+(function() {
+
+	const GigWorkersRising = {
+		series: {},
+		articles: [],
+		currentIdx: -1,	// to track the video the reader is currently on
+
+
+		content: document.querySelector('article.post'),
+		header: document.querySelector('.post-header'),
+		subheader: document.querySelector('.post-subheader'),
+		text: document.querySelector('.post-content'),
+		footer: document.querySelector('.footer-recirc'),
+		availableNavItems: document.getElementsByClassName('.uprising__nav-item:not(.uprising__nav-item--preview'),
+
+		fetchFeeds() {
+			const previewFeedPath = '/wp-content/projects/2024/gig-workers-rising/articles.json'
+			const publishedFeedPath = '/feed/series/gig-workers-rising/json'
+
+			ajax(
+				// first fetch the hard-coded feed of all series stories
+				previewFeedPath,
+				// success callback
+				(r) => {
+					const previewFeed = this.getResponse(r)
+					if (previewFeed && previewFeed.items) {
+						// if the preview feed exists, fetch the published feed
+						ajax(
+							publishedFeedPath,
+							(r) => {
+								// initialize the series either with the combined feeds or, if nothing is published yet, the preview feed only
+								const publishedFeed = this.getResponse(r)
+								if (publishedFeed && publishedFeed.items) {
+									this.init(previewFeed, publishedFeed)
+								} else {
+									this.init(previewFeed, false)
+								}
+							},
+							() => { this.init(previewFeed, false) }
+						)
+					}
+				},
+				// failure callback
+				() => { console.warn('Unable to load other articles in series') }
+			)
+		},
+
+		getResponse(responseText) {
+			let response
+			try {
+				response = JSON.parse(responseText)
+			} catch(e) {
+				console.warn('Unable to parse series feed')
+			}
+
+			return response
+		},
+
+		init(previewFeed, publishedFeed) {
+			this.initSeries(previewFeed, publishedFeed)
+			this.customMarkup()
+			this.addEventListeners()
+
+			document.body.classList.add('uprising')
+		},
+
+		articleMatches(path) {
+			return path && path.indexOf(location.pathname) > -1
+		},
+
+		/****************
+		 * SERIES SETUP *
+		 ****************/
+
+		initSeries(previewFeed, publishedFeed) {
+			this.saveData(previewFeed, publishedFeed)
+			this.setInitialIdx()
+		},
+
+		saveData(previewFeed, publishedFeed) {
+			let allItems = previewFeed.items
+			const publishedItems = publishedFeed.items
+
+			// override placeholder item data w/ published item data, where available
+			allItems = allItems.map((item, idx) => {
+				return publishedItems[idx] ? publishedItems[idx] : item
+			})
+
+			// override placeholder feed data w/ published feed data
+			previewFeed = Object.assign(previewFeed, publishedFeed)
+
+			// we also overrode the items key, but we don't need it anymore--just the other series data
+			delete previewFeed.items
+
+			// save the data
+			this.articles = allItems
+			this.series = previewFeed
+		},
+
+		setInitialIdx() {
+			for (let i = 0, l = this.articles.length; i < l; i++) {
+				const article = this.articles[i]
+				if (this.articleMatches(article.link)) {
+					this.currentIdx = i
+					break
+				}
+			}
+
+			if (this.currentIdx < 0) {
+				throw 'Could not find current article within collection'
+			}
+		},
+
+		/*****************
+		 * CUSTOM MARKUP *
+		 *****************/
+
+		customMarkup() {
+			// NADA
+		},
+
+		/*******************
+		 * EVENT LISTENERS *
+		 *******************/
+
+		addEventListeners() {
+			window.addEventListener('throttledscroll', () => this.navState())
+			
+			window.addEventListener('popstate', (e) => this.manageHistory(e))
+
+			this.availableNavItems.forEach(i => i.addEventListener('click'), (i) => this.loadArticle(i))
+		},
+
+		navState() {
+			!r.inView(this.footer) ? document.body.classList.add('show-nav') : document.body.classList.remove('show-nav')
+		},
+
+		/**************
+		 * NAVIGATION *
+		 **************/
+
+		loadArticle(navItem) {
+			const index = navItem.dataset.idx
+			if (this.articles[index].link) {
+				this.currentIdx = index
+				ajax(link, this.updateCurrentArticle.bind(this))
+			}
+		},
+
+		updateCurrentArticle(response) {
+			this.insertContent(response)
+			this.manageHistory()
+			// this.updateNav()
+		},
+
+		insertContent(response) {
+			const article = document.createElement('div')
+			article.innerHTML = response
+
+			const content = article.querySelector('article.post')
+			const header = article.querySelector('article.post-header')
+			const subheader = article.querySelector('article.post-subheader')
+			const text = article.querySelector('article.post-content')
+			const rowObj = article.querySelector('script#row_')
+
+			this.header.innerHTML = header.innerHTML
+			this.subheader.innerHTML = subheader.innerHTML
+			this.text.innerHTML = text.innerHTML
+
+			new Article(this.content, rowObj)
+			LazyLoad.observe(this.content)
+			Sharing.customize(this.content)
+		},
+
+		manageHistory(event) {
+			const currentArticle = this.articles[this.currentIdx]
+			const pageTitle = currentArticle.title
+
+			if (!this.navigating) {
+				history.pushState({ article: pageTitle }, '', article.link)
+				document.title = window.dataLayer.title = pageTitle
+			}
+
+			window.dataLayer.location = location.href
+			window.dataLayer.page = location.pathname
+
+			const pageloadEvent = new CustomEvent('new_pageload')
+			window.dispatchEvent(pageloadEvent)
+		},
+
+		updateNav() {
+			this.availableNavItems.forEach(item => {
+				const link = item.querySelector('a')
+				this.articleMatches(link.href) ? item.classList.add('selected') : item.classList.remove('selected')
+			})
+		},
+	}
+
+	GigWorkersRising.fetchFeeds()
+
+}())
