@@ -2,7 +2,7 @@
 	const AwardsCelebration = {
 		init() {
 			this.addText()
-			this.initConfetti()
+			// this.initConfetti()
 		},
 
 		addText() {
