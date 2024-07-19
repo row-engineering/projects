@@ -173,7 +173,7 @@ body:not(.uprising-video) .post-subheader {
 		}
 	}
 
-	.video-player {
+	.uprising__nav {
 		&__container {
 			position: fixed;
 			bottom: 0;
@@ -206,45 +206,69 @@ body:not(.uprising-video) .post-subheader {
 				@include overflow-line-ellipsis(2);
 			}
 
-			.title {
-				flex-direction: column;
-				width: 200px;
+			.uprising__nav-item {
+				display: flex;
+				flex-direction: row;
+				justify-content: center;
+	
+				.uprising__nav__link {
+					width: 130px;
+					border-right: 1px solid $pumice;
+					padding-right: 30px;
+					border-bottom: 0;
 
-				h3 {
-					font-size: 1.8rem;
+					&::after {
+						content:'\A';
+						position:absolute;
+						width:100%; 
+						height:100%;
+						top:0; 
+						left:0;
+						background:rgba(0,0,0,0.6);
+						opacity:0;
+						transition: all 0.5s;
+						-webkit-transition: all 0.5s;					
+					}
+
+					&:hover {
+						&::after {
+							opacity:1;
+						}
+					}
+
+	
+					.image {
+						margin-bottom: 10px;
+
+					}
+				}
+	
+				&-idx {
+					font-size: 1.6rem;
 					color: var(--bright);
+					margin-right: 10px;
 				}
 
-				p {
-					font-family: $moderat;
-					font-size: 1.4rem;
-					line-height: 1.2;
-					color: $pumice;
+				&.title {
+					flex-direction: column;
+					width: 200px;
+	
+					h3 {
+						font-size: 1.8rem;
+						color: var(--bright);
+					}
+	
+					p {
+						font-family: $moderat;
+						font-size: 1.4rem;
+						line-height: 1.2;
+						color: $pumice;
+					}
 				}
+	
 			}
-
+	
 		}
-
-		&__block {
-			display: flex;
-			flex-direction: row;
-			justify-content: center;
-
-			&--main {
-				width: 130px;
-
-				.image {
-					margin-bottom: 10px;
-				}
-			}
-
-			.video-idx {
-				font-size: 1.6rem;
-				color: var(--bright);
-				margin-right: 10px;
-			}
-		}
-
 	}
 
 	.post-footer {

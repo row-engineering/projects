@@ -210,17 +210,22 @@ import ajax from '../../shared/utils/ajax'
 		insertPlaylist() {
 			let container = document.querySelector('.post-container')
 			if (container) {	
-				let playlistHTML = '<div class="video-player__container"><div class="video-player__wrapper"><div class="video-player__block title"><h3>Gig Workers Rising</h3><p>Short description of the series go here over two or three lines.</p></div>'
+				let playlistHTML = '<div class="uprising__nav__container"><div class="uprising__nav__wrapper"><div class="uprising__nav-item title"><h3>' + this.series.title + '</h3><p>' + this.series.description + '</p></div>'
 				this.articles.forEach((video, index) => {
-					let thumbnailImg = (video.image.thumbnail.url) ? video.image.thumbnail.url : video.thumbnailSrc
-					let videoID = video.id ? video.id : video.videoId
+					let isComingSoon = true
+					if ('image' in video) {
+						isComingSoon = false
+					}
+					let thumbnailImg = isComingSoon ? video.thumbnailSrc : video.image.thumbnail.url
+					let videoID = isComingSoon ? video.videoId : video.id
+					let comingSoonText = isComingSoon ? 'COMING IN' + video.releaseMonth : ''
 					playlistHTML += `
-					<div class="video-player__block">
-						<p class="meta video-idx" data-video-id=${videoID}>0${index + 1}</p>
-						<div class="video-player__block--main">
-						<div class="image unloaded"><img alt="Thumbnail for ${video.title}" src="${thumbnailImg}" data-src="${thumbnailImg}"></div>
+					<div class="uprising__nav-item" data-idx=${index}>
+						<p class="meta uprising__nav-item-idx" data-video-id=${videoID}>0${index + 1}</p>
+						<a href="" class="uprising__nav__link">
+						<div class="image unloaded" data-content-playing="NOW SHOWING" data-content-coming-soon="${comingSoonText}"><img alt="Thumbnail for ${video.title}" src="${thumbnailImg}" data-src="${thumbnailImg}"></div>
 						<h3>${video.title}</h3>
-						</div>
+						</a>
 					</div>`
 				})
 				playlistHTML += '</div></div>'
