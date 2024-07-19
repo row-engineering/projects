@@ -59,12 +59,12 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		init(previewFeed, publishedFeed) {
-			document.body.classList.add('uprising-video')
 			this.initSeries(previewFeed, publishedFeed)
 			loadScript('/vimeo/player.min.js', () => this.customMarkup())
 			this.addEventListeners()
 
-			document.body.classList.add('uprising')
+			document.body.classList.add('dark-mode')
+			document.body.classList.add('uprising-video')
 		},
 
 		articleMatches(path) {
@@ -150,22 +150,25 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		adjustVimeo() {
-			let fallbackVideo = document.querySelector('#featured-video-player iframe')
-			let portraitVideo = document.querySelector('figure.post-header__image').getAttribute('data-video-portrait')
-			let src = fallbackVideo.getAttribute('src')
-			let landscapeVideo = document.querySelector('figure.post-header__image').getAttribute('data-video-landscape')
-
-			if (window.matchMedia('(orientation: portrait)').matches) {
-				if (fallbackVideo && portraitVideo && portraitVideo !== src) {
-					fallbackVideo.setAttribute('data-src', portraitVideo)
-					fallbackVideo.setAttribute('src', portraitVideo)
+			const fallbackVideo = document.querySelector('#featured-video-player iframe')
+			const portraitVideo = document.querySelector('figure.post-header__image').getAttribute('data-video-portrait')
+			const landscapeVideo = document.querySelector('figure.post-header__image').getAttribute('data-video-landscape')
+			
+			if (fallbackVideo) {
+				const src = fallbackVideo.getAttribute('src')
+	
+				if (window.matchMedia('(orientation: portrait)').matches) {
+					if (fallbackVideo && portraitVideo && portraitVideo !== src) {
+						fallbackVideo.setAttribute('data-src', portraitVideo)
+						fallbackVideo.setAttribute('src', portraitVideo)
+					}
 				}
-			}
-
-			if (window.matchMedia('(orientation: landscape)').matches) {
-				if (fallbackVideo && landscapeVideo && landscapeVideo !== src) {
-					fallbackVideo.setAttribute('data-src', landscapeVideo)
-					fallbackVideo.setAttribute('src', landscapeVideo)
+	
+				if (window.matchMedia('(orientation: landscape)').matches) {
+					if (fallbackVideo && landscapeVideo && landscapeVideo !== src) {
+						fallbackVideo.setAttribute('data-src', landscapeVideo)
+						fallbackVideo.setAttribute('src', landscapeVideo)
+					}
 				}
 			}
 		},
@@ -178,6 +181,8 @@ import loadScript from '../../shared/utils/load-script'
 			this.insertPlayButton()
 			this.insertPlaylist()
 			this.replaceSeriesCallout()
+
+			LazyLoad.observe()
 		},
 
 		insertPlayButton() {
@@ -210,25 +215,39 @@ import loadScript from '../../shared/utils/load-script'
 
 		insertPlaylist() {
 			let container = document.querySelector('.post-container')
-			if (container) {	
-				let playlistHTML = '<div class="uprising__nav__container"><div class="uprising__nav__wrapper"><div class="uprising__nav-item title"><h3>' + this.series.title + '</h3><p>' + this.series.description + '</p></div>'
+			if (container) {
+				let playlistHTML = `
+					<div class="uprising__nav__container">
+						<div class="uprising__nav__wrapper">
+							<div class="uprising__nav-item title">
+								<h3>${this.series.title}</h3>
+								<p>${this.series.description}</p>
+							</div>
+				`
+
 				this.articles.forEach((video, index) => {
 					let isComingSoon = true
 					if ('image' in video) {
 						isComingSoon = false
 					}
-					let thumbnailImg = isComingSoon ? video.thumbnailSrc : video.image.featured.url
-					let videoID = isComingSoon ? video.videoId : video.id
-					let comingSoonText = isComingSoon ? 'Coming in ' + video.releaseMonth : ''
+
+					const thumbnailImg = isComingSoon ? video.thumbnailSrc : video.image.featured.url
+					const videoID = isComingSoon ? video.videoId : video.id
+					const comingSoonText = isComingSoon ? 'Coming in ' + video.releaseMonth : ''
+
 					playlistHTML += `
 					<div class="uprising__nav-item" data-idx=${index}>
 						<p class="meta uprising__nav-item-idx" data-video-id=${videoID}>0${index + 1}</p>
 						<a href="" class="uprising__nav__link">
-						<div class="image unloaded" data-content-playing="NOW SHOWING" data-content-coming-soon="${comingSoonText}"><div class="video-cover"></div><img alt="Thumbnail for ${video.title}" src="${thumbnailImg}" data-src="${thumbnailImg}"></div>
-						<h3>${video.title}</h3>
+							<div class="image unloaded" data-content-playing="NOW SHOWING" data-content-coming-soon="${comingSoonText}">
+								<div class="video-cover"></div>
+								<img alt="Thumbnail for ${video.title}" data-src="${thumbnailImg}">
+							</div>
+							<h3>${video.title}</h3>
 						</a>
 					</div>`
 				})
+
 				playlistHTML += '</div></div>'
 				container.insertAdjacentHTML('afterbegin', playlistHTML)
 			}
@@ -252,7 +271,7 @@ import loadScript from '../../shared/utils/load-script'
 
 			window.addEventListener('popstate', (e) => this.manageHistory(e))
 
-			this.availableNavItems.forEach(i => i.addEventListener('click'), (i) => this.loadArticle(i))
+			Array.from(this.availableNavItems).forEach(i => i.addEventListener('click'), (i) => this.loadArticle(i))
 		},
 
 		navState() {
