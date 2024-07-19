@@ -33,13 +33,13 @@ body:not(.uprising-video) .post-subheader {
 				.closeBtn {
 					display: block;
 					position: absolute;
-					top: calc((calc(var(--vh, 1vh) * 100) - 56.25vw)/2 - 50px);
+					top: calc((calc(var(--vh, 1vh) * 100) - 56.25vw) / 2 - 50px);
 					right: 15px;
 					cursor: pointer;
 					transition: opacity 150ms ease-out;
 
 					&:hover {
-						opacity: .5;
+						opacity: 0.5;
 					}
 
 					svg {
@@ -65,7 +65,6 @@ body:not(.uprising-video) .post-subheader {
 		height: fit-content;
 		overflow: hidden;
 
-
 		&__text {
 			position: absolute;
 			display: grid;
@@ -79,7 +78,7 @@ body:not(.uprising-video) .post-subheader {
 			align-content: center;
 			z-index: 10;
 
-			::before {
+			&::before {
 				content: none;
 			}
 
@@ -94,7 +93,6 @@ body:not(.uprising-video) .post-subheader {
 						opacity: 1;
 						color: var(--bright);
 						border: $default-border;
-
 					}
 				}
 
@@ -132,7 +130,7 @@ body:not(.uprising-video) .post-subheader {
 				}
 
 				&:hover {
-					opacity: .5;
+					opacity: 0.5;
 				}
 			}
 		}
@@ -210,7 +208,7 @@ body:not(.uprising-video) .post-subheader {
 				display: flex;
 				flex-direction: row;
 				justify-content: center;
-	
+
 				.uprising__nav__link {
 					width: 130px;
 					border-right: 1px solid $pumice;
@@ -218,31 +216,28 @@ body:not(.uprising-video) .post-subheader {
 					border-bottom: 0;
 
 					&::after {
-						content:'\A';
-						position:absolute;
-						width:100%; 
-						height:100%;
-						top:0; 
-						left:0;
-						background:rgba(0,0,0,0.6);
-						opacity:0;
+						content: '\A';
+						position: absolute;
+						width: 100%;
+						height: 100%;
+						top: 0;
+						left: 0;
+						background: rgba(0, 0, 0, 0.6);
+						opacity: 0;
 						transition: all 0.5s;
-						-webkit-transition: all 0.5s;					
 					}
 
 					&:hover {
 						&::after {
-							opacity:1;
+							opacity: 1;
 						}
 					}
 
-	
 					.image {
 						margin-bottom: 10px;
-
 					}
 				}
-	
+
 				&-idx {
 					font-size: 1.6rem;
 					color: var(--bright);
@@ -252,12 +247,12 @@ body:not(.uprising-video) .post-subheader {
 				&.title {
 					flex-direction: column;
 					width: 200px;
-	
+
 					h3 {
 						font-size: 1.8rem;
 						color: var(--bright);
 					}
-	
+
 					p {
 						font-family: $moderat;
 						font-size: 1.4rem;
@@ -265,14 +260,11 @@ body:not(.uprising-video) .post-subheader {
 						color: $pumice;
 					}
 				}
-	
 			}
-	
 		}
 	}
 
 	.post-footer {
-
 		&__donate,
 		&__authors {
 			display: none;
