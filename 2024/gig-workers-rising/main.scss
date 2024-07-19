@@ -225,6 +225,7 @@ body:not(.uprising-video) .post-subheader {
 						background: rgba(0, 0, 0, 0.6);
 						opacity: 0;
 						transition: all 0.5s;
+						pointer-events: none;
 					}
 
 					&:hover {
@@ -254,6 +255,7 @@ body:not(.uprising-video) .post-subheader {
 					}
 
 					p {
+						@include overflow-line-ellipsis(3);
 						font-family: $moderat;
 						font-size: 1.4rem;
 						line-height: 1.2;

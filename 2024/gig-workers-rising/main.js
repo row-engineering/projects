@@ -13,7 +13,7 @@ import loadScript from '../../shared/utils/load-script'
 		subheader: document.querySelector('.post-subheader'),
 		text: document.querySelector('.post-content'),
 		footer: document.querySelector('.footer-recirc'),
-		availableNavItems: document.getElementsByClassName('.uprising__nav-item:not(.uprising__nav-item--preview'),
+		availableNavItems: document.getElementsByClassName('uprising__nav__link--available'),
 
 		fetchFeeds() {
 			const previewFeedPath = '/wp-content/projects/2024/gig-workers-rising/articles.json'
@@ -60,8 +60,10 @@ import loadScript from '../../shared/utils/load-script'
 
 		init(previewFeed, publishedFeed) {
 			this.initSeries(previewFeed, publishedFeed)
-			loadScript('/vimeo/player.min.js', () => this.customMarkup())
-			this.addEventListeners()
+			loadScript('/vimeo/player.min.js', () => {
+				this.customMarkup()
+				this.addEventListeners()
+			})
 
 			document.body.classList.add('dark-mode')
 			document.body.classList.add('uprising-video')
@@ -82,7 +84,7 @@ import loadScript from '../../shared/utils/load-script'
 
 		saveData(previewFeed, publishedFeed) {
 			let allItems = previewFeed.items
-			const publishedItems = publishedFeed.items
+			const publishedItems = publishedFeed.items.reverse()	// reversed chronological order
 
 			// override placeholder item data w/ published item data, where available
 			allItems = allItems.map((item, idx) => {
@@ -153,17 +155,17 @@ import loadScript from '../../shared/utils/load-script'
 			const fallbackVideo = document.querySelector('#featured-video-player iframe')
 			const portraitVideo = document.querySelector('figure.post-header__image').getAttribute('data-video-portrait')
 			const landscapeVideo = document.querySelector('figure.post-header__image').getAttribute('data-video-landscape')
-			
+
 			if (fallbackVideo) {
 				const src = fallbackVideo.getAttribute('src')
-	
+
 				if (window.matchMedia('(orientation: portrait)').matches) {
 					if (fallbackVideo && portraitVideo && portraitVideo !== src) {
 						fallbackVideo.setAttribute('data-src', portraitVideo)
 						fallbackVideo.setAttribute('src', portraitVideo)
 					}
 				}
-	
+
 				if (window.matchMedia('(orientation: landscape)').matches) {
 					if (fallbackVideo && landscapeVideo && landscapeVideo !== src) {
 						fallbackVideo.setAttribute('data-src', landscapeVideo)
@@ -178,73 +180,80 @@ import loadScript from '../../shared/utils/load-script'
 
 		customMarkup() {
 			this.initVimeo()
-			this.insertPlayButton()
+			this.insertButtonControls()
 			this.insertPlaylist()
 			this.replaceSeriesCallout()
 
 			LazyLoad.observe()
 		},
 
-		insertPlayButton() {
-			// add play button
-			let headerText = document.querySelector('.post-header__text')
-			headerText.insertAdjacentHTML('beforeend', '<div class="play_button"><svg xmlns="http://www.w3.org/2000/svg" width="63" height="79" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg><span>Play video</span></div>')
-			let playBtn = headerText.querySelector('.play_button')
-			//add x button
-			let closeBtn = document.createElement('div')
-			closeBtn.classList.add('closeBtn')
-			closeBtn.innerHTML = '<svg aria-label="Close"><use xlink:href="#X"></use></svg>'
-			let embed = document.querySelector('.embed--vimeo')
-			embed.insertAdjacentElement('afterbegin', closeBtn)
+		insertButtonControls() {
+			// play button
+			const headerText = document.querySelector('.post-header__text')
+			const playBtnHTML = `
+				<div class="play_button">
+					<svg xmlns="http://www.w3.org/2000/svg" width="63" height="79" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg>
+					<span>Play video</span>
+				</div>
+			`
+			headerText.insertAdjacentHTML('beforeend', playBtnHTML)
 
-			playBtn.addEventListener('click', function () {
-				this.player.play().then(function () {
-					document.body.classList.add('playing')
-					document.body.style.overflow = 'hidden'
-					gtag('event', 'video_play_vimeo')
-				})
-			})
-
-			closeBtn.addEventListener('click', function () {
-				this.player.pause().then(function () {
-					document.body.classList.remove('playing')
-					document.body.style.removeProperty('overflow')
-				})
-			})
+			// close button
+			const embed = document.querySelector('.embed--vimeo')
+			const closeBtnHTML = `
+				<div class="closeBtn">
+					<svg aria-label="Close"><use xlink:href="#X"></use></svg>
+				</div>
+			`
+			embed.insertAdjacentHTML('afterbegin', closeBtnHTML)
 		},
 
 		insertPlaylist() {
 			let container = document.querySelector('.post-container')
 			if (container) {
+				let briefDescription = this.series.description
+				const seriesCallout = document.querySelector('.series-callout h3')
+				if (seriesCallout) {
+					const seriesTitle = seriesCallout.querySelector('span')
+					if (seriesTitle) {
+						seriesTitle.remove()
+					}
+					briefDescription = seriesCallout.innerText.trim()
+				}
+
 				let playlistHTML = `
 					<div class="uprising__nav__container">
 						<div class="uprising__nav__wrapper">
 							<div class="uprising__nav-item title">
 								<h3>${this.series.title}</h3>
-								<p>${this.series.description}</p>
+								<p>${briefDescription}</p>
 							</div>
 				`
 
 				this.articles.forEach((video, index) => {
-					let isComingSoon = true
+					let isPublished = false
 					if ('image' in video) {
-						isComingSoon = false
+						isPublished = true
 					}
 
-					const thumbnailImg = isComingSoon ? video.thumbnailSrc : video.image.featured.url
-					const videoID = isComingSoon ? video.videoId : video.id
-					const comingSoonText = isComingSoon ? 'Coming in ' + video.releaseMonth : ''
+					const videoID = isPublished ? video.videoID : ''
+					const thumbnailImg = isPublished ? video.image.featured.url : video.thumbnailSrc
+					const comingSoonText = isPublished ? '' : `Coming in ${video.releaseMonth}`
+
+					const linkTag = isPublished ? 'button' : 'div'
+					const linkLabel = isPublished ? `aria-label="Play video for '${video.title}'"` : ''
+					const linkClass = 'uprising__nav__link' + (isPublished ? ' uprising__nav__link--available' : '')
 
 					playlistHTML += `
-					<div class="uprising__nav-item" data-idx=${index}>
-						<p class="meta uprising__nav-item-idx" data-video-id=${videoID}>0${index + 1}</p>
-						<a href="" class="uprising__nav__link">
+					<div class="uprising__nav-item" data-idx=${index} data-video-id=${videoID}>
+						<p class="meta uprising__nav-item-idx">0${index + 1}</p>
+						<${linkTag} class="${linkClass}" ${linkLabel}>
 							<div class="image unloaded" data-content-playing="NOW SHOWING" data-content-coming-soon="${comingSoonText}">
 								<div class="video-cover"></div>
 								<img alt="Thumbnail for ${video.title}" data-src="${thumbnailImg}">
 							</div>
 							<h3>${video.title}</h3>
-						</a>
+						</${linkTag}>
 					</div>`
 				})
 
@@ -271,20 +280,43 @@ import loadScript from '../../shared/utils/load-script'
 
 			window.addEventListener('popstate', (e) => this.manageHistory(e))
 
-			Array.from(this.availableNavItems).forEach(i => i.addEventListener('click'), (i) => this.loadArticle(i))
+			Array.from(this.availableNavItems).forEach(i => i.addEventListener('click', (i) => this.loadArticle(i.currentTarget)))
+
+			const playBtn = document.querySelector('.play_button')
+			playBtn.addEventListener('click', () => this.playVideo())
+
+			const closeBtn = document.querySelector('.closeBtn')
+			closeBtn.addEventListener('click', () => this.closeVideo())
 		},
 
 		navState() {
 			!r.inView(this.footer) ? document.body.classList.add('show-nav') : document.body.classList.remove('show-nav')
 		},
 
+		playVideo() {
+			this.player.play().then(function () {
+				document.body.classList.add('playing')
+				document.body.style.overflow = 'hidden'
+				gtag('event', 'video_play_vimeo')
+			})
+		},
+
+		closeVideo() {
+			this.player.pause().then(function () {
+				document.body.classList.remove('playing')
+				document.body.style.removeProperty('overflow')
+			})
+		},
+
 		/**************
 		 * NAVIGATION *
 		 **************/
 
-		loadArticle(navItem) {
-			const index = navItem.dataset.idx
-			if (this.articles[index].link) {
+		loadArticle(navLink) {
+			const navItem = navLink.closest('.uprising__nav-item') 
+			const index = parseInt(navItem.dataset.idx)
+			const link = this.articles[index].link
+			if (link) {
 				this.currentIdx = index
 				ajax(link, this.updateCurrentArticle.bind(this))
 			}
@@ -300,10 +332,9 @@ import loadScript from '../../shared/utils/load-script'
 			const article = document.createElement('div')
 			article.innerHTML = response
 
-			const content = article.querySelector('article.post')
-			const header = article.querySelector('article.post-header')
-			const subheader = article.querySelector('article.post-subheader')
-			const text = article.querySelector('article.post-content')
+			const header = article.querySelector('.post-header')
+			const subheader = article.querySelector('.post-subheader')
+			const text = article.querySelector('.post-content')
 			const rowObj = article.querySelector('script#row_')
 
 			this.header.innerHTML = header.innerHTML
@@ -320,7 +351,7 @@ import loadScript from '../../shared/utils/load-script'
 			const pageTitle = currentArticle.title
 
 			if (!this.navigating) {
-				history.pushState({ article: pageTitle }, '', article.link)
+				history.pushState({ article: pageTitle }, '', currentArticle.link)
 				document.title = window.dataLayer.title = pageTitle
 			}
 
