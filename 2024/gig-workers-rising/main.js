@@ -1,4 +1,5 @@
 import ajax from '../../shared/utils/ajax'
+import loadScript from '../../shared/utils/load-script'
 
 (function () {
 
@@ -60,7 +61,7 @@ import ajax from '../../shared/utils/ajax'
 		init(previewFeed, publishedFeed) {
 			document.body.classList.add('uprising-video')
 			this.initSeries(previewFeed, publishedFeed)
-			this.loadScript(this.customMarkup)
+			loadScript('/vimeo/player.min.js', () => this.customMarkup())
 			this.addEventListeners()
 
 			document.body.classList.add('uprising')
@@ -216,14 +217,14 @@ import ajax from '../../shared/utils/ajax'
 					if ('image' in video) {
 						isComingSoon = false
 					}
-					let thumbnailImg = isComingSoon ? video.thumbnailSrc : video.image.thumbnail.url
+					let thumbnailImg = isComingSoon ? video.thumbnailSrc : video.image.featured.url
 					let videoID = isComingSoon ? video.videoId : video.id
-					let comingSoonText = isComingSoon ? 'COMING IN' + video.releaseMonth : ''
+					let comingSoonText = isComingSoon ? 'Coming in ' + video.releaseMonth : ''
 					playlistHTML += `
 					<div class="uprising__nav-item" data-idx=${index}>
 						<p class="meta uprising__nav-item-idx" data-video-id=${videoID}>0${index + 1}</p>
 						<a href="" class="uprising__nav__link">
-						<div class="image unloaded" data-content-playing="NOW SHOWING" data-content-coming-soon="${comingSoonText}"><img alt="Thumbnail for ${video.title}" src="${thumbnailImg}" data-src="${thumbnailImg}"></div>
+						<div class="image unloaded" data-content-playing="NOW SHOWING" data-content-coming-soon="${comingSoonText}"><div class="video-cover"></div><img alt="Thumbnail for ${video.title}" src="${thumbnailImg}" data-src="${thumbnailImg}"></div>
 						<h3>${video.title}</h3>
 						</a>
 					</div>`
@@ -234,14 +235,9 @@ import ajax from '../../shared/utils/ajax'
 		},
 
 		replaceSeriesCallout() {
-			let seriesFooterText = document.querySelector('.series-footer p')
-			let seriesCalloutText = document.querySelector('.post-container > .series-callout h3 span')
 			let seriesCallout = document.querySelector('.post-container > .series-callout h3')
-			if (seriesCallout && seriesFooterText) {
-				seriesCallout.innerHTML = ''
-				seriesCallout.appendChild(seriesCalloutText)
-				seriesCallout.insertAdjacentHTML('beforeend', seriesFooterText.innerHTML)
-				seriesFooterText.innerHTML = ''
+			if (seriesCallout) {
+				seriesCallout.innerHTML = '<span>About the ' + this.series.title + ' series</span>' + this.series.description + '<span class="collab">This series is a collaboration with the newsroom at Context.</span>'
 			}
 		},
 
