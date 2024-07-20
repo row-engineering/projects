@@ -61,7 +61,7 @@ import loadScript from '../../shared/utils/load-script'
 		init(previewFeed, publishedFeed) {
 			document.body.classList.add('uprising-video')
 			this.initSeries(previewFeed, publishedFeed)
-			loadScript('/vimeo/player.min.js', () => this.customMarkup())
+			loadScript('vimeo/player.min.js', () => this.customMarkup())
 			this.addEventListeners()
 
 			document.body.classList.add('uprising')
@@ -118,16 +118,6 @@ import loadScript from '../../shared/utils/load-script'
 		 * VIMEO ADJUSTMENTS  *
 		 **********************/
 
-		loadScript(callback) {
-			const el = document.createElement('script')
-			const self = this
-			el.src = 'https://player.vimeo.com/api/player.js'
-			el.onload = function () {
-				callback.bind(self).call()
-			}
-			document.body.insertAdjacentElement('beforeend', el)
-		},
-
 		initVimeo() {
 			let iframe = document.querySelector('.post-content .embed--vimeo iframe');
 			let lazyLoadLink = iframe.getAttribute('data-src');
@@ -135,7 +125,6 @@ import loadScript from '../../shared/utils/load-script'
 				iframe.src = lazyLoadLink
 			}
 			this.player = new Vimeo.Player(iframe);
-
 			if (this.player) {
 				let sources = document.querySelectorAll('.post-header__image source')
 				sources.forEach((source, idx) => {
@@ -175,12 +164,12 @@ import loadScript from '../../shared/utils/load-script'
 
 		customMarkup() {
 			this.initVimeo()
-			this.insertPlayButton()
+			this.insertPlayButton(this.player)
 			this.insertPlaylist()
 			this.replaceSeriesCallout()
 		},
 
-		insertPlayButton() {
+		insertPlayButton(player) {
 			// add play button
 			let headerText = document.querySelector('.post-header__text')
 			headerText.insertAdjacentHTML('beforeend', '<div class="play_button"><svg xmlns="http://www.w3.org/2000/svg" width="63" height="79" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg><span>Play video</span></div>')
@@ -192,16 +181,16 @@ import loadScript from '../../shared/utils/load-script'
 			let embed = document.querySelector('.embed--vimeo')
 			embed.insertAdjacentElement('afterbegin', closeBtn)
 
-			playBtn.addEventListener('click', function () {
-				this.player.play().then(function () {
+			playBtn.addEventListener('click', () => {
+				player.play().then(function () {
 					document.body.classList.add('playing')
 					document.body.style.overflow = 'hidden'
 					gtag('event', 'video_play_vimeo')
 				})
 			})
 
-			closeBtn.addEventListener('click', function () {
-				this.player.pause().then(function () {
+			closeBtn.addEventListener('click', () => {
+				player.pause().then(function () {
 					document.body.classList.remove('playing')
 					document.body.style.removeProperty('overflow')
 				})
@@ -213,18 +202,22 @@ import loadScript from '../../shared/utils/load-script'
 			if (container) {	
 				let playlistHTML = '<div class="uprising__nav__container"><div class="uprising__nav__wrapper"><div class="uprising__nav-item title"><h3>' + this.series.title + '</h3><p>' + this.series.description + '</p></div>'
 				this.articles.forEach((video, index) => {
-					let isComingSoon = true
-					if ('image' in video) {
-						isComingSoon = false
-					}
+					let isComingSoon = !('image' in video)
+					let isCurrentVideo = this.currentIdx === index
+					let videoStatus = isComingSoon ? 'uprising__nav-item--preview' : ''
 					let thumbnailImg = isComingSoon ? video.thumbnailSrc : video.image.featured.url
 					let videoID = isComingSoon ? video.videoId : video.id
 					let comingSoonText = isComingSoon ? 'Coming in ' + video.releaseMonth : ''
+					let overlayHTML = isComingSoon ? comingSoonText : '<div class="play_button"><svg xmlns="http://www.w3.org/2000/svg" width="63" height="79" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg></div>'
+					if (isCurrentVideo) {
+						overlayHTML = 'NOW SHOWING'
+						videoStatus = 'uprising__nav-item--current'
+					} 
 					playlistHTML += `
-					<div class="uprising__nav-item" data-idx=${index}>
+					<div class="uprising__nav-item ${videoStatus}" data-idx=${index}>
 						<p class="meta uprising__nav-item-idx" data-video-id=${videoID}>0${index + 1}</p>
 						<a href="" class="uprising__nav__link">
-						<div class="image unloaded" data-content-playing="NOW SHOWING" data-content-coming-soon="${comingSoonText}"><div class="video-cover"></div><img alt="Thumbnail for ${video.title}" src="${thumbnailImg}" data-src="${thumbnailImg}"></div>
+						<div class="image unloaded"><div class="video-cover">${overlayHTML}</div><img alt="Thumbnail for ${video.title}" src="${thumbnailImg}" data-src="${thumbnailImg}"></div>
 						<h3>${video.title}</h3>
 						</a>
 					</div>`
