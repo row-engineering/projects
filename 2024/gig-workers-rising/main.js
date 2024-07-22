@@ -6,14 +6,15 @@ import loadScript from '../../shared/utils/load-script'
 	const GigWorkersRising = {
 		series: {},
 		articles: [],
-		currentIdx: -1,	// to track the video the reader is currently on
+		currentIdx: -1,	// to track the video the reader is currently on,
+		player: false,
 
 		content: document.querySelector('article.post'),
 		header: document.querySelector('.post-header'),
 		subheader: document.querySelector('.post-subheader'),
 		text: document.querySelector('.post-content'),
 		footer: document.querySelector('.footer-recirc'),
-		availableNavItems: document.getElementsByClassName('uprising__nav-link--available'),
+		availableNavBtns: document.getElementsByClassName('uprising__nav-link--available'),
 
 		fetchFeeds() {
 			const previewFeedPath = '/wp-content/projects/2024/gig-workers-rising/articles.json'
@@ -33,12 +34,12 @@ import loadScript from '../../shared/utils/load-script'
 								// initialize the series either with the combined feeds or, if nothing is published yet, the preview feed only
 								const publishedFeed = this.getResponse(r)
 								if (publishedFeed && publishedFeed.items) {
-									this.init(previewFeed, publishedFeed)
+									this.continue(previewFeed, publishedFeed)
 								} else {
-									this.init(previewFeed, false)
+									this.continue(previewFeed, false)
 								}
 							},
-							() => { this.init(previewFeed, false) }
+							() => { this.continue(previewFeed, false) }
 						)
 					}
 				},
@@ -58,19 +59,24 @@ import loadScript from '../../shared/utils/load-script'
 			return response
 		},
 
-		init(previewFeed, publishedFeed) {
+		continue(previewFeed, publishedFeed) {
 			this.initSeries(previewFeed, publishedFeed)
-			loadScript('vimeo/player.min.js', () => {
-				this.customMarkup()
-				this.addEventListeners()
-			})
+			loadScript('vimeo/player.min.js', () => this.initArticle())
 
 			document.body.classList.add('dark-mode')
 			document.body.classList.add('uprising-video')
 		},
 
-		articleMatches(path) {
-			return path && path.indexOf(location.pathname) > -1
+		initArticle() {
+			this.initVideo()
+			this.customMarkup()
+			this.addEventListeners()
+
+			if (window.LazyLoad) {
+				LazyLoad.observe()
+			} else {
+				window.addEventListener('lazyloadReady', function() { LazyLoad.observe() })
+			}
 		},
 
 		/****************
@@ -116,31 +122,43 @@ import loadScript from '../../shared/utils/load-script'
 			}
 		},
 
+		articleMatches(path) {
+			return path && path.indexOf(location.pathname) > -1
+		},
+
 		/**********************
-		 * VIMEO ADJUSTMENTS  *
+		 * VIDEO ADJUSTMENTS  *
 		 **********************/
 
-		initVimeo() {
-			let iframe = document.querySelector('.post-content .embed--vimeo iframe');
-			let lazyLoadLink = iframe.getAttribute('data-src');
-			if (lazyLoadLink) {
-				iframe.src = lazyLoadLink
-			}
-			this.player = new Vimeo.Player(iframe);
-			if (this.player) {
-				let sources = document.querySelectorAll('.post-header__image source')
-				sources.forEach((source, idx) => {
-					if (idx === 0) {
-						source.setAttribute('media', '(orientation: landscape)')
-					} else {
-						source.setAttribute('media', '(orientation: portrait)')
-					}
-				})
-				this.adjustVimeo()
+		initVideo() {
+			this.initFullVideo()
+			this.modifyPreviewVideoMediaQuery()
+			this.setPreviewVideoSrc()
+		},
+
+		initFullVideo() {
+			const iframe = document.querySelector('.post-content .embed--vimeo iframe')
+			if (iframe) {
+				const lazyLoadLink = iframe.getAttribute('data-src')
+				if (lazyLoadLink) {
+					iframe.src = lazyLoadLink
+				}
+				this.player = new Vimeo.Player(iframe);
 			}
 		},
 
-		adjustVimeo() {
+		modifyPreviewVideoMediaQuery() {
+			let sources = document.querySelectorAll('.post-header__image source')
+			sources.forEach(source => {
+				if (source.getAttribute('media').indexOf('landscape') > -1) {
+					source.setAttribute('media', '(orientation: landscape)')
+				} else {
+					source.setAttribute('media', '(orientation: portrait)')
+				}
+			})
+		},
+
+		setPreviewVideoSrc() {
 			const fallbackVideo = document.querySelector('#featured-video-player iframe')
 			const portraitVideo = document.querySelector('figure.post-header__image').getAttribute('data-video-portrait')
 			const landscapeVideo = document.querySelector('figure.post-header__image').getAttribute('data-video-landscape')
@@ -163,6 +181,7 @@ import loadScript from '../../shared/utils/load-script'
 				}
 			}
 		},
+
 		/*****************
 		 * CUSTOM MARKUP *
 		 *****************/
@@ -170,37 +189,23 @@ import loadScript from '../../shared/utils/load-script'
 		customMarkup() {
 			this.playSVG = '<svg class="play-svg" xmlns="http://www.w3.org/2000/svg" width="63" height="79" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg>'
 
-			this.initVimeo()
 			this.insertButtonControls()
 			this.insertPlaylist()
+			this.setPlaylistCurrentItem()
 			this.replaceSeriesCallout()
-
-			LazyLoad.observe()
 		},
 
 		insertButtonControls() {
-			this.playButtonHTML = `<button class="play-button" aria-label="Play Video">${this.playSVG}</button>`
-			this.closeBtnHTML = '<button class="close-button" aria-label="Close Video"><svg aria-label="Close"><use xlink:href="#X"></use></svg></button>'
+			const playBtnHTML = `<button class="play-button" aria-label="Play Video">${this.playSVG}</button>`
+			const closeBtnHTML = '<button class="close-button" aria-label="Close Video"><svg aria-label="Close"><use xlink:href="#X"></use></svg></button>'
 
 			// play button
 			const headerText = document.querySelector('.post-header__text')
-			this.insertButtonHTML(true, headerText, 'beforeend')
+			headerText.insertAdjacentHTML('beforeend', playBtnHTML)
 
 			// close button
 			const embed = document.querySelector('.embed--vimeo')
-			this.insertButtonHTML(false, embed, 'beforeend')
-		},
-
-		insertButtonHTML(isPlay, insertionPoint, placement) {
-			if (isPlay) {
-				insertionPoint.insertAdjacentHTML(placement, this.playButtonHTML)
-				const playBtn = insertionPoint.querySelector('.play-button')
-				playBtn.addEventListener('click', () => this.playVideo())
-			} else {
-				insertionPoint.insertAdjacentHTML(placement, this.closeBtnHTML)
-				const closeBtn = document.querySelector('.close-button')
-				closeBtn.addEventListener('click', () => this.closeVideo())
-			}
+			embed.insertAdjacentHTML('beforeend', closeBtnHTML)
 		},
 
 		insertPlaylist() {
@@ -226,17 +231,16 @@ import loadScript from '../../shared/utils/load-script'
 				`
 
 				this.articles.forEach((video, index) => {
-					const isCurrent = this.currentIdx === index
 					const isPublished = 'image' in video
-
+				
 					const videoID = isPublished ? video.videoID : ''
 					const thumbnailImg = isPublished ? video.image.featured.url : video.thumbnailSrc
-					const overlayContent = isCurrent ? 'Now showing' : (isPublished ? this.playSVG : `Coming in ${video.releaseMonth}`)
-					const itemClass = isCurrent ? 'uprising__nav-item--current' : (isPublished ? '' : 'uprising__nav-item--preview')
+					const overlayContent = isPublished ? this.playSVG : `Coming in ${video.releaseMonth}`
+					const itemClass = isPublished ? '' : 'uprising__nav-item--preview'
 
 					const linkTag = isPublished ? 'button' : 'div'
 					const linkLabel = isPublished ? `aria-label="Play video for '${video.title}'"` : ''
-					const linkClass = isPublished && !isCurrent ? ' uprising__nav-link--available' : ''
+					const linkClass = isPublished ? ' uprising__nav-link--available' : ''
 
 					playlistHTML += `
 					<div class="uprising__nav-item ${itemClass}" data-idx=${index} data-video-id=${videoID}>
@@ -256,6 +260,19 @@ import loadScript from '../../shared/utils/load-script'
 			}
 		},
 
+		setPlaylistCurrentItem() {
+			Array.from(this.availableNavBtns).forEach((btn, idx) => {
+				const isCurrent = this.currentIdx === idx
+
+				const item = btn.closest('.uprising__nav-item')
+				const videoCover = item.querySelector('.video-cover')
+
+				videoCover.innerHTML = isCurrent ? 'Now showing' : this.playSVG
+				item.className = isCurrent ? 'uprising__nav-item uprising__nav-item--current' : 'uprising__nav-item'
+				btn.disabled = isCurrent ? true : false
+			})
+		},
+
 		replaceSeriesCallout() {
 			let seriesCallout = document.querySelector('.post-container > .series-callout h3')
 			if (seriesCallout) {
@@ -268,13 +285,19 @@ import loadScript from '../../shared/utils/load-script'
 		 *******************/
 
 		addEventListeners() {
-			window.addEventListener('debouncedresize', () => this.adjustVimeo())
+			window.addEventListener('debouncedresize', () => this.setPreviewVideoSrc())
 
 			window.addEventListener('throttledscroll', () => this.navState())
 
 			window.addEventListener('popstate', (e) => this.manageHistory(e))
 
-			Array.from(this.availableNavItems).forEach(i => i.addEventListener('click', (i) => this.loadArticle(i.currentTarget)))
+			Array.from(this.availableNavBtns).forEach(i => i.addEventListener('click', (i) => this.loadArticle(i.currentTarget)))
+
+			const playBtn = document.querySelector('.play-button')
+			playBtn.addEventListener('click', () => this.playVideo())
+
+			const closeBtn = document.querySelector('.close-button')
+			closeBtn.addEventListener('click', () => this.closeVideo())
 		},
 
 		navState() {
@@ -312,8 +335,11 @@ import loadScript from '../../shared/utils/load-script'
 
 		updateCurrentArticle(response) {
 			this.insertContent(response)
+			this.insertButtonControls()
+			this.setPlaylistCurrentItem()
+			this.initVideo()
+			this.playVideo()
 			this.manageHistory()
-			// this.updateNav()
 		},
 
 		insertContent(response) {
@@ -346,15 +372,8 @@ import loadScript from '../../shared/utils/load-script'
 			window.dataLayer.location = location.href
 			window.dataLayer.page = location.pathname
 
-			const pageloadEvent = new CustomEvent('new_pageload')
+			const pageloadEvent = new CustomEvent('new_pageload', { detail: { 'prevArticle' : pageTitle } })
 			window.dispatchEvent(pageloadEvent)
-		},
-
-		updateNav() {
-			this.availableNavItems.forEach(item => {
-				const link = item.querySelector('a')
-				this.articleMatches(link.href) ? item.classList.add('selected') : item.classList.remove('selected')
-			})
 		},
 	}
 
