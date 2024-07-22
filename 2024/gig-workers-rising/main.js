@@ -61,7 +61,6 @@ import loadScript from '../../shared/utils/load-script'
 		init(previewFeed, publishedFeed) {
 			this.initSeries(previewFeed, publishedFeed)
 			loadScript('vimeo/player.min.js', () => this.customMarkup())
-			this.addEventListeners()
 
 			document.body.classList.add('dark-mode')
 			document.body.classList.add('uprising-video')
@@ -170,29 +169,34 @@ import loadScript from '../../shared/utils/load-script'
 			this.insertButtonControls()
 			this.insertPlaylist()
 			this.replaceSeriesCallout()
+			this.addEventListeners()
 
 			LazyLoad.observe()
 		},
 
 		insertButtonControls() {
+			this.playButtonHTML = '<button class="play-button" aria-label="Play Video"><svg xmlns="http://www.w3.org/2000/svg" width="63" height="79" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg></button>'
+			this.closeBtnHTML = '<button class="close-button" aria-label="Close Video"><svg aria-label="Close"><use xlink:href="#X"></use></svg></button>'
+
 			// play button
 			const headerText = document.querySelector('.post-header__text')
-			const playBtnHTML = `
-				<div class="play_button">
-					<svg xmlns="http://www.w3.org/2000/svg" width="63" height="79" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg>
-					<span>Play video</span>
-				</div>
-			`
-			headerText.insertAdjacentHTML('beforeend', playBtnHTML)
+			this.insertButtonHTML(true, headerText, 'beforeend')
 
 			// close button
 			const embed = document.querySelector('.embed--vimeo')
-			const closeBtnHTML = `
-				<div class="closeBtn">
-					<svg aria-label="Close"><use xlink:href="#X"></use></svg>
-				</div>
-			`
-			embed.insertAdjacentHTML('afterbegin', closeBtnHTML)
+			this.insertButtonHTML(false, embed, 'beforeend')
+		},
+
+		insertButtonHTML(isPlay, insertionPoint, placement) {
+			if (isPlay) {
+				insertionPoint.insertAdjacentHTML(placement, this.playButtonHTML)
+				const playBtn = insertionPoint.querySelector('.play-button')
+				playBtn.addEventListener('click', () => this.playVideo())
+			} else {
+				insertionPoint.insertAdjacentHTML(placement, this.closeBtnHTML)
+				const closeBtn = document.querySelector('.close-button')
+				closeBtn.addEventListener('click', () => this.closeVideo())
+			}
 		},
 
 		insertPlaylist() {
@@ -211,7 +215,7 @@ import loadScript from '../../shared/utils/load-script'
 				let playlistHTML = `
 					<div class="uprising__nav__container">
 						<div class="uprising__nav__wrapper">
-							<div class="uprising__nav-item title">
+							<div class="uprising__nav-item intro-panel">
 								<h3>${this.series.title}</h3>
 								<p>${briefDescription}</p>
 							</div>
@@ -224,15 +228,15 @@ import loadScript from '../../shared/utils/load-script'
 					let thumbnailImg = isComingSoon ? video.thumbnailSrc : video.image.featured.url
 					let videoID = isComingSoon ? video.videoId : video.id
 					let comingSoonText = isComingSoon ? 'Coming in ' + video.releaseMonth : ''
-					let overlayHTML = isComingSoon ? comingSoonText : '<div class="play_button"><svg xmlns="http://www.w3.org/2000/svg" width="63" height="79" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg></div>'
+					let overlayHTML = isComingSoon ? comingSoonText : this.playButtonHTML
 					if (isCurrentVideo) {
 						overlayHTML = 'NOW SHOWING'
 						videoStatus = 'uprising__nav-item--current'
 					} 
 					playlistHTML += `
 					<div class="uprising__nav-item ${videoStatus}" data-idx=${index}>
-						<p class="meta uprising__nav-item-idx" data-video-id=${videoID}>0${index + 1}</p>
-						<a href="" class="uprising__nav__link">
+						<p class="meta uprising__nav-idx" data-video-id=${videoID}>0${index + 1}</p>
+						<a href="" class="uprising__nav-link">
 						<div class="image unloaded"><div class="video-cover">${overlayHTML}</div><img alt="Thumbnail for ${video.title}" src="${thumbnailImg}" data-src="${thumbnailImg}"></div>
 						<h3>${video.title}</h3>
 						</a>
@@ -263,12 +267,6 @@ import loadScript from '../../shared/utils/load-script'
 			window.addEventListener('popstate', (e) => this.manageHistory(e))
 
 			Array.from(this.availableNavItems).forEach(i => i.addEventListener('click', (i) => this.loadArticle(i.currentTarget)))
-
-			const playBtn = document.querySelector('.play_button')
-			playBtn.addEventListener('click', () => this.playVideo())
-
-			const closeBtn = document.querySelector('.closeBtn')
-			closeBtn.addEventListener('click', () => this.closeVideo())
 		},
 
 		navState() {
