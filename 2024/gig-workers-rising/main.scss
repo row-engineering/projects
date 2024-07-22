@@ -221,21 +221,29 @@ body:not(.uprising-video) .post-subheader {
 				flex-direction: row;
 				justify-content: center;
 
-				.uprising__nav-link {
-					width: 190px;
-					border-right: 1px solid $ash;
+				&:not(:last-child) {
 					padding-right: 40px;
-					border-bottom: 0;
+					border-right: 1px solid $ash;
+				}
 
-					&:hover {
-						h3 {
-							color: var(--bright);
-							text-decoration: underline;
-						}
+				.uprising__nav-link {
+					width: 150px;
+					line-height: 1;
 
-						svg {
-							path {
-								fill: var(--bright);
+					&--available {
+						cursor: pointer;
+
+
+						&:hover {
+							h3 {
+								color: var(--bright);
+								text-decoration: underline;
+							}
+
+							svg {
+								path {
+									fill: var(--bright);
+								}
 							}
 						}
 					}
@@ -246,23 +254,19 @@ body:not(.uprising-video) .post-subheader {
 
 						.video-cover {
 							position: absolute;
-							z-index: 1;
 							width: 100%;
 							height: 100%;
+							display: flex;
+							justify-content: center;
+							align-items: center;
 							text-align: center;
+							line-height: 1.5;
+							z-index: 1;
 
-							.play-button {
-								height: 100%;
-								width: 100%;
-								display: flex;
-								justify-content: center;
-								align-items: center;
-
-								svg {
-									width: 32px;
-									height: 27px;
-									transition: fill 150ms ease;
-								}
+							.play-svg {
+								width: 32px;
+								height: 27px;
+								transition: fill 150ms ease;
 							}
 						}
 					}
@@ -330,14 +334,6 @@ body:not(.uprising-video) .post-subheader {
 						line-height: 1.2;
 						color: $pumice;
 						@include overflow-line-ellipsis(2);
-					}
-				}
-
-				&:last-child {
-					.uprising__nav-link {
-						width: 150px;
-						padding-right: 0;
-						border-right: 0;
 					}
 				}
 			}

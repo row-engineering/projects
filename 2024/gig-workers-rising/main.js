@@ -13,7 +13,7 @@ import loadScript from '../../shared/utils/load-script'
 		subheader: document.querySelector('.post-subheader'),
 		text: document.querySelector('.post-content'),
 		footer: document.querySelector('.footer-recirc'),
-		availableNavItems: document.getElementsByClassName('uprising__nav__link--available'),
+		availableNavItems: document.getElementsByClassName('uprising__nav-link--available'),
 
 		fetchFeeds() {
 			const previewFeedPath = '/wp-content/projects/2024/gig-workers-rising/articles.json'
@@ -60,7 +60,10 @@ import loadScript from '../../shared/utils/load-script'
 
 		init(previewFeed, publishedFeed) {
 			this.initSeries(previewFeed, publishedFeed)
-			loadScript('vimeo/player.min.js', () => this.customMarkup())
+			loadScript('vimeo/player.min.js', () => {
+				this.customMarkup()
+				this.addEventListeners()
+			})
 
 			document.body.classList.add('dark-mode')
 			document.body.classList.add('uprising-video')
@@ -165,17 +168,18 @@ import loadScript from '../../shared/utils/load-script'
 		 *****************/
 
 		customMarkup() {
+			this.playSVG = '<svg class="play-svg" xmlns="http://www.w3.org/2000/svg" width="63" height="79" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg>'
+
 			this.initVimeo()
 			this.insertButtonControls()
 			this.insertPlaylist()
 			this.replaceSeriesCallout()
-			this.addEventListeners()
 
 			LazyLoad.observe()
 		},
 
 		insertButtonControls() {
-			this.playButtonHTML = '<button class="play-button" aria-label="Play Video"><svg xmlns="http://www.w3.org/2000/svg" width="63" height="79" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg></button>'
+			this.playButtonHTML = `<button class="play-button" aria-label="Play Video">${this.playSVG}</button>`
 			this.closeBtnHTML = '<button class="close-button" aria-label="Close Video"><svg aria-label="Close"><use xlink:href="#X"></use></svg></button>'
 
 			// play button
@@ -222,24 +226,28 @@ import loadScript from '../../shared/utils/load-script'
 				`
 
 				this.articles.forEach((video, index) => {
-					let isComingSoon = !('image' in video)
-					let isCurrentVideo = this.currentIdx === index
-					let videoStatus = isComingSoon ? 'uprising__nav-item--preview' : ''
-					let thumbnailImg = isComingSoon ? video.thumbnailSrc : video.image.featured.url
-					let videoID = isComingSoon ? video.videoId : video.id
-					let comingSoonText = isComingSoon ? 'Coming in ' + video.releaseMonth : ''
-					let overlayHTML = isComingSoon ? comingSoonText : this.playButtonHTML
-					if (isCurrentVideo) {
-						overlayHTML = 'NOW SHOWING'
-						videoStatus = 'uprising__nav-item--current'
-					} 
+					const isCurrent = this.currentIdx === index
+					const isPublished = 'image' in video
+
+					const videoID = isPublished ? video.videoID : ''
+					const thumbnailImg = isPublished ? video.image.featured.url : video.thumbnailSrc
+					const overlayContent = isCurrent ? 'Now showing' : (isPublished ? this.playSVG : `Coming in ${video.releaseMonth}`)
+					const itemClass = isCurrent ? 'uprising__nav-item--current' : (isPublished ? '' : 'uprising__nav-item--preview')
+
+					const linkTag = isPublished ? 'button' : 'div'
+					const linkLabel = isPublished ? `aria-label="Play video for '${video.title}'"` : ''
+					const linkClass = isPublished && !isCurrent ? ' uprising__nav-link--available' : ''
+
 					playlistHTML += `
-					<div class="uprising__nav-item ${videoStatus}" data-idx=${index}>
-						<p class="meta uprising__nav-idx" data-video-id=${videoID}>0${index + 1}</p>
-						<a href="" class="uprising__nav-link">
-						<div class="image unloaded"><div class="video-cover">${overlayHTML}</div><img alt="Thumbnail for ${video.title}" src="${thumbnailImg}" data-src="${thumbnailImg}"></div>
-						<h3>${video.title}</h3>
-						</a>
+					<div class="uprising__nav-item ${itemClass}" data-idx=${index} data-video-id=${videoID}>
+						<p class="meta uprising__nav-idx">0${index + 1}</p>
+						<${linkTag} class="uprising__nav-link ${linkClass}" ${linkLabel}>
+							<div class="image unloaded">
+								<div class="video-cover">${overlayContent}</div>
+								<img alt="Thumbnail for ${video.title}" data-src="${thumbnailImg}">
+							</div>
+							<h3>${video.title}</h3>
+						</${linkTag}>
 					</div>`
 				})
 
@@ -293,7 +301,7 @@ import loadScript from '../../shared/utils/load-script'
 		 **************/
 
 		loadArticle(navLink) {
-			const navItem = navLink.closest('.uprising__nav-item') 
+			const navItem = navLink.closest('.uprising__nav-item')
 			const index = parseInt(navItem.dataset.idx)
 			const link = this.articles[index].link
 			if (link) {
