@@ -1,0 +1,50 @@
+@import '../../symlinked-styles/production/variables';
+
+.preacher-emojis {
+	width: 40px;
+	height: 40px;
+}
+
+.post-content > {
+	span.chapter_break {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 10px;
+		width: auto;
+		height: auto;
+		margin: 40px auto;
+	}
+
+	.pullquote {
+		position: relative;
+		margin-top: 40px;
+
+		.preacher-emojis {
+			position: absolute;
+			top: 0;
+			left: 50%;
+			transform: translate(-50%, -50%);
+		}
+	}
+
+	.video-candy .image__container {
+		position: relative;
+
+		.preacher-emojis {
+			position: absolute;
+
+			&:first-of-type {
+				top: 0;
+				right: 0;
+				transform: translate(20%, 0%);
+			}
+
+			&:last-of-type {
+				bottom: 0;
+				left: 0;
+				transform: translate(-20%, 0%);
+			}
+		}
+	}
+}
