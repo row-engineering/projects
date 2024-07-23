@@ -44,7 +44,9 @@ body:not(.uprising-video) .post-subheader {
 
 	.post-header {
 		position: relative;
-		height: fit-content;
+		width: min(100vw, 800px);
+		height: min(56.25vw, 450px);
+		margin: 0 auto;
 		overflow: hidden;
 		color: white;
 
@@ -58,9 +60,11 @@ body:not(.uprising-video) .post-subheader {
 			display: grid;
 			top: 0;
 			bottom: 0;
+			/* stylelint-disable-next-line declaration-no-important */
+			padding-bottom: 0 !important;
 			width: 100%;
 			max-width: none;
-			margin-left: 0;
+			margin: 0;
 			justify-content: center;
 			justify-items: center;
 			align-content: center;
@@ -121,11 +125,6 @@ body:not(.uprising-video) .post-subheader {
 					opacity: 0.5;
 				}
 			}
-		}
-
-		@media (min-width: 880px) and (orientation: landscape) {
-			max-width: 800px;
-			margin: 0 auto;
 		}
 	}
 
