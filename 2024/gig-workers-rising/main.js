@@ -225,7 +225,7 @@ import loadScript from '../../shared/utils/load-script'
 
 				this.articles.forEach((video, index) => {
 					const isPublished = 'image' in video
-				
+
 					const videoID = isPublished ? video.videoID : ''
 					const thumbnailImg = isPublished ? video.image.featured.url : video.thumbnailSrc
 					const overlayContent = isPublished ? this.playSVG : `Coming in ${video.releaseMonth}`
@@ -328,6 +328,8 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		updateCurrentArticle(response) {
+			window.scrollTo(0, 0)
+
 			this.insertContent(response)
 			this.insertButtonControls()
 			this.setPlaylistCurrentItem()
