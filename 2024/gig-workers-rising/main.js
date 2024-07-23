@@ -133,7 +133,6 @@ import loadScript from '../../shared/utils/load-script'
 
 		initVideo() {
 			this.initFullVideo()
-			//this.modifyPreviewVideoMediaQuery()
 			this.setPreviewVideoSrc()
 		},
 
@@ -146,17 +145,6 @@ import loadScript from '../../shared/utils/load-script'
 				}
 				this.player = new Vimeo.Player(iframe);
 			}
-		},
-
-		modifyPreviewVideoMediaQuery() {
-			let sources = document.querySelectorAll('.post-header__image source')
-			sources.forEach(source => {
-				if (source.getAttribute('media').indexOf('landscape') > -1) {
-					source.setAttribute('media', '(orientation: landscape)')
-				} else {
-					source.setAttribute('media', '(orientation: portrait)')
-				}
-			})
 		},
 
 		setPreviewVideoSrc() {

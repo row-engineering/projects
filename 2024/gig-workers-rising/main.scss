@@ -453,13 +453,12 @@ body:not(.uprising-video) .post-subheader {
 				height: calc(100vh - 175px);
 
 				&__image #featured-video-player {
-					width: 177vh;
+					width: calc(177vh - 266.66667px); 
 					height: calc(100vh - 150px);
 
 					iframe {
-						width: 177vh;
+						width: calc(177vh - 266.66667px);
 						height: calc(100vh - 150px);
-						left: 0;
 					}
 				}
 			}
