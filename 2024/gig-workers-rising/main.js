@@ -15,6 +15,7 @@ import loadScript from '../../shared/utils/load-script'
 		text: document.querySelector('.post-content'),
 		footer: document.querySelector('.footer-recirc'),
 		availableNavBtns: document.getElementsByClassName('uprising__nav-link--available'),
+		playlistWrapper: document.getElementsByClassName('uprising__nav__wrapper'),
 
 		fetchFeeds() {
 			const previewFeedPath = '/wp-content/projects/2024/gig-workers-rising/articles.json'
@@ -71,6 +72,7 @@ import loadScript from '../../shared/utils/load-script'
 		initArticle() {
 			this.initVideo()
 			this.customMarkup()
+			this.setPlaylistFade()
 			this.addEventListeners()
 
 			if (window.LazyLoad) {
@@ -132,11 +134,6 @@ import loadScript from '../../shared/utils/load-script'
 		 **********************/
 
 		initVideo() {
-			this.initFullVideo()
-			this.setPreviewVideoSrc()
-		},
-
-		initFullVideo() {
 			const iframe = document.querySelector('.post-content .embed--vimeo iframe')
 			if (iframe) {
 				const lazyLoadLink = iframe.getAttribute('data-src')
@@ -147,29 +144,25 @@ import loadScript from '../../shared/utils/load-script'
 			}
 		},
 
-		setPreviewVideoSrc() {
-			const fallbackVideo = document.querySelector('#featured-video-player iframe')
-			const portraitVideo = document.querySelector('figure.post-header__image').getAttribute('data-video-portrait')
-			const landscapeVideo = document.querySelector('figure.post-header__image').getAttribute('data-video-landscape')
-
-			if (fallbackVideo) {
-				const src = fallbackVideo.getAttribute('src')
-
-				if (window.matchMedia('(orientation: portrait)').matches) {
-					if (fallbackVideo && portraitVideo && portraitVideo !== src) {
-						fallbackVideo.setAttribute('data-src', portraitVideo)
-						fallbackVideo.setAttribute('src', portraitVideo)
-					}
+		setPlaylistFade() {
+			const playlist = Array.from(this.playlistWrapper)[0]
+			if (playlist && playlist.scrollWidth > playlist.clientWidth) {
+				playlist.classList.add('scroll')
+				if (playlist.scrollLeft < playlist.offsetWidth - 20) {
+					playlist.classList.add('show-fade')
 				}
-
-				if (window.matchMedia('(orientation: landscape)').matches) {
-					if (fallbackVideo && landscapeVideo && landscapeVideo !== src) {
-						fallbackVideo.setAttribute('data-src', landscapeVideo)
-						fallbackVideo.setAttribute('src', landscapeVideo)
-					}
-				}
+			} else {
+				playlist.classList.remove('scroll')
+				playlist.classList.remove('show-fade')
 			}
+
+			playlist.addEventListener('scroll', () => {				
+				playlist.scrollLeft < playlist.offsetWidth - 50 ? playlist.classList.add('show-fade') : playlist.classList.remove('show-fade')
+			})
 		},
+
+
+		
 
 		/*****************
 		 * CUSTOM MARKUP *
@@ -284,8 +277,8 @@ import loadScript from '../../shared/utils/load-script'
 		 * EVENT LISTENERS *
 		 *******************/
 
-		addEventListeners() {
-			window.addEventListener('debouncedresize', () => this.setPreviewVideoSrc())
+		addEventListeners() {			
+			window.addEventListener('debouncedresize', () => this.setPlaylistFade())
 
 			window.addEventListener('throttledscroll', () => this.navState())
 
