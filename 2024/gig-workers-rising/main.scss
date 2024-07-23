@@ -188,12 +188,25 @@ body:not(.uprising-video) .post-subheader {
 				display: none;
 			}
 
-			.play_button {
+			.play-button {
 				margin-top: 40px;
 				transition: opacity 150ms ease-out;
+				border-radius: 50%;
+				width: 97px;
+				height: 97px;
+				text-align: center;
+				padding-top: 6px;
+				padding-left: 10px;
+				background: white;
 
 				svg {
+					width: 40px;
+					height: 36px;			
 					cursor: pointer;
+
+					path {
+						fill: $basalt;
+					}
 				}
 
 				span {
@@ -251,7 +264,7 @@ body:not(.uprising-video) .post-subheader {
 			bottom: -100%;
 			left: 0;
 			width: 100vw;
-			z-index: 10;
+			z-index: 101;
 			background: var(--body);
 			padding: 40px 20px 20px;
 			border-top: $default-border;
@@ -286,6 +299,7 @@ body:not(.uprising-video) .post-subheader {
 				display: flex;
 				flex-direction: row;
 				justify-content: center;
+				align-items: flex-start;
 
 				&:not(:last-child) {
 					padding-right: 40px;
@@ -293,12 +307,12 @@ body:not(.uprising-video) .post-subheader {
 				}
 
 				.uprising__nav-link {
-					width: 150px;
+					width: 130px;
 					line-height: 1;
+					text-align: left;
 
 					&--available {
 						cursor: pointer;
-
 
 						&:hover {
 							h3 {
@@ -450,12 +464,13 @@ body:not(.uprising-video) .post-subheader {
 
 		.uprising__nav__container {
 			padding: 20px;
+			z-index: 10;
 		}
 	}
 
-	@media (min-width: 1080px) {
+	@media (min-width: 880px) {
 		.post-header {
-			max-width: 1040px;
+			max-width: 800px;
 			margin: 0 auto;
 		}
 	}
@@ -496,7 +511,7 @@ body:not(.uprising-video) .post-subheader {
 
 			.post-header {
 				width: 100vw;
-				height: 177.77vw;
+				height: calc(100vh - 175px);
 			}
 		}
 	}
