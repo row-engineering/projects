@@ -203,10 +203,14 @@ import loadScript from '../../shared/utils/load-script'
 			// play button
 			const headerText = document.querySelector('.post-header__text')
 			headerText.insertAdjacentHTML('beforeend', playBtnHTML)
+			const playBtn = document.querySelector('.play-button')
+			playBtn.addEventListener('click', () => this.playVideo())
 
 			// close button
 			const embed = document.querySelector('.embed--vimeo')
 			embed.insertAdjacentHTML('beforeend', closeBtnHTML)
+			const closeBtn = document.querySelector('.close-button')
+			closeBtn.addEventListener('click', () => this.closeVideo())
 		},
 
 		insertPlaylist() {
@@ -300,12 +304,6 @@ import loadScript from '../../shared/utils/load-script'
 			window.addEventListener('popstate', (e) => this.manageHistory(e))
 
 			Array.from(this.availableNavBtns).forEach(i => i.addEventListener('click', (i) => this.loadArticle(i.currentTarget)))
-
-			const playBtn = document.querySelector('.play-button')
-			playBtn.addEventListener('click', () => this.playVideo())
-
-			const closeBtn = document.querySelector('.close-button')
-			closeBtn.addEventListener('click', () => this.closeVideo())
 		},
 
 		navState() {

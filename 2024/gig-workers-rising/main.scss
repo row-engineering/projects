@@ -58,7 +58,7 @@ body:not(.uprising-video) .post-subheader {
 			padding-top: 10px;
 			margin-top: 20px;
 			border-top: 1px solid $ash;
-	
+
 			img {
 				height: 17px;
 				width: auto;
@@ -76,6 +76,10 @@ body:not(.uprising-video) .post-subheader {
 				border-radius: 10px;
 			}
 		}
+	}
+
+	.reading-header .series-callout {
+		display: none;
 	}
 
 	.post {
@@ -357,6 +361,7 @@ body:not(.uprising-video) .post-subheader {
 								text-decoration: none;
 							}
 						}
+
 						.image .video-cover {
 							background: rgba(0, 0, 0, 0.7);
 							color: white;
