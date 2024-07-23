@@ -65,6 +65,7 @@ import loadScript from '../../shared/utils/load-script'
 
 			document.body.classList.add('dark-mode')
 			document.body.classList.add('uprising-video')
+			document.body.classList.add('show-nav')
 		},
 
 		initArticle() {
@@ -276,7 +277,14 @@ import loadScript from '../../shared/utils/load-script'
 		replaceSeriesCallout() {
 			let seriesCallout = document.querySelector('.post-container > .series-callout h3')
 			if (seriesCallout) {
-				seriesCallout.innerHTML = '<span>About the ' + this.series.title + ' series</span>' + this.series.description + '<span class="collab">This series is a collaboration with the newsroom at Context.</span>'
+				seriesCallout.outerHTML = `
+					<div class="series-callout__title">About the <span>${this.series.title}</span> series</div>
+					<div class="series-callout__desc">${this.series.description}</div>
+					<div class="series-callout__collab">
+						This series is a collaboration with
+						<img src="/wp-content/projects/2024/gig-workers-rising/context-logo.svg">
+					</div>
+				`
 			}
 		},
 

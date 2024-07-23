@@ -1,7 +1,7 @@
 @import '../../symlinked-styles/production/variables';
 @import '../../symlinked-styles/production/helpers';
 
-body {
+body.uprising-video.dark-mode {
 	--body: #{$basalt};
 	--mast-color: #C5D5FF;
 	--mast-accent: #C5D5FF;
@@ -17,6 +17,67 @@ body:not(.uprising-video) .post-subheader {
 }
 
 .uprising-video {
+	&.show-nav {
+		.uprising__nav__container {
+			bottom: 0;
+		}
+	}
+
+	.series-callout {
+		font-size: 1.4rem;
+		line-height: 1.4;
+
+		&__wrapper {
+			width: 100%;
+			border-radius: 0;
+			background-color: var(--accent);
+		}
+
+		&__arrow {
+			display: none;
+		}
+
+		&__title {
+			color: white;
+			font-weight: bold;
+			margin-bottom: 15px;
+
+			span {
+				color: var(--bright);
+			}
+		}
+
+		&__desc,
+		&__collab {
+			color: $pumice;
+		}
+
+		&__collab {
+			display: flex;
+			align-items: center;
+			padding-top: 10px;
+			margin-top: 20px;
+			border-top: 1px solid $ash;
+	
+			img {
+				height: 17px;
+				width: auto;
+				margin-left: 5px;
+				transform: translateY(-3px);
+			}
+		}
+
+		@media (max-width: 639px) {
+			width: 100%;
+		}
+
+		@media (min-width: $fullwell) {
+			&__wrapper {
+				border-radius: 10px;
+			}
+		}
+	}
+
 	.post {
 		overflow-x: visible;
 	}
@@ -183,7 +244,7 @@ body:not(.uprising-video) .post-subheader {
 	.uprising__nav {
 		&__container {
 			position: fixed;
-			bottom: 0;
+			bottom: -100%;
 			left: 0;
 			width: 100vw;
 			z-index: 10;
@@ -191,6 +252,7 @@ body:not(.uprising-video) .post-subheader {
 			padding: 40px 20px 20px;
 			border-top: $default-border;
 			overflow: scroll;
+			transition: bottom ease 300ms;
 		}
 
 		&__wrapper {
@@ -288,7 +350,7 @@ body:not(.uprising-video) .post-subheader {
 					.uprising__nav-link {
 						cursor: default;
 						pointer-events: none;
-						
+
 						&:hover {
 							h3 {
 								color: white;
