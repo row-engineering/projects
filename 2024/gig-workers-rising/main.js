@@ -133,7 +133,7 @@ import loadScript from '../../shared/utils/load-script'
 
 		initVideo() {
 			this.initFullVideo()
-			this.modifyPreviewVideoMediaQuery()
+			//this.modifyPreviewVideoMediaQuery()
 			this.setPreviewVideoSrc()
 		},
 
