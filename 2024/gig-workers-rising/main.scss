@@ -44,7 +44,9 @@ body:not(.uprising-video) .post-subheader {
 
 	.post-header {
 		position: relative;
-		height: fit-content;
+		width: min(100vw, 800px);
+		height: min(56.25vw, 450px);
+		margin: 0 auto;
 		overflow: hidden;
 		color: white;
 
@@ -58,9 +60,11 @@ body:not(.uprising-video) .post-subheader {
 			display: grid;
 			top: 0;
 			bottom: 0;
+			/* stylelint-disable-next-line declaration-no-important */
+			padding-bottom: 0 !important;
 			width: 100%;
 			max-width: none;
-			margin-left: 0;
+			margin: 0;
 			justify-content: center;
 			justify-items: center;
 			align-content: center;
@@ -71,19 +75,6 @@ body:not(.uprising-video) .post-subheader {
 			}
 
 			&__section {
-				a {
-					background: transparent;
-					color: white;
-					border: 1px solid white;
-					transition: color 150ms ease-out;
-
-					&:hover {
-						opacity: 1;
-						color: var(--bright);
-						border: $default-border;
-					}
-				}
-
 				span {
 					border: 1px solid var(--white, white);
 					border-radius: 20px;
@@ -134,11 +125,6 @@ body:not(.uprising-video) .post-subheader {
 					opacity: 0.5;
 				}
 			}
-		}
-
-		@media (min-width: 880px) {
-			max-width: 800px;
-			margin: 0 auto;
 		}
 	}
 
@@ -445,7 +431,7 @@ body:not(.uprising-video) .post-subheader {
 		}
 
 		&.playing {
-			.close-button {
+			.embed--vimeo.loaded .close-button {
 				top: 25px;
 				right: 30px;
 			}
