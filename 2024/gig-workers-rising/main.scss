@@ -5,31 +5,30 @@
 * ARTICLE OVERRIDES *
 *********************/
 
-body.uprising-video.dark-mode:not(.shadow-ban),
-body.uprising-video {
+body.uprising.dark-mode:not(.shadow-ban),
+body.uprising {
 	--bright: #C5D5FF;
 	--accent: #1A1A1A;
 	--body: #{$basalt};
+	--white: #{$basalt};
+	--black: #EEE;
+	--pumice: #{$ash};
+	--ash: #{$pumice};
 }
 
-/// hide post subheader and header text before loading but only of video page, also added to inline styles of post 
-body:not(.uprising-video) {
+/// hide post subheader and header text before loading but only of video page, also added to inline styles of post
+body:not(.uprising) {
 	.post-header__image {
 		opacity: 0;
 	}
-
+	.post-image-credit::before, 
 	.post-header__text,
 	.post-subheader {
 		display: none;
 	}
 }
-.uprising-video {
-	&.show-nav {
-		.uprising__nav__container {
-			bottom: 0;
-		}
-	}
 
+.uprising {
 	/*************** adjust article/template layout ***************/
 	main {
 		padding: 40px 0 0 0;
@@ -40,9 +39,9 @@ body:not(.uprising-video) {
 		border-bottom: 2px solid var(--bright);
 	}
 
-	/*********************
+	/*********
 	* HEADER *
-	*********************/
+	*********/
 	.post-header__text::before,
 	.post-image-credit::before,
 	.post-subheader::before {
@@ -82,6 +81,10 @@ body:not(.uprising-video) {
 				content: none;
 			}
 
+			a {
+				pointer-events: none;
+			}
+
 			&__section {
 				span {
 					border: 1px solid var(--white, white);
@@ -112,11 +115,11 @@ body:not(.uprising-video) {
 				border-radius: 50%;
 				border: 1px solid white;
 				background: white;
+				cursor: pointer;
 
 				svg {
 					width: 40px;
 					height: 36px;
-					cursor: pointer;
 
 					path {
 						transition: fill 150ms ease;
@@ -154,9 +157,39 @@ body:not(.uprising-video) {
 		display: none;
 	}
 
-	/*********************
+	@media (min-width: $tablet) {
+		.post-header__text__title {
+			font-size: 4.8rem;
+			/* stylelint-disable-next-line declaration-no-important */
+			max-width: min(calc(100vw - 40px), 800px) !important;
+		}
+	}
+
+	@media (orientation: portrait) and (max-height: 900px) {
+		main {
+			padding: 0;
+			margin-top: 0;
+		}
+
+		.post-header {
+			width: 100vw;
+			height: calc(100vh - 175px);
+
+			&__image #featured-video-player {
+				width: calc(177vh - 266.66667px);
+				height: calc(100vh - 150px);
+
+				iframe {
+					width: calc(177vh - 266.66667px);
+					height: calc(100vh - 150px);
+				}
+			}
+		}
+	}
+
+	/***************
 	* VIDEO PLAYER *
-	*********************/
+	***************/
 	.embed--vimeo.loaded {
 		position: absolute;
 		left: 0;
@@ -167,8 +200,9 @@ body:not(.uprising-video) {
 		opacity: 0;
 		transition: opacity 1s ease;
 		pointer-events: none;
+		background: var(--body);
 
-		.embed__wrapper, 
+		.embed__wrapper,
 		iframe {
 			width: 100%;
 			height: 100%;
@@ -176,10 +210,10 @@ body:not(.uprising-video) {
 	}
 
 	&.playing {
-
 		.post-header__text {
 			z-index: -1;
 		}
+
 		.post-header__image {
 			filter: none;
 		}
@@ -190,21 +224,26 @@ body:not(.uprising-video) {
 		}
 	}
 
-	/*********************
+	/*******************
 	* VIDEO NAVIGATION *
-	*********************/
-	.uprising__nav {
-		&__container {
+	*******************/
+	&__nav {
+		&-container {
 			position: fixed;
-			z-index: 101;
 			left: 0;
+			bottom: -100%;
 			width: 100vw;
 			border-top: $default-border;
 			background: var(--body);
 			transition: bottom ease 300ms;
+			z-index: 101;
+
+			.show-nav & {
+				bottom: 0;
+			}
 		}
 
-		&__wrapper {
+		&-wrapper {
 			display: flex;
 			width: 100vw;
 			justify-content: center;
@@ -229,7 +268,7 @@ body:not(.uprising-video) {
 					z-index: 2;
 					opacity: 0;
 				}
-	
+
 				&::after {
 					content: "";
 					position: absolute;
@@ -258,63 +297,6 @@ body:not(.uprising-video) {
 			}
 		}
 
-		&-idx {
-			font-size: 1.6rem;
-			color: var(--bright);
-			margin-right: 10px;
-			cursor: default;
-		}
-
-		&-link {
-			width: 120px;
-			line-height: 1;
-			text-align: left;
-
-			&--available {
-				cursor: pointer;
-
-				&:hover {
-					h3 {
-						color: var(--bright);
-						text-decoration: underline;
-					}
-
-					svg {
-						path {
-							fill: var(--bright);
-						}
-					}
-				}
-			}
-
-			.image {
-				position: relative;
-				margin-bottom: 10px;
-
-				&.unloaded img {
-					max-height: 70px;
-				}
-
-				.video-cover {
-					position: absolute;
-					display: flex;
-					z-index: 1;
-					width: 100%;
-					height: 100%;
-					justify-content: center;
-					align-items: center;
-					text-align: center;
-					line-height: 1.5;
-
-					.play-svg {
-						width: 32px;
-						height: 27px;
-						transition: fill 150ms ease;
-					}
-				}
-			}
-		}
-
 		&-item {
 			display: flex;
 			flex-direction: row;
@@ -327,6 +309,25 @@ body:not(.uprising-video) {
 			&:not(:last-child) {
 				padding-right: 40px;
 				border-right: 1px solid $ash;
+			}
+
+			&:not(.uprising__nav-item--preview):not(.uprising__nav-item--current) {
+				.uprising__nav-link {
+					cursor: pointer;
+
+					&:hover {
+						h3 {
+							color: var(--bright);
+							text-decoration: underline;
+						}
+
+						svg {
+							path {
+								fill: var(--bright);
+							}
+						}
+					}
+				}
 			}
 
 			&--preview,
@@ -359,6 +360,7 @@ body:not(.uprising-video) {
 			&.intro-panel {
 				flex-direction: column;
 				width: 200px;
+				min-width: 200px;
 				padding-right: 20px;
 				border-right: 1px solid white;
 
@@ -376,15 +378,78 @@ body:not(.uprising-video) {
 					@include overflow-line-ellipsis(3);
 				}
 			}
+
+			img {
+				font-size: 1.1rem;
+			}
+		}
+
+		&-idx {
+			font-size: 1.6rem;
+			color: var(--bright);
+			margin-right: 10px;
+			cursor: default;
+		}
+
+		&-link {
+			width: 120px;
+			line-height: 1;
+			text-align: left;
+
+			.image {
+				position: relative;
+				width: 120px;
+				height: 68px;
+				margin-bottom: 10px;
+
+				.video-cover {
+					position: absolute;
+					display: flex;
+					z-index: 1;
+					width: 100%;
+					height: 100%;
+					justify-content: center;
+					align-items: center;
+					text-align: center;
+					line-height: 1.5;
+
+					.play-svg {
+						width: 32px;
+						height: 27px;
+						transition: fill 150ms ease;
+					}
+				}
+			}
+		}
+
+		@media (min-width: $tablet) {	
+			&__nav {
+
+				&-item.intro-panel {
+					width: 240px;
+					min-width: 240px;
+				}
+
+				&-container {
+					z-index: 14;
+				}
+		
+				&-wrapper {
+					padding: 14px;
+				}
+			}
 		}
 	}
 
-	/*********************
+	/**********
 	* CALLOUT *
-	*********************/
+	**********/
 	.series-callout {
 		font-size: 1.4rem;
 		line-height: 1.4;
+		padding-top: 20px;
+    padding-bottom: 0;
+		border-top: 2px solid var(--bright);
 
 		&__wrapper {
 			width: 100%;
@@ -437,15 +502,22 @@ body:not(.uprising-video) {
 		}
 	}
 
-	.reading-header .series-callout {
+	.reading-header .series-callout, 
+	.series-footer {
 		display: none;
 	}
 
-	/*********************
-	* FOOTER *
-	*********************/
-	.post-footer {
+	@media (min-width: $tablet) {
+		.series-callout {
+			padding-top: 30px;
+			padding-bottom: 10px;
+		}
+	}
 
+	/*********
+	* FOOTER *
+	*********/
+	.post-footer {
 		&__donate,
 		&__authors {
 			display: none;
@@ -453,55 +525,6 @@ body:not(.uprising-video) {
 
 		&__contributors {
 			border-top: 1px solid var(--bright);
-		}
-	}
-
-	@media (min-width: $tablet) {
-		.post-header {
-			&__text {
-				&__title {
-					font-size: 4.8rem;
-					/* stylelint-disable-next-line declaration-no-important */
-					max-width: min(calc(100vw - 40px), 800px) !important;
-				}
-			}
-		}
-
-		&.playing {
-			.embed--vimeo.loaded .close-button {
-				top: 25px;
-				right: 30px;
-			}
-		}
-
-		.uprising__nav__container {
-			z-index: 14;
-		}
-
-		.uprising__nav__wrapper {
-			padding: 14px;
-		}
-	}
-
-	@media (orientation: portrait) and (max-height: 900px) {
-		main {
-			padding: 0;
-			margin-top: 0;
-
-			.post-header {
-				width: 100vw;
-				height: calc(100vh - 175px);
-
-				&__image #featured-video-player, .embed--vimeo {
-					width: calc(177vh - 266.66667px); 
-					height: calc(100vh - 150px);
-
-					iframe {
-						width: calc(177vh - 266.66667px);
-						height: calc(100vh - 150px);
-					}
-				}
-			}
 		}
 	}
 }
