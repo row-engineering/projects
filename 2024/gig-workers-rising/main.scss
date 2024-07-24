@@ -108,7 +108,7 @@ body:not(.uprising-video) {
 				padding-top: 6px;
 				padding-left: 10px;
 				text-align: center;
-				transition: opacity 150ms ease-out;
+				transition: opacity 150ms ease-out, background-color 150ms ease;
 				border-radius: 50%;
 				border: 1px solid white;
 				background: white;
@@ -119,6 +119,7 @@ body:not(.uprising-video) {
 					cursor: pointer;
 
 					path {
+						transition: fill 150ms ease;
 						fill: $basalt;
 					}
 				}
@@ -132,6 +133,9 @@ body:not(.uprising-video) {
 
 				&:hover {
 					background: transparent;
+					svg path {
+						fill: white;
+					}
 				}
 			}
 		}
@@ -154,52 +158,35 @@ body:not(.uprising-video) {
 	* VIDEO PLAYER *
 	*********************/
 	.embed--vimeo.loaded {
-		position: fixed;
+		position: absolute;
 		left: 0;
 		top: 0;
-		background-color: black;
-		max-width: 100%;
+		width: 100%;
+		height: 100%;
+		z-index: 1;
 		opacity: 0;
+		transition: opacity 1s ease;
 		pointer-events: none;
 
+		.embed__wrapper, 
 		iframe {
-			max-width: 100vw;
-			height: calc(var(--vh, 1vh) * 100);
-			width: 100vw;
+			width: 100%;
+			height: 100%;
 		}
 	}
 
-	.close-button {
-		display: none;
-	}
-
 	&.playing {
+
+		.post-header__text {
+			z-index: -1;
+		}
+		.post-header__image {
+			filter: none;
+		}
+
 		.embed--vimeo.loaded {
-			z-index: 101;
-			height: 100vh;
-			overflow: hidden;
 			opacity: 1;
 			pointer-events: auto;
-
-			.close-button {
-				position: absolute;
-				display: block;
-				top: calc((calc(var(--vh, 1vh) * 100) - 56.25vw) / 2 - 50px);
-				right: 15px;
-				cursor: pointer;
-				transition: opacity 150ms ease-out;
-
-				&:hover {
-					opacity: 0.5;
-				}
-
-				svg {
-					fill: $pumice;
-					stroke: $pumice;
-					width: 30px;
-					height: 30px;
-				}
-			}
 		}
 	}
 
@@ -505,7 +492,7 @@ body:not(.uprising-video) {
 				width: 100vw;
 				height: calc(100vh - 175px);
 
-				&__image #featured-video-player {
+				&__image #featured-video-player, .embed--vimeo {
 					width: calc(177vh - 266.66667px); 
 					height: calc(100vh - 150px);
 
