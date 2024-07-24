@@ -11,6 +11,7 @@ import loadScript from '../../shared/utils/load-script'
 
 		content: document.querySelector('article.post'),
 		header: document.querySelector('.post-header'),
+		headerImg: document.querySelector('.post-header__image'),
 		subheader: document.querySelector('.post-subheader'),
 		text: document.querySelector('.post-content'),
 		footer: document.querySelector('.footer-recirc'),
@@ -134,13 +135,17 @@ import loadScript from '../../shared/utils/load-script'
 		 **********************/
 
 		initVideo() {
-			const iframe = document.querySelector('.post-content .embed--vimeo iframe')
+			const iframeContainer = document.querySelector('.post-content .embed--vimeo')
+			const iframe = iframeContainer.querySelector('.post-content .embed--vimeo iframe')
 			if (iframe) {
 				const lazyLoadLink = iframe.getAttribute('data-src')
 				if (lazyLoadLink) {
 					iframe.src = lazyLoadLink
 				}
 				this.player = new Vimeo.Player(iframe);
+				this.headerImg.insertAdjacentElement('beforeend', iframeContainer)
+
+				this.manageHeaderState()
 			}
 		},
 
@@ -179,19 +184,12 @@ import loadScript from '../../shared/utils/load-script'
 
 		insertButtonControls() {
 			const playBtnHTML = `<button class="play-button" aria-label="Play Video">${this.playSVG}</button>`
-			const closeBtnHTML = '<button class="close-button" aria-label="Close Video"><svg aria-label="Close"><use xlink:href="#X"></use></svg></button>'
 
 			// play button
 			const headerText = document.querySelector('.post-header__text')
 			headerText.insertAdjacentHTML('beforeend', playBtnHTML)
 			const playBtn = document.querySelector('.play-button')
 			playBtn.addEventListener('click', () => this.playVideo())
-
-			// close button
-			const embed = document.querySelector('.embed--vimeo')
-			embed.insertAdjacentHTML('beforeend', closeBtnHTML)
-			const closeBtn = document.querySelector('.close-button')
-			closeBtn.addEventListener('click', () => this.closeVideo())
 		},
 
 		insertPlaylist() {
@@ -294,15 +292,28 @@ import loadScript from '../../shared/utils/load-script'
 		playVideo() {
 			this.player.play().then(function () {
 				document.body.classList.add('playing')
-				document.body.style.overflow = 'hidden'
 				gtag('event', 'video_play_vimeo')
 			})
 		},
 
-		closeVideo() {
-			this.player.pause().then(function () {
+		manageHeaderState() {
+			let that = this
+			this.player.on('pause', function(data) {
 				document.body.classList.remove('playing')
-				document.body.style.removeProperty('overflow')
+				that.player.getPaused().then(function(paused) {
+				})
+			})
+
+			this.player.on('play', function() {
+				if (!document.body.classList.contains('playing')) {
+					document.body.classList.add('playing')
+					}
+			})
+
+			this.player.on('bufferstart', function() {
+				if (!document.body.classList.contains('playing')) {
+					document.body.classList.add('playing')
+					}
 			})
 		},
 
