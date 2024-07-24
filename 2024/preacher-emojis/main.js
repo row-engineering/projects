@@ -15,6 +15,7 @@ import shuffle from '../../shared/utils/shuffle'
 		init() {
 			this.getElements()
 			this.emojify()
+			this.addPopInObserver()
 			// this.addFadeInObserver()
 		},
 
@@ -22,6 +23,7 @@ import shuffle from '../../shared/utils/shuffle'
 			this.dividers = document.querySelectorAll('hr, .chapter_break')
 			this.pullQuotes = document.querySelectorAll('.pullquote')
 			this.videoCandy = document.querySelectorAll('.video-candy .image__container')
+			this.emojiFloats = document.querySelectorAll('.image--float')
 		},
 
 		emojify() {
@@ -102,6 +104,23 @@ import shuffle from '../../shared/utils/shuffle'
 				}
 			})
 			return combNo
+		},
+
+		addPopInObserver() {
+			const popin = function(entries) {
+				entries.forEach((entry) => {
+					if (entry.intersectionRatio === 0) {
+						return false
+					} else {
+						const el = entry.target
+						el.classList.add('popin')
+						observer.unobserve(el)
+					}
+				})
+			}
+			const observer = new IntersectionObserver((entries) => popin(entries), { threshold: 1, rootMargin: '0px 50%' })
+			
+			this.emojiFloats.forEach((s) => observer.observe(s))
 		},
 
 		addFadeInObserver() {

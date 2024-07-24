@@ -1,5 +1,9 @@
 @import '../../symlinked-styles/production/variables';
 
+/***************
+* ADDED EMOJIS *
+***************/
+
 .preacher-emojis {
 	width: 40px;
 	height: 40px;
@@ -47,4 +51,85 @@
 			}
 		}
 	}
+}
+
+/******************
+* FLOATING EMOJIS *
+******************/
+
+.image--float {
+	display: none;
+
+	.image__container {
+		max-width: 100px;
+		min-width: 0;
+		transform: scale(0);
+	}
+
+	&.popin {
+		.image__container {
+			animation-name: popin;
+			animation-timing-function: ease-in;
+			transform: scale(1);
+		}
+
+		// vary rotation angle & animation lengths
+		@for $i from 1 through 20 {
+			&:nth-of-type(#{$i}) {
+				$angle: (random(41) - 21); // random number b/w -20 & 20
+				transform: rotate(#{$angle}deg);
+
+				.image__container {
+					$transition-length: calc((random(5) + 6) / 10); // random number b/w .7 & 1.1
+					animation-duration: #{$transition-length}s;
+				}
+			}
+		}
+	}
+}
+
+@media (min-width: $tablet) {
+	.image--float {
+		display: block;
+	}
+}
+
+@media (min-width: $desktop) {
+  .image--float.float--right {
+    float: right;
+    margin: 10px 70px 20px 20px;
+  }
+
+  .image--float.float--left {
+    float: left;
+    margin: 10px 20px 20px 70px;
+  }
+}
+
+@media (min-width: $xlarge) {
+	.image--float.float--left {
+		margin-left: calc((50vw - #{$half-content-width} - 200px) / 2);
+  }
+
+	.image--float.float--right {
+		margin-right: calc((50vw - #{$half-content-width} - 200px) / 2);
+	}
+}
+
+@media (min-width: $maxwidth) {
+  .image--float.float--left {
+    margin-left: 110px;
+  }
+
+  .image--float.float--right {
+    margin-right: 110px;
+  }
+}
+
+@keyframes popin {
+  0% { transform: scale(0); }
+  30% { transform: scale(.7); }
+  50% { transform: scale(1); }
+  70% { transform: scale(.75); }
+  100% { transform: scale(1); }
 }
