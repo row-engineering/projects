@@ -16,7 +16,7 @@ import loadScript from '../../shared/utils/load-script'
 		text: document.querySelector('.post-content'),
 		footer: document.querySelector('.footer-recirc'),
 		availableNavBtns: document.getElementsByClassName('uprising__nav-link--available'),
-		playlistWrapper: document.getElementsByClassName('uprising__nav__wrapper'),
+		playlistWrapper: document.getElementsByClassName('uprising__nav-wrapper'),
 
 		fetchFeeds() {
 			const previewFeedPath = '/wp-content/projects/2024/gig-workers-rising/articles.json'
@@ -66,7 +66,7 @@ import loadScript from '../../shared/utils/load-script'
 			loadScript('vimeo/player.min.js', () => this.initArticle())
 
 			document.body.classList.add('dark-mode')
-			document.body.classList.add('uprising-video')
+			document.body.classList.add('uprising')
 			document.body.classList.add('show-nav')
 		},
 
@@ -206,8 +206,8 @@ import loadScript from '../../shared/utils/load-script'
 				}
 
 				let playlistHTML = `
-					<div class="uprising__nav__container">
-						<div class="uprising__nav__wrapper">
+					<div class="uprising__nav-container">
+						<div class="uprising__nav-wrapper">
 							<div class="uprising__nav-item intro-panel">
 								<h3>${this.series.title}</h3>
 								<p>${briefDescription}</p>
