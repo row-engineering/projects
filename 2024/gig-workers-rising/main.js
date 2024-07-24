@@ -141,8 +141,11 @@ import loadScript from '../../shared/utils/load-script'
 				const lazyLoadLink = iframe.getAttribute('data-src')
 				if (lazyLoadLink) {
 					iframe.src = lazyLoadLink
+					iframe.removeAttribute('data-src')
+					iframeContainer.classList.remove('unloaded')
+					iframeContainer.classList.add('loaded')
 				}
-				this.player = new Vimeo.Player(iframe);
+				
 				this.headerImg.insertAdjacentElement('beforeend', iframeContainer)
 
 				//this.manageHeaderState()
