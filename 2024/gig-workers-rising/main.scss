@@ -167,6 +167,7 @@ body:not(.uprising-video) {
 		opacity: 0;
 		transition: opacity 1s ease;
 		pointer-events: none;
+		background: var(--body);
 
 		.embed__wrapper, 
 		iframe {
@@ -385,6 +386,9 @@ body:not(.uprising-video) {
 	.series-callout {
 		font-size: 1.4rem;
 		line-height: 1.4;
+		padding-top: 20px;
+    padding-bottom: 0;
+		border-top: 2px solid var(--bright);
 
 		&__wrapper {
 			width: 100%;
@@ -437,7 +441,8 @@ body:not(.uprising-video) {
 		}
 	}
 
-	.reading-header .series-callout {
+	.reading-header .series-callout, 
+	.series-footer {
 		display: none;
 	}
 
@@ -467,6 +472,11 @@ body:not(.uprising-video) {
 			}
 		}
 
+		.series-callout {
+			padding-top: 30px;
+			padding-bottom: 10px;
+		}
+
 		&.playing {
 			.embed--vimeo.loaded .close-button {
 				top: 25px;
@@ -484,6 +494,9 @@ body:not(.uprising-video) {
 	}
 
 	@media (orientation: portrait) and (max-height: 900px) {
+		&.playing {
+
+		}
 		main {
 			padding: 0;
 			margin-top: 0;
@@ -492,7 +505,7 @@ body:not(.uprising-video) {
 				width: 100vw;
 				height: calc(100vh - 175px);
 
-				&__image #featured-video-player, .embed--vimeo {
+				&__image #featured-video-player {
 					width: calc(177vh - 266.66667px); 
 					height: calc(100vh - 150px);
 

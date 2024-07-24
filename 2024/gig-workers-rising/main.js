@@ -145,7 +145,7 @@ import loadScript from '../../shared/utils/load-script'
 				this.player = new Vimeo.Player(iframe);
 				this.headerImg.insertAdjacentElement('beforeend', iframeContainer)
 
-				this.manageHeaderState()
+				//this.manageHeaderState()
 			}
 		},
 
