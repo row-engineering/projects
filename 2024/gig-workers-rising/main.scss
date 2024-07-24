@@ -5,17 +5,24 @@
 * ARTICLE OVERRIDES *
 *********************/
 
-body.uprising-video.dark-mode {
+body.uprising-video.dark-mode:not(.shadow-ban),
+body.uprising-video {
 	--bright: #C5D5FF;
 	--accent: #1A1A1A;
+	--body: #{$basalt};
 }
 
-/// hide post subheader and header text before loading but only of video page, also added to inline styles of post
-body:not(.uprising-video) .post-header__text,
-body:not(.uprising-video) .post-subheader {
-	display: none;
-}
+/// hide post subheader and header text before loading but only of video page, also added to inline styles of post 
+body:not(.uprising-video) {
+	.post-header__image {
+		opacity: 0;
+	}
 
+	.post-header__text,
+	.post-subheader {
+		display: none;
+	}
+}
 .uprising-video {
 	&.show-nav {
 		.uprising__nav__container {
