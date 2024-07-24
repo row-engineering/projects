@@ -216,15 +216,6 @@ body:not(.uprising) {
 		}
 	}
 
-	@media (min-width: $tablet) {
-		&.playing {
-			.embed--vimeo.loaded .close-button {
-				top: 25px;
-				right: 30px;
-			}
-		}
-	}
-
 	/*******************
 	* VIDEO NAVIGATION *
 	*******************/
