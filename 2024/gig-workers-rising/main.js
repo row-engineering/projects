@@ -11,7 +11,7 @@ import loadScript from '../../shared/utils/load-script'
 
 		content: document.querySelector('article.post'),
 		header: document.querySelector('.post-header'),
-		headerImg: document.querySelector('.post-header__image'),
+		headerImg: document.getElementsByClassName('post-header__image'),
 		subheader: document.querySelector('.post-subheader'),
 		text: document.querySelector('.post-content'),
 		footer: document.querySelector('.footer-recirc'),
@@ -135,6 +135,8 @@ import loadScript from '../../shared/utils/load-script'
 		 **********************/
 
 		initVideo() {
+			this.playerReady = false
+
 			const iframeContainer = document.querySelector('.post-content .embed--vimeo')
 			const iframe = iframeContainer.querySelector('.post-content .embed--vimeo iframe')
 			if (iframe) {
@@ -146,31 +148,14 @@ import loadScript from '../../shared/utils/load-script'
 					iframeContainer.classList.add('loaded')
 				}
 				
-				this.headerImg.insertAdjacentElement('beforeend', iframeContainer)
+				this.player = new Vimeo.Player(iframe)
+				this.player.ready().then(() => { this.playerReady = true })
+				
+				this.headerImg[0].insertAdjacentElement('beforeend', iframeContainer)
 
 				//this.manageHeaderState()
 			}
 		},
-
-		setPlaylistFade() {
-			const playlist = Array.from(this.playlistWrapper)[0]
-			if (playlist && playlist.scrollWidth > playlist.clientWidth) {
-				playlist.classList.add('scroll')
-				if (playlist.scrollLeft < playlist.offsetWidth - 20) {
-					playlist.classList.add('show-fade')
-				}
-			} else {
-				playlist.classList.remove('scroll')
-				playlist.classList.remove('show-fade')
-			}
-
-			playlist.addEventListener('scroll', () => {				
-				playlist.scrollLeft < playlist.offsetWidth - 50 ? playlist.classList.add('show-fade') : playlist.classList.remove('show-fade')
-			})
-		},
-
-
-		
 
 		/*****************
 		 * CUSTOM MARKUP *
@@ -179,20 +164,18 @@ import loadScript from '../../shared/utils/load-script'
 		customMarkup() {
 			this.playSVG = '<svg class="play-svg" xmlns="http://www.w3.org/2000/svg" width="63" height="79" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg>'
 
-			this.insertButtonControls()
+			this.insertPlayBtn()
 			this.insertPlaylist()
 			this.setPlaylistCurrentItem()
 			this.replaceSeriesCallout()
 		},
 
-		insertButtonControls() {
+		insertPlayBtn() {
 			const playBtnHTML = `<button class="play-button" aria-label="Play Video">${this.playSVG}</button>`
-
-			// play button
 			const headerText = document.querySelector('.post-header__text')
 			headerText.insertAdjacentHTML('beforeend', playBtnHTML)
 			const playBtn = document.querySelector('.play-button')
-			playBtn.addEventListener('click', () => this.playVideo())
+			playBtn.addEventListener('click', () => this.onPlay())
 		},
 
 		insertPlaylist() {
@@ -292,6 +275,14 @@ import loadScript from '../../shared/utils/load-script'
 			!r.inView(this.footer) ? document.body.classList.add('show-nav') : document.body.classList.remove('show-nav')
 		},
 
+		onPlay() {
+			if (this.playerReady) {
+				this.playVideo()
+			} else {
+				this.player.ready().then(() => this.playVideo())
+			}
+		},
+
 		playVideo() {
 			this.player.play().then(function () {
 				document.body.classList.add('playing')
@@ -320,6 +311,23 @@ import loadScript from '../../shared/utils/load-script'
 			})
 		},
 
+		setPlaylistFade() {
+			const playlist = this.playlistWrapper[0]
+			if (playlist && playlist.scrollWidth > playlist.clientWidth) {
+				playlist.classList.add('scroll')
+				if (playlist.scrollLeft < playlist.offsetWidth - 20) {
+					playlist.classList.add('show-fade')
+				}
+			} else {
+				playlist.classList.remove('scroll')
+				playlist.classList.remove('show-fade')
+			}
+
+			playlist.addEventListener('scroll', () => {				
+				playlist.scrollLeft < playlist.offsetWidth - 50 ? playlist.classList.add('show-fade') : playlist.classList.remove('show-fade')
+			})
+		},
+
 		/**************
 		 * NAVIGATION *
 		 **************/
@@ -338,10 +346,10 @@ import loadScript from '../../shared/utils/load-script'
 			window.scrollTo(0, 0)
 
 			this.insertContent(response)
-			this.insertButtonControls()
+			this.insertPlayBtn()
 			this.setPlaylistCurrentItem()
 			this.initVideo()
-			this.playVideo()
+			this.onPlay()
 			this.manageHistory()
 		},
 

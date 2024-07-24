@@ -107,11 +107,11 @@ body:not(.uprising) {
 				border-radius: 50%;
 				border: 1px solid white;
 				background: white;
+				cursor: pointer;
 
 				svg {
 					width: 40px;
 					height: 36px;
-					cursor: pointer;
 
 					path {
 						transition: fill 150ms ease;
