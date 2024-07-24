@@ -10,6 +10,10 @@ body.uprising {
 	--bright: #C5D5FF;
 	--accent: #1A1A1A;
 	--body: #{$basalt};
+	--white: #{$basalt};
+	--black: #EEE;
+	--pumice: #{$ash};
+	--ash: #{$pumice};
 }
 
 /// hide post subheader and header text before loading but only of video page, also added to inline styles of post
@@ -17,7 +21,7 @@ body:not(.uprising) {
 	.post-header__image {
 		opacity: 0;
 	}
-
+	.post-image-credit::before, 
 	.post-header__text,
 	.post-subheader {
 		display: none;
@@ -75,6 +79,10 @@ body:not(.uprising) {
 
 			&::before {
 				content: none;
+			}
+
+			a {
+				pointer-events: none;
 			}
 
 			&__section {
@@ -352,6 +360,7 @@ body:not(.uprising) {
 			&.intro-panel {
 				flex-direction: column;
 				width: 200px;
+				min-width: 200px;
 				padding-right: 20px;
 				border-right: 1px solid white;
 
@@ -415,6 +424,12 @@ body:not(.uprising) {
 
 		@media (min-width: $tablet) {	
 			&__nav {
+
+				&-item.intro-panel {
+					width: 240px;
+					min-width: 240px;
+				}
+
 				&-container {
 					z-index: 14;
 				}
