@@ -232,6 +232,7 @@ body:not(.uprising) {
 		&-container {
 			position: fixed;
 			left: 0;
+			bottom: -100%;
 			width: 100vw;
 			border-top: $default-border;
 			background: var(--body);
