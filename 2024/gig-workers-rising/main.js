@@ -71,6 +71,7 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		initArticle() {
+			this.renameRubric()
 			this.initVideo()
 			this.customMarkup()
 			this.setPlaylistFade()
@@ -98,7 +99,12 @@ import loadScript from '../../shared/utils/load-script'
 
 			// override placeholder item data w/ published item data, where available
 			allItems = allItems.map((item, idx) => {
-				return publishedItems[idx] ? publishedItems[idx] : item
+				if (publishedItems[idx]) {
+					publishedItems[idx]['title'] = item['title']
+					return publishedItems[idx]
+				} else {
+					return item
+				}
 			})
 
 			// override placeholder feed data w/ published feed data
@@ -161,6 +167,11 @@ import loadScript from '../../shared/utils/load-script'
 		 * CUSTOM MARKUP *
 		 *****************/
 
+		renameRubric() {
+			let rubric = document.querySelector('.post-header__text__section a')
+			rubric.innerHTML = 'Video'
+		}, 
+		
 		customMarkup() {
 			this.playSVG = '<svg class="play-svg" xmlns="http://www.w3.org/2000/svg" width="63" height="79" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg>'
 
@@ -251,7 +262,7 @@ import loadScript from '../../shared/utils/load-script'
 					<div class="series-callout__desc">${this.series.description}</div>
 					<div class="series-callout__collab">
 						This series is a collaboration with
-						<img src="/wp-content/projects/2024/gig-workers-rising/context-logo.svg">
+						<a href="https://www.context.news/"><img src="/wp-content/projects/2024/gig-workers-rising/context-logo.svg"></a>
 					</div>
 				`
 			}
