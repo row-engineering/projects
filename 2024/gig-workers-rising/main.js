@@ -95,17 +95,19 @@ import loadScript from '../../shared/utils/load-script'
 
 		saveData(previewFeed, publishedFeed) {
 			let allItems = previewFeed.items
-			const publishedItems = publishedFeed.items.reverse()	// reversed chronological order
+			if (publishedFeed.items) {
+				const publishedItems = publishedFeed.items.reverse()	// reversed chronological order
 
-			// override placeholder item data w/ published item data, where available
-			allItems = allItems.map((item, idx) => {
-				if (publishedItems[idx]) {
-					publishedItems[idx]['title'] = item['title']
-					return publishedItems[idx]
-				} else {
-					return item
-				}
-			})
+				// override placeholder item data w/ published item data, where available
+				allItems = allItems.map((item, idx) => {
+					if (publishedItems[idx]) {
+						publishedItems[idx]['title'] = item['title']
+						return publishedItems[idx]
+					} else {
+						return item
+					}
+				})
+			}
 
 			// override placeholder feed data w/ published feed data
 			previewFeed = Object.assign(previewFeed, publishedFeed)
@@ -119,9 +121,10 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		setInitialIdx() {
+			const postID = parseInt(new URL(location.href).searchParams.get('p'))
 			for (let i = 0, l = this.articles.length; i < l; i++) {
 				const article = this.articles[i]
-				if (this.articleMatches(article.link)) {
+				if (this.articleMatches(article.link) || postID === this.getArticlePostID(article)) {
 					this.currentIdx = i
 					break
 				}
@@ -134,6 +137,17 @@ import loadScript from '../../shared/utils/load-script'
 
 		articleMatches(path) {
 			return path && path.indexOf(location.pathname) > -1
+		},
+
+		getArticlePostID(article) {
+			switch (_row.env) {
+				case 'prod':
+					return article.prodId
+				case 'stag':
+					return article.stagingId
+				default:
+					return article.testId
+			}
 		},
 
 		/**********************
