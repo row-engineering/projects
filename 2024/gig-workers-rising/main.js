@@ -16,6 +16,7 @@ import loadScript from '../../shared/utils/load-script'
 		text: document.querySelector('.post-content'),
 		footer: document.querySelector('.footer-recirc'),
 		availableNavBtns: document.getElementsByClassName('uprising__nav-link--available'),
+		navBtns: document.getElementsByClassName('uprising__nav-link'),
 		playlistWrapper: document.getElementsByClassName('uprising__nav-wrapper'),
 
 		fetchFeeds() {
@@ -121,13 +122,17 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		setInitialIdx() {
+			this.isPreview = false
 			const postID = parseInt(new URL(location.href).searchParams.get('p'))
 			for (let i = 0, l = this.articles.length; i < l; i++) {
 				const article = this.articles[i]
-				if (this.articleMatches(article.link) || postID === this.getArticlePostID(article)) {
+				if (postID === this.getArticlePostID(article)) {
+					this.isPreview = true
+				}
+				if (this.articleMatches(article.link) || this.isPreview) {
 					this.currentIdx = i
 					break
-				}
+				} 
 			}
 
 			if (this.currentIdx < 0) {
@@ -142,11 +147,11 @@ import loadScript from '../../shared/utils/load-script'
 		getArticlePostID(article) {
 			switch (_row.env) {
 				case 'prod':
-					return article.prodId
+					return article.id.prod
 				case 'stag':
-					return article.stagingId
+					return article.id.stag
 				default:
-					return article.testId
+					return article.id.dev
 			}
 		},
 
@@ -266,6 +271,16 @@ import loadScript from '../../shared/utils/load-script'
 				item.className = isCurrent ? 'uprising__nav-item uprising__nav-item--current' : 'uprising__nav-item'
 				btn.disabled = isCurrent ? true : false
 			})
+
+			if (this.isPreview) {
+				const currentButton = Array.from(this.navBtns)[this.currentIdx] 
+				const item = currentButton.closest('.uprising__nav-item')
+				const videoCover = item.querySelector('.video-cover')
+
+				videoCover.innerHTML = 'Now showing'
+				item.className = 'uprising__nav-item uprising__nav-item--current'
+				currentButton.disabled = true
+			}
 		},
 
 		replaceSeriesCallout() {
