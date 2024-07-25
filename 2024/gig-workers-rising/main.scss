@@ -143,7 +143,7 @@ body:not(.uprising) {
 			}
 		}
 
-		@media (min-width: $maxwidth) {
+		@media (min-width: 1440px) {
 			width: min(100vw, 1000px);
 			height: min(56.25vw, 562.5px);
 		}
@@ -423,8 +423,6 @@ body:not(.uprising) {
 		}
 
 		@media (min-width: $tablet) {	
-			&__nav {
-
 				&-item.intro-panel {
 					width: 240px;
 					min-width: 240px;
@@ -433,11 +431,28 @@ body:not(.uprising) {
 				&-container {
 					z-index: 14;
 				}
-		
+						
 				&-wrapper {
 					padding: 14px;
+					column-gap: 20px;
 				}
-			}
+
+				&-idx {
+					font-size: 1.4rem;
+				}
+
+				&-link {
+					width: 130px;
+
+					.image {
+						width: 130px;
+						height: auto;
+
+						.video-cover  {
+							letter-spacing:1px;
+						}	
+					}	
+				}
 		}
 	}
 
@@ -450,11 +465,13 @@ body:not(.uprising) {
 		padding-top: 20px;
     padding-bottom: 0;
 		border-top: 2px solid var(--bright);
+		border-bottom: none;
 
 		&__wrapper {
 			width: 100%;
 			border-radius: 0;
 			background-color: var(--accent);
+			pointer-events: none;
 		}
 
 		&__arrow {
