@@ -141,18 +141,21 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		articleMatches(path) {
-			return path && path.indexOf(location.pathname) > -1
+			return path && path.indexOf(location.pathname) > -1 && location.pathname.length > 1
 		},
 
 		getArticlePostID(article) {
-			switch (_row.env) {
-				case 'prod':
-					return article.id.prod
-				case 'stag':
-					return article.id.stag
-				default:
-					return article.id.dev
+			if (article.id) {
+				switch (_row.env) {
+					case 'prod':
+						return article.id.prod
+					case 'stag':
+						return article.id.stag
+					default:
+						return article.id.dev
+				}
 			}
+			return false
 		},
 
 		/**********************
@@ -273,13 +276,14 @@ import loadScript from '../../shared/utils/load-script'
 			})
 
 			if (this.isPreview) {
-				const currentButton = Array.from(this.navBtns)[this.currentIdx] 
+				const hasNavigated = document.querySelectorAll('.uprising__nav-item--current').length > 1
+				const currentButton = hasNavigated ? Array.from(this.navBtns)[Array.from(this.availableNavBtns).length] : Array.from(this.navBtns)[this.currentIdx] 
 				const item = currentButton.closest('.uprising__nav-item')
 				const videoCover = item.querySelector('.video-cover')
 
-				videoCover.innerHTML = 'Now showing'
-				item.className = 'uprising__nav-item uprising__nav-item--current'
-				currentButton.disabled = true
+				videoCover.innerHTML = hasNavigated ? this.playSVG : 'Now showing'
+				item.className = hasNavigated ? 'uprising__nav-item' : 'uprising__nav-item uprising__nav-item--current'
+				currentButton.disabled = hasNavigated ? true : false
 			}
 		},
 
