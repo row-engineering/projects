@@ -17,7 +17,7 @@ import loadScript from '../../shared/utils/load-script'
 		footer: document.querySelector('.footer-recirc'),
 		availableNavBtns: document.getElementsByClassName('uprising__nav-link--available'),
 		navBtns: document.getElementsByClassName('uprising__nav-link'),
-		playlistWrapper: document.getElementsByClassName('uprising__nav-wrapper'),
+		playlistContainer: document.getElementsByClassName('uprising__nav-container'),
 
 		fetchFeeds() {
 			const previewFeedPath = '/wp-content/projects/2024/gig-workers-rising/articles.json'
@@ -356,10 +356,10 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		setPlaylistFade() {
-			const playlist = this.playlistWrapper[0]
-			if (playlist && playlist.scrollWidth > playlist.clientWidth) {
+			const playlist = this.playlistContainer[0]
+			if (playlist && playlist.scrollWidth > playlist.clientWidth + 20) {
 				playlist.classList.add('scroll')
-				if (playlist.scrollLeft < playlist.offsetWidth - 20) {
+				if (playlist.scrollWidth - playlist.clientWidth - 20) {
 					playlist.classList.add('show-fade')
 				}
 			} else {
@@ -367,8 +367,8 @@ import loadScript from '../../shared/utils/load-script'
 				playlist.classList.remove('show-fade')
 			}
 
-			playlist.addEventListener('scroll', () => {				
-				playlist.scrollLeft < playlist.offsetWidth - 50 ? playlist.classList.add('show-fade') : playlist.classList.remove('show-fade')
+			playlist.addEventListener('scroll', () => {		
+				playlist.scrollLeft < playlist.scrollWidth - playlist.clientWidth - 20 ? playlist.classList.add('show-fade') : playlist.classList.remove('show-fade')
 			})
 		},
 
