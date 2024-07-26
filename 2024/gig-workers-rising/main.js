@@ -330,7 +330,7 @@ import loadScript from '../../shared/utils/load-script'
 				document.body.classList.add('playing')
 				gtag('event', 'video_play_vimeo')
 			}).catch(error => {
-				console.info('Errpr.', error);
+				this.player.setVolume(0).then(this.player.play())
 		});
 		},
 
