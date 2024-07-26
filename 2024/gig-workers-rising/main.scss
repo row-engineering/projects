@@ -240,7 +240,8 @@ body:not(.uprising) {
 			background: var(--body);
 			transition: bottom ease 300ms;
 			z-index: 101;
-
+			overflow: scroll;
+			
 			.show-nav & {
 				bottom: 0;
 			}
