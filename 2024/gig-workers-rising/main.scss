@@ -187,15 +187,15 @@ body:not(.uprising) {
 
 		.post-header {
 			width: 100vw;
-			height: calc(100vh - 169px);
+			height: calc((var(--vh, 1vh) * 100) - 169px);
 
 			&__image #featured-video-player {
 				width: calc(177vh - 300.4444px);
-        height: calc(100vh - 169px);
+        height: calc((var(--vh, 1vh) * 100) - 169px);
 
 				iframe {
 					width: calc(177vh - 300.4444px);
-					height: calc(100vh - 169px);				
+					height: calc((var(--vh, 1vh) * 100) - 169px);				
 					min-width: none;
 					min-height: none;
 				}
