@@ -96,8 +96,9 @@ body:not(.uprising) {
 
 			&__title {
 				text-align: center;
-				font-size: 4.5rem;
+				font-size: 4rem;
 				padding: 0 10px;
+				margin-top: 0.5em
 			}
 
 			&__dek {
@@ -105,8 +106,8 @@ body:not(.uprising) {
 			}
 
 			.play-button {
-				width: 80px;
-				height: 80px;
+				width: 65px;
+				height: 65px;
 				margin-top: 20px;
 				padding-top: 6px;
 				padding-left: 10px;
@@ -118,8 +119,8 @@ body:not(.uprising) {
 				cursor: pointer;
 
 				svg {
-					width: 40px;
-					height: 36px;
+					width: 24px;
+					height: 30px;
 
 					path {
 						transition: fill 300ms ease;
@@ -141,6 +142,18 @@ body:not(.uprising) {
 					}
 				}
 			}
+
+			@media (min-width: $tablet) {
+				.play-button {
+					width: 80px;
+					height: 80px;
+	
+					svg {
+						width: 40px;
+						height: 36px;	
+					}
+				}
+			}
 		}
 
 		@media (min-width: 1500px) {
@@ -150,7 +163,7 @@ body:not(.uprising) {
 	}
 
 	.post-image-credit {
-		position: relative;
+		display: none;
 	}
 
 	.post-subheader__byline {
@@ -162,6 +175,7 @@ body:not(.uprising) {
 			font-size: 4.8rem;
 			/* stylelint-disable-next-line declaration-no-important */
 			max-width: min(calc(100vw - 40px), 800px) !important;
+			margin-top: 0;
 		}
 	}
 
@@ -245,6 +259,37 @@ body:not(.uprising) {
 			.show-nav & {
 				bottom: 0;
 			}
+
+			&.scroll {
+				&::before {
+					content: url("data:image/svg+xml; utf8, <svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 33 52'><path d='M6 42L26 22.3077L6 2' stroke='white' fill='none' stroke-width='3'/></svg>");
+					position: fixed;
+					right: 20px;
+					bottom: 80px;
+					height: 26px;
+					width: 20px;
+					z-index: 2;
+					opacity: 0;
+				}
+
+				&::after {
+					content: "";
+					position: fixed;
+					right: 0;
+					bottom: 0;
+					height: 168px;
+					width: 100px;
+					background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--body) 90%);
+					opacity: 0;
+				}
+
+				&.show-fade {
+					&::before, &::after {
+						opacity: 1;
+					}
+				}
+			}
+
 		}
 
 		&-wrapper {
@@ -257,38 +302,6 @@ body:not(.uprising) {
 			-ms-overflow-style: none;
 			scrollbar-width: none;
 			scroll-snap-type: x mandatory;
-
-			&.scroll {
-				justify-content: left;
-
-				&::before {
-					content: url("data:image/svg+xml; utf8, <svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 33 52'><path d='M6 42L26 22.3077L6 2' stroke='white' fill='none' stroke-width='3'/></svg>");
-					position: absolute;
-					right: 20px;
-					top: calc(50% - 13px);
-					height: 26px;
-					width: 20px;
-					z-index: 2;
-					opacity: 0;
-				}
-
-				&::after {
-					content: "";
-					position: absolute;
-					right: 0;
-					top: 0;
-					height: 100%;
-					width: 100px;
-					background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--body) 90%);
-					opacity: 0;
-				}
-
-				&.show-fade {
-					&::before, &::after {
-						opacity: 1;
-					}
-				}
-			}
 
 			h3 {
 				font-family: $moderat;
@@ -438,6 +451,12 @@ body:not(.uprising) {
 				&-wrapper {
 					padding: 14px;
 					column-gap: 20px;
+
+					&.scroll {
+						&::after {
+							height: 142px;
+						}
+					}
 				}
 
 				&-idx {
