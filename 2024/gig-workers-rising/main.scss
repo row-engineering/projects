@@ -248,13 +248,13 @@ body:not(.uprising) {
 
 		&-wrapper {
 			display: flex;
-			width: 100vw;
-			justify-content: center;
+			width: fit-content;
+			margin: auto;
+			padding: 40px 20px 20px 20px;
+			column-gap: 30px;
 			overflow-x: scroll;
 			-ms-overflow-style: none;
 			scrollbar-width: none;
-			padding: 40px 20px 20px 20px;
-			column-gap: 30px;
 			scroll-snap-type: x mandatory;
 
 			&.scroll {
