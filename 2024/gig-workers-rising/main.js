@@ -180,8 +180,6 @@ import loadScript from '../../shared/utils/load-script'
 				this.player.ready().then(() => { this.playerReady = true })
 				
 				this.headerImg[0].insertAdjacentElement('beforeend', iframeContainer)
-
-				//this.manageHeaderState()
 			}
 		},
 
@@ -331,28 +329,9 @@ import loadScript from '../../shared/utils/load-script'
 			this.player.play().then(function () {
 				document.body.classList.add('playing')
 				gtag('event', 'video_play_vimeo')
-			})
-		},
-
-		manageHeaderState() {
-			let that = this
-			this.player.on('pause', function(data) {
-				document.body.classList.remove('playing')
-				that.player.getPaused().then(function(paused) {
-				})
-			})
-
-			this.player.on('play', function() {
-				if (!document.body.classList.contains('playing')) {
-					document.body.classList.add('playing')
-					}
-			})
-
-			this.player.on('bufferstart', function() {
-				if (!document.body.classList.contains('playing')) {
-					document.body.classList.add('playing')
-					}
-			})
+			}).catch(error => {
+				console.info('Errpr.', error);
+		});
 		},
 
 		setPlaylistFade() {
