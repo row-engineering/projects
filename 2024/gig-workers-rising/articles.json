@@ -18,7 +18,12 @@
 			"title": "“We’re all fighting the giant”: Gig workers around the world are finally organizing",
 			"videoId": "835965520",
 			"thumbnailSrc": "https://149346090.v2.pressablecdn.com/wp-content/projects/2024/gig-workers-rising/assets/HCMC.jpg",
-			"releaseMonth": "September"
+			"releaseMonth": "September",
+			"id": {
+				"prod": 72261,
+				"stag": 54362,
+				"dev": 72261
+			}
 		},
 		{
 			"title": "Aches, pains, and no health insurance for aging gig workers",
