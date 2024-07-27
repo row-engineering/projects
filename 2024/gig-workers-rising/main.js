@@ -164,7 +164,6 @@ import loadScript from '../../shared/utils/load-script'
 
 		initVideo() {
 			this.playerReady = false
-
 			const iframeContainer = document.querySelector('.post-content .embed--vimeo')
 			const iframe = iframeContainer.querySelector('.post-content .embed--vimeo iframe')
 			if (iframe) {
@@ -330,8 +329,15 @@ import loadScript from '../../shared/utils/load-script'
 				document.body.classList.add('playing')
 				gtag('event', 'video_play_vimeo')
 			}).catch(error => {
+				document.body.classList.add('playing')
 				this.player.setVolume(0)
-				console.warn(error)
+				const callback = () => {
+					this.player.play()
+					window.removeEventListener('mousedown', callback)
+					window.removeEventListener('scroll', callback)
+				}
+				window.addEventListener('mousedown', callback)
+				window.addEventListener('scroll', callback)
 		});
 		},
 
