@@ -330,7 +330,6 @@ import loadScript from '../../shared/utils/load-script'
 				gtag('event', 'video_play_vimeo')
 			}).catch(error => {
 				document.body.classList.add('playing')
-				this.player.setVolume(0)
 				const callback = () => {
 					this.player.play()
 					window.removeEventListener('mousedown', callback)
