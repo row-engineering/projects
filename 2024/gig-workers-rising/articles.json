@@ -4,10 +4,10 @@
 	"description": "The gig economy has changed how we work, live, and communicate. It has also led to tens of millions of jobs, creating a new class of workers without the rights or protections most of us take for granted. Now, gig workers are fighting back. From Ho Chi Minh City to Johannesburg, workers are organizing online and offline, building makeshift support systems, and holding companies accountable. These are the stories of some of those workers who are helping reinvent the rules of the global gig economy.",
 	"items": [
 		{
-			"title": "The AI boom is fueled by cheap labor. It doesn’t need to be.",
+			"title": "Beauticians in India",
 			"videoId": "712164428",
-			"thumbnailSrc": "https://149346090.v2.pressablecdn.com/wp-content/projects/2024/gig-workers-rising/assets/CDMX.jpg",
-			"releaseMonth": "August",
+			"thumbnailSrc": "https://149346090.v2.pressablecdn.com/wp-content/projects/2024/gig-workers-rising/assets/hyderabad.jpg",
+			"releaseMonth": "July",
 			"id": {
 				"prod": 74212,
 				"stag": 54359,
@@ -15,7 +15,7 @@
 				}
 		},
 		{
-			"title": "“We’re all fighting the giant”: Gig workers around the world are finally organizing",
+			"title": "Extreme weather in Vietnam",
 			"videoId": "835965520",
 			"thumbnailSrc": "https://149346090.v2.pressablecdn.com/wp-content/projects/2024/gig-workers-rising/assets/HCMC.jpg",
 			"releaseMonth": "September",
@@ -26,15 +26,15 @@
 			}
 		},
 		{
-			"title": "Aches, pains, and no health insurance for aging gig workers",
+			"title": "Crime in South Africa",
 			"videoId": "",
-			"thumbnailSrc": "https://149346090.v2.pressablecdn.com/wp-content/projects/2024/gig-workers-rising/assets/hyderabad.jpg",
+			"thumbnailSrc": "https://149346090.v2.pressablecdn.com/wp-content/projects/2024/gig-workers-rising/assets/johannesburg.jpg",
 			"releaseMonth": "October"
 		},
 		{
-			"title": "Women battle discrimination to fight for gig worker rights in Thailand",
+			"title": "Safety in Mexico",
 			"videoId": "",
-			"thumbnailSrc": "https://149346090.v2.pressablecdn.com/wp-content/projects/2024/gig-workers-rising/assets/johannesburg.jpg",
+			"thumbnailSrc": "https://149346090.v2.pressablecdn.com/wp-content/projects/2024/gig-workers-rising/assets/CDMX.jpg",
 			"releaseMonth": "November"
 		}
 	]
