@@ -392,7 +392,7 @@ body:not(.uprising) {
 					font-size: 1.4rem;
 					line-height: 1.2;
 					color: $pumice;
-					@include overflow-line-ellipsis(3);
+					@include overflow-line-ellipsis(4);
 				}
 			}
 
@@ -441,8 +441,12 @@ body:not(.uprising) {
 
 		@media (min-width: $tablet) {	
 				&-item.intro-panel {
-					width: 240px;
-					min-width: 240px;
+					width: 280px;
+					min-width: 280px;
+
+					p {
+						@include overflow-line-ellipsis(3);
+					}
 				}
 
 				&-container {
