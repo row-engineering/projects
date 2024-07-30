@@ -35,22 +35,8 @@
 	.video-candy {
 		.image__container {
 			position: relative;
-
-			.preacher-emojis {
-				position: absolute;
-
-				&:first-of-type {
-					top: 0;
-					right: 0;
-					transform: translate(20%, 0%);
-				}
-
-				&:last-of-type {
-					bottom: 0;
-					left: 0;
-					transform: translate(-20%, 0%);
-				}
-			}
+			max-width: 300px;
+			margin: 0 auto;
 		}
 
 		// remove phone styling around video
@@ -60,6 +46,23 @@
 			&::before,
 			&::after {
 				content: none;
+			}
+		}
+
+		.preacher-emojis {
+			position: absolute;
+			border: none;
+
+			&[data-idx="1"] {
+				top: 0;
+				right: 0;
+				transform: translate(20%, 0%);
+			}
+
+			&[data-idx="2"] {
+				bottom: 0;
+				left: 0;
+				transform: translate(-20%, 0%);
 			}
 		}
 	}

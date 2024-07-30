@@ -62,8 +62,8 @@ import shuffle from '../../shared/utils/shuffle'
 
 		insertEmojis(container, emojiCount) {
 			const emojis = this.randomMix(emojiCount)
-			emojis.forEach(emoji => {
-				container.insertAdjacentHTML('beforeend', this.emojiImg(emoji))
+			emojis.forEach((emoji, idx) => {
+				container.insertAdjacentHTML('beforeend', this.emojiImg(emoji, idx))
 			})
 
 			if (!container.closest('.unloaded')) {
@@ -71,8 +71,8 @@ import shuffle from '../../shared/utils/shuffle'
 			}
 		},
 
-		emojiImg(emoji) {
-			return `<img class="preacher-emojis" data-src="/wp-content/projects/2024/preacher-emojis/assets/${emoji}.png">`
+		emojiImg(emoji, idx) {
+			return `<img class="preacher-emojis" data-src="/wp-content/projects/2024/preacher-emojis/assets/${emoji}.png" data-idx="${idx + 1}">`
 		},
 
 		randomMix(count = 1) {
