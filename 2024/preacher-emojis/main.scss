@@ -56,13 +56,13 @@
 			&[data-idx="1"] {
 				top: 0;
 				right: 0;
-				transform: translate(20%, 0%);
+				transform: translate(20%, -20%);
 			}
 
 			&[data-idx="2"] {
 				bottom: 0;
 				left: 0;
-				transform: translate(-20%, 0%);
+				transform: translate(-20%, 20%);
 			}
 		}
 	}
