@@ -292,7 +292,7 @@ import loadScript from '../../shared/utils/load-script'
 					<div class="series-callout__desc">${this.series.description}</div>
 					<div class="series-callout__collab">
 						This series is a collaboration with
-						<a href="https://www.context.news/"><img src="/wp-content/projects/2024/gig-workers-rising/context-logo.svg"></a>
+						<a href="https://www.context.news/" aria-label="read more about context newsroom"><img src="/wp-content/projects/2024/gig-workers-rising/context-logo.svg" alt="context newsroom logo"></a>
 					</div>
 				`
 			}
