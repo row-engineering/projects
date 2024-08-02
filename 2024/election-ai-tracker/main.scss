@@ -176,7 +176,7 @@ html {
 	/*********** INTRO ***********/
 	&__intro {
 		p {
-			font-family: $moderat;
+			font-family: $sans-serif;
 			font-size: 1.8rem;
 			margin-bottom: .5em;
 
@@ -216,7 +216,7 @@ html {
 
 	/*********** COLLABORATION CREDIT ***********/
 	&__collab {
-		font-family: $moderat;
+		font-family: $sans-serif;
 		font-size: 1.1rem;
 		text-align: center;
 		margin: 40px 0;
@@ -253,7 +253,7 @@ html {
 
 		li {
 			position: relative;
-			font-family: $moderat;
+			font-family: $sans-serif;
 			font-size: 1.4rem;
 			font-weight: bold;
 			margin-bottom: 5px;
@@ -807,7 +807,7 @@ html {
 		}
 
 		&-head {
-			font-family: $moderat;
+			font-family: $sans-serif;
 			font-size: 2.2rem;
 			margin-bottom: 6px !important;
 		}
@@ -1049,7 +1049,7 @@ html {
 			}
 
 			ul li {
-				font-family: $moderat;
+				font-family: $sans-serif;
 				font-size: 1.6rem;
 				padding-left: 0;
 
@@ -1137,7 +1137,7 @@ html {
 		}
 
 		p {
-			font-family: $moderat;
+			font-family: $sans-serif;
 			font-size: 1.6rem;
 		}
 	}

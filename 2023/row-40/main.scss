@@ -285,7 +285,7 @@ html {
 		margin-bottom: 100px;
 
 		p.has-drop-cap {
-			font-family: $moderat;
+			font-family: $sans-serif;
 			line-height: 1.45;
 
 			& > span:first-child {
@@ -320,7 +320,7 @@ html {
 		}
 
 		strong {
-			font-family: $moderat;
+			font-family: $sans-serif;
 			color: black;
 			background-color: #FFE9CF;
 			padding: 2px 5px;
@@ -573,7 +573,7 @@ html {
 			}
 
 			p {
-				font-family: $moderat;
+				font-family: $sans-serif;
 				font-size: 1.6rem;
 
 				a:not(:hover) {
@@ -597,7 +597,7 @@ html {
 					}
 
 					> strong {
-						font-family: $moderat;
+						font-family: $sans-serif;
 						font-size: 1.8rem;
 					}
 
@@ -610,7 +610,7 @@ html {
 		}
 
 		> p strong {
-			font-family: $moderat;
+			font-family: $sans-serif;
 			font-size: 1.8rem;
 			padding: 5px;
     	border-radius: 5px;
@@ -742,7 +742,7 @@ html {
 			border-top: 2px solid $pumice;
 
 			strong {
-				font-family: $moderat;
+				font-family: $sans-serif;
 			}
 		}
 

@@ -67,12 +67,12 @@
   .cc {
     // TEXT GRAPHICS
     &-graphic {
-      font-family: $moderat;
+      font-family: $sans-serif;
       text-align: center;
 
       svg {
         text {
-          font-family: $moderat;
+          font-family: $sans-serif;
           fill: black;
         }
       }
@@ -146,7 +146,7 @@
     &__leadup,
     &__interstitial {
       p {
-        font-family: $moderat;
+        font-family: $sans-serif;
         text-align: center;
       }
 
@@ -206,7 +206,7 @@
     // INTRO
     &__intro {
       p.has-drop-cap {
-        font-family: $moderat;
+        font-family: $sans-serif;
         line-height: 1.45;
 
         > span:first-child {
@@ -257,7 +257,7 @@
 
         &__subject,
         &__euphemism {
-          font-family: $moderat;
+          font-family: $sans-serif;
           line-height: 1.2;
         }
 
