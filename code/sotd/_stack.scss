@@ -62,7 +62,7 @@
 
 		&-expl {
 			@include overflow-line-ellipsis(4);
-			font-family: $gtsectra;
+			font-family: $serif;
 			font-size: 1.4rem;
 
 			&.expanded {
@@ -84,7 +84,7 @@
 
 			.sotd-src {
 				@include overflow-width-ellipsis();
-				font-family: $gtsectra;
+				font-family: $serif;
 				font-style: italic;
 				font-size: 1.2rem;
 				max-width: 60%;

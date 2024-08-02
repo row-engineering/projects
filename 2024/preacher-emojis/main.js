@@ -1,3 +1,5 @@
+// https://restofworld.org/2024/kenya-virtual-churches-preachers/
+
 import shuffle from '../../shared/utils/shuffle'
 
 (function() {

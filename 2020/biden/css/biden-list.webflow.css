@@ -209,11 +209,11 @@ ol {
 }
 
 .introparagraph {
-  font-family: 'Gt sectra book';
+  font-family: Georgia;
   color: #fff3fa;
   font-size: 34px;
   line-height: 1.35em;
-  font-weight: 400;
+  font-weight: 100;
   text-align: left;
 }
 
@@ -305,7 +305,7 @@ ol {
   display: block;
   width: 100%;
   margin-bottom: 15px;
-  font-family: 'Gt Sectra', sans-serif;
+  font-family: Georgia, serif;
   color: #000;
   font-size: 21px;
   line-height: 1.55em;
@@ -315,7 +315,7 @@ ol {
   margin-bottom: 0px;
   padding-bottom: 25px;
   border-bottom: 1px solid #cacaca;
-  font-family: 'Gt Sectra', sans-serif;
+  font-family: Georgia, serif;
   color: #000;
   font-size: 26px;
   line-height: 1.45em;
@@ -370,7 +370,8 @@ ol {
 
 .paragraph {
   margin-top: 10px;
-  font-family: 'Gt sectra book';
+  font-family: Georgia;
+	font-weight: 100;
   font-size: 18px;
   line-height: 1.55em;
 }
@@ -466,7 +467,7 @@ ol {
 .dek {
   max-width: 840px;
   margin-bottom: 15px;
-  font-family: 'Gt Sectra', sans-serif;
+  font-family: Georgia, serif;
   color: #fff;
   font-size: 26px;
   line-height: 1.35em;
@@ -1122,23 +1123,10 @@ ol {
   font-display: swap;
 }
 @font-face {
-  font-family: 'Gt Sectra';
-  src: url('../fonts/GT-Sectra-Book.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
   font-family: 'Input Mono';
   src: url('../fonts/InputMono-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: 'Gt Sectra';
-  src: url('../fonts/GT-Sectra-Book-Italic.otf') format('opentype');
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap; */
-}
+*/
