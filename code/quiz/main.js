@@ -5,9 +5,10 @@ import svgs from './svgs'
 
 (function () {
 	const Quiz = {
+		article: document.querySelector('article'),
+		postContent: document.querySelector('.post-content'),
+
 		init() {
-			let index = document.currentScript.getAttribute('data-idx')
-			this.article = index ? document.querySelector(`article:nth-child(${index})`) : document.querySelector('article')
 			this.article.classList.add('quiz')
 
 			this.correctAnswers = 0
@@ -30,6 +31,7 @@ import svgs from './svgs'
 		insertQuiz() {
 			const insertionPt = this.article.querySelector('.post-content .chapter_break, .post-content hr')
 			if (insertionPt) {
+				// questions = this.getQuizData()
 				this.removeFallbackMarkup(insertionPt)
 				this.insertQuizMarkup(insertionPt)
 
@@ -110,39 +112,30 @@ import svgs from './svgs'
 		},
 
 		insertCounter() {
-			const postContent = this.article.querySelector('.post-content')
 			const counterHTML = `
 				<div class="quiz-counter">
 					<div class="quiz-counter__wrapper">
-						<div class="quiz-cart quiz-counter__icon">
-							<div class="quiz-counter__icon-cart">
-								${svgs.cart}
-							</div>
-							<span class="quiz-correct quiz-cart__icon-number">0</span>
-						</div>
-						<div class="quiz-counter__text">
-							<span class="quiz-correct">0</span>/${this.totalQuestions} correct
-						</div>
+						<span class="quiz-counter__count">
+							<span class="quiz-correct">0</span>/${this.totalQuestions}
+						</span>
+						<span class="quiz-counter__text meta">
+							correct
+						</span>
 					</div>
 				</div>
 			`
-			postContent.insertAdjacentHTML('beforeend', counterHTML)
+			this.postContent.insertAdjacentHTML('beforeend', counterHTML)
 		},
 
 		insertSummary() {
-			const postContent = this.article.querySelector('.post-content')
 			const summaryHTML = `
 				<div class="quiz-summary unstarted">
 					<div class="quiz-summary__msg">Looks like there are still some questions left. Answer them all to see your results.</div>
-					<div class="quiz-cart quiz-summary__icon">
-						${svgs.cart}
-						<span class="quiz-correct quiz-cart__number">0</span>
-					</div>
 					<div class="quiz-summary__content">
 						<div class="quiz-summary__content-count">
 							You correctly guessed
 							<br/>
-							<span class="quiz-correct">0</span> out of <span>${this.totalQuestions}</span> items in the cart.
+							<span class="quiz-correct">0</span> out of <span>${this.totalQuestions}</span> questions.
 						</div>
 						<div class="article-share">
 							${this.getShareTools()}
@@ -150,7 +143,7 @@ import svgs from './svgs'
 					</div>
 				</div>
 			`
-			postContent.insertAdjacentHTML('beforeend', summaryHTML)
+			this.postContent.insertAdjacentHTML('beforeend', summaryHTML)
 
 			if (window.Sharing) {
 				Sharing.customize()
@@ -203,12 +196,6 @@ import svgs from './svgs'
 			answerBtns.forEach(btn => {
 				btn.addEventListener('click', () => this.answer(btn.parentElement))
 			})
-
-			this.counterCart = document.querySelector('.quiz-counter__icon')
-			if (window.matchMedia('(hover:hover)').matches) {
-				this.counterCart.addEventListener('mouseenter', () => this.animateCart())
-			}
-			this.counterCart.addEventListener('click', () => this.animateCart())
 		},
 
 		answer(option) {
