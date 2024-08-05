@@ -35,7 +35,7 @@
 			margin-bottom: 20px;
 
 			> li {
-				font-family: $moderat;
+				font-family: $sans-serif;
 				line-height: 1.25;
 				margin-bottom: 8px;
 
@@ -87,7 +87,7 @@
 				> li {
 					&:nth-child(2) {
 						font-size: 2rem;
-						font-family: $moderat;
+						font-family: $sans-serif;
 						line-height: 1.2;
 						text-transform: none;
 						font-weight: bold;
@@ -126,7 +126,7 @@
 					padding-bottom: 8px;
 	
 					& + h6 + p {
-						font-family: $moderat;
+						font-family: $sans-serif;
 						font-size: 1.6rem;
 						line-height: 1.2;
 						max-width: 300px;
@@ -166,7 +166,7 @@
 			> p:nth-last-of-type(2),
 			> p:nth-last-of-type(1) a,
 			> p:nth-last-of-type(2) a {
-				font-family: $moderat;
+				font-family: $sans-serif;
 				font-size: 1.6rem;
 				color: var(--ash, $ash);
 			}
@@ -235,7 +235,7 @@
 		&:not(.recommended) p:nth-last-of-type(2),
 		& + p {
 			color: var(--ash, ash);
-			font-family: $moderat;
+			font-family: $sans-serif;
 			font-size: 1.8rem;
 
 			a {

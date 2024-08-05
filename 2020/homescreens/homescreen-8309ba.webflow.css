@@ -176,7 +176,7 @@ body {
 	-webkit-align-self: flex-end;
 	-ms-flex-item-align: end;
 	align-self: flex-end;
-	font-family: "GT Sectra", sans-serif;
+	font-family: Georgia, serif;
 	color: #000;
 	font-size: 36px;
 	line-height: 1.2em;
@@ -280,7 +280,7 @@ body {
 	-ms-flex-item-align: center;
 	-ms-grid-row-align: center;
 	align-self: center;
-	font-family: "GT Sectra", sans-serif;
+	font-family: Georgia, serif;
 	color: #000;
 	font-size: 21px;
 	line-height: 1.55em;
@@ -386,7 +386,7 @@ body {
 	padding-bottom: 0px;
 	padding-left: 20px;
 	border-left: 3px solid #0dcc6c;
-	font-family: "GT Sectra", sans-serif;
+	font-family: Georgia, serif;
 	color: #111;
 	font-size: 21px;
 	line-height: 1.55em;
@@ -504,7 +504,7 @@ body {
   }
   
   .text-block-caption {
-	font-family: "GT Sectra", sans-serif;
+	font-family: Georgia, serif;
 	color: #000;
 	font-size: 21px;
 	line-height: 1.35em;

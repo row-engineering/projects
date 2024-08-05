@@ -742,7 +742,7 @@ html {
 						}
 
 						&:not(:first-child) {
-							font-family: $gtsectra;
+							font-family: $serif;
 						}
 					}
 
@@ -754,7 +754,7 @@ html {
 
 					.pullquote {
 						p {
-							font-family: $gtsectra;
+							font-family: $serif;
 							font-size: 2.8rem;
 						}
 					}
@@ -899,7 +899,7 @@ html {
 				}
 
 				&__dek {
-					font-family: $moderat;
+					font-family: $sans-serif;
 					font-weight: normal;
 					font-size: 1.8rem;
 					margin-bottom: 3rem;
@@ -1367,7 +1367,7 @@ html {
 				}
 
 				figcaption {
-					font-family: $moderat;
+					font-family: $sans-serif;
 					color: white;
 					font-size: 1.8rem;
 					line-height: 1.1;

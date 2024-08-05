@@ -11,7 +11,7 @@ const svgs = {
             font-size: 55px;
           }
           .cc__header-svg--mobile .dek {
-            font-family: 'GT Sectra', serif;
+            font-family: 'Georgia', serif;
             font-size: 20px;
           }
           .cc__header-svg--mobile .byline {
@@ -47,7 +47,7 @@ const svgs = {
             font-size: 100px;
           }
           .cc__header-svg--desktop .dek {
-            font-family: 'GT Sectra', serif;
+            font-family: 'Georgia', serif;
             font-size: 28px;
           }
           .cc__header-svg--desktop .byline {

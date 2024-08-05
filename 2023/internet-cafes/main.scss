@@ -211,11 +211,11 @@
 	// content
 	.post-content {
 		>p.has-drop-cap {
-			font-family: $gtsectra;
+			font-family: $serif;
 			font-size: 2.4rem;
 
 			&>span:first-child {
-				font-family: $moderat;
+				font-family: $sans-serif;
 				text-align: left;
 				min-width: fit-content;
 				color: transparent;
@@ -358,7 +358,7 @@
 
 				&__cafe {
 					text-align: right;
-					font-family: $moderat;
+					font-family: $sans-serif;
 					font-size: 5.5rem;
 					z-index: 10;
 					color: transparent;
@@ -379,7 +379,7 @@
 
 				&__dek {
 					@include article-width;
-					font-family: $moderat;
+					font-family: $sans-serif;
 					margin-top: 0;
 					margin-bottom: 0;
 				}

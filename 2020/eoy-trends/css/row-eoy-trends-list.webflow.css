@@ -141,7 +141,7 @@ ol {
   display: block;
   margin-top: 15px;
   margin-bottom: 0px;
-  font-family: "GT Sectra",serif;
+  font-family: Georgia,serif;
   color: #000;
   font-size: 21px;
   line-height: 1.55em;
@@ -156,7 +156,7 @@ ol {
 
 .dip {
   margin-bottom: 0px;
-  font-family: "GT Sectra",serif;
+  font-family: Georgia,serif;
   color: #000;
   font-size: 26px;
   line-height: 1.45em;
@@ -773,23 +773,9 @@ ol {
   font-display: swap;
 }
 @font-face {
-  font-family: 'Gt sectra book';
-  src: url('../fonts/GT-Sectra-Book.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
   font-family: 'Inputmono';
   src: url('../fonts/InputMono-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Gt sectra book';
-  src: url('../fonts/GT-Sectra-Book-Italic.otf') format('opentype');
-  font-weight: 400;
-  font-style: italic;
   font-display: swap;
 }

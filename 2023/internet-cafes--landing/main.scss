@@ -11,7 +11,7 @@
 
 	.post--full .post-header {
 		&__text {
-			font-family: $moderat;
+			font-family: $sans-serif;
 			text-align: center;
 			display: flex;
 			flex-direction: column;
@@ -506,12 +506,12 @@
 	.post-content>p {
 
 		&.has-drop-cap {
-			font-family: $gtsectra;
+			font-family: $serif;
 			font-size: 2.4rem;
 			line-height: 1.4;
 
 			span:first-child {
-				font-family: $moderat;
+				font-family: $sans-serif;
 				text-align: left;
 				min-width: fit-content;
 				color: transparent;
