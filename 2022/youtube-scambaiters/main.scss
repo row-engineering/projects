@@ -89,18 +89,12 @@ article:not(.mast-ahoy) .masthead-eyebrow {
 
 	.post-subheader .post-header__text__dek {
 		font-family: $serif;
-		margin-bottom: 5px;
+		margin-bottom: 15px;
 	}
 
 	@media (min-width: $tablet) {
-		.post-header__text {
-			&__title {
-				font-size: 4.8rem;
-			}
-			
-			&__dek {
-				margin-bottom: 10px;
-			}
+		.post-header__text__title {
+			font-size: 4.8rem;
 		}
 	}
 
