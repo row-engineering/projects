@@ -60,7 +60,7 @@ html {
 				width: 100%;
 				// max-width: 400px;
 				position: absolute;
-				bottom: 20px;
+				bottom: 30px;
 				left: 50%;
 				transform: translateX(-50%);
 			}
@@ -185,6 +185,7 @@ html {
 				0    		1.5px 	0 white,
 				-1.5px  1.5px 	0 white,
 				-1.5px  0   		0 white;
+			margin: 0 0 10px;
 		}
 
 		&-tagline {

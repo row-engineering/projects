@@ -564,11 +564,13 @@ body.facial-recognition.dark-mode {
 			letter-spacing: 1px;
 			text-transform: uppercase;
 			transform: translateY(40px);
+			margin: 0 0 10px;
 		}
 
 		> h2 {
 			padding-top: 50px; // extra padding for the sake of the anchor links
 			scroll-margin-top: 60px;
+			margin-top: 0;
 		}
 
 		/*************** IMAGE FLOURISH ***************/

@@ -17,7 +17,7 @@
 		max-width: calc($media-max-width * .8);
     margin: 0 min(10vw, calc($media-max-width * .1));
 		padding: 0;
-    bottom: min(8vh, 72px); // 72px = 8% of 900px max header height
+    bottom: min(9vh, 82px); // 72px = 8% of 900px max header height
 
 		&__section {
 			text-align: center;
@@ -42,13 +42,13 @@
 
 	@media (min-width: $tablet) and (orientation: portrait) {
 		.post-header__text {
-			bottom: min(4vh, 36px);
+			bottom: min(5vh, 46px);
 		}
 	}
 
 	@media (min-width: $desktop) {
 		.post-header__text {
-			bottom: min(8vh, 72px);
+			bottom: min(9vh, 82px);
 		}
 	}
 }

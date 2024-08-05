@@ -214,6 +214,7 @@ body.blackouts.dark-mode {
       letter-spacing: 1px;
       text-transform: uppercase;
       transform: translateY(40px);
+			margin: 0 0 10px;
     }
 
     .endmark {
@@ -251,6 +252,7 @@ body.blackouts.dark-mode {
       letter-spacing: 0.2em;
       text-transform: uppercase;
       padding-top: 50px; // extra padding for the sake of the anchor links
+			margin-top: 0;
       scroll-margin-top: 60px;
 
       span {

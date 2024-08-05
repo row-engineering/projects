@@ -13,7 +13,7 @@ article:not(.mast-ahoy) .masthead-eyebrow {
 			flex-direction: column;
 			justify-content: center;
 			background: #E7EFF6;
-			padding: 5vw 20px 20px;
+			padding: 5vw 20px 30px;
 			width: 80vw;
 			transform: rotate(-4deg);
 			box-shadow: 4px 3px 2px 1px rgba(0, 0, 0, .4);
@@ -89,17 +89,24 @@ article:not(.mast-ahoy) .masthead-eyebrow {
 
 	.post-subheader .post-header__text__dek {
 		font-family: $serif;
+		margin-bottom: 5px;
 	}
 
 	@media (min-width: $tablet) {
-		.post-header__text__title {
-			font-size: 4.8rem;
+		.post-header__text {
+			&__title {
+				font-size: 4.8rem;
+			}
+			
+			&__dek {
+				margin-bottom: 10px;
+			}
 		}
 	}
 
 	@media (orientation: landscape), (min-height: 900px) {
 		.post-header__text {
-			padding: 3vw 20px 20px;
+			padding: 3vw 20px 30px;
 			width: 40vw;
 			min-height: 20vw;
 			bottom: 250px;

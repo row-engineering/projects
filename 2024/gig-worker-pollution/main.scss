@@ -25,6 +25,8 @@ body.article--full {
       height: calc(var(--vh, 1vh) * 100);
       bottom: 0;
       padding-bottom: 0;
+			/* stylelint-disable declaration-no-important */
+			z-index: 14 !important;
 
       &__title {
         transition: filter 500ms linear;
@@ -75,6 +77,8 @@ body.article--full {
     }
 
 		.conveyor {
+			margin-top: 0;
+
 			.conveyor-screen__text {
 				display: none;
 			}
@@ -127,7 +131,6 @@ body.article--full {
           &.fixed {
             position: fixed;
             top: 0;
-            z-index: 14;
           }
 
           &__dek {

@@ -320,7 +320,7 @@ html {
 			font-family: $monospace;
 			font-size: 1.4rem;
 			font-weight: normal;
-			margin-bottom: 0;
+			margin: 0;
 			white-space: nowrap;
 		}
 
@@ -809,7 +809,7 @@ html {
 		&-head {
 			font-family: $sans-serif;
 			font-size: 2.2rem;
-			margin-bottom: 6px !important;
+			margin: 0 0 6px !important;
 		}
 
 		&-election {
@@ -1177,7 +1177,7 @@ html {
 			}
 
 			&-head {
-				margin-bottom: 10px !important;
+				margin: 0 0 10px !important;
 			}
 
 			&-gallery__media:first-child {

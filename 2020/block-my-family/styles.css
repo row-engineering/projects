@@ -169,6 +169,7 @@ footer.footer,
 
 #ibmf-share-tools h4 {
 	order: -1;
+	display: inline-block;
 	border-bottom: 1px solid #d231a0;
 	font-family: "Input Mono", "SFMono-Regular", "Roboto Mono", "Lucida Console", Monaco, Courier, monospace;
 	font-size: 0.81em;
