@@ -1,3 +1,5 @@
+/* stylelint-disable declaration-no-important */
+
 @import '../../symlinked-styles/production/variables';
 @import '../../symlinked-styles/production/helpers';
 
@@ -25,7 +27,6 @@ body.article--full {
       height: calc(var(--vh, 1vh) * 100);
       bottom: 0;
       padding-bottom: 0;
-			/* stylelint-disable declaration-no-important */
 			z-index: 14 !important;
 
       &__title {
@@ -38,7 +39,6 @@ body.article--full {
         display: block;
         text-transform: uppercase;
         text-align: center;
-        /* stylelint-disable declaration-no-important */
         max-width: 800px !important;
 
         span {
