@@ -26,14 +26,14 @@
 	ol.quiz-questions {
 		padding-left: 0;
 		padding-bottom: 20px;
-		margin-top: 60px;
+		margin-top: 30px;
     border-bottom: 1px solid var(--black, black);
 
 		.quiz-q {
 			font-family: $sans-serif;
-			padding-top: 55px;
-			margin-bottom: 55px;
-			border-top: 1px solid var(--black, black);
+			padding-top: 30px;
+			margin-bottom: 0;
+			border-top: 1px solid var(--pumice, $pumice);
 
 			&::before,
 			&__text {
@@ -59,12 +59,12 @@
 
 			&__options {
 				padding: 0;
-				margin: 0 0 40px;
+				margin: 0;
 
 				li {
 					font-family: $sans-serif;
 					background-color: var(--body);
-					border: 1px solid var(--black, black);
+					border: 1px solid var(--bright);
 					border-radius: 10px;
 					transition: background-color 300ms ease;
 
@@ -99,7 +99,7 @@
 					}
 
 					&.correct {
-						background-color: #7DC8B4;
+						background-color: $bright-30;
 						border-color: $bright-30;
 
 						&::after {
@@ -111,7 +111,7 @@
 					}
 
 					&.incorrect {
-						background-color: #ED8E87;
+						background-color: $bright-70;
 						border-color: $bright-70;
 
 						&::after {
@@ -125,8 +125,9 @@
 			}
 
 			&__answer {
-				background: #F6F6F6;				;
+				background: var(--accent);
 				font-size: 1.8rem;
+				margin-top: 30px;
 				max-height: 0;
 				overflow: hidden;
 				transition: max-height 500ms $outexpo;
@@ -146,7 +147,7 @@
 
 			&:not(.answered) {
 				.quiz-q__options li:hover {
-					background-color: var(--ash, $ash);
+					background-color: var(--bright);
 
 					button {
 						color: white;
@@ -156,9 +157,16 @@
 			}
 
 			&.answered {
-				.quiz-q__answer {
-					max-height: 700px;
-					transition-timing-function: ease-in;
+				.quiz-q {
+					&__options li:not(.correct):not(.incorrect) {
+						border-color: var(--pumice, $pumice);
+					}
+
+					&__answer {
+						max-height: 700px;
+						transition-timing-function: ease-in;
+						margin-bottom: 30px;
+					}
 				}
 			}
 
@@ -194,7 +202,8 @@
 		display: flex;
 		flex-direction: column;
 		align-items: flex-end;
-		width: 100%;
+		width: 100vw;
+		max-width: none;
 		bottom: 20px;
 		left: 50%;
 		transform: translateX(-50%);
@@ -204,25 +213,25 @@
 		pointer-events: none;
 
 		&__wrapper {
-			background-color: var(--accent);
+			background-color: var(--body);
 			text-align: center;
 			padding: 20px;
-			border-radius: 20px;
+			border: 1px solid var(--pumice, $pumice);
+			border-right: none;
+			border-radius: 10px 0 0 10px;
 			pointer-events: all;
 		}
 
 		&__count {
+			color: var(--bright);
 			display: block;
 			font-weight: bold;
 			font-size: 3.2rem;
 			line-height: 1;
-
-			.quiz-correct {
-				color: var(--bright);
-			}
 		}
 
 		&__text {
+			display: block;
 			font-size: 1.2rem;
 		}
 
@@ -233,8 +242,9 @@
 		@media (min-width: 840px) {
 			margin-left: calc(50vw - #{$content-width} / 2 - 20px);
 
-			&__text {
-				display: block;
+			&__wrapper {
+				border-right: 1px solid var(--pumice, $pumice);
+				border-radius: 20px;
 			}
 		}
 
@@ -251,15 +261,18 @@
 	*	SUMMARY *
 	**********/
 	&-summary {
-		margin-top: 60px;
+		background-color: var(--accent);
+		padding: 40px;
+		margin-top: 40px;
 		width: calc(100vw - 40px);
 		max-width: 480px;
 
 		&__msg {
 			font-weight: bold;
 			font-size: 2.4rem;
+			line-height: 1.2;
 			text-align: center;
-			margin-bottom: 20px;
+			margin-bottom: 10px;
 		}
 
 		&__content {
@@ -267,9 +280,10 @@
 				font-size: 2rem;
 				line-height: 1.3;
 				text-align: center;
-				margin-bottom: 10px;
+				margin-bottom: 20px;
 
 				span {
+					color: var(--bright);
 					font-weight: bold;
 				}
 			}
