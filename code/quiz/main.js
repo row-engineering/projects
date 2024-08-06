@@ -1,7 +1,6 @@
 import social from '../../shared/social'
 import shuffle from '../../shared/utils/shuffle'
 import questions from './data'
-import svgs from './svgs'
 
 (function () {
 	const Quiz = {
