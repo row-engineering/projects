@@ -143,7 +143,7 @@ import shuffle from '../../shared/utils/shuffle'
 				questionsHTML += `
 					<li class="quiz-q" data-idx="${qI}">
 						<h4 class="quiz-q__text">${q.question}</h4>
-						${q.imageHTML}
+						${q.imageHTML || ''}
 						<ul class="quiz-q__options">
 							${optionsHTML}
 						</ul>
@@ -153,7 +153,7 @@ import shuffle from '../../shared/utils/shuffle'
 								<div class="explanation">
 									${q.answer.explanationHTML}
 								</div>
-								${q.answer.imageHTML}
+								${q.answer.imageHTML || ''}
 							</div>
 						</div>
 					</li>
