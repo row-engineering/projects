@@ -149,7 +149,6 @@ import shuffle from '../../shared/utils/shuffle'
 						</ul>
 						<div class="quiz-q__answer">
 							<div>
-								<span class="feedback"></span>
 								<div class="explanation">
 									${q.answer.explanationHTML}
 								</div>
@@ -191,9 +190,7 @@ import shuffle from '../../shared/utils/shuffle'
 					<div class="quiz-summary__msg">Looks like there are still some questions left. Answer them all to see your results.</div>
 					<div class="quiz-summary__content">
 						<div class="quiz-summary__content-count">
-							You correctly guessed
-							<br/>
-							<span class="quiz-correct">0</span> out of <span>${this.totalQuestions}</span> questions.
+							You correctly guessed <span class="quiz-correct">0</span> out of <span>${this.totalQuestions}</span> questions.
 						</div>
 						<div class="article-share">
 							${this.getShareTools()}
@@ -294,12 +291,12 @@ import shuffle from '../../shared/utils/shuffle'
 				if (this.answeredQuestions >= 3) {
 					document.querySelector('.quiz-summary').classList.remove('unstarted')
 
-					let msg = 'Looks like there are still some questions left. Keep trying!'
+					let msg = 'Looks like there are still some questions left. Answer them all to get your results.'
 					if (this.answeredQuestions === this.totalQuestions) {
 						const pct = Math.round(this.correctAnswers / this.totalQuestions * 100)
 
 						if (pct >= 88) {
-							msg = 'Someone’s an online shopper! Well done you.'
+							msg = 'Well done you.'
 						} else if (pct >= 58) {
 							msg = 'Good job! There were some tough ones in there.'
 						} else if (pct >= 29) {
