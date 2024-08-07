@@ -42,13 +42,12 @@
 			}
 
 			&::before {
-				color: var(--black, black);
 				left: 0;
+				width: auto;		
 			}
 
 			&__text {
-				padding-left: 40px;
-				margin-top: 0;
+				margin-top: 40px;
 			}
 
 			.image {
@@ -136,6 +135,10 @@
 				overflow: hidden;
 				transition: max-height 500ms $outexpo;
 
+				.endmark__background {
+					display: none;
+				}
+	
 				> div {
 					padding: 30px 20px;
 
@@ -187,6 +190,16 @@
 
 			svg {
 				display: none;
+			}
+		}
+
+		@media (min-width: $tablet) {
+			.quiz-q__text {
+				margin-top: 0;
+			}
+			.quiz-q::before {
+				left: -40px;
+    		width: 25px;
 			}
 		}
 	}
@@ -287,18 +300,6 @@
 			.article-share {
 				display: flex;
 				justify-content: center;
-			}
-		}
-
-		&.unstarted {
-			.quiz-summary {
-				&__msg {
-					margin-bottom: 0;
-				}
-
-				&__content {
-					display: none;
-				}
 			}
 		}
 	}

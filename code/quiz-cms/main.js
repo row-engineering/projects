@@ -186,8 +186,8 @@ import shuffle from '../../shared/utils/shuffle'
 
 		insertSummary() {
 			const summaryHTML = `
-				<div class="quiz-summary unstarted">
-					<div class="quiz-summary__msg">Looks like there are still some questions left. Answer them all to see your results.</div>
+				<div class="quiz-summary">
+					<div class="quiz-summary__msg">You still have some questions left to answer.</div>
 					<div class="quiz-summary__content">
 						<div class="quiz-summary__content-count">
 							You correctly guessed <span class="quiz-correct">0</span> out of <span>${this.totalQuestions}</span> questions.
@@ -288,26 +288,22 @@ import shuffle from '../../shared/utils/shuffle'
 
 		updateSummaryText() {
 			if (this.summaryText) {
-				if (this.answeredQuestions >= 3) {
-					document.querySelector('.quiz-summary').classList.remove('unstarted')
+				let msg = 'You still have some questions left to answer.'
+				if (this.answeredQuestions === this.totalQuestions) {
+					const pct = Math.round(this.correctAnswers / this.totalQuestions * 100)
 
-					let msg = 'Looks like there are still some questions left. Answer them all to get your results.'
-					if (this.answeredQuestions === this.totalQuestions) {
-						const pct = Math.round(this.correctAnswers / this.totalQuestions * 100)
-
-						if (pct >= 88) {
-							msg = 'Well done you.'
-						} else if (pct >= 58) {
-							msg = 'Good job! There were some tough ones in there.'
-						} else if (pct >= 29) {
-							msg = 'Better luck next time.'
-						} else {
-							msg = 'Whoops! Seems like someone’s unplugged.'
-						}
+					if (pct > 90) {
+						msg = 'Someone’s a quiz wizard! Well done you.'
+					} else if (pct >= 50) {
+						msg = 'Good job! There were some tough ones in there.'
+					} else if (pct >= 20) {
+						msg = 'Better luck next time.'
+					} else {
+						msg = 'Whoops! Seems like someone’s unplugged.'
 					}
-
-					this.summaryText.innerText = msg
 				}
+
+				this.summaryText.innerText = msg
 			}
 		},
 
