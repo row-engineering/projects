@@ -208,13 +208,14 @@ import shuffle from '../../shared/utils/shuffle'
 		},
 
 		getShareTools() {
-			const link = location.href + '?utm-source=sharing'
-			const linkEncoded = encodeURIComponent(link)
+			const articleLink = location.href + '?utm-source=sharing'
+			const linkEncoded = encodeURIComponent(articleLink)
 
 			let socialLinks = ''
 			social.forEach(platform => {
 				let link = platform.link
-				link = link.replace(/_LINK_/g, link)
+
+				link = link.replace(/_LINK_/g, articleLink)
 				link = link.replace(/_ENCODEDLINK_/g, linkEncoded)
 				link = link.replace(/_HEAD_/g, document.title)
 
