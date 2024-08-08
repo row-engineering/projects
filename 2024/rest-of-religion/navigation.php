@@ -31,6 +31,51 @@ $base_dir = $_SERVER['DOCUMENT_ROOT'];
 $theme_dir = $base_dir . '/wp-content/themes/orbis';
 require $base_dir . '/wp-load.php';
 
+
+function get_chapter_tag_image( $img_id, $res_set = array()) {
+	if ( !function_exists( 'tsf' ) ) {
+		return array();
+	}
+	if (empty( $res_set ) ) {
+		$res_set = array( '1600-16-09', '0400-01-X', '0600-01-X', '1000-01-X', '1600-01-X', '2800-01-X' );
+	}
+
+	$meta = get_post_meta( $img_id );
+	$img_id = $meta['_social_image_id'][0] ?? $img_id;
+	// return $id;
+
+	$credit  = get_post_meta( $img_id, 'row_credit_name', true );
+	$caption = wp_get_attachment_caption($img_id);
+	$caption = htmlspecialchars($caption,ENT_COMPAT,'UTF-8');
+	$image   = array();
+
+	foreach( $res_set as $res ) {
+		$src = wp_get_attachment_image_src( $img_id, $res );
+		if ( isset($src[3]) ) {
+			$url = $src[0];
+			$image = array(
+				'url'     => $url,
+				'width'   => $src[1],
+				'height'  => $src[2],
+				'ext'     => substr($url, strrpos( $url, "." ) + 1),
+				'caption' => $caption,
+				'credit'  => $credit
+			);
+			break;
+		}
+	}
+
+	if (isset($meta['_social_image_url'])) {
+		$social_url = $meta['_social_image_url'][0];
+		if ($social_url) {
+			$image['url'] = $social_url;
+		}
+	}
+
+	return $image;
+}
+
+
 $index_data = array(
 	'title' => '',
 	'link'  => '',
@@ -61,8 +106,15 @@ foreach ( $config['tags'] as $chapter_tag ) {
 				'name'        => $chapter_info->name,
 				'slug'        => $chapter_info->slug,
 				'description' => '',
+				'image'       => array(),
 				'items'       => array()
 			);
+
+			if (function_exists( 'tsf' ) ) {
+				$chapter_meta = tsf()->data()->plugin()->term()->get_meta( $chapter_info->term_id );
+				$social_image_id = $chapter_meta['social_image_id'];
+				$chapter_data['image'] = get_chapter_tag_image($social_image_id);
+			}
 
 			$query_params = array(
 				'numberposts'	 => -1,
