@@ -69,7 +69,7 @@ import shuffle from '../../shared/utils/shuffle'
 				if (el.tagName.toLowerCase() === 'h3') {
 					questionData.question = el.innerHTML.replace(/^[\d]+\.\s/, '')
 				} else if (el.tagName.toLowerCase() === 'figure') {
-					questionData.imageHTML = el.outerHTML
+					questionData.imageHTML = this.checkLazyLoad(el.outerHTML)
 				} else if (el.tagName.toLowerCase() === 'ol') {
 					questionData.options = Array.from(el.querySelectorAll('li')).map(li => { return { text: li.innerHTML, correct: false } })
 				}
@@ -108,7 +108,7 @@ import shuffle from '../../shared/utils/shuffle'
 					if (!answerData.explanationHTML) answerData.explanationHTML = ''
 					answerData.explanationHTML = el.outerHTML
 				} else if (el.tagName.toLowerCase() === 'figure') {
-					answerData.imageHTML = el.outerHTML
+					answerData.imageHTML = this.checkLazyLoad(el.outerHTML)
 				}
 
 				el = el.nextElementSibling
@@ -119,6 +119,18 @@ import shuffle from '../../shared/utils/shuffle'
 			}
 
 			return answerData
+		},
+
+		checkLazyLoad(figureHTML) {
+			// sometimes we catch the HTML after LazyLoad has set the src but before it's removed the .unloaded class
+			const tempDIV = document.createElement('div')
+			tempDIV.innerHTML = figureHTML
+			if (!tempDIV.querySelector('[data-src]') && tempDIV.querySelector('.unloaded')) {
+				// all we have to do is reset data-src and we'll let the LazyLoad library handle the rest as usual
+				Array.from(tempDIV.querySelectorAll('[src]')).forEach(el => {
+					el.dataset.src = el.src
+				})
+			}
 		},
 
 		isSeparator(el) {
