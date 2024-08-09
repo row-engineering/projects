@@ -46,19 +46,19 @@ $config = array(
 	Series:
 	Series (slug) to represent this project.
 	*/
-	'series' => 'features',
+	'series' => 'rest-of-religion',
 
 	/*
 	Chapters:
-	Tags (slug) used to denote and organize the stories into Chapters and 
+	Tags (slug) used to denote and organize the stories into Chapters and
 	to indicate from which Story the illustration should be taken from.
 	*/
 	'chapter-tags' => array(
-		'gig-workers'  => 'behind-the-wall',
-		'social-media' => 'the-global-gig-workers',
-		'book-of-ai'   => 'behind-the-wall',
-		'book-of-vr'   => 'preacher-emojis',
-		'book-of-vr'   => 'the-global-gig-workers'
+		'book-of-ai'         => 'ai-pastors-take-pulpit',
+		'book-of-vr'         => 'karachi-graveyard-goes-digital-vr',
+		'book-of-influence'  => 'sulemsi',
+		'book-of-apps'       => 'ai-injects-life-ancient-astrology-india',
+		'book-of-unexpected' => 'tardigrades-take-tiny-steps-towards-sentience'
 	),
 
 	/*
@@ -66,7 +66,7 @@ $config = array(
 	List of Labels to use if they match the Name of a Tag within a Story.
 	*/
 	'religion_terms' => array(
-		'Christianity', 'Islam', 'Traditional'
+		'Christianity', 'Islam', 'Buddhism', 'Spirituality', 'Traditional'
 	),
 
 	/*
@@ -76,21 +76,34 @@ $config = array(
 	'image-name-1' results in relative path to large and small images
 		"large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/image-name-1.webp",
 		"small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/image-name-1-480.webp"
-		(where "480" should reflect the width of the image - once devicded upon)
+		(where "480" should reflect the width of the image - once decided upon)
 	*/
 	'story-images' => array(
-		'preacher-emojis'                                  => 'image-name-01',
-		'buddhist-monk-tiktok-monastic-code'               => 'image-name-02',
-		'behind-the-wall'                                  => 'image-name-04',
-		'why-i-had-to-block-my-family-online'              => 'image-name-05',
-		'artists-dream-of-becoming-digital-sticker-millionaires' => 'image-name-03',
-
-		'newsletter-south-asia-gig-workers-worse-off'      => 'image-name-10',
-		'global-gig-workers-ride-hailing-driver-ethiopia'  => 'image-name-17',
-		'the-global-gig-workers'                           => 'image-name-19',
-		'global-gig-workers-truck-driver-indonesia'        => 'image-name-20',
-		'global-gig-workers-delivery-driver-south-korea'   => 'image-name-22',
-		'artists-asia-digital-sticker-fortune'             => 'image-name-25',
+		'ai-pastors-take-pulpit' => 'audio-bibles.webp',
+		'robots-take-dream-analysis-age-data' => 'audio-bibles.webp',
+		'ai-monks-offer-digital-dharma-stressful' => 'audio-bibles.webp',
+		'ai-enters-classroom-religious-studies-hightech' => 'audio-bibles.webp',
+		'ai-illustrates-quran-artistic-breakthrough-theological' => 'audio-bibles.webp',
+		'karachi-graveyard-goes-digital-vr' => 'audio-bibles.webp',
+		'sweeping-serenity-vr-app-offers-asmr' => 'audio-bibles.webp',
+		'virtual-jannah-offers-glimpse-paradise' => 'audio-bibles.webp',
+		'hajj-umrah-metaverse' => 'audio-bibles.webp',
+		'google-maps-introduces-ar-qibla-finder' => 'audio-bibles.webp',
+		'sulemsi' => 'audio-bibles.webp',
+		'pefabiodemelo' => 'audio-bibles.webp',
+		'fatherfielpareja' => 'audio-bibles.webp',
+		'joseecattaneo' => 'audio-bibles.webp',
+		'pastorjerryeze' => 'audio-bibles.webp',
+		'halal-helpers-smartphone-apps-guide-muslims' => 'audio-bibles.webp',
+		'smartphone-app-aims-take-guesswork-out' => 'audio-bibles.webp',
+		'guiding-hands-digital-mufti' => 'audio-bibles.webp',
+		'ai-injects-life-ancient-astrology-india' => 'audio-bibles.webp',
+		'om-demand-aitailored-meditation-experiences' => 'audio-bibles.webp',
+		'swine-take-flight-experts-baffled-rise' => 'audio-bibles.webp',
+		'aquahorsing-makes-splash-competitive-swimming-world' => 'audio-bibles.webp',
+		'tardigrades-take-tiny-steps-towards-sentience' => 'audio-bibles.webp',
+		'bees-develop-surprising-fondness-frozen-treats' => 'audio-bibles.webp',
+		'ape-appeal-takes-turn-mystical-rise' => 'audio-bibles.webp',
 	),
 
 	'destination_dir' => '/2024/rest-of-religion/'
@@ -143,7 +156,7 @@ foreach ( $config['chapter-tags'] as $chapter_tag => $story_slug ) {
 				'id'          => $chapter_info->term_id,
 				'name'        => $chapter_info->name,
 				'slug'        => $chapter_info->slug,
-				'description' => '',
+				'description' => $chapter_info->description,
 				'image'       => get_custom_image($story_slug),
 				'items'       => array()
 			);
@@ -153,7 +166,7 @@ foreach ( $config['chapter-tags'] as $chapter_tag => $story_slug ) {
 				'post_type'		 => 'post',
 				'post_status'	 => 'publish',
 				'posts_per_page' =>  5,
-				'paged'			 =>  1,
+				'paged'			     =>  1,
 				'orderby'        => 'post_date',
 				'order'          => 'DESC',
 				'tax_query'      => array(
