@@ -131,6 +131,8 @@ import shuffle from '../../shared/utils/shuffle'
 					el.dataset.src = el.src
 				})
 			}
+
+			return tempDIV.querySelector('figure').outerHTML
 		},
 
 		isSeparator(el) {
