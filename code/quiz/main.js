@@ -1,6 +1,5 @@
 import social from '../../shared/social'
 import shuffle from '../../shared/utils/shuffle'
-import questions from './data'
 
 (function () {
 	const Quiz = {
@@ -12,7 +11,10 @@ import questions from './data'
 
 			this.correctAnswers = 0
 			this.answeredQuestions = 0
-			this.totalQuestions = questions.length
+
+			this.getQuizData()
+
+			this.totalQuestions = this.questions.length
 
 			this.insertQuiz()
 			this.insertCounter()
@@ -30,7 +32,6 @@ import questions from './data'
 		insertQuiz() {
 			const insertionPt = this.article.querySelector('.post-content .chapter_break, .post-content hr')
 			if (insertionPt) {
-				// questions = this.getQuizData()
 				this.removeFallbackMarkup(insertionPt)
 				this.insertQuizMarkup(insertionPt)
 
@@ -38,63 +39,134 @@ import questions from './data'
 			}
 		},
 
+		getQuizData() {
+			this.questions = []
+
+			const questions = document.querySelectorAll('.question')
+			questions.forEach(question => {
+				this.questions.push(this.getQuestionData(question))
+			})
+
+			const answers = document.querySelectorAll('.answer')
+			answers.forEach((answer, idx) => {
+				this.questions[idx].answer = this.getAnswerData(answer)
+			})
+
+			// if there are any questions w/o a correct answer specified, remove them
+			this.questions = this.questions.filter(q => {
+				return !!q.options.find(o => o.correct)
+			})
+		},
+
+		getQuestionData(heading) {
+			const questionData = {}
+
+			let el = heading
+			let nextQuestion = el !== heading && el.tagName.toLowerCase() === 'h3'
+			let endOfSection = this.isSeparator(el)
+
+			while (el && !nextQuestion && !endOfSection) {
+				if (el.tagName.toLowerCase() === 'h3') {
+					questionData.question = el.innerHTML.replace(/^[\d]+\.\s/, '')
+				} else if (el.tagName.toLowerCase() === 'figure') {
+					questionData.imageHTML = this.checkLazyLoad(el.outerHTML)
+				} else if (el.tagName.toLowerCase() === 'ol') {
+					questionData.options = Array.from(el.querySelectorAll('li')).map(li => { return { text: li.innerHTML, correct: false } })
+				}
+
+				el = el.nextElementSibling
+				if (el) {
+					nextQuestion = el !== heading && el.tagName.toLowerCase() === 'h3'
+					endOfSection = this.isSeparator(el)
+				}
+			}
+
+			return questionData
+		},
+
+		getAnswerData(heading) {
+			const letterIdx = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+			const answerData = {}
+
+			let el = heading
+			let nextAnswer = el !== heading && el.tagName.toLowerCase() === 'h3'
+			let endOfSection = this.isSeparator(el)
+
+			while (el && !nextAnswer && !endOfSection) {
+				if (el.tagName.toLowerCase() === 'h3') {
+					const questionNumber = el.innerText.match(/^[\d]+/)
+					const answer = el.innerHTML.replace(/^[\d]+\.\s/, '')
+					const answerIdx = letterIdx.indexOf(answer)
+
+					if (questionNumber) {
+						const questionIdx = parseInt(questionNumber[0]) - 1
+						if (this.questions[questionIdx]) {
+							this.questions[questionIdx].options[answerIdx].correct = true
+						}
+					}
+				} else if (el.tagName.toLowerCase() === 'p') {
+					if (!answerData.explanationHTML) answerData.explanationHTML = ''
+					answerData.explanationHTML = el.outerHTML
+				} else if (el.tagName.toLowerCase() === 'figure') {
+					answerData.imageHTML = this.checkLazyLoad(el.outerHTML)
+				}
+
+				el = el.nextElementSibling
+				if (el) {
+					nextAnswer = el !== heading && el.tagName.toLowerCase() === 'h3'
+					endOfSection = this.isSeparator(el)
+				}
+			}
+
+			return answerData
+		},
+
+		checkLazyLoad(figureHTML) {
+			// sometimes we catch the HTML after LazyLoad has set the src but before it's removed the .unloaded class
+			const tempDIV = document.createElement('div')
+			tempDIV.innerHTML = figureHTML
+			if (!tempDIV.querySelector('[data-src]') && tempDIV.querySelector('.unloaded')) {
+				// all we have to do is reset data-src and we'll let the LazyLoad library handle the rest as usual
+				Array.from(tempDIV.querySelectorAll('[src]')).forEach(el => {
+					el.dataset.src = el.src
+				})
+			}
+
+			return tempDIV.querySelector('figure').outerHTML
+		},
+
+		isSeparator(el) {
+			return el.tagName.toLowerCase() === 'hr' || el.classList.contains('chapter_break')
+		},
+
 		removeFallbackMarkup(insertionPt) {
 			let el = insertionPt.nextElementSibling
-			while (el && el.tagName.toLowerCase() !== 'hr' && !el.classList.contains('chapter_break')) {
+			while (el) {
 				const next = el.nextElementSibling
 				el.parentElement.removeChild(el)
 				el = next
 			}
-			if (el) {	// remove the last chapter break
-				el.parentElement.removeChild(el)
-			}
-
-			let fallbackAnswers = document.querySelectorAll('.quiz-answers')
-			fallbackAnswers.forEach(a => a.parentElement.removeChild(a))
 		},
 
 		insertQuizMarkup(insertionPt) {
 			let questionsHTML = ''
-			questions.forEach((q, qI) => {
-				const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
-				const imgPath = `${base}/wp-content/projects/series/china-ecommerce/quiz/assets`
-
-				let answersHTML = ''
-				shuffle(q.answers).forEach((a, aI) => answersHTML += `<li data-idx="${aI}"><button>${a.text}</button></li>`)
-
-				let explanationImgHTML = ''
-				if (q.explanation.image.src) {
-					explanationImgHTML = `
-						<figure class="image unloaded preload">
-							<div class="image__container">
-								<div class="image__wrapper">
-									<img data-src="${imgPath}/${q.explanation.image.src}"/>
-								</div>
-							</div>
-						</figure>
-					`
-				}
+			this.questions.forEach((q, qI) => {
+				let optionsHTML = ''
+				shuffle(q.options).forEach((a, aI) => optionsHTML += `<li data-idx="${aI}"><button>${a.text}</button></li>`)
 
 				questionsHTML += `
 					<li class="quiz-q" data-idx="${qI}">
 						<h4 class="quiz-q__text">${q.question}</h4>
-						<figure class="quiz-q__image image unloaded preload">
-							<div class="image__container">
-								<div class="image__wrapper">
-									<img data-src="${imgPath}/${q.image.src}" alt="${q.image.alt}"/>
-								</div>
-							</div>
-						</figure>
+						${q.imageHTML || ''}
 						<ul class="quiz-q__options">
-							${answersHTML}
+							${optionsHTML}
 						</ul>
 						<div class="quiz-q__answer">
 							<div>
-								<span class="feedback"></span>
 								<div class="explanation">
-									${q.explanation.text}
+									${q.answer.explanationHTML}
 								</div>
-								${explanationImgHTML}
+								${q.answer.imageHTML || ''}
 							</div>
 						</div>
 					</li>
@@ -128,13 +200,11 @@ import questions from './data'
 
 		insertSummary() {
 			const summaryHTML = `
-				<div class="quiz-summary unstarted">
-					<div class="quiz-summary__msg">Looks like there are still some questions left. Answer them all to see your results.</div>
+				<div class="quiz-summary">
+					<div class="quiz-summary__msg">You still have some questions left to answer.</div>
 					<div class="quiz-summary__content">
 						<div class="quiz-summary__content-count">
-							You correctly guessed
-							<br/>
-							<span class="quiz-correct">0</span> out of <span>${this.totalQuestions}</span> questions.
+							You correctly guessed <span class="quiz-correct">0</span> out of <span>${this.totalQuestions}</span> questions.
 						</div>
 						<div class="article-share">
 							${this.getShareTools()}
@@ -158,6 +228,7 @@ import questions from './data'
 			let socialLinks = ''
 			social.forEach(platform => {
 				let link = platform.link
+
 				link = link.replace(/_LINK_/g, articleLink)
 				link = link.replace(/_ENCODEDLINK_/g, linkEncoded)
 				link = link.replace(/_HEAD_/g, document.title)
@@ -205,7 +276,7 @@ import questions from './data'
 			}
 
 			const qIdx = questionEl.dataset.idx
-			const aIdx = questions[qIdx].answers.findIndex(a => a.correct)
+			const aIdx = this.questions[qIdx].options.findIndex(a => a.correct)
 
 			if (parseInt(option.dataset.idx) === aIdx) {
 				option.classList.add('correct')
@@ -232,26 +303,22 @@ import questions from './data'
 
 		updateSummaryText() {
 			if (this.summaryText) {
-				if (this.answeredQuestions >= 3) {
-					document.querySelector('.quiz-summary').classList.remove('unstarted')
+				let msg = 'You still have some questions left to answer.'
+				if (this.answeredQuestions === this.totalQuestions) {
+					const pct = Math.round(this.correctAnswers / this.totalQuestions * 100)
 
-					let msg = 'Looks like there are still some questions left. Keep trying!'
-					if (this.answeredQuestions === this.totalQuestions) {
-						const pct = Math.round(this.correctAnswers / this.totalQuestions * 100)
-
-						if (pct >= 88) {
-							msg = 'Someone’s an online shopper! Well done you.'
-						} else if (pct >= 58) {
-							msg = 'Good job! There were some tough ones in there.'
-						} else if (pct >= 29) {
-							msg = 'Better luck next time.'
-						} else {
-							msg = 'Whoops! Seems like someone’s unplugged.'
-						}
+					if (pct > 90) {
+						msg = 'Someone’s a quiz wizard! Well done you.'
+					} else if (pct >= 50) {
+						msg = 'Good job! There were some tough ones in there.'
+					} else if (pct >= 20) {
+						msg = 'Better luck next time.'
+					} else {
+						msg = 'Whoops! Seems like someone’s unplugged.'
 					}
-
-					this.summaryText.innerText = msg
 				}
+
+				this.summaryText.innerText = msg
 			}
 		},
 
