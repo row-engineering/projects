@@ -1,4 +1,33 @@
 <?php
+$its_over = false;
+if (!isset($_GET['key']) || $_GET['key'] !== '36biscuits') {
+	$its_over = true;
+}
+?><html>
+	<head>
+		<meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1">
+	</head>
+	<body>
+		<style>body * {text-align: center; width: 100%; font-family: Helvetica, sans-serif; }</style>
+		<div style="font-size: 96px; margin-top: 40vh;">&nbsp;</div>
+		<?php
+			if ($its_over) { echo '<p>No. Bad. Bad. Don\'t do that again.</p>'; }
+		?>
+		<script>
+		(function(){
+			document.querySelector('div').innerHTML = '&#' + [ 9731, 8486, 9730, 9733, 9760, 9832, 9874, 9988, 9996, 10006 ].sort(function() {
+				return .5 - Math.random();
+			})[0] + ';'
+		})()
+		</script>
+	</body>
+</html>
+<?php
+
+if ($its_over) {
+	exit();
+}
+
 /*
 
 	Rest of Religion - Data Structure
@@ -9,72 +38,81 @@
 	- Article footer
 	- Landing Page
 */
-if (!isset($_GET['key']) || $_GET['key'] !== '36biscuits') {
-    exit('No. Bad. Bad. Don\'t do that again.');
-}
+
+/* Configuration */
 
 $config = array(
+	/*
+	Series:
+	Series (slug) to represent this project.
+	*/
 	'series' => 'features',
-	'tags' => array(
-		'gig-workers',
-		'social-media',
-		// 'book-of-ai',
-		// 'book-of-vr',
+
+	/*
+	Chapters:
+	Tags (slug) used to denote and organize the stories into Chapters and 
+	to indicate from which Story the illustration should be taken from.
+	*/
+	'chapter-tags' => array(
+		'gig-workers'  => 'behind-the-wall',
+		'social-media' => 'the-global-gig-workers',
+		'book-of-ai'   => 'behind-the-wall',
+		'book-of-vr'   => 'preacher-emojis',
+		'book-of-vr'   => 'the-global-gig-workers'
 	),
+
+	/*
+	Religion:
+	List of Labels to use if they match the Name of a Tag within a Story.
+	*/
 	'religion_terms' => array(
 		'Christianity', 'Islam', 'Traditional'
 	),
+
+	/*
+	Story Illustrations:
+	Map the Slug of the Post to the Filename of custom image.
+	Example:
+	'image-name-1' results in relative path to large and small images
+		"large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/image-name-1.webp",
+		"small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/image-name-1-480.webp"
+		(where "480" should reflect the width of the image - once devicded upon)
+	*/
+	'story-images' => array(
+		'preacher-emojis'                                  => 'image-name-01',
+		'buddhist-monk-tiktok-monastic-code'               => 'image-name-02',
+		'behind-the-wall'                                  => 'image-name-04',
+		'why-i-had-to-block-my-family-online'              => 'image-name-05',
+		'artists-dream-of-becoming-digital-sticker-millionaires' => 'image-name-03',
+
+		'newsletter-south-asia-gig-workers-worse-off'      => 'image-name-10',
+		'global-gig-workers-ride-hailing-driver-ethiopia'  => 'image-name-17',
+		'the-global-gig-workers'                           => 'image-name-19',
+		'global-gig-workers-truck-driver-indonesia'        => 'image-name-20',
+		'global-gig-workers-delivery-driver-south-korea'   => 'image-name-22',
+		'artists-asia-digital-sticker-fortune'             => 'image-name-25',
+	),
+
 	'destination_dir' => '/2024/rest-of-religion/'
 );
+
+/* Main Code */
 
 $base_dir = $_SERVER['DOCUMENT_ROOT'];
 $theme_dir = $base_dir . '/wp-content/themes/orbis';
 require $base_dir . '/wp-load.php';
 
-
-function get_chapter_tag_image( $img_id, $res_set = array()) {
-	if ( !function_exists( 'tsf' ) ) {
-		return array();
+function get_custom_image($slug) {
+	global $config;
+	if (isset($config['story-images'][$slug])) {
+		$path = "{$dir}/wp-content/projects{$config['destination_dir']}illustrations/{$config['story-images'][$slug]}";
+		return array(
+			'large' => $path . '.webp',
+			'small' => $path . '-480.webp',
+		);
 	}
-	if (empty( $res_set ) ) {
-		$res_set = array( '1600-16-09', '0400-01-X', '0600-01-X', '1000-01-X', '1600-01-X', '2800-01-X' );
-	}
-
-	$meta = get_post_meta( $img_id );
-	$img_id = $meta['_social_image_id'][0] ?? $img_id;
-	// return $id;
-
-	$credit  = get_post_meta( $img_id, 'row_credit_name', true );
-	$caption = wp_get_attachment_caption($img_id);
-	$caption = htmlspecialchars($caption,ENT_COMPAT,'UTF-8');
-	$image   = array();
-
-	foreach( $res_set as $res ) {
-		$src = wp_get_attachment_image_src( $img_id, $res );
-		if ( isset($src[3]) ) {
-			$url = $src[0];
-			$image = array(
-				'url'     => $url,
-				'width'   => $src[1],
-				'height'  => $src[2],
-				'ext'     => substr($url, strrpos( $url, "." ) + 1),
-				'caption' => $caption,
-				'credit'  => $credit
-			);
-			break;
-		}
-	}
-
-	if (isset($meta['_social_image_url'])) {
-		$social_url = $meta['_social_image_url'][0];
-		if ($social_url) {
-			$image['url'] = $social_url;
-		}
-	}
-
-	return $image;
+	return array();
 }
-
 
 $index_data = array(
 	'title' => '',
@@ -95,7 +133,7 @@ if ( !empty( $is_series )) {
 	$index_data['description'] = $series_info->description;
 }
 
-foreach ( $config['tags'] as $chapter_tag ) {
+foreach ( $config['chapter-tags'] as $chapter_tag => $story_slug ) {
 	$is_tag = term_exists( $chapter_tag, 'post_tag' );
 	if ( !empty( $is_tag )) {
 		$chapter_info  = get_term_by('slug', $chapter_tag, 'post_tag');
@@ -106,15 +144,9 @@ foreach ( $config['tags'] as $chapter_tag ) {
 				'name'        => $chapter_info->name,
 				'slug'        => $chapter_info->slug,
 				'description' => '',
-				'image'       => array(),
+				'image'       => get_custom_image($story_slug),
 				'items'       => array()
 			);
-
-			if (function_exists( 'tsf' ) ) {
-				$chapter_meta = tsf()->data()->plugin()->term()->get_meta( $chapter_info->term_id );
-				$social_image_id = $chapter_meta['social_image_id'];
-				$chapter_data['image'] = get_chapter_tag_image($social_image_id);
-			}
 
 			$query_params = array(
 				'numberposts'	 => -1,
@@ -148,15 +180,14 @@ foreach ( $config['tags'] as $chapter_tag ) {
 						}
 					}
 				}
-	
-				// print_r($chapter_post); exit;
 
 				$chapter_data['items'][] = array(
 					'id'        => $chapter_post->ID,
 					'title'     => $chapter_post->post_title,
 					'slug'      => $chapter_post->post_name,
 					'post_date' => $chapter_post->post_date,
-					'religion'  => $religion_label
+					'religion'  => $religion_label,
+					'image'     => get_custom_image($chapter_post->post_name)
 				);
 			}
 		}
@@ -175,19 +206,3 @@ if (isset($config['destination_dir'])) {
 		file_put_contents("{$dir}/navigation.js", 'const ror_nav = ' . json_encode($index_data, JSON_PRETTY_PRINT) . ';');
 	}
 }
-?>
-<html>
-  <head>
-	<meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1">
-  </head>
-  <body>
-	<div style="font-size: 96px; text-align: center; width: 100%; margin-top: 40vh;">&nbsp;</div>
-	<script>
-	  (function(){
-		document.querySelector('div').innerHTML = '&#' + [ 9731, 8486, 9730, 9733, 9760, 9832, 9874, 9988, 9996, 10006 ].sort(function() {
-		  return .5 - Math.random();
-		})[0] + ';'
-	  })()
-	</script>
-  </body>
-</html>
