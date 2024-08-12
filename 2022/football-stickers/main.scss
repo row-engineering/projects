@@ -88,9 +88,10 @@
         img {
           opacity: 0;
         }
+
         &__animation {
-          &:before,
-          &:after {
+          &::before,
+          &::after {
             content: "";
             display: block;
             position: absolute;
@@ -99,19 +100,18 @@
             background: center/cover var(--background);
           }
 
-          &:before {
+          &::before {
             background: center/cover var(--background);
-
           }
-          &:after {
-            background: var(--bright);
 
+          &::after {
+            background: var(--bright);
           }
         }
 
         &:nth-child(even) {
           .football__sticker__animation.animate {
-            &:before {
+            &::before {
               animation: f 2s both;
               @keyframes f {
                 from {
@@ -124,7 +124,7 @@
               }
             }
 
-            &:after {
+            &::after {
               transform: rotateY(180deg);
               animation: i 2s both;
               @keyframes i {
@@ -143,7 +143,7 @@
 
         &:nth-child(odd) {
           .football__sticker__animation.animate {
-            &:before {
+            &::before {
               animation: q 2s both;
               animation-delay: .24s;
               @keyframes q {
@@ -157,7 +157,7 @@
               }
             }
 
-            &:after {
+            &::after {
               transform: rotateY(180deg);
               animation: g 2.4s both;
               animation-delay: .05s;
@@ -185,8 +185,8 @@
             &:nth-child(even) {
               $time: random(1);
 
-              &:before,
-              &:after {
+              &::before,
+              &::after {
                 content: "";
                 display: block;
                 position: absolute;
@@ -195,7 +195,7 @@
                 background: center/cover var(--background);
               }
 
-              &:before {
+              &::before {
                 animation: f #{$time}s both;
                 @keyframes f {
                   from {
@@ -208,7 +208,7 @@
                 }
               }
 
-              &:after {
+              &::after {
                 transform: rotateY(-180deg);
                 animation: g #{$time}s both;
                 @keyframes g {
