@@ -61,10 +61,9 @@ import loadScript from '../../shared/utils/load-script'
 						.timeline()
 						.from(cardList, {
 							y: window.innerHeight / 2 + image.clientHeight * 1.5,
-							rotateX: -180,
+							rotateY: 180,
 							stagger: 0.1,
-							duration: 0.5,
-							opacity: 0.8,
+							duration: .5,
 							scale: 3,
 						})
 						.set(cardList, {
@@ -72,7 +71,7 @@ import loadScript from '../../shared/utils/load-script'
 						})
 						.to(cardList, {
 							y: -radius1,
-							duration: 0.5,
+							duration: .5,
 							ease: 'power1.out',
 						})
 						.to(
@@ -81,7 +80,6 @@ import loadScript from '../../shared/utils/load-script'
 								rotation: (index) => {
 									return (index * 360) / count;
 								},
-								rotateY: 15,
 								duration: 1,
 								ease: 'power1.out',
 							},
@@ -124,11 +122,12 @@ import loadScript from '../../shared/utils/load-script'
 						)
 						.to(cardList, {
 							repeat: -1,
-							duration: 2,
+							duration: .5,
 							onRepeat: () => {
-								gsap.to(cardList[Math.floor(Math.random() * count)], {
+								const idx = Math.floor(Math.random() * count)
+								gsap.to(cardList[idx], {
 									rotateY: '+=180',
-								});
+								})
 							},
 						})
 						.to(
