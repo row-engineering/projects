@@ -1,20 +1,21 @@
 (function() {
-	var speakers = document.querySelectorAll('.speaker');
+	const speakers = document.querySelectorAll('.speaker')
 	speakers.forEach(function(s) {
-		var name = s.querySelector('.speaker-name').innerText;
+		const name = s.querySelector('.speaker-name').innerText
 		if (name) {
-			var lastName = name.split(' ').pop().toLowerCase();
-			var imgPath = 'https://149346090.v2.pressablecdn.com/wp-content/uploads/2024/07/' + lastName + '.jpg';
-			var imgHTML = '<div class="speaker-headshot unloaded"><img alt="Headshot of ' + name + '" data-src="' + imgPath + '"></div>';
-			s.insertAdjacentHTML('afterbegin', imgHTML);
+			const lastName = name.split(' ').pop().toLowerCase()
+			const monthUploaded = ['pinto', 'syed'].includes(lastName) ? '08' : '07'
+			const imgPath = `https://149346090.v2.pressablecdn.com/wp-content/uploads/2024/${monthUploaded}/${lastName}.jpg`
+			const imgHTML = `<div class="speaker-headshot unloaded"><img alt="Headshot of ${name}" data-src="${imgPath}"></div>`
+			s.insertAdjacentHTML('afterbegin', imgHTML)
 		}
 	})
 
-	document.body.classList.add('has-headshots');
+	document.body.classList.add('has-headshots')
 
 	if (window.LazyLoad) {
-		LazyLoad.observe();
+		LazyLoad.observe()
 	} else {
-		window.addEventListener('lazyloadReady', function() { LazyLoad.observe() });
+		window.addEventListener('lazyloadReady', function() { LazyLoad.observe() })
 	}
 }())
