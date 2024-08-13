@@ -4,6 +4,7 @@ Telegram Promo for Articles
 
 const TelegramPromo = {
 	init() {
+		if (r.isMobile()) {
 			if (_row.flags && (_row.flags.indexOf('hide-social-promo') > -1 || _row.flags.indexOf('hide-telegram-promo') > -1)) {
 				return
 			}
@@ -21,7 +22,7 @@ const TelegramPromo = {
 			}
 
 			window.addEventListener('inserted_article', (e) => this.run(e.detail.article))
-		
+		}
 	},
 
 	run(article = document.body) {

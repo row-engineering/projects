@@ -4,6 +4,7 @@ WhatsApp Promo for Articles
 
 const WhatsAppPromo = {
 	init() {
+		if (r.isMobile()) {
 			if (_row.flags && (_row.flags.indexOf('hide-social-promo') > -1 || _row.flags.indexOf('hide-telegram-promo') > -1)) {
 				return
 			}
@@ -21,6 +22,7 @@ const WhatsAppPromo = {
 			}
 
 			window.addEventListener('inserted_article', (e) => this.run(e.detail.article))
+		}
 	},
 
 	run(article = document.body) {
@@ -67,4 +69,5 @@ const WhatsAppPromo = {
 		}
 	}
 }
+
 WhatsAppPromo.init()

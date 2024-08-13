@@ -45,14 +45,8 @@ export const InlineNewsletter = {
 	getNLConfig() {
 		let nl = false
 
-		if (!(this.userNLStatus.subscribedGlobal || this.userNLStatus.subscribed)) {
-			if (!this.userNLStatus.subscribedExporter) {
-				nl = Math.floor(Math.random() * 2) ? 'global' : 'exporter'
-			} else {
-				nl = 'global'
-			}
-		} else if (!this.userNLStatus.subscribedExporter) {
-			nl = 'exporter'
+		if (!this.userNLStatus.subscribedGlobal) {
+			nl = 'global';
 		}
 
 		return nl && nlConfig[nl] ? nlConfig[nl] : false

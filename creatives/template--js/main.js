@@ -15,7 +15,7 @@ const SubProp = {
 			this.run()
 		} else {
 			if (!r.interaction) {
-				window.addEventListener('firstinteraction', () => { if (window.nlConfig) this.run() })
+				window.addEventListener('firstinteraction', () => { this.run() })
 			}
 		}
 

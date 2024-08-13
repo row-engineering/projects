@@ -58,23 +58,18 @@ let config = {
 			'units': [
 				{
 					'id': 'audio-promo',
-					'label': 'audio',
-					'url': '/wp-content/projects/creatives/audio/longreads-iframe/index.html',
-				},
-				{
-					'id': 'telegram',
-					'url': '/wp-content/projects/creatives/telegram/script.js',
+					'url': '/wp-content/projects/creatives/audio/longreads-article/script.js',
 				}
 			]
 		},
-		'placement-last': {
+		'placement-4': {
 			'units': [
-					{
-							'id': 'whatsapp',
-							'url': '/wp-content/projects/creatives/whatsapp/script.js',
-					},
+				{
+					'id': 'whatsapp',
+					'url': '/wp-content/projects/creatives/whatsapp/script.js',
+				}
 			]
-	}
+		}
 
 	},
 };

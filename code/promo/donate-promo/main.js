@@ -59,8 +59,10 @@ if (mainCC) {
 						const el = entry.target
 						let iframe = el.querySelector('[data-src]')
 						const srcset = iframe.dataset.src
-						iframe.src = srcset
-						iframe.removeAttribute('data-src')
+						if (srcset) {
+							iframe.src = srcset
+							iframe.removeAttribute('data-src')	
+						}
 						el.classList.add('loaded')
 						el.classList.remove('unloaded')
 						observer.unobserve(el)
