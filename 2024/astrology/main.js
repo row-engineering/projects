@@ -27,7 +27,21 @@ import loadScript from '../../shared/utils/load-script'
 
 			const headerImg = document.querySelector('.post-header__image .image__wrapper')
 			headerImg.innerHTML = ''
-			
+
+			// const totalCards = this.cards.length
+			// for (let i = 0, l = totalCards - 1; i < l; i += 2) {
+			// 	console.log(i)
+			// 	const card1 = this.cards[i]
+			// 	const card2 = this.cards[i + 1]
+
+			// 	const cardHTML = `
+			// 		<div class="astrology-card">
+			// 			<div class="astrology-card__img" style="--img: url(${path}/${card1}.jpg)"></div>
+			// 			<div class="astrology-card__img astrology-card__img--back" style="--img: url(${path}/${card2}.jpg)"></div>
+			// 		</div>`
+			// 	headerImg.insertAdjacentHTML('beforeend', cardHTML)
+			// }
+
 			this.cards.forEach(card => {
 				const cardHTML = `
 					<div class="astrology-card">
@@ -39,9 +53,10 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		initHeaderAnimation() {
-			const mm = gsap.matchMedia()
+			window.Astrology = this
 
-			this.animation = mm.add(
+			const mm = gsap.matchMedia()
+			mm.add(
 				{
 					isDesktop: '(min-width: 768px)',
 					isMobile: '(max-width: 768px)',
@@ -58,7 +73,7 @@ import loadScript from '../../shared/utils/load-script'
 					const radius1 = 60 + image.clientHeight / 2
 					const radius2 = isDesktop ? 400 - radius1 : 210 - radius1
 
-					gsap
+					Astrology.animation = gsap
 						.timeline()
 						.from(cardList, {
 							y: window.innerHeight / 2 + image.clientHeight * 1.5,
@@ -148,8 +163,12 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		pauseOutOfView() {
-			// TO DO
+			const observer = new IntersectionObserver(entries => {
+				entries[0].isIntersecting ? this.animation.resume() : this.animation.pause()
+			}, { threshold: .01, rootMargin: '0px' })
+
 			const headerImg = document.querySelector('.post-header__image')
+			observer.observe(headerImg)
 		},
 
 		initInlineCards() {
@@ -180,7 +199,7 @@ import loadScript from '../../shared/utils/load-script'
 
 		addFlipObserver() {
 			const flip = function(entries) {
-				entries.forEach((entry) => {
+				entries.forEach(entry => {
 					if (entry.intersectionRatio === 0) {
 						return false
 					} else {
