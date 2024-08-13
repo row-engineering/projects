@@ -9,9 +9,10 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		init() {
-			this.initHeader()
-
 			document.body.classList.add('astrology')
+
+			this.initHeader()
+			this.initInlineCards()
 		},
 
 		initHeader() {
@@ -30,7 +31,7 @@ import loadScript from '../../shared/utils/load-script'
 			this.cards.forEach(card => {
 				const cardHTML = `
 					<div class="astrology-card">
-						<div class="astrology-card__img astrology-card__img--front" style="--img: url(${path}/${card}.jpg)"></div>
+						<div class="astrology-card__img" style="--img: url(${path}/${card}.jpg)"></div>
 						<div class="astrology-card__img astrology-card__img--back" style="--img: url(${path}/tarot-card-back.jpg)"></div>
 					</div>`
 				headerImg.insertAdjacentHTML('beforeend', cardHTML)
@@ -48,8 +49,8 @@ import loadScript from '../../shared/utils/load-script'
 				(context) => {
 					let { isDesktop } = context.conditions
 
-					const image = document.querySelector('.astrology-card__img')
-					const cardList = gsap.utils.toArray('.astrology-card')
+					const image = document.querySelector('.post-header__image .astrology-card__img')
+					const cardList = gsap.utils.toArray('.post-header__image .astrology-card')
 					const count = cardList.length
 					const sliceAngle = (2 * Math.PI) / count
 
@@ -139,18 +140,60 @@ import loadScript from '../../shared/utils/load-script'
 								ease: 'none',
 							},
 							'<-=2'
-						);
+						)
 
 					return () => {}
 				}
 			)
-
-			window.animation = this.animation
 		},
 
 		pauseOutOfView() {
+			// TO DO
 			const headerImg = document.querySelector('.post-header__image')
+		},
 
+		initInlineCards() {
+			this.setCardHTML()
+			this.addFlipObserver()
+		},
+
+		setCardHTML() {
+			const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
+			const path = `${base}/wp-content/projects/2024/astrology/assets`
+
+			const rightRailCards = document.querySelectorAll('.image--right-rail .image__container')
+			rightRailCards.forEach(card => {
+				card.classList.add('astrology-card')
+
+				const mainImg = card.querySelector('.image__wrapper')
+				mainImg.className = 'astrology-card__img'
+
+				const srcAttr = mainImg.dataset.src ? 'data-src' : 'src'
+				const imgHTML = `
+					<div class="image__wrapper astrology-card__img astrology-card__img--back">
+						<img ${srcAttr}="${path}/tarot-card-back.jpg">
+					</div>
+				`
+				card.insertAdjacentHTML('beforeend', imgHTML)
+			})
+		},
+
+		addFlipObserver() {
+			const flip = function(entries) {
+				entries.forEach((entry) => {
+					if (entry.intersectionRatio === 0) {
+						return false
+					} else {
+						const el = entry.target
+						el.classList.add('flip')
+						observer.unobserve(el)
+					}
+				})
+			}
+			const observer = new IntersectionObserver((entries) => flip(entries), { threshold: 1, rootMargin: '0px 50%' })
+
+			const inlineCards = document.querySelectorAll('.post-content .astrology-card')
+			inlineCards.forEach((s) => observer.observe(s))
 		}
 	}
 
