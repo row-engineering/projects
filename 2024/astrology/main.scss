@@ -58,11 +58,15 @@
 			transform: translate(-50%, -50%) rotateY(180deg);
 
 			&__img {
-				width: 80px;
+				width: 120px;
 				aspect-ratio: 3/5;
 				background-image: var(--img);
 				background-position: center;
 				background-size: cover;
+
+				@media (min-width: $tablet) {
+					width: 140px;
+				}
 			}
 		}
 	}

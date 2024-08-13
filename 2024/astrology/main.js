@@ -55,8 +55,8 @@ import loadScript from '../../shared/utils/load-script'
 					const sliceAngle = (2 * Math.PI) / count
 
 					// distance from the image center to the screen center.
-					const radius1 = 50 + image.clientHeight / 2
-					const radius2 = isDesktop ? 300 - radius1 : 210 - radius1
+					const radius1 = 60 + image.clientHeight / 2
+					const radius2 = isDesktop ? 400 - radius1 : 210 - radius1
 
 					gsap
 						.timeline()
