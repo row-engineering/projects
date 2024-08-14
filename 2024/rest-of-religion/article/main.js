@@ -1,0 +1,372 @@
+import ajax from '../../../shared/utils/ajax'
+
+(function() {
+
+	const RestOfReligion = {
+		series: {},
+		articles: [],
+		chapterIdx: -1,
+		loadedIdx: -1,	// to track the articles we've lazy-loaded
+		articleIdx: -1,	// to track the article the reader is currently on
+		loading: false,
+		allLoaded: false,
+		main: document.querySelector('main#content'),
+		topHeader: document.querySelector('.post-header'),
+		endOfPage: document.getElementById('bottom-article-recirc'),
+
+		fetchFeed() {
+			const rubric = _row.rubric
+			const rubricLink = rubric.link
+			const book = rubricLink.replace('/series/the-book-of-', '')
+
+			// let feedPath = `/feed${rubric.link}/json`
+			let feedPath = '/wp-content/projects/2024/rest-of-religion/navigation.json'
+			let backupFeed = `/wp-content/projects/2024/rest-of-religion/articles-${book}.json`
+
+			ajax(
+				feedPath,
+				(r) => this.getArticles(r, true),
+				() => ajax(
+					backupFeed,
+					(r) => this.getArticles(r, false),
+					() => console.warn('Unable to load other articles in series')
+				)
+			)
+		},
+
+		getArticles(responseText, liveFeed) {
+			// live feed or draft mode?
+			// in draft mode, we can't rely on article paths and must adjust accordingly
+			this.liveFeed = liveFeed
+			if (!liveFeed) {
+				console.log('Series: using hard-coded feed')
+			} else {
+				console.log('Series: using live feed')
+			}
+
+			let response
+			try {
+				response = JSON.parse(responseText)
+			} catch(e) {
+				console.warn('Unable to parse series feed')
+			}
+
+			if (response && response.chapters.length) {
+				this.init(response)
+			}
+		},
+
+		init(seriesData) {
+			this.series = seriesData
+			
+			this.findOurPlace()
+
+			if (this.chapterIdx < 0) {
+				return
+			}
+
+			this.customMarkup()
+			this.initHistory()
+			// this.initArticleLazyLoading()
+			// this.addEventListeners()
+
+			document.body.classList.add('religion')
+		},
+
+		findOurPlace() {
+			this.series.chapters.forEach((c, i) => {
+				const storyIdx = c.items.findIndex(s => location.pathname.indexOf(s.slug) > -1)
+				if (storyIdx > -1) {
+					this.articleIdx = storyIdx
+					this.chapterIdx = i
+				}
+			})
+		},
+
+		articleMatches(path) {
+			return path.indexOf(location.pathname) > -1
+		},
+
+		/*****************
+		 * CUSTOM MARKUP *
+		 *****************/
+
+		customMarkup() {
+			this.atfNavigation()
+			this.storyHead()
+			this.storyContent()
+			this.pageLeaves()
+		},
+
+		atfNavigation() {
+			let booksHTML = []
+			this.series.chapters.forEach(chapter => {
+				const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
+				const bookHTML = `
+					<li class="religion-atf__nav-book" data-book="${chapter.slug}">
+						<div class="religion-atf__nav-book__img">
+							<img src="${base}${chapter.image.small}">
+						</div>
+						<span class="religion-atf__nav-book__name meta">${chapter.name}</span>
+					</li>
+				`
+				booksHTML.push(bookHTML)
+			})
+
+			// find the current chapter and move it to always be the 3rd (middle) item in the list
+			const currentChapterLI = booksHTML.splice(this.chapterIdx, 1)
+			booksHTML.splice(2, 0, currentChapterLI[0])
+
+			booksHTML = `
+				<div class="religion-atf">
+					<ol class="religion-atf__nav">
+						${booksHTML.join('')}
+					</ol>
+					<div class="religion-atf__book">
+						<h2 class="religion-atf__book-name">${this.series.chapters[this.chapterIdx].name}</h2>
+						<p class="religion-atf__book-desc">${this.series.chapters[this.chapterIdx].description}</p>
+					</div>
+				</div>
+			`
+
+			const main = document.querySelector('main')
+			main.insertAdjacentHTML('beforebegin', booksHTML)
+
+			const atfNav = document.querySelector('.religion-atf')
+			document.body.style = `--atf-height: ${atfNav.clientHeight}px;`
+		},
+
+		storyHead() {
+			const headHTML = `
+				<div class="religion-head">
+					<span class="religion-head__text meta">
+						${this.series.chapters[this.chapterIdx].name} ${this.chapterIdx + 1}:${this.articleIdx + 1}
+					</span>
+					<div class="religion-head__toc">
+					</div>
+				</div>
+			`
+
+			const currentArticle = document.querySelector(`article:nth-child(${this.articleIdx + 1})`)
+			currentArticle.insertAdjacentHTML('afterbegin', headHTML)
+		},
+
+		storyContent() {
+			// move story into container
+			const bookHead = document.querySelector('.religion-head')
+			bookHead.insertAdjacentHTML('afterend', '<div class="religion-content"></div>')
+
+			const container = document.querySelector('.religion-content')
+			while (container.nextElementSibling) {
+				container.appendChild(container.nextElementSibling)
+			}
+
+			// remove unnecessary elements, move byline
+			const contentEls = Array.from(container.children)
+			contentEls.forEach(el => {
+				if (el.classList.contains('post-header') || el.classList.contains('post-container')) {
+					return
+				}
+				
+				if (el.classList.contains('post-subheader')) {
+					const byline = el.querySelector('.post-subheader__byline')
+					const headerText = container.querySelector('.post-header__text')
+					if (byline && headerText) {
+						headerText.insertAdjacentElement('beforeend', byline)
+					}
+				}
+
+				el.parentElement.removeChild(el)
+			})
+		},
+
+		pageLeaves() {
+			const main = document.querySelector('main')
+			for (let i = 0, l = 4; i < l; i++) {
+				const leafHTML = `<div class="religion-leaf" data-idx="${i + 1}"></div>`
+				main.insertAdjacentHTML('beforeend', leafHTML)
+			}
+		},
+
+		/****************
+		 * LAZY-LOADING *
+		 ****************/
+
+		initArticleLazyLoading(articles) {
+			this.saveArticlesData(articles)
+			this.setInitialIdx()
+			this.setInitialArticleData()
+		},
+
+		saveArticlesData(articles) {
+			articles.forEach(article => {
+				const domain = location.hostname.split('.').pop();
+				const path = article.link.replace(new RegExp('(http(s)?:\/\/)?restofworld.' + `(${domain})`), '')
+				this.articles.unshift({
+					path,
+					hed: article.title,
+					loaded: false,
+					el: false
+				})
+			})
+		},
+
+		setInitialIdx() {
+			for (let i = 0, l = this.articles.length; i < l; i++) {
+				if (this.articleMatches(this.articles[i].path)) {
+					this.loadedIdx = i
+					this.articleIdx = i
+					break
+				}
+			}
+
+			if (this.articleIdx < 0) {
+				throw 'Could not find current article within collection'
+			}
+		},
+
+		setInitialArticleData() {
+			this.articles[this.articleIdx].loaded = true
+			this.articles[this.articleIdx].el = document.querySelector('article.post')
+			this.articles[this.articleIdx].el.classList.add('post--active')
+		},
+
+		onScroll() {
+			if (!this.loading && !this.allLoaded && this.endOfPage.getBoundingClientRect().top < innerHeight * 3) {
+				this.loadNextArticle()
+			}
+			this.findCurrentArticle()
+		},
+
+		loadNextArticle() {
+			const nextIdx = this.articles[this.articleIdx + 1] ? this.articleIdx + 1 : 0
+			if (!this.articles[nextIdx].loaded) {
+				this.articles[this.articleIdx].el.classList.add('loading-next')
+
+				this.articleIdx = nextIdx
+				this.loadedIdx = nextIdx
+				this.loading = true
+
+				const nextArticlePath = this.articles[this.articleIdx].path
+				ajax(nextArticlePath, this.insertContent.bind(this))
+			} else {
+				this.allLoaded = true
+			}
+		},
+
+		insertContent(response) {
+			const article = document.createElement('div')
+			article.innerHTML = response
+
+			const content = article.querySelector('article.post')
+			const rowObj = article.querySelector('script#row_')
+
+			this.articles[this.loadedIdx].el = content
+			const prevIdx = this.loadedIdx > 0 ? this.loadedIdx - 1 : this.articles.length - 1
+			this.articles[prevIdx].el.classList.remove('loading-next')
+			this.endOfPage.insertAdjacentElement('beforebegin', content)
+
+			new Article(content, rowObj)
+			LazyLoad.observe(content)
+			Sharing.customize(content)
+
+			this.loading = false
+		},
+
+		findCurrentArticle() {
+			for (let i = 0, l = this.articles.length; i < l; i++) {
+				const article = this.articles[i]
+				if (article.el && !this.articleMatches(this.articles[i].path)) {
+					const rect = article.el.getBoundingClientRect()
+					if (rect.top <= innerHeight * .33 && rect.bottom > innerHeight * .33) {
+						this.articleIdx = i
+						this.updateCurrentArticle(article)
+						this.manageReadingState(article)
+						break
+					}
+				}
+			}
+		},
+
+		updateCurrentArticle(article) {
+			const pageTitle = article.hed
+
+			if (!this.navigating) {
+				history.pushState({ article: pageTitle }, '', article.path)
+				document.title = window.dataLayer.title = pageTitle
+			}
+
+			window.dataLayer.location = location.href
+			window.dataLayer.page = location.pathname
+			const pageloadEvent = new CustomEvent('new_pageload', {
+				detail: {
+					'prevArticle' : pageTitle
+					}
+				})
+
+			window.dispatchEvent(pageloadEvent)
+		},
+
+		manageHistory(event) {
+			this.navigating = true
+
+			let article = this.articles.filter(a => this.articleMatches(a.path))
+			article = article.length ? article[0] : false
+
+			if (article) {
+				const isFirst = (event.state.first_story) ? true : false
+				const self = this
+				setTimeout(function(){
+					if (isFirst) {
+						window.scrollTo(0, 0);
+					} else {
+						article.el.scrollIntoView()
+					}
+					setTimeout(function(){
+						self.navigating = false /* This timeout might not be needed, keeping for now */
+					}, 52)
+				}, 26)
+				this.manageReadingState(article)
+			} else {
+				this.navigating = false
+			}
+		},
+
+		initHistory() {
+			if (history.scrollRestoration) {
+				history.scrollRestoration = 'manual';
+			}
+			history.replaceState( { 'first_story': 1 }, document.title, location.href)
+
+			if (!window.dataLayer) {
+				window.dataLayer = {}
+			}
+		},
+
+		manageReadingState(article) {
+			const oldActive = document.querySelector('.post--active')
+			if (oldActive) {
+				oldActive.classList.remove('post--active')
+			}
+
+			const articleBod = article.el.querySelector('.post-content')
+			ReadingState.setCurrentContentEl(articleBod)
+
+			article.el.classList.add('post--active')
+		},
+
+		/*******************
+		 * EVENT LISTENERS *
+		 *******************/
+
+		addEventListeners() {
+
+			window.addEventListener('throttledscroll', () => this.onScroll())
+
+			window.addEventListener('popstate', (e) => this.manageHistory(e))
+		},
+	}
+
+	RestOfReligion.fetchFeed()
+
+}())
