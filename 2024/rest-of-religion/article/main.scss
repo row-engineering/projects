@@ -1,0 +1,251 @@
+@import '../../../symlinked-styles/production/variables';
+
+.religion {
+	--body: white;
+
+	background-color: black;
+	max-width: 100vw;
+
+	/************
+	*	OVERRIDES *
+	************/
+
+	.progress-bar,
+	.post-header__text__section,
+	.post-header__text__dek,
+	.post-image-credit,
+	.post-subheader,
+	.post-footer,
+	.placement,
+	.footer-recirc {
+		/* stylelint-disable-next-line declaration-no-important */
+		display: none !important;
+	}
+
+	.post + .post:not(.post--full)::before {
+		content: none;
+	}
+
+	.post:nth-child(odd) {
+		--body: white;
+	}
+
+	.post:nth-child(even) {
+		--body: #FFEFDB;
+	}
+
+	/***********
+	*	MASTHEAD *
+	***********/
+
+	.masthead {
+		position: fixed;
+		top: 0;
+		background-color: transparent;
+		--mast-color: white;
+		--mast-accent: white;
+
+		&-content {
+			border-bottom: none;
+		}
+
+		&-eyebrow {
+			display: none;
+		}
+	}
+
+	/*********************
+	*	ABOVE-THE-FOLD NAV *
+	*********************/
+
+	&-atf {
+		position: fixed;
+		top: 0;
+		color: white;
+		text-align: center;
+		width: 100%;
+		padding: 40px 10px 50px;
+
+		&__nav {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 100%;
+			margin-bottom: 40px;
+
+			&-book {
+				&::marker {
+					content: none;
+				}
+
+				&__img {
+					background: white;
+					padding: 30px 20px;
+
+					img {
+						width: auto;
+						height: 100%;
+					}
+				}
+
+				&__name {
+					display: block;
+					color: white;
+					margin-top: 15px;
+				}
+
+				&:nth-child(1),
+				&:nth-child(5) {
+					width: 105px;
+
+					.religion-atf__nav-book__img {
+						height: 150px;
+					}
+				}
+
+				&:nth-child(2),
+				&:nth-child(4) {
+					width: 120px;
+
+					.religion-atf__nav-book__img {
+						height: 170px;
+					}
+				}
+
+				&:nth-child(3) {
+					width: 160px;
+
+					.religion-atf__nav-book__img {
+						height: 230px;
+					}
+				}
+			}
+		}
+	}
+
+	/**************
+	*	BOOK LAYOUT *
+	**************/
+
+	/********* BOOK *********/
+
+	.main {
+		position: relative;
+		background-color: var(--body);
+		max-width: 1600px;
+    margin: var(--atf-height, 100vh) auto 0;
+		padding: 0 30px 0 0;
+		border-top: 30px solid $bright-70;
+		z-index: 15;
+
+		@media (orientation: landscape) {
+			padding-left: 30px;
+		}
+	}
+
+	.post {
+		background-color: var(--body);
+		padding: 0;
+		margin: 0 auto;
+	}
+
+	/********* HEAD *********/
+
+	&-head {
+		position: sticky;
+    top: -1px;
+		height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+		background-color: var(--body);
+    border-bottom: 1px solid black;
+    border-right: 1px solid black;
+		z-index: 15;
+
+		@media (orientation: landscape) {
+			border-left: 1px solid black;
+		}
+	}
+
+	/********* CONTENT *********/
+	.post {
+		&-header,
+		&-container {
+			width: calc(100% - 40px);
+			margin: 0 auto;
+		}
+
+		&-header {
+			padding-bottom: 55px;
+
+			&__image {
+				width: 100%;
+				height: auto;
+			}
+		}
+	}
+
+	&-content {
+		max-width: $maxwidth;
+		margin: 0 auto;
+		border-right: 1px solid black
+	}
+
+	@media (orientation: landscape) {
+		.post {
+			&-header,
+			&-container {
+				display: inline-block;
+				width: 50%;
+				vertical-align: top;
+				margin: 0;
+				padding: 0 20px 55px;
+			}
+
+			&-header {
+				position: sticky;
+				top: 61px;	// head height
+				border-right: 1px solid black;
+			}
+		}
+
+		&-content {
+			border-left: 1px solid black;
+		}
+	}
+
+	/********* LEAVES *********/
+
+	&-leaf {
+		position: absolute;
+    top: 0;
+    height: 100%;
+    border-right: 1px solid black;
+		pointer-events: none;
+
+		&[data-idx="1"] {
+			width: 100%;
+			left: 0;
+		}
+
+		&[data-idx="2"] {
+			width: calc(100% - 20px);
+    	left: 10px;
+		}
+
+		&[data-idx="3"] {
+			width: calc(100% - 40px);
+    	left: 20px;
+		}
+
+		&[data-idx="4"] {
+			width: calc(100% - 60px);
+    	left: 30px;
+		}
+
+		@media (orientation: landscape) {
+			border-left: 1px solid black;
+		}
+	}
+}
