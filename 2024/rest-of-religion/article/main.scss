@@ -13,10 +13,25 @@
 	.progress-bar,
 	.post-header__text__section,
 	.post-header__text__dek,
+	.post-image-credit,
+	.post-subheader,
+	.post-footer,
 	.placement,
 	.footer-recirc {
 		/* stylelint-disable-next-line declaration-no-important */
 		display: none !important;
+	}
+
+	.post + .post:not(.post--full)::before {
+		content: none;
+	}
+
+	.post:nth-child(odd) {
+		--body: white;
+	}
+
+	.post:nth-child(even) {
+		--body: #FFEFDB;
 	}
 
 	/***********
@@ -154,7 +169,6 @@
 	}
 
 	/********* CONTENT *********/
-	
 	.post {
 		&-header,
 		&-container {
@@ -162,9 +176,13 @@
 			margin: 0 auto;
 		}
 
-		&-header__image {
-			width: 100%;
-			height: auto;
+		&-header {
+			padding-bottom: 55px;
+
+			&__image {
+				width: 100%;
+				height: auto;
+			}
 		}
 	}
 
@@ -182,12 +200,13 @@
 				width: 50%;
 				vertical-align: top;
 				margin: 0;
-				padding: 0 20px;
+				padding: 0 20px 55px;
 			}
 
 			&-header {
 				position: sticky;
 				top: 61px;	// head height
+				border-right: 1px solid black;
 			}
 		}
 

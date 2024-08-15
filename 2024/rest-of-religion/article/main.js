@@ -10,8 +10,6 @@ import ajax from '../../../shared/utils/ajax'
 		articleIdx: -1,	// to track the article the reader is currently on
 		loading: false,
 		allLoaded: false,
-		main: document.querySelector('main#content'),
-		topHeader: document.querySelector('.post-header'),
 		endOfPage: document.getElementById('bottom-article-recirc'),
 
 		fetchFeed() {
@@ -58,33 +56,21 @@ import ajax from '../../../shared/utils/ajax'
 
 		init(seriesData) {
 			this.series = seriesData
-			
+			this.series.chapters.forEach(c => c.items = c.items.reverse())
+
 			this.findOurPlace()
 
-			if (this.chapterIdx < 0) {
-				return
+			if (this.articleIdx < 0) {
+				throw 'Could not find current article within series'
 			}
 
+			document.body.classList.add('shadow-ban')
+			document.body.classList.add('religion')
+			
+			this.saveArticlesData()
 			this.customMarkup()
 			this.initHistory()
-			// this.initArticleLazyLoading()
-			// this.addEventListeners()
-
-			document.body.classList.add('religion')
-		},
-
-		findOurPlace() {
-			this.series.chapters.forEach((c, i) => {
-				const storyIdx = c.items.findIndex(s => location.pathname.indexOf(s.slug) > -1)
-				if (storyIdx > -1) {
-					this.articleIdx = storyIdx
-					this.chapterIdx = i
-				}
-			})
-		},
-
-		articleMatches(path) {
-			return path.indexOf(location.pathname) > -1
+			this.addEventListeners()
 		},
 
 		/*****************
@@ -147,37 +133,28 @@ import ajax from '../../../shared/utils/ajax'
 				</div>
 			`
 
-			const currentArticle = document.querySelector(`article:nth-child(${this.articleIdx + 1})`)
+			const currentArticle = this.articles[this.articleIdx].el
 			currentArticle.insertAdjacentHTML('afterbegin', headHTML)
 		},
 
 		storyContent() {
+			const currentArticle = this.articles[this.articleIdx].el
+			
 			// move story into container
-			const bookHead = document.querySelector('.religion-head')
+			const bookHead = currentArticle.querySelector('.religion-head')
 			bookHead.insertAdjacentHTML('afterend', '<div class="religion-content"></div>')
 
-			const container = document.querySelector('.religion-content')
+			const container = currentArticle.querySelector('.religion-content')
 			while (container.nextElementSibling) {
 				container.appendChild(container.nextElementSibling)
 			}
 
-			// remove unnecessary elements, move byline
-			const contentEls = Array.from(container.children)
-			contentEls.forEach(el => {
-				if (el.classList.contains('post-header') || el.classList.contains('post-container')) {
-					return
-				}
-				
-				if (el.classList.contains('post-subheader')) {
-					const byline = el.querySelector('.post-subheader__byline')
-					const headerText = container.querySelector('.post-header__text')
-					if (byline && headerText) {
-						headerText.insertAdjacentElement('beforeend', byline)
-					}
-				}
-
-				el.parentElement.removeChild(el)
-			})
+			// move byline
+			const byline = container.querySelector('.post-subheader__byline')
+			const headerText = container.querySelector('.post-header__text')
+			if (byline && headerText) {
+				headerText.insertAdjacentElement('beforeend', byline)
+			}
 		},
 
 		pageLeaves() {
@@ -188,47 +165,48 @@ import ajax from '../../../shared/utils/ajax'
 			}
 		},
 
-		/****************
-		 * LAZY-LOADING *
-		 ****************/
+		/**********
+		 * SERIES *
+		 **********/
 
-		initArticleLazyLoading(articles) {
-			this.saveArticlesData(articles)
-			this.setInitialIdx()
-			this.setInitialArticleData()
-		},
-
-		saveArticlesData(articles) {
-			articles.forEach(article => {
-				const domain = location.hostname.split('.').pop();
-				const path = article.link.replace(new RegExp('(http(s)?:\/\/)?restofworld.' + `(${domain})`), '')
-				this.articles.unshift({
-					path,
-					hed: article.title,
-					loaded: false,
-					el: false
-				})
+		findOurPlace() {
+			this.series.chapters.forEach((c, i) => {
+				const storyIdx = c.items.findIndex(s => location.pathname.indexOf(s.slug) > -1)
+				if (storyIdx > -1) {
+					this.loadedIdx = storyIdx
+					this.articleIdx = storyIdx
+					this.chapterIdx = i
+				}
 			})
 		},
 
-		setInitialIdx() {
-			for (let i = 0, l = this.articles.length; i < l; i++) {
-				if (this.articleMatches(this.articles[i].path)) {
-					this.loadedIdx = i
-					this.articleIdx = i
-					break
-				}
-			}
+		articleMatches(path) {
+			return path.indexOf(location.pathname) > -1
+		},
 
-			if (this.articleIdx < 0) {
-				throw 'Could not find current article within collection'
-			}
+		saveArticlesData() {
+			const articles = this.series.chapters[this.chapterIdx].items
+			articles.forEach((article, idx) => {
+				const path = `/2024/${article.slug}/`
+				const loaded = idx === this.articleIdx
+				const el = loaded ? document.querySelector('article.post') : false
+
+				if (el) {
+					el.classList.add('post--active')
+				}
+
+				this.articles.push({
+					hed: article.title,
+					path,
+					loaded,
+					el
+				})
+			})
 		},
 
 		setInitialArticleData() {
 			this.articles[this.articleIdx].loaded = true
 			this.articles[this.articleIdx].el = document.querySelector('article.post')
-			this.articles[this.articleIdx].el.classList.add('post--active')
 		},
 
 		onScroll() {
@@ -262,6 +240,9 @@ import ajax from '../../../shared/utils/ajax'
 			const rowObj = article.querySelector('script#row_')
 
 			this.articles[this.loadedIdx].el = content
+			this.storyHead()
+			this.storyContent()
+
 			const prevIdx = this.loadedIdx > 0 ? this.loadedIdx - 1 : this.articles.length - 1
 			this.articles[prevIdx].el.classList.remove('loading-next')
 			this.endOfPage.insertAdjacentElement('beforebegin', content)
@@ -271,6 +252,7 @@ import ajax from '../../../shared/utils/ajax'
 			Sharing.customize(content)
 
 			this.loading = false
+			this.articles[this.loadedIdx].loaded = true
 		},
 
 		findCurrentArticle() {
@@ -360,9 +342,7 @@ import ajax from '../../../shared/utils/ajax'
 		 *******************/
 
 		addEventListeners() {
-
 			window.addEventListener('throttledscroll', () => this.onScroll())
-
 			window.addEventListener('popstate', (e) => this.manageHistory(e))
 		},
 	}
