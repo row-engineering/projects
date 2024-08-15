@@ -79,8 +79,7 @@ import ajax from '../../../shared/utils/ajax'
 
 		customMarkup() {
 			this.atfNavigation()
-			this.storyHead()
-			this.storyContent()
+			this.storyMarkup()
 			this.pageLeaves()
 		},
 
@@ -120,6 +119,26 @@ import ajax from '../../../shared/utils/ajax'
 
 			const atfNav = document.querySelector('.religion-atf')
 			document.body.style = `--atf-height: ${atfNav.clientHeight}px;`
+		},
+
+		storyMarkup() {
+			this.storyImage()
+			this.storyHead()
+			this.storyContent()
+		},
+
+		storyImage() {
+			const currentArticle = this.articles[this.articleIdx]
+			const ftImage = currentArticle.el.querySelector('.post-header__image .image__wrapper')
+			const srcAttr = ftImage.querySelector('[data-src]') ? 'data-src' : 'src'
+			const srcsetAttr = ftImage.querySelector('[data-src]') ? 'data-srcset' : 'srcset'
+
+			// TO DO: adjust image srcset, sizes
+			const src = currentArticle.image.small
+			const srcset = `${currentArticle.image.small} 480w, ${currentArticle.image.large} 1000w`
+			const sizes = '(min-width: 1000px) 400px, (orientation: landscape) calc(50vw - 100px), calc(100vw - 100px)'
+			const imgHTML = `<img ${srcAttr}="${src}" ${srcsetAttr}="${srcset}" sizes="${sizes}">`
+			ftImage.innerHTML = imgHTML
 		},
 
 		storyHead() {
@@ -197,6 +216,7 @@ import ajax from '../../../shared/utils/ajax'
 
 				this.articles.push({
 					hed: article.title,
+					image: article.image,
 					path,
 					loaded,
 					el
@@ -240,8 +260,7 @@ import ajax from '../../../shared/utils/ajax'
 			const rowObj = article.querySelector('script#row_')
 
 			this.articles[this.loadedIdx].el = content
-			this.storyHead()
-			this.storyContent()
+			this.storyMarkup()
 
 			const prevIdx = this.loadedIdx > 0 ? this.loadedIdx - 1 : this.articles.length - 1
 			this.articles[prevIdx].el.classList.remove('loading-next')
