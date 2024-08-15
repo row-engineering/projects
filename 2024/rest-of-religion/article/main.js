@@ -102,6 +102,7 @@ import ajax from '../../../shared/utils/ajax'
 			const currentChapterLI = booksHTML.splice(this.chapterIdx, 1)
 			booksHTML.splice(2, 0, currentChapterLI[0])
 
+			const pubDate = this.formatPubDate()
 			booksHTML = `
 				<div class="religion-atf">
 					<ol class="religion-atf__nav">
@@ -110,6 +111,9 @@ import ajax from '../../../shared/utils/ajax'
 					<div class="religion-atf__book">
 						<h2 class="religion-atf__book-name">${this.series.chapters[this.chapterIdx].name}</h2>
 						<p class="religion-atf__book-desc">${this.series.chapters[this.chapterIdx].description}</p>
+						<div class="religion-atf__book-time meta">
+							Published <time datetime="${pubDate.metaDate}">${pubDate.displayDate}</time>
+						</div>
 					</div>
 				</div>
 			`
@@ -119,6 +123,16 @@ import ajax from '../../../shared/utils/ajax'
 
 			const atfNav = document.querySelector('.religion-atf')
 			document.body.style = `--atf-height: ${atfNav.clientHeight}px;`
+		},
+
+		formatPubDate() {
+			const pubDate = new Date(_row.publishDate)
+			const metaDate = pubDate.toLocaleString('af-ZA', { day: '2-digit', month: '2-digit', year: 'numeric' })	// 2024-07-10
+			const displayDate = pubDate.toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })	// 10 July 2024
+			return {
+				metaDate,
+				displayDate
+			}
 		},
 
 		storyMarkup() {
@@ -172,6 +186,7 @@ import ajax from '../../../shared/utils/ajax'
 			const byline = container.querySelector('.post-subheader__byline')
 			const headerText = container.querySelector('.post-header__text')
 			if (byline && headerText) {
+				byline.classList.add('post-header__text__byline')
 				headerText.insertAdjacentElement('beforeend', byline)
 			}
 		},
