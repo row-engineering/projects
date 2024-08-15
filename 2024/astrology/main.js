@@ -71,7 +71,7 @@ import loadScript from '../../shared/utils/load-script'
 
 					// distance from the image center to the screen center.
 					const radius1 = 60 + image.clientHeight / 2
-					const radius2 = isDesktop ? 400 - radius1 : 210 - radius1
+					const radius2 = isDesktop ? 400 - radius1 : 280 - radius1
 
 					Astrology.animation = gsap
 						.timeline()
