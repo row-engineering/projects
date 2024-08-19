@@ -120,5 +120,5 @@ const watch = () => {
 
 /***************************** Exported Tasks *****************************/
 exports.default = gulp.series(resolveSymlinks, gulp.parallel(compileCSS, compileJS), watch);
-exports.build = gulp.series(gulp.parallel(compileCSS, compileJS), gulp.parallel(minifyCSS, minifyJS));
+exports.build = gulp.series(resolveSymlinks, gulp.parallel(compileCSS, compileJS), gulp.parallel(minifyCSS, minifyJS));
 /**************************************************************************/
