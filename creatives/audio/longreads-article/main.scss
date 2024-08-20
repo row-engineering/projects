@@ -1,3 +1,5 @@
+@import '../../../symlinked-styles/production/variables';
+
 .audio-promo {
   transition: height 300ms ease;
   
@@ -5,7 +7,7 @@
     height: 0;
     opacity: 0;
   }
-
+ 
   .closeBtn {
     display: flex;
     justify-content: flex-end;

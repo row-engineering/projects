@@ -1,8 +1,10 @@
 const AudioPromo = {
 	init() {
-		if (_row.flags && (_row.flags.indexOf('hide-audio-promo') > -1)) {
-			return
-		}
+		fetch('/wp-content/projects/creatives/audio/longreads-article/style.css').then(response => response.text()).then(stylesheet => {
+			var styleElement = document.createElement('style');
+			styleElement.textContent = stylesheet;
+			document.head.append(styleElement);
+		})
 
 		if (r.interaction) {
 			this.run()
@@ -13,8 +15,10 @@ const AudioPromo = {
 	},
 
 	run(article = document.body) {
+		if (_row.flags && (_row.flags.indexOf('hide-audio-promo') > -1)) {
+			return
+		}
 		this.insert(article)
-		this.trackViews(article)
 	},
 
 	insert(article) {
@@ -26,8 +30,9 @@ const AudioPromo = {
 		}
 
 		const container = article.querySelector('.audio-promo')
+
 		if (container) {
-			let markup = '<div class="audio-promo unloaded"><div class="closeBtn"><svg aria-label="Close"><use xlink:href="#X"></use></svg></div><iframe data-src="/wp-content/projects/creatives/audio/longreads-iframe/index.html?location=article" height="auto" width="100%" title="Long Reads Audio Articles Promo"></iframe></div>'
+			let markup = '<div class="audio-promo unloaded"><div class="closeBtn"><svg aria-label="Close"><use xlink:href="#X"></use></svg></div><iframe data-src="/wp-content/projects/creatives/audio/longreads-iframe/index.html?placement=article" height="auto" scrolling="no" width="100%" title="Long Reads Audio Articles Promo"></iframe></div>'
 			let palette = document.querySelector('html').classList
 			let darkMode = document.body.classList.contains('dark-mode')
 			let html = document.querySelector('html')
@@ -48,9 +53,9 @@ const AudioPromo = {
 							let promo = article.querySelector('.audio-promo iframe')
 							if (promo) {
 								if (promo.getAttribute('src')) {
-									promo.setAttribute('src', `/wp-content/projects/creatives/audio/longreads-iframe/index.html?location=article&palette=${palette}&dark=${darkMode}`)
+									promo.setAttribute('src', `/wp-content/projects/creatives/audio/longreads-iframe/index.html?placement=article&palette=${palette}&dark=${darkMode}`)
 								} else {
-									promo.setAttribute('data-src', `/wp-content/projects/creatives/audio/longreads-iframe/index.html?location=article&palette=${palette}&dark=${darkMode}`)
+									promo.setAttribute('data-src', `/wp-content/projects/creatives/audio/longreads-iframe/index.html?placement=article&palette=${palette}&dark=${darkMode}`)
 								}
 							}
 						}
@@ -69,6 +74,7 @@ const AudioPromo = {
 					let data
 					try {
 						data = JSON.parse(e.data);
+
 					} catch (e) {
 						return
 					}
@@ -79,6 +85,7 @@ const AudioPromo = {
 					}
 				}
 			})
+			this.trackViews(article)
 		}
 
 		let closeBtn = article.querySelector('.audio-promo .closeBtn')
@@ -93,23 +100,34 @@ const AudioPromo = {
 	},
 
 	trackViews(article) {
-		const container = article.querySelector('.audio-promo')
+		const container = article.querySelector('.audio-promo.unloaded')
 		if (container) {
-			const observer = new ROWIntersectionObserver([container], true, 1, '0px')
-			observer.addObservers((el) => {
-				let iframe = el.querySelector('[data-src]')
-				const srcset = iframe.dataset.src
-				iframe.src = srcset
-				iframe.removeAttribute('data-src')
-				el.classList.add('loaded')
-				el.classList.remove('unloaded')
-
-				gtag('event', 'view_audio_promo', {
-					'non_interaction': true,
-					'position': 'article'
+			const observer = new IntersectionObserver((entries) => {
+				entries.forEach((entry) => {
+					if (entry.intersectionRatio === 0) {
+						return false
+					} else {
+						const el = entry.target
+						let iframe = el.querySelector('[data-src]')
+						const srcset = iframe.dataset.src
+						iframe.src = srcset
+						iframe.removeAttribute('data-src')
+						el.classList.add('loaded')
+						el.classList.remove('unloaded')
+		
+						gtag('event', 'view_audio_promo', {
+							'non_interaction': true,
+							'position': 'article'
+						})
+						observer.unobserve(container)
+					}
 				})
+			}, {
+				rootMargin: '100%',
+				threshold: 0
 			})
+			observer.observe(container)
 		}
 	},
 }
-export default AudioPromo
+AudioPromo.init()
