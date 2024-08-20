@@ -82,8 +82,8 @@ const minifyCSS = () => {
 }
 const resolveSymlinks = () => {
 	return new Promise((resolve, reject) => {
-		fs.copyFile('symlinked-styles/_variables.scss', 'symlinked-styles/production/_variables.scss', (err) => { if (err) reject(err) })
-		fs.copyFile('symlinked-styles/_helpers.scss', 'symlinked-styles/production/_helpers.scss', (err) => { if (err) reject(err) })
+		fs.copyFile('./symlinked-styles/_variables.scss', './symlinked-styles/production/_variables.scss', (err) => { if (err) reject(err) })
+		fs.copyFile('./symlinked-styles/_helpers.scss', './symlinked-styles/production/_helpers.scss', (err) => { if (err) reject(err) })
 		resolve('all global SASS rules resolved succesfully')
 	})
 }
