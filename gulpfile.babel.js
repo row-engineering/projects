@@ -82,6 +82,20 @@ const minifyCSS = () => {
 		.pipe(rename({ suffix: '.min' }))
 		.pipe(gulp.dest('.'))
 }
+const resolveSymlinks = () => {
+	const onError = (err, reject) => {
+		if (err) {
+			console.log(err)
+			console.log('stack: ', err.stack)
+			reject(err)
+		}
+	}
+	return new Promise((resolve, reject) => {
+		fs.copyFile('symlinked-styles/_variables.scss', 'symlinked-styles/production/_variables.scss', (err) => onError(err, reject))
+		fs.copyFile('symlinked-styles/_helpers.scss', 'symlinked-styles/production/_helpers.scss', (err) => onError(err, reject))
+		resolve('Promise resolved: resolveSymlinks')
+	})
+}
 
 /*
 	Scripts
@@ -114,8 +128,6 @@ const watch = () => {
 }
 
 /***************************** Exported Tasks *****************************/
-exports.default = gulp.series(gulp.parallel(compileCSS, compileJS), watch);
-// exports.default = gulp.series(resolveSymlinks, gulp.parallel(compileCSS, compileJS), watch);
-exports.build = gulp.parallel(minifyCSS, minifyJS);
-// exports.build = gulp.series(gulp.parallel(compileCSS, compileJS), gulp.parallel(minifyCSS, minifyJS));
+exports.default = gulp.series(resolveSymlinks, gulp.parallel(compileCSS, compileJS), watch);
+exports.build = gulp.series(gulp.parallel(compileCSS, compileJS), gulp.parallel(minifyCSS, minifyJS));
 /**************************************************************************/
