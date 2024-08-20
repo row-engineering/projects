@@ -53,11 +53,13 @@ const gulp     = require('gulp'),
 */
 function streamError(error) {
 	console.log(error.toString())
+	console.log('stack', error.stack)
 	this.emit('end')
 }
 
 function failOnError(error) {
 	console.log(error.toString())
+	console.log('stack', error.stack)
 	process.exit(1)
 }
 
