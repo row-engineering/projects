@@ -83,13 +83,14 @@ const minifyCSS = () => {
 const resolveSymlinks = () => {
 	const onError = (err, reject) => {
 		if (err) {
-			console.log(err.toString())
+			console.log(err)
+			console.log('stack: ', err.stack)
 			reject(err)
 		}
 	}
 	return new Promise((resolve, reject) => {
-		fs.copyFile('./symlinked-styles/_varivables.scss', './symlinked-styles/production/_variables.scss', (err) => onError(err, reject))
-		fs.copyFile('./symlinked-styles/_helpers.scss', './symlinked-styles/production/_helpers.scss', (err) => onError(err, reject))
+		fs.copyFile('symlinked-styles/_variables.scss', 'symlinked-styles/production/_variables.scss', (err) => onError(err, reject))
+		fs.copyFile('symlinked-styles/_helpers.scss', 'symlinked-styles/production/_helpers.scss', (err) => onError(err, reject))
 		resolve('Promise resolved: resolveSymlinks')
 	})
 }
