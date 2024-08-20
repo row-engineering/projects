@@ -1,0 +1,116 @@
+import ajax from '../../../shared/utils/ajax'
+
+(function () {
+
+	const RestOfReligion = {
+		init() {
+			this.description = document.querySelector('.archive-content__desc p')
+			this.initHeader()
+			this.fetchFeed()
+		},
+
+		fetchFeed() {
+			let navPath = '/wp-content/projects/2024/rest-of-religion/navigation.json'
+			ajax(navPath, (r) => this.addTableOfContents(r), console.warn('Unable to fetch navigation json'))
+		},
+
+		/*****************
+		 * HEADER        *
+		 *****************/
+
+		initHeader() {
+			const header = document.querySelector('.archive-header')
+			if (header) {
+				const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : _row.cdn + '/'
+				header.innerHTML = `<img src="${base}wp-content/projects/2024/rest-of-religion/landing/assets/header.svg"><div class="dek"><img src="${base}wp-content/projects/2024/rest-of-religion/assets/rabbit.png" class="left" alt="Illustration of rabbit facing text">Short deck goes across here 
+about religions around the world<img class="right" src="${base}wp-content/projects/2024/rest-of-religion/assets/rabbit.png" alt="Illustration of rabbit facing text"></div>`
+			}
+			this.collapseDescription()
+		},
+
+		/***************
+		 * DESCRIPTION *
+		 ***************/
+
+		collapseDescription() {
+			const tooTall = this.description.clientHeight > 450
+			if (tooTall) {
+				const expandBtnHTML = '<div class="expand-container"><button>READ MORE <svg><use xlink:href="#chevron"></use></svg></button></div>'
+				this.description.classList.add('tall')
+				this.description.insertAdjacentHTML('beforeend', expandBtnHTML)
+				const expandBtn = this.description.querySelector('.expand-container button')
+				expandBtn.addEventListener('click', (e) => this.toggleExpandedItem(e))
+			}
+		},
+
+		toggleExpandedItem(e) {
+			const button = e.target
+			if (this.description.classList.contains('expanded')) {
+				this.description.classList.remove('expanded')
+				button.innerHTML = 'Read More<svg><use xlink:href="#chevron"></use></svg>'
+			} else {
+				this.description.style.setProperty('--height', `${this.description.scrollHeight + 70}px`)
+				this.description.classList.add('expanded')
+				button.innerHTML = 'Read Less<svg><use xlink:href="#chevron"></use></svg>'
+			}
+		},
+
+		/******************
+		 * SERIES CONTENT *
+		 ******************/
+
+		addTableOfContents(responseText) {
+			let response
+			try {
+				response = JSON.parse(responseText)
+			} catch (e) {
+				console.warn('Unable to parse series feed')
+			}
+
+			if (response && response.chapters) {
+				let markup = `<div class="sponsor">
+						Supported by
+						<a href="https://www.hluce.org/" aria-label="read more about the Henry Luce Foundation"><img src="/wp-content/projects/2024/rest-of-religion/assets/luce-logo.svg" alt="Henry Luce Foundation logo"></a>
+					</div>
+`;
+				response.chapters.forEach((chapter, chapterIdx) => {
+					const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : _row.cdn + '/'
+
+					markup += `<div class="chapter_section unloaded">
+						<img data-src="${base}${chapter.image.small}" alt="Chapter cover for ${chapter.name}">
+					<h3>${chapter.name}</h3>`
+
+					chapter.items.forEach((item, idx) => {
+						markup += `<a href="/2024/${item.slug}" class="article"><div><span class="article-idx">${chapterIdx + 1}:${idx + 1}</span>${item.title}</div><div>${item.religion}</div></a>`
+					})
+					markup += '</div>'
+				})
+
+				let archive = document.querySelector('.articles.block')
+				archive.innerHTML = markup
+
+				let main = document.querySelector('main')
+				main.insertAdjacentHTML('beforeend', '<div class="religion-leaf" data-idx="1"></div><div class="religion-leaf" data-idx="2"></div><div class="religion-leaf" data-idx="3"></div><div class="religion-leaf" data-idx="4"></div><div class="religion-leaf" data-idx="5"></div>')
+
+				let footer = document.querySelector('footer')
+				footer.insertAdjacentHTML('beforebegin', `<footer class="post-footer">
+			   <div class="post-footer__contributors"><p><strong>Director/Producers:</strong> Duy Linh Tu, Sebastian Tuinder</p>
+<p><strong>Executive Producers:</strong> Jacob Templin, Cengiz Yar, Anup Kaphle</p>
+<p><strong>Reporters:</strong> Annie Banerji, Almaas Masood</p>
+<p><strong>Associate Producer:</strong> Juanita Ceballos</p>
+<p><strong>Production Assistant:</strong> Debadrita Sur</p>
+<p><strong>Additional Camera:</strong> Priyanka Verma</p>
+<p><strong>Editors:</strong> Amruta Byatnal, Durga M Sengupta, Itika Sharma Punit</p>
+<p><strong>Fact Checker:</strong> Darya Marchenkova</p>
+<p><strong>Copy Editor:</strong> Mithila Phadke</p>
+<p><strong>Design:</strong> Joanne Lee</p>
+<p><strong>Motion Graphics:</strong> Karif Wat</p>
+<p><strong>Data Journalist:</strong> Diana Baptista</p>
+</div></footer>`)
+			}
+		}
+	}
+
+	RestOfReligion.init()
+
+}())

@@ -1,0 +1,344 @@
+@import '../../../symlinked-styles/production/variables';
+
+@font-face {
+	font-family: 'PirataOne';
+	src: url('../PirataOne-Regular.ttf') format('truetype');
+	font-weight: normal;
+	font-style: normal;
+	font-display: swap;
+}
+
+$gothic: 'PirataOne', cursive;
+
+body {
+	--body: white;
+	background: black;
+	max-width: $mw-minus;
+
+	main {
+		position: relative;
+		margin: var(--masthead-height) auto 80px;
+		padding-top: 40px;
+		padding-left: 50px;
+		border-left: 1px solid black;
+
+		@media (min-width: $tablet) {
+			padding-top: 150px;
+		}
+	}
+}
+
+.masthead {
+	--mast-accent: white;
+	--mast-color: white;
+	background-color: black;
+
+	#masthead-button {
+		display: none;
+	}
+
+	.masthead-content {
+		border-bottom: none;
+	}
+}
+
+/**********
+ * HEADER *
+ **********/
+
+.archive-header {
+	max-width: 600px;
+	margin: auto;
+
+	>img {
+		padding-left: 40px;
+	}
+
+	.dek {
+		display: flex;
+		font-family: $gothic;
+		font-size: 2.4rem;
+
+		img {
+			width: 68px;
+			height: fit-content;
+
+			&.left {
+				-webkit-transform: scaleX(-1);
+				transform: scaleX(-1);
+			}
+		}
+	}
+
+	@media (min-width: $tablet) {
+		.dek {
+			font-size: 3.4rem;
+		}
+	}
+}
+
+/*********************
+ * TABLE OF CONTENTS *
+ *********************/
+
+.archive-content {
+	&__desc {
+		position: relative;
+
+		p {
+			font-family: $serif;
+
+
+			&.tall {
+				max-height: 450px;
+				overflow: hidden;
+				transition: max-height 300ms cubic-bezier(0.19, 1, 0.22, 1);
+
+				.expand-container {
+					display: flex;
+					position: absolute;
+					bottom: 0;
+					left: 0;
+					width: 100%;
+					justify-content: center;
+					padding: 50px 0 15px;
+					background: linear-gradient(rgba(255, 255, 255, 0), white, white);
+					pointer-events: none;
+
+					button {
+						font-family: $monospace;
+						font-size: 1.2rem;
+						line-height: 1;
+						text-transform: uppercase;
+						padding: 5px 16px 4px;
+						border-radius: 20px;
+						background: white;
+						color: black;
+						border: 1px solid black;
+						transition: background-color 150ms ease-out;
+						cursor: pointer;
+						pointer-events: all;
+
+						svg {
+							height: 10px;
+							width: 13px;
+							stroke-width: 3px;
+							stroke: black;
+							margin-left: 5px;
+						}
+
+						&:hover {
+							background-color: #0043EF4D;
+						}
+					}
+				}
+
+				&.expanded {
+					max-height: var(--height);
+					padding-bottom: 65px;
+
+					.expand-container {
+						background: none;
+
+						button svg {
+							transform: rotate(180deg);
+						}
+					}
+				}
+			}
+		}
+	}
+
+	.sponsor {
+		width: fit-content;
+		margin: auto;
+		margin-bottom: 35px;
+
+		a {
+			border-bottom: none;
+
+			img {
+				display: inline;
+				width: 99px;
+				margin-left: 14px;
+			}
+		}
+	}
+
+	.chapter_section {
+		margin-bottom: 50px;
+
+		img {
+			max-width: 160px;
+			margin: auto;
+			margin-bottom: 20px;
+		}
+
+		h3 {
+			font-family: $gothic;
+			font-size: 3.2rem;
+			text-align: left;
+			margin-bottom: 18px;
+		}
+
+		.article {
+			font-family: $serif;
+			border-bottom: 1px solid black;
+			padding: 10px 0;
+			display: block;
+
+			&-idx {
+				margin-right: 10px;
+			}
+
+			div:nth-child(2) {
+				display: none;
+			}
+		}
+	}
+
+	@media (min-width: $tablet) {
+		.sponsor {
+			margin-bottom: 45px;
+		}
+
+		.chapter_section {
+			margin-bottom: 80px;
+
+			img {
+				margin-bottom: 30px;
+			}
+
+			h3 {
+				text-align: center;
+			}
+
+			.article {
+				div:first-child {
+					float: left;
+					margin-right: 12px;
+				}
+
+				div:nth-child(2) {
+					display: block;
+					float: right;
+					margin-left: 12px;
+				}
+
+				&:after {
+					content: '';
+					display: block;
+					overflow: hidden;
+					height: 2rem;
+					border-bottom: dashed 1px black;
+				}
+			}
+		}
+	}
+}
+
+.post-footer {
+	max-width: 600px;
+	margin: 0 20px 50px;
+	padding-top: 20px;
+	border-top: 1px solid white;
+
+	&__contributors {
+		padding: 2.5rem 0 2rem;
+
+		p {
+			font-family: $monospace;
+			font-size: 1.2rem;
+			line-height: 1.5;
+			color: white;
+		}
+	}
+
+	@media (min-width: $tablet) {
+		margin: 0 auto 50px;
+		max-width: 600px;
+	}
+}
+
+/********* PAGE STACK *********/
+
+.religion-leaf {
+	position: absolute;
+	height: 100%;
+	width: 100%;
+	pointer-events: none;
+	border-left: 1px solid black;
+	border-top: 1px solid black;
+	background: white;
+	z-index: -1;
+
+	&[data-idx="1"] {
+		left: 0;
+		top: 21px;
+		border-left: none;
+		height: calc(100% - 21px)
+	}
+
+	&[data-idx="2"] {
+		left: 10px;
+		top: 14px;
+		height: calc(100% - 7px)
+	}
+
+	&[data-idx="3"] {
+		left: 20px;
+		top: 7px;
+		height: calc(100% + 7px);
+	}
+
+	&[data-idx="4"] {
+		left: 30px;
+		top: 0;
+		height: calc(100% + 21px);
+	}
+
+	&[data-idx="5"] {
+		display: none;
+	}
+
+	@media (min-width: $mw-minus) {
+		border-top: 1px solid black;
+
+		&[data-idx="1"] {
+			width: $mw-minus;
+			left: calc((100% - $mw-minus)/2);
+			top: 16px;
+			height: calc(100% - 16px);
+		}
+
+		&[data-idx="2"] {
+			width: calc($mw-minus - 4px);
+			left: calc(((100% - $mw-minus)/2) + 4px);
+			top: 12px;
+			height: calc(100% - 8px);
+		}
+
+		&[data-idx="3"] {
+			width: calc($mw-minus - 8px);
+			left: calc(((100% - $mw-minus)/2) + 8px);
+			top: 8px;
+			height: 100%;
+		}
+
+		&[data-idx="4"] {
+			width: calc($mw-minus - 12px);
+			left: calc(((100% - $mw-minus)/2) + 12px);
+			top: 4px;
+			height: calc(100% + 8px);
+		}
+
+		&[data-idx="5"] {
+			display: block;
+			width: calc($mw-minus - 16px);
+			left: calc(((100% - $mw-minus)/2) + 16px);
+			top: 0;
+			height: calc(100% + 16px);
+			border-top: none;
+		}
+	}
+}
