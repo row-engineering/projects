@@ -70,13 +70,13 @@ about religions around the world<img class="right" src="${base}wp-content/projec
 			if (response && response.chapters) {
 				let markup = `<div class="sponsor">
 						Supported by
-						<a href="https://www.hluce.org/" aria-label="read more about the Henry Luce Foundation"><img src="/wp-content/projects/2024/rest-of-religion/assets/luce-logo.svg" alt="Henry Luce Foundation logo"></a>
+						<a href="https://www.hluce.org/" aria-label="read more about the Henry Luce Foundation"><img data-src="/wp-content/projects/2024/rest-of-religion/assets/luce-logo.svg" alt="Henry Luce Foundation logo"></a>
 					</div>
 `;
 				response.chapters.forEach((chapter, chapterIdx) => {
-					const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : _row.cdn + '/'
+					const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : _row.cdn
 
-					markup += `<div class="chapter_section unloaded">
+					markup += `<div class="chapter_section unloaded preload">
 						<img data-src="${base}${chapter.image.small}" alt="Chapter cover for ${chapter.name}">
 					<h3>${chapter.name}</h3>`
 
