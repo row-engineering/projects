@@ -7,6 +7,11 @@ import ajax from '../../../shared/utils/ajax'
 			this.description = document.querySelector('.archive-content__desc p')
 			this.initHeader()
 			this.fetchFeed()
+			if (window.LazyLoad) {
+				LazyLoad.observe()
+			} else {
+				window.addEventListener('lazyloadReady', () => LazyLoad.observe())
+			}
 		},
 
 		fetchFeed() {
