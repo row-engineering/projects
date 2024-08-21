@@ -7,11 +7,8 @@ import ajax from '../../../shared/utils/ajax'
 			this.description = document.querySelector('.archive-content__desc p')
 			this.initHeader()
 			this.fetchFeed()
-			if (window.LazyLoad) {
-				LazyLoad.observe()
-			} else {
-				window.addEventListener('lazyloadReady', () => LazyLoad.observe())
-			}
+			this.addPageStyling()
+			this.addFooterCredits()
 		},
 
 		fetchFeed() {
@@ -81,7 +78,7 @@ about religions around the world<img class="right" src="${base}wp-content/projec
 				response.chapters.forEach((chapter, chapterIdx) => {
 					const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : _row.cdn
 
-					markup += `<div class="chapter_section unloaded preload">
+					markup += `<div class="chapter_section unloaded">
 						<img data-src="${base}${chapter.image.small}" alt="Chapter cover for ${chapter.name}">
 					<h3>${chapter.name}</h3>`
 
@@ -94,12 +91,23 @@ about religions around the world<img class="right" src="${base}wp-content/projec
 				let archive = document.querySelector('.articles.block')
 				archive.innerHTML = markup
 
-				let main = document.querySelector('main')
-				main.insertAdjacentHTML('beforeend', '<div class="religion-leaf" data-idx="1"></div><div class="religion-leaf" data-idx="2"></div><div class="religion-leaf" data-idx="3"></div><div class="religion-leaf" data-idx="4"></div><div class="religion-leaf" data-idx="5"></div>')
+				if (window.LazyLoad) {
+					LazyLoad.observe()
+				} else {
+					window.addEventListener('lazyloadReady', () => LazyLoad.observe())
+				}
+			}
+		},
 
-				let footer = document.querySelector('footer')
-				footer.insertAdjacentHTML('beforebegin', `<footer class="post-footer">
-			   <div class="post-footer__contributors"><p><strong>Director/Producers:</strong> Duy Linh Tu, Sebastian Tuinder</p>
+		addPageStyling() {
+			let main = document.querySelector('main')
+			main.insertAdjacentHTML('beforeend', '<div class="religion-leaf" data-idx="1"></div><div class="religion-leaf" data-idx="2"></div><div class="religion-leaf" data-idx="3"></div><div class="religion-leaf" data-idx="4"></div><div class="religion-leaf" data-idx="5"></div>')
+		},
+
+		addFooterCredits() {
+			let footer = document.querySelector('footer')
+			footer.insertAdjacentHTML('beforebegin', `<footer class="post-footer">
+			 <div class="post-footer__contributors"><p><strong>Director/Producers:</strong> Duy Linh Tu, Sebastian Tuinder</p>
 <p><strong>Executive Producers:</strong> Jacob Templin, Cengiz Yar, Anup Kaphle</p>
 <p><strong>Reporters:</strong> Annie Banerji, Almaas Masood</p>
 <p><strong>Associate Producer:</strong> Juanita Ceballos</p>
@@ -112,7 +120,6 @@ about religions around the world<img class="right" src="${base}wp-content/projec
 <p><strong>Motion Graphics:</strong> Karif Wat</p>
 <p><strong>Data Journalist:</strong> Diana Baptista</p>
 </div></footer>`)
-			}
 		}
 	}
 
