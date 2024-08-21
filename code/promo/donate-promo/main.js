@@ -58,9 +58,9 @@ if (mainCC) {
 					} else {
 						const el = entry.target
 						let iframe = el.querySelector('[data-src]')
-						const srcset = iframe.dataset.src
-						if (srcset) {
-							iframe.src = srcset
+						const src = iframe.dataset.src
+						if (src) {
+							iframe.src = src
 							iframe.removeAttribute('data-src')	
 						}
 						el.classList.add('loaded')
