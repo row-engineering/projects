@@ -25,6 +25,10 @@ body {
 		@media (min-width: $tablet) {
 			padding-top: 150px;
 		}
+
+		@media (min-width: $mw-minus) {
+			padding-left: 36px;
+		}
 	}
 }
 

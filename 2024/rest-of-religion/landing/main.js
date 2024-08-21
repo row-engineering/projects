@@ -72,7 +72,7 @@ about religions around the world<img class="right" src="${base}wp-content/projec
 			if (response && response.chapters) {
 				let markup = `<div class="sponsor">
 						Supported by
-						<a href="https://www.hluce.org/" aria-label="read more about the Henry Luce Foundation"><img data-src="/wp-content/projects/2024/rest-of-religion/assets/luce-logo.svg" alt="Henry Luce Foundation logo"></a>
+						<a href="https://www.hluce.org/" aria-label="read more about the Henry Luce Foundation"><div class="unloaded"><img data-src="/wp-content/projects/2024/rest-of-religion/assets/luce-logo.svg" alt="Henry Luce Foundation logo"></div></a>
 					</div>
 `;
 				response.chapters.forEach((chapter, chapterIdx) => {
