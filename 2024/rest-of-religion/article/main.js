@@ -38,11 +38,7 @@ import ajax from '../../../shared/utils/ajax'
 			// live feed or draft mode?
 			// in draft mode, we can't rely on article paths and must adjust accordingly
 			this.liveFeed = liveFeed
-			if (!liveFeed) {
-				console.log('Series: using hard-coded feed')
-			} else {
-				console.log('Series: using live feed')
-			}
+			console.log(`Series: using ${liveFeed ? 'live' : 'hard-coded'} feed`)
 
 			let response
 			try {
@@ -92,7 +88,7 @@ import ajax from '../../../shared/utils/ajax'
 		atfNavigation() {
 			const booksHTML = this.bookListHTML()
 			const currentBookHTML = this.currentBookHTML()
-			
+
 			const navHTML = `
 				<div class="religion-atf">
 					<ol class="religion-atf__nav">
@@ -173,12 +169,12 @@ import ajax from '../../../shared/utils/ajax'
 		},
 
 		storyImage() {
-			const currentArticle = this.articles[this.articleIdx]
+			const currentArticle = this.articles[this.loadedIdx]
 			const ftImage = currentArticle.el.querySelector('.post-header__image .image__wrapper')
 			if (ftImage) {
 				const srcAttr = ftImage.querySelector('[data-src]') ? 'data-src' : 'src'
 				const srcsetAttr = ftImage.querySelector('[data-src]') ? 'data-srcset' : 'srcset'
-	
+
 				// TO DO: adjust image srcset, sizes
 				const src = currentArticle.image.small
 				const srcset = `${currentArticle.image.small} 480w, ${currentArticle.image.large} 1000w`
@@ -192,19 +188,19 @@ import ajax from '../../../shared/utils/ajax'
 			const headHTML = `
 				<div class="religion-head">
 					<span class="religion-head__text meta">
-						${this.series.chapters[this.chapterIdx].name} ${this.chapterIdx + 1}:${this.articleIdx + 1}
+						${this.series.chapters[this.chapterIdx].name} ${this.chapterIdx + 1}:${this.loadedIdx + 1}
 					</span>
 					<div class="religion-head__toc">
 					</div>
 				</div>
 			`
 
-			const currentArticle = this.articles[this.articleIdx].el
+			const currentArticle = this.articles[this.loadedIdx].el
 			currentArticle.insertAdjacentHTML('afterbegin', headHTML)
 		},
 
 		storyContent() {
-			const currentArticle = this.articles[this.articleIdx].el
+			const currentArticle = this.articles[this.loadedIdx].el
 
 			// move story into container
 			const bookHead = currentArticle.querySelector('.religion-head')
@@ -286,15 +282,14 @@ import ajax from '../../../shared/utils/ajax'
 		},
 
 		loadNextArticle() {
-			const nextIdx = this.articles[this.articleIdx + 1] ? this.articleIdx + 1 : 0
+			const nextIdx = this.articles[this.loadedIdx + 1] ? this.loadedIdx + 1 : 0
 			if (!this.articles[nextIdx].loaded) {
-				this.articles[this.articleIdx].el.classList.add('loading-next')
+				this.articles[this.loadedIdx].el.classList.add('loading-next')
 
-				this.articleIdx = nextIdx
 				this.loadedIdx = nextIdx
 				this.loading = true
 
-				const nextArticlePath = this.articles[this.articleIdx].path
+				const nextArticlePath = this.articles[this.loadedIdx].path
 				ajax(nextArticlePath, this.insertContent.bind(this))
 			} else {
 				this.allLoaded = true
@@ -414,8 +409,11 @@ import ajax from '../../../shared/utils/ajax'
 		selectChapter(btn) {
 			const chapterIdx = this.series.chapters.findIndex(c => c.slug === btn.dataset.book)
 			if (chapterIdx > -1) {
+				this.loading = true
+
 				const firstArticle = this.series.chapters[chapterIdx].items[0]
 				const articlePath = `/2024/${firstArticle.slug}/`
+
 				ajax(articlePath, (response) => {
 					this.resetNewChapter(chapterIdx)
 					this.updateATFNav()
@@ -451,6 +449,7 @@ import ajax from '../../../shared/utils/ajax'
 		addEventListeners() {
 			window.addEventListener('throttledscroll', () => this.onScroll())
 			window.addEventListener('popstate', (e) => this.manageHistory(e))
+			window.addEventListener('debouncedresize', () => this.setATFNavHeight())
 
 			this.chapterNavListeners()
 		},
