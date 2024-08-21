@@ -10,6 +10,8 @@ import ajax from '../../../shared/utils/ajax'
 		articleIdx: -1,	// to track the article the reader is currently on
 		loading: false,
 		allLoaded: false,
+		chapterBtns: document.getElementsByClassName('religion-atf__nav-book__btn'),
+		main: document.querySelector('main'),
 		endOfPage: document.getElementById('bottom-article-recirc'),
 
 		fetchFeed() {
@@ -66,7 +68,7 @@ import ajax from '../../../shared/utils/ajax'
 
 			document.body.classList.add('shadow-ban')
 			document.body.classList.add('religion')
-			
+
 			this.saveArticlesData()
 			this.customMarkup()
 			this.initHistory()
@@ -79,20 +81,45 @@ import ajax from '../../../shared/utils/ajax'
 
 		customMarkup() {
 			this.atfNavigation()
+			this.setATFNavHeight()
 			this.storyMarkup()
 			this.pageLeaves()
+
+			this.bookList = document.querySelector('.religion-atf__nav')
+			this.currentBook = document.querySelector('.religion-atf__book')
 		},
 
 		atfNavigation() {
+			const booksHTML = this.bookListHTML()
+			const currentBookHTML = this.currentBookHTML()
+			
+			const navHTML = `
+				<div class="religion-atf">
+					<ol class="religion-atf__nav">
+						${booksHTML}
+					</ol>
+					<div class="religion-atf__book">
+						${currentBookHTML}
+					</div>
+				</div>
+			`
+			this.main.insertAdjacentHTML('beforebegin', navHTML)
+		},
+
+		bookListHTML() {
+			const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
+
 			let booksHTML = []
-			this.series.chapters.forEach(chapter => {
-				const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
+			this.series.chapters.forEach((chapter, idx) => {
+				const currentClass = this.chapterIdx === idx ? 'religion-atf__nav-book--current' : ''
 				const bookHTML = `
-					<li class="religion-atf__nav-book" data-book="${chapter.slug}">
-						<div class="religion-atf__nav-book__img">
-							<img src="${base}${chapter.image.small}">
-						</div>
-						<span class="religion-atf__nav-book__name meta">${chapter.name}</span>
+					<li class="religion-atf__nav-book ${currentClass}">
+						<button class="religion-atf__nav-book__btn" data-book="${chapter.slug}" aria-label="Read articles in ${chapter.name}">
+							<div class="religion-atf__nav-book__img">
+								<img src="${base}${chapter.image.small}">
+							</div>
+							<span class="religion-atf__nav-book__name meta">${chapter.name}</span>
+						</button>
 					</li>
 				`
 				booksHTML.push(bookHTML)
@@ -102,27 +129,19 @@ import ajax from '../../../shared/utils/ajax'
 			const currentChapterLI = booksHTML.splice(this.chapterIdx, 1)
 			booksHTML.splice(2, 0, currentChapterLI[0])
 
+			return booksHTML.join('')
+		},
+
+		currentBookHTML() {
 			const pubDate = this.formatPubDate()
-			booksHTML = `
-				<div class="religion-atf">
-					<ol class="religion-atf__nav">
-						${booksHTML.join('')}
-					</ol>
-					<div class="religion-atf__book">
-						<h2 class="religion-atf__book-name">${this.series.chapters[this.chapterIdx].name}</h2>
-						<p class="religion-atf__book-desc">${this.series.chapters[this.chapterIdx].description}</p>
-						<div class="religion-atf__book-time meta">
-							Published <time datetime="${pubDate.metaDate}">${pubDate.displayDate}</time>
-						</div>
-					</div>
-				</div>
+			const currentBookHTML = `
+			<h2 class="religion-atf__book-name">${this.series.chapters[this.chapterIdx].name}</h2>
+			<p class="religion-atf__book-desc">${this.series.chapters[this.chapterIdx].description}</p>
+			<div class="religion-atf__book-time meta">
+				<time datetime="${pubDate.metaDate}">${pubDate.displayDate}</time>
+			</div>
 			`
-
-			const main = document.querySelector('main')
-			main.insertAdjacentHTML('beforebegin', booksHTML)
-
-			const atfNav = document.querySelector('.religion-atf')
-			document.body.style = `--atf-height: ${atfNav.clientHeight}px;`
+			return currentBookHTML
 		},
 
 		formatPubDate() {
@@ -135,6 +154,18 @@ import ajax from '../../../shared/utils/ajax'
 			}
 		},
 
+		setATFNavHeight() {
+			const tallestImg = document.querySelector('.religion-atf__nav-book--current img')
+			if (tallestImg) {
+				const atfNav = document.querySelector('.religion-atf')
+				if (tallestImg.complete) {
+					document.body.style = `--atf-height: ${atfNav.clientHeight}px;`
+				} else {
+					tallestImg.addEventListener('load', () => document.body.style = `--atf-height: ${atfNav.clientHeight}px;`)
+				}
+			}
+		},
+
 		storyMarkup() {
 			this.storyImage()
 			this.storyHead()
@@ -144,15 +175,17 @@ import ajax from '../../../shared/utils/ajax'
 		storyImage() {
 			const currentArticle = this.articles[this.articleIdx]
 			const ftImage = currentArticle.el.querySelector('.post-header__image .image__wrapper')
-			const srcAttr = ftImage.querySelector('[data-src]') ? 'data-src' : 'src'
-			const srcsetAttr = ftImage.querySelector('[data-src]') ? 'data-srcset' : 'srcset'
-
-			// TO DO: adjust image srcset, sizes
-			const src = currentArticle.image.small
-			const srcset = `${currentArticle.image.small} 480w, ${currentArticle.image.large} 1000w`
-			const sizes = '(min-width: 1000px) 400px, (orientation: landscape) calc(50vw - 100px), calc(100vw - 100px)'
-			const imgHTML = `<img ${srcAttr}="${src}" ${srcsetAttr}="${srcset}" sizes="${sizes}">`
-			ftImage.innerHTML = imgHTML
+			if (ftImage) {
+				const srcAttr = ftImage.querySelector('[data-src]') ? 'data-src' : 'src'
+				const srcsetAttr = ftImage.querySelector('[data-src]') ? 'data-srcset' : 'srcset'
+	
+				// TO DO: adjust image srcset, sizes
+				const src = currentArticle.image.small
+				const srcset = `${currentArticle.image.small} 480w, ${currentArticle.image.large} 1000w`
+				const sizes = '(min-width: 1000px) 400px, (orientation: landscape) calc(50vw - 100px), calc(100vw - 100px)'
+				const imgHTML = `<img ${srcAttr}="${src}" ${srcsetAttr}="${srcset}" sizes="${sizes}">`
+				ftImage.innerHTML = imgHTML
+			}
 		},
 
 		storyHead() {
@@ -172,7 +205,7 @@ import ajax from '../../../shared/utils/ajax'
 
 		storyContent() {
 			const currentArticle = this.articles[this.articleIdx].el
-			
+
 			// move story into container
 			const bookHead = currentArticle.querySelector('.religion-head')
 			bookHead.insertAdjacentHTML('afterend', '<div class="religion-content"></div>')
@@ -192,10 +225,9 @@ import ajax from '../../../shared/utils/ajax'
 		},
 
 		pageLeaves() {
-			const main = document.querySelector('main')
 			for (let i = 0, l = 4; i < l; i++) {
 				const leafHTML = `<div class="religion-leaf" data-idx="${i + 1}"></div>`
-				main.insertAdjacentHTML('beforeend', leafHTML)
+				this.main.insertAdjacentHTML('beforeend', leafHTML)
 			}
 		},
 
@@ -218,12 +250,14 @@ import ajax from '../../../shared/utils/ajax'
 			return path.indexOf(location.pathname) > -1
 		},
 
-		saveArticlesData() {
+		saveArticlesData(newChapter) {
+			this.articles = []
+
 			const articles = this.series.chapters[this.chapterIdx].items
 			articles.forEach((article, idx) => {
 				const path = `/2024/${article.slug}/`
-				const loaded = idx === this.articleIdx
-				const el = loaded ? document.querySelector('article.post') : false
+				const loaded = idx === this.articleIdx && !newChapter
+				const el = loaded && !newChapter ? document.querySelector('article.post') : false
 
 				if (el) {
 					el.classList.add('post--active')
@@ -267,7 +301,7 @@ import ajax from '../../../shared/utils/ajax'
 			}
 		},
 
-		insertContent(response) {
+		insertContent(response, newChapter = false) {
 			const article = document.createElement('div')
 			article.innerHTML = response
 
@@ -277,8 +311,10 @@ import ajax from '../../../shared/utils/ajax'
 			this.articles[this.loadedIdx].el = content
 			this.storyMarkup()
 
-			const prevIdx = this.loadedIdx > 0 ? this.loadedIdx - 1 : this.articles.length - 1
-			this.articles[prevIdx].el.classList.remove('loading-next')
+			if (!newChapter) {
+				const prevIdx = this.loadedIdx > 0 ? this.loadedIdx - 1 : this.articles.length - 1
+				this.articles[prevIdx].el.classList.remove('loading-next')
+			}
 			this.endOfPage.insertAdjacentElement('beforebegin', content)
 
 			new Article(content, rowObj)
@@ -371,6 +407,43 @@ import ajax from '../../../shared/utils/ajax'
 			article.el.classList.add('post--active')
 		},
 
+		/**************
+		 * NAVIGATION *
+		 **************/
+
+		selectChapter(btn) {
+			const chapterIdx = this.series.chapters.findIndex(c => c.slug === btn.dataset.book)
+			if (chapterIdx > -1) {
+				const firstArticle = this.series.chapters[chapterIdx].items[0]
+				const articlePath = `/2024/${firstArticle.slug}/`
+				ajax(articlePath, (response) => {
+					this.resetNewChapter(chapterIdx)
+					this.updateATFNav()
+					this.chapterNavListeners()
+					this.removeCurrentArticles()
+					this.saveArticlesData()
+					this.insertContent(response, true)
+				})
+			}
+		},
+
+		updateATFNav() {
+			this.bookList.innerHTML = this.bookListHTML()
+			this.currentBook.innerHTML = this.currentBookHTML()
+		},
+
+		removeCurrentArticles() {
+			const articles = this.main.querySelectorAll('article.post')
+			articles.forEach(a => a.parentElement.removeChild(a))
+		},
+
+		resetNewChapter(chapterIdx) {
+			this.chapterIdx = chapterIdx
+			this.articleIdx = 0
+			this.loadedIdx = 0
+			this.allLoaded = false
+		},
+
 		/*******************
 		 * EVENT LISTENERS *
 		 *******************/
@@ -378,7 +451,13 @@ import ajax from '../../../shared/utils/ajax'
 		addEventListeners() {
 			window.addEventListener('throttledscroll', () => this.onScroll())
 			window.addEventListener('popstate', (e) => this.manageHistory(e))
+
+			this.chapterNavListeners()
 		},
+
+		chapterNavListeners() {
+			Array.from(this.chapterBtns).forEach(btn => btn.addEventListener('click', (e) => this.selectChapter(e.currentTarget)))
+		}
 	}
 
 	RestOfReligion.fetchFeed()

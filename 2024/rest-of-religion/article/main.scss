@@ -74,59 +74,65 @@ $gothic: 'PirataOne', cursive;
 		color: white;
 		text-align: center;
 		width: 100%;
-		padding: 40px 10px;
+		padding: calc(var(--masthead-height, 60px) + 10px) 10px 30px;
 
 		&__nav {
 			display: flex;
 			align-items: center;
 			justify-content: center;
+			gap: 10px;
 			width: 100%;
-			margin-bottom: 40px;
+			margin-bottom: 20px;
 
 			&-book {
+				position: relative;
+				width: 56px;
+
 				&::marker {
 					content: none;
 				}
 
+				&::after {
+					content: '';
+					display: block;
+					position: absolute;
+					top: 0;
+					left: 0;
+					height: 100%;
+					width: 100%;
+					background-color: black;
+					opacity: .6;
+					pointer-events: none;
+				}
+
+				button {
+					cursor: pointer;
+				}
+
 				&__img {
 					background: white;
-					padding: 30px 20px;
-
-					img {
-						width: auto;
-						height: 100%;
-					}
+					padding: 9px 5px;
 				}
 
 				&__name {
-					display: block;
-					color: white;
-					margin-top: 15px;
+					display: none;
 				}
 
-				&:nth-child(1),
-				&:nth-child(5) {
-					width: 105px;
+				&--current {
+					width: 72px;
+					z-index: 1;
 
-					.religion-atf__nav-book__img {
-						height: 150px;
+					&::after {
+						content: none;
 					}
-				}
 
-				&:nth-child(2),
-				&:nth-child(4) {
-					width: 120px;
-
-					.religion-atf__nav-book__img {
-						height: 170px;
+					button {
+						cursor: default;
 					}
-				}
-
-				&:nth-child(3) {
-					width: 160px;
 
 					.religion-atf__nav-book__img {
-						height: 230px;
+						padding: 11px 7px;
+						box-shadow: -4px -4px 50px 0 white, 4px 4px 50px 0 white;
 					}
 				}
 			}
@@ -158,6 +164,44 @@ $gothic: 'PirataOne', cursive;
 
 				&-desc {
 					font-size: 1.8rem;
+				}
+			}
+		}
+
+		@media (min-width: $tablet) {
+			padding: calc(var(--masthead-height, 60px) - 10px) 10px 40px;
+
+			&__nav {
+				gap: min(60px, 4vw);
+				margin-bottom: 40px;
+
+				&-book {
+					width: 103px;
+			
+					&__img {
+						padding: 15px 8px;
+					}
+
+					&__name {
+						display: block;
+						color: white;
+						margin-top: 15px;
+					}
+
+					&--current {
+						width: 163px;
+						margin: 0 20px;
+						
+						.religion-atf__nav-book {
+							&__img {
+								padding: 27px 19px;
+							}
+
+							&__name {
+								display: none;
+							}
+						}
+					}
 				}
 			}
 		}
@@ -209,7 +253,7 @@ $gothic: 'PirataOne', cursive;
 	}
 
 	/********* CONTENT *********/
-	
+
 	&-content {
 		max-width: $maxwidth;
 		margin: 0 auto;
@@ -228,7 +272,7 @@ $gothic: 'PirataOne', cursive;
 				vertical-align: top;
 				margin: 0;
 			}
-	
+
 			&-header {
 				position: sticky;
 				top: 61px;	// head height

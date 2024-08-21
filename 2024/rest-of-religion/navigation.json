@@ -1,5 +1,5 @@
 {
-    "title": "Rest of Religion",
+    "title": "",
     "link": "",
     "description": "Description from navigation.json",
     "lastBuildDate": "",
@@ -10,8 +10,8 @@
             "slug": "book-of-ai",
             "description": "A brief description of the themes and stories that can be found in the Book of AI.",
             "image": {
-                "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/audio-bibles.webp",
-                "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/audio-bibles-480.webp"
+                "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-hajj_simulator.webp",
+                "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-hajj_simulator-480.webp"
             },
             "items": [
                 {
@@ -21,8 +21,8 @@
                     "post_date": "2024-08-08 17:24:54",
                     "religion": "Christianity",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/audio-bibles.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/audio-bibles-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-hajj_simulator.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-hajj_simulator-480.webp"
                     }
                 },
                 {
@@ -32,8 +32,8 @@
                     "post_date": "2024-08-08 17:24:54",
                     "religion": "Christianity",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/meta-hajj.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/meta-hajj-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-soul_vacation.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-soul_vacation-480.webp"
                     }
                 },
                 {
@@ -43,8 +43,8 @@
                     "post_date": "2024-08-08 17:24:54",
                     "religion": "Islam",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/qibla-finder.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/qibla-finder-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-qibla_finder.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-qibla_finder-480.webp"
                     }
                 },
                 {
@@ -54,8 +54,8 @@
                     "post_date": "2024-08-08 17:24:54",
                     "religion": "Buddhism",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/audio-bibles.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/audio-bibles-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-online_graveyard.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-online_graveyard-480.webp"
                     }
                 },
                 {
@@ -65,8 +65,8 @@
                     "post_date": "2024-08-08 17:24:54",
                     "religion": "Islam",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/meta-hajj.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/meta-hajj-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-tomb_sweeping.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-tomb_sweeping-480.webp"
                     }
                 }
             ]
@@ -77,8 +77,8 @@
             "slug": "book-of-vr",
             "description": "A brief description of the themes and stories that can be found in the Book of Virtual Reality.",
             "image": {
-                "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/audio-bibles.webp",
-                "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/audio-bibles-480.webp"
+                "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-online_graveyard.webp",
+                "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-online_graveyard-480.webp"
             },
             "items": [
                 {
@@ -88,8 +88,8 @@
                     "post_date": "2024-08-08 17:28:14",
                     "religion": "Spirituality",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/audio-bibles.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/audio-bibles-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-online_graveyard.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-online_graveyard-480.webp"
                     }
                 },
                 {
@@ -99,8 +99,8 @@
                     "post_date": "2024-08-08 17:28:14",
                     "religion": "Spirituality",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/qibla-finder.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/qibla-finder-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-tomb_sweeping.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-tomb_sweeping-480.webp"
                     }
                 },
                 {
@@ -110,8 +110,8 @@
                     "post_date": "2024-08-08 17:28:14",
                     "religion": "Spirituality",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/audio-bibles.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/audio-bibles-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-soul_vacation.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-soul_vacation-480.webp"
                     }
                 },
                 {
@@ -121,8 +121,8 @@
                     "post_date": "2024-08-08 17:28:14",
                     "religion": "Islam",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/meta-hajj.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/meta-hajj-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-hajj_simulator.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-hajj_simulator-480.webp"
                     }
                 },
                 {
@@ -132,8 +132,8 @@
                     "post_date": "2024-08-08 17:28:14",
                     "religion": "Buddhism",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/qibla-finder.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/qibla-finder-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-qibla_finder.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-qibla_finder-480.webp"
                     }
                 }
             ]
@@ -144,8 +144,8 @@
             "slug": "book-of-influence",
             "description": "A brief description of the themes and stories that can be found in the Book of Influence.",
             "image": {
-                "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/qibla-finder.webp",
-                "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/qibla-finder-480.webp"
+                "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-qibla_finder.webp",
+                "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-qibla_finder-480.webp"
             },
             "items": [
                 {
@@ -155,8 +155,8 @@
                     "post_date": "2024-08-08 17:27:31",
                     "religion": "Islam",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/qibla-finder.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/qibla-finder-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-qibla_finder.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-qibla_finder-480.webp"
                     }
                 },
                 {
@@ -166,8 +166,8 @@
                     "post_date": "2024-08-08 17:27:31",
                     "religion": "Buddhism",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/meta-hajj.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/meta-hajj-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-hajj_simulator.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-hajj_simulator-480.webp"
                     }
                 },
                 {
@@ -177,8 +177,8 @@
                     "post_date": "2024-08-08 17:27:31",
                     "religion": "Spirituality",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/audio-bibles.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/audio-bibles-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-online_graveyard.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-online_graveyard-480.webp"
                     }
                 },
                 {
@@ -188,8 +188,8 @@
                     "post_date": "2024-08-08 17:27:31",
                     "religion": "Spirituality",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/meta-hajj.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/meta-hajj-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-tomb_sweeping.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-tomb_sweeping-480.webp"
                     }
                 },
                 {
@@ -199,8 +199,8 @@
                     "post_date": "2024-08-08 17:27:31",
                     "religion": "Spirituality",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/qibla-finder.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/qibla-finder-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-soul_vacation.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-soul_vacation-480.webp"
                     }
                 }
             ]
@@ -211,8 +211,8 @@
             "slug": "book-of-apps",
             "description": "A brief description of the themes and stories that can be found in the Book of Apps.",
             "image": {
-                "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/audio-bibles.webp",
-                "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/audio-bibles-480.webp"
+                "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-soul_vacation.webp",
+                "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-soul_vacation-480.webp"
             },
             "items": [
                 {
@@ -222,8 +222,8 @@
                     "post_date": "2024-08-08 17:27:04",
                     "religion": "Islam",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/meta-hajj.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/meta-hajj-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-hajj_simulator.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-hajj_simulator-480.webp"
                     }
                 },
                 {
@@ -233,8 +233,8 @@
                     "post_date": "2024-08-08 17:27:04",
                     "religion": "Christianity",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/audio-bibles.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/audio-bibles-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-online_graveyard.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-online_graveyard-480.webp"
                     }
                 },
                 {
@@ -244,8 +244,8 @@
                     "post_date": "2024-08-08 17:27:04",
                     "religion": "Christianity",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/qibla-finder.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/qibla-finder-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-qibla_finder.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-qibla_finder-480.webp"
                     }
                 },
                 {
@@ -255,8 +255,8 @@
                     "post_date": "2024-08-08 17:27:04",
                     "religion": "Spirituality",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/audio-bibles.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/audio-bibles-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-soul_vacation.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-soul_vacation-480.webp"
                     }
                 },
                 {
@@ -266,8 +266,8 @@
                     "post_date": "2024-08-08 17:27:04",
                     "religion": "Spirituality",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/qibla-finder.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/qibla-finder-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-tomb_sweeping.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-tomb_sweeping-480.webp"
                     }
                 }
             ]
@@ -278,8 +278,8 @@
             "slug": "book-of-unexpected",
             "description": "A brief description of the themes and stories that can be found in the Book of Unexpected.",
             "image": {
-                "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/qibla-finder.webp",
-                "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/qibla-finder-480.webp"
+                "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-tomb_sweeping.webp",
+                "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-tomb_sweeping-480.webp"
             },
             "items": [
                 {
@@ -289,8 +289,8 @@
                     "post_date": "2024-08-08 17:26:35",
                     "religion": "Spirituality",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/meta-hajj.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/meta-hajj-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-hajj_simulator.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-hajj_simulator-480.webp"
                     }
                 },
                 {
@@ -300,8 +300,8 @@
                     "post_date": "2024-08-08 17:26:35",
                     "religion": "Islam",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/audio-bibles.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/audio-bibles-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-soul_vacation.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-soul_vacation-480.webp"
                     }
                 },
                 {
@@ -311,8 +311,8 @@
                     "post_date": "2024-08-08 17:26:35",
                     "religion": "Spirituality",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/qibla-finder.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/qibla-finder-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-tomb_sweeping.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-tomb_sweeping-480.webp"
                     }
                 },
                 {
@@ -322,8 +322,8 @@
                     "post_date": "2024-08-08 17:26:35",
                     "religion": "Spirituality",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/meta-hajj.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/meta-hajj-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-qibla_finder.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-qibla_finder-480.webp"
                     }
                 },
                 {
@@ -333,8 +333,8 @@
                     "post_date": "2024-08-08 17:26:35",
                     "religion": "Christianity",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/audio-bibles.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/audio-bibles-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-online_graveyard.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-online_graveyard-480.webp"
                     }
                 }
             ]
