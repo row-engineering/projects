@@ -10,7 +10,7 @@ import ajax from '../../../shared/utils/ajax'
 		articleIdx: -1,	// to track the article the reader is currently on
 		loading: false,
 		allLoaded: false,
-		chapterBtns: document.getElementsByClassName('religion-atf__nav-book__btn'),
+		chapterBtns: document.getElementsByClassName('religion-atf__nav-chapter__btn'),
 		main: document.querySelector('main'),
 		endOfPage: document.getElementById('bottom-article-recirc'),
 
@@ -107,14 +107,17 @@ import ajax from '../../../shared/utils/ajax'
 
 			let booksHTML = []
 			this.series.chapters.forEach((chapter, idx) => {
-				const currentClass = this.chapterIdx === idx ? 'religion-atf__nav-book--current' : ''
+				const currentClass = this.chapterIdx === idx ? 'religion-atf__nav-chapter--current' : ''
 				const bookHTML = `
-					<li class="religion-atf__nav-book ${currentClass}">
-						<button class="religion-atf__nav-book__btn" data-book="${chapter.slug}" aria-label="Read articles in ${chapter.name}">
-							<div class="religion-atf__nav-book__img">
-								<img src="${base}${chapter.image.small}">
+					<li class="religion-atf__nav-chapter ${currentClass}">
+						<button class="religion-atf__nav-chapter__btn" data-chapter="${chapter.slug}" aria-label="Read articles in ${chapter.name}">
+							<div class="religion-atf__nav-chapter__book">
+								<div class="religion-atf__nav-chapter__cover">
+									<img src="${base}${chapter.image.small}">
+								</div>
+								<div class="religion-atf__nav-chapter__inside"></div>
 							</div>
-							<span class="religion-atf__nav-book__name meta">${chapter.name}</span>
+							<span class="religion-atf__nav-chapter__name meta">${chapter.name}</span>
 						</button>
 					</li>
 				`
@@ -151,7 +154,7 @@ import ajax from '../../../shared/utils/ajax'
 		},
 
 		setATFNavHeight() {
-			const tallestImg = document.querySelector('.religion-atf__nav-book--current img')
+			const tallestImg = document.querySelector('.religion-atf__nav-chapter--current img')
 			if (tallestImg) {
 				const atfNav = document.querySelector('.religion-atf')
 				if (tallestImg.complete) {
@@ -407,7 +410,7 @@ import ajax from '../../../shared/utils/ajax'
 		 **************/
 
 		selectChapter(btn) {
-			const chapterIdx = this.series.chapters.findIndex(c => c.slug === btn.dataset.book)
+			const chapterIdx = this.series.chapters.findIndex(c => c.slug === btn.dataset.chapter)
 			if (chapterIdx > -1) {
 				this.loading = true
 
