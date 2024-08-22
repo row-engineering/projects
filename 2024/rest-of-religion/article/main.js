@@ -78,11 +78,13 @@ import ajax from '../../../shared/utils/ajax'
 		customMarkup() {
 			this.atfNavigation()
 			this.setATFNavHeight()
-			this.storyMarkup()
+			this.bookHead()
+			this.storyMarkup(true)
 			this.pageLeaves()
 
 			this.bookList = document.querySelector('.religion-atf__nav')
 			this.currentBook = document.querySelector('.religion-atf__book')
+			this.headText = document.querySelector('.religion-head__text')
 		},
 
 		atfNavigation() {
@@ -165,10 +167,28 @@ import ajax from '../../../shared/utils/ajax'
 			}
 		},
 
-		storyMarkup() {
+		bookHead() {
+			const headHTML = `
+				<div class="religion-head">
+					<span class="religion-head__text meta">${this.getStoryHead()}</span>
+					<div class="religion-head__toc"></div>
+				</div>
+			`
+
+			this.main.insertAdjacentHTML('afterbegin', headHTML)
+		},
+
+		getStoryHead() {
+			return `${this.series.chapters[this.chapterIdx].name} ${this.chapterIdx + 1}:${this.articleIdx + 1}`
+		},
+
+		storyMarkup(firstStory = false) {
 			this.storyImage()
-			this.storyHead()
 			this.storyContent()
+
+			if (firstStory) {
+				this.storyFooter()
+			}
 		},
 
 		storyImage() {
@@ -187,28 +207,11 @@ import ajax from '../../../shared/utils/ajax'
 			}
 		},
 
-		storyHead() {
-			const headHTML = `
-				<div class="religion-head">
-					<span class="religion-head__text meta">
-						${this.series.chapters[this.chapterIdx].name} ${this.chapterIdx + 1}:${this.loadedIdx + 1}
-					</span>
-					<div class="religion-head__toc">
-					</div>
-				</div>
-			`
-
-			const currentArticle = this.articles[this.loadedIdx].el
-			currentArticle.insertAdjacentHTML('afterbegin', headHTML)
-		},
-
 		storyContent() {
 			const currentArticle = this.articles[this.loadedIdx].el
 
 			// move story into container
-			const bookHead = currentArticle.querySelector('.religion-head')
-			bookHead.insertAdjacentHTML('afterend', '<div class="religion-content"></div>')
-
+			currentArticle.insertAdjacentHTML('afterbegin', '<div class="religion-content"></div>')
 			const container = currentArticle.querySelector('.religion-content')
 			while (container.nextElementSibling) {
 				container.appendChild(container.nextElementSibling)
@@ -221,6 +224,19 @@ import ajax from '../../../shared/utils/ajax'
 				byline.classList.add('post-header__text__byline')
 				headerText.insertAdjacentElement('beforeend', byline)
 			}
+		},
+
+		storyFooter() {
+			const footerHTML = `
+				<div class="religion-footer">
+					<div class="religion-footer__credit">
+						Supported by <span>Henry Luce Foundation</span>
+					</div>
+				</div>
+			`
+
+			const currentArticle = this.articles[this.loadedIdx].el
+			currentArticle.insertAdjacentHTML('beforeend', footerHTML)
 		},
 
 		pageLeaves() {
@@ -307,7 +323,7 @@ import ajax from '../../../shared/utils/ajax'
 			const rowObj = article.querySelector('script#row_')
 
 			this.articles[this.loadedIdx].el = content
-			this.storyMarkup()
+			this.storyMarkup(newChapter)
 
 			if (!newChapter) {
 				const prevIdx = this.loadedIdx > 0 ? this.loadedIdx - 1 : this.articles.length - 1
@@ -316,8 +332,18 @@ import ajax from '../../../shared/utils/ajax'
 			this.endOfPage.insertAdjacentElement('beforebegin', content)
 
 			new Article(content, rowObj)
-			LazyLoad.observe(content)
-			Sharing.customize(content)
+
+			if (window.LazyLoad) {
+				LazyLoad.observe(content)
+			} else {
+				window.addEventListener('lazyloadReady', () => LazyLoad.observe(content))
+			}
+
+			if (window.Sharing) {
+				Sharing.customize(content)
+			} else {
+				window.addEventListener('sharingReady', () => Sharing.customize(content))
+			}
 
 			this.loading = false
 			this.articles[this.loadedIdx].loaded = true
@@ -339,6 +365,8 @@ import ajax from '../../../shared/utils/ajax'
 		},
 
 		updateCurrentArticle(article) {
+			this.headText.innerText = this.getStoryHead()
+
 			const pageTitle = article.hed
 
 			if (!this.navigating) {
@@ -424,6 +452,7 @@ import ajax from '../../../shared/utils/ajax'
 					this.removeCurrentArticles()
 					this.saveArticlesData()
 					this.insertContent(response, true)
+					this.updateCurrentArticle(this.articles[0])
 				})
 			}
 		},
