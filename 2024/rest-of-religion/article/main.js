@@ -134,11 +134,11 @@ import ajax from '../../../shared/utils/ajax'
 		currentBookHTML() {
 			const pubDate = this.formatPubDate()
 			const currentBookHTML = `
-			<h2 class="religion-atf__book-name">${this.series.chapters[this.chapterIdx].name}</h2>
-			<p class="religion-atf__book-desc">${this.series.chapters[this.chapterIdx].description}</p>
-			<div class="religion-atf__book-time meta">
-				<time datetime="${pubDate.metaDate}">${pubDate.displayDate}</time>
-			</div>
+				<h2 class="religion-atf__book-name">${this.series.chapters[this.chapterIdx].name}</h2>
+				<p class="religion-atf__book-desc">${this.series.chapters[this.chapterIdx].description}</p>
+				<div class="religion-atf__book-time meta">
+					<time datetime="${pubDate.metaDate}">${pubDate.displayDate}</time>
+				</div>
 			`
 			return currentBookHTML
 		},
