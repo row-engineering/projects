@@ -32,10 +32,6 @@ $gothic: 'PirataOne', cursive;
 		display: none !important;
 	}
 
-	.post + .post:not(.post--full)::before {
-		content: none;
-	}
-
 	.post:nth-of-type(odd) {
 		--body: white;
 	}
@@ -170,8 +166,8 @@ $gothic: 'PirataOne', cursive;
 				&__cover {
 					position: relative;
 					z-index: 1;
-					box-shadow: 
-						inset -1px 1px 3px rgba(0, 0, 0, 0.2), 
+					box-shadow:
+						inset -1px 1px 3px rgba(0, 0, 0, 0.2),
 						inset 0 -1px 2px rgba(0, 0, 0, 0.5);
 					border-right: 1px inset $bright-70;
 					transform-origin: 0 50%;
@@ -196,7 +192,7 @@ $gothic: 'PirataOne', cursive;
 					height: 96%;
 					background: white;
 					border: 1px solid $bright-70;
-					box-shadow: 
+					box-shadow:
 						10px 40px 40px -10px rgba(0, 0, 0, .2),
 						inset -2px 0 0 $bright-70,
 						inset -3px 0 0 $pumice,
@@ -222,10 +218,10 @@ $gothic: 'PirataOne', cursive;
 					.religion-atf__nav-chapter__cover {
 						transform: perspective(2000px) rotateY(-30deg);
     				transform-style: preserve-3d;
-						box-shadow: 
-							inset 2px 0px 3px rgba(0, 0, 0, 0.2), 
+						box-shadow:
+							inset 2px 0px 3px rgba(0, 0, 0, 0.2),
 							inset 0 -1px 2px rgba(0, 0, 0, 0.3);
-						
+
 						&::after {
 							width: 70%;
 							transition: width 200ms ease 100ms;
@@ -310,12 +306,19 @@ $gothic: 'PirataOne', cursive;
 		padding: 60px 0;
 		margin: 0 auto;
 
+		& + .post:not(.post--full)::before,
+		&::after {
+			content: '';
+			position: absolute;
+			width: 100%;
+			border-bottom: 1px solid black;
+			height: 1px;
+			background: none;
+			transform: none;
+		}
+
 		&:first-of-type {
 			padding-top: 0;
-
-			.religion-content {
-				border-top: none;
-			}
 		}
 	}
 
@@ -333,8 +336,22 @@ $gothic: 'PirataOne', cursive;
     border-right: 1px solid black;
 		z-index: 15;
 
+		&__bookmark {
+			position: absolute;
+			top: -6px;
+			left: 4px;
+			width: 30px;
+			height: auto;
+		}
+
 		@media (orientation: landscape) {
 			border-left: 1px solid black;
+		}
+
+		@media (orientation: landscape), (min-width: $tablet) {
+			&__bookmark {
+				left: 20px;
+			}
 		}
 	}
 
@@ -343,12 +360,21 @@ $gothic: 'PirataOne', cursive;
 	&-content {
 		max-width: $maxwidth;
 		margin: 0 auto;
-		border-top: 1px solid black;
-		border-bottom: 1px solid black;
 	}
 
-	.post-content {
-		margin-top: 0;
+	.post {
+		&-content {
+			margin-top: 0;
+		}
+
+		&-header {
+			&__text,
+			&__image {
+				max-width: 500px;
+				margin-left: auto;
+				margin-right: auto;
+			}
+		}
 	}
 
 	@media (orientation: landscape) {
@@ -380,7 +406,7 @@ $gothic: 'PirataOne', cursive;
 	}
 
 	/********* SPONSOR CREDIT *********/
-	
+
 	&-footer {
 		position: absolute;
     width: 100%;

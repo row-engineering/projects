@@ -170,6 +170,7 @@ import ajax from '../../../shared/utils/ajax'
 		bookHead() {
 			const headHTML = `
 				<div class="religion-head">
+					<img class="religion-head__bookmark" src="/wp-content/projects/2024/rest-of-religion/illustrations/bookmark.png">
 					<span class="religion-head__text meta">${this.getStoryHead()}</span>
 					<div class="religion-head__toc"></div>
 				</div>
