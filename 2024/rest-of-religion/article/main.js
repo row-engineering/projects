@@ -84,6 +84,7 @@ import ajax from '../../../shared/utils/ajax'
 
 			this.bookList = document.querySelector('.religion-atf__nav')
 			this.currentBook = document.querySelector('.religion-atf__book')
+			this.bookmark = document.querySelector('.religion-head__bookmark')
 			this.headText = document.querySelector('.religion-head__text')
 		},
 
@@ -170,7 +171,9 @@ import ajax from '../../../shared/utils/ajax'
 		bookHead() {
 			const headHTML = `
 				<div class="religion-head">
-					<img class="religion-head__bookmark" src="/wp-content/projects/2024/rest-of-religion/illustrations/bookmark.png">
+					<button class="religion-head__bookmark">
+						<img src="/wp-content/projects/2024/rest-of-religion/illustrations/bookmark.png">
+					</button>
 					<span class="religion-head__text meta">${this.getStoryHead()}</span>
 					<div class="religion-head__toc"></div>
 				</div>
@@ -484,11 +487,25 @@ import ajax from '../../../shared/utils/ajax'
 			window.addEventListener('popstate', (e) => this.manageHistory(e))
 			window.addEventListener('debouncedresize', () => this.setATFNavHeight())
 
-			this.chapterNavListeners()
+			Array.from(this.chapterBtns).forEach(btn => btn.addEventListener('click', (e) => this.selectChapter(e.currentTarget)))
+
+			this.bookmark.addEventListener('click', () => this.copyLink())
 		},
 
-		chapterNavListeners() {
-			Array.from(this.chapterBtns).forEach(btn => btn.addEventListener('click', (e) => this.selectChapter(e.currentTarget)))
+		copyLink() {
+			const copyContent = () => {
+				try {
+					navigator.clipboard.writeText(location.href);
+					this.bookmark.style = '--feedback: \'Link copied\''
+				} catch (err) {
+					this.bookmark.style = '--feedback: \'Couldn\'t copy link\''
+				}
+				this.bookmark.classList.add('feedback')
+				setTimeout(() => this.bookmark.classList.remove('feedback'), 2000)
+			}
+			
+			copyContent()
+			gtag('event', 'copy_anchor_link', { 'link_id': location.href })
 		}
 	}
 
