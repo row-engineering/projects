@@ -171,7 +171,7 @@ import ajax from '../../../shared/utils/ajax'
 		bookHead() {
 			const headHTML = `
 				<div class="religion-head">
-					<button class="religion-head__bookmark">
+					<button class="religion-head__bookmark meta" aria-label="Copy link">
 						<img src="/wp-content/projects/2024/rest-of-religion/illustrations/bookmark.png">
 					</button>
 					<span class="religion-head__text meta">${this.getStoryHead()}</span>
@@ -494,11 +494,13 @@ import ajax from '../../../shared/utils/ajax'
 
 		copyLink() {
 			const copyContent = () => {
+				let feedback
 				try {
-					navigator.clipboard.writeText(location.href);
-					this.bookmark.style = '--feedback: \'Link copied\''
+					navigator.clipboard.writeText(location.href)
+					this.bookmark.style.setProperty('--feedback', '\'Link copied\'')
 				} catch (err) {
-					this.bookmark.style = '--feedback: \'Couldn\'t copy link\''
+					console.log(err)
+					this.bookmark.style.setProperty('--feedback', '\'Link not copied\'')
 				}
 				this.bookmark.classList.add('feedback')
 				setTimeout(() => this.bookmark.classList.remove('feedback'), 2000)
