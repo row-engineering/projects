@@ -72,6 +72,8 @@ $gothic: 'PirataOne', cursive;
 		width: 100%;
 		padding: calc(var(--masthead-height, 60px) + 10px) 10px 30px;
 
+		/********* BOOKS LIST *********/
+
 		&__nav {
 			display: flex;
 			align-items: center;
@@ -99,7 +101,6 @@ $gothic: 'PirataOne', cursive;
 					background-color: black;
 					opacity: .6;
 					pointer-events: none;
-					transition: opacity 300ms ease;
 					z-index: 1;
 				}
 
@@ -142,31 +143,51 @@ $gothic: 'PirataOne', cursive;
 			}
 		}
 
-		&__book {
-			&-name {
-				font-family: $gothic;
-				font-size: 2.6rem;
-				font-weight: normal;
-				margin-bottom: 15px;
-			}
+		@media (min-width: $tablet) {
+			padding: calc(var(--masthead-height, 60px) - 10px) 10px 40px;
 
-			&-desc {
-				font-family: $sans-serif;
-				font-size: 1.4rem;
-				line-height: 1.3;
-			}
+			&__nav {
+				gap: min(60px, 4vw);
+				margin-bottom: 40px;
 
-			&-time {
-				color: $pumice;
-				font-size: 1rem;
+				&-chapter {
+					width: 103px;
+
+					&__cover {
+						padding: 15px 8px;
+					}
+
+					&__name {
+						display: block;
+						color: white;
+						margin-top: 15px;
+					}
+
+					&--current {
+						width: 163px;
+						margin: 0 20px;
+
+						.religion-atf__nav-chapter {
+							&__cover {
+								padding: 27px 19px;
+							}
+
+							&__name {
+								display: none;
+							}
+						}
+					}
+				}
 			}
 		}
 
+		/********* BOOKS LIST ANIMATIONS *********/
+	
 		@media (hover: hover) {
 			&__nav-chapter {
 				&:not(&--current) {
 					&::after {
-						transition-delay: 300ms;
+						transition: opacity 150ms ease 300ms;
 					}
 
 					.religion-atf__nav-chapter {
@@ -224,7 +245,7 @@ $gothic: 'PirataOne', cursive;
 					&:hover {
 						&::after {
 							opacity: 0;
-							transition-delay: 0s;
+							transition: opacity 300ms ease;
 						}
 
 						.religion-atf__nav-chapter {
@@ -261,11 +282,6 @@ $gothic: 'PirataOne', cursive;
 						&__cover {
 							transition: box-shadow 300ms ease-in-out;
 						}
-
-						&__cover {
-							border-right: none;
-							box-shadow: 0 0 0 0 rgba(0, 0, 0, .25);
-						}
 					}
 
 					&:hover {
@@ -273,7 +289,8 @@ $gothic: 'PirataOne', cursive;
 
 						.religion-atf__nav-chapter {
 							&__book {
-								box-shadow: -4px -4px 70px 0 white, 4px 4px 70px 0 white;
+								// box-shadow: -4px -4px 70px 0 white, 4px 4px 70px 0 white;
+								animation: pulsing-light 1.5s infinite alternate ease-in;
 							}
 
 							&__cover {
@@ -285,44 +302,34 @@ $gothic: 'PirataOne', cursive;
 			}
 		}
 
-		@media (min-width: $tablet) {
-			padding: calc(var(--masthead-height, 60px) - 10px) 10px 40px;
+		@keyframes pulsing-light {
+			0% { box-shadow: -4px -4px 50px 0 white, 4px 4px 50px 0 white; }
+			90% { box-shadow: -4px -4px 100px 0 white, 4px 4px 100px 0 white; }
+			100% { box-shadow: -4px -4px 100px 0 white, 4px 4px 100px 0 white; }
+		}
 
-			&__nav {
-				gap: min(60px, 4vw);
-				margin-bottom: 40px;
+		/********* CURRENT BOOK *********/
 
-				&-chapter {
-					width: 103px;
-
-					&__cover {
-						padding: 15px 8px;
-					}
-
-					&__name {
-						display: block;
-						color: white;
-						margin-top: 15px;
-					}
-
-					&--current {
-						width: 163px;
-						margin: 0 20px;
-
-						.religion-atf__nav-chapter {
-							&__cover {
-								padding: 27px 19px;
-							}
-
-							&__name {
-								display: none;
-							}
-						}
-					}
-				}
+		&__book {
+			&-name {
+				font-family: $gothic;
+				font-size: 2.6rem;
+				font-weight: normal;
+				margin-bottom: 15px;
 			}
 
-			&__book {
+			&-desc {
+				font-family: $sans-serif;
+				font-size: 1.4rem;
+				line-height: 1.3;
+			}
+
+			&-time {
+				color: $pumice;
+				font-size: 1rem;
+			}
+			
+			@media (min-width: $tablet) {
 				&-name {
 					font-size: 5.4rem;
 				}
