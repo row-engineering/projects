@@ -110,9 +110,9 @@ import ajax from '../../../shared/utils/ajax'
 
 			let booksHTML = []
 			this.series.chapters.forEach((chapter, idx) => {
-				const currentClass = this.chapterIdx === idx ? 'religion-atf__nav-chapter--current' : ''
+				const currentClass = this.chapterIdx === idx ? ' religion-atf__nav-chapter--current' : ''
 				const bookHTML = `
-					<li class="religion-atf__nav-chapter ${currentClass}">
+					<li class="religion-atf__nav-chapter${currentClass}">
 						<button class="religion-atf__nav-chapter__btn" data-chapter="${chapter.slug}" aria-label="Read articles in ${chapter.name}">
 							<div class="religion-atf__nav-chapter__book">
 								<div class="religion-atf__nav-chapter__cover">
@@ -225,7 +225,7 @@ import ajax from '../../../shared/utils/ajax'
 			const byline = container.querySelector('.post-subheader__byline')
 			const headerText = container.querySelector('.post-header__text')
 			if (byline && headerText) {
-				byline.classList.add('post-header__text__byline')
+				byline.className += ' post-header__text__byline meta'
 				headerText.insertAdjacentElement('beforeend', byline)
 			}
 		},
@@ -234,7 +234,7 @@ import ajax from '../../../shared/utils/ajax'
 			const footerHTML = `
 				<div class="religion-footer">
 					<div class="religion-footer__credit">
-						Supported by 
+						Supported by
 						<svg xmlns="http://www.w3.org/2000/svg" id="Logo" viewBox="0 0 600 145">
 							<g id="Logomark">
 								<path id="L" d="M12.77,131.11H63.83v12.79H0V0H12.77V131.11Z"/>
@@ -516,14 +516,17 @@ import ajax from '../../../shared/utils/ajax'
 			window.addEventListener('popstate', (e) => this.manageHistory(e))
 			window.addEventListener('debouncedresize', () => this.setATFNavHeight())
 
-			Array.from(this.chapterBtns).forEach(btn => btn.addEventListener('click', (e) => this.selectChapter(e.currentTarget)))
+			this.chapterNavListeners()
 
 			this.bookmark.addEventListener('click', () => this.copyLink())
 		},
 
+		chapterNavListeners() {
+			Array.from(this.chapterBtns).forEach(btn => btn.addEventListener('click', (e) => this.selectChapter(e.currentTarget)))
+		},
+
 		copyLink() {
 			const copyContent = () => {
-				let feedback
 				try {
 					navigator.clipboard.writeText(location.href)
 					this.bookmark.style.setProperty('--feedback', '\'Link copied\'')
@@ -534,7 +537,7 @@ import ajax from '../../../shared/utils/ajax'
 				this.bookmark.classList.add('feedback')
 				setTimeout(() => this.bookmark.classList.remove('feedback'), 2000)
 			}
-			
+
 			copyContent()
 			gtag('event', 'copy_anchor_link', { 'link_id': location.href })
 		}

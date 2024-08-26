@@ -160,6 +160,7 @@ $gothic: 'PirataOne', cursive;
 					&__name {
 						display: block;
 						color: white;
+						font-size: 1rem;
 						margin-top: 15px;
 					}
 
@@ -224,17 +225,16 @@ $gothic: 'PirataOne', cursive;
 							width: calc(100% - 2px);
 							height: 96%;
 							background: white;
-							border: 1px solid $bright-70;
+							border: solid $bright-70;
+        			border-width: 1px 3px 1px 0px;
 							box-shadow:
-								10px 40px 40px -10px rgba(0, 0, 0, .2),
-								inset -2px 0 0 $bright-70,
+								inset -1px 0 0 $pumice,
+								inset -2px 0 0 white,
 								inset -3px 0 0 $pumice,
 								inset -4px 0 0 white,
 								inset -5px 0 0 $pumice,
 								inset -6px 0 0 white,
-								inset -7px 0 0 $pumice,
-								inset -8px 0 0 white,
-								inset -9px 0 0 $pumice;
+								inset -7px 0 0 $pumice
 						}
 
 						&__name {
@@ -268,33 +268,30 @@ $gothic: 'PirataOne', cursive;
 
 							&__name {
 								color: #6EB5DA;
-								text-decoration: underline;
 							}
 						}
 					}
 				}
 
 				&--current {
-					transition: transform 300ms ease-in-out;
+					transition: transform 1s ease-in-out;
 
-					.religion-atf__nav-chapter {
-						&__book,
-						&__cover {
-							transition: box-shadow 300ms ease-in-out;
-						}
+					.religion-atf__nav-chapter__cover {
+						transition: box-shadow 1s ease-in-out;
 					}
 
 					&:hover {
-						transform: translateY(-5%) scale(1.05);
+						transform: translateY(-2%) scale(1.01);
 
 						.religion-atf__nav-chapter {
 							&__book {
-								// box-shadow: -4px -4px 70px 0 white, 4px 4px 70px 0 white;
-								animation: pulsing-light 1.5s infinite alternate ease-in;
+								animation: pulsing-light 2s infinite alternate ease-in;
 							}
 
 							&__cover {
 								box-shadow: 2px 2px 10px rgba(0, 0, 0, .25);
+								transition-duration: 300ms;
+								transition-delay: 300ms;
 							}
 						}
 					}
@@ -304,8 +301,8 @@ $gothic: 'PirataOne', cursive;
 
 		@keyframes pulsing-light {
 			0% { box-shadow: -4px -4px 50px 0 white, 4px 4px 50px 0 white; }
-			90% { box-shadow: -4px -4px 100px 0 white, 4px 4px 100px 0 white; }
-			100% { box-shadow: -4px -4px 100px 0 white, 4px 4px 100px 0 white; }
+			90% { box-shadow: -4px -4px 70px 0 white, 4px 4px 70px 0 white; }
+			100% { box-shadow: -4px -4px 70px 0 white, 4px 4px 70px 0 white; }
 		}
 
 		/********* CURRENT BOOK *********/
@@ -580,7 +577,7 @@ $gothic: 'PirataOne', cursive;
 				&__byline {
 					font-family: $monospace;
 					font-size: 1.2rem;
-					text-transform: uppercase;
+					font-weight: normal;
 
 					a {
 						border-bottom: none;
