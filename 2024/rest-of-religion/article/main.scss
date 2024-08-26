@@ -151,13 +151,18 @@ $gothic: 'PirataOne', cursive;
 				margin-bottom: 40px;
 
 				&-chapter {
-					width: 103px;
+					width: 111px;
+
+					&::after {
+						height: 120%; // to go over the book name, which is absolute-positioned
+					}
 
 					&__cover {
 						padding: 15px 8px;
 					}
 
 					&__name {
+						position: absolute;
 						display: block;
 						color: white;
 						font-size: 1rem;
@@ -165,7 +170,7 @@ $gothic: 'PirataOne', cursive;
 					}
 
 					&--current {
-						width: 163px;
+						width: 173px;
 						margin: 0 20px;
 
 						.religion-atf__nav-chapter {
@@ -276,8 +281,41 @@ $gothic: 'PirataOne', cursive;
 				&--current {
 					transition: transform 1s ease-in-out;
 
-					.religion-atf__nav-chapter__cover {
-						transition: box-shadow 1s ease-in-out;
+					.religion-atf__nav-chapter {
+						&__cover {
+							position: relative;
+							z-index: 1;
+							box-shadow:
+								inset -1.5px 1.5px 5px rgba(0, 0, 0, 0.2), 
+								inset 0 -1.5px 3px rgba(0, 0, 0, 0.5);
+							border-right: 1px inset $bright-70;
+							transform-origin: 0 50%;
+							transform: perspective(2000px) rotateY(-20deg);
+							transform-style: preserve-3d;
+							box-shadow:
+								inset -1px 1px 3px rgba(0, 0, 0, 0.2),
+								inset 0 -1px 2px rgba(0, 0, 0, 0.5);
+							border-right: 2px inset $bright-70;
+							transition: box-shadow 1s ease-in-out, transform 300ms ease-in-out;
+						}
+
+						&__inside {
+							position: absolute;
+							top: 0;
+							width: 100%;
+							height: 95.5%;
+							background: white;
+							border: solid $bright-70;
+        			border-width: 1px 3px 1px 0px;
+							box-shadow:
+								inset -1px 0 0 $pumice,
+								inset -2px 0 0 white,
+								inset -3px 0 0 $pumice,
+								inset -4px 0 0 white,
+								inset -5px 0 0 $pumice,
+								inset -6px 0 0 white,
+								inset -7px 0 0 $pumice;
+						}
 					}
 
 					&:hover {
@@ -285,11 +323,20 @@ $gothic: 'PirataOne', cursive;
 
 						.religion-atf__nav-chapter {
 							&__book {
+								box-shadow: -4px -4px 70px 0 white, 4px 4px 70px 0 white;
 								animation: pulsing-light 2s infinite alternate ease-in;
 							}
 
-							&__cover {
-								box-shadow: 2px 2px 10px rgba(0, 0, 0, .25);
+							&__inside {
+								box-shadow:
+									inset -1px 0 0 $pumice,
+									inset -2px 0 0 white,
+									inset -3px 0 0 $pumice,
+									inset -4px 0 0 white,
+									inset -5px 0 0 $pumice,
+									inset -6px 0 0 white,
+									inset -7px 0 0 $pumice,
+									2px 2px 10px rgba(0, 0, 0, .25);
 								transition-duration: 300ms;
 								transition-delay: 300ms;
 							}
