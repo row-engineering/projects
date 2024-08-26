@@ -286,16 +286,12 @@ $gothic: 'PirataOne', cursive;
 							position: relative;
 							z-index: 1;
 							box-shadow:
-								inset -1.5px 1.5px 5px rgba(0, 0, 0, 0.2), 
-								inset 0 -1.5px 3px rgba(0, 0, 0, 0.5);
-							border-right: 1px inset $bright-70;
-							transform-origin: 0 50%;
-							transform: perspective(2000px) rotateY(-20deg);
-							transform-style: preserve-3d;
-							box-shadow:
 								inset -1px 1px 3px rgba(0, 0, 0, 0.2),
 								inset 0 -1px 2px rgba(0, 0, 0, 0.5);
 							border-right: 2px inset $bright-70;
+							transform-origin: 0 50%;
+							transform: perspective(2000px) rotateY(-20deg);
+							transform-style: preserve-3d;
 							transition: box-shadow 1s ease-in-out, transform 300ms ease-in-out;
 						}
 
