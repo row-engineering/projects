@@ -182,7 +182,7 @@ $gothic: 'PirataOne', cursive;
 		}
 
 		/********* BOOKS LIST ANIMATIONS *********/
-	
+
 		@media (hover: hover) {
 			&__nav-chapter {
 				&:not(&--current) {
@@ -328,7 +328,7 @@ $gothic: 'PirataOne', cursive;
 				color: $pumice;
 				font-size: 1rem;
 			}
-			
+
 			@media (min-width: $tablet) {
 				&-name {
 					font-size: 5.4rem;
@@ -501,6 +501,26 @@ $gothic: 'PirataOne', cursive;
     display: flex;
     justify-content: center;
     align-items: center;
+
+		&__credit {
+			display: flex;
+			align-items: flex-end;
+			font-size: 1.2rem;
+			line-height: 1;
+
+			svg {
+				height: 20px;
+				margin-left: 5px;
+			}
+
+			@media (min-width: $tablet) {
+				font-size: 1.4rem;
+
+				svg {
+					height: 23px;
+				}
+			}
+		}
 	}
 
 	/********* PAGE STACK *********/
