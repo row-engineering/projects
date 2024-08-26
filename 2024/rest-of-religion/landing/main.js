@@ -7,7 +7,7 @@ import ajax from '../../../shared/utils/ajax'
 			this.description = document.querySelector('.archive-content__desc p')
 			this.initHeader()
 			this.fetchFeed()
-			this.addPageStyling()
+			this.pageLeaves()
 			this.addFooterCredits()
 		},
 
@@ -24,8 +24,8 @@ import ajax from '../../../shared/utils/ajax'
 			const header = document.querySelector('.archive-header')
 			if (header) {
 				const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : _row.cdn + '/'
-				header.innerHTML = `<img src="${base}wp-content/projects/2024/rest-of-religion/landing/assets/header.svg"><div class="dek"><img src="${base}wp-content/projects/2024/rest-of-religion/assets/rabbit.png" class="left" alt="Illustration of rabbit facing text">Short deck goes across here 
-about religions around the world<img class="right" src="${base}wp-content/projects/2024/rest-of-religion/assets/rabbit.png" alt="Illustration of rabbit facing text"></div>`
+				header.innerHTML = `<img src="${base}wp-content/projects/2024/rest-of-religion/landing/assets/header.svg"><div class="dek"><img src="${base}wp-content/projects/2024/rest-of-religion/illustrations/rabbit.webp" class="left" alt="Illustration of rabbit facing text">Short deck goes across here 
+about religions around the world<img class="right" src="${base}wp-content/projects/2024/rest-of-religion/illustrations/rabbit.webp" alt="Illustration of rabbit facing text"></div>`
 			}
 			this.collapseDescription()
 		},
@@ -99,7 +99,7 @@ about religions around the world<img class="right" src="${base}wp-content/projec
 			}
 		},
 
-		addPageStyling() {
+		pageLeaves() {
 			let main = document.querySelector('main')
 			main.insertAdjacentHTML('beforeend', '<div class="religion-leaf" data-idx="1"></div><div class="religion-leaf" data-idx="2"></div><div class="religion-leaf" data-idx="3"></div><div class="religion-leaf" data-idx="4"></div><div class="religion-leaf" data-idx="5"></div>')
 		},

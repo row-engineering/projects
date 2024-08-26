@@ -81,6 +81,9 @@ import ajax from '../../../shared/utils/ajax'
 			this.bookHead()
 			this.storyMarkup(true)
 			this.pageLeaves()
+			this.seriesRecirc()
+			this.fullScreenTableOfContents()
+			this.addFooterCredits()
 
 			this.bookList = document.querySelector('.religion-atf__nav')
 			this.currentBook = document.querySelector('.religion-atf__book')
@@ -175,7 +178,9 @@ import ajax from '../../../shared/utils/ajax'
 						<img src="/wp-content/projects/2024/rest-of-religion/illustrations/bookmark.png">
 					</button>
 					<span class="religion-head__text meta">${this.getStoryHead()}</span>
-					<div class="religion-head__toc"></div>
+					<div class="religion-head__toc">
+						<button><svg aria-label="Table of Contents"><use xlink:href="#X"></use></svg></button>
+					</div>
 				</div>
 			`
 
@@ -278,6 +283,67 @@ import ajax from '../../../shared/utils/ajax'
 				this.main.insertAdjacentHTML('beforeend', leafHTML)
 			}
 		},
+
+		seriesRecirc() {
+			const recircHTML = '<div class="religion-recirc"><div class="religion-recirc__content"><h6>EXPLORE OTHER CHAPTERS</h6>' + this.tableOfContentsArticles() + '</div></div>'
+			this.main.insertAdjacentHTML('afterend', recircHTML)
+		},
+
+		fullScreenTableOfContents() {
+			const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : _row.cdn + '/'
+
+			let tableOfContents = `<div class="table-of-contents"><button class="closeBtn" aria-label="close table of contents"><svg><use xlink:href="#X"></use></svg></button><div class="table-of-contents-head"><img src="${base}/wp-content/projects/2024/rest-of-religion/illustrations/floral-divider.svg" class="text-accent">TABLE OF CONTENTS<img src="/wp-content/projects/2024/rest-of-religion/illustrations/floral-divider.svg" class="text-accent"></div><div class="table-of-contents__content">${this.tableOfContentsArticles()}</div><div class="toTop">BACK TO TOP<svg><use xlink:href="#chevron"></use></svg></div><img src="${base}wp-content/projects/2024/rest-of-religion/illustrations/rabbit.webp" class="left" alt="Illustration of rabbit facing table of contents"><img src="${base}wp-content/projects/2024/rest-of-religion/illustrations/rabbit.webp" class="right" alt="Illustration of rabbit facing table of contents"></div>`
+			this.main.insertAdjacentHTML('afterend', tableOfContents)
+			
+			let toTop = document.querySelector('.toTop')
+			let tableOfContentsContainer = document.querySelector('.table-of-contents')
+			if (toTop && tableOfContentsContainer) {
+				toTop.addEventListener('click', (e) => {
+					tableOfContentsContainer.scrollTo(0, 0);
+				})
+			}
+
+			let closeBtn = document.querySelector('.closeBtn')
+			if (closeBtn) {
+				closeBtn.addEventListener('click', (e) => {
+					document.body.classList.remove('table-of-contents-open')
+				})
+			}
+		},
+
+		tableOfContentsArticles() {
+			let tableOfContentsHTML = '';
+			this.series.chapters.forEach((chapter, chapterIdx) => {
+				const currentSeriesClass = this.chapterIdx === chapterIdx ? 'current' : ''
+				tableOfContentsHTML += `<div class="section ${currentSeriesClass}"><h5>${chapter.name}</h5><div class="articles">` 
+				chapter.items.forEach((item, itemIdx) => {
+					const isCurrentArticleClass = (this.articleIdx === itemIdx && this.chapterIdx === chapterIdx) ? 'current' : ''
+					tableOfContentsHTML += `<a href="/2024/${item.slug}" class="article ${isCurrentArticleClass}"><div class="title"><p>${chapterIdx + 1}:${itemIdx + 1}</p><p><span>${item.title}</span></p></div><div class="religion">${item.religion}</div></a>`
+				})
+				tableOfContentsHTML += '</div></div>'
+			})
+			return tableOfContentsHTML
+		},
+
+		addFooterCredits() {
+			let recirc = document.querySelector('.religion-recirc')
+			if (recirc) {
+				recirc.insertAdjacentHTML('afterend', `<footer class="post-contributors__container">
+					<div class="post-contributors"><p><strong>Director/Producers:</strong> Duy Linh Tu, Sebastian Tuinder</p>
+	 <p><strong>Executive Producers:</strong> Jacob Templin, Cengiz Yar, Anup Kaphle</p>
+	 <p><strong>Reporters:</strong> Annie Banerji, Almaas Masood</p>
+	 <p><strong>Associate Producer:</strong> Juanita Ceballos</p>
+	 <p><strong>Production Assistant:</strong> Debadrita Sur</p>
+	 <p><strong>Additional Camera:</strong> Priyanka Verma</p>
+	 <p><strong>Editors:</strong> Amruta Byatnal, Durga M Sengupta, Itika Sharma Punit</p>
+	 <p><strong>Fact Checker:</strong> Darya Marchenkova</p>
+	 <p><strong>Copy Editor:</strong> Mithila Phadke</p>
+	 <p><strong>Design:</strong> Joanne Lee</p>
+	 <p><strong>Motion Graphics:</strong> Karif Wat</p>
+	 <p><strong>Data Journalist:</strong> Diana Baptista</p>
+	 </div></footer>`)
+			 }	 
+			},
 
 		/**********
 		 * SERIES *
@@ -515,6 +581,11 @@ import ajax from '../../../shared/utils/ajax'
 			window.addEventListener('throttledscroll', () => this.onScroll())
 			window.addEventListener('popstate', (e) => this.manageHistory(e))
 			window.addEventListener('debouncedresize', () => this.setATFNavHeight())
+
+			let tableOfContentsBtn = document.querySelector('.religion-head__toc svg')
+			if (tableOfContentsBtn) {
+				tableOfContentsBtn.addEventListener('click', (e) => document.body.classList.add('table-of-contents-open'))
+			}
 
 			this.chapterNavListeners()
 
