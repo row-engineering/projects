@@ -62,12 +62,13 @@ body {
 		display: flex;
 		font-family: $gothic;
 		font-size: 2.4rem;
+		color: black;
 
 		img {
 			width: 68px;
 			height: fit-content;
 
-			&.left {
+			&.right {
 				-webkit-transform: scaleX(-1);
 				transform: scaleX(-1);
 			}
@@ -88,10 +89,10 @@ body {
 .archive-content {
 	&__desc {
 		position: relative;
-
+		
 		p {
 			font-family: $serif;
-
+			color: black;
 
 			&.tall {
 				max-height: 450px;
@@ -157,6 +158,7 @@ body {
 		width: fit-content;
 		margin: auto;
 		margin-bottom: 35px;
+		color: black;
 
 		a {
 			border-bottom: none;
@@ -175,7 +177,8 @@ body {
 
 	.chapter_section {
 		margin-bottom: 50px;
-
+		color: black;
+		
 		img {
 			max-width: 160px;
 			margin: auto;
@@ -194,6 +197,11 @@ body {
 			border-bottom: 1px solid black;
 			padding: 10px 0;
 			display: block;
+			color: black;
+
+			&:hover {
+				color: #6EB5DA;
+			}
 
 			&-idx {
 				margin-right: 10px;
@@ -222,6 +230,8 @@ body {
 			}
 
 			.article {
+				border-bottom: none;
+
 				div:first-child {
 					float: left;
 					margin-right: 12px;
