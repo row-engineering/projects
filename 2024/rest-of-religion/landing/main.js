@@ -73,8 +73,7 @@ about religions around the world<img class="right" src="${base}wp-content/projec
 				let markup = `<div class="sponsor">
 						Supported by
 						<a href="https://www.hluce.org/" aria-label="read more about the Henry Luce Foundation"><div class="unloaded"><img data-src="/wp-content/projects/2024/rest-of-religion/assets/luce-logo.svg" alt="Henry Luce Foundation logo"></div></a>
-					</div>
-`;
+					</div><div class="chapters">`;
 				response.chapters.forEach((chapter, chapterIdx) => {
 					const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : _row.cdn
 
@@ -83,10 +82,11 @@ about religions around the world<img class="right" src="${base}wp-content/projec
 					<h3>${chapter.name}</h3>`
 
 					chapter.items.forEach((item, idx) => {
-						markup += `<a href="/2024/${item.slug}" class="article"><div><span class="article-idx">${chapterIdx + 1}:${idx + 1}</span>${item.title}</div><div>${item.religion}</div></a>`
+						markup += `<a href="/2024/${item.slug}" class="article"><div class="title"><p>${chapterIdx + 1}:${idx + 1}</p><p><span>${item.title}</span></p></div><div class="religion">${item.religion}</div></a>`
 					})
 					markup += '</div>'
 				})
+				markup += '</div>'
 
 				let archive = document.querySelector('.articles.block')
 				archive.innerHTML = markup

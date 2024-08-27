@@ -783,6 +783,7 @@ $gothic: 'PirataOne', cursive;
 
 						.title {
 							display: flex;
+							max-width: 450px;
 						}
 
 						.religion {
@@ -829,10 +830,11 @@ $gothic: 'PirataOne', cursive;
 						div:nth-child(2) {
 							display: block;
 							width: fit-content;
-							background-color: black;
-							z-index: 1;
 							position: relative;
+							z-index: 1;
 							padding-left: 12px;
+							font-style: italic;
+							background-color: black;
 						}
 
 						&:after {
@@ -893,27 +895,36 @@ $gothic: 'PirataOne', cursive;
 			justify-content: center;
 			background-color: black;
 			border-bottom: 1px solid white;
-			margin-left: -50px;
+			margin-left: -30px;
 			margin-top: -20px;
-			width: 100vw;
+			width: calc(100vw - 40px);
 
 			img {
 				width: 100px;
 			}
 		}
 
-		> img {
-			position: absolute;
-			width: 65px;
-			bottom: 0;	
-			&.right {
-				right: 10px;
-				-webkit-transform: scaleX(-1);
-				transform: scaleX(-1);
-			}
+		.rabbits {
+			position: sticky;
+			display: flex;
+			width: 100vw;
+			margin-left: -70px;
+			justify-content: end;
+			bottom: 25px;
+			margin-top: -90px;
 
-			&.left {
-				display: none;
+			img {
+				width: 65px;
+
+				&.right {
+					right: 10px;
+					-webkit-transform: scaleX(-1);
+					transform: scaleX(-1);
+				}
+
+				&.left {
+					display: none;
+				}
 			}
 		}
 
@@ -940,6 +951,8 @@ $gothic: 'PirataOne', cursive;
 			margin-bottom: 35px;
 			text-align: center;
 			cursor: pointer;
+			z-index: 1;
+			position: relative;
 
 			svg {
 				stroke: white;
@@ -969,19 +982,36 @@ $gothic: 'PirataOne', cursive;
 		}
 
 		@media (min-width: $desktop) {
-			> img {
-				width: 95px;
-				bottom: 0;	
-				&.right {
-					right: calc(((100vw - 600px)/2) - 150px);
-				}
-	
-				&.left {
-					display: block;
-					left: calc(((100vw - 600px)/2) - 150px);
+			.rabbits {
+				bottom: 85px;
+				justify-content: space-between;
+        max-width: 1000px;
+				width: 100%;
+        margin: 0 auto;
+
+				img {
+					width: 95px;
+					bottom: 0;
+
+					&.right {
+						right: calc(((100vw - 600px)/2) - 150px);
+					}
+
+					&.left {
+						display: block;
+						left: calc(((100vw - 600px)/2) - 150px);
+					}
 				}
 			}
+		}
+
+		@media (min-width: $maxwidth) {
+			&-head {
+				max-width: $mw-minus;
+				margin-left: auto;
+				margin-right: auto;		
 			}
+		}
 	}
 
 	&.table-of-contents-open {
@@ -1002,6 +1032,17 @@ $gothic: 'PirataOne', cursive;
 		margin: auto;
 		padding: 30px 0 2rem;
 		border-top: 1px solid white;
+
+		.rabbits {
+			margin-top: -90px;
+			display: flex;
+			justify-content: flex-end;	
+
+			img {
+				height: 90px;
+				width: auto;		
+			}
+		}
 
 		&__container {
 			position: relative;

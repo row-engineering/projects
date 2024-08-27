@@ -292,7 +292,7 @@ import ajax from '../../../shared/utils/ajax'
 		fullScreenTableOfContents() {
 			const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : _row.cdn + '/'
 
-			let tableOfContents = `<div class="table-of-contents"><button class="closeBtn" aria-label="close table of contents"><svg><use xlink:href="#X"></use></svg></button><div class="table-of-contents-head"><img src="${base}/wp-content/projects/2024/rest-of-religion/illustrations/floral-divider.svg" class="text-accent">TABLE OF CONTENTS<img src="/wp-content/projects/2024/rest-of-religion/illustrations/floral-divider.svg" class="text-accent"></div><div class="table-of-contents__content">${this.tableOfContentsArticles()}</div><div class="toTop">BACK TO TOP<svg><use xlink:href="#chevron"></use></svg></div><img src="${base}wp-content/projects/2024/rest-of-religion/illustrations/rabbit.webp" class="left" alt="Illustration of rabbit facing table of contents"><img src="${base}wp-content/projects/2024/rest-of-religion/illustrations/rabbit.webp" class="right" alt="Illustration of rabbit facing table of contents"></div>`
+			let tableOfContents = `<div class="table-of-contents"><button class="closeBtn" aria-label="close table of contents"><svg><use xlink:href="#X"></use></svg></button><div class="table-of-contents-head"><img src="${base}/wp-content/projects/2024/rest-of-religion/illustrations/floral-divider.svg" class="text-accent">TABLE OF CONTENTS<img src="/wp-content/projects/2024/rest-of-religion/illustrations/floral-divider.svg" class="text-accent"></div><div class="table-of-contents__content">${this.tableOfContentsArticles()}</div><div class="toTop">BACK TO TOP<svg><use xlink:href="#chevron"></use></svg></div><div class="rabbits"><img src="${base}wp-content/projects/2024/rest-of-religion/illustrations/rabbit.webp" class="left" alt="Illustration of rabbit facing table of contents"><img src="${base}wp-content/projects/2024/rest-of-religion/illustrations/rabbit.webp" class="right" alt="Illustration of rabbit facing table of contents"></div></div>`
 			this.main.insertAdjacentHTML('afterend', tableOfContents)
 			
 			let toTop = document.querySelector('.toTop')
@@ -328,6 +328,7 @@ import ajax from '../../../shared/utils/ajax'
 		addFooterCredits() {
 			let recirc = document.querySelector('.religion-recirc')
 			if (recirc) {
+				const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : '/'
 				recirc.insertAdjacentHTML('afterend', `<footer class="post-contributors__container">
 					<div class="post-contributors"><p><strong>Director/Producers:</strong> Duy Linh Tu, Sebastian Tuinder</p>
 	 <p><strong>Executive Producers:</strong> Jacob Templin, Cengiz Yar, Anup Kaphle</p>
@@ -341,7 +342,7 @@ import ajax from '../../../shared/utils/ajax'
 	 <p><strong>Design:</strong> Joanne Lee</p>
 	 <p><strong>Motion Graphics:</strong> Karif Wat</p>
 	 <p><strong>Data Journalist:</strong> Diana Baptista</p>
-	 </div></footer>`)
+	 <div class="rabbits"><img src="${base}wp-content/projects/2024/rest-of-religion/illustrations/rabbit.webp" class="right" alt="Illustration of rabbit facing table of contents"></div></div></footer>`)
 			 }	 
 			},
 
