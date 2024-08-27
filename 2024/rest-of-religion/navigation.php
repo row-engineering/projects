@@ -79,26 +79,31 @@ $config = array(
 		(where "480" should reflect the width of the image - once decided upon)
 	*/
 	'story-images' => array(
+		// book of ai
 		'ai-pastors-take-pulpit' => 'glennharvey-hajj_simulator',
 		'robots-take-dream-analysis-age-data' => 'glennharvey-soul_vacation',
 		'ai-monks-offer-digital-dharma-stressful' => 'glennharvey-qibla_finder',
 		'ai-enters-classroom-religious-studies-hightech' => 'glennharvey-online_graveyard',
 		'ai-illustrates-quran-artistic-breakthrough-theological' => 'glennharvey-tomb_sweeping',
+		// book of vr
 		'karachi-graveyard-goes-digital-vr' => 'glennharvey-online_graveyard',
 		'sweeping-serenity-vr-app-offers-asmr' => 'glennharvey-tomb_sweeping',
 		'virtual-jannah-offers-glimpse-paradise' => 'glennharvey-soul_vacation',
 		'hajj-umrah-metaverse' => 'glennharvey-hajj_simulator',
 		'google-maps-introduces-ar-qibla-finder' => 'glennharvey-qibla_finder',
+		// book of influence
 		'sulemsi' => 'glennharvey-qibla_finder',
 		'pefabiodemelo' => 'glennharvey-hajj_simulator',
 		'fatherfielpareja' => 'glennharvey-online_graveyard',
 		'joseecattaneo' => 'glennharvey-tomb_sweeping',
 		'pastorjerryeze' => 'glennharvey-soul_vacation',
-		'halal-helpers-smartphone-apps-guide-muslims' => 'glennharvey-hajj_simulator',
-		'smartphone-app-aims-take-guesswork-out' => 'glennharvey-online_graveyard',
-		'guiding-hands-digital-mufti' => 'glennharvey-qibla_finder',
-		'ai-injects-life-ancient-astrology-india' => 'glennharvey-soul_vacation',
-		'om-demand-aitailored-meditation-experiences' => 'glennharvey-tomb_sweeping',
+		// book of apps
+		'halal-helpers-smartphone-apps-guide-muslims' => 'glennharvey-apps-muyu',
+		'smartphone-app-aims-take-guesswork-out' => 'glennharvey-apps-dhikr',
+		'guiding-hands-digital-mufti' => 'glennharvey-apps-halal_scanning',
+		'ai-injects-life-ancient-astrology-india' => 'glennharvey-apps-moon_sighting',
+		'om-demand-aitailored-meditation-experiences' => 'glennharvey-apps-morality_police',
+		// book of unexpected
 		'swine-take-flight-experts-baffled-rise' => 'glennharvey-hajj_simulator',
 		'aquahorsing-makes-splash-competitive-swimming-world' => 'glennharvey-soul_vacation',
 		'tardigrades-take-tiny-steps-towards-sentience' => 'glennharvey-tomb_sweeping',
