@@ -2,7 +2,7 @@ import loadScript from '../../shared/utils/load-script'
 
 (function () {
 	const Astrology = {
-		cards: ['death', 'emperor', 'empress', 'fool', 'hanged-man', 'hermit', 'magician', 'moon', 'strength', 'sun', 'temperance', 'wheel-of-fortune'],
+		cards: ['aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo', 'libra', 'scorpio', 'saggitarius', 'capricorn', 'aquarius', 'pisces'],
 
 		loadScript() {
 			loadScript('gsap/minified/gsap.min.js', () => this.init())
@@ -46,7 +46,7 @@ import loadScript from '../../shared/utils/load-script'
 				const cardHTML = `
 					<div class="astrology-card">
 						<div class="astrology-card__img" style="--img: url(${path}/${card}.jpg)"></div>
-						<div class="astrology-card__img astrology-card__img--back" style="--img: url(${path}/tarot-card-back.jpg)"></div>
+						<div class="astrology-card__img astrology-card__img--back" style="--img: url(${path}/back.jpg)"></div>
 					</div>`
 				headerImg.insertAdjacentHTML('beforeend', cardHTML)
 			})
@@ -190,7 +190,7 @@ import loadScript from '../../shared/utils/load-script'
 				const srcAttr = mainImg.dataset.src ? 'data-src' : 'src'
 				const imgHTML = `
 					<div class="image__wrapper astrology-card__img astrology-card__img--back">
-						<img ${srcAttr}="${path}/tarot-card-back.jpg">
+						<img ${srcAttr}="${path}/back.jpg">
 					</div>
 				`
 				card.insertAdjacentHTML('beforeend', imgHTML)
