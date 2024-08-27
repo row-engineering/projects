@@ -478,7 +478,7 @@ $gothic: 'PirataOne', cursive;
 				width: 15px;
 				height: 15px;
 				right: 40px;
-				top: 20px;		
+				top: 20px;
 			}
 		}
 
@@ -644,11 +644,20 @@ $gothic: 'PirataOne', cursive;
 				height: auto;
 
 				.glow-video {
-					position: absolute;
 					width: calc(100% - 2px);
 					height: calc(100% - 2px);
 					top: 1px;
 					left: 1px;
+					overflow: hidden;
+
+					&,
+					video {
+						position: absolute;
+					}
+
+					video {
+						height: 100%;
+					}
 				}
 			}
 		}
@@ -776,7 +785,7 @@ $gothic: 'PirataOne', cursive;
 							.title p:nth-child(2) {
 								text-decoration: underline;
 							}
-		
+
 							&:after {
 								border-bottom: dashed 1px #6EB5DA;
 							}
@@ -945,7 +954,7 @@ $gothic: 'PirataOne', cursive;
 			width: 100vw;
 			margin-left: -70px;
 			justify-content: flex-end;
-	
+
 			svg {
 				fill: white;
 				stroke: white;
@@ -981,7 +990,7 @@ $gothic: 'PirataOne', cursive;
 					&:after {
 						border-bottom: dashed 1px #457F9D;
 					}
-				}	
+				}
 			}
 
 			&.current {
@@ -1017,7 +1026,7 @@ $gothic: 'PirataOne', cursive;
 			&-head {
 				max-width: $mw-minus;
 				margin-left: auto;
-				margin-right: auto;		
+				margin-right: auto;
 			}
 		}
 	}
@@ -1044,11 +1053,11 @@ $gothic: 'PirataOne', cursive;
 		.rabbits {
 			margin-top: -90px;
 			display: flex;
-			justify-content: flex-end;	
+			justify-content: flex-end;
 
 			img {
 				height: 90px;
-				width: auto;		
+				width: auto;
 			}
 		}
 

@@ -209,12 +209,14 @@ import ajax from '../../../shared/utils/ajax'
 				const srcsetAttr = ftImage.querySelector('[data-src]') ? 'data-srcset' : 'srcset'
 
 				const glowingVideoHTML = `
-					<video class="glow-video" poster="${this.siteBase}/${this.projectBase}/assets/white.jpg" preload="auto" video autoplay loop muted playsinline>
-						<!-- ffmpeg -i white1.mp4 -pix_fmt yuv420p10le -color_primaries 9 -color_trc 16 -colorspace 9 -color_range 1 -profile:v 2 -vcodec libvpx-vp9 white.webm -->
-						<source src="${this.siteBase}/${this.projectBase}/assets/white.webm" type="video/webm">
-						<!-- https://www.avsforum.com/threads/hdr10-test-patterns-set.2943380/ -->
-						<source src="${this.siteBase}/${this.projectBase}/assets/white.mp4" type="video/mp4">
-					</video>
+					<div class="glow-video">
+						<video poster="${this.siteBase}/${this.projectBase}/assets/white.jpg" preload="auto" video autoplay loop muted playsinline>
+							<!-- ffmpeg -i white1.mp4 -pix_fmt yuv420p10le -color_primaries 9 -color_trc 16 -colorspace 9 -color_range 1 -profile:v 2 -vcodec libvpx-vp9 white.webm -->
+							<source src="${this.siteBase}/${this.projectBase}/assets/white.webm" type="video/webm">
+							<!-- https://www.avsforum.com/threads/hdr10-test-patterns-set.2943380/ -->
+							<source src="${this.siteBase}/${this.projectBase}/assets/white.mp4" type="video/mp4">
+						</video>
+					</div>
 				`
 
 				// TO DO: adjust image srcset, sizes

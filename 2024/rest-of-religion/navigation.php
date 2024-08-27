@@ -98,9 +98,9 @@ $config = array(
 		'joseecattaneo' => 'glennharvey-vr-tomb_sweeping',
 		'pastorjerryeze' => 'glennharvey-vr-soul_vacation',
 		// book of apps
-		'halal-helpers-smartphone-apps-guide-muslims' => 'glennharvey-apps-muyu',
+		'halal-helpers-smartphone-apps-guide-muslims' => 'glennharvey-apps-halal_scanning',
 		'smartphone-app-aims-take-guesswork-out' => 'glennharvey-apps-dhikr',
-		'guiding-hands-digital-mufti' => 'glennharvey-apps-halal_scanning',
+		'guiding-hands-digital-mufti' => 'glennharvey-apps-muyu',
 		'ai-injects-life-ancient-astrology-india' => 'glennharvey-apps-moon_sighting',
 		'om-demand-aitailored-meditation-experiences' => 'glennharvey-apps-morality_police',
 		// book of unexpected
