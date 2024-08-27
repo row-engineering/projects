@@ -119,7 +119,7 @@ $gothic: 'PirataOne', cursive;
 
 				&--current {
 					width: 72px;
-					z-index: 1;
+					z-index: 2;
 
 					&::after {
 						content: none;
@@ -147,7 +147,7 @@ $gothic: 'PirataOne', cursive;
 			padding: calc(var(--masthead-height, 60px) - 10px) 10px 40px;
 
 			&__nav {
-				gap: min(60px, 4vw);
+				gap: min(60px, 3vw);
 				margin-bottom: 40px;
 
 				&-chapter {
@@ -496,7 +496,7 @@ $gothic: 'PirataOne', cursive;
 	/********* CONTENT *********/
 
 	&-content {
-		max-width: $maxwidth;
+		max-width: $xlarge;
 		margin: 0 auto;
 	}
 
@@ -508,7 +508,7 @@ $gothic: 'PirataOne', cursive;
 		&-header {
 			&__text,
 			&__image {
-				max-width: 500px;
+				max-width: 400px;
 				margin-left: auto;
 				margin-right: auto;
 			}
