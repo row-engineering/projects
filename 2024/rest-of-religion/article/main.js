@@ -76,6 +76,9 @@ import ajax from '../../../shared/utils/ajax'
 		 *****************/
 
 		customMarkup() {
+			this.siteBase = _row && _row.cdn ? _row.cdn : ''
+			this.projectBase = 'wp-content/projects/2024/rest-of-religion'
+
 			this.atfNavigation()
 			this.setATFNavHeight()
 			this.bookHead()
@@ -109,8 +112,6 @@ import ajax from '../../../shared/utils/ajax'
 		},
 
 		bookListHTML() {
-			const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
-
 			let booksHTML = []
 			this.series.chapters.forEach((chapter, idx) => {
 				const currentClass = this.chapterIdx === idx ? ' religion-atf__nav-chapter--current' : ''
@@ -119,7 +120,7 @@ import ajax from '../../../shared/utils/ajax'
 						<button class="religion-atf__nav-chapter__btn" data-chapter="${chapter.slug}" aria-label="Read articles in ${chapter.name}">
 							<div class="religion-atf__nav-chapter__book">
 								<div class="religion-atf__nav-chapter__cover">
-									<img src="${base}${chapter.image.small}">
+									<img src="${this.siteBase}/${chapter.image.small}">
 								</div>
 								<div class="religion-atf__nav-chapter__inside"></div>
 							</div>
@@ -175,7 +176,7 @@ import ajax from '../../../shared/utils/ajax'
 			const headHTML = `
 				<div class="religion-head">
 					<button class="religion-head__bookmark meta" aria-label="Copy link">
-						<img src="/wp-content/projects/2024/rest-of-religion/illustrations/bookmark.png">
+						<img src="${this.siteBase}/${this.projectBase}/illustrations/bookmark.png">
 					</button>
 					<span class="religion-head__text meta">${this.getStoryHead()}</span>
 					<div class="religion-head__toc">
@@ -207,12 +208,22 @@ import ajax from '../../../shared/utils/ajax'
 				const srcAttr = ftImage.querySelector('[data-src]') ? 'data-src' : 'src'
 				const srcsetAttr = ftImage.querySelector('[data-src]') ? 'data-srcset' : 'srcset'
 
+				const glowingVideoHTML = `
+					<video class="glow-video" poster="${this.siteBase}/${this.projectBase}/assets/white.jpg" preload="auto" video autoplay loop muted playsinline>
+						<!-- ffmpeg -i white1.mp4 -pix_fmt yuv420p10le -color_primaries 9 -color_trc 16 -colorspace 9 -color_range 1 -profile:v 2 -vcodec libvpx-vp9 white.webm -->
+						<source src="${this.siteBase}/${this.projectBase}/assets/white.webm" type="video/webm">
+						<!-- https://www.avsforum.com/threads/hdr10-test-patterns-set.2943380/ -->
+						<source src="${this.siteBase}/${this.projectBase}/assets/white.mp4" type="video/mp4">
+					</video>
+				`
+
 				// TO DO: adjust image srcset, sizes
 				const src = currentArticle.image.small
 				const srcset = `${currentArticle.image.small} 480w, ${currentArticle.image.large} 1000w`
 				const sizes = '(min-width: 1000px) 400px, (orientation: landscape) calc(50vw - 100px), calc(100vw - 100px)'
 				const imgHTML = `<img ${srcAttr}="${src}" ${srcsetAttr}="${srcset}" sizes="${sizes}">`
-				ftImage.innerHTML = imgHTML
+
+				ftImage.innerHTML = glowingVideoHTML + imgHTML
 			}
 		},
 
@@ -290,11 +301,9 @@ import ajax from '../../../shared/utils/ajax'
 		},
 
 		fullScreenTableOfContents() {
-			const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : _row.cdn + '/'
-
-			let tableOfContents = `<div class="table-of-contents"><button class="closeBtn" aria-label="close table of contents"><svg><use xlink:href="#X"></use></svg></button><div class="table-of-contents-head"><img src="${base}/wp-content/projects/2024/rest-of-religion/illustrations/floral-divider.svg" class="text-accent">TABLE OF CONTENTS<img src="/wp-content/projects/2024/rest-of-religion/illustrations/floral-divider.svg" class="text-accent"></div><div class="table-of-contents__content">${this.tableOfContentsArticles()}</div><div class="toTop">BACK TO TOP<svg><use xlink:href="#chevron"></use></svg></div><div class="rabbits"><img src="${base}wp-content/projects/2024/rest-of-religion/illustrations/rabbit.webp" class="left" alt="Illustration of rabbit facing table of contents"><img src="${base}wp-content/projects/2024/rest-of-religion/illustrations/rabbit.webp" class="right" alt="Illustration of rabbit facing table of contents"></div></div>`
+			let tableOfContents = `<div class="table-of-contents"><button class="closeBtn" aria-label="close table of contents"><svg><use xlink:href="#X"></use></svg></button><div class="table-of-contents-head"><img src="${this.siteBase}/${this.projectBase}/illustrations/floral-divider.svg" class="text-accent">TABLE OF CONTENTS<img src="${this.siteBase}/${this.projectBase}/illustrations/floral-divider.svg" class="text-accent"></div><div class="table-of-contents__content">${this.tableOfContentsArticles()}</div><div class="toTop">BACK TO TOP<svg><use xlink:href="#chevron"></use></svg></div><div class="rabbits"><img src="${this.siteBase}/${this.projectBase}/illustrations/rabbit.webp" class="left" alt="Illustration of rabbit facing table of contents"><img src="${this.siteBase}/${this.projectBase}/illustrations/rabbit.webp" class="right" alt="Illustration of rabbit facing table of contents"></div></div>`
 			this.main.insertAdjacentHTML('afterend', tableOfContents)
-			
+
 			let toTop = document.querySelector('.toTop')
 			let tableOfContentsContainer = document.querySelector('.table-of-contents')
 			if (toTop && tableOfContentsContainer) {
@@ -315,7 +324,7 @@ import ajax from '../../../shared/utils/ajax'
 			let tableOfContentsHTML = '';
 			this.series.chapters.forEach((chapter, chapterIdx) => {
 				const currentSeriesClass = this.chapterIdx === chapterIdx ? 'current' : ''
-				tableOfContentsHTML += `<div class="section ${currentSeriesClass}"><h5>${chapter.name}</h5><div class="articles">` 
+				tableOfContentsHTML += `<div class="section ${currentSeriesClass}"><h5>${chapter.name}</h5><div class="articles">`
 				chapter.items.forEach((item, itemIdx) => {
 					const isCurrentArticleClass = (this.articleIdx === itemIdx && this.chapterIdx === chapterIdx) ? 'current' : ''
 					tableOfContentsHTML += `<a href="/2024/${item.slug}" class="article ${isCurrentArticleClass}"><div class="title"><p>${chapterIdx + 1}:${itemIdx + 1}</p><p><span>${item.title}</span></p></div><div class="religion">${item.religion}</div></a>`
@@ -328,21 +337,20 @@ import ajax from '../../../shared/utils/ajax'
 		addFooterCredits() {
 			let recirc = document.querySelector('.religion-recirc')
 			if (recirc) {
-				const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : '/'
 				recirc.insertAdjacentHTML('afterend', `<footer class="post-contributors__container">
 					<div class="post-contributors"><p><strong>Director/Producers:</strong> Duy Linh Tu, Sebastian Tuinder</p>
-	 <p><strong>Executive Producers:</strong> Jacob Templin, Cengiz Yar, Anup Kaphle</p>
-	 <p><strong>Reporters:</strong> Annie Banerji, Almaas Masood</p>
-	 <p><strong>Associate Producer:</strong> Juanita Ceballos</p>
-	 <p><strong>Production Assistant:</strong> Debadrita Sur</p>
-	 <p><strong>Additional Camera:</strong> Priyanka Verma</p>
-	 <p><strong>Editors:</strong> Amruta Byatnal, Durga M Sengupta, Itika Sharma Punit</p>
-	 <p><strong>Fact Checker:</strong> Darya Marchenkova</p>
-	 <p><strong>Copy Editor:</strong> Mithila Phadke</p>
-	 <p><strong>Design:</strong> Joanne Lee</p>
-	 <p><strong>Motion Graphics:</strong> Karif Wat</p>
-	 <p><strong>Data Journalist:</strong> Diana Baptista</p>
-	 <div class="rabbits"><img src="${base}wp-content/projects/2024/rest-of-religion/illustrations/rabbit.webp" class="right" alt="Illustration of rabbit facing table of contents"></div></div></footer>`)
+						<p><strong>Executive Producers:</strong> Jacob Templin, Cengiz Yar, Anup Kaphle</p>
+						<p><strong>Reporters:</strong> Annie Banerji, Almaas Masood</p>
+						<p><strong>Associate Producer:</strong> Juanita Ceballos</p>
+						<p><strong>Production Assistant:</strong> Debadrita Sur</p>
+						<p><strong>Additional Camera:</strong> Priyanka Verma</p>
+						<p><strong>Editors:</strong> Amruta Byatnal, Durga M Sengupta, Itika Sharma Punit</p>
+						<p><strong>Fact Checker:</strong> Darya Marchenkova</p>
+						<p><strong>Copy Editor:</strong> Mithila Phadke</p>
+						<p><strong>Design:</strong> Joanne Lee</p>
+						<p><strong>Motion Graphics:</strong> Karif Wat</p>
+						<p><strong>Data Journalist:</strong> Diana Baptista</p>
+					<div class="rabbits"><img src="${this.siteBase}/${this.projectBase}/illustrations/rabbit.webp" class="right" alt="Illustration of rabbit facing table of contents"></div></div></footer>`)
 			 }	 
 			},
 

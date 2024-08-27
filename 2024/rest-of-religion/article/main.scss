@@ -642,6 +642,14 @@ $gothic: 'PirataOne', cursive;
 			&__image {
 				width: 100%;
 				height: auto;
+
+				.glow-video {
+					position: absolute;
+					width: calc(100% - 2px);
+					height: calc(100% - 2px);
+					top: 1px;
+					left: 1px;
+				}
 			}
 		}
 
