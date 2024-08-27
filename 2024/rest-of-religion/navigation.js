@@ -10,8 +10,8 @@ const ror_nav = {
             "slug": "book-of-ai",
             "description": "A brief description of the themes and stories that can be found in the Book of AI.",
             "image": {
-                "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-hajj_simulator.webp",
-                "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-hajj_simulator-480.webp"
+                "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-hajj_simulator.webp",
+                "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-hajj_simulator-480.webp"
             },
             "items": [
                 {
@@ -21,8 +21,8 @@ const ror_nav = {
                     "post_date": "2024-08-08 17:24:54",
                     "religion": "",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-hajj_simulator.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-hajj_simulator-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-hajj_simulator.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-hajj_simulator-480.webp"
                     }
                 },
                 {
@@ -32,8 +32,8 @@ const ror_nav = {
                     "post_date": "2024-08-08 17:24:54",
                     "religion": "",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-soul_vacation.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-soul_vacation-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-soul_vacation.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-soul_vacation-480.webp"
                     }
                 },
                 {
@@ -43,8 +43,8 @@ const ror_nav = {
                     "post_date": "2024-08-08 17:24:54",
                     "religion": "",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-qibla_finder.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-qibla_finder-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-qibla_finder.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-qibla_finder-480.webp"
                     }
                 },
                 {
@@ -54,8 +54,8 @@ const ror_nav = {
                     "post_date": "2024-08-08 17:24:54",
                     "religion": "",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-online_graveyard.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-online_graveyard-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-online_graveyard.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-online_graveyard-480.webp"
                     }
                 },
                 {
@@ -65,8 +65,8 @@ const ror_nav = {
                     "post_date": "2024-08-08 17:24:54",
                     "religion": "",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-tomb_sweeping.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-tomb_sweeping-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-tomb_sweeping.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-tomb_sweeping-480.webp"
                     }
                 }
             ]
@@ -77,8 +77,8 @@ const ror_nav = {
             "slug": "book-of-vr",
             "description": "A brief description of the themes and stories that can be found in the Book of Virtual Reality.",
             "image": {
-                "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-online_graveyard.webp",
-                "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-online_graveyard-480.webp"
+                "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-online_graveyard.webp",
+                "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-online_graveyard-480.webp"
             },
             "items": [
                 {
@@ -88,8 +88,8 @@ const ror_nav = {
                     "post_date": "2024-08-08 17:28:14",
                     "religion": "",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-online_graveyard.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-online_graveyard-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-online_graveyard.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-online_graveyard-480.webp"
                     }
                 },
                 {
@@ -99,8 +99,8 @@ const ror_nav = {
                     "post_date": "2024-08-08 17:28:14",
                     "religion": "",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-tomb_sweeping.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-tomb_sweeping-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-tomb_sweeping.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-tomb_sweeping-480.webp"
                     }
                 },
                 {
@@ -110,8 +110,8 @@ const ror_nav = {
                     "post_date": "2024-08-08 17:28:14",
                     "religion": "",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-soul_vacation.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-soul_vacation-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-soul_vacation.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-soul_vacation-480.webp"
                     }
                 },
                 {
@@ -121,8 +121,8 @@ const ror_nav = {
                     "post_date": "2024-08-08 17:28:14",
                     "religion": "",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-hajj_simulator.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-hajj_simulator-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-hajj_simulator.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-hajj_simulator-480.webp"
                     }
                 },
                 {
@@ -132,8 +132,8 @@ const ror_nav = {
                     "post_date": "2024-08-08 17:28:14",
                     "religion": "",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-qibla_finder.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-qibla_finder-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-qibla_finder.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-qibla_finder-480.webp"
                     }
                 }
             ]
@@ -144,8 +144,8 @@ const ror_nav = {
             "slug": "book-of-influence",
             "description": "A brief description of the themes and stories that can be found in the Book of Influence.",
             "image": {
-                "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-qibla_finder.webp",
-                "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-qibla_finder-480.webp"
+                "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-qibla_finder.webp",
+                "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-qibla_finder-480.webp"
             },
             "items": [
                 {
@@ -155,8 +155,8 @@ const ror_nav = {
                     "post_date": "2024-08-08 17:27:31",
                     "religion": "",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-qibla_finder.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-qibla_finder-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-qibla_finder.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-qibla_finder-480.webp"
                     }
                 },
                 {
@@ -166,8 +166,8 @@ const ror_nav = {
                     "post_date": "2024-08-08 17:27:31",
                     "religion": "",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-hajj_simulator.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-hajj_simulator-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-hajj_simulator.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-hajj_simulator-480.webp"
                     }
                 },
                 {
@@ -177,8 +177,8 @@ const ror_nav = {
                     "post_date": "2024-08-08 17:27:31",
                     "religion": "",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-online_graveyard.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-online_graveyard-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-online_graveyard.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-online_graveyard-480.webp"
                     }
                 },
                 {
@@ -188,8 +188,8 @@ const ror_nav = {
                     "post_date": "2024-08-08 17:27:31",
                     "religion": "",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-tomb_sweeping.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-tomb_sweeping-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-tomb_sweeping.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-tomb_sweeping-480.webp"
                     }
                 },
                 {
@@ -199,8 +199,8 @@ const ror_nav = {
                     "post_date": "2024-08-08 17:27:31",
                     "religion": "",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-soul_vacation.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-soul_vacation-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-soul_vacation.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-soul_vacation-480.webp"
                     }
                 }
             ]
@@ -278,8 +278,8 @@ const ror_nav = {
             "slug": "book-of-unexpected",
             "description": "A brief description of the themes and stories that can be found in the Book of Unexpected.",
             "image": {
-                "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-tomb_sweeping.webp",
-                "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-tomb_sweeping-480.webp"
+                "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-tomb_sweeping.webp",
+                "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-tomb_sweeping-480.webp"
             },
             "items": [
                 {
@@ -289,8 +289,8 @@ const ror_nav = {
                     "post_date": "2024-08-08 17:26:35",
                     "religion": "",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-hajj_simulator.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-hajj_simulator-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-hajj_simulator.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-hajj_simulator-480.webp"
                     }
                 },
                 {
@@ -300,8 +300,8 @@ const ror_nav = {
                     "post_date": "2024-08-08 17:26:35",
                     "religion": "",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-soul_vacation.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-soul_vacation-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-soul_vacation.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-soul_vacation-480.webp"
                     }
                 },
                 {
@@ -311,8 +311,8 @@ const ror_nav = {
                     "post_date": "2024-08-08 17:26:35",
                     "religion": "",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-tomb_sweeping.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-tomb_sweeping-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-tomb_sweeping.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-tomb_sweeping-480.webp"
                     }
                 },
                 {
@@ -322,8 +322,8 @@ const ror_nav = {
                     "post_date": "2024-08-08 17:26:35",
                     "religion": "",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-qibla_finder.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-qibla_finder-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-qibla_finder.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-qibla_finder-480.webp"
                     }
                 },
                 {
@@ -333,8 +333,8 @@ const ror_nav = {
                     "post_date": "2024-08-08 17:26:35",
                     "religion": "",
                     "image": {
-                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-online_graveyard.webp",
-                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-online_graveyard-480.webp"
+                        "large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-online_graveyard.webp",
+                        "small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/glennharvey-vr-online_graveyard-480.webp"
                     }
                 }
             ]

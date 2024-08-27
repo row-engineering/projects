@@ -80,23 +80,23 @@ $config = array(
 	*/
 	'story-images' => array(
 		// book of ai
-		'ai-pastors-take-pulpit' => 'glennharvey-hajj_simulator',
-		'robots-take-dream-analysis-age-data' => 'glennharvey-soul_vacation',
-		'ai-monks-offer-digital-dharma-stressful' => 'glennharvey-qibla_finder',
-		'ai-enters-classroom-religious-studies-hightech' => 'glennharvey-online_graveyard',
-		'ai-illustrates-quran-artistic-breakthrough-theological' => 'glennharvey-tomb_sweeping',
+		'ai-pastors-take-pulpit' => 'glennharvey-vr-hajj_simulator',
+		'robots-take-dream-analysis-age-data' => 'glennharvey-vr-soul_vacation',
+		'ai-monks-offer-digital-dharma-stressful' => 'glennharvey-vr-qibla_finder',
+		'ai-enters-classroom-religious-studies-hightech' => 'glennharvey-vr-online_graveyard',
+		'ai-illustrates-quran-artistic-breakthrough-theological' => 'glennharvey-vr-tomb_sweeping',
 		// book of vr
-		'karachi-graveyard-goes-digital-vr' => 'glennharvey-online_graveyard',
-		'sweeping-serenity-vr-app-offers-asmr' => 'glennharvey-tomb_sweeping',
-		'virtual-jannah-offers-glimpse-paradise' => 'glennharvey-soul_vacation',
-		'hajj-umrah-metaverse' => 'glennharvey-hajj_simulator',
-		'google-maps-introduces-ar-qibla-finder' => 'glennharvey-qibla_finder',
+		'karachi-graveyard-goes-digital-vr' => 'glennharvey-vr-online_graveyard',
+		'sweeping-serenity-vr-app-offers-asmr' => 'glennharvey-vr-tomb_sweeping',
+		'virtual-jannah-offers-glimpse-paradise' => 'glennharvey-vr-soul_vacation',
+		'hajj-umrah-metaverse' => 'glennharvey-vr-hajj_simulator',
+		'google-maps-introduces-ar-qibla-finder' => 'glennharvey-vr-qibla_finder',
 		// book of influence
-		'sulemsi' => 'glennharvey-qibla_finder',
-		'pefabiodemelo' => 'glennharvey-hajj_simulator',
-		'fatherfielpareja' => 'glennharvey-online_graveyard',
-		'joseecattaneo' => 'glennharvey-tomb_sweeping',
-		'pastorjerryeze' => 'glennharvey-soul_vacation',
+		'sulemsi' => 'glennharvey-vr-qibla_finder',
+		'pefabiodemelo' => 'glennharvey-vr-hajj_simulator',
+		'fatherfielpareja' => 'glennharvey-vr-online_graveyard',
+		'joseecattaneo' => 'glennharvey-vr-tomb_sweeping',
+		'pastorjerryeze' => 'glennharvey-vr-soul_vacation',
 		// book of apps
 		'halal-helpers-smartphone-apps-guide-muslims' => 'glennharvey-apps-muyu',
 		'smartphone-app-aims-take-guesswork-out' => 'glennharvey-apps-dhikr',
@@ -104,11 +104,11 @@ $config = array(
 		'ai-injects-life-ancient-astrology-india' => 'glennharvey-apps-moon_sighting',
 		'om-demand-aitailored-meditation-experiences' => 'glennharvey-apps-morality_police',
 		// book of unexpected
-		'swine-take-flight-experts-baffled-rise' => 'glennharvey-hajj_simulator',
-		'aquahorsing-makes-splash-competitive-swimming-world' => 'glennharvey-soul_vacation',
-		'tardigrades-take-tiny-steps-towards-sentience' => 'glennharvey-tomb_sweeping',
-		'bees-develop-surprising-fondness-frozen-treats' => 'glennharvey-qibla_finder',
-		'ape-appeal-takes-turn-mystical-rise' => 'glennharvey-online_graveyard',
+		'swine-take-flight-experts-baffled-rise' => 'glennharvey-vr-hajj_simulator',
+		'aquahorsing-makes-splash-competitive-swimming-world' => 'glennharvey-vr-soul_vacation',
+		'tardigrades-take-tiny-steps-towards-sentience' => 'glennharvey-vr-tomb_sweeping',
+		'bees-develop-surprising-fondness-frozen-treats' => 'glennharvey-vr-qibla_finder',
+		'ape-appeal-takes-turn-mystical-rise' => 'glennharvey-vr-online_graveyard',
 	),
 
 	'destination_dir' => '/2024/rest-of-religion/'
