@@ -27,17 +27,10 @@ $gothic: 'PirataOne', cursive;
 	.post-image-credit,
 	.post-subheader,
 	.post-footer,
-	.placement {
+	.placement,
+	.endmark__background {
 		/* stylelint-disable-next-line declaration-no-important */
 		display: none !important;
-	}
-
-	.post:nth-of-type(odd) {
-		--body: white;
-	}
-
-	.post:nth-of-type(even) {
-		--body: #FFEFDB;
 	}
 
 	/***********
@@ -193,7 +186,11 @@ $gothic: 'PirataOne', cursive;
 			&__nav-chapter {
 				&:not(&--current) {
 					&::after {
-						transition: opacity 150ms ease 300ms;
+						width: 120%;
+						height: 130%;
+						top: -10%;
+						left: -10%;
+						transition: opacity 300ms ease;
 					}
 
 					.religion-atf__nav-chapter {
@@ -250,7 +247,6 @@ $gothic: 'PirataOne', cursive;
 					&:hover {
 						&::after {
 							opacity: 0;
-							transition: opacity 300ms ease;
 						}
 
 						.religion-atf__nav-chapter {
@@ -388,19 +384,19 @@ $gothic: 'PirataOne', cursive;
 		background-color: var(--body);
 		max-width: 1600px;
     margin: var(--atf-height, 100vh) auto 0;
-		padding: 0 30px 0 0;
+		padding: 0 15px 0 0;
 		border-top: 30px solid $bright-70;
 		z-index: 15;
 
 		@media (orientation: landscape) {
-			padding-left: 30px;
+			padding-left: 15px;
 		}
 	}
 
 	.post {
 		position: relative;
 		background-color: var(--body);
-		padding: 60px 0;
+		padding: 0 0 60px;
 		margin: 0 auto;
 
 		& + .post:not(.post--full)::before,
@@ -564,6 +560,11 @@ $gothic: 'PirataOne', cursive;
 			align-items: flex-end;
 			font-size: 1.2rem;
 			line-height: 1;
+			border-bottom: none;
+
+			&:hover {
+				color: black;
+			}
 
 			svg {
 				height: 20px;
@@ -595,18 +596,18 @@ $gothic: 'PirataOne', cursive;
 		}
 
 		&[data-idx="2"] {
+			width: calc(100% - 10px);
+    	left: 5px;
+		}
+
+		&[data-idx="3"] {
 			width: calc(100% - 20px);
     	left: 10px;
 		}
 
-		&[data-idx="3"] {
-			width: calc(100% - 40px);
-    	left: 20px;
-		}
-
 		&[data-idx="4"] {
-			width: calc(100% - 60px);
-    	left: 30px;
+			width: calc(100% - 30px);
+    	left: 15px;
 		}
 
 		@media (orientation: landscape) {
@@ -627,6 +628,7 @@ $gothic: 'PirataOne', cursive;
 		&-header {
 			&__text {
 				text-align: center;
+				padding-bottom: 10px;
 
 				&__title {
 					font-family: $gothic;
@@ -641,6 +643,11 @@ $gothic: 'PirataOne', cursive;
 
 					a {
 						border-bottom: none;
+
+						&:hover {
+							color: $bright-70;
+							border-bottom: 1px solid $bright-70;
+						}
 					}
 				}
 			}
@@ -668,9 +675,41 @@ $gothic: 'PirataOne', cursive;
 			}
 		}
 
+		/********* DROP CAP *********/
+
+		&-content {
+			> p.has-drop-cap {
+				font-family: $serif;
+				font-size: 1.9;
+				line-height: 1.55;
+
+				> span:first-child {
+					font-family: $gothic;
+					background: url(/wp-content/projects/2024/rest-of-religion/assets/dropcap.png);
+					background-size: contain;
+					background-repeat: no-repeat;
+					background-position: center;
+					font-size: 5rem;
+					line-height: 7rem;
+					padding-bottom: 3px;
+				}
+			}
+		}
+
 		@media (min-width: $tablet) {
 			&-header__text__title {
 				font-size: 3.6rem;
+			}
+
+			&-content > p.has-drop-cap {
+				font-size: 2rem;
+        line-height: 1.6;
+
+				> span:first-child {
+					font-size: 6rem;
+					line-height: 8rem;
+					padding-bottom: 4px;
+				}
 			}
 		}
 
