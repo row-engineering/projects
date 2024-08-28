@@ -12,6 +12,7 @@ $gothic: 'PirataOne', cursive;
 
 .religion {
 	--body: white;
+	--bookmark-blue: #6EB5DA;
 
 	background-color: black;
 	max-width: 100vw;
@@ -269,10 +270,6 @@ $gothic: 'PirataOne', cursive;
 									width: 70%;
 									transition: width 200ms ease 100ms;
 								}
-							}
-
-							&__name {
-								color: #6EB5DA;
 							}
 						}
 					}
@@ -762,11 +759,11 @@ $gothic: 'PirataOne', cursive;
 						}
 
 						&.current {
-							color: #6EB5DA;
+							color: var(--bookmark-blue);
 							pointer-events: none;
 
 							&:after {
-								border-bottom: dashed 1px #6EB5DA;
+								border-bottom: dashed 1px var(--bookmark-blue);
 							}
 
 							&:before {
@@ -780,14 +777,14 @@ $gothic: 'PirataOne', cursive;
 						}
 
 						&:hover {
-							color: #6EB5DA;
+							color: var(--bookmark-blue);
 
 							.title p:nth-child(2) {
 								text-decoration: underline;
 							}
 
 							&:after {
-								border-bottom: dashed 1px #6EB5DA;
+								border-bottom: dashed 1px var(--bookmark-blue);
 							}
 						}
 
