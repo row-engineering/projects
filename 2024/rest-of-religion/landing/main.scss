@@ -274,9 +274,6 @@ body {
 				display: none;
 			}
 		}
-
-
-
 	}
 
 	@media (min-width: $tablet) {
@@ -385,6 +382,16 @@ body {
 	}
 }
 
+.footer {
+	background-color: $bright-70;
+	.footer-menu .menu__item a {
+		border-bottom: 1px solid $bright-70;
+		&:hover {
+			border-bottom: 1px solid white;
+		}
+	}
+}
+
 /********* PAGE STACK *********/
 
 .religion-leaf {
@@ -405,19 +412,19 @@ body {
 	}
 
 	&[data-idx="2"] {
-		left: 10px;
+		left: 3px;
 		top: 14px;
 		height: calc(100% - 7px)
 	}
 
 	&[data-idx="3"] {
-		left: 20px;
+		left: 6px;
 		top: 7px;
 		height: calc(100% + 7px);
 	}
 
 	&[data-idx="4"] {
-		left: 30px;
+		left: 9px;
 		top: 0;
 		height: calc(100% + 21px);
 	}

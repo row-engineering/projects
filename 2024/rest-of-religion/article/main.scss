@@ -472,9 +472,9 @@ $gothic: 'PirataOne', cursive;
 		&__toc {
 			svg {
 				position: absolute;
-				width: 15px;
-				height: 15px;
-				right: 40px;
+				width: 25px;
+				height: 20px;
+				right: 20px;
 				top: 20px;
 			}
 		}
@@ -487,6 +487,16 @@ $gothic: 'PirataOne', cursive;
 			&__bookmark {
 				left: 20px;
 			}
+		}
+
+		@media (min-width: $desktop) {
+			&__toc {
+				svg {
+					width: 33px;
+					height: 25px;
+					right: 30px;
+				}
+			}	
 		}
 	}
 
@@ -901,7 +911,7 @@ $gothic: 'PirataOne', cursive;
 			position: sticky;
 			z-index: 2;
 			top: -1px;
-			height: 76px;
+			height: 60px;
 			font-family: $monospace;
 			font-size: 1.2rem;
 			display: flex;
@@ -1019,13 +1029,23 @@ $gothic: 'PirataOne', cursive;
 			}
 		}
 
-		@media (min-width: $maxwidth) {
+		@media (min-width: 1580px) {
 			&-head {
-				max-width: $mw-minus;
+				max-width: 1540px;
 				margin-left: auto;
 				margin-right: auto;
 			}
+
+			.closeBtn {
+				max-width: 1540px;
+				margin: auto;
+				padding-right: 30px;		
+			}
 		}
+	}
+
+	&-recirc {
+		z-index: 15;
 	}
 
 	&.table-of-contents-open {
@@ -1047,17 +1067,6 @@ $gothic: 'PirataOne', cursive;
 		padding: 30px 0 2rem;
 		border-top: 1px solid white;
 
-		.rabbits {
-			margin-top: -90px;
-			display: flex;
-			justify-content: flex-end;
-
-			img {
-				height: 90px;
-				width: auto;
-			}
-		}
-
 		&__container {
 			position: relative;
 			width: 100vw;
@@ -1070,6 +1079,14 @@ $gothic: 'PirataOne', cursive;
 			font-size: 1.2rem;
 			line-height: 1.5;
 			color: white;
-		}
+
+	.footer {
+		background-color: $bright-70;
+		.footer-menu .menu__item a {
+			border-bottom: 1px solid $bright-70;
+			&:hover {
+				border-bottom: 1px solid white;
+			}
+		}	
 	}
 }
