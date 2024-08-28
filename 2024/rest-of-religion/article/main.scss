@@ -27,8 +27,7 @@ $gothic: 'PirataOne', cursive;
 	.post-image-credit,
 	.post-subheader,
 	.post-footer,
-	.placement,
-	.footer-recirc {
+	.placement {
 		/* stylelint-disable-next-line declaration-no-important */
 		display: none !important;
 	}
@@ -1069,6 +1068,7 @@ $gothic: 'PirataOne', cursive;
 
 		&__container {
 			position: relative;
+			z-index: 15;
 			width: 100vw;
 			padding: 0 20px 50px;
 			background-color: black;
@@ -1079,6 +1079,64 @@ $gothic: 'PirataOne', cursive;
 			font-size: 1.2rem;
 			line-height: 1.5;
 			color: white;
+		}
+	}
+
+	.footer-recirc {
+		background-color: black;
+		border-top: 3px solid white;
+		position: relative;
+		color: white;
+		z-index: 15;
+
+		.rabbits {
+			display: flex;
+			width: 100%;
+			z-index: 15;
+			position: absolute;
+			justify-content: flex-end;
+			margin-top: -135px;
+
+			img {
+				height: 98px;
+				width: auto;
+			}
+		}
+
+		.recirc-story {
+			&:hover {
+				.recirc-story__rubric a,
+				.recirc-story__author a,
+				.recirc-story__headline,
+				.recirc-story__author {
+					color: var(--bookmark-blue);
+
+				}		
+			}
+		}
+
+		.recirc-story__rubric a,
+		.recirc-story__author a,
+		.recirc-story__headline {
+			color: white;
+		}
+
+		.recirc-story__rubric a,
+		.recirc-story__author a {
+			&:hover {
+				border-bottom: 1px solid var(--bookmark-blue);
+			}
+		}
+
+		@media (min-width: $tablet) {
+			.rabbits {
+				margin-top: -205px;
+				img {
+					height: 154px;
+				}
+			}
+		}
+	}
 
 	.footer {
 		background-color: $bright-70;
