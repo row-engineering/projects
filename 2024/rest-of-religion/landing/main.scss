@@ -168,14 +168,16 @@ body {
 	}
 
 	.sponsor {
-		display: flex;
 		width: fit-content;
+		align-items: center;
 		margin: auto;
 		margin-bottom: 35px;
-		color: black;
 
 		a {
+			display: flex;
+			color: black;
 			border-bottom: none;
+			align-items: flex-end;
 
 			img {
 				display: inline;
