@@ -495,12 +495,6 @@ body {
 			border-left: 1px solid black;
 		}
 
-		@media (orientation: landscape), (min-width: $tablet) {
-			&__bookmark {
-				left: 20px;
-			}
-		}
-
 		@media (min-width: $desktop) {
 			&__toc {
 				svg {
@@ -509,6 +503,12 @@ body {
 					right: 30px;
 				}
 			}	
+		}
+
+		@media (orientation: landscape) and (min-width: $desktop), (orientation: portrait) and (min-width: $fullwell) {
+			&__bookmark {
+				left: 20px;
+			}
 		}
 	}
 
