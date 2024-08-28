@@ -89,7 +89,9 @@ body {
 .archive-content {
 	&__desc {
 		position: relative;
-		
+		max-width: 600px;
+		margin: auto;
+
 		p {
 			font-family: $serif;
 			color: black;
@@ -130,10 +132,16 @@ body {
 							stroke-width: 3px;
 							stroke: black;
 							margin-left: 5px;
+							transition: none;
 						}
 
 						&:hover {
-							background-color: #0043EF4D;
+							background-color: black;
+							color: white;
+
+							svg {
+								stroke: white;
+							}
 						}
 					}
 				}
@@ -154,7 +162,13 @@ body {
 		}
 	}
 
+	.articles {
+		max-width: 760px;
+    margin: 40px auto 0;
+	}
+
 	.sponsor {
+		display: flex;
 		width: fit-content;
 		margin: auto;
 		margin-bottom: 35px;
@@ -209,8 +223,8 @@ body {
 		h3 {
 			font-family: $gothic;
 			font-size: 3.2rem;
-			text-align: left;
-			margin-bottom: 18px;
+			text-align: center;
+			margin-bottom: 25px;
 		}
 
 		span {
@@ -286,13 +300,13 @@ body {
 }
 		.chapter_section {
 			margin-bottom: 80px;
-
+ 
 			img {
 				margin-bottom: 30px;
 			}
 
 			h3 {
-				text-align: center;
+				margin-bottom: 35px;
 			}
 
 			.article {
