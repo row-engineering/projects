@@ -10,6 +10,10 @@
 
 $gothic: 'PirataOne', cursive;
 
+/*************************
+*	HIDE CONTENT TIL READY *
+*************************/
+
 body {
 	&::after {
 		content: '';
@@ -29,10 +33,14 @@ body {
 
 .religion {
 	--body: white;
-	--bookmark-blue: #6EB5DA;
+	--divine-blue: #6EB5DA;
 
 	background-color: black;
 	max-width: 100vw;
+
+	button {
+		cursor: pointer;
+	}
 
 	/************
 	*	OVERRIDES *
@@ -113,10 +121,6 @@ body {
 					opacity: .6;
 					pointer-events: none;
 					z-index: 1;
-				}
-
-				button {
-					cursor: pointer;
 				}
 
 				&__cover {
@@ -499,7 +503,6 @@ body {
 			top: -6px;
 			left: 4px;
 			height: auto;
-			cursor: pointer;
 
 			img {
 				width: 30px;
@@ -810,6 +813,8 @@ body {
 	*	TABLE OF CONTENTS / RECIRC *
 	******************************/
 
+	/********* SHARED STYLES *********/
+
 	.religion-toc {
 		position: relative;
 		background-color: black;
@@ -818,14 +823,8 @@ body {
 		width: 100vw;
 
 		&__content {
-			max-width: 600px;
+			max-width: $content-width;
 			margin: auto;
-
-			h6 {
-				font-size: 1.2rem;
-				text-align: center;
-				margin-bottom: 18px;
-			}
 
 			.section {
 				margin: 35px 0 10px;
@@ -880,11 +879,11 @@ body {
 						}
 
 						&.current {
-							color: var(--bookmark-blue);
+							color: var(--divine-blue);
 							pointer-events: none;
 
 							&:after {
-								border-bottom: dashed 1px var(--bookmark-blue);
+								border-bottom: dashed 1px var(--divine-blue);
 							}
 
 							&:before {
@@ -898,14 +897,14 @@ body {
 						}
 
 						&:hover {
-							color: var(--bookmark-blue);
+							color: var(--divine-blue);
 
 							.title p:nth-child(2) {
 								text-decoration: underline;
 							}
 
 							&:after {
-								border-bottom: dashed 1px var(--bookmark-blue);
+								border-bottom: dashed 1px var(--divine-blue);
 							}
 						}
 
@@ -1023,6 +1022,7 @@ body {
 			font-family: $monospace;
 			font-size: 1.2rem;
 
+			// HEAD
 			.religion-toc__head {
 				position: sticky;
 				z-index: 2;
@@ -1040,11 +1040,56 @@ body {
 				width: calc(100vw - 40px);
 
 				.floral-accent {
-					width: 100px;
-					margin: 0 20px;
+					display: none;
+				}
+
+				.landing-page-link,
+				.close-btn {
+					position: absolute;
+					top: 50%;
+					transform: translateY(-50%);
+
+					svg {
+						fill: white;
+						stroke: white;
+						width: 100%;
+						height: 100%;
+					}
+
+					&:hover svg {
+						fill: var(--divine-blue);
+						stroke: var(--divine-blue);
+					}
+				}
+
+				.landing-page-link {
+					left: 0;
+					width: 30px;
+					height: 30px;
+					border-bottom: none;
+				}
+
+				.close-btn {
+					right: 0;
+					width: 20px;
+					height: 20px;
+				}
+
+				@media (min-width: $fullwell) {
+					.floral-accent {
+						width: 100px;
+						margin: 0 20px;
+					}
+				}
+
+				@media (min-width: 1580px) {
+					max-width: 1540px;
+					margin-left: auto;
+					margin-right: auto;
 				}
 			}
 
+			// RABBITS
 			.rabbits {
 				position: sticky;
 				display: flex;
@@ -1067,63 +1112,8 @@ body {
 						display: none;
 					}
 				}
-			}
 
-			.closeBtn {
-				position: sticky;
-				top: 20px;
-				height: 20px;
-				z-index: 3;
-				display: flex;
-				width: 100vw;
-				margin-left: -70px;
-				justify-content: flex-end;
-
-				svg {
-					fill: white;
-					stroke: white;
-					width: 20px;
-					height: 20px;
-				}
-			}
-
-			.toTop {
-				margin-top: 50px;
-				margin-bottom: 35px;
-				text-align: center;
-				cursor: pointer;
-				z-index: 1;
-				position: relative;
-
-				svg {
-					stroke: white;
-					transform: rotate(180deg) scaleX(.8);
-					stroke-width: 3px;
-					width: 16px;
-					height: 14px;
-					margin-left: 10px;
-					padding-bottom: 5px;
-				}
-			}
-
-			.section {
-				.article {
-					&:hover {
-						color: #457F9D;
-
-						&:after {
-							border-bottom: dashed 1px #457F9D;
-						}
-					}
-				}
-
-				&.current {
-					display: block;
-				}
-			}
-
-			@media (min-width: $desktop) {
-				.rabbits {
+				@media (min-width: $desktop) {
 					bottom: 85px;
 					justify-content: space-between;
 					max-width: 1000px;
@@ -1146,17 +1136,39 @@ body {
 				}
 			}
 
-			@media (min-width: 1580px) {
-				.religion-toc__head {
-					max-width: 1540px;
-					margin-left: auto;
-					margin-right: auto;
+			// MAIN CONTENT
+			.section {
+				.article {
+					&:hover {
+						color: #457F9D;
+
+						&::after {
+							border-bottom: dashed 1px #457F9D;
+						}
+					}
 				}
 
-				.closeBtn {
-					max-width: 1540px;
-					margin: auto;
-					padding-right: 30px;
+				&.current {
+					display: block;
+				}
+			}
+
+			// BACK TO TOP BTN
+			.to-top-btn {
+				margin-top: 50px;
+				margin-bottom: 35px;
+				text-align: center;
+				z-index: 1;
+				position: relative;
+
+				svg {
+					stroke: white;
+					transform: rotate(180deg) scaleX(.8);
+					stroke-width: 3px;
+					width: 16px;
+					height: 14px;
+					margin-left: 10px;
+					padding-bottom: 5px;
 				}
 			}
 		}
@@ -1165,6 +1177,12 @@ body {
 
 		&--footer {
 			z-index: 15;
+
+			h6 {
+				font-size: 1.2rem;
+				text-align: center;
+				margin-bottom: 18px;
+			}
 		}
 	}
 
@@ -1239,7 +1257,7 @@ body {
 			&__rubric a,
 			&__author a {
 				&:hover {
-					border-bottom: 1px solid var(--bookmark-blue);
+					border-bottom: 1px solid var(--divine-blue);
 				}
 			}
 
@@ -1251,7 +1269,7 @@ body {
 				.recirc-story__dek {
 					&,
 					a {
-						color: var(--bookmark-blue);
+						color: var(--divine-blue);
 					}
 				}
 			}
