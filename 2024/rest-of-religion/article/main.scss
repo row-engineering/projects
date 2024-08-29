@@ -70,9 +70,9 @@ body {
 		}
 	}
 
-	/*********************
-	*	ABOVE-THE-FOLD NAV *
-	*********************/
+	/**************
+	*	CHAPTER NAV *
+	**************/
 
 	&-atf {
 		position: fixed;
@@ -128,6 +128,7 @@ body {
 					display: none;
 				}
 
+				// CURRENT CHAPTER
 				&--current {
 					width: 72px;
 					z-index: 2;
@@ -180,6 +181,7 @@ body {
 						margin-top: 15px;
 					}
 
+					// CURRENT CHAPTER
 					&--current {
 						width: 173px;
 						margin: 0 20px;
@@ -198,7 +200,7 @@ body {
 			}
 		}
 
-		/********* BOOKS LIST ANIMATIONS *********/
+		/********* BOOKS LIST: ANIMATIONS *********/
 
 		@media (hover: hover) {
 			&__nav-chapter {
@@ -288,6 +290,7 @@ body {
 					}
 				}
 
+				// CURRENT CHAPTER
 				&--current {
 					transition: transform 1s ease-in-out;
 
@@ -358,7 +361,7 @@ body {
 			100% { box-shadow: -4px -4px 70px 0 white, 4px 4px 70px 0 white; }
 		}
 
-		/********* CURRENT BOOK *********/
+		/********* CURRENT CHAPTER INFO *********/
 
 		&__book {
 			&-name {
@@ -434,7 +437,43 @@ body {
 		}
 	}
 
-	/********* HEAD *********/
+	/********* PAGE STACK *********/
+
+	&-leaf {
+		position: absolute;
+    top: 0;
+    height: 100%;
+    border-right: 1px solid black;
+		pointer-events: none;
+
+		&[data-idx="1"] {
+			width: 100%;
+			left: 0;
+		}
+
+		&[data-idx="2"] {
+			width: calc(100% - 10px);
+    	left: 5px;
+		}
+
+		&[data-idx="3"] {
+			width: calc(100% - 20px);
+    	left: 10px;
+		}
+
+		&[data-idx="4"] {
+			width: calc(100% - 30px);
+    	left: 15px;
+		}
+
+		@media (orientation: landscape) {
+			border-left: 1px solid black;
+		}
+	}
+
+	/**************
+	*	BOOK HEAD *
+	**************/
 
 	&-head {
 		position: sticky;
@@ -448,6 +487,11 @@ body {
     border-right: 1px solid black;
 		z-index: 15;
 
+		@media (orientation: landscape) {
+			border-left: 1px solid black;
+		}
+
+		/********* BOOKMARK *********/
 		&__bookmark {
 			--feedback: '';
 
@@ -480,27 +524,17 @@ body {
 			&.feedback::before {
 				opacity: 1;
 			}
-		}
 
-		// remove and replace with updated table of contents icon / styling. this just exists to toggle the TOC
-		&__toc {
-			svg {
-				position: absolute;
-				width: 25px;
-				height: 20px;
-				right: 20px;
-				top: 20px;
+			@media (orientation: landscape) and (min-width: $desktop), (orientation: portrait) and (min-width: $fullwell) {
+				left: 20px;
 			}
 		}
 
-		@media (orientation: landscape) {
-			border-left: 1px solid black;
-		}
-
+		/********* TEXT *********/
 		@media (min-width: $fullwell) {
 			&__text {
 				position: relative;
-	
+
 				&::before,
 				&::after {
 					content: '';
@@ -514,12 +548,12 @@ body {
 					background-position: center;
 					background-repeat: no-repeat;
 				}
-	
+
 				&::before {
 					left: -20px;
 					transform: translateX(-100%);
 				}
-	
+
 				&::after {
 					right: -20px;
 					transform: translateX(100%);
@@ -527,24 +561,32 @@ body {
 			}
 		}
 
-		@media (min-width: $desktop) {
-			&__toc {
+		/********* TABLE OF CONTENTS *********/
+		// remove and replace with updated table of contents icon / styling. this just exists to toggle the TOC
+		&__toc {
+			position: absolute;
+			right: 20px;
+			top: 20px;
+
+			svg {
+				width: 25px;
+				height: 20px;
+			}
+
+			@media (min-width: $desktop) {
+				right: 30px;
+
 				svg {
 					width: 33px;
 					height: 25px;
-					right: 30px;
 				}
-			}
-		}
-
-		@media (orientation: landscape) and (min-width: $desktop), (orientation: portrait) and (min-width: $fullwell) {
-			&__bookmark {
-				left: 20px;
 			}
 		}
 	}
 
-	/********* CONTENT *********/
+	/******************
+	*	ARTICLE CONTENT *
+	******************/
 
 	&-content {
 		max-width: $xlarge;
@@ -594,7 +636,9 @@ body {
 		}
 	}
 
-	/********* SPONSOR CREDIT *********/
+	/*****************
+	*	SPONSOR CREDIT *
+	*****************/
 
 	&-footer {
 		position: absolute;
@@ -610,6 +654,7 @@ body {
 			font-size: 1.2rem;
 			line-height: 1;
 			border-bottom: none;
+			white-space: nowrap;
 
 			&:hover {
 				color: black;
@@ -630,40 +675,6 @@ body {
 		}
 	}
 
-	/********* PAGE STACK *********/
-
-	&-leaf {
-		position: absolute;
-    top: 0;
-    height: 100%;
-    border-right: 1px solid black;
-		pointer-events: none;
-
-		&[data-idx="1"] {
-			width: 100%;
-			left: 0;
-		}
-
-		&[data-idx="2"] {
-			width: calc(100% - 10px);
-    	left: 5px;
-		}
-
-		&[data-idx="3"] {
-			width: calc(100% - 20px);
-    	left: 10px;
-		}
-
-		&[data-idx="4"] {
-			width: calc(100% - 30px);
-    	left: 15px;
-		}
-
-		@media (orientation: landscape) {
-			border-left: 1px solid black;
-		}
-	}
-
 	/******************
 	*	ARTICLE CONTENT *
 	******************/
@@ -673,6 +684,26 @@ body {
 		&-container {
 			padding: 30px 20px 0;
 		}
+
+		@media (orientation: landscape) and (min-width: $desktop) {
+			&-header,
+			&-container {
+				padding-top: 40px;
+				padding-bottom: 25px;
+			}
+
+			&-header {
+				padding-left: 60px;
+				padding-right: 60px;
+			}
+
+			&-container {
+				padding-left: 30px;
+				padding-right: 30px;
+			}
+		}
+
+		/********* HEADER *********/
 
 		&-header {
 			&__text {
@@ -722,25 +753,40 @@ body {
 					}
 				}
 			}
+
+			@media (min-width: $tablet) {
+				&__text__title {
+					font-size: 3.6rem;
+				}
+			}
 		}
 
 		/********* DROP CAP *********/
 
-		&-content {
-			> p.has-drop-cap {
-				font-family: $serif;
-				font-size: 1.9;
-				line-height: 1.55;
+		&-content > p.has-drop-cap {
+			font-family: $serif;
+			font-size: 1.9;
+			line-height: 1.55;
+
+			> span:first-child {
+				font-family: $gothic;
+				background: url(/wp-content/projects/2024/rest-of-religion/assets/dropcap.png);
+				background-size: contain;
+				background-repeat: no-repeat;
+				background-position: center;
+				font-size: 5rem;
+				line-height: 7rem;
+				padding-bottom: 3px;
+			}
+
+			@media (min-width: $tablet) {
+				font-size: 2rem;
+				line-height: 1.6;
 
 				> span:first-child {
-					font-family: $gothic;
-					background: url(/wp-content/projects/2024/rest-of-religion/assets/dropcap.png);
-					background-size: contain;
-					background-repeat: no-repeat;
-					background-position: center;
-					font-size: 5rem;
-					line-height: 7rem;
-					padding-bottom: 3px;
+					font-size: 6rem;
+					line-height: 8rem;
+					padding-bottom: 4px;
 				}
 			}
 		}
@@ -758,47 +804,12 @@ body {
 			background-size: contain;
 			background-repeat: no-repeat;
 		}
-
-		@media (min-width: $tablet) {
-			&-header__text__title {
-				font-size: 3.6rem;
-			}
-
-			&-content > p.has-drop-cap {
-				font-size: 2rem;
-        line-height: 1.6;
-
-				> span:first-child {
-					font-size: 6rem;
-					line-height: 8rem;
-					padding-bottom: 4px;
-				}
-			}
-		}
-
-		@media (orientation: landscape) and (min-width: $desktop) {
-			&-header,
-			&-container {
-				padding-top: 40px;
-				padding-bottom: 25px;
-			}
-
-			&-header {
-				padding-left: 60px;
-				padding-right: 60px;
-			}
-
-			&-container {
-				padding-left: 30px;
-				padding-right: 30px;
-			}
-		}
 	}
 
 	/*****************************
 	*	TABLE OF CONTENTS / RECIRC *
 	******************************/
-	&-recirc,
+
 	.table-of-contents {
 		position: relative;
 		background-color: black;
@@ -810,8 +821,7 @@ body {
 			max-width: 600px;
 			margin: auto;
 
-			>h6 {
-				font-family: $monospace;
+			h6 {
 				font-size: 1.2rem;
 				text-align: center;
 				margin-bottom: 18px;
@@ -992,165 +1002,169 @@ body {
 				}
 			}
 		}
-	}
 
-	.table-of-contents {
-		position: fixed;
-		top: 0;
-		right: 0;
-		width: 100vw;
-		padding: 0 50px 20px;
-		height: calc(var(--vh, 1vh)* 100);
-		z-index: 210;
-		overflow-y: scroll;
-		pointer-events: none;
-		overflow-x: hidden;
-		background-color: black;
-		transform-origin: 100% 0;
-		transition: transform 300ms cubic-bezier(0.19, 1, 0.22, 1) 150ms;
-		transform: scaleY(0);
-		font-family: $monospace;
-		font-size: 1.2rem;
+		/********* FULLSCREEN TOC *********/
 
-		&-head {
-			position: sticky;
-			z-index: 2;
-			top: -1px;
-			height: 60px;
+		&--fullscreen {
+			position: fixed;
+			top: 0;
+			right: 0;
+			width: 100vw;
+			padding: 0 50px 20px;
+			height: calc(var(--vh, 1vh)* 100);
+			z-index: 210;
+			overflow-y: scroll;
+			pointer-events: none;
+			overflow-x: hidden;
+			background-color: black;
+			transform-origin: 100% 0;
+			transition: transform 300ms cubic-bezier(0.19, 1, 0.22, 1) 150ms;
+			transform: scaleY(0);
 			font-family: $monospace;
 			font-size: 1.2rem;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			background-color: black;
-			border-bottom: 1px solid white;
-			margin-left: -30px;
-			margin-top: -20px;
-			width: calc(100vw - 40px);
 
-			img {
-				width: 100px;
-			}
-		}
-
-		.rabbits {
-			position: sticky;
-			display: flex;
-			width: 100vw;
-			margin-left: -70px;
-			justify-content: end;
-			bottom: 25px;
-			margin-top: -90px;
-
-			img {
-				width: 65px;
-
-				&.right {
-					right: 10px;
-					-webkit-transform: scaleX(-1);
-					transform: scaleX(-1);
-				}
-
-				&.left {
-					display: none;
-				}
-			}
-		}
-
-		.closeBtn {
-			position: sticky;
-			top: 20px;
-			height: 20px;
-			z-index: 3;
-			display: flex;
-			width: 100vw;
-			margin-left: -70px;
-			justify-content: flex-end;
-
-			svg {
-				fill: white;
-				stroke: white;
-				width: 20px;
-				height: 20px;
-			}
-		}
-
-		.toTop {
-			margin-top: 50px;
-			margin-bottom: 35px;
-			text-align: center;
-			cursor: pointer;
-			z-index: 1;
-			position: relative;
-
-			svg {
-				stroke: white;
-				transform: rotate(180deg) scaleX(.8);
-				stroke-width: 3px;
-				width: 16px;
-				height: 14px;
-				margin-left: 10px;
-				padding-bottom: 5px;
-			}
-		}
-
-		.section {
-			.article {
-				&:hover {
-					color: #457F9D;
-
-					&:after {
-						border-bottom: dashed 1px #457F9D;
-					}
-				}
-			}
-
-			&.current {
-				display: block;
-			}
-		}
-
-		@media (min-width: $desktop) {
-			.rabbits {
-				bottom: 85px;
-				justify-content: space-between;
-        max-width: 1000px;
-				width: 100%;
-        margin: 0 auto;
+			.table-of-contents__head {
+				position: sticky;
+				z-index: 2;
+				top: -1px;
+				height: 60px;
+				font-family: $monospace;
+				font-size: 1.2rem;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				background-color: black;
+				border-bottom: 1px solid white;
+				margin-left: -30px;
+				margin-top: -20px;
+				width: calc(100vw - 40px);
 
 				img {
-					width: 95px;
-					bottom: 0;
+					width: 100px;
+				}
+			}
+
+			.rabbits {
+				position: sticky;
+				display: flex;
+				width: 100vw;
+				margin-left: -70px;
+				justify-content: end;
+				bottom: 25px;
+				margin-top: -90px;
+
+				img {
+					width: 65px;
 
 					&.right {
-						right: calc(((100vw - 600px)/2) - 150px);
+						right: 10px;
+						-webkit-transform: scaleX(-1);
+						transform: scaleX(-1);
 					}
 
 					&.left {
-						display: block;
-						left: calc(((100vw - 600px)/2) - 150px);
+						display: none;
 					}
+				}
+			}
+
+			.closeBtn {
+				position: sticky;
+				top: 20px;
+				height: 20px;
+				z-index: 3;
+				display: flex;
+				width: 100vw;
+				margin-left: -70px;
+				justify-content: flex-end;
+
+				svg {
+					fill: white;
+					stroke: white;
+					width: 20px;
+					height: 20px;
+				}
+			}
+
+			.toTop {
+				margin-top: 50px;
+				margin-bottom: 35px;
+				text-align: center;
+				cursor: pointer;
+				z-index: 1;
+				position: relative;
+
+				svg {
+					stroke: white;
+					transform: rotate(180deg) scaleX(.8);
+					stroke-width: 3px;
+					width: 16px;
+					height: 14px;
+					margin-left: 10px;
+					padding-bottom: 5px;
+				}
+			}
+
+			.section {
+				.article {
+					&:hover {
+						color: #457F9D;
+
+						&:after {
+							border-bottom: dashed 1px #457F9D;
+						}
+					}
+				}
+
+				&.current {
+					display: block;
+				}
+			}
+
+			@media (min-width: $desktop) {
+				.rabbits {
+					bottom: 85px;
+					justify-content: space-between;
+					max-width: 1000px;
+					width: 100%;
+					margin: 0 auto;
+
+					img {
+						width: 95px;
+						bottom: 0;
+
+						&.right {
+							right: calc(((100vw - 600px)/2) - 150px);
+						}
+
+						&.left {
+							display: block;
+							left: calc(((100vw - 600px)/2) - 150px);
+						}
+					}
+				}
+			}
+
+			@media (min-width: 1580px) {
+				.table-of-contents__head {
+					max-width: 1540px;
+					margin-left: auto;
+					margin-right: auto;
+				}
+
+				.closeBtn {
+					max-width: 1540px;
+					margin: auto;
+					padding-right: 30px;
 				}
 			}
 		}
 
-		@media (min-width: 1580px) {
-			&-head {
-				max-width: 1540px;
-				margin-left: auto;
-				margin-right: auto;
-			}
+		/********* FOOTER TOC *********/
 
-			.closeBtn {
-				max-width: 1540px;
-				margin: auto;
-				padding-right: 30px;
-			}
+		&--footer {
+			z-index: 15;
 		}
-	}
-
-	&-recirc {
-		z-index: 15;
 	}
 
 	&.table-of-contents-open {
@@ -1162,9 +1176,9 @@ body {
 		}
 	}
 
-	/*****************************
-	*	POST CONTRIBUTORS FOOTER   *
-	******************************/
+	/***************************
+	*	POST CONTRIBUTORS FOOTER *
+	****************************/
 
 	.post-contributors {
 		max-width: 600px;
@@ -1188,6 +1202,10 @@ body {
 		}
 	}
 
+	/*****************
+	*	ARTICLE FOOTER *
+	******************/
+
 	.footer-recirc {
 		background-color: black;
 		border-top: 3px solid white;
@@ -1210,33 +1228,38 @@ body {
 		}
 
 		.recirc-story {
-			&:hover {
-				.recirc-story__rubric a,
-				.recirc-story__author a,
-				.recirc-story__headline,
-				.recirc-story__author {
-					color: var(--bookmark-blue);
+			&__rubric a,
+			&__author a,
+			&__headline,
+			&__dek {
+				color: white;
+			}
 
+			&__rubric a,
+			&__author a {
+				&:hover {
+					border-bottom: 1px solid var(--bookmark-blue);
 				}
 			}
-		}
 
-		.recirc-story__rubric a,
-		.recirc-story__author a,
-		.recirc-story__headline {
-			color: white;
-		}
-
-		.recirc-story__rubric a,
-		.recirc-story__author a {
 			&:hover {
-				border-bottom: 1px solid var(--bookmark-blue);
+				.recirc-story__rubric,
+				.recirc-story__author,
+				.recirc-story__author,
+				.recirc-story__headline,
+				.recirc-story__dek {
+					&,
+					a {
+						color: var(--bookmark-blue);
+					}
+				}
 			}
 		}
 
 		@media (min-width: $tablet) {
 			.rabbits {
 				margin-top: -205px;
+
 				img {
 					height: 154px;
 				}
@@ -1244,10 +1267,16 @@ body {
 		}
 	}
 
+	/**************
+	*	PAGE FOOTER *
+	***************/
+
 	.footer {
 		background-color: $bright-70;
+
 		.footer-menu .menu__item a {
 			border-bottom: 1px solid $bright-70;
+
 			&:hover {
 				border-bottom: 1px solid white;
 			}

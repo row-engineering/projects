@@ -13,7 +13,7 @@ import ajax from '../../../shared/utils/ajax'
 		chapterBtns: document.getElementsByClassName('religion-atf__nav-chapter__btn'),
 		main: document.querySelector('main'),
 		religionLeaves: document.getElementsByClassName('religion-leaf'),
-		endOfPage: document.getElementsByClassName('religion-recirc'),
+		endOfPage: document.getElementsByClassName('table-of-contents--footer'),
 		globalFooter: document.querySelector('#global-footer'),
 
 		fetchFeed() {
@@ -81,14 +81,14 @@ import ajax from '../../../shared/utils/ajax'
 			this.siteBase = _row && _row.cdn ? _row.cdn : ''
 			this.projectBase = 'wp-content/projects/2024/rest-of-religion'
 
-			this.atfNavigation()
+			this.chapterNav()
 			this.setATFNavHeight()
 			this.bookHead()
 			this.storyMarkup(true)
 			this.pageLeaves()
 			this.seriesRecirc()
-			this.fullScreenTableOfContents()
-			this.addContributorBylines()
+			this.tableOfContents()
+			this.contributorBylines()
 			this.moveFooterRecirc()
 
 			this.bookList = document.querySelector('.religion-atf__nav')
@@ -97,7 +97,7 @@ import ajax from '../../../shared/utils/ajax'
 			this.headText = document.querySelector('.religion-head__text')
 		},
 
-		atfNavigation() {
+		chapterNav() {
 			const booksHTML = this.bookListHTML()
 			const currentBookHTML = this.currentBookHTML()
 
@@ -185,14 +185,13 @@ import ajax from '../../../shared/utils/ajax'
 					<button class="religion-head__bookmark meta" aria-label="Copy link">
 						<img src="${this.siteBase}/${this.projectBase}/assets/bookmark.png">
 					</button>
-					<span class="religion-head__text meta">${this.getStoryHead()}</span>
-					<div class="religion-head__toc">
-						<button class="toc-icon">
-							<svg id="open-book" width="25" height="20" viewBox="0 0 25 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.5683 2.5138C14.3443 -1.17472 20.3552 0.0547876 23.4973 0.87446C23.7705 1.42091 24.5902 2.78703 25 3.74331V19.0439C19.1257 17.2679 16.1202 17.8144 12.5683 19.4537C8.87978 17.8144 5.87432 17.2679 0 19.0439C0 13.9892 0 8.79796 0 3.74331C0.409836 2.78703 1.22951 1.42091 1.50273 0.87446C4.64481 0.0547876 10.7923 -1.17472 12.5683 2.5138ZM2.3224 16.0384C5.32787 15.3553 9.56284 15.0821 12.1585 17.2679C12.1585 13.0329 12.1585 8.79796 12.1585 4.56298C12.1585 -0.628272 5.60109 0.601236 2.3224 1.42091C2.3224 6.33894 2.3224 11.257 2.3224 16.0384ZM22.6776 1.42091C19.3989 0.601236 12.8415 -0.628272 12.8415 4.56298C12.8415 8.79796 12.8415 13.0329 12.8415 17.2679C15.4372 15.0821 19.6721 15.3553 22.6776 16.0384C22.6776 11.257 22.6776 6.33894 22.6776 1.42091Z" fill="black"/></svg>
-						</button>
-					</div>
-				</div>
-			`
+					<span class="religion-head__text meta">
+						${this.getStoryHead()}
+					</span>
+					<button class="religion-head__toc" aria-label="Open Table of Contents">
+						<svg id="open-book" width="25" height="20" viewBox="0 0 25 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.5683 2.5138C14.3443 -1.17472 20.3552 0.0547876 23.4973 0.87446C23.7705 1.42091 24.5902 2.78703 25 3.74331V19.0439C19.1257 17.2679 16.1202 17.8144 12.5683 19.4537C8.87978 17.8144 5.87432 17.2679 0 19.0439C0 13.9892 0 8.79796 0 3.74331C0.409836 2.78703 1.22951 1.42091 1.50273 0.87446C4.64481 0.0547876 10.7923 -1.17472 12.5683 2.5138ZM2.3224 16.0384C5.32787 15.3553 9.56284 15.0821 12.1585 17.2679C12.1585 13.0329 12.1585 8.79796 12.1585 4.56298C12.1585 -0.628272 5.60109 0.601236 2.3224 1.42091C2.3224 6.33894 2.3224 11.257 2.3224 16.0384ZM22.6776 1.42091C19.3989 0.601236 12.8415 -0.628272 12.8415 4.56298C12.8415 8.79796 12.8415 13.0329 12.8415 17.2679C15.4372 15.0821 19.6721 15.3553 22.6776 16.0384C22.6776 11.257 22.6776 6.33894 22.6776 1.42091Z" fill="black"/></svg>
+					</button>
+				</div>`
 
 			this.main.insertAdjacentHTML('afterbegin', headHTML)
 		},
@@ -277,46 +276,76 @@ import ajax from '../../../shared/utils/ajax'
 		},
 
 		seriesRecirc() {
-			const recircHTML = '<div class="religion-recirc"><div class="religion-recirc__content"><h6>EXPLORE OTHER CHAPTERS</h6>' + this.tableOfContentsArticles() + '</div></div>'
+			const recircHTML = `
+				<div class="table-of-contents table-of-contents--footer">
+					<div class="table-of-contents__content">
+						<h6 class="meta">Explore other chapters</h6>
+						${this.tableOfContentsArticles()}
+					</div>
+				</div>`
+
 			this.globalFooter.insertAdjacentHTML('beforebegin', recircHTML)
 		},
 
-		fullScreenTableOfContents() {
-			let tableOfContents = `<div class="table-of-contents"><button class="closeBtn" aria-label="close table of contents"><svg><use xlink:href="#X"></use></svg></button><div class="table-of-contents-head"><img src="${this.siteBase}/${this.projectBase}/assets/floral-divider.svg" class="text-accent">TABLE OF CONTENTS<img src="${this.siteBase}/${this.projectBase}/assets/floral-divider.svg" class="text-accent"></div><div class="table-of-contents__content">${this.tableOfContentsArticles()}</div><div class="toTop">BACK TO TOP<svg><use xlink:href="#chevron"></use></svg></div><div class="rabbits"><img src="${this.siteBase}/${this.projectBase}/assets/rabbit.webp" class="left" alt="Illustration of rabbit facing table of contents"><img src="${this.siteBase}/${this.projectBase}/assets/rabbit.webp" class="right" alt="Illustration of rabbit facing table of contents"></div></div>`
+		tableOfContents() {
+			const tableOfContents = `
+				<div class="table-of-contents table-of-contents--fullscreen">
+					<button class="closeBtn" aria-label="Close Table of Contents">
+						<svg><use xlink:href="#X"></use></svg>
+					</button>
+					<div class="table-of-contents__head">
+						<img src="${this.siteBase}/${this.projectBase}/assets/floral-divider.png">
+						TABLE OF CONTENTS
+						<img src="${this.siteBase}/${this.projectBase}/assets/floral-divider.png">
+					</div>
+					<div class="table-of-contents__content">
+						${this.tableOfContentsArticles()}
+					</div>
+					<div class="toTop">
+						BACK TO TOP
+						<svg><use xlink:href="#chevron"></use></svg>
+					</div>
+					<div class="rabbits">
+						<img src="${this.siteBase}/${this.projectBase}/assets/rabbit.webp" class="left" alt="Illustration of rabbit facing table of contents">
+						<img src="${this.siteBase}/${this.projectBase}/assets/rabbit.webp" class="right" alt="Illustration of rabbit facing table of contents">
+					</div>
+				</div>`
+
 			this.globalFooter.insertAdjacentHTML('beforebegin', tableOfContents)
-
-			let toTop = document.querySelector('.toTop')
-			let tableOfContentsContainer = document.querySelector('.table-of-contents')
-			if (toTop && tableOfContentsContainer) {
-				toTop.addEventListener('click', (e) => {
-					tableOfContentsContainer.scrollTo(0, 0);
-				})
-			}
-
-			let closeBtn = document.querySelector('.closeBtn')
-			if (closeBtn) {
-				closeBtn.addEventListener('click', (e) => {
-					document.body.classList.remove('table-of-contents-open')
-				})
-			}
 		},
 
 		tableOfContentsArticles() {
-			let tableOfContentsHTML = '';
+			let tableOfContentsHTML = ''
+
 			this.series.chapters.forEach((chapter, chapterIdx) => {
-				const currentSeriesClass = this.chapterIdx === chapterIdx ? 'current' : ''
-				tableOfContentsHTML += `<div class="section ${currentSeriesClass}"><h5>${chapter.name}</h5><div class="articles">`
+				let articlesHTML = ''
 				chapter.items.forEach((item, itemIdx) => {
 					const isCurrentArticleClass = (this.articleIdx === itemIdx && this.chapterIdx === chapterIdx) ? 'current' : ''
-					tableOfContentsHTML += `<a href="/2024/${item.slug}" class="article ${isCurrentArticleClass}"><div class="title"><p>${chapterIdx + 1}:${itemIdx + 1}</p><p><span>${item.title}</span></p></div><div class="religion">${item.religion}</div></a>`
+					articlesHTML += `
+						<a href="/2024/${item.slug}" class="article ${isCurrentArticleClass}">
+							<div class="title">
+								<p>${chapterIdx + 1}:${itemIdx + 1}</p>
+								<p><span>${item.title}</span></p>
+							</div>
+							<div class="religion">${item.religion}</div>
+						</a>`
 				})
-				tableOfContentsHTML += '</div></div>'
+
+				const currentSeriesClass = this.chapterIdx === chapterIdx ? 'current' : ''
+				tableOfContentsHTML += `
+					<div class="section ${currentSeriesClass}">
+						<h5>${chapter.name}</h5>
+						<div class="articles">
+							${articlesHTML}
+						</div>
+					</div>`
 			})
 			return tableOfContentsHTML
 		},
 
-		addContributorBylines() {
-			this.globalFooter.insertAdjacentHTML('beforebegin', `<footer class="post-contributors__container">
+		contributorBylines() {
+			const contribHTML = `
+				<footer class="post-contributors__container">
 					<div class="post-contributors"><p><strong>Director/Producers:</strong> Duy Linh Tu, Sebastian Tuinder</p>
 						<p><strong>Executive Producers:</strong> Jacob Templin, Cengiz Yar, Anup Kaphle</p>
 						<p><strong>Reporters:</strong> Annie Banerji, Almaas Masood</p>
@@ -329,16 +358,60 @@ import ajax from '../../../shared/utils/ajax'
 						<p><strong>Design:</strong> Joanne Lee</p>
 						<p><strong>Motion Graphics:</strong> Karif Wat</p>
 						<p><strong>Data Journalist:</strong> Diana Baptista</p>
-					</div></footer>`)
+					</div>
+				</footer>`
 
+				this.globalFooter.insertAdjacentHTML('beforebegin', contribHTML)
 		},
 
 		moveFooterRecirc() {
 			const footerRecirc = document.querySelector('.footer-recirc')
 			if (footerRecirc) {
-				footerRecirc.insertAdjacentHTML('afterbegin', `<div class="rabbits"><img src="${this.siteBase}/${this.projectBase}/assets/rabbit.webp" class="right" alt="Illustration of rabbit facing table of contents"></div>`)
+				const rabbitHTML = `<div class="rabbits"><img src="${this.siteBase}/${this.projectBase}/assets/rabbit.webp" class="right" alt="Illustration of rabbit facing table of contents"></div>`
+				footerRecirc.insertAdjacentHTML('afterbegin', rabbitHTML)
 				this.globalFooter.insertAdjacentElement('beforebegin', footerRecirc)
 			}
+		},
+
+		/**********************
+		 * CHAPTER NAVIGATION *
+		 **********************/
+
+		selectChapter(btn) {
+			const chapterIdx = this.series.chapters.findIndex(c => c.slug === btn.dataset.chapter)
+			if (chapterIdx > -1) {
+				this.loading = true
+
+				const firstArticle = this.series.chapters[chapterIdx].items[0]
+				const articlePath = `/2024/${firstArticle.slug}/`
+
+				ajax(articlePath, (response) => {
+					this.resetNewChapter(chapterIdx)
+					this.updateATFNav()
+					this.chapterNavListeners()
+					this.removeCurrentArticles()
+					this.saveArticlesData()
+					this.insertContent(response, true)
+					this.updateCurrentArticle(this.articles[0])
+				})
+			}
+		},
+
+		updateATFNav() {
+			this.bookList.innerHTML = this.bookListHTML()
+			this.currentBook.innerHTML = this.currentBookHTML()
+		},
+
+		removeCurrentArticles() {
+			const articles = this.main.querySelectorAll('article.post')
+			articles.forEach(a => a.parentElement.removeChild(a))
+		},
+
+		resetNewChapter(chapterIdx) {
+			this.chapterIdx = chapterIdx
+			this.articleIdx = 0
+			this.loadedIdx = 0
+			this.allLoaded = false
 		},
 
 		/**********
@@ -528,47 +601,6 @@ import ajax from '../../../shared/utils/ajax'
 			article.el.classList.add('post--active')
 		},
 
-		/**************
-		 * NAVIGATION *
-		 **************/
-
-		selectChapter(btn) {
-			const chapterIdx = this.series.chapters.findIndex(c => c.slug === btn.dataset.chapter)
-			if (chapterIdx > -1) {
-				this.loading = true
-
-				const firstArticle = this.series.chapters[chapterIdx].items[0]
-				const articlePath = `/2024/${firstArticle.slug}/`
-
-				ajax(articlePath, (response) => {
-					this.resetNewChapter(chapterIdx)
-					this.updateATFNav()
-					this.chapterNavListeners()
-					this.removeCurrentArticles()
-					this.saveArticlesData()
-					this.insertContent(response, true)
-					this.updateCurrentArticle(this.articles[0])
-				})
-			}
-		},
-
-		updateATFNav() {
-			this.bookList.innerHTML = this.bookListHTML()
-			this.currentBook.innerHTML = this.currentBookHTML()
-		},
-
-		removeCurrentArticles() {
-			const articles = this.main.querySelectorAll('article.post')
-			articles.forEach(a => a.parentElement.removeChild(a))
-		},
-
-		resetNewChapter(chapterIdx) {
-			this.chapterIdx = chapterIdx
-			this.articleIdx = 0
-			this.loadedIdx = 0
-			this.allLoaded = false
-		},
-
 		/*******************
 		 * EVENT LISTENERS *
 		 *******************/
@@ -578,9 +610,20 @@ import ajax from '../../../shared/utils/ajax'
 			window.addEventListener('popstate', (e) => this.manageHistory(e))
 			window.addEventListener('debouncedresize', () => this.setATFNavHeight())
 
-			let tableOfContentsBtn = document.querySelector('.religion-head__toc svg')
+			const tableOfContentsBtn = document.querySelector('.religion-head__toc')
 			if (tableOfContentsBtn) {
-				tableOfContentsBtn.addEventListener('click', (e) => document.body.classList.add('table-of-contents-open'))
+				tableOfContentsBtn.addEventListener('click', () => document.body.classList.add('table-of-contents-open'))
+			}
+
+			const closeBtn = document.querySelector('.closeBtn')
+			if (closeBtn) {
+				closeBtn.addEventListener('click', () => document.body.classList.remove('table-of-contents-open'))
+			}
+
+			const toTop = document.querySelector('.toTop')
+			const tableOfContentsContainer = document.querySelector('.table-of-contents')
+			if (toTop && tableOfContentsContainer) {
+				toTop.addEventListener('click', () => tableOfContentsContainer.scrollTo(0, 0))
 			}
 
 			this.chapterNavListeners()
