@@ -12,7 +12,7 @@ import ajax from '../../../shared/utils/ajax'
 		allLoaded: false,
 		chapterBtns: document.getElementsByClassName('religion-atf__nav-chapter__btn'),
 		main: document.querySelector('main'),
-		activePost: document.getElementsByClassName('post--active'),
+		religionLeaves: document.getElementsByClassName('religion-leaf'),
 		endOfPage: document.getElementsByClassName('religion-recirc'),
 		globalFooter: document.querySelector('#global-footer'),
 
@@ -455,7 +455,7 @@ import ajax from '../../../shared/utils/ajax'
 				const prevIdx = this.loadedIdx > 0 ? this.loadedIdx - 1 : this.articles.length - 1
 				this.articles[prevIdx].el.classList.remove('loading-next')
 			}
-			this.activePost[0].insertAdjacentElement('afterend', content)
+			this.religionLeaves[0].insertAdjacentElement('beforebegin', content)
 
 			new Article(content, rowObj)
 
