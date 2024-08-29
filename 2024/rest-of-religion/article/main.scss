@@ -910,6 +910,7 @@ body {
 
 						&:visited {
 							color: #888888;
+
 							&:after {
 								border-bottom: dashed 1px #888888;
 							}
@@ -1155,11 +1156,10 @@ body {
 
 			// BACK TO TOP BTN
 			.to-top-btn {
-				margin-top: 50px;
-				margin-bottom: 35px;
-				text-align: center;
-				z-index: 1;
-				position: relative;
+				color: white;
+				font-size: 1.2rem;
+				display: block;
+				margin: 50px auto 35px;
 
 				svg {
 					stroke: white;
