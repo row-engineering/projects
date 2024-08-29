@@ -74,8 +74,8 @@ $config = array(
 	Map the Slug of the Post to the Filename of custom image.
 	Example:
 	'image-name-1' results in relative path to large and small images
-		"large": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/image-name-1.webp",
-		"small": "\/wp-content\/projects\/2024\/rest-of-religion\/illustrations\/image-name-1-480.webp"
+		"large": "\/wp-content\/projects\/2024\/rest-of-religion\/assets\/illustrations\/image-name-1.webp",
+		"small": "\/wp-content\/projects\/2024\/rest-of-religion\/assets\/illustrations\/image-name-1-480.webp"
 		(where "480" should reflect the width of the image - once decided upon)
 	*/
 	'story-images' => array(
@@ -123,7 +123,7 @@ require $base_dir . '/wp-load.php';
 function get_custom_image($slug) {
 	global $config;
 	if (isset($config['story-images'][$slug])) {
-		$path = "{$dir}/wp-content/projects{$config['destination_dir']}illustrations/{$config['story-images'][$slug]}";
+		$path = "{$dir}/wp-content/projects{$config['destination_dir']}assets/illustrations/{$config['story-images'][$slug]}";
 		return array(
 			'large' => $path . '.webp',
 			'small' => $path . '-480.webp',

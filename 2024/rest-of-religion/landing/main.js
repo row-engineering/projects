@@ -24,8 +24,7 @@ import ajax from '../../../shared/utils/ajax'
 			const header = document.querySelector('.archive-header')
 			if (header) {
 				const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : _row.cdn + '/'
-				header.innerHTML = `<img src="${base}wp-content/projects/2024/rest-of-religion/landing/assets/header.svg"><div class="dek"><img src="${base}wp-content/projects/2024/rest-of-religion/illustrations/rabbit.webp" class="left" alt="Illustration of rabbit facing text">Short deck goes across here 
-about religions around the world<img class="right" src="${base}wp-content/projects/2024/rest-of-religion/illustrations/rabbit.webp" alt="Illustration of rabbit facing text"></div>`
+				header.innerHTML = `<img src="${base}wp-content/projects/2024/rest-of-religion/landing/assets/header.svg"><div class="dek"><img src="${base}wp-content/projects/2024/rest-of-religion/assets/rabbit.webp" class="left" alt="Illustration of rabbit facing text">Short deck goes across here about religions around the world<img class="right" src="${base}wp-content/projects/2024/rest-of-religion/assets/rabbit.webp" alt="Illustration of rabbit facing text"></div>`
 			}
 			this.collapseDescription()
 		},
@@ -70,8 +69,8 @@ about religions around the world<img class="right" src="${base}wp-content/projec
 			}
 
 			if (response && response.chapters) {
-				let markup = `<div class="sponsor">
-						<a href="https://www.hluce.org/" aria-label="read more about the Henry Luce Foundation">Supported by<div class="unloaded"><img data-src="/wp-content/projects/2024/rest-of-religion/assets/luce-logo.png" alt="Henry Luce Foundation logo"></div></a>
+				let markup = `<div class="sponsor unloaded">
+						<a href="https://www.hluce.org/" aria-label="read more about the Henry Luce Foundation">Supported by <img data-src="/wp-content/projects/2024/rest-of-religion/assets/luce-logo.svg" alt="Henry Luce Foundation logo"></a>
 					</div><div class="chapters">`;
 				response.chapters.forEach((chapter, chapterIdx) => {
 					const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : _row.cdn
