@@ -13,7 +13,7 @@ import ajax from '../../../shared/utils/ajax'
 		chapterBtns: document.getElementsByClassName('religion-atf__nav-chapter__btn'),
 		main: document.querySelector('main'),
 		religionLeaves: document.getElementsByClassName('religion-leaf'),
-		endOfPage: document.getElementsByClassName('table-of-contents--footer'),
+		endOfPage: document.getElementsByClassName('religion-toc--footer'),
 		globalFooter: document.querySelector('#global-footer'),
 
 		fetchFeed() {
@@ -277,8 +277,8 @@ import ajax from '../../../shared/utils/ajax'
 
 		seriesRecirc() {
 			const recircHTML = `
-				<div class="table-of-contents table-of-contents--footer">
-					<div class="table-of-contents__content">
+				<div class="religion-toc religion-toc--footer">
+					<div class="religion-toc__content">
 						<h6 class="meta">Explore other chapters</h6>
 						${this.tableOfContentsArticles()}
 					</div>
@@ -289,16 +289,16 @@ import ajax from '../../../shared/utils/ajax'
 
 		tableOfContents() {
 			const tableOfContents = `
-				<div class="table-of-contents table-of-contents--fullscreen">
+				<div class="religion-toc religion-toc--fullscreen">
 					<button class="closeBtn" aria-label="Close Table of Contents">
 						<svg><use xlink:href="#X"></use></svg>
 					</button>
-					<div class="table-of-contents__head">
-						<img src="${this.siteBase}/${this.projectBase}/assets/floral-divider.png">
+					<div class="religion-toc__head">
+						<img class="floral-accent" src="${this.siteBase}/${this.projectBase}/assets/floral-accent-white.png">
 						TABLE OF CONTENTS
-						<img src="${this.siteBase}/${this.projectBase}/assets/floral-divider.png">
+						<img class="floral-accent" src="${this.siteBase}/${this.projectBase}/assets/floral-accent-white.png">
 					</div>
-					<div class="table-of-contents__content">
+					<div class="religion-toc__content">
 						${this.tableOfContentsArticles()}
 					</div>
 					<div class="toTop">
@@ -612,16 +612,16 @@ import ajax from '../../../shared/utils/ajax'
 
 			const tableOfContentsBtn = document.querySelector('.religion-head__toc')
 			if (tableOfContentsBtn) {
-				tableOfContentsBtn.addEventListener('click', () => document.body.classList.add('table-of-contents-open'))
+				tableOfContentsBtn.addEventListener('click', () => document.body.classList.add('religion-toc-open'))
 			}
 
 			const closeBtn = document.querySelector('.closeBtn')
 			if (closeBtn) {
-				closeBtn.addEventListener('click', () => document.body.classList.remove('table-of-contents-open'))
+				closeBtn.addEventListener('click', () => document.body.classList.remove('religion-toc-open'))
 			}
 
 			const toTop = document.querySelector('.toTop')
-			const tableOfContentsContainer = document.querySelector('.table-of-contents')
+			const tableOfContentsContainer = document.querySelector('.religion-toc')
 			if (toTop && tableOfContentsContainer) {
 				toTop.addEventListener('click', () => tableOfContentsContainer.scrollTo(0, 0))
 			}
