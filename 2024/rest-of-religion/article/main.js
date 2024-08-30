@@ -203,6 +203,10 @@ import ajax from '../../../shared/utils/ajax'
 			this.storyImage()
 			this.storyContent()
 
+			if (window.textBalancer) {
+				TextBalancer.balanceText()
+			}
+
 			if (firstStory) {
 				this.storyFooter()
 			}

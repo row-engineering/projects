@@ -1064,6 +1064,8 @@ body {
 				z-index: 2;
 				top: -1px;
 				height: 60px;
+				width: calc(100% - 10px);
+				margin: 0 auto;
 				font-family: $monospace;
 				font-size: 1.2rem;
 				display: flex;
@@ -1095,7 +1097,7 @@ body {
 				}
 
 				.landing-page-link {
-					left: 5px;
+					left: 0;
 					border-bottom: none;
 
 					svg {
@@ -1105,7 +1107,7 @@ body {
 				}
 
 				.close-btn {
-					right: 5px;
+					right: 0;
 					opacity: 1;
 					transition: opacity 150ms ease-in;
 
@@ -1121,20 +1123,11 @@ body {
 						width: 100px;
 						margin: 0 20px;
 					}
-
-					.landing-page-link {
-						left: 30px;
-					}
-
-					.close-btn {
-						right: 30px;
-					}
 				}
 
-				@media (min-width: 1580px) {
+				@media (min-width: $desktop) {
+					width: calc(100% - 60px);
 					max-width: 1540px;
-					margin-left: auto;
-					margin-right: auto;
 				}
 			}
 
