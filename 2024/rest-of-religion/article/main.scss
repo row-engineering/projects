@@ -570,6 +570,12 @@ body {
 			position: absolute;
 			right: 20px;
 			top: 20px;
+			opacity: 1;
+			transition: opacity 150ms ease-in;
+
+			&:hover {
+				opacity: .7;
+			}
 
 			svg {
 				width: 25px;
@@ -879,15 +885,15 @@ body {
 						}
 
 						&.current {
-							color: var(--divine-blue);
+							color: $bright-70;
 							pointer-events: none;
 
 							&:after {
-								border-bottom: dashed 1px var(--divine-blue);
+								border-bottom: dashed 1px $bright-70;
 							}
 
 							&:before {
-								content: url("data:image/svg+xml, %3Csvg width='19' height='12' viewBox='0 0 19 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0.402813 11.96L5.96281 6L0.402813 0.039999L18.6028 6L0.402813 11.96ZM2.48281 10.68L16.8028 6H6.88281L2.48281 10.68Z' fill='%236EB5DA'/%3E%3C/svg%3E");
+								content: url("data:image/svg+xml,%3Csvg width='19' height='12' viewBox='0 0 19 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0.402813 11.96L5.96281 6L0.402813 0.039999L18.6028 6L0.402813 11.96ZM2.48281 10.68L16.8028 6H6.88281L2.48281 10.68Z' fill='%23D74E45'/%3E%3C/svg%3E%0A");
 								position: absolute;
 								width: 20px;
 								height: 20px;
@@ -897,14 +903,14 @@ body {
 						}
 
 						&:hover {
-							color: var(--divine-blue);
+							color: $bright-70;
 
 							.title p:nth-child(2) {
 								text-decoration: underline;
 							}
 
 							&:after {
-								border-bottom: dashed 1px var(--divine-blue);
+								border-bottom: dashed 1px $bright-70;
 							}
 						}
 
@@ -1036,9 +1042,9 @@ body {
 				justify-content: center;
 				background-color: black;
 				border-bottom: 1px solid white;
-				margin-left: -30px;
+				margin-left: -35px;
 				margin-top: -20px;
-				width: calc(100vw - 40px);
+				width: calc(100vw - 30px);
 
 				.floral-accent {
 					display: none;
@@ -1058,8 +1064,7 @@ body {
 					}
 
 					&:hover svg {
-						fill: var(--divine-blue);
-						stroke: var(--divine-blue);
+						opacity: .7;
 					}
 				}
 
@@ -1071,15 +1076,25 @@ body {
 				}
 
 				.close-btn {
-					right: 0;
+					right: 25px;
 					width: 20px;
 					height: 20px;
+					opacity: 1;
+					transition: opacity 150ms ease-in;
+
+					&:hover {
+						opacity: .7;
+					}
 				}
 
 				@media (min-width: $fullwell) {
 					.floral-accent {
 						width: 100px;
 						margin: 0 20px;
+					}
+
+					.close-btn {
+						right: 30px;
 					}
 				}
 
@@ -1099,6 +1114,7 @@ body {
 				justify-content: end;
 				bottom: 25px;
 				margin-top: -90px;
+				z-index: -1;
 
 				img {
 					width: 65px;
@@ -1119,7 +1135,7 @@ body {
 					justify-content: space-between;
 					max-width: 1000px;
 					width: 100%;
-					margin: 0 auto;
+					margin: -85px auto;	
 
 					img {
 						width: 95px;
@@ -1257,7 +1273,7 @@ body {
 			&__rubric a,
 			&__author a {
 				&:hover {
-					border-bottom: 1px solid var(--divine-blue);
+					border-bottom: 1px solid $bright-70;
 				}
 			}
 
@@ -1269,7 +1285,7 @@ body {
 				.recirc-story__dek {
 					&,
 					a {
-						color: var(--divine-blue);
+						color: $bright-70;
 					}
 				}
 			}

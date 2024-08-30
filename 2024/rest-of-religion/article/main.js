@@ -370,7 +370,7 @@ import ajax from '../../../shared/utils/ajax'
 		moveFooterRecirc() {
 			const footerRecirc = document.querySelector('.footer-recirc')
 			if (footerRecirc) {
-				const rabbitHTML = `<div class="rabbits"><img src="${this.siteBase}/${this.projectBase}/assets/rabbit.webp" class="right" alt="Illustration of rabbit facing table of contents"></div>`
+				const rabbitHTML = `<div class="rabbits"><img src="${this.siteBase}/${this.projectBase}/assets/rabbit.webp" class="right" alt="Illustration of rabbit facing article contributors"></div>`
 				footerRecirc.insertAdjacentHTML('afterbegin', rabbitHTML)
 				this.globalFooter.insertAdjacentElement('beforebegin', footerRecirc)
 			}
@@ -624,7 +624,7 @@ import ajax from '../../../shared/utils/ajax'
 			}
 
 			const toTopTOCBtn = document.querySelector('.to-top-btn')
-			const tableOfContentsContainer = document.querySelector('.religion-toc')
+			const tableOfContentsContainer = document.querySelector('.religion-toc--fullscreen')
 			if (toTopTOCBtn && tableOfContentsContainer) {
 				toTopTOCBtn.addEventListener('click', () => tableOfContentsContainer.scrollTo(0, 0))
 			}
