@@ -53,7 +53,8 @@ body {
 	.post-subheader,
 	.post-footer,
 	.placement,
-	.endmark__background {
+	.endmark__background,
+	.footer-recirc {
 		/* stylelint-disable-next-line declaration-no-important */
 		display: none !important;
 	}
@@ -544,6 +545,7 @@ body {
 		@media (min-width: $fullwell) {
 			&__text {
 				position: relative;
+				transform: translateY(2px); // vertical centering
 
 				&::before,
 				&::after {
@@ -572,11 +574,12 @@ body {
 		}
 
 		/********* TABLE OF CONTENTS *********/
-		// remove and replace with updated table of contents icon / styling. this just exists to toggle the TOC
 		&__toc {
 			position: absolute;
-			right: 20px;
-			top: 20px;
+			top: 10px;
+			right: 5px;
+			padding: 10px;
+			display: flex;
 			opacity: 1;
 			transition: opacity 150ms ease-in;
 
@@ -969,7 +972,7 @@ body {
 							font-size: 2rem;
 						}
 
-						div:first-child {							
+						div:first-child {
 							p:first-child {
 								padding-right: 10px;
 								background: black;
@@ -1037,8 +1040,8 @@ body {
 			top: 0;
 			right: 0;
 			width: 100vw;
-			padding: 0 50px 20px;
-			height: calc(var(--vh, 1vh)* 100);
+			height: 100vh;
+			padding: 0 20px 20px;
 			z-index: 210;
 			overflow-y: scroll;
 			pointer-events: none;
@@ -1068,9 +1071,6 @@ body {
 				justify-content: center;
 				background-color: black;
 				border-bottom: 1px solid white;
-				margin-left: -35px;
-				margin-top: -20px;
-				width: calc(100vw - 30px);
 
 				.floral-accent {
 					display: none;
@@ -1080,13 +1080,12 @@ body {
 				.close-btn {
 					position: absolute;
 					top: 50%;
+					padding: 10px;
 					transform: translateY(-50%);
 
 					svg {
 						fill: white;
 						stroke: white;
-						width: 100%;
-						height: 100%;
 					}
 
 					&:hover svg {
@@ -1096,20 +1095,22 @@ body {
 
 				.landing-page-link {
 					left: 0;
-					width: 30px;
-					height: 30px;
 					border-bottom: none;
+
+					svg {
+						width: 30px;
+						height: 30px;
+					}
 				}
 
 				.close-btn {
-					right: 25px;
-					width: 20px;
-					height: 20px;
+					right: 0;
 					opacity: 1;
 					transition: opacity 150ms ease-in;
 
-					&:hover {
-						opacity: .4;
+					svg {
+						width: 20px;
+						height: 20px;
 					}
 				}
 
@@ -1120,8 +1121,12 @@ body {
 						margin: 0 20px;
 					}
 
+					.landing-page-link {
+						left: 20px;
+					}
+
 					.close-btn {
-						right: 30px;
+						right: 20px;
 					}
 				}
 
@@ -1132,55 +1137,11 @@ body {
 				}
 			}
 
-			// RABBITS
-			.rabbits {
-				position: sticky;
-				display: flex;
-				width: 100vw;
-				margin-left: -70px;
-				justify-content: end;
-				bottom: 25px;
-				margin-top: -90px;
-				z-index: -1;
-
-				img {
-					width: 65px;
-
-					&.right {
-						right: 10px;
-						-webkit-transform: scaleX(-1);
-						transform: scaleX(-1);
-					}
-
-					&.left {
-						display: none;
-					}
-				}
-
-				@media (min-width: $desktop) {
-					bottom: 85px;
-					justify-content: space-between;
-					max-width: 1000px;
-					width: 100%;
-					margin: -85px auto;	
-
-					img {
-						width: 95px;
-						bottom: 0;
-
-						&.right {
-							right: calc(((100vw - 600px)/2) - 150px);
-						}
-
-						&.left {
-							display: block;
-							left: calc(((100vw - 600px)/2) - 150px);
-						}
-					}
-				}
+			// MAIN CONTENT
+			.religion-toc__content {
+				padding: 0 30px;
 			}
 
-			// MAIN CONTENT
 			.section {
 				.article {
 					&:hover {
@@ -1194,6 +1155,46 @@ body {
 
 				&.current {
 					display: block;
+				}
+			}
+
+			// RABBITS
+			.rabbits {
+				position: sticky;
+				display: flex;
+				width: 100%;
+				justify-content: flex-end;
+				bottom: 25px;
+
+				img {
+					width: 65px;
+
+					&.right {
+						position: relative;
+						right: -10px;
+						transform: scaleX(-1);
+						transform-origin: 50% 50%;
+					}
+
+					&.left {
+						display: none;
+					}
+				}
+
+				@media (min-width: $desktop) {
+					bottom: 85px;
+					justify-content: space-between;
+					max-width: 1000px;
+					margin: 0 auto;
+
+					img {
+						width: 95px;
+						bottom: 0;
+
+						&.left {
+							display: block;
+						}
+					}
 				}
 			}
 

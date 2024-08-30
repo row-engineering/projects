@@ -89,7 +89,6 @@ import ajax from '../../../shared/utils/ajax'
 			this.seriesRecirc()
 			this.tableOfContents()
 			this.contributorBylines()
-			this.moveFooterRecirc()
 
 			this.bookList = document.querySelector('.religion-atf__nav')
 			this.currentBook = document.querySelector('.religion-atf__book')
@@ -365,15 +364,6 @@ import ajax from '../../../shared/utils/ajax'
 				</footer>`
 
 				this.globalFooter.insertAdjacentHTML('beforebegin', contribHTML)
-		},
-
-		moveFooterRecirc() {
-			const footerRecirc = document.querySelector('.footer-recirc')
-			if (footerRecirc) {
-				const rabbitHTML = `<div class="rabbits"><img src="${this.siteBase}/${this.projectBase}/assets/rabbit.webp" class="right" alt="Illustration of rabbit facing article contributors"></div>`
-				footerRecirc.insertAdjacentHTML('afterbegin', rabbitHTML)
-				this.globalFooter.insertAdjacentElement('beforebegin', footerRecirc)
-			}
 		},
 
 		/**********************
