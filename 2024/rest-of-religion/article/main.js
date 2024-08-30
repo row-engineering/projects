@@ -636,10 +636,10 @@ import ajax from '../../../shared/utils/ajax'
 			const copyContent = () => {
 				try {
 					navigator.clipboard.writeText(location.href)
-					this.bookmark.style.setProperty('--feedback', '\'Link copied\'')
+					this.bookmark.style.setProperty('--feedback', '\'Copied\'')
 				} catch (err) {
 					console.log(err)
-					this.bookmark.style.setProperty('--feedback', '\'Link not copied\'')
+					this.bookmark.style.setProperty('--feedback', '\'Couldnʼt copy link\'')
 				}
 				this.bookmark.classList.add('feedback')
 				setTimeout(() => this.bookmark.classList.remove('feedback'), 2000)
