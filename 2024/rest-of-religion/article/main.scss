@@ -419,7 +419,7 @@ body {
 			padding-left: 15px;
 		}
 	}
-
+	
 	.post {
 		position: relative;
 		background-color: var(--body);
@@ -664,6 +664,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+		border-bottom: 1px solid black;
 
 		&__credit {
 			display: flex;
@@ -844,7 +845,7 @@ body {
 			margin: auto;
 
 			.section {
-				margin: 35px 0 10px;
+				margin: 40px 0 10px;
 
 				&.current {
 					display: none;
@@ -857,7 +858,7 @@ body {
 					text-align: center;
 					text-transform: none;
 					letter-spacing: 0;
-					margin-bottom: 18px;
+					margin-bottom: 20px;
 				}
 
 				.articles {
@@ -896,6 +897,14 @@ body {
 							}
 						}
 
+						&:visited {
+							color: #C08683;
+
+							&:after {
+								border-bottom: dashed 1px #C08683;
+							}
+						}
+
 						&:hover {
 							color: $bright-70;
 
@@ -905,14 +914,6 @@ body {
 
 							&:after {
 								border-bottom: dashed 1px $bright-70;
-							}
-						}
-
-						&:visited {
-							color: #C08683;
-
-							&:after {
-								border-bottom: dashed 1px #C08683;
 							}
 						}
 
