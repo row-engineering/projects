@@ -10,8 +10,11 @@ import ajax from '../../../shared/utils/ajax'
 		articleIdx: -1,	// to track the article the reader is currently on
 		loading: false,
 		allLoaded: false,
+		headerOOV: false,
+		height: innerHeight,
 		chapterBtns: document.getElementsByClassName('religion-atf__nav-chapter__btn'),
 		main: document.querySelector('main'),
+		articleEls: document.getElementsByClassName('post--regular'),
 		religionLeaves: document.getElementsByClassName('religion-leaf'),
 		endOfPage: document.getElementsByClassName('religion-toc--footer'),
 		globalFooter: document.querySelector('#global-footer'),
@@ -181,15 +184,17 @@ import ajax from '../../../shared/utils/ajax'
 		bookHead() {
 			const headHTML = `
 				<div class="religion-head">
-					<button class="religion-head__bookmark meta" aria-label="Copy link">
-						<img src="${this.siteBase}/${this.projectBase}/assets/bookmark.png">
-					</button>
-					<span class="religion-head__text meta">
-						${this.getStoryHead()}
-					</span>
-					<button class="religion-head__toc" aria-label="Open Table of Contents">
-						<svg id="open-book" width="25" height="20" viewBox="0 0 25 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.5683 2.5138C14.3443 -1.17472 20.3552 0.0547876 23.4973 0.87446C23.7705 1.42091 24.5902 2.78703 25 3.74331V19.0439C19.1257 17.2679 16.1202 17.8144 12.5683 19.4537C8.87978 17.8144 5.87432 17.2679 0 19.0439C0 13.9892 0 8.79796 0 3.74331C0.409836 2.78703 1.22951 1.42091 1.50273 0.87446C4.64481 0.0547876 10.7923 -1.17472 12.5683 2.5138ZM2.3224 16.0384C5.32787 15.3553 9.56284 15.0821 12.1585 17.2679C12.1585 13.0329 12.1585 8.79796 12.1585 4.56298C12.1585 -0.628272 5.60109 0.601236 2.3224 1.42091C2.3224 6.33894 2.3224 11.257 2.3224 16.0384ZM22.6776 1.42091C19.3989 0.601236 12.8415 -0.628272 12.8415 4.56298C12.8415 8.79796 12.8415 13.0329 12.8415 17.2679C15.4372 15.0821 19.6721 15.3553 22.6776 16.0384C22.6776 11.257 22.6776 6.33894 22.6776 1.42091Z" fill="black"/></svg>
-					</button>
+					<div class="religion-head__container">
+						<button class="religion-head__bookmark meta" aria-label="Copy link">
+							<img src="${this.siteBase}/${this.projectBase}/assets/bookmark.png">
+						</button>
+						<span class="religion-head__text meta">
+							${this.getStoryHead()}
+						</span>
+						<button class="religion-head__toc" aria-label="Open Table of Contents">
+							<svg id="open-book" width="25" height="20" viewBox="0 0 25 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.5683 2.5138C14.3443 -1.17472 20.3552 0.0547876 23.4973 0.87446C23.7705 1.42091 24.5902 2.78703 25 3.74331V19.0439C19.1257 17.2679 16.1202 17.8144 12.5683 19.4537C8.87978 17.8144 5.87432 17.2679 0 19.0439C0 13.9892 0 8.79796 0 3.74331C0.409836 2.78703 1.22951 1.42091 1.50273 0.87446C4.64481 0.0547876 10.7923 -1.17472 12.5683 2.5138ZM2.3224 16.0384C5.32787 15.3553 9.56284 15.0821 12.1585 17.2679C12.1585 13.0329 12.1585 8.79796 12.1585 4.56298C12.1585 -0.628272 5.60109 0.601236 2.3224 1.42091C2.3224 6.33894 2.3224 11.257 2.3224 16.0384ZM22.6776 1.42091C19.3989 0.601236 12.8415 -0.628272 12.8415 4.56298C12.8415 8.79796 12.8415 13.0329 12.8415 17.2679C15.4372 15.0821 19.6721 15.3553 22.6776 16.0384C22.6776 11.257 22.6776 6.33894 22.6776 1.42091Z" fill="black"/></svg>
+						</button>
+					</div>
 				</div>`
 
 			this.main.insertAdjacentHTML('afterbegin', headHTML)
@@ -458,13 +463,6 @@ import ajax from '../../../shared/utils/ajax'
 			this.articles[this.articleIdx].el = document.querySelector('article.post')
 		},
 
-		onScroll() {
-			if (!this.loading && !this.allLoaded && this.endOfPage[0].getBoundingClientRect().top < innerHeight * 3) {
-				this.loadNextArticle()
-			}
-			this.findCurrentArticle()
-		},
-
 		loadNextArticle() {
 			const nextIdx = this.articles[this.loadedIdx + 1] ? this.loadedIdx + 1 : 0
 			if (!this.articles[nextIdx].loaded) {
@@ -519,7 +517,7 @@ import ajax from '../../../shared/utils/ajax'
 				const article = this.articles[i]
 				if (article.el && !this.articleMatches(this.articles[i].path)) {
 					const rect = article.el.getBoundingClientRect()
-					if (rect.top <= innerHeight * .33 && rect.bottom > innerHeight * .33) {
+					if (rect.top <= this.height * .33 && rect.bottom > this.height * .33) {
 						this.articleIdx = i
 						this.updateCurrentArticle(article)
 						this.manageReadingState(article)
@@ -605,7 +603,7 @@ import ajax from '../../../shared/utils/ajax'
 		addEventListeners() {
 			window.addEventListener('throttledscroll', () => this.onScroll())
 			window.addEventListener('popstate', (e) => this.manageHistory(e))
-			window.addEventListener('debouncedresize', () => this.setATFNavHeight())
+			window.addEventListener('debouncedresize', () => this.onResize())
 
 			const tableOfContentsBtn = document.querySelector('.religion-head__toc')
 			if (tableOfContentsBtn) {
@@ -626,6 +624,34 @@ import ajax from '../../../shared/utils/ajax'
 			this.chapterNavListeners()
 
 			this.bookmark.addEventListener('click', () => this.copyLink())
+		},
+
+		onResize() {
+			this.height = innerHeight
+			this.setATFNavHeight()
+		},
+
+		onScroll() {
+			if (!this.loading && !this.allLoaded && this.endOfPage[0].getBoundingClientRect().top < this.height * 3) {
+				this.loadNextArticle()
+			}
+			this.findCurrentArticle()
+			this.setPositions()
+		},
+
+		setPositions() {
+			const topOfBook = this.articleEls[0]
+			if (topOfBook && topOfBook.getBoundingClientRect().bottom < 0) {
+				if (!this.headerOOV) {
+					document.body.classList.add('header-OOV')
+					this.headerOOV = true
+				}
+			} else {
+				if (this.headerOOV) {
+					document.body.classList.remove('header-OOV')
+					this.headerOOV = false
+				}
+			}
 		},
 
 		chapterNavListeners() {
