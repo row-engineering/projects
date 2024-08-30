@@ -511,14 +511,14 @@ body {
 			&::before {
 				content: var(--feedback);
 				display: inline-block;
-				color: $basalt;
 				background-color: white;
+				color: $basalt;
 				font-size: 1rem;
+				text-align: left;
 				position: absolute;
 				top: 50%;
-				left: 25%;
-				transform: translate(-50%, -50%);
-				width: 85px;
+				left: 0;
+				transform: translateY(-50%);
 				padding: 3px 0 2px;
 				opacity: 0;
 				transition: opacity 150ms ease-in;
@@ -530,6 +530,13 @@ body {
 
 			@media (orientation: landscape) and (min-width: $desktop), (orientation: portrait) and (min-width: $fullwell) {
 				left: 20px;
+
+				&::before {
+					text-align: center;
+					width: 85px;
+					left: 25%;
+					transform: translate(-50%, -50%);
+				}
 			}
 		}
 

@@ -18,8 +18,7 @@ body {
 	main {
 		position: relative;
 		margin: var(--masthead-height) auto 80px;
-		padding-top: 40px;
-		padding-left: 50px;
+		padding: 40px 30px;
 		border-left: 1px solid black;
 
 		@media (min-width: $tablet) {
@@ -215,7 +214,7 @@ body {
 		margin-bottom: 50px;
 		color: black;
 		z-index: 3;
-		
+
 		img {
 			max-width: 160px;
 			margin: auto;
@@ -302,7 +301,7 @@ body {
 }
 		.chapter_section {
 			margin-bottom: 80px;
- 
+
 			img {
 				margin-bottom: 30px;
 			}
@@ -413,7 +412,6 @@ body {
 .religion-leaf {
 	position: absolute;
 	height: 100%;
-	width: 100%;
 	pointer-events: none;
 	border-left: 1px solid black;
 	border-top: 1px solid black;
@@ -424,24 +422,28 @@ body {
 		left: 0;
 		top: 21px;
 		border-left: none;
-		height: calc(100% - 21px)
+		width: 100%;
+		height: calc(100% - 21px);
 	}
 
 	&[data-idx="2"] {
 		left: 3px;
 		top: 14px;
-		height: calc(100% - 7px)
+		width: calc(100% - 3px);
+		height: calc(100% - 7px);
 	}
 
 	&[data-idx="3"] {
 		left: 6px;
 		top: 7px;
-		height: calc(100% + 7px);
+		width: calc(100% - 6px);
+		height: calc(100% + 7px);;
 	}
 
 	&[data-idx="4"] {
 		left: 9px;
 		top: 0;
+		width: calc(100% - 9px);
 		height: calc(100% + 21px);
 	}
 
@@ -453,38 +455,38 @@ body {
 		border-top: 1px solid black;
 
 		&[data-idx="1"] {
-			width: $mw-minus;
 			left: calc((100% - $mw-minus)/2);
 			top: 16px;
+			width: $mw-minus;
 			height: calc(100% - 16px);
 		}
 
 		&[data-idx="2"] {
-			width: calc($mw-minus - 4px);
 			left: calc(((100% - $mw-minus)/2) + 4px);
 			top: 12px;
+			width: calc($mw-minus - 4px);
 			height: calc(100% - 8px);
 		}
 
 		&[data-idx="3"] {
-			width: calc($mw-minus - 8px);
 			left: calc(((100% - $mw-minus)/2) + 8px);
 			top: 8px;
+			width: calc($mw-minus - 8px);
 			height: 100%;
 		}
 
 		&[data-idx="4"] {
-			width: calc($mw-minus - 12px);
 			left: calc(((100% - $mw-minus)/2) + 12px);
 			top: 4px;
+			width: calc($mw-minus - 12px);
 			height: calc(100% + 8px);
 		}
 
 		&[data-idx="5"] {
 			display: block;
-			width: calc($mw-minus - 16px);
 			left: calc(((100% - $mw-minus)/2) + 16px);
 			top: 0;
+			width: calc($mw-minus - 16px);
 			height: calc(100% + 16px);
 			border-top: none;
 		}
