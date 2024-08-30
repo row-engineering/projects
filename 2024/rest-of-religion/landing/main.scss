@@ -175,16 +175,19 @@ body {
 		align-items: center;
 		margin: auto;
 		margin-bottom: 35px;
+		white-space: nowrap;
+		font-size: 1.2rem;
 
 		a {
 			display: flex;
 			color: black;
 			border-bottom: none;
 			align-items: flex-end;
-
+			line-height: 1;
+	
 			img {
 				display: inline;
-				width: 99px;
+				height: 20px;
 				margin-left: 8px;
 			}
 		}
@@ -220,6 +223,7 @@ body {
 		z-index: 3;
 
 		img {
+			min-height: 207px;
 			max-width: 160px;
 			margin: auto;
 			margin-bottom: 20px;
@@ -268,21 +272,21 @@ body {
 			}
 
 			&:hover {
-				color: #6EB5DA;
+				color: $bright-70;
 
 				.title p:nth-child(2) {
 					text-decoration: underline;
 				}
 
 				&:after {
-					border-bottom: dashed 1px #6EB5DA;
+					border-bottom: dashed 1px $bright-70;
 				}
 			}
 
 			&:visited {
-				color: #888888;
+				color: #C08683;
 				&:after {
-					border-bottom: dashed 1px #888888;
+					border-bottom: dashed 1px #C08683;
 				}
 			}
 
@@ -298,6 +302,7 @@ body {
 
 	@media (min-width: $tablet) {
 		.sponsor {
+			font-size: 1.4rem;
 			margin-bottom: 45px;
 		}
 
