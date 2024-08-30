@@ -741,7 +741,7 @@ body {
 					font-weight: normal;
 
 					a {
-						border-bottom: none;
+						border-bottom-color: transparent;
 						transition: color 150ms ease-out, border 150ms ease-out;
 
 						&:hover {
