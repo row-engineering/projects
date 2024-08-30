@@ -574,7 +574,7 @@ body {
 			transition: opacity 150ms ease-in;
 
 			&:hover {
-				opacity: .7;
+				opacity: .5;
 			}
 
 			svg {
@@ -732,6 +732,7 @@ body {
 
 					a {
 						border-bottom: none;
+						transition: color 150ms ease-out, border 150ms ease-out;
 
 						&:hover {
 							color: $bright-70;
@@ -940,6 +941,11 @@ body {
 
 			.section {
 				.articles {
+
+					span {
+						font-size: 2rem;
+					}
+					
 					.article {
 						display: flex;
 						position: relative;
@@ -947,8 +953,13 @@ body {
 						width: 100%;
 						align-items: flex-end;
 						border-bottom: none;
+						font-size: 2rem;
 
-						div:first-child {
+						p {
+							font-size: 2rem;
+						}
+
+						div:first-child {							
 							p:first-child {
 								padding-right: 10px;
 								background: black;
@@ -1083,12 +1094,13 @@ body {
 					transition: opacity 150ms ease-in;
 
 					&:hover {
-						opacity: .7;
+						opacity: .4;
 					}
 				}
 
 				@media (min-width: $fullwell) {
 					.floral-accent {
+						display: block;
 						width: 100px;
 						margin: 0 20px;
 					}

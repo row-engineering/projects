@@ -48,11 +48,11 @@ import ajax from '../../../shared/utils/ajax'
 			const button = e.target
 			if (this.description.classList.contains('expanded')) {
 				this.description.classList.remove('expanded')
-				button.innerHTML = 'Read More<svg><use xlink:href="#chevron"></use></svg>'
+				button.innerHTML = 'Read More <svg><use xlink:href="#chevron"></use></svg>'
 			} else {
 				this.description.style.setProperty('--height', `${this.description.scrollHeight + 70}px`)
 				this.description.classList.add('expanded')
-				button.innerHTML = 'Read Less<svg><use xlink:href="#chevron"></use></svg>'
+				button.innerHTML = 'Read Less <svg><use xlink:href="#chevron"></use></svg>'
 			}
 		},
 
