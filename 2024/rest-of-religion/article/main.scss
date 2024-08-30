@@ -1153,6 +1153,7 @@ body {
 				width: 100%;
 				justify-content: flex-end;
 				bottom: 25px;
+				z-index: -1;
 
 				img {
 					width: 65px;
@@ -1173,7 +1174,7 @@ body {
 					bottom: 85px;
 					justify-content: space-between;
 					max-width: 1000px;
-					margin: 0 auto;
+					margin: -85px auto;
 
 					img {
 						width: 95px;
