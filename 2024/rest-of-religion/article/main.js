@@ -204,7 +204,7 @@ import ajax from '../../../shared/utils/ajax'
 			this.storyContent()
 
 			if (window.textBalancer) {
-				TextBalancer.balanceText()
+				textBalancer.balanceText()
 			}
 
 			if (firstStory) {
