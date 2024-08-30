@@ -867,7 +867,7 @@ body {
 
 					.article {
 						display: flex;
-						color: white;
+						color: #555555;
 						margin-bottom: 10px;
 						padding-bottom: 10px;
 						border-bottom: 1px solid white;
@@ -898,10 +898,10 @@ body {
 						}
 
 						&:visited {
-							color: #888888;
+							color: #C08683;
 
 							&:after {
-								border-bottom: dashed 1px #888888;
+								border-bottom: dashed 1px #C08683;
 							}
 						}
 
@@ -925,7 +925,7 @@ body {
 
 						.title {
 							display: flex;
-							max-width: 450px;
+							max-width: 345px;
 						}
 
 						.religion {
@@ -1011,11 +1011,6 @@ body {
 							display: block;
 						}
 					}
-				}
-
-				h5 {
-					border-bottom: 1px solid white;
-					padding-bottom: 20px;
 				}
 			}
 		}
@@ -1211,7 +1206,7 @@ body {
 				display: block;
 				height: 40px;
 				width: 100%;
-				margin: 30px 0 40px;
+				margin: 30px 0;
 				background: url(/wp-content/projects/2024/rest-of-religion/assets/floral-accent-white.png);
 				background-position: center;
 				background-size: contain;
