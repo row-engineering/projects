@@ -15,6 +15,22 @@ body {
 	background: black;
 	max-width: $mw-minus;
 
+	// hide content till ready
+	&::after {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background: white;
+		z-index: 100;
+	}
+
+	&.ready::after {
+		content: none;
+	}
+
 	main {
 		position: relative;
 		margin: var(--masthead-height) auto 80px;
@@ -30,6 +46,8 @@ body {
 		}
 	}
 }
+
+
 
 .masthead {
 	--mast-accent: white;
