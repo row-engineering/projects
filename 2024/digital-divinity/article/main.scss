@@ -639,10 +639,8 @@ body {
 			.image--screenshot-ios,
 			.image--screenshot-android,
 			.image--right-rail {
-				/* stylelint-disable-next-line declaration-no-important */
-				max-width: 172px!important;
-				/* stylelint-disable-next-line declaration-no-important */
-				margin: 0 auto!important;
+				max-width: 172px;
+				margin: 0 auto 20px;
 				/* stylelint-disable-next-line declaration-no-important */
 				min-width: 172px!important;
 
@@ -656,6 +654,17 @@ body {
 			max-width: 400px;
 			margin-left: auto;
 			margin-right: auto;
+		}
+	}
+
+	@media (min-width: 640px) {
+		&-content {
+			.image--screenshot-ios,
+			.image--screenshot-android,
+			.image--right-rail {
+					/* stylelint-disable-next-line declaration-no-important */
+					margin: 0 10px 20px 20px!important;
+			}
 		}
 	}
 
@@ -1082,7 +1091,7 @@ body {
 			right: 0;
 			width: 100vw;
 			height: 100vh;
-			padding: 0 20px 20px;
+			padding: 0 20px 80px;
 			z-index: 210;
 			overflow-y: scroll;
 			pointer-events: none;
@@ -1199,11 +1208,10 @@ body {
 				display: flex;
 				width: 100%;
 				justify-content: flex-end;
-				bottom: 60px;
 				z-index: -1;
-				align-items: flex-end;
-				height: 100%;
-				margin-top: calc(-100% - 200px);
+				align-items: start;
+				height: 0;
+				top: calc(100vh - 200px);
 
 				img {
 					width: 65px;
@@ -1257,6 +1265,10 @@ body {
 					margin-left: 10px;
 					padding-bottom: 5px;
 				}
+			}
+
+			@media (min-width: $tablet) {
+				padding: 0 20px 20px;
 			}
 		}
 
