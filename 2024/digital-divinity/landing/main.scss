@@ -58,7 +58,7 @@ body {
 
 		&::before,
 		&::after {
-			background-image: url(http://restofworld.test/wp-content/projects/2024/digital-divinity/landing/assets/vine-vertical.png);
+			background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/vine-vertical.png);
 			background-size: 50px;
 			background-repeat: repeat-y;
 			top: 70px;
@@ -76,7 +76,7 @@ body {
 
 		.archive-header::before,
 		.archive-content::after {
-			background-image: url(http://restofworld.test/wp-content/projects/2024/digital-divinity/landing/assets/vine-horizontal.png);
+			background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/vine-horizontal.png);
 			background-size: auto 50px;
 			background-repeat: repeat-x;
 			width: calc(100% - 120px);
@@ -103,27 +103,27 @@ body {
 			&:nth-child(1) {
 				top: 20px;
 				left: 0;
-				background-image: url(http://restofworld.test/wp-content/projects/2024/digital-divinity/landing/assets/snail-person.png);
+				background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/snail-person.png);
 			}
 
 			&:nth-child(2) {
 				top: 20px;
 				right: 20px;
-				background-image: url(http://restofworld.test/wp-content/projects/2024/digital-divinity/landing/assets/snail-rooster.webp);
+				background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/snail-rooster.webp);
 			}
 
 			&:nth-child(3) {
 				bottom: 20px;
 				left: calc(50% - 50px);
 				transform: translateX(-50%);
-				background-image: url(http://restofworld.test/wp-content/projects/2024/digital-divinity/landing/assets/rabbit-dog.png);
+				background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/rabbit-dog.png);
 			}
 
 			&:nth-child(4) {
 				bottom: 20px;
 				left: calc(50% + 50px);
 				transform: translateX(-50%);
-				background-image: url(http://restofworld.test/wp-content/projects/2024/digital-divinity/landing/assets/rabbit-fight.png);
+				background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/rabbit-fight.png);
 			}
 		}
 	}
