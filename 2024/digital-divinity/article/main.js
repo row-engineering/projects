@@ -330,7 +330,7 @@ import ajax from '../../../shared/utils/ajax'
 				chapter.items.forEach((item, itemIdx) => {
 					const isCurrentArticleClass = (this.articleIdx === itemIdx && this.chapterIdx === chapterIdx) ? 'current' : ''
 					articlesHTML += `
-						<a href="/2024/${item.slug}" class="article ${isCurrentArticleClass}">
+						<a href="/2024/${item.slug}" class="article ${isCurrentArticleClass}" data-title="${item.title}">
 							<div class="title">
 								<p>${chapterIdx + 1}:${itemIdx + 1}</p>
 								<p><span>${item.title}</span></p>
@@ -648,6 +648,7 @@ import ajax from '../../../shared/utils/ajax'
 			const tableOfContentsBtn = document.querySelector('.religion-head__toc')
 			if (tableOfContentsBtn) {
 				tableOfContentsBtn.addEventListener('click', () => document.body.classList.add('religion-toc-open'))
+				gtag('event', 'click_table_contents')
 			}
 
 			const closeTOCBtn = document.querySelector('.close-btn')
@@ -660,6 +661,13 @@ import ajax from '../../../shared/utils/ajax'
 			if (toTopTOCBtn && tableOfContentsContainer) {
 				toTopTOCBtn.addEventListener('click', () => tableOfContentsContainer.scrollTo(0, 0))
 			}
+
+			const tableOfContentsLinks = tableOfContentsContainer.querySelectorAll('a')
+			tableOfContentsLinks.forEach((link) => {
+				link.addEventListener('click', ()  => {
+					gtag('event', 'click_table_contents', { 'link_id': link.href, 'link_text': link.dataset.title })
+				})
+			})
 
 			this.chapterNavListeners()
 
@@ -712,7 +720,7 @@ import ajax from '../../../shared/utils/ajax'
 			}
 
 			copyContent()
-			gtag('event', 'copy_anchor_link', { 'link_id': location.href })
+			gtag('event', 'copy_link', { 'link_id': location.href, 'link_text': document.title })
 		}
 	}
 

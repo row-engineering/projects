@@ -13,6 +13,9 @@ $gothic: 'PirataOne', $sans-serif;
 /*************************
 *	HIDE CONTENT TIL READY *
 *************************/
+* {
+  -webkit-backface-visibility: hidden;
+}
 
 body {
 	&::after {
@@ -632,6 +635,21 @@ body {
 	.post {
 		&-content {
 			margin-top: 0;
+
+			.image--screenshot-ios,
+			.image--screenshot-android,
+			.image--right-rail {
+				/* stylelint-disable-next-line declaration-no-important */
+				max-width: 172px!important;
+				/* stylelint-disable-next-line declaration-no-important */
+				margin: 0 auto!important;
+				/* stylelint-disable-next-line declaration-no-important */
+				min-width: 172px!important;
+
+				.figcaption {
+					display: none;
+				}
+			}
 		}
 
 		&-header__text {
@@ -963,7 +981,6 @@ body {
 
 						.title {
 							display: flex;
-							max-width: 345px;
 						}
 
 						.religion {
@@ -995,6 +1012,10 @@ body {
 
 						p {
 							font-size: 2rem;
+						}
+
+						.title {
+							max-width: 345px;
 						}
 
 						div:first-child {
