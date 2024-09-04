@@ -648,6 +648,10 @@ body {
 					display: none;
 				}
 			}
+			.image--right-rail .image__wrapper {
+				border: 8px solid #D74E45;
+				border-radius: 90px 90px 0 0;
+			}
 		}
 
 		&-header__text {
