@@ -415,7 +415,7 @@ body {
 	.main {
 		position: relative;
 		background-color: var(--body);
-		max-width: 1600px;
+		max-width: 1500px;
     margin: var(--atf-height, 100vh) auto 0;
 		padding: 0 15px 0 0;
 		border-top: 30px solid $bright-70;
@@ -424,6 +424,11 @@ body {
 
 		@media (orientation: landscape) {
 			padding-left: 15px;
+		}
+
+		@media (min-width: 1500px) {
+			border-left: 30px solid $bright-70;
+			border-right: 30px solid $bright-70;
 		}
 	}
 	
