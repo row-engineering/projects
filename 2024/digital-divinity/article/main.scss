@@ -644,14 +644,6 @@ body {
 				/* stylelint-disable-next-line declaration-no-important */
 				min-width: 172px!important;
 
-				.figcaption {
-					display: none;
-				}
-			}
-			.image--right-rail .image__wrapper {
-				border: 8px solid #D74E45;
-				border-radius: 90px 90px 0 0;
-
 				img {
 					filter: grayscale(100%);
 					transition : filter 300ms linear;
@@ -659,6 +651,15 @@ body {
 						filter: none;
 					}
 				}
+
+				.figcaption {
+					display: none;
+				}
+			}
+
+			.image--right-rail .image__wrapper {
+				border: 8px solid #D74E45;
+				border-radius: 90px 90px 0 0;
 			}
 		}
 
