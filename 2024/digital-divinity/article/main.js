@@ -438,6 +438,7 @@ import ajax from '../../../shared/utils/ajax'
 				ajax(articlePath, (response) => {
 					this.resetNewChapter(chapterIdx)
 					this.updateATFNav(chapterIdx)
+					this.updateTOC(chapterIdx, 0, false)
 					this.chapterNavListeners()
 					this.removeCurrentArticles()
 					this.saveArticlesData()
@@ -455,6 +456,39 @@ import ajax from '../../../shared/utils/ajax'
 			})
 
 			this.currentBook.innerHTML = this.currentBookHTML()
+		},
+
+		updateTOC(chapterIdx, articleIdx, infinteScroll) {
+			if (!infinteScroll) {
+				// remove from TOC recirc
+				const prevChapter = this.tocRecirc.querySelector('.section.current')
+				if (prevChapter) {
+					prevChapter.classList.remove('current')
+				}
+				const currentChapter = this.tocRecirc.querySelector(`.section:nth-of-type(${chapterIdx + 1})`)
+				if (currentChapter) {
+					currentChapter.classList.add('current')
+				}	
+			}
+
+			// remove from TOC fullscreen
+			const prevChapterFullscreen = this.tocFullScreen.querySelector('.section.current')
+			if (prevChapterFullscreen) {
+				prevChapterFullscreen.classList.remove('current')
+				const prevArticle = prevChapterFullscreen.querySelector('.article.current')
+				if (prevArticle) {
+					prevArticle.classList.remove('current')
+				}
+			}
+
+			const currentChapterFullscreen = this.tocFullScreen.querySelector(`.section:nth-of-type(${chapterIdx + 1})`)
+			if (currentChapterFullscreen) {
+				currentChapterFullscreen.classList.add('current')
+				const currentArticle = currentChapterFullscreen.querySelector(`.article:nth-of-type(${articleIdx + 1})`)
+				if (currentArticle) {
+					currentArticle.classList.add('current')
+				}
+			}
 		},
 
 		updateBookListItem(item, chapter) {
@@ -586,6 +620,7 @@ import ajax from '../../../shared/utils/ajax'
 					if (rect.top <= this.height * .33 && rect.bottom > this.height * .33) {
 						this.articleIdx = i
 						this.updateCurrentArticle(article)
+						this.updateTOC(this.chapterIdx, this.articleIdx, true)
 						this.manageReadingState(article)
 						break
 					}
