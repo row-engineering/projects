@@ -551,7 +551,13 @@ body {
 			}
 
 			@media (orientation: landscape) and (min-width: $desktop), (orientation: portrait) and (min-width: $fullwell) {
-				left: 20px;
+				left: calc((100vw - 30px - $xlarge) / 2 / 2);	// screen - <main> padding - content max-width
+        transform: translateX(-25%);
+        top: -14px;
+
+				img {
+					width: 60px;
+				}
 
 				&::before {
 					text-align: center;
