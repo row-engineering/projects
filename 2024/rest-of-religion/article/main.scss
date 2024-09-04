@@ -1171,10 +1171,11 @@ body {
 				display: flex;
 				width: 100%;
 				justify-content: flex-end;
-				bottom: 25px;
+				bottom: 60px;
 				z-index: -1;
 				align-items: flex-end;
-				height: 0%;
+				height: 100%;
+				margin-top: calc(-100% - 200px);
 
 				img {
 					width: 65px;
@@ -1191,12 +1192,16 @@ body {
 					}
 				}
 
+				@media (min-width: $tablet) {
+					height: 0%;
+				}
+
 				@media (min-width: $desktop) {
 					bottom: 85px;
 					justify-content: space-between;
 					max-width: 1000px;
 					margin: -85px auto;
-
+					
 					img {
 						width: 95px;
 						bottom: 0;
