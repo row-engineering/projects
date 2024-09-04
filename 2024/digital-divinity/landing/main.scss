@@ -91,6 +91,41 @@ body {
 		.archive-content::after {
 			bottom: 20px;
 		}
+
+		.border-illos span {
+			position: absolute;
+			width: 100px;
+			height: 100px;
+			background-size: contain;
+			background-repeat: no-repeat;
+			z-index: 1;
+
+			&:nth-child(1) {
+				top: 20px;
+				left: 0;
+				background-image: url(http://restofworld.test/wp-content/projects/2024/digital-divinity/landing/assets/snail-person.png);
+			}
+
+			&:nth-child(2) {
+				top: 20px;
+				right: 20px;
+				background-image: url(http://restofworld.test/wp-content/projects/2024/digital-divinity/landing/assets/snail-rooster.webp);
+			}
+
+			&:nth-child(3) {
+				bottom: 20px;
+				left: calc(50% - 50px);
+				transform: translateX(-50%);
+				background-image: url(http://restofworld.test/wp-content/projects/2024/digital-divinity/landing/assets/rabbit-dog.png);
+			}
+
+			&:nth-child(4) {
+				bottom: 20px;
+				left: calc(50% + 50px);
+				transform: translateX(-50%);
+				background-image: url(http://restofworld.test/wp-content/projects/2024/digital-divinity/landing/assets/rabbit-fight.png);
+			}
+		}
 	}
 
 }

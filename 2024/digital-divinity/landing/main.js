@@ -25,6 +25,17 @@ import ajax from '../../../shared/utils/ajax'
 			if (header) {
 				const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : _row.cdn + '/'
 				header.innerHTML = `<img src="${base}wp-content/projects/2024/digital-divinity/landing/assets/header.svg"><div class="dek"><img src="${base}wp-content/projects/2024/digital-divinity/assets/rabbit.webp" class="left" alt="Illustration of rabbit facing text">Short deck goes across here about religions around the world<img class="right" src="${base}wp-content/projects/2024/digital-divinity/assets/rabbit.webp" alt="Illustration of rabbit facing text"></div>`
+
+				const borderIllosHTML = `
+					<div class="border-illos">
+						<span></span>
+						<span></span>
+						<span></span>
+						<span></span>
+					</div>
+				`
+				header.insertAdjacentHTML('beforebegin', borderIllosHTML)
+
 				let headerImg = document.querySelector('.archive-header img')
 				if (headerImg) {
 					if (headerImg.complete) {
@@ -32,8 +43,8 @@ import ajax from '../../../shared/utils/ajax'
 					} else {
 						headerImg.addEventListener('load', () => {
 							document.body.classList.add('ready')
-						})	
-					}	
+						})
+					}
 				}
 			}
 			this.collapseDescription()
