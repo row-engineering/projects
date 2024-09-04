@@ -25,8 +25,8 @@ import ajax from '../../../shared/utils/ajax'
 			const book = rubricLink.replace('/series/the-book-of-', '')
 
 			// let feedPath = `/feed${rubric.link}/json`
-			let feedPath = '/wp-content/projects/2024/rest-of-religion/navigation.json'
-			let backupFeed = `/wp-content/projects/2024/rest-of-religion/articles-${book}.json`
+			let feedPath = '/wp-content/projects/2024/digital-divinity/navigation.json'
+			let backupFeed = `/wp-content/projects/2024/digital-divinity/articles-${book}.json`
 
 			ajax(
 				feedPath,
@@ -84,7 +84,7 @@ import ajax from '../../../shared/utils/ajax'
 
 		customMarkup() {
 			this.siteBase = _row && _row.cdn ? _row.cdn : ''
-			this.projectBase = 'wp-content/projects/2024/rest-of-religion'
+			this.projectBase = 'wp-content/projects/2024/digital-divinity'
 
 			this.chapterNav()
 			this.bookHead()

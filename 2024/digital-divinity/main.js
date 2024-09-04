@@ -18,7 +18,7 @@ import ajax from '../../shared/utils/ajax'
 			const book = rubricLink.replace('/series/the-book-of-', '')
 
 			let feedPath = `/feed${rubric.link}/json`
-			let backupFeed = `/wp-content/projects/2024/rest-of-religion/articles-${book}.json`
+			let backupFeed = `/wp-content/projects/2024/digital-divinity/articles-${book}.json`
 
 			ajax(
 				feedPath,
@@ -62,7 +62,7 @@ import ajax from '../../shared/utils/ajax'
 			this.initArticleLazyLoading(articles)
 			this.addEventListeners()
 
-			document.body.classList.add('rest-of-religion')
+			document.body.classList.add('digital-divinity')
 		},
 
 		articleMatches(path) {

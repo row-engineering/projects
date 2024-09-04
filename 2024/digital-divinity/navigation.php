@@ -46,7 +46,7 @@ $config = array(
 	Series:
 	Series (slug) to represent this project.
 	*/
-	'series' => 'rest-of-religion',
+	'series' => 'digital-divinity',
 
 	/*
 	Chapters:
@@ -74,8 +74,8 @@ $config = array(
 	Map the Slug of the Post to the Filename of custom image.
 	Example:
 	'image-name-1' results in relative path to large and small images
-		"large": "\/wp-content\/projects\/2024\/rest-of-religion\/assets\/illustrations\/image-name-1.webp",
-		"small": "\/wp-content\/projects\/2024\/rest-of-religion\/assets\/illustrations\/image-name-1-480.webp"
+		"large": "\/wp-content\/projects\/2024\/digital-divinity\/assets\/illustrations\/image-name-1.webp",
+		"small": "\/wp-content\/projects\/2024\/digital-divinity\/assets\/illustrations\/image-name-1-480.webp"
 		(where "480" should reflect the width of the image - once decided upon)
 	*/
 	'story-images' => array(
@@ -111,7 +111,7 @@ $config = array(
 		'ape-appeal-takes-turn-mystical-rise' => 'glennharvey-vr-online_graveyard',
 	),
 
-	'destination_dir' => '/2024/rest-of-religion/'
+	'destination_dir' => '/2024/digital-divinity/'
 );
 
 /* Main Code */
