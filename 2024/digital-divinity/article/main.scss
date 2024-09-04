@@ -415,7 +415,7 @@ body {
 	.main {
 		position: relative;
 		background-color: var(--body);
-		max-width: 1500px;
+		max-width: 1560px;
     margin: var(--atf-height, 100vh) auto 0;
 		padding: 0 15px 0 0;
 		border-top: 30px solid $bright-70;
@@ -427,8 +427,8 @@ body {
 		}
 
 		@media (min-width: 1500px) {
-			border-left: 30px solid $bright-70;
-			border-right: 30px solid $bright-70;
+			border-left: min(calc((100vw - 1500px) / 2), 30px) solid $bright-70;
+			border-right: min(calc((100vw - 1500px) / 2), 30px) solid $bright-70;
 		}
 	}
 	
@@ -556,7 +556,7 @@ body {
 			}
 
 			@media (orientation: landscape) and (min-width: $desktop), (orientation: portrait) and (min-width: $fullwell) {
-				left: calc((100vw - 30px - $xlarge) / 2 / 2);	// screen - <main> padding - content max-width
+				left: calc((min(100vw, 1500px) - 30px - $xlarge) / 2 / 2);	// screen - <main> padding - content max-width
         transform: translateX(-25%);
         top: -14px;
 
