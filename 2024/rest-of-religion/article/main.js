@@ -95,7 +95,7 @@ import ajax from '../../../shared/utils/ajax'
 			this.tableOfContents()
 			this.contributorBylines()
 
-			this.bookList = document.querySelector('.religion-atf__nav')
+			this.bookListItems = document.querySelectorAll('.religion-atf__nav-chapter')
 			this.currentBook = document.querySelector('.religion-atf__book')
 			this.bookmark = document.querySelector('.religion-head__bookmark')
 			this.headText = document.querySelector('.religion-head__text')
@@ -119,9 +119,11 @@ import ajax from '../../../shared/utils/ajax'
 		},
 
 		bookListHTML() {
+			const chapters = this.reorderChapters(this.chapterIdx)
+
 			let booksHTML = []
-			this.series.chapters.forEach((chapter, idx) => {
-				const currentClass = this.chapterIdx === idx ? ' religion-atf__nav-chapter--current' : ''
+			chapters.forEach((chapter, idx) => {
+				const currentClass = idx === 2 ? ' religion-atf__nav-chapter--current' : ''
 				const bookHTML = `
 					<li class="religion-atf__nav-chapter${currentClass}">
 						<button class="religion-atf__nav-chapter__btn" data-chapter="${chapter.slug}" aria-label="Read articles in ${chapter.name}">
@@ -137,10 +139,6 @@ import ajax from '../../../shared/utils/ajax'
 				`
 				booksHTML.push(bookHTML)
 			})
-
-			// find the current chapter and move it to always be the 3rd (middle) item in the list
-			const currentChapterLI = booksHTML.splice(this.chapterIdx, 1)
-			booksHTML.splice(2, 0, currentChapterLI[0])
 
 			return booksHTML.join('')
 		},
@@ -378,6 +376,31 @@ import ajax from '../../../shared/utils/ajax'
 		 * CHAPTER NAVIGATION *
 		 **********************/
 
+		reorderChapters(currChapter) {
+			// TO DO: learn math.
+			const chapters = this.series.chapters
+			const idx1 = currChapter - 2 >= 0 ? currChapter - 2 : 5 - Math.abs(currChapter - 2)
+			const idx2 = currChapter - 1 >= 0 ? currChapter - 1 : 5 - Math.abs(currChapter - 1)
+			const idx3 = currChapter
+			const idx4 = currChapter + 1 <= 4 ? currChapter + 1 : 0
+			const idx5 = currChapter + 2 <= 4 ? currChapter + 2 : currChapter + 2 - 5
+	
+			return [
+				chapters[idx1],
+				chapters[idx2],
+				chapters[idx3],
+				chapters[idx4],
+				chapters[idx5]
+			]
+
+			// const reorderChapters = [this.series.chapters[chapterIdx]]
+			// this.series.chapters.forEach((c,i) => {
+			// 	if (i < chapterIdx - 2) {
+			// 		reorderChapters.push(c)
+			// 	}
+			// })
+		},
+
 		selectChapter(btn) {
 			const chapterIdx = this.series.chapters.findIndex(c => c.slug === btn.dataset.chapter)
 			if (chapterIdx > -1) {
@@ -388,7 +411,7 @@ import ajax from '../../../shared/utils/ajax'
 
 				ajax(articlePath, (response) => {
 					this.resetNewChapter(chapterIdx)
-					this.updateATFNav()
+					this.updateATFNav(chapterIdx)
 					this.chapterNavListeners()
 					this.removeCurrentArticles()
 					this.saveArticlesData()
@@ -398,9 +421,28 @@ import ajax from '../../../shared/utils/ajax'
 			}
 		},
 
-		updateATFNav() {
-			this.bookList.innerHTML = this.bookListHTML()
+		updateATFNav(chapterIdx) {
+			const chapters = this.reorderChapters(chapterIdx)
+			console.log(chapters)
+			chapters.forEach((chapter, idx) => {
+				const item = this.bookListItems[idx]
+				this.updateBookListItem(item, chapters[idx])
+			})
+
 			this.currentBook.innerHTML = this.currentBookHTML()
+		},
+
+		updateBookListItem(item, chapter) {
+			const btn = item.querySelector('button')
+			const img = item.querySelector('img')
+			const name = item.querySelector('.religion-atf__nav-chapter__name')
+
+			btn.dataset.chapter = chapter.slug
+			btn.ariaLabel = `Read articles in ${chapter.name}`
+
+			img.src = `${this.siteBase}/${chapter.image.small}`
+
+			name.innerText = chapter.name
 		},
 
 		removeCurrentArticles() {
