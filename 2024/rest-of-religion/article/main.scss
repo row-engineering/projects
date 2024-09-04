@@ -634,13 +634,10 @@ body {
 			margin-top: 0;
 		}
 
-		&-header {
-			&__text,
-			&__image {
-				max-width: 400px;
-				margin-left: auto;
-				margin-right: auto;
-			}
+		&-header__text {
+			max-width: 400px;
+			margin-left: auto;
+			margin-right: auto;
 		}
 	}
 
@@ -790,7 +787,17 @@ body {
 
 					video {
 						height: 100%;
+						left: 50%;
+						transform: translateX(-50%);
 					}
+				}
+
+				img {
+					height: calc(100vh - 270px);
+					min-height: 400px;
+					max-height: 515px;	// so width does not exceed 400px
+					width: auto;
+					margin: 0 auto;
 				}
 			}
 

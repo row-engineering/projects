@@ -58,6 +58,8 @@ import ajax from '../../../shared/utils/ajax'
 		},
 
 		init(seriesData) {
+			window._skip_balance_text = true
+
 			this.series = seriesData
 			this.series.chapters.forEach(c => c.items = c.items.reverse())
 
@@ -85,10 +87,10 @@ import ajax from '../../../shared/utils/ajax'
 			this.projectBase = 'wp-content/projects/2024/rest-of-religion'
 
 			this.chapterNav()
-			this.setATFNavHeight()
 			this.bookHead()
 			this.storyMarkup(true)
 			this.pageLeaves()
+			this.setATFNavHeight()
 			this.seriesRecirc()
 			this.tableOfContents()
 			this.contributorBylines()
@@ -208,10 +210,6 @@ import ajax from '../../../shared/utils/ajax'
 			this.storyImage()
 			this.storyContent()
 
-			if (window.textBalancer) {
-				textBalancer.init()
-			}
-
 			if (firstStory) {
 				this.storyFooter()
 			}
@@ -240,6 +238,9 @@ import ajax from '../../../shared/utils/ajax'
 				const imgHTML = `<img ${srcAttr}="${src}" ${srcsetAttr}="${srcset}" sizes="${sizes}">`
 
 				ftImage.innerHTML = glowingVideoHTML + imgHTML
+
+				const glowVideo = ftImage.querySelector('video')
+				glowVideo.addEventListener('playing', () => glowVideo.pause())
 			}
 		},
 
