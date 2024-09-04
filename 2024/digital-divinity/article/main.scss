@@ -651,6 +651,14 @@ body {
 			.image--right-rail .image__wrapper {
 				border: 8px solid #D74E45;
 				border-radius: 90px 90px 0 0;
+
+				img {
+					filter: grayscale(100%);
+					transition : filter 300ms linear;
+					&:hover {
+						filter: none;
+					}
+				}
 			}
 		}
 
