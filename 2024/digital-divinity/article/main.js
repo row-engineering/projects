@@ -423,7 +423,6 @@ import ajax from '../../../shared/utils/ajax'
 
 		updateATFNav(chapterIdx) {
 			const chapters = this.reorderChapters(chapterIdx)
-			console.log(chapters)
 			chapters.forEach((chapter, idx) => {
 				const item = this.bookListItems[idx]
 				this.updateBookListItem(item, chapters[idx])
