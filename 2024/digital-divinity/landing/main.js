@@ -74,6 +74,10 @@ import ajax from '../../../shared/utils/ajax'
 				this.description.style.setProperty('--height', `${this.description.scrollHeight + 70}px`)
 				this.description.classList.add('expanded')
 				button.innerHTML = 'Read Less <svg><use xlink:href="#chevron"></use></svg>'
+				gtag('event', 'click_read_more', {
+					'link_id': location.href,
+					'link_text': document.title,
+				})
 			}
 		},
 

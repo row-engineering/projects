@@ -290,6 +290,8 @@ import ajax from '../../../shared/utils/ajax'
 				</div>`
 
 			this.globalFooter.insertAdjacentHTML('beforebegin', recircHTML)
+			this.tocRecirc = document.querySelector('.religion-toc--footer')
+			this.addTOCAnalytics()
 		},
 
 		tableOfContents() {
@@ -321,6 +323,25 @@ import ajax from '../../../shared/utils/ajax'
 				</div>`
 
 			this.globalFooter.insertAdjacentHTML('beforebegin', tableOfContents)
+			this.tocFullScreen = document.querySelector('.religion-toc--fullscreen')
+		},
+
+		addTOCAnalytics() {
+			if (this.tocRecirc) {
+				const options = { rootMargin: '0px', threshold: .2 }
+				const observer = new IntersectionObserver((entries) => {
+					entries.forEach((entry) => {
+						if (entry.intersectionRatio === 0) {
+							return false
+						} else {
+							const el = entry.target
+							gtag('event', 'view_footer_recirc')
+							observer.unobserve(el)
+						}
+					})
+				}, options)
+				observer.observe(this.tocRecirc)
+			}
 		},
 
 		tableOfContentsArticles() {
@@ -331,7 +352,7 @@ import ajax from '../../../shared/utils/ajax'
 				chapter.items.forEach((item, itemIdx) => {
 					const isCurrentArticleClass = (this.articleIdx === itemIdx && this.chapterIdx === chapterIdx) ? 'current' : ''
 					articlesHTML += `
-						<a href="/2024/${item.slug}" class="article ${isCurrentArticleClass}" data-title="${item.title}">
+						<a href="/2024/${item.slug}" class="article ${isCurrentArticleClass}" data-title="${item.title.replaceAll('"', '“')}">
 							<div class="title">
 								<p>${chapterIdx + 1}:${itemIdx + 1}</p>
 								<p><span>${item.title}</span></p>
@@ -409,6 +430,10 @@ import ajax from '../../../shared/utils/ajax'
 
 				const firstArticle = this.series.chapters[chapterIdx].items[0]
 				const articlePath = `/2024/${firstArticle.slug}/`
+				gtag('event', 'click_chapter_navigation', {
+					'link_id': location.origin + articlePath,
+					'link_text': firstArticle.title
+				})
 
 				ajax(articlePath, (response) => {
 					this.resetNewChapter(chapterIdx)
@@ -648,8 +673,10 @@ import ajax from '../../../shared/utils/ajax'
 
 			const tableOfContentsBtn = document.querySelector('.religion-head__toc')
 			if (tableOfContentsBtn) {
-				tableOfContentsBtn.addEventListener('click', () => document.body.classList.add('religion-toc-open'))
-				gtag('event', 'click_table_contents')
+				tableOfContentsBtn.addEventListener('click', () => { 
+					document.body.classList.add('religion-toc-open')
+					gtag('event', 'view_table_contents')
+				})
 			}
 
 			const closeTOCBtn = document.querySelector('.close-btn')
@@ -658,18 +685,23 @@ import ajax from '../../../shared/utils/ajax'
 			}
 
 			const toTopTOCBtn = document.querySelector('.to-top-btn')
-			const tableOfContentsContainer = document.querySelector('.religion-toc--fullscreen')
-			if (toTopTOCBtn && tableOfContentsContainer) {
-				toTopTOCBtn.addEventListener('click', () => tableOfContentsContainer.scrollTo(0, 0))
+			if (toTopTOCBtn && this.tocFullScreen) {
+				toTopTOCBtn.addEventListener('click', () => this.tocFullScreen.scrollTo(0, 0))
 			}
 
-			const tableOfContentsLinks = tableOfContentsContainer.querySelectorAll('a')
+			const tableOfContentsLinks = this.tocFullScreen.querySelectorAll('a')
 			tableOfContentsLinks.forEach((link) => {
 				link.addEventListener('click', ()  => {
 					gtag('event', 'click_table_contents', { 'link_id': link.href, 'link_text': link.dataset.title })
 				})
 			})
 
+			const recircLinks = this.tocRecirc.querySelectorAll('a') 
+			recircLinks.forEach((link) => {
+				link.addEventListener('click', ()  => {
+					gtag('event', 'click_footer_recirc', { 'link_id': link.href, 'link_text': link.dataset.title })
+				})
+			})
 			this.chapterNavListeners()
 
 			this.bookmark.addEventListener('click', () => this.copyLink())
