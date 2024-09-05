@@ -552,8 +552,7 @@ body {
 				opacity: 1;
 			}
 
-			@media (orientation: landscape) and (min-width: $desktop), (orientation: portrait) and (min-width: $fullwell) {
-				left: 20px;
+			@media (orientation: landscape), (orientation: portrait) and (min-width: $fullwell) {
         transform: translateX(-25%);
         top: -10px;
 
@@ -568,7 +567,15 @@ body {
 				}
 			}
 
-			@media (orientation: landscape) and (min-width: 1320px), (orientation: portrait) and (min-width: $fullwell) {
+			@media (orientation: landscape) {
+				left: 20px;
+			}
+
+			@media (orientation: portrait) and (min-width: $fullwell) {
+				left: calc((100vw - 30px - $content-width) / 2 / 2);
+			}
+
+			@media (min-width: 1320px) {
 				left: calc((min(100vw, 1500px) - 30px - $xlarge) / 2 / 2);	// screen - <main> padding - content max-width
         top: -14px;
 
