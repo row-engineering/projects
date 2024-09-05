@@ -57,8 +57,6 @@ import ajax from '../../../shared/utils/ajax'
 		},
 
 		init(seriesData) {
-			window._skip_balance_text = true
-
 			this.series = seriesData
 			this.series.chapters.forEach(c => c.items = c.items.reverse())
 

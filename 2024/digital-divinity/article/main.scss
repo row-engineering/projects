@@ -14,7 +14,7 @@ $gothic: 'PirataOne', $sans-serif;
 *	HIDE CONTENT TIL READY *
 *************************/
 * {
-  -webkit-backface-visibility: hidden;
+	-webkit-backface-visibility: hidden;
 }
 
 body {
@@ -264,7 +264,7 @@ body {
 							height: 96%;
 							background: white;
 							border: solid $bright-70;
-        			border-width: 1px 3px 1px 0px;
+							border-width: 1px 3px 1px 0px;
 							box-shadow:
 								inset -1px 0 0 $pumice,
 								inset -2px 0 0 white,
@@ -331,7 +331,7 @@ body {
 							height: 100%;
 							background: white;
 							border: solid $bright-70;
-        			border-width: 1px 3px 1px 0px;
+							border-width: 1px 3px 1px 0px;
 							box-shadow:
 								inset -1px 0 0 $pumice,
 								inset -2px 0 0 white,
@@ -420,7 +420,7 @@ body {
 		position: relative;
 		background-color: var(--body);
 		max-width: 1560px;
-    margin: var(--atf-height, 100vh) auto 0;
+		margin: var(--atf-height, 100vh) auto 0;
 		padding: 0 15px 0 0;
 		border-top: 30px solid $bright-70;
 		border-bottom: 30px solid $bright-70;
@@ -435,7 +435,7 @@ body {
 			border-right: min(calc((100vw - 1500px) / 2), 30px) solid $bright-70;
 		}
 	}
-	
+
 	.post {
 		position: relative;
 		background-color: var(--body);
@@ -463,9 +463,9 @@ body {
 
 	&-leaf {
 		position: absolute;
-    top: 0;
-    height: 100%;
-    border-right: 1px solid black;
+		top: 0;
+		height: 100%;
+		border-right: 1px solid black;
 		pointer-events: none;
 
 		&[data-idx="1"] {
@@ -475,17 +475,17 @@ body {
 
 		&[data-idx="2"] {
 			width: calc(100% - 10px);
-    	left: 5px;
+			left: 5px;
 		}
 
 		&[data-idx="3"] {
 			width: calc(100% - 20px);
-    	left: 10px;
+			left: 10px;
 		}
 
 		&[data-idx="4"] {
 			width: calc(100% - 30px);
-    	left: 15px;
+			left: 15px;
 		}
 
 		@media (orientation: landscape) {
@@ -515,7 +515,7 @@ body {
 			background-color: var(--body);
 			border-bottom: 1px solid black;
 			border-right: 1px solid black;
-			pointer-events: all;			
+			pointer-events: all;
 		}
 
 		@media (orientation: landscape) {
@@ -557,8 +557,8 @@ body {
 			}
 
 			@media (orientation: landscape), (orientation: portrait) and (min-width: $fullwell) {
-        transform: translateX(-25%);
-        top: -10px;
+				transform: translateX(-25%);
+				top: -10px;
 
 				img {
 					width: 45px;
@@ -581,7 +581,7 @@ body {
 
 			@media (min-width: 1320px) {
 				left: calc((min(100vw, 1500px) - 30px - $xlarge) / 2 / 2);	// screen - <main> padding - content max-width
-        top: -14px;
+				top: -14px;
 
 				img {
 					width: 60px;
@@ -749,6 +749,11 @@ body {
 			max-width: 400px;
 			margin-left: auto;
 			margin-right: auto;
+
+			&__title {
+				/* stylelint-disable-next-line declaration-no-important */
+				max-width: none !important;
+			}
 		}
 	}
 
@@ -757,8 +762,8 @@ body {
 			.image--screenshot-ios,
 			.image--screenshot-android,
 			.image--right-rail {
-					/* stylelint-disable-next-line declaration-no-important */
-					margin: 0 10px 20px 20px!important;
+				/* stylelint-disable-next-line declaration-no-important */
+				margin: 0 10px 20px 20px !important;
 			}
 		}
 	}
@@ -1324,7 +1329,7 @@ body {
 					justify-content: space-between;
 					max-width: 1000px;
 					margin: 0 auto;
-					
+
 					img {
 						width: 95px;
 						bottom: 0;
@@ -1374,9 +1379,9 @@ body {
 				background: url(/wp-content/projects/2024/digital-divinity/assets/floral-accent-white.png);
 				background-position: center;
 				background-size: contain;
-				background-repeat: no-repeat;	
+				background-repeat: no-repeat;
 			}
-	
+
 			h6 {
 				font-size: 1.2rem;
 				font-weight: normal;
