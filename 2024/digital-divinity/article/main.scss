@@ -557,8 +557,8 @@ body {
 
 			@media (orientation: landscape) and (min-width: $desktop), (orientation: portrait) and (min-width: $fullwell) {
 				left: calc((min(100vw, 1500px) - 30px - $xlarge) / 2 / 2);	// screen - <main> padding - content max-width
-        transform: translateX(-25%);
-        top: -14px;
+				transform: translateX(-25%);
+				top: -14px;
 
 				img {
 					width: 60px;
@@ -668,9 +668,63 @@ body {
 				}
 			}
 
-			.image--right-rail .image__wrapper {
-				border: 8px solid #D74E45;
-				border-radius: 90px 90px 0 0;
+			$dot-size: 0.2em;
+			$base-contrast: 500%;
+			$line-color: #333;
+			$line-contrast: 190%;
+			$photo-brightness: 99%;
+			$photo-contrast: 190%;   // 5
+			$photo-blur: 0px;        // 6
+			$blend-mode: hard-light; // 7
+
+			.image--right-rail {
+
+				.image__container {
+					border: 5px solid #6eb5da;
+					border-radius: 90px 90px 0 0;
+					overflow: hidden;
+				}
+
+				.image__wrapper {
+
+					filter: contrast($base-contrast);
+					transition : filter mix-blend-mode 180ms linear;
+					overflow: hidden;
+
+					&::before {
+						content: '';
+						position: absolute;
+						top: -50%; // have to scale the halftone layer up since we're rotating it
+						left: -50%;
+						bottom: -50%;
+						right: -50%;
+						background: radial-gradient(circle at center, $line-color, #fff);
+						background-size: $dot-size $dot-size;
+						transform: rotate(20deg);
+					}
+
+					img {
+						mix-blend-mode: $blend-mode;
+						filter: grayscale(1) brightness($photo-brightness) contrast($photo-contrast) blur($photo-blur);
+					}
+
+					&:hover {
+						filter: none;
+						&::before {
+							background: none;
+						}
+						img {
+							filter: none;
+							mix-blend-mode: normal;
+						}
+					}
+				}
+
+
+
+				.figcaption {
+					display: none;
+				}
 			}
 		}
 
