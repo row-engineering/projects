@@ -95,7 +95,7 @@ body {
 		padding: calc(var(--masthead-height, 60px) + 10px) 10px 30px;
 
 		.header-OOV & {
-			position: absolute;	// so it doesn't peak out from content further downpage
+			position: absolute;	// so it doesn't peek out from beneath content further downpage
 		}
 
 		/********* BOOKS LIST *********/
@@ -451,6 +451,7 @@ body {
 
 		&:first-of-type {
 			padding-top: 0;
+			margin-top: calc((100vh - 60px) * -1); // bc of the full-height .religion-head
 		}
 	}
 
@@ -495,13 +496,9 @@ body {
 	&-head {
 		position: sticky;
 		top: 0;
-		height: 60px;
+		height: 100vh;	// so it unsticks as soon as footer TOC comes into view
 		z-index: 15;
 		pointer-events: none;
-
-		.header-OOV & {
-			height: 100vh;	// so it unsticks as soon as footer TOC comes into view
-		}
 
 		&__container {
 			position: absolute;
@@ -556,18 +553,27 @@ body {
 			}
 
 			@media (orientation: landscape) and (min-width: $desktop), (orientation: portrait) and (min-width: $fullwell) {
-				left: calc((min(100vw, 1500px) - 30px - $xlarge) / 2 / 2);	// screen - <main> padding - content max-width
-				transform: translateX(-25%);
-				top: -14px;
+				left: 20px;
+        transform: translateX(-25%);
+        top: -10px;
 
 				img {
-					width: 60px;
+					width: 45px;
 				}
 
 				&::before {
 					text-align: center;
 					left: 25%;
 					transform: translateX(-50%);
+				}
+			}
+
+			@media (orientation: landscape) and (min-width: 1320px), (orientation: portrait) and (min-width: $fullwell) {
+				left: calc((min(100vw, 1500px) - 30px - $xlarge) / 2 / 2);	// screen - <main> padding - content max-width
+        top: -14px;
+
+				img {
+					width: 60px;
 				}
 			}
 		}
@@ -1348,7 +1354,7 @@ body {
 			padding-bottom: 30px;
 			z-index: 15;
 
-			&:after {
+			&::after {
 				content: "";
 				display: block;
 				height: 40px;

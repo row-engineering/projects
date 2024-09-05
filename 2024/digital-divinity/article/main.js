@@ -752,10 +752,10 @@ import ajax from '../../../shared/utils/ajax'
 				this.loadNextArticle()
 			}
 			this.findCurrentArticle()
-			this.setPositions()
+			this.unfixATFNav()
 		},
 
-		setPositions() {
+		unfixATFNav() {
 			const topOfBook = this.articleEls[0]
 			if (topOfBook && topOfBook.getBoundingClientRect().bottom < 0) {
 				if (!this.headerOOV) {
