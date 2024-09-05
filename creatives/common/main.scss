@@ -1,0 +1,254 @@
+@font-face {
+	font-family: "Moderat";
+	src: url("../../../themes/orbis/assets/fonts/Moderat-Regular.woff2") format("woff2"),
+		url("../../../themes/orbis/assets/fonts/Moderat-Regular.woff") format("woff"),
+		url("../../../themes/orbis/assets/fonts/Moderat-Regular.eot?#iefix") format("embedded-opentype");
+	font-weight: normal;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Moderat";
+	src: url("../../../themes/orbis/assets/fonts/Moderat-Bold.woff2") format("woff2"),
+		url("../../../themes/orbis/assets/fonts/Moderat-Bold.woff") format("woff"),
+		url("../../../themes/orbis/assets/fonts/Moderat-Bold.eot?#iefix") format("embedded-opentype");
+	font-weight: bold;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "GT Sectra";
+	src: url("../../../themes/orbis/assets/fonts/GT-Sectra-Book.woff2") format("woff2"),
+		url("../../../themes/orbis/assets/fonts/GT-Sectra-Book.woff") format("woff"),
+		url("../../../themes/orbis/assets/fonts/GT-Sectra-Book.eot?#iefix") format("embedded-opentype");
+	font-weight: normal;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "GT Sectra";
+	src: url("../../../themes/orbis/assets/fonts/GT-Sectra-Book-Italic.woff2") format("woff2"),
+		url("../../../themes/orbis/assets/fonts/GT-Sectra-Book-Italic.woff") format("woff"),
+		url("../../../themes/orbis/assets/fonts/GT-Sectra-Book-Italic.eot?#iefix") format("embedded-opentype");
+	font-weight: normal;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Input Mono";
+	src: url("../../../themes/orbis/assets/fonts/InputMono-Regular.woff2") format("woff2"),
+		url("../../../themes/orbis/assets/fonts/InputMono-Regular.woff") format("woff"),
+		url("../../../themes/orbis/assets/fonts/InputMono-Regular.eot?#iefix") format("embedded-opentype");
+	font-weight: normal;
+	font-style: normal;
+	font-display: swap;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+}
+
+html {
+	font-size: 62.5%; 
+	box-sizing: border-box;
+}
+
+body {
+	overflow-x: hidden;
+	background-color: var(--body);
+	transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+
+.palette-10 {
+	--bright: #0043ef;
+	--accent: #ffe0e0;
+	--body: #fff3f3;
+	--pastel: #b0c6ff;
+	--dmb: #0043ef;
+	--dma: #ffe0e0;
+	--dmo: #fff3f3;
+}
+
+.palette-20 {
+	--bright: #0dcc6c;
+	--accent: #ffe3f4;
+	--body: #fff3fa;
+	--pastel: #78ffbb;
+	--dmb: #0dcc6c;
+	--dma: #ffe3f4;
+	--dmo: #fff3fa;
+}
+
+.palette-30 {
+	--bright: #3ab091;
+	--accent: #f4e3ff;
+	--body: #fbf3ff;
+	--pastel: #87ffe2;
+	--dmb: #3ab091;
+	--dma: #f4e3ff;
+	--dmo: #fbf3ff;
+}
+
+.palette-40 {
+	--bright: #a732d0;
+	--accent: #ffe9cf;
+	--body: #fffbf3;
+	--pastel: #e496ff;
+	--dmb: #a732d0;
+	--dma: #ffe9cf;
+	--dmo: #fffbf3;
+}
+
+.palette-50 {
+	--bright: #d231a0;
+	--accent: #e3fff7;
+	--body: #f3fffc;
+	--pastel: #ff9ce0;
+	--dmb: #d231a0;
+	--dma: #e3fff7;
+	--dmo: #f3fffc;
+}
+
+.palette-60 {
+	--bright: #ef7f31;
+	--accent: #e3fff0;
+	--body: #f3fff9;
+	--pastel: #ffb886;
+	--dmb: #ef7f31;
+	--dma: #e3fff0;
+	--dmo: #f3fff9;
+}
+
+.palette-70 {
+	--bright: #d74e45;
+	--accent: #e3eeff;
+	--body: #f3f7ff;
+	--pastel: #ff8c85;
+	--dmb: #d74e45;
+	--dma: #e3eeff;
+	--dmo: #f3f7ff;
+}
+
+.dark-mode {
+	--white: #262626;
+	--black: #eee;
+	--charcoal: #ddd;
+	--basalt: #ddd;
+	--ash: #cacaca;
+	--pumice: #555555;
+	--body: var(--white);
+	--bright: var(--dma);
+	--accent: var(--pumice);
+	--mast-accent: var(--dma);
+	--mast-color: var(--black);
+	color: var(--black);
+}
+
+*,
+*::before,
+*::after {
+/* Inherit box-sizing to make it easier to change the property for components that leverage other behavior; see https://css-tricks.com/inheriting-box-sizing-probably-slightly-better-best-practice/ */
+box-sizing: inherit;
+}
+
+/*--------------------------------------------------------------
+# Lists
+--------------------------------------------------------------*/
+ul,
+ol {
+margin: 0;
+padding: 0;
+}
+
+ul { list-style: none; }
+
+ol { list-style: decimal; }
+
+li > ul,
+li > ol {
+margin: .5em 0 0 .5em;
+}
+
+dd {
+margin: 0 1.5em 1.5em;
+}
+
+/*--------------------------------------------------------------
+# Misc
+--------------------------------------------------------------*/
+blockquote { margin: 0; }
+
+dfn,
+cite,
+em,
+i {
+font-style: italic;
+}
+
+big {
+font-size: 125%;
+}
+
+pre {
+color: black;
+background: #eee;
+font-family: 'Input Mono', 'SFMono-Regular', 'Roboto Mono', 'Lucida Console', Moaco, Courier, monospace;;
+font-size: 1.5rem;
+line-height: 1.6;
+padding: 1.6em;
+max-width: 100%;
+overflow: auto;
+}
+
+code,
+kbd,
+tt,
+var {
+font-family: 'Input Mono', 'SFMono-Regular', 'Roboto Mono', 'Lucida Console', Monaco, Courier, monospace;
+font-size: 1.5rem;
+}
+
+abbr,
+acronym {
+border-bottom: 1px dotted #666;
+cursor: help;
+}
+
+mark,
+ins {
+background: #fff9c0;
+text-decoration: none;
+}
+
+dt {
+font-weight: bold;
+}
+
+hr {
+background-color: #ccc;
+border: 0;
+height: 1px;
+margin-bottom: 1.5em;
+}
+
+table {
+margin: 0 0 1.5em;
+width: 100%;
+}
+
+/*--------------------------------------------------------------
+# Visibility
+--------------------------------------------------------------*/
+.hidden {
+display: none;
+}
