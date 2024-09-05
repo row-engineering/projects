@@ -93,10 +93,7 @@ body {
 		text-align: center;
 		width: 100%;
 		padding: calc(var(--masthead-height, 60px) + 10px) 10px 30px;
-
-		.header-OOV & {
-			position: absolute;	// so it doesn't peak out from content further downpage
-		}
+		z-index: -1; // so it doesn't peek out from content further downpage
 
 		/********* BOOKS LIST *********/
 
@@ -451,6 +448,7 @@ body {
 
 		&:first-of-type {
 			padding-top: 0;
+			margin-top: calc((100vh - 60px) * -1); // bc of the full-height .religion-head
 		}
 	}
 
@@ -495,13 +493,9 @@ body {
 	&-head {
 		position: sticky;
 		top: 0;
-		height: 60px;
+		height: 100vh;	// so it unsticks as soon as footer TOC comes into view
 		z-index: 15;
 		pointer-events: none;
-
-		.header-OOV & {
-			height: 100vh;	// so it unsticks as soon as footer TOC comes into view
-		}
 
 		&__container {
 			position: absolute;
@@ -1294,7 +1288,7 @@ body {
 			padding-bottom: 30px;
 			z-index: 15;
 
-			&:after {
+			&::after {
 				content: "";
 				display: block;
 				height: 40px;
