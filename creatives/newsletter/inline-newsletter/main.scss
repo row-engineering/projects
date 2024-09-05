@@ -124,6 +124,14 @@
       }
     }
 
+		&.inline-newsletter--digital-divinity {
+			.inline-newsletter__media figure {
+        width: 130px;
+        right: 25px;
+        top: -18px;
+			}
+		}
+
     &__container--stick {
       top: 70px;
     }

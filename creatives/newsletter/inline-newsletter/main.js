@@ -45,10 +45,14 @@ export const InlineNewsletter = {
 	getNLConfig() {
 		let nl = false
 
-		if (!this.userNLStatus.subscribedGlobal) {
-			nl = 'global';
+		if (!this.userNLStatus.subscribedDigitalDivinity) { 
+			if (!this.userNLStatus.subscribedGlobal) {
+				nl = Math.random() <= 0.8 ? 'digital-divinity': 'global'
+			}	
+		} else if (!this.userNLStatus.subscribedGlobal) {
+			nl = 'global'
 		}
-
+		
 		return nl && nlConfig[nl] ? nlConfig[nl] : false
 	},
 
