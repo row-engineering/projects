@@ -12,7 +12,7 @@ import ajax from '../../../shared/utils/ajax'
 		allLoaded: false,
 		headerOOV: false,
 		height: innerHeight,
-		chapterBtns: document.getElementsByClassName('religion-atf__nav-chapter__btn'),
+		chapterLinks: document.getElementsByClassName('religion-atf__nav-chapter__link'),
 		main: document.querySelector('main'),
 		articleEls: document.getElementsByClassName('post--regular'),
 		religionLeaves: document.getElementsByClassName('religion-leaf'),
@@ -124,9 +124,10 @@ import ajax from '../../../shared/utils/ajax'
 			let booksHTML = []
 			chapters.forEach((chapter, idx) => {
 				const currentClass = idx === 2 ? ' religion-atf__nav-chapter--current' : ''
+				const firstArticleSlug = chapter.items[0].slug
 				const bookHTML = `
 					<li class="religion-atf__nav-chapter${currentClass}">
-						<button class="religion-atf__nav-chapter__btn" data-chapter="${chapter.slug}" aria-label="Read articles in ${chapter.name}">
+						<a class="religion-atf__nav-chapter__link" href="/2024/${firstArticleSlug}" data-chapter="${chapter.slug}" aria-label="Read articles in ${chapter.name}">
 							<div class="religion-atf__nav-chapter__book">
 								<div class="religion-atf__nav-chapter__cover">
 									<img src="${this.siteBase}/${chapter.image.small}">
@@ -134,7 +135,7 @@ import ajax from '../../../shared/utils/ajax'
 								<div class="religion-atf__nav-chapter__inside"></div>
 							</div>
 							<span class="religion-atf__nav-chapter__name meta">${chapter.name}</span>
-						</button>
+						</a>
 					</li>
 				`
 				booksHTML.push(bookHTML)
@@ -406,7 +407,7 @@ import ajax from '../../../shared/utils/ajax'
 			const idx3 = currChapter
 			const idx4 = currChapter + 1 <= 4 ? currChapter + 1 : 0
 			const idx5 = currChapter + 2 <= 4 ? currChapter + 2 : currChapter + 2 - 5
-	
+
 			return [
 				chapters[idx1],
 				chapters[idx2],
@@ -423,8 +424,11 @@ import ajax from '../../../shared/utils/ajax'
 			// })
 		},
 
-		selectChapter(btn) {
-			const chapterIdx = this.series.chapters.findIndex(c => c.slug === btn.dataset.chapter)
+		selectChapter(e) {
+			e.preventDefault()
+
+			const link = e.currentTarget
+			const chapterIdx = this.series.chapters.findIndex(c => c.slug === link.dataset.chapter)
 			if (chapterIdx > -1) {
 				this.loading = true
 
@@ -468,7 +472,7 @@ import ajax from '../../../shared/utils/ajax'
 				const currentChapter = this.tocRecirc.querySelector(`.section:nth-of-type(${chapterIdx + 1})`)
 				if (currentChapter) {
 					currentChapter.classList.add('current')
-				}	
+				}
 			}
 
 			// remove from TOC fullscreen
@@ -492,12 +496,13 @@ import ajax from '../../../shared/utils/ajax'
 		},
 
 		updateBookListItem(item, chapter) {
-			const btn = item.querySelector('button')
+			const link = item.querySelector('a')
 			const img = item.querySelector('img')
 			const name = item.querySelector('.religion-atf__nav-chapter__name')
 
-			btn.dataset.chapter = chapter.slug
-			btn.ariaLabel = `Read articles in ${chapter.name}`
+			link.dataset.chapter = chapter.slug
+			link.href = `/2024/${chapter.items[0].slug}`
+			link.ariaLabel = `Read articles in ${chapter.name}`
 
 			img.src = `${this.siteBase}/${chapter.image.small}`
 
@@ -708,7 +713,7 @@ import ajax from '../../../shared/utils/ajax'
 
 			const tableOfContentsBtn = document.querySelector('.religion-head__toc')
 			if (tableOfContentsBtn) {
-				tableOfContentsBtn.addEventListener('click', () => { 
+				tableOfContentsBtn.addEventListener('click', () => {
 					document.body.classList.add('religion-toc-open')
 					gtag('event', 'view_table_contents')
 				})
@@ -731,7 +736,7 @@ import ajax from '../../../shared/utils/ajax'
 				})
 			})
 
-			const recircLinks = this.tocRecirc.querySelectorAll('a') 
+			const recircLinks = this.tocRecirc.querySelectorAll('a')
 			recircLinks.forEach((link) => {
 				link.addEventListener('click', ()  => {
 					gtag('event', 'click_footer_recirc', { 'link_id': link.href, 'link_text': link.dataset.title })
@@ -771,7 +776,7 @@ import ajax from '../../../shared/utils/ajax'
 		},
 
 		chapterNavListeners() {
-			Array.from(this.chapterBtns).forEach(btn => btn.addEventListener('click', (e) => this.selectChapter(e.currentTarget)))
+			Array.from(this.chapterLinks).forEach(link => link.addEventListener('click', (e) => this.selectChapter(e)))
 		},
 
 		copyLink() {
