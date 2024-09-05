@@ -12,7 +12,6 @@ import ajax from '../../../shared/utils/ajax'
 		allLoaded: false,
 		headerOOV: false,
 		height: innerHeight,
-		chapterLinks: document.getElementsByClassName('religion-atf__nav-chapter__link'),
 		main: document.querySelector('main'),
 		articleEls: document.getElementsByClassName('post--regular'),
 		religionLeaves: document.getElementsByClassName('religion-leaf'),
@@ -443,7 +442,6 @@ import ajax from '../../../shared/utils/ajax'
 					this.resetNewChapter(chapterIdx)
 					this.updateATFNav(chapterIdx)
 					this.updateTOC(chapterIdx, 0, false)
-					this.chapterNavListeners()
 					this.removeCurrentArticles()
 					this.saveArticlesData()
 					this.insertContent(response, true)
@@ -711,6 +709,9 @@ import ajax from '../../../shared/utils/ajax'
 			window.addEventListener('popstate', (e) => this.manageHistory(e))
 			window.addEventListener('debouncedresize', () => this.onResize())
 
+			const chapterLinks = document.querySelectorAll('.religion-atf__nav-chapter__link')
+			chapterLinks.forEach(link => link.addEventListener('click', (e) => this.selectChapter(e)))
+
 			const tableOfContentsBtn = document.querySelector('.religion-head__toc')
 			if (tableOfContentsBtn) {
 				tableOfContentsBtn.addEventListener('click', () => {
@@ -742,7 +743,6 @@ import ajax from '../../../shared/utils/ajax'
 					gtag('event', 'click_footer_recirc', { 'link_id': link.href, 'link_text': link.dataset.title })
 				})
 			})
-			this.chapterNavListeners()
 
 			this.bookmark.addEventListener('click', () => this.copyLink())
 		},
@@ -773,10 +773,6 @@ import ajax from '../../../shared/utils/ajax'
 					this.headerOOV = false
 				}
 			}
-		},
-
-		chapterNavListeners() {
-			Array.from(this.chapterLinks).forEach(link => link.addEventListener('click', (e) => this.selectChapter(e)))
 		},
 
 		copyLink() {
