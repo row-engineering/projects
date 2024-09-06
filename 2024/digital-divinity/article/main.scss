@@ -1281,7 +1281,6 @@ body {
 					&.current {
 						color: $bright-70;
 						pointer-events: none;
-						order: -1;
 
 						&:after {
 							border-bottom: dashed 1px $bright-70;
@@ -1300,6 +1299,7 @@ body {
 
 				&.current {
 					display: block;
+					order: -1;
 				}
 			}
 
