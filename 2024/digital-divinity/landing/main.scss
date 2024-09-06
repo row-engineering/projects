@@ -495,11 +495,17 @@ body {
 	&__contributors {
 		padding: 2.5rem 0 2rem;
 
-		p {
+		p, a {
 			font-family: $monospace;
 			font-size: 1.2rem;
 			line-height: 1.5;
 			color: white;
+		}
+		a {
+			border-bottom: 0;
+			&:hover {
+				border-bottom: 1px solid var(--bright);
+			}
 		}
 	}
 

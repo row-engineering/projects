@@ -195,6 +195,7 @@ body {
 						color: white;
 						font-size: 1rem;
 						margin-top: 15px;
+						word-spacing: -0.2em;
 					}
 
 					// CURRENT CHAPTER
@@ -682,25 +683,28 @@ body {
 
 				.figcaption {
 					display: none;
+					font-size: 10px;
+					text-align: right;
 				}
 			}
-
-			$dot-size: 0.2em;
-			$base-contrast: 500%;
-			$line-color: #333;
-			$line-contrast: 190%;
-			$photo-brightness: 99%;
-			$photo-contrast: 190%;   // 5
-			$photo-blur: 0px;        // 6
-			$blend-mode: hard-light; // 7
 
 			.image--right-rail {
 
 				.image__container {
-					border: 5px solid #6eb5da;
+					border: 3px solid #ffda08;
 					border-radius: 90px 90px 0 0;
 					overflow: hidden;
 				}
+
+				/* Profile Images - once configuration is finalized these could just be consildated as values */
+				$dot-size: 0.1em;
+				$base-contrast: 250%;
+				$line-color: #555;
+				$line-contrast: 80%;
+				$photo-brightness: 70%;
+				$photo-contrast: 100%;
+				$photo-blur: 0px;
+				$blend-mode: hard-light;
 
 				.image__wrapper {
 
@@ -737,10 +741,11 @@ body {
 					}
 				}
 
-
-
 				.figcaption {
-					display: none;
+					display: block;
+					&__caption {
+						display: none;
+					}
 				}
 			}
 		}
@@ -1106,7 +1111,7 @@ body {
 						}
 
 						.title {
-							max-width: 345px;
+							max-width: 450px;
 						}
 
 						div:first-child {
@@ -1424,11 +1429,17 @@ body {
 			background-color: black;
 		}
 
-		p {
+		p, a {
 			font-family: $monospace;
 			font-size: 1.2rem;
 			line-height: 1.5;
 			color: white;
+		}
+		a {
+			border-bottom: 0;
+			&:hover {
+				border-bottom: 1px solid var(--bright);
+			}
 		}
 	}
 
