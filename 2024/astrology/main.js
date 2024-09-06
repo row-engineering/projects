@@ -13,6 +13,7 @@ import loadScript from '../../shared/utils/load-script'
 
 			this.initHeader()
 			this.initInlineCards()
+			this.replaceDividers()
 		},
 
 		initHeader() {
@@ -213,6 +214,17 @@ import loadScript from '../../shared/utils/load-script'
 
 			const inlineCards = document.querySelectorAll('.post-content .astrology-card')
 			inlineCards.forEach((s) => observer.observe(s))
+		},
+
+		replaceDividers() {
+			const dividers = document.querySelectorAll('hr, .chapter_break')
+			dividers.forEach(d => {
+				d.outerHTML = `
+					<span class="chapter_break">
+						<img src="/wp-content/projects/2024/astrology/assets/divider.png">
+					</span>
+				`
+			})
 		}
 	}
 
