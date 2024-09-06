@@ -675,7 +675,7 @@ body {
 				min-width: 172px!important;
 
 				img {
-					filter: grayscale(100%);
+					filter: grayscale(50%);
 					transition : filter 300ms linear;
 					&:hover {
 						filter: none;
@@ -688,6 +688,42 @@ body {
 					text-align: right;
 				}
 			}
+
+			.image--screenshot-ios,
+			.image--screenshot-android  {
+				.image__wrapper {
+					box-shadow: none;
+					border: 0;
+				}
+			}
+			
+
+			.image--screenshot-ios {
+				.image__wrapper {
+					
+					padding: 6px;
+
+					img {
+						border-radius: 24px;
+					}
+
+					&::before {
+						top: 6px;
+						width: 44%;
+						height: 18px;
+						border-radius: 0 0 8px 8px;
+					}
+				}
+			}
+
+			// .image--screenshot-ios.image--screenshot-tall .image__wrapper {
+			// 	padding: 6px;
+			// .image--screenshot-ios .image__wrapper::before {
+			// 	top: 6px;
+			// 	width: 44%;
+			// 	height: 18px;
+			// 	border-radius: 0 0 8px 8px;
+			// }
 
 			.image--right-rail {
 
