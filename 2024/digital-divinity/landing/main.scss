@@ -164,7 +164,7 @@ body {
 		font-family: $gothic;
 		font-size: 2.4rem;
 		color: black;
-		line-height:1.2;
+		line-height: 1.2;
 
 		img {
 			width: 68px;
@@ -197,6 +197,12 @@ body {
 		p {
 			font-family: $serif;
 			color: black;
+
+			br {
+				content: "";
+				display: block;
+				margin-bottom: 20px;
+			}
 
 			&.tall {
 				max-height: 450px;
@@ -268,7 +274,7 @@ body {
 
 	.articles {
 		max-width: 760px;
-    margin: 40px auto 0;
+		margin: 40px auto 0;
 	}
 
 	.sponsor {
@@ -308,13 +314,12 @@ body {
 			width: 100%;
 			display: block;
 			content: "";
-			background: #FEF1E2;
 			position: absolute;
 			top: 0;
 			left: 0;
 			border-radius: 450px 450px 0 0;
 			z-index: 0;
-			border: 3px solid black;
+			border: 4px solid #D74E45;
 		}
 	}
 
@@ -326,7 +331,7 @@ body {
 
 		img {
 			min-height: 207px;
-			max-width: 160px;
+			max-width: 200px;
 			margin: auto;
 			margin-bottom: 20px;
 		}
@@ -386,9 +391,10 @@ body {
 			}
 
 			&:visited {
-				color: #C08683;
+				color: #666666;
+
 				&:after {
-					border-bottom: dashed 1px #C08683;
+					border-bottom: dashed 1px #666666;
 				}
 			}
 
@@ -408,18 +414,15 @@ body {
 			margin-bottom: 45px;
 		}
 
-.chapters {
-	padding: 70px;
-}
+		.chapters {
+			padding: 70px 70px 10px 70px;
+		}
+
 		.chapter_section {
 			margin-bottom: 80px;
 
 			img {
 				margin-bottom: 30px;
-			}
-
-			h3 {
-				margin-bottom: 35px;
 			}
 
 			.article {
@@ -433,20 +436,23 @@ body {
 
 				div:first-child {
 					p:first-child {
-						padding-right: 10px;
-						background: #FEF1E2;
 						position: relative;
 						z-index: 1;
+						font-size: 2rem;
+						background: white;
+						padding-right: 10px;
 					}
 
 					p:nth-child(2) {
 						margin-bottom: 0;
+						max-width: 460px;
 
 						span {
-							background-color: #FEF1E2;
-							z-index: 1;
 							position: relative;
+							z-index: 1;
+							font-size: 2rem;
 							padding-right: 12px;
+							background-color: white;
 						}
 					}
 				}
@@ -457,8 +463,9 @@ body {
 					position: relative;
 					z-index: 1;
 					padding-left: 12px;
+					font-size: 2rem;
 					font-style: italic;
-					background-color: #FEF1E2;
+					background-color: white;
 				}
 
 				&:after {
@@ -472,16 +479,22 @@ body {
 					margin-bottom: 0.5rem;
 				}
 
-
 				&.current {
 					&:before {
 						top: 0;
 					}
 				}
+
 				.religion {
 					display: block;
 				}
 			}
+		}
+	}
+
+	@media (min-width: $desktop) {
+		&__desc p {
+			font-size: 2rem;
 		}
 	}
 }
@@ -517,8 +530,10 @@ body {
 
 .footer {
 	background-color: $bright-70;
+
 	.footer-menu .menu__item a {
 		border-bottom: 1px solid $bright-70;
+
 		&:hover {
 			border-bottom: 1px solid white;
 		}
@@ -555,7 +570,7 @@ body {
 		left: 6px;
 		top: 7px;
 		width: calc(100% - 6px);
-		height: calc(100% + 7px);;
+		height: calc(100% + 7px);
 	}
 
 	&[data-idx="4"] {

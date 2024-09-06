@@ -13,6 +13,7 @@ $gothic: 'PirataOne', $sans-serif;
 /*************************
 *	HIDE CONTENT TIL READY *
 *************************/
+// fix glitchyness with text with background color on table of contents in safari
 * {
 	-webkit-backface-visibility: hidden;
 }
@@ -1056,10 +1057,10 @@ body {
 						}
 
 						&:visited {
-							color: #C08683;
+							color: #bebebe;
 
 							&:after {
-								border-bottom: dashed 1px #C08683;
+								border-bottom: dashed 1px #bebebe;
 							}
 						}
 
@@ -1270,6 +1271,8 @@ body {
 
 			// MAIN CONTENT
 			.religion-toc__content {
+				display: flex;
+				flex-direction: column;
 				padding: 0 30px;
 			}
 
@@ -1278,6 +1281,7 @@ body {
 					&.current {
 						color: $bright-70;
 						pointer-events: none;
+						order: -1;
 
 						&:after {
 							border-bottom: dashed 1px $bright-70;
