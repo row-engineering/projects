@@ -13,6 +13,7 @@ $gothic: 'PirataOne', $sans-serif;
 /*************************
 *	HIDE CONTENT TIL READY *
 *************************/
+// fix glitchyness with text with background color on table of contents in safari
 * {
 	-webkit-backface-visibility: hidden;
 }
@@ -1051,10 +1052,10 @@ body {
 						}
 
 						&:visited {
-							color: #C08683;
+							color: #bebebe;
 
 							&:after {
-								border-bottom: dashed 1px #C08683;
+								border-bottom: dashed 1px #bebebe;
 							}
 						}
 
