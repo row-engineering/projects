@@ -88,9 +88,11 @@ import ajax from '../../../shared/utils/ajax'
 			this.storyMarkup(true)
 			this.pageLeaves()
 			this.setATFNavHeight()
-			this.tableOfContents()
-			this.seriesRecirc()
 
+			setTimeout(() => {
+				this.tableOfContents()
+				this.seriesRecirc()
+			}, 0);
 
 			this.bookListItems = document.querySelectorAll('.religion-atf__nav-chapter')
 			this.currentBook = document.querySelector('.religion-atf__book')
