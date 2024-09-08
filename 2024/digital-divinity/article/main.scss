@@ -1242,6 +1242,7 @@ body {
 				margin: 0 auto;
 				font-family: $monospace;
 				font-size: 1.2rem;
+				text-transform: uppercase;
 				display: flex;
 				align-items: center;
 				justify-content: center;
@@ -1390,6 +1391,7 @@ body {
 			.to-top-btn {
 				color: white;
 				font-size: 1.2rem;
+				text-transform: uppercase;
 				display: block;
 				margin: 50px auto 35px;
 
@@ -1460,13 +1462,13 @@ body {
 		margin: auto;
 		padding: 30px 0 2rem;
 		border-top: 1px solid white;
+		background-color: black;
 
 		&__container {
 			position: relative;
 			z-index: 15;
 			width: 100vw;
 			padding: 0 20px 50px;
-			background-color: black;
 		}
 
 		p, a {

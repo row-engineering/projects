@@ -8,7 +8,7 @@ import ajax from '../../../shared/utils/ajax'
 			this.initHeader()
 			this.fetchFeed()
 			this.pageLeaves()
-			this.addFooterCredits()
+			this.contributorCredits()
 		},
 
 		fetchFeed() {
@@ -127,22 +127,35 @@ import ajax from '../../../shared/utils/ajax'
 			main.insertAdjacentHTML('beforeend', '<div class="religion-leaf" data-idx="1"></div><div class="religion-leaf" data-idx="2"></div><div class="religion-leaf" data-idx="3"></div><div class="religion-leaf" data-idx="4"></div><div class="religion-leaf" data-idx="5"></div>')
 		},
 
-		addFooterCredits() {
-			let footer = document.querySelector('footer')
-			footer.insertAdjacentHTML('beforebegin', `<footer class="post-footer">
-			<div class="post-footer__contributors">
-				<p><strong>Illustration:</strong> <a href="https://glenn-harvey.com/" target="_blank">Glenn Harvey</a></p>
-				<p><strong>Design:</strong> Joanne Lee</p>
-				<p><strong>Reporters:</strong> Annie Banerji, Almaas Masood</p>
-				<p><strong>Associate Producer:</strong> Juanita Ceballos</p>
-				<p><strong>Editors:</strong> Amruta Byatnal, Durga M Sengupta, Itika Sharma Punit</p>
-				<p><strong>Fact Checker:</strong> Darya Marchenkova</p>
-				<p><strong>Copy Editor:</strong> Mithila Phadke</p>
-				<p><strong>Development:</strong> Anna Rasshivkina, Lily Lou</p>
-				<p><strong>Product:</strong> Jane O'Donoghue, <a href="https://donohoe.dev/" target="_blank">Michael Donohoe</a></p>
-				<p>This project was supported by a grant from the <a href="https://www.hluce.org/" target="_blank">Henry Luce Foundation</a>.</p>
-			</div></footer>`)
+		contributorCredits() {
+			const el = document.getElementById('additional-contributors') || false
+			if (el) {
+				return
+			}
+			fetch(`${_row.cdn}/wp-content/projects/2024/digital-divinity/assets/credits.html?20`)
+				.then(response => {
+					if (response.ok) {
+						return response.text()
+					}
+					return false
+				})
+				.then(html => {
+					if (html) {
+						document.querySelector('footer').insertAdjacentHTML('beforebegin', [
+							'<footer class="post-footer">',
+								'<div class="post-footer__contributors">',
+									html,
+								'</div>',
+							'</footer>'].join('')
+						);
+					}
+				})
+				.catch(error => {
+					console.error('Error loading HTML credits:', error)
+				}
+			)
 		}
+
 	}
 
 	RestOfReligion.init()
