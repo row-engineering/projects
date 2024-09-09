@@ -321,7 +321,7 @@ import ajax from '../../../shared/utils/ajax'
 					</div>
 					<div class="religion-toc__head">
 						<a class="landing-page-link" aria-label="Go to project landing page" href="/series/digital-divinity/">
-							<img src="${this.siteBase}/${this.projectBase}/assets/books-icon.svg">
+							<img src="${_row.cdn}/${this.projectBase}/assets/books-icon.svg">
 						</a>
 						<img class="floral-accent" src="${_row.cdn}/${this.projectBase}/assets/floral-accent-white.png">
 						Table of Contents
