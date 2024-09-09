@@ -23,8 +23,14 @@ import ajax from '../../../shared/utils/ajax'
 		initHeader() {
 			const header = document.querySelector('.archive-header')
 			if (header) {
-				const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : _row.cdn + '/'
-				header.innerHTML = `<img src="${base}wp-content/projects/2024/digital-divinity/landing/assets/header.svg"><div class="dek"><img src="${base}wp-content/projects/2024/digital-divinity/assets/rabbit.webp" class="left" alt="Illustration of rabbit facing text">Short deck goes across here about religions around the world<img class="right" src="${base}wp-content/projects/2024/digital-divinity/assets/rabbit.webp" alt="Illustration of rabbit facing text"></div>`
+				this.base = _row && _row.cdn ? _row.cdn : ''
+				header.innerHTML = `
+					<img src="${this.base}/wp-content/projects/2024/digital-divinity/landing/assets/header.svg">
+					<div class="dek">
+						<img src="${this.base}/wp-content/projects/2024/digital-divinity/assets/rabbit.webp" class="left" alt="Illustration of rabbit facing text">
+						Short deck goes across here about religions around the world
+						<img class="right" src="${this.base}/wp-content/projects/2024/digital-divinity/assets/rabbit.webp" alt="Illustration of rabbit facing text">
+					</div>`
 
 				const borderIllosHTML = `
 					<div class="border-illos">
@@ -57,7 +63,7 @@ import ajax from '../../../shared/utils/ajax'
 		collapseDescription() {
 			const tooTall = this.description.clientHeight > 450
 			if (tooTall) {
-				const expandBtnHTML = '<div class="expand-container"><button>READ MORE <svg><use xlink:href="#chevron"></use></svg></button></div>'
+				const expandBtnHTML = '<div class="expand-container"><button>Read More <svg><use xlink:href="#chevron"></use></svg></button></div>'
 				this.description.classList.add('tall')
 				this.description.insertAdjacentHTML('beforeend', expandBtnHTML)
 				const expandBtn = this.description.querySelector('.expand-container button')
@@ -95,13 +101,11 @@ import ajax from '../../../shared/utils/ajax'
 
 			if (response && response.chapters) {
 				let markup = `<div class="sponsor unloaded">
-						<a href="https://www.hluce.org/" target="_blank" aria-label="read more about the Henry Luce Foundation">Supported by <img data-src="/wp-content/projects/2024/digital-divinity/assets/luce-logo.svg" alt="Henry Luce Foundation logo"></a>
+						<a href="https://www.hluce.org/" target="_blank" aria-label="read more about the Henry Luce Foundation">Supported by <img data-src="${this.base}/wp-content/projects/2024/digital-divinity/assets/luce-logo.svg" alt="Henry Luce Foundation logo"></a>
 					</div><div class="chapters">`;
 				response.chapters.forEach((chapter, chapterIdx) => {
-					const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : _row.cdn
-
 					markup += `<div class="chapter_section unloaded">
-						<img data-src="${base}${chapter.image.small}" alt="Chapter cover for ${chapter.name}">
+						<img data-src="${this.base}${chapter.image.small}" alt="Chapter cover for ${chapter.name}">
 					<h3>${chapter.name}</h3>`
 
 					chapter.items.forEach((item, idx) => {
