@@ -209,37 +209,56 @@ import ajax from '../../../shared/utils/ajax'
 			this.storyContent()
 
 			if (firstStory) {
+				if (window.LazyLoad) {
+					LazyLoad.observe(content)
+				} else {
+					window.addEventListener('lazyloadReady', () => LazyLoad.observe(content))
+				}
+
 				this.storyFooter()
 			}
 		},
 
 		storyImage() {
 			const currentArticle = this.articles[this.loadedIdx]
+
+			// we expect the featured image will not be displayed b/c of the hide-lead-image flag
 			const ftImage = currentArticle.el.querySelector('.post-header__image .image__wrapper')
 			if (ftImage) {
-				const srcAttr = ftImage.querySelector('[data-src]') ? 'data-src' : 'src'
-				const srcsetAttr = ftImage.querySelector('[data-src]') ? 'data-srcset' : 'srcset'
-
-				const glowingVideoHTML = `
-					<div class="glow-video">
-						<video poster="${_row.cdn}/${this.projectBase}/assets/white.jpg" preload="auto" video autoplay loop muted playsinline>
-							<source src="${_row.cdn}/${this.projectBase}/assets/white.webm" type="video/webm">
-							<source src="${_row.cdn}/${this.projectBase}/assets/white.mp4" type="video/mp4">
-						</video>
-					</div>
-				`
-
-				// TO DO: adjust image srcset, sizes
-				const src = currentArticle.image.small
-				const srcset = `${currentArticle.image.small} 480w, ${currentArticle.image.large} 1000w`
-				const sizes = '(min-width: 1000px) 400px, (orientation: landscape) calc(50vw - 100px), calc(100vw - 100px)'
-				const imgHTML = `<img ${srcAttr}="${src}" ${srcsetAttr}="${srcset}" sizes="${sizes}">`
-
-				ftImage.innerHTML = glowingVideoHTML + imgHTML
-
-				const glowVideo = ftImage.querySelector('video')
-				glowVideo.addEventListener('playing', () => glowVideo.pause())
+				ftImage.parentElement.removeChild(ftImage)
 			}
+
+			const glowingVideoHTML = `
+				<div class="glow-video">
+					<video poster="${_row.cdn}/${this.projectBase}/assets/white.jpg" preload="auto" video autoplay loop muted playsinline>
+						<source src="${_row.cdn}/${this.projectBase}/assets/white.webm" type="video/webm">
+						<source src="${_row.cdn}/${this.projectBase}/assets/white.mp4" type="video/mp4">
+					</video>
+				</div>
+			`
+
+			// TO DO: adjust image srcset, sizes
+			const src = currentArticle.image.small
+			const srcset = `${currentArticle.image.small} 480w, ${currentArticle.image.large} 1000w`
+			const sizes = '(min-width: 1000px) 400px, (orientation: landscape) calc(50vw - 100px), calc(100vw - 100px)'
+			const imgHTML = `<img data-src="${src}" data-srcset="${srcset}" sizes="${sizes}">`
+
+			const featuredIlloHTML = `
+				<figure class="post-header__image image image--portrait unloaded">
+					<div class="image__container">
+						<div class="image__wrapper">
+							${glowingVideoHTML}
+							${imgHTML}
+						</div>
+					</div>
+				</figure>
+			`
+
+			const postHeader = currentArticle.el.querySelector('.post-header')
+			postHeader.insertAdjacentHTML('beforeend', featuredIlloHTML)
+
+			const glowVideo = postHeader.querySelector('video')
+			glowVideo.addEventListener('playing', () => glowVideo.pause())
 		},
 
 		storyContent() {
