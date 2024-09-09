@@ -82,7 +82,7 @@ const resolveSymlinks = () => {
   })
 }
 const compileCSS = () => {
-  return gulp.src(['@(code|20**|series|pages)/**/main.scss', '!**/node_modules/**/main.scss'], {base: './'})
+  return gulp.src(['@(code|20**|series|pages|creatives)/**/main.scss', '!**/node_modules/**/main.scss'], {base: './'})
     .pipe(scss())
     .on('error', streamError)
     .pipe(stylelint({ reporters: [{formatter: 'string', console: true }] }))
@@ -91,7 +91,7 @@ const compileCSS = () => {
     .pipe(gulp.dest('.'))
 }
 const minifyCSS = () => {
-  return gulp.src(['@(code|20**|series|pages)/**/style.css', '!**/node_modules/**/style.css'], {base: './'})
+  return gulp.src(['@(code|20**|series|pages|creatives)/**/style.css', '!**/node_modules/**/style.css'], {base: './'})
     .pipe(cleanCSS())
     .on('error', streamError)
     .pipe(rename({ suffix: '.min' }))
@@ -102,7 +102,7 @@ const minifyCSS = () => {
   Scripts
 */
 const compileJS = (done) => {
-  glob('@(code|20**|series|pages)/**/main.js', { ignore: '**/node_modules/**/main.js' }, (err, entries) => {
+  glob('@(code|20**|series|pages|creatives)/**/main.js', { ignore: '**/node_modules/**/main.js' }, (err, entries) => {
     if (err) done(err)
 
     const streams = entries.map((entry) => {
@@ -119,7 +119,7 @@ const compileJS = (done) => {
   })
 }
 const minifyJS = (done) => {
-  glob('@(code|20**|series|pages)/**/script.js', { ignore: '**/node_modules/**/script.js' }, (err, entries) => {
+  glob('@(code|20**|series|pages|creatives)/**/script.js', { ignore: '**/node_modules/**/script.js' }, (err, entries) => {
     if (err) done(err)
 
     const streams = entries.map((entry) => {
@@ -138,9 +138,9 @@ const minifyJS = (done) => {
   Watch for Changes
 */
 const watch = () => {
-  gulp.watch(['(code|20**|series|pages)/**/main.js', 'shared/**/*.js'], compileJS)
+  gulp.watch(['(code|20**|series|pages|creatives)/**/main.js', 'shared/**/*.js'], compileJS)
   gulp.watch('symlinked-styles/*.scss', resolveSymlinks)
-  gulp.watch(['(code|20**|series|pages)/**/main.scss', 'shared/**/*.scss'], compileCSS)
+  gulp.watch(['(code|20**|series|pages|creatives)/**/main.scss', 'shared/**/*.scss'], compileCSS)
 }
 
 /***************************** Exported Tasks *****************************/

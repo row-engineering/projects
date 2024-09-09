@@ -1,0 +1,64 @@
+@import '../../../symlinked-styles/production/variables';
+
+.placement#read-more-article {
+	max-width: initial;
+
+	.recirc {
+		width: calc(100vw - 4rem);
+		margin: 0 20px 30px 20px;
+		padding: 15px 0 0;
+		overflow: visible;
+		border-top: $default-border;
+		border-bottom: $accent-border;
+
+		&__title {
+			margin-bottom: 1.2rem;
+		}
+
+		&__stories {
+			padding: 0;
+		}
+
+		&__story {
+			display: flex;
+			flex-direction: row-reverse;
+			justify-content: space-between;
+			width: 100%;
+			min-height: 56px;
+			padding: 15px 0;
+			margin: 0;
+			border-top: 1px solid var(--pumice, $pumice);
+
+			&::before {
+				content: none;
+			}
+
+			&-img img {
+				margin: 0 0 0 15px;
+				width: 100px;
+			}
+
+			&-hed {
+				font-weight: normal;
+				margin: 0;
+			}
+		}
+
+		@media (min-width: $tablet) {
+			float: right;
+			width: 330px;
+
+			&__story-img img {
+				width: 150px;
+			}
+		}
+
+		@media (min-width: $maxwidth) and (max-width: $mw-plus) {
+			margin-right: calc(($mw-plus - 100vw) / 2);
+		}
+
+		@media (min-width: $mw-plus) {
+			margin-right: 0;
+		}
+	}
+}

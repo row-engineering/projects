@@ -1,0 +1,359 @@
+<html>
+  <head>
+    <script src="../../common/script.js"></script>
+    <link rel="stylesheet" href="../../common/style.css"></link>
+    <style>
+      .podcast-player {
+        background-color: #262626;
+        border: 1px solid #cacaca;
+        border-radius: 10px;
+      }
+
+      .podcast-player__wrapper {
+        display: grid;
+        grid-template-areas:
+          "thumb episode"
+          "links listen";
+        grid-template-columns: auto 1fr;
+        grid-column-gap: 15px;
+        padding: 20px;
+      }
+
+      .podcast-player__wrapper > a:first-child {
+        grid-area: thumb;
+      }
+
+      .podcast-player--promo .podcast-player__thumbnail {
+        grid-area: thumb;
+        width: 80px;
+        height: 80px;
+        margin: 0;
+      }
+
+      .podcast-player__thumbnail img {
+        width: 100%;
+        height: 100%;
+      }
+
+      .podcast-player__episode {
+        grid-area: episode;
+        color: white;
+      }
+
+      .podcast-player--promo .podcast-player__episode-title {
+        font-family: Moderat, sans-serif;
+        font-size: 16px;
+        margin-top: 0;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .podcast-player--promo .podcast-player__episode-title a {
+        color: white;
+        text-decoration: none;
+      }
+
+      .podcast-player__episode-desc {
+        margin: 5px 0 0;
+        font-size: 12px;
+      }
+
+      .podcast-player__episode-desc p {
+        color: white;
+        font-family: Moderat, sans-serif;
+        font-size: 12px;
+        line-height: 1.25;
+        margin: 0;
+      }
+
+      .podcast-player__episode-desc p a {
+        text-decoration: none;
+        color: white;
+      }
+
+      .podcast-player__links {
+        grid-area: links;
+        display: flex;
+        justify-content: space-between;
+        margin-top: 15px;
+        padding-bottom: 5px;
+      }
+
+      .social_links {
+        display: flex;
+        align-items: flex-end;
+        column-gap: 12px;
+      }
+
+      .social_links span {
+        display: none;
+      }
+
+      .social_links svg {
+        fill: white;
+        width: 15px;
+        height: 15px;
+      }
+
+      .social_links svg:hover {
+        opacity: 0.5;
+        transition: opacity 150ms ease-out;
+      }
+
+      .button {
+        display: flex;
+        justify-content: center;
+        grid-area: listen;
+        font-size: 12px;
+        font-family: "Input Mono", monospace;
+        letter-spacing: 1px;
+        background-color: #262626;
+        color: white;
+        border: 1px solid white;
+        border-radius: 5px;
+        height: 23px;
+        line-height: 23px;
+        white-space: nowrap;
+        padding: 0 10px;
+        text-decoration: none;
+        text-align: center;
+        margin-top: 15px;
+      }
+
+      .button:hover {
+        color: #262626;
+        background-color: white;
+      }
+
+      .button svg {
+        fill: #1db954;
+        width: 15px;
+        height: 15px;
+        margin: 3px 5px 4px 0;
+      }
+
+      .button:hover svg {
+        fill: #262626;
+      }
+
+      @media (max-width: 250px) {
+        .podcast-player__wrapper {
+          padding: 10px;
+          grid-column-gap: 10px;
+        }
+
+        .podcast-player--promo .podcast-player__episode-title {
+          margin-bottom: 5px;
+          font-size: 14px;
+        }
+
+        .podcast-player--promo .podcast-player__thumbnail {
+          width: 75px;
+          height: 75px;
+        }
+
+        .podcast-player__episode-desc {
+          margin-top: 0;
+        }
+      }
+
+      @media (min-width: 320px) and (max-width: 540px) {
+        .podcast-player__episode-desc p {
+          font-size: 14px;
+        }
+      }
+
+      @media (min-width: 540px) {
+        .podcast-player--promo .podcast-player__thumbnail {
+          width: 115px;
+          height: 115px;
+        }
+
+        .podcast-player__wrapper {
+          grid-template-areas:
+            "thumb episode episode"
+            "thumb links listen";
+          padding: 20px 30px;
+          grid-template-columns: auto 1fr;
+          grid-column-gap: 30px;
+        }
+
+        .podcast-player--promo .podcast-player__episode-title {
+          margin-bottom: 10px;
+          font-size: 22px;
+        }
+
+        .podcast-player__episode-desc p {
+          font-size: 16px;
+        }
+
+        .social_links span {
+          display: inline;
+          color: white;
+          font-size: 12px;
+          font-family: "Input Mono", monospace;
+          letter-spacing: 1px;
+        }
+
+        .button {
+          padding: 0 35px;
+        }
+      }
+    </style>
+  </head>
+  <body style="overflow:hidden">
+    <div class="podcast-player__container">
+      <div class="podcast-player podcast-player--promo">
+        <div class="podcast-player__wrapper">
+          <a
+            href="https://open.spotify.com/show/4mqFZZV8DMVeN80VwUumP4"
+            target="_parent"
+            class="promo-link"
+          >
+            <figure class="podcast-player__thumbnail">
+              <img
+                alt="Long Reads thumbnail"
+                src="/wp-content/uploads/listen/long-reads/thumbnail.jpg"
+              />
+            </figure>
+          </a>
+          <div class="podcast-player__episode">
+            <h3 class="podcast-player__episode-title">
+              <a
+                href="https://open.spotify.com/show/4mqFZZV8DMVeN80VwUumP4"
+                target="_parent"
+                class="promo-link"
+                >Long Reads</a
+              >
+            </h3>
+            <div class="podcast-player__episode-desc">
+              <p>
+                <a
+                  href="https://open.spotify.com/show/4mqFZZV8DMVeN80VwUumP4"
+                  target="_parent"
+                  class="promo-link"
+                >
+                  In this new audio series, we bring you our best feature-length
+                  articles, narrated by us.
+                </a>
+              </p>
+            </div>
+          </div>
+          <div class="podcast-player__links">
+            <div class="social_links">
+              <span>SUBSCRIBE</span>
+              <a
+                class="spotify-link meta"
+                href="https://open.spotify.com/show/4mqFZZV8DMVeN80VwUumP4"
+                target="_parent"
+                rel="noopener noreferrer"
+                aria-label="spotify link"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                  version="1.1"
+                  id="Layer_1"
+                  x="0px"
+                  y="0px"
+                  viewBox="0 0 400 400"
+                  xml:space="preserve"
+                >
+                  <style type="text/css">
+                    .st0 {
+                      fill-rule: evenodd;
+                      clip-rule: evenodd;
+                    }
+                  </style>
+                  <path
+                    class="st0"
+                    d="M318.3,177.3c-64.5-38.3-170.8-41.8-232.4-23.1c-9.9,3-20.3-2.6-23.3-12.5c-3-9.9,2.6-20.3,12.5-23.3  c70.6-21.5,188.1-17.3,262.3,26.7c8.9,5.3,11.8,16.8,6.5,25.6C338.7,179.7,327.2,182.6,318.3,177.3z M316.2,234  c-4.5,7.3-14.1,9.6-21.5,5.1c-53.8-33-135.7-42.6-199.3-23.3c-8.2,2.5-17-2.1-19.4-10.4c-2.5-8.2,2.2-16.9,10.4-19.4  c72.6-22,162.9-11.4,224.7,26.6C318.4,217.1,320.7,226.7,316.2,234z M291.7,288.5c-3.6,5.9-11.3,7.8-17.1,4.2  c-47-28.7-106.1-35.2-175.7-19.3c-6.7,1.5-13.4-2.7-14.9-9.4c-1.5-6.7,2.7-13.4,9.4-14.9c76.2-17.4,141.5-9.9,194.2,22.3  C293.5,274.9,295.3,282.6,291.7,288.5z M200,0C89.6,0,0,89.6,0,200c0,110.5,89.6,200,200,200c110.5,0,200-89.5,200-200  C400,89.6,310.5,0,200,0z"
+                  />
+                </svg>
+              </a>
+              <a
+                class="apple-podcasts-link meta"
+                href="https://podcasts.apple.com/us/podcast/long-reads/id1729547310"
+                target="_parent"
+                rel="noopener noreferrer"
+                aria-label="apple podcasts link"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                  version="1.1"
+                  id="Layer_1"
+                  x="0px"
+                  y="0px"
+                  viewBox="0 0 400 400"
+                  xml:space="preserve"
+                >
+                  <path
+                    d="M89-0.1C39.8-0.3-0.1,39.7,0,88.9v222c-0.1,49.2,39.8,89.1,89,89h222c49.2,0.1,89.1-39.8,89-89v-222  c0.1-49.2-39.8-89.1-89-89L89-0.1z M197.7,42.6c38.9,0,74.1,15,101,43.2c20.4,21.2,31.8,43.6,37.7,73.2c2,9.8,2,36.7,0.1,47.7  c-6.2,35.2-25.5,66.7-54,88.3c-10.2,7.7-35,21-38.9,21c-1.5,0-1.6-1.5-1-7.7c1.2-9.9,2.4-11.9,8-14.3c8.9-3.7,24.1-14.6,33.5-23.9  c16.3-16.3,27.9-36.6,33.5-59c3.5-13.8,3-44.3-0.8-58.4C304.7,107.9,268,73,223,63.6c-13-2.7-36.8-2.7-50,0  c-45.4,9.4-83.1,46-94.5,92.1c-3.1,12.6-3.1,43.1,0,55.6c7.6,30.5,27.4,58.5,53.2,75.2c5.1,3.4,11.2,6.8,13.8,7.9  c5.6,2.4,6.8,4.4,7.9,14.2c0.7,6.1,0.5,7.8-0.9,7.8c-0.9,0-7.8-2.9-15-6.4l-0.6-0.5C95.6,289.3,69.2,255,59.6,209.3  c-2.3-11.8-2.8-39.8-0.4-50.6c6-29,17.4-51.7,36.5-71.7C123.1,57.9,158.5,42.6,197.7,42.6L197.7,42.6z M200,89.5  c6.8,0.1,13.4,0.6,18.4,1.7c46.4,10.3,79.3,56.8,72.9,102.9c-2.5,18.6-8.9,33.9-20.2,48.1c-5.6,7.2-19.2,19.1-21.6,19.1  c-0.4,0-0.8-4.6-0.8-10v-10.1l6.9-8.3c26.2-31.3,24.3-75.1-4.2-103.7c-11.1-11.2-23.9-17.8-40.4-20.8c-10.7-2-12.9-2-24.1-0.1  c-17.1,2.7-30.2,9.3-41.9,20.9c-28.6,28.4-30.5,72.4-4.4,103.7l6.9,8.3v10.2c0,5.6-0.5,10.1-1.1,10.1c-0.4,0-4.4-2.7-8.5-6l-0.6-0.2  c-13.9-11.1-26.1-30.7-31.2-49.9c-3.1-11.6-3.1-33.7,0.1-45.3c8.4-31.3,31.5-55.6,63.5-67C176.5,90.6,188.6,89.3,200,89.5L200,89.5z   M197.8,139.3c5.2,0,10.3,1,14.1,3c8.1,4.2,14.8,12.4,17.3,21c7.8,26.3-20.1,49.4-45.4,37.6h-0.2c-11.9-5.5-18.3-15.9-18.4-29.5  c0-12.2,6.8-22.9,18.6-29.1C187.5,140.3,192.6,139.3,197.8,139.3L197.8,139.3z M197.7,218.2c16.5-0.1,28.4,5.8,32.8,16.1  c3.3,7.8,2.1,32.2-3.6,71.7c-3.8,27.6-6,34.6-11.3,39.3c-7.4,6.5-17.7,8.3-27.6,4.8h0c-11.9-4.3-14.5-10.1-19.4-44.1  c-5.6-39.5-6.9-63.9-3.6-71.7C169.2,224,181.1,218.2,197.7,218.2L197.7,218.2z"
+                  />
+                </svg>
+              </a>
+              <a
+                class="rss-link meta"
+                href="/feed/listen/long-reads/"
+                target="_parent"
+                rel="noopener noreferrer"
+                aria-label="rss link"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                  version="1.1"
+                  id="Layer_1"
+                  x="0px"
+                  y="0px"
+                  viewBox="0 0 400 400"
+                  style="enable-background: new 0 0 400 400"
+                  xml:space="preserve"
+                >
+                  <path
+                    d="M79.7,320.3c-18.2-18.2-47.8-18.2-66.1,0s-18.2,47.8,0,66.1c18.2,18.2,47.8,18.2,66.1,0c0,0,0,0,0,0  C98,368.1,98,338.6,79.7,320.3C79.8,320.3,79.8,320.3,79.7,320.3z"
+                  />
+                  <path
+                    d="M400,364.5c0.1-201-162.6-364-363.6-364.1c-0.2,0-0.4,0-0.5,0C16.2,1,0.9,17.5,1.6,37.1c0.7,18.6,15.6,33.6,34.3,34.3  c161.7-0.2,293,130.7,293.2,292.4c0,0.2,0,0.5,0,0.7c0,19.6,15.9,35.5,35.5,35.5C384.1,400,400,384.1,400,364.5L400,364.5z"
+                  />
+                  <path
+                    d="M248.9,364.5c0-117.6-95.3-213-213-213c-19.6,0.7-35,17.2-34.3,36.8c0.7,18.6,15.6,33.6,34.3,34.3  c78.4,0.1,141.9,63.6,142,142c0,19.6,15.9,35.5,35.5,35.5C233,400,248.9,384.1,248.9,364.5L248.9,364.5L248.9,364.5z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <a
+            class="button promo-link"
+            target="_parent"
+            href="https://open.spotify.com/show/4mqFZZV8DMVeN80VwUumP4"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+              version="1.1"
+              id="Layer_1"
+              x="0px"
+              y="0px"
+              viewBox="0 0 400 400"
+              xml:space="preserve"
+            >
+              <style type="text/css">
+                .st0 {
+                  fill-rule: evenodd;
+                  clip-rule: evenodd;
+                }
+              </style>
+              <path
+                class="st0"
+                d="M318.3,177.3c-64.5-38.3-170.8-41.8-232.4-23.1c-9.9,3-20.3-2.6-23.3-12.5c-3-9.9,2.6-20.3,12.5-23.3  c70.6-21.5,188.1-17.3,262.3,26.7c8.9,5.3,11.8,16.8,6.5,25.6C338.7,179.7,327.2,182.6,318.3,177.3z M316.2,234  c-4.5,7.3-14.1,9.6-21.5,5.1c-53.8-33-135.7-42.6-199.3-23.3c-8.2,2.5-17-2.1-19.4-10.4c-2.5-8.2,2.2-16.9,10.4-19.4  c72.6-22,162.9-11.4,224.7,26.6C318.4,217.1,320.7,226.7,316.2,234z M291.7,288.5c-3.6,5.9-11.3,7.8-17.1,4.2  c-47-28.7-106.1-35.2-175.7-19.3c-6.7,1.5-13.4-2.7-14.9-9.4c-1.5-6.7,2.7-13.4,9.4-14.9c76.2-17.4,141.5-9.9,194.2,22.3  C293.5,274.9,295.3,282.6,291.7,288.5z M200,0C89.6,0,0,89.6,0,200c0,110.5,89.6,200,200,200c110.5,0,200-89.5,200-200  C400,89.6,310.5,0,200,0z"
+              />
+            </svg>
+            <span>SUBSCRIBE</span></a
+          >
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

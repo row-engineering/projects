@@ -1,0 +1,50 @@
+@import '../../../symlinked-styles/production/variables';
+
+.audio-promo {
+  transition: height 300ms ease;
+  
+  &.hide {
+    height: 0;
+    opacity: 0;
+  }
+ 
+  .closeBtn {
+    display: flex;
+    justify-content: flex-end;
+    position: absolute;
+    margin-left: calc(100% - 100px);
+    margin-top: -5px;
+    cursor: pointer;
+    transition: opacity 150ms ease-out;
+    padding: 13px 10px;
+    z-index: 1;
+
+    &:hover {
+      svg {
+        opacity: 0.5;
+      }
+    }
+
+    svg {
+      fill: white;
+      stroke: white;
+      width: 37px;
+      height: 37px;
+      padding: 6px;
+      border: 1px solid transparent;
+      border-radius: 50%;
+    }
+  }
+
+  @media (min-width: $fullwell) {
+    .closeBtn {
+      margin-left: 540px;
+    }
+  }
+
+  @media (min-width: $desktop) and (max-width: 1140px) {
+    .closeBtn {
+      margin-left: calc(100vw - 600px);
+    }
+  }
+}
