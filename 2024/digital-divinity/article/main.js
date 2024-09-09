@@ -80,7 +80,6 @@ import ajax from '../../../shared/utils/ajax'
 		 *****************/
 
 		customMarkup() {
-			this.siteBase = _row && _row.cdn ? _row.cdn : ''
 			this.projectBase = 'wp-content/projects/2024/digital-divinity'
 
 			this.chapterNav()
@@ -129,7 +128,7 @@ import ajax from '../../../shared/utils/ajax'
 						<a class="religion-atf__nav-chapter__link" href="/2024/${firstArticleSlug}" data-chapter="${chapter.slug}" aria-label="Read articles in ${chapter.name}">
 							<div class="religion-atf__nav-chapter__book">
 								<div class="religion-atf__nav-chapter__cover">
-									<img src="${this.siteBase}/${chapter.image.small}">
+									<img src="${_row.cdn}/${chapter.image.small}">
 								</div>
 								<div class="religion-atf__nav-chapter__inside"></div>
 							</div>
@@ -186,7 +185,7 @@ import ajax from '../../../shared/utils/ajax'
 				<div class="religion-head">
 					<div class="religion-head__container">
 						<button class="religion-head__bookmark meta" aria-label="Copy link">
-							<img src="${this.siteBase}/${this.projectBase}/assets/bookmark.png">
+							<img src="${_row.cdn}/${this.projectBase}/assets/bookmark.png">
 						</button>
 						<span class="religion-head__text meta">
 							${this.getStoryHead()}
@@ -223,9 +222,9 @@ import ajax from '../../../shared/utils/ajax'
 
 				const glowingVideoHTML = `
 					<div class="glow-video">
-						<video poster="${this.siteBase}/${this.projectBase}/assets/white.jpg" preload="auto" video autoplay loop muted playsinline>
-							<source src="${this.siteBase}/${this.projectBase}/assets/white.webm" type="video/webm">
-							<source src="${this.siteBase}/${this.projectBase}/assets/white.mp4" type="video/mp4">
+						<video poster="${_row.cdn}/${this.projectBase}/assets/white.jpg" preload="auto" video autoplay loop muted playsinline>
+							<source src="${_row.cdn}/${this.projectBase}/assets/white.webm" type="video/webm">
+							<source src="${_row.cdn}/${this.projectBase}/assets/white.mp4" type="video/mp4">
 						</video>
 					</div>
 				`
@@ -266,7 +265,7 @@ import ajax from '../../../shared/utils/ajax'
 			const footerHTML = `
 				<div class="religion-footer">
 					<a class="religion-footer__credit" href="https://www.hluce.org/" target="_blank">
-						Supported by <img src="${this.siteBase}/${this.projectBase}/assets/luce-logo.svg">
+						Supported by <img src="${_row.cdn}/${this.projectBase}/assets/luce-logo.svg">
 					</a>
 				</div>`
 
@@ -299,8 +298,8 @@ import ajax from '../../../shared/utils/ajax'
 			const tableOfContents = `
 				<div class="religion-toc religion-toc--fullscreen">
 					<div class="rabbits">
-						<img src="${this.siteBase}/${this.projectBase}/assets/rabbit.webp" class="left" alt="Illustration of rabbit facing table of contents">
-						<img src="${this.siteBase}/${this.projectBase}/assets/rabbit.webp" class="right" alt="Illustration of rabbit facing table of contents">
+						<img src="${_row.cdn}/${this.projectBase}/assets/rabbit.webp" class="left" alt="Illustration of rabbit facing table of contents">
+						<img src="${_row.cdn}/${this.projectBase}/assets/rabbit.webp" class="right" alt="Illustration of rabbit facing table of contents">
 					</div>
 					<div class="religion-toc__head">
 						<a class="landing-page-link" aria-label="Go to project landing page" href="/series/digital-divinity/">
@@ -312,9 +311,9 @@ import ajax from '../../../shared/utils/ajax'
 								</g>
 							</svg>
 						</a>
-						<img class="floral-accent" src="${this.siteBase}/${this.projectBase}/assets/floral-accent-white.png">
+						<img class="floral-accent" src="${_row.cdn}/${this.projectBase}/assets/floral-accent-white.png">
 						Table of Contents
-						<img class="floral-accent" src="${this.siteBase}/${this.projectBase}/assets/floral-accent-white.png">
+						<img class="floral-accent" src="${_row.cdn}/${this.projectBase}/assets/floral-accent-white.png">
 						<button class="close-btn" aria-label="Close Table of Contents">
 							<svg><use xlink:href="#X"></use></svg>
 						</button>
@@ -384,7 +383,7 @@ import ajax from '../../../shared/utils/ajax'
 			if (el) {
 				return
 			}
-			fetch(`${this.siteBase}/${this.projectBase}/assets/credits.html?20`)
+			fetch(`${_row.cdn}/${this.projectBase}/assets/credits.html?20`)
 				.then(response => {
 					if (response.ok) {
 						return response.text()
@@ -516,7 +515,7 @@ import ajax from '../../../shared/utils/ajax'
 			link.href = `/2024/${chapter.items[0].slug}`
 			link.ariaLabel = `Read articles in ${chapter.name}`
 
-			img.src = `${this.siteBase}/${chapter.image.small}`
+			img.src = `${_row.cdn}/${chapter.image.small}`
 
 			name.innerText = chapter.name
 		},
