@@ -24,7 +24,7 @@ import ajax from '../../../shared/utils/ajax'
 			const book = rubricLink.replace('/series/the-book-of-', '')
 
 			// let feedPath = `/feed${rubric.link}/json`
-			let feedPath = '/wp-content/projects/2024/digital-divinity/navigation.json'
+			let feedPath = '/wp-content/projects/data/digital-divinity/navigation.json'
 			let backupFeed = `/wp-content/projects/2024/digital-divinity/articles-${book}.json`
 
 			ajax(

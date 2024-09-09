@@ -12,7 +12,7 @@ import ajax from '../../../shared/utils/ajax'
 		},
 
 		fetchFeed() {
-			let navPath = '/wp-content/projects/2024/digital-divinity/navigation.json'
+			let navPath = '/wp-content/projects/data/digital-divinity/navigation.json'
 			ajax(navPath, (r) => this.addTableOfContents(r), console.warn('Unable to fetch navigation json'))
 		},
 
