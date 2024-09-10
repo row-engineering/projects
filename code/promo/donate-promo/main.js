@@ -58,14 +58,16 @@ if (mainCC) {
 					} else {
 						const el = entry.target
 						let iframe = el.querySelector('[data-src]')
-						const src = iframe.dataset.src
-						if (src) {
-							iframe.src = src
-							iframe.removeAttribute('data-src')	
+						if (iframe) {
+							const src = iframe.dataset.src
+							if (src) {
+								iframe.src = src
+								iframe.removeAttribute('data-src')	
+								el.classList.add('loaded')
+								el.classList.remove('unloaded')
+								observer.unobserve(el)		
+							}
 						}
-						el.classList.add('loaded')
-						el.classList.remove('unloaded')
-						observer.unobserve(el)
 					}
 				})
 			}, options)
