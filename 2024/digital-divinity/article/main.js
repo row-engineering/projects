@@ -222,7 +222,7 @@ import ajax from '../../../shared/utils/ajax'
 			const currentArticle = this.articles[this.loadedIdx]
 
 			// we expect the featured image will not be displayed b/c of the hide-lead-image flag
-			const ftImage = currentArticle.el.querySelector('.post-header__image .image__wrapper')
+			const ftImage = currentArticle.el.querySelector('.post-header__image')
 			if (ftImage) {
 				ftImage.parentElement.removeChild(ftImage)
 			}
@@ -239,7 +239,7 @@ import ajax from '../../../shared/utils/ajax'
 			// TO DO: adjust image srcset, sizes
 			const src = currentArticle.image.small
 			const srcset = `${currentArticle.image.small} 480w, ${currentArticle.image.large} 1000w`
-			const sizes = '(min-width: 1000px) 400px, (orientation: landscape) calc(50vw - 100px), calc(100vw - 100px)'
+			const sizes = '(min-width: 900px) 400px, (orientation: landscape) calc(50vw - 50px), calc(100vw - 50px)'
 			const imgHTML = `<img data-src="${src}" data-srcset="${srcset}" sizes="${sizes}">`
 
 			const featuredIlloHTML = `

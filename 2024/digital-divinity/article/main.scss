@@ -13,10 +13,6 @@ $gothic: 'PirataOne', $sans-serif;
 /*************************
 *	HIDE CONTENT TIL READY *
 *************************/
-// fix glitchyness with text with background color on table of contents in safari
-* {
-	-webkit-backface-visibility: hidden;
-}
 
 body {
 	&::after {
@@ -696,11 +692,11 @@ body {
 					border: 0;
 				}
 			}
-			
+
 
 			.image--screenshot-ios {
 				.image__wrapper {
-					
+
 					padding: 6px;
 
 					img {
@@ -941,6 +937,8 @@ body {
 			&__image {
 				width: 100%;
 				height: auto;
+				max-width: 400px;
+				margin: 0 auto;
 
 				.glow-video {
 					width: calc(100% - 2px);
@@ -960,19 +958,19 @@ body {
 						transform: translateX(-50%);
 					}
 				}
-
-				img {
-					height: calc(100vh - 270px);
-					min-height: 400px;
-					max-height: 515px;	// so width does not exceed 400px
-					width: auto;
-					margin: 0 auto;
-				}
 			}
 
 			@media (min-width: $tablet) {
 				&__text__title {
 					font-size: 3.6rem;
+				}
+			}
+
+			@media (orientation: landscape) {
+				&__image {
+					width: auto;
+					height: calc(100vh - 270px);
+					min-height: 400px;
 				}
 			}
 		}
@@ -1034,6 +1032,11 @@ body {
 		color: white;
 		padding: 60px 20px 0;
 		width: 100vw;
+
+		// fix glitchyness with text with background color on table of contents in safari
+		* {
+			-webkit-backface-visibility: hidden;
+		}
 
 		&__content {
 			max-width: $content-width;
