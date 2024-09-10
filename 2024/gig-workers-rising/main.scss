@@ -144,6 +144,10 @@ body:not(.uprising) {
 			}
 
 			@media (min-width: $tablet) {
+				.section {
+					margin-bottom: 10px;
+				}
+
 				.play-button {
 					width: 80px;
 					height: 80px;

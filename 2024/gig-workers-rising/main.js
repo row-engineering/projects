@@ -377,6 +377,7 @@ import loadScript from '../../shared/utils/load-script'
 			this.insertContent(response)
 			this.insertPlayBtn()
 			this.setPlaylistCurrentItem()
+			this.renameRubric()
 			this.initVideo()
 			this.onPlay()
 			this.manageHistory()
