@@ -506,22 +506,24 @@ import ajax from '../../../shared/utils/ajax'
 			}
 
 			// remove from TOC fullscreen
-			const prevChapterFullscreen = this.tocFullScreen.querySelector('.section.current')
-			if (prevChapterFullscreen) {
-				prevChapterFullscreen.classList.remove('current')
-				const prevArticle = prevChapterFullscreen.querySelector('.article.current')
-				if (prevArticle) {
-					prevArticle.classList.remove('current')
+			if (this.tocFullScreen) {
+				const prevChapterFullscreen = this.tocFullScreen.querySelector('.section.current')
+				if (prevChapterFullscreen) {
+					prevChapterFullscreen.classList.remove('current')
+					const prevArticle = prevChapterFullscreen.querySelector('.article.current')
+					if (prevArticle) {
+						prevArticle.classList.remove('current')
+					}
 				}
-			}
-
-			const currentChapterFullscreen = this.tocFullScreen.querySelector(`.section:nth-of-type(${chapterIdx + 1})`)
-			if (currentChapterFullscreen) {
-				currentChapterFullscreen.classList.add('current')
-				const currentArticle = currentChapterFullscreen.querySelector(`.article:nth-of-type(${articleIdx + 1})`)
-				if (currentArticle) {
-					currentArticle.classList.add('current')
-				}
+				
+				const currentChapterFullscreen = this.tocFullScreen.querySelector(`.section:nth-of-type(${chapterIdx + 1})`)
+				if (currentChapterFullscreen) {
+					currentChapterFullscreen.classList.add('current')
+					const currentArticle = currentChapterFullscreen.querySelector(`.article:nth-of-type(${articleIdx + 1})`)
+					if (currentArticle) {
+						currentArticle.classList.add('current')
+					}
+				}		
 			}
 		},
 
