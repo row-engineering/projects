@@ -24,7 +24,7 @@ import ajax from '../../../shared/utils/ajax'
 			const book = rubricLink.replace('/series/the-book-of-', '')
 
 			// let feedPath = `/feed${rubric.link}/json`
-			let feedPath = '/wp-content/projects/2024/digital-divinity/navigation.json'
+			let feedPath = '/wp-content/projects/data/digital-divinity/navigation.json'
 			let backupFeed = `/wp-content/projects/2024/digital-divinity/articles-${book}.json`
 
 			ajax(
@@ -59,7 +59,6 @@ import ajax from '../../../shared/utils/ajax'
 		init(seriesData) {
 			this.series = seriesData
 			this.series.chapters.forEach(c => c.items = c.items.reverse())
-
 			this.findOurPlace()
 
 			if (this.articleIdx < 0) {
@@ -80,7 +79,6 @@ import ajax from '../../../shared/utils/ajax'
 		 *****************/
 
 		customMarkup() {
-			this.siteBase = _row && _row.cdn ? _row.cdn : ''
 			this.projectBase = 'wp-content/projects/2024/digital-divinity'
 
 			this.chapterNav()
@@ -89,8 +87,8 @@ import ajax from '../../../shared/utils/ajax'
 			this.pageLeaves()
 			this.setATFNavHeight()
 
+			// add setTimeout to improve page performance
 			setTimeout(() => {
-				this.tableOfContents()
 				this.seriesRecirc()
 			}, 0);
 
@@ -129,7 +127,7 @@ import ajax from '../../../shared/utils/ajax'
 						<a class="religion-atf__nav-chapter__link" href="/2024/${firstArticleSlug}" data-chapter="${chapter.slug}" aria-label="Read articles in ${chapter.name}">
 							<div class="religion-atf__nav-chapter__book">
 								<div class="religion-atf__nav-chapter__cover">
-									<img src="${this.siteBase}/${chapter.image.small}">
+									<img src="${_row.cdn}/${chapter.image.small}">
 								</div>
 								<div class="religion-atf__nav-chapter__inside"></div>
 							</div>
@@ -186,7 +184,7 @@ import ajax from '../../../shared/utils/ajax'
 				<div class="religion-head">
 					<div class="religion-head__container">
 						<button class="religion-head__bookmark meta" aria-label="Copy link">
-							<img src="${this.siteBase}/${this.projectBase}/assets/bookmark.png">
+							<img src="${_row.cdn}/${this.projectBase}/assets/bookmark.png">
 						</button>
 						<span class="religion-head__text meta">
 							${this.getStoryHead()}
@@ -210,37 +208,56 @@ import ajax from '../../../shared/utils/ajax'
 			this.storyContent()
 
 			if (firstStory) {
+				if (window.LazyLoad) {
+					LazyLoad.observe(content)
+				} else {
+					window.addEventListener('lazyloadReady', () => LazyLoad.observe(content))
+				}
+
 				this.storyFooter()
 			}
 		},
 
 		storyImage() {
 			const currentArticle = this.articles[this.loadedIdx]
-			const ftImage = currentArticle.el.querySelector('.post-header__image .image__wrapper')
+
+			// we expect the featured image will not be displayed b/c of the hide-lead-image flag
+			const ftImage = currentArticle.el.querySelector('.post-header__image')
 			if (ftImage) {
-				const srcAttr = ftImage.querySelector('[data-src]') ? 'data-src' : 'src'
-				const srcsetAttr = ftImage.querySelector('[data-src]') ? 'data-srcset' : 'srcset'
-
-				const glowingVideoHTML = `
-					<div class="glow-video">
-						<video poster="${this.siteBase}/${this.projectBase}/assets/white.jpg" preload="auto" video autoplay loop muted playsinline>
-							<source src="${this.siteBase}/${this.projectBase}/assets/white.webm" type="video/webm">
-							<source src="${this.siteBase}/${this.projectBase}/assets/white.mp4" type="video/mp4">
-						</video>
-					</div>
-				`
-
-				// TO DO: adjust image srcset, sizes
-				const src = currentArticle.image.small
-				const srcset = `${currentArticle.image.small} 480w, ${currentArticle.image.large} 1000w`
-				const sizes = '(min-width: 1000px) 400px, (orientation: landscape) calc(50vw - 100px), calc(100vw - 100px)'
-				const imgHTML = `<img ${srcAttr}="${src}" ${srcsetAttr}="${srcset}" sizes="${sizes}">`
-
-				ftImage.innerHTML = glowingVideoHTML + imgHTML
-
-				const glowVideo = ftImage.querySelector('video')
-				glowVideo.addEventListener('playing', () => glowVideo.pause())
+				ftImage.parentElement.removeChild(ftImage)
 			}
+
+			const glowingVideoHTML = `
+				<div class="glow-video">
+					<video poster="${_row.cdn}/${this.projectBase}/assets/white.jpg" preload="auto" video autoplay loop muted playsinline>
+						<source src="${_row.cdn}/${this.projectBase}/assets/white.webm" type="video/webm">
+						<source src="${_row.cdn}/${this.projectBase}/assets/white.mp4" type="video/mp4">
+					</video>
+				</div>
+			`
+
+			// TO DO: adjust image srcset, sizes
+			const src = currentArticle.image.small
+			const srcset = `${currentArticle.image.small} 480w, ${currentArticle.image.large} 1000w`
+			const sizes = '(min-width: 900px) 400px, (orientation: landscape) calc(50vw - 50px), calc(100vw - 50px)'
+			const imgHTML = `<img data-src="${src}" data-srcset="${srcset}" sizes="${sizes}">`
+
+			const featuredIlloHTML = `
+				<figure class="post-header__image image image--portrait unloaded">
+					<div class="image__container">
+						<div class="image__wrapper">
+							${glowingVideoHTML}
+							${imgHTML}
+						</div>
+					</div>
+				</figure>
+			`
+
+			const postHeader = currentArticle.el.querySelector('.post-header')
+			postHeader.insertAdjacentHTML('beforeend', featuredIlloHTML)
+
+			const glowVideo = postHeader.querySelector('video')
+			glowVideo.addEventListener('playing', () => glowVideo.pause())
 		},
 
 		storyContent() {
@@ -266,7 +283,7 @@ import ajax from '../../../shared/utils/ajax'
 			const footerHTML = `
 				<div class="religion-footer">
 					<a class="religion-footer__credit" href="https://www.hluce.org/" target="_blank">
-						Supported by <img src="${this.siteBase}/${this.projectBase}/assets/luce-logo.svg">
+						Supported by <img src="${_row.cdn}/${this.projectBase}/assets/luce-logo.svg">
 					</a>
 				</div>`
 
@@ -291,7 +308,7 @@ import ajax from '../../../shared/utils/ajax'
 				</div>`
 
 			this.globalFooter.insertAdjacentHTML('beforebegin', recircHTML)
-			this.tocRecirc = document.querySelector('.religion-toc--footer')
+			this.tocRecirc = document.getElementsByClassName('religion-toc--footer')[0]
 			this.addTOCAnalytics()
 		},
 
@@ -299,22 +316,16 @@ import ajax from '../../../shared/utils/ajax'
 			const tableOfContents = `
 				<div class="religion-toc religion-toc--fullscreen">
 					<div class="rabbits">
-						<img src="${this.siteBase}/${this.projectBase}/assets/rabbit.webp" class="left" alt="Illustration of rabbit facing table of contents">
-						<img src="${this.siteBase}/${this.projectBase}/assets/rabbit.webp" class="right" alt="Illustration of rabbit facing table of contents">
+						<img src="${_row.cdn}/${this.projectBase}/assets/rabbit.webp" class="left" alt="Illustration of rabbit facing table of contents">
+						<img src="${_row.cdn}/${this.projectBase}/assets/rabbit.webp" class="right" alt="Illustration of rabbit facing table of contents">
 					</div>
 					<div class="religion-toc__head">
 						<a class="landing-page-link" aria-label="Go to project landing page" href="/series/digital-divinity/">
-							<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" xml:space="preserve">
-								<g transform="matrix(0.930237 0 0 0.930237 -7064.83 -1339.45)">
-								<path d="m7648.5,1442.61576c-0.4,0 -0.5,0.1 -0.8,0.3c-0.5,0.3 -36.5,32.9 -38.2,34.6c-0.6,0.6 -1.1,1.2 -1.2,1.6c-0.1,0.5 0,2.1 0.3,5.7c0.4,4.5 0.5,5.1 0.9,6.1c0.6,1.3 1.9,2.8 3.1,3.4c0.5,0.3 8.7,3.5 18.2,7.1s17.6,6.6 17.9,6.6c0.3,0 0.8,-0.3 1.5,-0.9c9.2,-8.2 38.1,-34.5 38.2,-34.9c0.3,-1.1 -0.9,-3 -2.4,-3.8c-1,-0.5 -1.7,-1.9 -1.8,-3.3c-0.1,-1.7 0.2,-2.3 1.8,-3.8c1.2,-1.1 1.4,-1.4 1.4,-1.9c0,-0.9 -1,-2.5 -1.8,-3c-0.4,-0.2 -8.5,-3.4 -18.1,-7.1c-14.4,-5.5 -17.7,-6.8 -19,-6.7l0,0zm33.1,22.8c0.1,0.1 0.2,0.3 0.2,0.6c0,0.6 0.9,2.6 1.6,3.4c0.3,0.3 0.5,0.6 0.5,0.7c-14.1,12.9 -35.3,32 -35.7,32.2c-0.6,0.3 -1.2,0.4 -1.8,0.2c-8,-3 -31,-11.8 -31.3,-11.9c-1.1,-0.6 -1.2,-0.9 -1.4,-3.6c-0.1,-1.4 -0.2,-2.7 -0.1,-2.9c0.2,-0.5 0.7,-0.9 1.1,-0.9c0.2,0 7.6,2.7 16.4,6.1c10.4,4 16.3,6.1 16.7,6.1c0.7,0 1.6,-0.8 17.2,-15c9,-8.3 16.5,-15 16.6,-15z" />
-								<path d="m7686.8,1476.11576c-0.1,0 -7.6,6.8 -16.7,15.1c-9.1,8.3 -17.5,15.8 -18.5,16.7c-1.8,1.6 -2,1.7 -2.8,1.7c-0.6,0 -4.9,-1.5 -18.1,-6.6c-9.5,-3.6 -17.6,-6.7 -18,-6.9s-1,-0.6 -1.3,-0.8s-0.6,-0.5 -0.7,-0.5s-0.5,0.3 -1,0.8c-1.6,1.3 -1.6,1.5 -1,7.4c0.4,4.4 0.5,5.1 0.9,6.1c0.6,1.4 1.6,2.6 2.8,3.3c0.6,0.4 7.1,3 17.8,7c9.3,3.5 17.2,6.5 17.6,6.7c0.4,0.1 0.8,0.2 0.8,0.3c0.4,0.1 3.7,-2.8 17.9,-15.7c9.3,-8.4 18,-16.3 19.3,-17.5c1.3,-1.2 2.4,-2.4 2.5,-2.6c0.2,-0.9 -0.3,-2 -1.3,-2.9c-2.2,-2 -2.5,-2.3 -2.7,-3.1c-0.3,-0.9 -0.3,-2.5 0,-3.1c0.1,-0.3 0.8,-1.1 1.6,-1.8c1.5,-1.4 1.6,-1.7 1.2,-2.9c0,-0.5 -0.2,-0.8 -0.3,-0.7l0,0zm-5.2,7.7c0.1,0.1 0.2,0.2 0.2,0.4c0,0.7 0.4,1.8 1.2,2.9l0.8,1.2l-17.6,16c-9.7,8.8 -17.9,16.1 -18.2,16.3s-0.7,0.3 -0.9,0.3c-0.4,0 0.6,0.4 -16.9,-6.3c-10.5,-4 -15.6,-6 -15.9,-6.3c-0.4,-0.4 -0.5,-0.7 -0.7,-3.1c-0.3,-2.8 -0.2,-3.3 0.5,-3.7c0.4,-0.3 1.1,0 16.7,5.9c9,3.4 16.6,6.2 16.9,6.2c0.4,0 0.9,-0.3 2,-1.3c0.8,-0.7 8.2,-7.5 16.6,-15c8.3,-7.4 15.2,-13.5 15.3,-13.5z" />
-								<path d="m7686.8,1494.51576c-0.1,0 -7.6,6.8 -16.7,15.1c-9.1,8.3 -17.5,15.8 -18.5,16.7c-1.8,1.6 -2,1.7 -2.8,1.7c-0.6,0 -4.9,-1.5 -18.1,-6.6c-9.5,-3.6 -17.6,-6.7 -18,-6.9s-1,-0.6 -1.3,-0.8s-0.6,-0.5 -0.7,-0.5s-0.5,0.3 -1,0.8c-1.6,1.3 -1.6,1.5 -1,7.4c0.4,4.4 0.5,5.1 0.9,6.1c0.6,1.4 1.6,2.6 2.8,3.3c0.6,0.4 7.1,3 17.8,7c9.3,3.5 17.2,6.5 17.6,6.7c0.4,0.1 0.8,0.2 0.8,0.3c0.4,0.1 3.7,-2.8 17.9,-15.7c9.3,-8.4 18,-16.3 19.3,-17.5c1.3,-1.2 2.4,-2.4 2.5,-2.6c0.2,-0.9 -0.3,-2 -1.3,-2.9c-2.2,-2 -2.5,-2.3 -2.7,-3.1c-0.3,-0.9 -0.3,-2.5 0,-3.1c0.1,-0.3 0.8,-1.1 1.6,-1.8c1.5,-1.4 1.6,-1.7 1.2,-2.9c0,-0.5 -0.2,-0.8 -0.3,-0.7l0,0zm-5.2,7.7c0.1,0.1 0.2,0.2 0.2,0.4c0,0.7 0.4,1.8 1.2,2.9l0.8,1.2l-17.6,16c-9.7,8.8 -17.9,16.1 -18.2,16.3c-0.3,0.2 -0.7,0.3 -0.9,0.3c-0.4,0 0.6,0.4 -16.9,-6.3c-10.5,-4 -15.6,-6 -15.9,-6.3c-0.4,-0.4 -0.5,-0.7 -0.7,-3.1c-0.3,-2.8 -0.2,-3.3 0.5,-3.7c0.4,-0.3 1.1,0 16.7,5.9c9,3.4 16.6,6.2 16.9,6.2c0.4,0 0.9,-0.3 2,-1.3c0.8,-0.7 8.2,-7.5 16.6,-15c8.3,-7.4 15.2,-13.5 15.3,-13.5l0,0z" />
-								</g>
-							</svg>
+							<img src="${_row.cdn}/${this.projectBase}/assets/books-icon.svg">
 						</a>
-						<img class="floral-accent" src="${this.siteBase}/${this.projectBase}/assets/floral-accent-white.png">
+						<img class="floral-accent" src="${_row.cdn}/${this.projectBase}/assets/floral-accent-white.png">
 						Table of Contents
-						<img class="floral-accent" src="${this.siteBase}/${this.projectBase}/assets/floral-accent-white.png">
+						<img class="floral-accent" src="${_row.cdn}/${this.projectBase}/assets/floral-accent-white.png">
 						<button class="close-btn" aria-label="Close Table of Contents">
 							<svg><use xlink:href="#X"></use></svg>
 						</button>
@@ -348,6 +359,13 @@ import ajax from '../../../shared/utils/ajax'
 				}, options)
 				observer.observe(this.tocRecirc)
 			}
+
+			const recircLinks = this.tocRecirc.querySelectorAll('a')
+			recircLinks.forEach((link) => {
+				link.addEventListener('click', ()  => {
+					gtag('event', 'click_footer_recirc', { 'link_id': link.href, 'link_text': link.dataset.title })
+				})
+			})	
 		},
 
 		tableOfContentsArticles() {
@@ -384,7 +402,7 @@ import ajax from '../../../shared/utils/ajax'
 			if (el) {
 				return
 			}
-			fetch(`${this.siteBase}/${this.projectBase}/assets/credits.html?20`)
+			fetch(`${_row.cdn}/${this.projectBase}/assets/credits.html?20`)
 				.then(response => {
 					if (response.ok) {
 						return response.text()
@@ -488,22 +506,24 @@ import ajax from '../../../shared/utils/ajax'
 			}
 
 			// remove from TOC fullscreen
-			const prevChapterFullscreen = this.tocFullScreen.querySelector('.section.current')
-			if (prevChapterFullscreen) {
-				prevChapterFullscreen.classList.remove('current')
-				const prevArticle = prevChapterFullscreen.querySelector('.article.current')
-				if (prevArticle) {
-					prevArticle.classList.remove('current')
+			if (this.tocFullScreen) {
+				const prevChapterFullscreen = this.tocFullScreen.querySelector('.section.current')
+				if (prevChapterFullscreen) {
+					prevChapterFullscreen.classList.remove('current')
+					const prevArticle = prevChapterFullscreen.querySelector('.article.current')
+					if (prevArticle) {
+						prevArticle.classList.remove('current')
+					}
 				}
-			}
-
-			const currentChapterFullscreen = this.tocFullScreen.querySelector(`.section:nth-of-type(${chapterIdx + 1})`)
-			if (currentChapterFullscreen) {
-				currentChapterFullscreen.classList.add('current')
-				const currentArticle = currentChapterFullscreen.querySelector(`.article:nth-of-type(${articleIdx + 1})`)
-				if (currentArticle) {
-					currentArticle.classList.add('current')
-				}
+				
+				const currentChapterFullscreen = this.tocFullScreen.querySelector(`.section:nth-of-type(${chapterIdx + 1})`)
+				if (currentChapterFullscreen) {
+					currentChapterFullscreen.classList.add('current')
+					const currentArticle = currentChapterFullscreen.querySelector(`.article:nth-of-type(${articleIdx + 1})`)
+					if (currentArticle) {
+						currentArticle.classList.add('current')
+					}
+				}		
 			}
 		},
 
@@ -516,7 +536,7 @@ import ajax from '../../../shared/utils/ajax'
 			link.href = `/2024/${chapter.items[0].slug}`
 			link.ariaLabel = `Read articles in ${chapter.name}`
 
-			img.src = `${this.siteBase}/${chapter.image.small}`
+			img.src = `${_row.cdn}/${chapter.image.small}`
 
 			name.innerText = chapter.name
 		},
@@ -728,35 +748,38 @@ import ajax from '../../../shared/utils/ajax'
 
 			const tableOfContentsBtn = document.querySelector('.religion-head__toc')
 			if (tableOfContentsBtn) {
+				this.tocLoaded = false
 				tableOfContentsBtn.addEventListener('click', () => {
-					document.body.classList.add('religion-toc-open')
+					if (!this.tocLoaded) {
+						this.tableOfContents()
+						this.tocLoaded = true
+
+						// add event listeners after TOC is added
+						const closeTOCBtn = document.querySelector('.close-btn')
+						if (closeTOCBtn) {
+							closeTOCBtn.addEventListener('click', () => document.body.classList.remove('religion-toc-open'))
+						}			
+						const toTopTOCBtn = document.querySelector('.to-top-btn')
+						if (toTopTOCBtn && this.tocFullScreen) {
+							toTopTOCBtn.addEventListener('click', () => this.tocFullScreen.scrollTo(0, 0))
+						}			
+						const tableOfContentsLinks = this.tocFullScreen.querySelectorAll('a')
+						tableOfContentsLinks.forEach((link) => {
+							link.addEventListener('click', ()  => {
+								gtag('event', 'click_table_contents', { 'link_id': link.href, 'link_text': link.dataset.title })
+							})
+						})
+			
+						setTimeout(() => {
+							//add set timeout so the slide in effect remains
+							document.body.classList.add('religion-toc-open')
+						}, 0)
+					} else {
+						document.body.classList.add('religion-toc-open')
+					}
 					gtag('event', 'view_table_contents')
 				})
 			}
-
-			const closeTOCBtn = document.querySelector('.close-btn')
-			if (closeTOCBtn) {
-				closeTOCBtn.addEventListener('click', () => document.body.classList.remove('religion-toc-open'))
-			}
-
-			const toTopTOCBtn = document.querySelector('.to-top-btn')
-			if (toTopTOCBtn && this.tocFullScreen) {
-				toTopTOCBtn.addEventListener('click', () => this.tocFullScreen.scrollTo(0, 0))
-			}
-
-			const tableOfContentsLinks = this.tocFullScreen.querySelectorAll('a')
-			tableOfContentsLinks.forEach((link) => {
-				link.addEventListener('click', ()  => {
-					gtag('event', 'click_table_contents', { 'link_id': link.href, 'link_text': link.dataset.title })
-				})
-			})
-
-			const recircLinks = this.tocRecirc.querySelectorAll('a')
-			recircLinks.forEach((link) => {
-				link.addEventListener('click', ()  => {
-					gtag('event', 'click_footer_recirc', { 'link_id': link.href, 'link_text': link.dataset.title })
-				})
-			})
 
 			this.bookmark.addEventListener('click', () => this.copyLink())
 		},

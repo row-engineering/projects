@@ -48,6 +48,9 @@ $config = array(
 	*/
 	'series' => 'digital-divinity',
 
+	/* Directory name */
+	'destination_dir' => '/digital-divinity/',
+
 	/*
 	Chapters:
 	Tags (slug) used to denote and organize the stories into Chapters and
@@ -110,8 +113,6 @@ $config = array(
 		'bees-develop-surprising-fondness-frozen-treats' => 'glennharvey-vr-qibla_finder',
 		'ape-appeal-takes-turn-mystical-rise' => 'glennharvey-vr-online_graveyard',
 	),
-
-	'destination_dir' => '/2024/digital-divinity/'
 );
 
 /* Main Code */
@@ -121,9 +122,10 @@ $theme_dir = $base_dir . '/wp-content/themes/orbis';
 require $base_dir . '/wp-load.php';
 
 function get_custom_image($slug) {
+	global $base_dir;
 	global $config;
 	if (isset($config['story-images'][$slug])) {
-		$path = "{$dir}/wp-content/projects{$config['destination_dir']}assets/illustrations/{$config['story-images'][$slug]}";
+		$path = "/wp-content/projects/2024{$config['destination_dir']}assets/illustrations/{$config['story-images'][$slug]}";
 		return array(
 			'large' => $path . '.webp',
 			'small' => $path . '-480.webp',
@@ -215,7 +217,10 @@ foreach ( $config['chapter-tags'] as $chapter_tag => $story_slug ) {
 }
 
 if (isset($config['destination_dir'])) {
-	$dir = $base_dir . '/wp-content/projects' . $config['destination_dir'];
+	$dir = $base_dir . '/wp-content/projects/data' . $config['destination_dir'];
+	if (!is_dir($dir)) {
+    mkdir($dir, 0755, false);
+	}
 	if (ROW_SITE_ENV === 'PROD') {
 		file_put_contents("{$dir}/navigation.json", json_encode($index_data));
 		file_put_contents("{$dir}/navigation.js", 'const ror_nav = ' . json_encode($index_data) . ';');
