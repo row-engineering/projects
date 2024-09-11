@@ -716,15 +716,6 @@ body {
 				}
 			}
 
-			// .image--screenshot-ios.image--screenshot-tall .image__wrapper {
-			// 	padding: 6px;
-			// .image--screenshot-ios .image__wrapper::before {
-			// 	top: 6px;
-			// 	width: 44%;
-			// 	height: 18px;
-			// 	border-radius: 0 0 8px 8px;
-			// }
-
 			.image--right-rail {
 
 				.image__container {
@@ -733,8 +724,8 @@ body {
 					overflow: hidden;
 				}
 
-				/* Profile Images - once configuration is finalized these could just be consildated as values */
-				$dot-size: 0.1em;
+				/* Profile Images - once configuration is finalized these can be consildated as values */
+				$dot-size: 0.15em;
 				$base-contrast: 250%;
 				$line-color: #555;
 				$line-contrast: 80%;
@@ -752,7 +743,7 @@ body {
 					&::before {
 						content: '';
 						position: absolute;
-						top: -50%; // have to scale the halftone layer up since we're rotating it
+						top: -50%;
 						left: -50%;
 						bottom: -50%;
 						right: -50%;
