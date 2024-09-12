@@ -172,7 +172,8 @@ import shuffle from '../../shared/utils/shuffle'
 			let questionsHTML = ''
 			this.questions.forEach((q, qI) => {
 				let optionsHTML = ''
-				shuffle(q.options).forEach((a, aI) => optionsHTML += `<li data-idx="${aI}"><button>${a.text}</button></li>`)
+				const options = q.options.length > 2 ? shuffle(q.options) : q.options
+				options.forEach((a, aI) => optionsHTML += `<li data-idx="${aI}"><button>${a.text}</button></li>`)
 
 				questionsHTML += `
 					<li class="quiz-q" data-idx="${qI}">
