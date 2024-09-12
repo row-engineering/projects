@@ -5,6 +5,7 @@ import ajax from '../../../shared/utils/ajax'
 	const RestOfReligion = {
 		init() {
 			this.description = document.querySelector('.archive-content__desc p')
+			this.dek = this.description.textContent
 			this.initHeader()
 			this.fetchFeed()
 			this.pageLeaves()
@@ -13,7 +14,7 @@ import ajax from '../../../shared/utils/ajax'
 
 		fetchFeed() {
 			let navPath = '/wp-content/projects/data/digital-divinity/navigation.json'
-			ajax(navPath, (r) => this.addTableOfContents(r), console.warn('Unable to fetch navigation json'))
+			ajax(navPath, (r) => this.updateContent(r), console.warn('Unable to fetch navigation json'))
 		},
 
 		/*****************
@@ -28,7 +29,7 @@ import ajax from '../../../shared/utils/ajax'
 					<img src="${this.base}/wp-content/projects/2024/digital-divinity/landing/assets/header.svg">
 					<div class="dek">
 						<img src="${this.base}/wp-content/projects/2024/digital-divinity/assets/rabbit.webp" class="left" alt="Illustration of rabbit facing text">
-						Short deck goes across here about religions around the world
+						${this.dek}
 						<img class="right" src="${this.base}/wp-content/projects/2024/digital-divinity/assets/rabbit.webp" alt="Illustration of rabbit facing text">
 					</div>`
 
@@ -53,7 +54,6 @@ import ajax from '../../../shared/utils/ajax'
 					}
 				}
 			}
-			this.collapseDescription()
 		},
 
 		/***************
@@ -90,15 +90,18 @@ import ajax from '../../../shared/utils/ajax'
 		/******************
 		 * SERIES CONTENT *
 		 ******************/
-
-		addTableOfContents(responseText) {
+		updateContent(responseText) {
 			let response
 			try {
 				response = JSON.parse(responseText)
 			} catch (e) {
 				console.warn('Unable to parse series feed')
 			}
+			this.addTableOfContents(response)
+			this.updateDescription(response)
+		},
 
+		addTableOfContents(response) {
 			if (response && response.chapters) {
 				let markup = `<div class="sponsor unloaded">
 						<a href="https://www.hluce.org/" target="_blank" aria-label="read more about the Henry Luce Foundation">Supported by <img data-src="${this.base}/wp-content/projects/2024/digital-divinity/assets/luce-logo.svg" alt="Henry Luce Foundation logo"></a>
@@ -123,6 +126,13 @@ import ajax from '../../../shared/utils/ajax'
 				} else {
 					window.addEventListener('lazyloadReady', () => LazyLoad.observe())
 				}
+			}
+		},
+
+		updateDescription(response) {
+			if (response && response.description) {
+				this.description.innerHTML = response.description;
+				this.collapseDescription()
 			}
 		},
 
@@ -159,7 +169,6 @@ import ajax from '../../../shared/utils/ajax'
 				}
 			)
 		}
-
 	}
 
 	RestOfReligion.init()

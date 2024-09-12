@@ -137,6 +137,7 @@ function get_custom_image($slug) {
 $index_data = array(
 	'title' => '',
 	'link'  => '',
+	'dek' => '',
 	'description' => '',
 	'lastBuildDate' => '',
 	'chapters' => array()
@@ -146,11 +147,11 @@ $is_series = term_exists( $config['series'], 'series' );
 if ( !empty( $is_series )) {
 	$series_info  = get_term_by('slug', $config['series'], 'series');
 
-	$description = strip_shortcodes($series_info->description);
-	$description = row_trim_to_nearest_word($description);
+	$dek = strip_shortcodes($series_info->description);
 
 	$index_data['title'] = $series_info->name;
-	$index_data['description'] = $series_info->description;
+	$index_data['dek'] = $dek;
+	$index_data['description'] = get_field( 'series_content', $series_info );
 }
 
 foreach ( $config['chapter-tags'] as $chapter_tag => $story_slug ) {
