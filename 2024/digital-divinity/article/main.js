@@ -117,25 +117,26 @@ import ajax from '../../../shared/utils/ajax'
 
 		bookListHTML() {
 			const chapters = this.reorderChapters(this.chapterIdx)
-
 			let booksHTML = []
 			chapters.forEach((chapter, idx) => {
-				const currentClass = idx === 2 ? ' religion-atf__nav-chapter--current' : ''
-				const firstArticleSlug = chapter.items[0].slug
-				const bookHTML = `
-					<li class="religion-atf__nav-chapter${currentClass}">
-						<a class="religion-atf__nav-chapter__link" href="/2024/${firstArticleSlug}" data-chapter="${chapter.slug}" aria-label="Read articles in ${chapter.name}">
-							<div class="religion-atf__nav-chapter__book">
-								<div class="religion-atf__nav-chapter__cover">
-									<img src="${_row.cdn}/${chapter.image.small}">
+				if (chapter.items[0]) {
+					const currentClass = idx === 2 ? ' religion-atf__nav-chapter--current' : ''
+					const firstArticleSlug = chapter.items[0].slug
+					const bookHTML = `
+						<li class="religion-atf__nav-chapter${currentClass}">
+							<a class="religion-atf__nav-chapter__link" href="/2024/${firstArticleSlug}" data-chapter="${chapter.slug}" aria-label="Read articles in ${chapter.name}">
+								<div class="religion-atf__nav-chapter__book">
+									<div class="religion-atf__nav-chapter__cover">
+										<img src="${_row.cdn}/${chapter.image.small}">
+									</div>
+									<div class="religion-atf__nav-chapter__inside"></div>
 								</div>
-								<div class="religion-atf__nav-chapter__inside"></div>
-							</div>
-							<span class="religion-atf__nav-chapter__name meta">${chapter.name}</span>
-						</a>
-					</li>
-				`
-				booksHTML.push(bookHTML)
+								<span class="religion-atf__nav-chapter__name meta">${chapter.name}</span>
+							</a>
+						</li>
+					`
+					booksHTML.push(bookHTML)
+				}
 			})
 
 			return booksHTML.join('')
