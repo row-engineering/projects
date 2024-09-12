@@ -42,12 +42,12 @@ import shuffle from '../../shared/utils/shuffle'
 		getQuizData() {
 			this.questions = []
 
-			const questions = document.querySelectorAll('.question')
+			const [questions, answers] = this.getQuestionsAnswers()
+
 			questions.forEach(question => {
 				this.questions.push(this.getQuestionData(question))
 			})
 
-			const answers = document.querySelectorAll('.answer')
 			answers.forEach((answer, idx) => {
 				this.questions[idx].answer = this.getAnswerData(answer)
 			})
@@ -58,8 +58,22 @@ import shuffle from '../../shared/utils/shuffle'
 			})
 		},
 
+		getQuestionsAnswers() {
+			const postContent = document.querySelector('.post-content')
+			const h3s = Array.from(postContent.querySelectorAll('h3'))
+			const answers = Array.from(postContent.querySelectorAll('h2 ~ h3'))
+			const questions = h3s.filter(h3 => { return !answers.includes(h3) })
+
+			return [questions, answers]
+		},
+
 		getQuestionData(heading) {
-			const questionData = {}
+			const questionData = {
+				question: '',
+				contextHTML: '',
+				imageHTML: '',
+				options: []
+			}
 
 			let el = heading
 			let nextQuestion = el !== heading && el.tagName.toLowerCase() === 'h3'
@@ -68,6 +82,9 @@ import shuffle from '../../shared/utils/shuffle'
 			while (el && !nextQuestion && !endOfSection) {
 				if (el.tagName.toLowerCase() === 'h3') {
 					questionData.question = el.innerHTML.replace(/^[\d]+\.\s/, '')
+				} else if (el.tagName.toLowerCase() === 'p') {
+					if (!questionData.contextHTML) questionData.contextHTML = ''
+					questionData.contextHTML += el.outerHTML
 				} else if (el.tagName.toLowerCase() === 'figure') {
 					questionData.imageHTML = this.checkLazyLoad(el.outerHTML)
 				} else if (el.tagName.toLowerCase() === 'ol') {
@@ -86,7 +103,10 @@ import shuffle from '../../shared/utils/shuffle'
 
 		getAnswerData(heading) {
 			const letterIdx = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
-			const answerData = {}
+			const answerData = {
+				explanationHTML: '',
+				imageHTML: ''
+			}
 
 			let el = heading
 			let nextAnswer = el !== heading && el.tagName.toLowerCase() === 'h3'
@@ -106,7 +126,7 @@ import shuffle from '../../shared/utils/shuffle'
 					}
 				} else if (el.tagName.toLowerCase() === 'p') {
 					if (!answerData.explanationHTML) answerData.explanationHTML = ''
-					answerData.explanationHTML = el.outerHTML
+					answerData.explanationHTML += el.outerHTML
 				} else if (el.tagName.toLowerCase() === 'figure') {
 					answerData.imageHTML = this.checkLazyLoad(el.outerHTML)
 				}
@@ -152,11 +172,15 @@ import shuffle from '../../shared/utils/shuffle'
 			let questionsHTML = ''
 			this.questions.forEach((q, qI) => {
 				let optionsHTML = ''
-				shuffle(q.options).forEach((a, aI) => optionsHTML += `<li data-idx="${aI}"><button>${a.text}</button></li>`)
+				const options = q.options.length > 2 ? shuffle(q.options) : q.options
+				options.forEach((a, aI) => optionsHTML += `<li data-idx="${aI}"><button>${a.text}</button></li>`)
 
 				questionsHTML += `
 					<li class="quiz-q" data-idx="${qI}">
-						<h4 class="quiz-q__text">${q.question}</h4>
+						<div class="quiz-q__text">
+							<h4>${q.question}</h4>
+							${q.contextHTML}
+						</div>
 						${q.imageHTML || ''}
 						<ul class="quiz-q__options">
 							${optionsHTML}

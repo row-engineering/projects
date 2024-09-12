@@ -36,7 +36,7 @@
 			border-top: 1px solid var(--pumice, $pumice);
 
 			&::before,
-			&__text {
+			&__text h4 {
 				font-size: 2.4rem;
 				line-height: 1.2;
 				font-weight: bold;
@@ -44,12 +44,20 @@
 
 			&::before {
 				left: 0;
-				width: auto;		
+				width: auto;
 			}
 
 			&__text {
 				margin-top: 35px;
 				margin-bottom: 15px;
+
+				h4 {
+					margin: 0;
+				}
+
+				p:first-of-type {
+					margin-top: 5px;
+				}
 			}
 
 			.image {
@@ -142,7 +150,7 @@
 				.endmark__background {
 					display: none;
 				}
-	
+
 				> div {
 					padding: 30px 20px;
 
@@ -198,12 +206,13 @@
 		}
 
 		@media (min-width: $tablet) {
-			.quiz-q__text {
-				margin-top: 0;
-			}
 			.quiz-q::before {
 				left: -40px;
     		width: 25px;
+			}
+
+			.quiz-q__text {
+				margin-top: 0;
 			}
 		}
 	}
