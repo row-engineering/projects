@@ -75,7 +75,7 @@ const ReadMore = {
 			}
 
 			const item = items[i]
-			const images = item.images.sizes || false
+			const images = (item.images && item.images.sizes) ? item.images.sizes : false
 			let imageHTML = ''
 
 			let src, srcset, sizes
