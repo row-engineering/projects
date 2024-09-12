@@ -205,6 +205,14 @@ body {
 				margin-bottom: 20px;
 			}
 
+			a {
+				border-bottom: 1px solid $bright-70;
+
+				&:hover {
+					color: $bright-70;
+				}
+			}
+
 			&.tall {
 				max-height: 450px;
 				overflow: hidden;
