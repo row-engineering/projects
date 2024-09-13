@@ -58,12 +58,16 @@ body {
 
 		&::before,
 		&::after {
-			background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/vine-vertical.png);
-			background-size: 50px;
+			background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/border/side-left.jpg);
+			// background-size: 50px;
 			background-repeat: repeat-y;
-			top: 70px;
-			width: 50px;
+			// top: 70px;
+			// width: 50px;
 			height: calc(100% - 110px);
+
+			background-size: 100px;
+			top: 70px;
+			width: 100px;
 		}
 
 		&::before {
@@ -71,21 +75,33 @@ body {
 		}
 
 		&::after {
-			right: 40px;
+			// right: 40px;
+			right: 24px;
 		}
 
 		.archive-header::before,
 		.archive-content::after {
-			background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/vine-horizontal.png);
-			background-size: auto 50px;
+			// background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/vine-horizontal.png);
+			background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/border/top.jpg);
+			background-size: auto 100px;
 			background-repeat: repeat-x;
 			width: calc(100% - 120px);
-			height: 50px;
+			height: 100px;
 			left: 60px;
 		}
 
 		.archive-header::before {
-			top: 50px;
+			background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/border/top-narrow.jpg);
+			max-width: 1040px;
+			left: 0;
+			right: 0;
+			margin: 0 auto;
+			background-position: center;
+		}
+
+		.archive-header::before {
+			// top: 50px;
+			top: 20px;
 		}
 
 		.archive-content::after {
@@ -102,14 +118,18 @@ body {
 
 			&:nth-child(1) {
 				top: 20px;
-				left: 0;
-				background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/snail-person.png);
+				// left: 0;
+				left: 40px;
+				// background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/snail-person.png);
+				background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/border/corner-skull.jpg);
 			}
 
 			&:nth-child(2) {
 				top: 20px;
-				right: 20px;
-				background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/snail-rooster.webp);
+				// right: 20px;
+				right: 25px;
+				// background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/snail-rooster.webp);
+				background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/border/corner-grail.jpg);
 			}
 
 			&:nth-child(3) {
