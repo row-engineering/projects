@@ -17,9 +17,9 @@ import ajax from '../../../shared/utils/ajax'
 			ajax(navPath, (r) => this.updateContent(r), console.warn('Unable to fetch navigation json'))
 		},
 
-		/*****************
-		 * HEADER        *
-		 *****************/
+		/**********
+		 * HEADER *
+		 **********/
 
 		initHeader() {
 			const header = document.querySelector('.archive-header')

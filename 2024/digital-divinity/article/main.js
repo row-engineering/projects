@@ -185,7 +185,7 @@ import ajax from '../../../shared/utils/ajax'
 				<div class="religion-head">
 					<div class="religion-head__container">
 						<button class="religion-head__bookmark meta" aria-label="Copy link">
-							<img src="${_row.cdn}/${this.projectBase}/assets/bookmark.png">
+							<img src="${_row.cdn}/${this.projectBase}/article/assets/bookmark.png">
 						</button>
 						<span class="religion-head__text meta">
 							${this.getStoryHead()}
@@ -230,9 +230,9 @@ import ajax from '../../../shared/utils/ajax'
 
 			const glowingVideoHTML = `
 				<div class="glow-video">
-					<video poster="${_row.cdn}/${this.projectBase}/assets/white.jpg" preload="auto" video autoplay loop muted playsinline>
-						<source src="${_row.cdn}/${this.projectBase}/assets/white.webm" type="video/webm">
-						<source src="${_row.cdn}/${this.projectBase}/assets/white.mp4" type="video/mp4">
+					<video poster="${_row.cdn}/${this.projectBase}/article/assets/white.jpg" preload="auto" video autoplay loop muted playsinline>
+						<source src="${_row.cdn}/${this.projectBase}/article/assets/white.webm" type="video/webm">
+						<source src="${_row.cdn}/${this.projectBase}/article/assets/white.mp4" type="video/mp4">
 					</video>
 				</div>
 			`
@@ -322,11 +322,11 @@ import ajax from '../../../shared/utils/ajax'
 					</div>
 					<div class="religion-toc__head">
 						<a class="landing-page-link" aria-label="Go to project landing page" href="/series/digital-divinity/">
-							<img src="${_row.cdn}/${this.projectBase}/assets/books-icon.svg">
+							<img src="${_row.cdn}/${this.projectBase}/article/assets/book-stack.svg">
 						</a>
-						<img class="floral-accent" src="${_row.cdn}/${this.projectBase}/assets/floral-accent-white.png">
+						<img class="floral-accent" src="${_row.cdn}/${this.projectBase}/article/assets/floral-accent-white.png">
 						Table of Contents
-						<img class="floral-accent" src="${_row.cdn}/${this.projectBase}/assets/floral-accent-white.png">
+						<img class="floral-accent" src="${_row.cdn}/${this.projectBase}/article/assets/floral-accent-white.png">
 						<button class="close-btn" aria-label="Close Table of Contents">
 							<svg><use xlink:href="#X"></use></svg>
 						</button>
