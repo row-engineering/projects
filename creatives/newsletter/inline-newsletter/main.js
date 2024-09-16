@@ -19,8 +19,7 @@ export const InlineNewsletter = {
 			if (!window.nlConfig) {
 				window.addEventListener('loadedNLConfig', () => { if (r.interaction) this.run() })
 			}
-			window.addEventListener('inserted_article', (e) => this.run(e.detail.article))
-
+			//window.addEventListener('inserted_article', (e) => this.run(e.detail.article))
 		}
 	},
 
