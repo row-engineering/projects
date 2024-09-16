@@ -968,21 +968,21 @@ body {
 
 		/********* DROP CAP *********/
 
-		&:nth-of-type(3n + 1) {
+		&[data-dropcap="red"] {
 			.post-content > p.has-drop-cap > span:first-child {
-				background-image: url(/wp-content/projects/2024/digital-divinity/article/assets/dropcap-1.png);
+				background-image: url(/wp-content/projects/2024/digital-divinity/article/assets/dropcap-red.png);
 			}
 		}
 
-		&:nth-of-type(3n + 2) {
+		&[data-dropcap="yellow"] {
 			.post-content > p.has-drop-cap > span:first-child {
-				background-image: url(/wp-content/projects/2024/digital-divinity/article/assets/dropcap-2.png);
+				background-image: url(/wp-content/projects/2024/digital-divinity/article/assets/dropcap-yellow.png);
 			}
 		}
 
-		&:nth-of-type(3n + 3) {
+		&[data-dropcap="blue"] {
 			.post-content > p.has-drop-cap > span:first-child {
-				background-image: url(/wp-content/projects/2024/digital-divinity/article/assets/dropcap-3.png);
+				background-image: url(/wp-content/projects/2024/digital-divinity/article/assets/dropcap-blue.png);
 			}
 		}
 

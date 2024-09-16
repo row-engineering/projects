@@ -1,4 +1,5 @@
 import ajax from '../../../shared/utils/ajax'
+import shuffle from '../../../shared/utils/shuffle'
 
 (function() {
 
@@ -11,6 +12,7 @@ import ajax from '../../../shared/utils/ajax'
 		loading: false,
 		allLoaded: false,
 		headerOOV: false,
+		dropcaps: shuffle(['red', 'blue', 'yellow']),
 		height: innerHeight,
 		main: document.querySelector('main'),
 		articleEls: document.getElementsByClassName('post--regular'),
@@ -67,7 +69,7 @@ import ajax from '../../../shared/utils/ajax'
 
 			document.body.classList.add('shadow-ban')
 			document.body.classList.add('religion')
-			// document.body.dataset.dropcapOrder = Math.floor(Math.random() * 3 + 1) // random number between 1-3
+			// document.body.dataset.dropcaps = Math.floor(Math.random() * 3 + 1) // random number between 1-3
 
 			this.saveArticlesData()
 			this.customMarkup()
@@ -559,6 +561,7 @@ import ajax from '../../../shared/utils/ajax'
 			this.articleIdx = 0
 			this.loadedIdx = 0
 			this.allLoaded = false
+			this.dropcaps = shuffle(this.dropcaps)
 		},
 
 		/**********
@@ -591,6 +594,7 @@ import ajax from '../../../shared/utils/ajax'
 
 				if (el) {
 					el.classList.add('post--active')
+					el.dataset.dropcap = this.dropcaps[0]
 				}
 
 				this.articles.push({
@@ -601,11 +605,6 @@ import ajax from '../../../shared/utils/ajax'
 					el
 				})
 			})
-		},
-
-		setInitialArticleData() {
-			this.articles[this.articleIdx].loaded = true
-			this.articles[this.articleIdx].el = document.querySelector('article.post')
 		},
 
 		loadNextArticle() {
@@ -631,6 +630,7 @@ import ajax from '../../../shared/utils/ajax'
 			const rowObj = article.querySelector('script#row_')
 
 			this.articles[this.loadedIdx].el = content
+			this.articles[this.loadedIdx].el.dataset.dropcap = this.dropcaps[this.loadedIdx % this.dropcaps.length]
 			this.storyMarkup(newChapter)
 
 			if (!newChapter) {
