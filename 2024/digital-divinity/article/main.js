@@ -124,12 +124,13 @@ import ajax from '../../../shared/utils/ajax'
 				if (chapter.items[0]) {
 					const currentClass = idx === 2 ? ' religion-atf__nav-chapter--current' : ''
 					const firstArticleSlug = chapter.items[0].slug
+					const imgAlt = chapter.image.alt_text ? `alt="${chapter.image.alt_text}"` : ''
 					const bookHTML = `
 						<li class="religion-atf__nav-chapter${currentClass}">
 							<a class="religion-atf__nav-chapter__link" href="/2024/${firstArticleSlug}" data-chapter="${chapter.slug}" aria-label="Read articles in ${chapter.name}">
 								<div class="religion-atf__nav-chapter__book">
 									<div class="religion-atf__nav-chapter__cover">
-										<img src="${_row.cdn}/${chapter.image.small}">
+										<img src="${_row.cdn}/${chapter.image.srcs.small}" ${imgAlt}>
 									</div>
 									<div class="religion-atf__nav-chapter__inside"></div>
 								</div>
@@ -239,11 +240,11 @@ import ajax from '../../../shared/utils/ajax'
 				</div>
 			`
 
-			// TO DO: adjust image srcset, sizes
-			const src = currentArticle.image.small
-			const srcset = `${currentArticle.image.small} 480w, ${currentArticle.image.large} 1000w`
+			const src = currentArticle.image.srcs.small
+			const srcset = `${currentArticle.image.srcs.small} 480w, ${currentArticle.image.srcs.large} 1000w`
 			const sizes = '(min-width: 900px) 400px, (orientation: landscape) calc(50vw - 50px), calc(100vw - 50px)'
-			const imgHTML = `<img data-src="${src}" data-srcset="${srcset}" sizes="${sizes}">`
+			const alt = currentArticle.image.alt_text ? `alt="${currentArticle.image.alt_text}"` : ''
+			const imgHTML = `<img data-src="${src}" data-srcset="${srcset}" sizes="${sizes}" ${alt}>`
 
 			const featuredIlloHTML = `
 				<figure class="post-header__image image image--portrait unloaded">
@@ -540,7 +541,10 @@ import ajax from '../../../shared/utils/ajax'
 			link.href = `/2024/${chapter.items[0].slug}`
 			link.ariaLabel = `Read articles in ${chapter.name}`
 
-			img.src = `${_row.cdn}/${chapter.image.small}`
+			img.src = `${_row.cdn}/${chapter.image.srcs.small}`
+			if (chapter.image.alt_text) {
+				img.alt = chapter.image.alt_text
+			}
 
 			name.innerText = chapter.name
 		},

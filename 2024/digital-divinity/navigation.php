@@ -122,7 +122,6 @@ $theme_dir = $base_dir . '/wp-content/themes/orbis';
 require $base_dir . '/wp-load.php';
 
 function get_custom_image($slug) {
-	global $base_dir;
 	global $config;
 	if (isset($config['story-images'][$slug])) {
 		$path = "/wp-content/projects/2024{$config['destination_dir']}assets/illustrations/{$config['story-images'][$slug]}";
@@ -132,6 +131,12 @@ function get_custom_image($slug) {
 		);
 	}
 	return array();
+}
+
+function get_image_alt_text($post_id) {
+	$image_id = get_post_thumbnail_id( $post_id );
+	$alt_text = get_post_meta($image_id, '_wp_attachment_image_alt', true);
+	return $alt_text;
 }
 
 $index_data = array(
@@ -165,7 +170,9 @@ foreach ( $config['chapter-tags'] as $chapter_tag => $story_slug ) {
 				'name'        => $chapter_info->name,
 				'slug'        => $chapter_info->slug,
 				'description' => $chapter_info->description,
-				'image'       => get_custom_image($story_slug),
+				'image'       => array(
+					'srcs' => get_custom_image($story_slug)
+				),
 				'items'       => array()
 			);
 
@@ -191,7 +198,6 @@ foreach ( $config['chapter-tags'] as $chapter_tag => $story_slug ) {
 			foreach ( $chapter_posts as $chapter_post ) {
 
 				$religion_label = '';
-
 				$tags = wp_get_post_terms($chapter_post->ID, 'post_tag');
 				if (!is_wp_error($tags) && !empty($tags)) {
 					foreach ($tags as $tag) {
@@ -208,8 +214,15 @@ foreach ( $config['chapter-tags'] as $chapter_tag => $story_slug ) {
 					'slug'      => $chapter_post->post_name,
 					'post_date' => $chapter_post->post_date,
 					'religion'  => $religion_label,
-					'image'     => get_custom_image($chapter_post->post_name)
+					'image'     => array(
+						'srcs'      => get_custom_image($chapter_post->post_name),
+						'alt_text'	=> get_image_alt_text($chapter_post->ID)
+					)
 				);
+
+				if ($chapter_post->post_name === $story_slug) {
+					$chapter_data['image']['alt_text'] = get_image_alt_text($chapter_post->ID);
+				}
 			}
 		}
 
