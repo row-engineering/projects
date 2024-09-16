@@ -601,7 +601,7 @@ body {
 					height: 140%;
 					width: 80px;
 					top: -20%;
-					background: url(/wp-content/projects/2024/digital-divinity/assets/floral-accent-black.png);
+					background: url(/wp-content/projects/2024/digital-divinity/article/assets/floral-accent-black.png);
 					background-size: contain;
 					background-position: center;
 					background-repeat: no-repeat;
@@ -968,20 +968,39 @@ body {
 
 		/********* DROP CAP *********/
 
+		&:nth-of-type(3n + 1) {
+			.post-content > p.has-drop-cap > span:first-child {
+				background-image: url(/wp-content/projects/2024/digital-divinity/article/assets/dropcap-1.png);
+			}
+		}
+
+		&:nth-of-type(3n + 2) {
+			.post-content > p.has-drop-cap > span:first-child {
+				background-image: url(/wp-content/projects/2024/digital-divinity/article/assets/dropcap-2.png);
+			}
+		}
+
+		&:nth-of-type(3n + 3) {
+			.post-content > p.has-drop-cap > span:first-child {
+				background-image: url(/wp-content/projects/2024/digital-divinity/article/assets/dropcap-3.png);
+			}
+		}
+
 		&-content > p.has-drop-cap {
 			font-family: $serif;
-			font-size: 1.9;
+			font-size: 1.9rem;
 			line-height: 1.55;
 
 			> span:first-child {
 				font-family: $gothic;
-				background: url(/wp-content/projects/2024/digital-divinity/assets/dropcap.png);
+				background-color: transparent;
 				background-size: contain;
 				background-repeat: no-repeat;
 				background-position: center;
 				font-size: 5rem;
+				font-weight: normal;
 				line-height: 7rem;
-				padding-bottom: 3px;
+				padding-bottom: 4px;
 			}
 
 			@media (min-width: $tablet) {
@@ -989,9 +1008,8 @@ body {
 				line-height: 1.6;
 
 				> span:first-child {
-					font-size: 6rem;
+					font-size: 5.5rem;
 					line-height: 8rem;
-					padding-bottom: 4px;
 				}
 			}
 		}
@@ -1004,7 +1022,7 @@ body {
 			height: 40px;
 			width: 100%;
 			margin: 30px 0 40px;
-			background: url(/wp-content/projects/2024/digital-divinity/assets/floral-accent-black.png);
+			background: url(/wp-content/projects/2024/digital-divinity/article/assets/floral-accent-black.png);
 			background-position: center;
 			background-size: contain;
 			background-repeat: no-repeat;
@@ -1417,7 +1435,7 @@ body {
 				height: 40px;
 				width: 100%;
 				margin: 30px 0 0;
-				background: url(/wp-content/projects/2024/digital-divinity/assets/floral-accent-white.png);
+				background: url(/wp-content/projects/2024/digital-divinity/article/assets/floral-accent-white.png);
 				background-position: center;
 				background-size: contain;
 				background-repeat: no-repeat;
