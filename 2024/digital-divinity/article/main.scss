@@ -968,6 +968,24 @@ body {
 
 		/********* DROP CAP *********/
 
+		&:nth-of-type(3n + 1) {
+			.post-content > p.has-drop-cap > span:first-child {
+				background-image: url(/wp-content/projects/2024/digital-divinity/article/assets/dropcap-1.png);
+			}
+		}
+
+		&:nth-of-type(3n + 2) {
+			.post-content > p.has-drop-cap > span:first-child {
+				background-image: url(/wp-content/projects/2024/digital-divinity/article/assets/dropcap-2.png);
+			}
+		}
+
+		&:nth-of-type(3n + 3) {
+			.post-content > p.has-drop-cap > span:first-child {
+				background-image: url(/wp-content/projects/2024/digital-divinity/article/assets/dropcap-3.png);
+			}
+		}
+
 		&-content > p.has-drop-cap {
 			font-family: $serif;
 			font-size: 1.9;
@@ -975,13 +993,13 @@ body {
 
 			> span:first-child {
 				font-family: $gothic;
-				background: url(/wp-content/projects/2024/digital-divinity/article/assets/dropcap.png);
+				background-color: transparent;
 				background-size: contain;
 				background-repeat: no-repeat;
 				background-position: center;
 				font-size: 5rem;
 				line-height: 7rem;
-				padding-bottom: 3px;
+				padding-bottom: 4px;
 			}
 
 			@media (min-width: $tablet) {
@@ -989,9 +1007,8 @@ body {
 				line-height: 1.6;
 
 				> span:first-child {
-					font-size: 6rem;
+					font-size: 5.5rem;
 					line-height: 8rem;
-					padding-bottom: 4px;
 				}
 			}
 		}
