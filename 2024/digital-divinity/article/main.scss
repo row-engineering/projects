@@ -988,7 +988,7 @@ body {
 
 		&-content > p.has-drop-cap {
 			font-family: $serif;
-			font-size: 1.9;
+			font-size: 1.9rem;
 			line-height: 1.55;
 
 			> span:first-child {
@@ -998,6 +998,7 @@ body {
 				background-repeat: no-repeat;
 				background-position: center;
 				font-size: 5rem;
+				font-weight: normal;
 				line-height: 7rem;
 				padding-bottom: 4px;
 			}
