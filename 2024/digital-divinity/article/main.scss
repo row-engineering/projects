@@ -601,18 +601,19 @@ body {
 					height: 140%;
 					width: 80px;
 					top: -20%;
-					background: url(/wp-content/projects/2024/digital-divinity/article/assets/floral-accent-black.png);
 					background-size: contain;
 					background-position: center;
 					background-repeat: no-repeat;
 				}
-
+				
 				&::before {
+					background-image: url(/wp-content/projects/2024/digital-divinity/article/assets/flora-flourish-left.webp);
 					left: -20px;
 					transform: translateX(-100%);
 				}
 
 				&::after {
+					background-image: url(/wp-content/projects/2024/digital-divinity/article/assets/flora-flourish-right.webp);
 					right: -20px;
 					transform: translateX(100%);
 				}
@@ -1022,7 +1023,7 @@ body {
 			height: 40px;
 			width: 100%;
 			margin: 30px 0 40px;
-			background: url(/wp-content/projects/2024/digital-divinity/article/assets/floral-accent-black.png);
+			background-image: url(/wp-content/projects/2024/digital-divinity/article/assets/fauna-flourish.webp);
 			background-position: center;
 			background-size: contain;
 			background-repeat: no-repeat;
@@ -1434,8 +1435,8 @@ body {
 				display: block;
 				height: 40px;
 				width: 100%;
-				margin: 30px 0 0;
-				background: url(/wp-content/projects/2024/digital-divinity/article/assets/floral-accent-white.png);
+				margin: 40px 0 20px;
+				background-image: url(/wp-content/projects/2024/digital-divinity/article/assets/flora-flourish.webp);
 				background-position: center;
 				background-size: contain;
 				background-repeat: no-repeat;

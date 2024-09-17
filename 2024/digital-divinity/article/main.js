@@ -329,9 +329,9 @@ import shuffle from '../../../shared/utils/shuffle'
 						<a class="landing-page-link" aria-label="Go to project landing page" href="/series/digital-divinity/">
 							<img src="${_row.cdn}/${this.projectBase}/article/assets/book-stack.svg">
 						</a>
-						<img class="floral-accent" src="${_row.cdn}/${this.projectBase}/article/assets/floral-accent-white.png">
+						<img class="floral-accent" src="${_row.cdn}/${this.projectBase}/article/assets/flora-flourish-left.webp">
 						Table of Contents
-						<img class="floral-accent" src="${_row.cdn}/${this.projectBase}/article/assets/floral-accent-white.png">
+						<img class="floral-accent" src="${_row.cdn}/${this.projectBase}/article/assets/flora-flourish-right.webp">
 						<button class="close-btn" aria-label="Close Table of Contents">
 							<svg><use xlink:href="#X"></use></svg>
 						</button>
