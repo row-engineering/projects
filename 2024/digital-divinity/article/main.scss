@@ -959,10 +959,12 @@ body {
 			}
 
 			@media (orientation: landscape) {
-				&__image {
+				&__image img {
 					width: auto;
 					height: calc(100vh - 270px);
 					min-height: 400px;
+					max-height: min(calc(400px * 1.25), calc((50vw - 120px) * 1.25));	// 400px = container max-width; 1.25 = rough aspect ratio;
+					margin: 0 auto;
 				}
 			}
 		}
