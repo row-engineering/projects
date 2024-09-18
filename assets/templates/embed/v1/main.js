@@ -3,7 +3,8 @@
 
 		init() {
 			this.env = this.getEnviornment()
-			this.id = this.getID()
+			this.cdn = this.getCDN()
+			this.id  = this.getID()
 			this.setGlobals()
 			this.checkDarkMode()
 			this.sendSize()
@@ -11,8 +12,8 @@
 
 		setGlobals() {
 			window._row = window._row || {
-				cdn: (this.env === 'prod') ? 'https://149346090.v2.pressablecdn.com' : location.origin,
 				env: this.env,
+				cdn: this.cdn,
 				id:  this.id,
 				template: 'embed'
 			}
@@ -22,6 +23,18 @@
 			const env = (location.host === 'restofworld.org') ? 'prod' : 'test'
 			document.getElementsByTagName('html')[0].setAttribute('data-env', env)
 			return env
+		},
+
+		getCDN() {
+			let cdn = location.origin
+			if (this.env === 'prod') {
+				cdn = 'https://149346090.v2.pressablecdn.com'
+				const baseEl = document.head.getElementsByTagName('base')[0]
+				if (baseEl) {
+					cdn = baseEl.getAttribute('href') || false
+				}
+			}
+			return cdn
 		},
 
 		getID() {
