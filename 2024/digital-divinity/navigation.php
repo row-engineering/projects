@@ -109,6 +109,7 @@ $config = array(
 		'divinity-influence-sulemsi'                  => '_placeholder_illustration-2',
 		'divinity-influence-osunsemiloreadetutu'      => '_placeholder_illustration-1',
 		'divinity-influence-giacminhluat'             => '_placeholder_illustration-2',
+		'divinity-influence-joseecattaneo'            => '_placeholder_illustration-1',
 		// Book of Unexpected
 		'divinity-unexpected-tithing'                   => 'divinity-unexpected-tithing',
 		'divinity-unexpected-donations'               => '_placeholder_illustration-2',
