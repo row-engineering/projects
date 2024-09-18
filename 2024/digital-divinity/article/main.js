@@ -64,7 +64,7 @@ import shuffle from '../../../shared/utils/shuffle'
 			this.findOurPlace()
 
 			if (this.articleIdx < 0) {
-				throw 'Could not find current article within series'
+				console.warn( 'Could not find current article within series' )
 			}
 
 			document.body.classList.add('shadow-ban')
@@ -123,10 +123,11 @@ import shuffle from '../../../shared/utils/shuffle'
 			const chapters = this.reorderChapters(this.chapterIdx)
 			let booksHTML = []
 			chapters.forEach((chapter, idx) => {
-				if (chapter.items[0]) {
+				if (chapter && chapter.items[0]) {
 					const currentClass = idx === 2 ? ' religion-atf__nav-chapter--current' : ''
 					const firstArticleSlug = chapter.items[0].slug
 					const imgAlt = chapter.image.alt_text ? `alt="${chapter.image.alt_text}"` : ''
+
 					const bookHTML = `
 						<li class="religion-atf__nav-chapter${currentClass}">
 							<a class="religion-atf__nav-chapter__link" href="/2024/${firstArticleSlug}" data-chapter="${chapter.slug}" aria-label="Read articles in ${chapter.name}">
@@ -148,6 +149,9 @@ import shuffle from '../../../shared/utils/shuffle'
 		},
 
 		currentBookHTML() {
+			if (!this.series.chapters[this.chapterIdx]) {
+				return ''
+			}
 			const pubDate = this.formatPubDate()
 			const currentBookHTML = `
 				<h2 class="religion-atf__book-name">${this.series.chapters[this.chapterIdx].name}</h2>
@@ -206,6 +210,9 @@ import shuffle from '../../../shared/utils/shuffle'
 		},
 
 		getStoryHead() {
+			if (!this.series.chapters[this.chapterIdx]) {
+				return ''
+			}
 			return `${this.series.chapters[this.chapterIdx].name} ${this.chapterIdx + 1}:${this.articleIdx + 1}`
 		},
 
@@ -226,6 +233,9 @@ import shuffle from '../../../shared/utils/shuffle'
 
 		storyImage() {
 			const currentArticle = this.articles[this.loadedIdx]
+			if (!currentArticle) {
+				return
+			}
 
 			// we expect the featured image will not be displayed b/c of the hide-lead-image flag
 			const ftImage = currentArticle.el.querySelector('.post-header__image')
@@ -267,6 +277,9 @@ import shuffle from '../../../shared/utils/shuffle'
 		},
 
 		storyContent() {
+			if (!this.articles[this.loadedIdx]) {
+				return
+			}
 			const currentArticle = this.articles[this.loadedIdx].el
 
 			// move story into container
@@ -286,6 +299,9 @@ import shuffle from '../../../shared/utils/shuffle'
 		},
 
 		storyFooter() {
+			if (!this.articles[this.loadedIdx]) {
+				return
+			}
 			const footerHTML = `
 				<div class="religion-footer">
 					<a class="religion-footer__credit" href="https://www.hluce.org/" target="_blank">
@@ -586,6 +602,10 @@ import shuffle from '../../../shared/utils/shuffle'
 		saveArticlesData(newChapter) {
 			this.articles = []
 
+			if (!this.series.chapters[this.chapterIdx]) {
+				return
+			}
+
 			const articles = this.series.chapters[this.chapterIdx].items
 			articles.forEach((article, idx) => {
 				const path = `/2024/${article.slug}/`
@@ -609,7 +629,7 @@ import shuffle from '../../../shared/utils/shuffle'
 
 		loadNextArticle() {
 			const nextIdx = this.articles[this.loadedIdx + 1] ? this.loadedIdx + 1 : 0
-			if (!this.articles[nextIdx].loaded) {
+			if (this.articles[nextIdx] && !this.articles[nextIdx].loaded) {
 				this.articles[this.loadedIdx].el.classList.add('loading-next')
 
 				this.loadedIdx = nextIdx
