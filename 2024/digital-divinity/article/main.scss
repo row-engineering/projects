@@ -1495,7 +1495,7 @@ body {
 		a {
 			border-bottom: 0;
 			&:hover {
-				border-bottom: 1px solid var(--bright);
+				border-bottom: 1px solid $bright-70;
 			}
 		}
 	}

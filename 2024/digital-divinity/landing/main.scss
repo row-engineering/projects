@@ -407,6 +407,14 @@ body {
 				}
 			}
 
+			&:visited {
+				color: #666666;
+
+				&:after {
+					border-bottom: dashed 1px #666666;
+				}
+			}
+
 			&:hover {
 				color: $bright-70;
 
@@ -416,14 +424,6 @@ body {
 
 				&:after {
 					border-bottom: dashed 1px $bright-70;
-				}
-			}
-
-			&:visited {
-				color: #666666;
-
-				&:after {
-					border-bottom: dashed 1px #666666;
 				}
 			}
 
@@ -549,7 +549,7 @@ body {
 		a {
 			border-bottom: 0;
 			&:hover {
-				border-bottom: 1px solid var(--bright);
+				border-bottom: 1px solid $bright-70;
 			}
 		}
 	}
