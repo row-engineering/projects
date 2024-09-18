@@ -734,7 +734,7 @@ body {
 
 					img {
 						filter: grayscale(1) brightness(.7);
-						transition: filter 200ms ease-in;
+						transition: filter 180ms ease-in;
 					}
 
 					&::after {
@@ -757,7 +757,7 @@ body {
 
 						img {
 							filter: none;
-							transition-delay: 200ms;
+							transition-delay: 150ms;
 						}
 
 						&::after {
