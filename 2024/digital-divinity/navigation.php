@@ -20,8 +20,6 @@ if (!isset($_GET['key']) || $_GET['key'] !== '36biscuits') {
 			})[0] + ';'
 		})()
 		</script>
-	</body>
-</html>
 <?php
 
 if ($its_over) {
@@ -57,11 +55,11 @@ $config = array(
 	to indicate from which Story the illustration should be taken from.
 	*/
 	'chapter-tags' => array(
-		'book-of-ai'         => 'ai-pastors-take-pulpit',
-		'book-of-vr'         => 'karachi-graveyard-goes-digital-vr',
-		'book-of-influence'  => 'sulemsi',
-		'book-of-apps'       => 'ai-injects-life-ancient-astrology-india',
-		'book-of-unexpected' => 'tardigrades-take-tiny-steps-towards-sentience'
+		'book-of-ai'              => 'divinity-ai-biblely',
+		'book-of-altered-reality' => 'divinity-altered-reality-tomb-sweeping',
+		'book-of-apps'            => 'divinity-apps-wooden-fish',
+		'book-of-influence'       => 'divinity-influence-joseecattaneo',
+		'book-of-unexpected'      => 'divinity-unexpected-tithing'
 	),
 
 	/*
@@ -69,7 +67,10 @@ $config = array(
 	List of Labels to use if they match the Name of a Tag within a Story.
 	*/
 	'religion_terms' => array(
-		'Christianity', 'Islam', 'Buddhism', 'Spirituality', 'Traditional'
+		'Christianity', 'Islam', 
+		'Buddhism',     'Spirituality', 
+		'Traditional',  'Jainism',
+		'Hinduism'
 	),
 
 	/*
@@ -82,36 +83,38 @@ $config = array(
 		(where "480" should reflect the width of the image - once decided upon)
 	*/
 	'story-images' => array(
-		// book of ai
-		'ai-pastors-take-pulpit' => 'glennharvey-vr-hajj_simulator',
-		'robots-take-dream-analysis-age-data' => 'glennharvey-vr-soul_vacation',
-		'ai-monks-offer-digital-dharma-stressful' => 'glennharvey-vr-qibla_finder',
-		'ai-enters-classroom-religious-studies-hightech' => 'glennharvey-vr-online_graveyard',
-		'ai-illustrates-quran-artistic-breakthrough-theological' => 'glennharvey-vr-tomb_sweeping',
-		// book of vr
-		'karachi-graveyard-goes-digital-vr' => 'glennharvey-vr-online_graveyard',
-		'sweeping-serenity-vr-app-offers-asmr' => 'glennharvey-vr-tomb_sweeping',
-		'virtual-jannah-offers-glimpse-paradise' => 'glennharvey-vr-soul_vacation',
-		'hajj-umrah-metaverse' => 'glennharvey-vr-hajj_simulator',
-		'google-maps-introduces-ar-qibla-finder' => 'glennharvey-vr-qibla_finder',
-		// book of influence
-		'sulemsi' => 'glennharvey-vr-qibla_finder',
-		'pefabiodemelo' => 'glennharvey-vr-hajj_simulator',
-		'fatherfielpareja' => 'glennharvey-vr-online_graveyard',
-		'joseecattaneo' => 'glennharvey-vr-tomb_sweeping',
-		'pastorjerryeze' => 'glennharvey-vr-soul_vacation',
-		// book of apps
-		'halal-helpers-smartphone-apps-guide-muslims' => 'glennharvey-apps-halal_scanning',
-		'smartphone-app-aims-take-guesswork-out' => 'glennharvey-apps-dhikr',
-		'guiding-hands-digital-mufti' => 'glennharvey-apps-muyu',
-		'ai-injects-life-ancient-astrology-india' => 'glennharvey-apps-moon_sighting',
-		'om-demand-aitailored-meditation-experiences' => 'glennharvey-apps-morality_police',
-		// book of unexpected
-		'swine-take-flight-experts-baffled-rise' => 'glennharvey-vr-hajj_simulator',
-		'aquahorsing-makes-splash-competitive-swimming-world' => 'glennharvey-vr-soul_vacation',
-		'tardigrades-take-tiny-steps-towards-sentience' => 'glennharvey-vr-tomb_sweeping',
-		'bees-develop-surprising-fondness-frozen-treats' => 'glennharvey-vr-qibla_finder',
-		'ape-appeal-takes-turn-mystical-rise' => 'glennharvey-vr-online_graveyard',
+
+	// Updated 09/18/2024
+	// Intended slugs and image filesnames.
+	// TODO: Rename files to drop the 'illustration-divinity-' part
+
+		// Book of AI
+		'divinity-ai-biblely'                         => '_placeholder_illustration-1',
+		'divinity-ai-teachers'                        => '_placeholder_illustration-2',
+		'divinity-ai-drawing'                         => '_placeholder_illustration-1',
+		'divinity-ai-jaingpt'                         => '_placeholder_illustration-2',
+		// Book of Altered Reality
+		'divinity-altered-reality-tomb-sweeping'        => 'divinity-altered-reality-tomb-sweeping',
+		'divinity-altered-reality-taiwan-temples'       => 'divinity-altered-reality-killed',
+		'divinity-altered-reality-qibla-mapping'        => 'divinity-altered-reality-qibla-mapping',
+		'divinity-altered-reality-muslim-gaming'        => 'divinity-altered-reality-muslim-gaming',
+		'divinity-altered-reality-pilgrimage-simulator' => 'divinity-altered-reality-pilgrimage-simulator',
+		// Book of Apps
+		'divinity-apps-wooden-fish'                   => '_placeholder_illustration-1',
+		'divinity-apps-halal-scanning'                  => 'divinity-apps-halal-scanning',
+		'divinity-apps-dhikr'                           => 'divinity-apps-dhikr',
+		'divinity-apps-moon-sighting'                   => 'divinity-apps-moon-sighting',
+		// Book of Influence
+		'divinity-influence-popmonkph'                => '_placeholder_illustration-1',
+		'divinity-influence-sulemsi'                  => '_placeholder_illustration-2',
+		'divinity-influence-osunsemiloreadetutu'      => '_placeholder_illustration-1',
+		'divinity-influence-giacminhluat'             => '_placeholder_illustration-2',
+		// Book of Unexpected
+		'divinity-unexpected-tithing'                   => 'divinity-unexpected-tithing',
+		'divinity-unexpected-donations'               => '_placeholder_illustration-2',
+		'divinity-unexpected-robot-elephants'         => '_placeholder_illustration-1',
+		'divinity-unexpected-3d-temples'              => '_placeholder_illustration-2',
+		'divinity-unexpected-nurflix'                 => '_placeholder_illustration-1',
 	),
 );
 
@@ -181,7 +184,7 @@ foreach ( $config['chapter-tags'] as $chapter_tag => $story_slug ) {
 				'post_type'		 => 'post',
 				'post_status'	 => 'publish',
 				'posts_per_page' =>  5,
-				'paged'			     =>  1,
+				'paged'			 =>  1,
 				'orderby'        => 'post_date',
 				'order'          => 'DESC',
 				'tax_query'      => array(
@@ -242,4 +245,9 @@ if (isset($config['destination_dir'])) {
 		file_put_contents("{$dir}/navigation.json", json_encode($index_data, JSON_PRETTY_PRINT));
 		file_put_contents("{$dir}/navigation.js", 'const ror_nav = ' . json_encode($index_data, JSON_PRETTY_PRINT) . ';');
 	}
+	print "<p><a href=\"/wp-content/projects/data{$config['destination_dir']}/navigation.json\" target=\"_blank\">navigation.json</a></p>";
 }
+?>
+</body>
+</html>
+<?php
