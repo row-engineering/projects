@@ -527,12 +527,11 @@ body {
 			--feedback: '';
 
 			position: absolute;
-			top: -7px;
-			left: 4px;
+			top: -5px;
 			height: auto;
 
 			img {
-				width: 30px;
+				width: 15px;
 			}
 
 			&::before {
@@ -554,13 +553,9 @@ body {
 				opacity: 1;
 			}
 
+			// center-align the click feedback once there's room for that
 			@media (orientation: landscape), (orientation: portrait) and (min-width: $fullwell) {
 				transform: translateX(-25%);
-				top: -10px;
-
-				img {
-					width: 45px;
-				}
 
 				&::before {
 					text-align: center;
@@ -569,21 +564,32 @@ body {
 				}
 			}
 
-			@media (orientation: landscape) {
-				left: 20px;
+			@media (orientation: portrait) and (min-width: $tablet), (orientation: landscape) and (min-width: $desktop) {
+				top: -8px;
+
+				img {
+					width: 25px;
+				}
 			}
 
-			@media (orientation: portrait) and (min-width: $fullwell) {
+			@media (orientation: portrait) and (max-width: 767px) {
+				left: 6px;
+			}
+
+			@media (orientation: portrait) and (min-width: $tablet) {
 				left: calc((100vw - 30px - $content-width) / 2 / 2);
+			}
+
+			@media (orientation: landscape) and (max-width: 991px) {
+				left: 10px;
+			}
+
+			@media (orientation: landscape) and (min-width: $desktop) {
+				left: 20px;
 			}
 
 			@media (min-width: 1320px) {
 				left: calc((min(100vw, 1500px) - 30px - $xlarge) / 2 / 2);	// screen - <main> padding - content max-width
-				top: -14px;
-
-				img {
-					width: 60px;
-				}
 			}
 		}
 
@@ -605,7 +611,7 @@ body {
 					background-position: center;
 					background-repeat: no-repeat;
 				}
-				
+
 				&::before {
 					background-image: url(/wp-content/projects/2024/digital-divinity/article/assets/flora-flourish-left.webp);
 					left: -20px;
@@ -663,6 +669,7 @@ body {
 		&-content {
 			margin-top: 0;
 
+			/********* SCREENSHOTS *********/
 			.image--screenshot-ios,
 			.image--screenshot-android,
 			.image--right-rail {
@@ -674,6 +681,7 @@ body {
 				img {
 					filter: grayscale(50%);
 					transition : filter 300ms linear;
+
 					&:hover {
 						filter: none;
 					}
@@ -694,10 +702,8 @@ body {
 				}
 			}
 
-
 			.image--screenshot-ios {
 				.image__wrapper {
-
 					padding: 6px;
 
 					img {
@@ -713,61 +719,56 @@ body {
 				}
 			}
 
+			/********* HEADSHOTS *********/
 			.image--right-rail {
-
 				.image__container {
 					border: 3px solid #D74E45;
 					border-radius: 90px 90px 0 0;
 					overflow: hidden;
 				}
 
-				/* Profile Images - once configuration is finalized these can be consildated as values */
-				$dot-size: 0.15em;
-				$base-contrast: 250%;
-				$line-color: #555;
-				$line-contrast: 80%;
-				$photo-brightness: 70%;
-				$photo-contrast: 100%;
-				$photo-blur: 0px;
-				$blend-mode: hard-light;
-
 				.image__wrapper {
-
-					filter: contrast($base-contrast);
-					transition : filter mix-blend-mode 180ms linear;
+					filter: contrast(2.5);
+					transition: filter 200ms ease-in;
 					overflow: hidden;
 
-					&::before {
+					img {
+						filter: grayscale(1) brightness(.7);
+						transition: filter 180ms ease-in;
+					}
+
+					&::after {
 						content: '';
 						position: absolute;
 						top: -50%;
 						left: -50%;
 						bottom: -50%;
 						right: -50%;
-						background: radial-gradient(circle at center, $line-color, #fff);
-						background-size: $dot-size $dot-size;
+						background: radial-gradient(circle at center, $ash, white);
+						background-size: 2.5px 2.5px;
 						transform: rotate(20deg);
-					}
-
-					img {
-						mix-blend-mode: $blend-mode;
-						filter: grayscale(1) brightness($photo-brightness) contrast($photo-contrast) blur($photo-blur);
+						mix-blend-mode: overlay;
+						opacity: 1;
+						transition: opacity 200ms ease-in;
 					}
 
 					&:hover {
 						filter: none;
-						&::before {
-							background: none;
-						}
+
 						img {
 							filter: none;
-							mix-blend-mode: normal;
+							transition-delay: 150ms;
+						}
+
+						&::after {
+							opacity: 0;
 						}
 					}
 				}
 
 				.figcaption {
 					display: block;
+
 					&__caption {
 						display: none;
 					}
@@ -929,7 +930,7 @@ body {
 			&__image {
 				width: 100%;
 				height: auto;
-				max-width: 400px;
+				max-width: 500px;
 				margin: 0 auto;
 
 				.glow-video {
@@ -963,7 +964,7 @@ body {
 					width: auto;
 					height: calc(100vh - 270px);
 					min-height: 400px;
-					max-height: min(calc(400px * 1.25), calc((50vw - 120px) * 1.25));	// 400px = container max-width; 1.25 = rough aspect ratio;
+					max-height: min(calc(500px * 1.25), calc((50vw - 120px) * 1.25));	// 500px = container max-width; 1.25 = rough aspect ratio;
 					margin: 0 auto;
 				}
 			}
