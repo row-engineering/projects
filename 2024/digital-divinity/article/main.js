@@ -186,11 +186,16 @@ import shuffle from '../../../shared/utils/shuffle'
 		},
 
 		bookHead() {
+			const path = `${_row.cdn}/${this.projectBase}/article/assets`
 			const headHTML = `
 				<div class="religion-head">
 					<div class="religion-head__container">
 						<button class="religion-head__bookmark meta" aria-label="Copy link">
-							<img src="${_row.cdn}/${this.projectBase}/article/assets/bookmark.png">
+							<picture>
+								<source media="(min-width: 768px), (orientation: landscape) and (min-width: 768px)" srcset="${path}/bookmark-desktop.png">
+								<source srcset="${path}/bookmark-mobile.png">
+								<img src="${path}/bookmark-mobile.png">
+							</picture>
 						</button>
 						<span class="religion-head__text meta">
 							${this.getStoryHead()}
