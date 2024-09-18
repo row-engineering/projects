@@ -58,7 +58,7 @@ $config = array(
 		'book-of-ai'              => 'divinity-ai-biblely',
 		'book-of-altered-reality' => 'divinity-altered-reality-tomb-sweeping',
 		'book-of-apps'            => 'divinity-apps-wooden-fish',
-		'book-of-influence'       => 'divinity-influence-joseecattaneo',
+		'book-of-influence'       => 'divinity-influence-popmonkph',
 		'book-of-unexpected'      => 'divinity-unexpected-tithing'
 	),
 
