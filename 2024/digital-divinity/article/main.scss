@@ -757,6 +757,7 @@ body {
 
 						img {
 							filter: none;
+							transition-delay: 200ms;
 						}
 
 						&::after {
