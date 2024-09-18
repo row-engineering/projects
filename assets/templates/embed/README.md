@@ -2,7 +2,7 @@
 
 ### HTML
 
-* You'll find a starter index file in this directory, which will include basic tags for the `<head>`. *Note the link to the stylesheet containing our site fonts.*
+* You'll find a starter index file in this directory, which will include basic tags for the `<head>`. 
 
 The standard HTML also contains a reference to generic CSS and a basic JS file hosted on our server. These files will be versioned so as not to break older embeds as we make changes. The latest version is 'v1'.
 
@@ -49,6 +49,16 @@ If you plan to not use the JS file please let us know the reason. Its permissibl
     ash:       #555555;
     pumice:    #CACACA;
     ```
+
+### Fonts
+
+You can directly include our fonts into your project using this Stylesheet:
+
+https://restofworld.org/wp-content/themes/orbis/static-assets/external/fonts.css
+
+We care about how the fonts are used. You can find directions here: https://restofworld.org/style-guide/#typography
+
+The one thing to note is that instead of "GT Sectra" we use Gerogia (syetem font) instead. The [style guide](https://restofworld.org/style-guide/#typography) has not been updated to reflect that yet.
 
 ### Assets & performance
 

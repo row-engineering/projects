@@ -38,8 +38,10 @@
 			}
 		},
 
+		/*
+			Send height to parent page so it can size this iframe
+		*/
 		sendSize() {
-			// send content height to parent page so it can size this iframe
 			const message = {
 				id: this.id,
 				type: 'height',
@@ -56,6 +58,7 @@
 				parent.postMessage(JSON.stringify(message), location.origin)
 			})
 		}
+
 	}
 	RoWEmbed.init()
 }())
