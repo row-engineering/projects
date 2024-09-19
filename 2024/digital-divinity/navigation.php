@@ -86,13 +86,12 @@ $config = array(
 
 	// Updated 09/18/2024
 	// Intended slugs and image filesnames.
-	// TODO: Rename files to drop the 'illustration-divinity-' part
 
 		// Book of AI
-		'divinity-ai-biblely'                         => '_placeholder_illustration-1',
-		'divinity-ai-teachers'                        => '_placeholder_illustration-2',
-		'divinity-ai-drawing'                         => '_placeholder_illustration-1',
-		'divinity-ai-jaingpt'                         => '_placeholder_illustration-2',
+		'divinity-ai-biblely'                         => '_placeholder',
+		'divinity-ai-teachers'                        => '_placeholder',
+		'divinity-ai-drawing'                         => '_placeholder',
+		'divinity-ai-jaingpt'                         => '_placeholder',
 		// Book of Altered Reality
 		'divinity-altered-reality-tomb-sweeping'        => 'divinity-altered-reality-tomb-sweeping',
 		'divinity-altered-reality-taiwan-temples'       => 'divinity-altered-reality-killed',
@@ -100,22 +99,22 @@ $config = array(
 		'divinity-altered-reality-muslim-gaming'        => 'divinity-altered-reality-muslim-gaming',
 		'divinity-altered-reality-pilgrimage-simulator' => 'divinity-altered-reality-pilgrimage-simulator',
 		// Book of Apps
-		'divinity-apps-wooden-fish'                   => '_placeholder_illustration-1',
+		'divinity-apps-wooden-fish'                   => '_placeholder',
 		'divinity-apps-halal-scanning'                  => 'divinity-apps-halal-scanning',
 		'divinity-apps-dhikr'                           => 'divinity-apps-dhikr',
 		'divinity-apps-moon-sighting'                   => 'divinity-apps-moon-sighting',
 		// Book of Influence
-		'divinity-influence-popmonkph'                => '_placeholder_illustration-1',
-		'divinity-influence-sulemsi'                  => '_placeholder_illustration-2',
-		'divinity-influence-osunsemiloreadetutu'      => '_placeholder_illustration-1',
-		'divinity-influence-giacminhluat'             => '_placeholder_illustration-2',
-		'divinity-influence-joseecattaneo'            => '_placeholder_illustration-1',
+		'divinity-influence-popmonkph'                => '_placeholder',
+		'divinity-influence-sulemsi'                  => '_placeholder',
+		'divinity-influence-osunsemiloreadetutu'      => '_placeholder',
+		'divinity-influence-giacminhluat'             => '_placeholder',
+		'divinity-influence-joseecattaneo'            => '_placeholder',
 		// Book of Unexpected
 		'divinity-unexpected-tithing'                   => 'divinity-unexpected-tithing',
-		'divinity-unexpected-donations'               => '_placeholder_illustration-2',
-		'divinity-unexpected-robot-elephants'         => '_placeholder_illustration-1',
-		'divinity-unexpected-3d-temples'              => '_placeholder_illustration-2',
-		'divinity-unexpected-nurflix'                 => '_placeholder_illustration-1',
+		'divinity-unexpected-donations'               => '_placeholder',
+		'divinity-unexpected-robot-elephants'         => '_placeholder',
+		'divinity-unexpected-3d-temples'              => '_placeholder',
+		'divinity-unexpected-nurflix'                 => '_placeholder',
 	),
 );
 
