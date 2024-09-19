@@ -96,22 +96,22 @@ $config = array(
 		'divinity-altered-reality-muslim-gaming'        => 'divinity-altered-reality-muslim-gaming',
 		'divinity-altered-reality-pilgrimage-simulator' => 'divinity-altered-reality-pilgrimage-simulator',
 		// Book of Apps
-		'divinity-apps-wooden-fish'                   => '_placeholder',
+		'divinity-apps-wooden-fish'                     => 'divinity-apps-wooden-fish',
 		'divinity-apps-halal-scanning'                  => 'divinity-apps-halal-scanning',
 		'divinity-apps-dhikr'                           => 'divinity-apps-dhikr',
 		'divinity-apps-moon-sighting'                   => 'divinity-apps-moon-sighting',
 		// Book of Influence
 		'divinity-influence-popmonkph'                => '_placeholder',
-		'divinity-influence-sulemsi'                  => '_placeholder',
+		'divinity-influence-sulemsi'                    => 'divinity-influence-sulemsi',
 		'divinity-influence-osunsemiloreadetutu'      => '_placeholder',
 		'divinity-influence-giacminhluat'             => '_placeholder',
-		'divinity-influence-joseecattaneo'            => '_placeholder',
+		'divinity-influence-joseecattaneo'             => 'divinity-influence-joseecattaneo',
 		// Book of Unexpected
 		'divinity-unexpected-tithing'                   => 'divinity-unexpected-tithing',
-		'divinity-unexpected-donations'               => '_placeholder',
-		'divinity-unexpected-robot-elephants'         => '_placeholder',
-		'divinity-unexpected-3d-temples'              => '_placeholder',
-		'divinity-unexpected-nurflix'                 => '_placeholder',
+		'divinity-unexpected-donations'                 => 'divinity-unexpected-donations',
+		'divinity-unexpected-robot-elephants'           => 'divinity-unexpected-robot-elephants',
+		'divinity-unexpected-3d-temples'                => 'divinity-unexpected-3d-temples',
+		'divinity-unexpected-nurflix'                   => 'divinity-unexpected-nurflix',
 	),
 );
 
