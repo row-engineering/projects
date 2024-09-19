@@ -10,6 +10,7 @@ import shuffle from '../../../shared/utils/shuffle'
 		loadedIdx: -1,	// to track the articles we've lazy-loaded
 		articleIdx: -1,	// to track the article the reader is currently on
 		loading: false,
+		loadedTotal: 1,
 		allLoaded: false,
 		headerOOV: false,
 		dropcaps: shuffle(['red', 'blue', 'yellow']),
@@ -69,7 +70,6 @@ import shuffle from '../../../shared/utils/shuffle'
 
 			document.body.classList.add('shadow-ban')
 			document.body.classList.add('religion')
-			// document.body.dataset.dropcaps = Math.floor(Math.random() * 3 + 1) // random number between 1-3
 
 			this.saveArticlesData()
 			this.customMarkup()
@@ -187,6 +187,10 @@ import shuffle from '../../../shared/utils/shuffle'
 					})
 				}
 			}
+		},
+
+		getDropcap() {
+			return this.dropcaps[(this.loadedTotal - 1) % this.dropcaps.length]
 		},
 
 		bookHead() {
@@ -581,6 +585,7 @@ import shuffle from '../../../shared/utils/shuffle'
 			this.chapterIdx = chapterIdx
 			this.articleIdx = 0
 			this.loadedIdx = 0
+			this.loadedTotal = 1
 			this.allLoaded = false
 			this.dropcaps = shuffle(this.dropcaps)
 		},
@@ -619,7 +624,7 @@ import shuffle from '../../../shared/utils/shuffle'
 
 				if (el) {
 					el.classList.add('post--active')
-					el.dataset.dropcap = this.dropcaps[0]
+					el.dataset.dropcap = this.getDropcap()
 				}
 
 				this.articles.push({
@@ -638,10 +643,11 @@ import shuffle from '../../../shared/utils/shuffle'
 				this.articles[this.loadedIdx].el.classList.add('loading-next')
 
 				this.loadedIdx = nextIdx
+				this.loadedTotal++
 				this.loading = true
 
 				const nextArticlePath = this.articles[this.loadedIdx].path
-				ajax(nextArticlePath, this.insertContent.bind(this))
+				ajax(nextArticlePath, response => this.insertContent(response))
 			} else {
 				this.allLoaded = true
 			}
@@ -655,8 +661,8 @@ import shuffle from '../../../shared/utils/shuffle'
 			const rowObj = article.querySelector('script#row_')
 
 			this.articles[this.loadedIdx].el = content
-			this.articles[this.loadedIdx].el.dataset.dropcap = this.dropcaps[this.loadedIdx % this.dropcaps.length]
 			this.storyMarkup(newChapter)
+			this.articles[this.loadedIdx].el.dataset.dropcap = this.getDropcap()
 
 			if (!newChapter) {
 				const prevIdx = this.loadedIdx > 0 ? this.loadedIdx - 1 : this.articles.length - 1
