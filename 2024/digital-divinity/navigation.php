@@ -101,10 +101,10 @@ $config = array(
 		'divinity-apps-dhikr'                           => 'divinity-apps-dhikr',
 		'divinity-apps-moon-sighting'                   => 'divinity-apps-moon-sighting',
 		// Book of Influence
-		'divinity-influence-popmonkph'                => '_placeholder',
+		'divinity-influence-popmonkph'                  => 'divinity-influence-popmonkph',
 		'divinity-influence-sulemsi'                    => 'divinity-influence-sulemsi',
-		'divinity-influence-osunsemiloreadetutu'      => '_placeholder',
-		'divinity-influence-giacminhluat'             => '_placeholder',
+		'divinity-influence-osunsemiloreadetutu'        => 'divinity-influence-osunsemiloreadetutu',
+		'divinity-influence-giacminhluat'               => 'divinity-influence-giacminhluat',
 		'divinity-influence-joseecattaneo'             => 'divinity-influence-joseecattaneo',
 		// Book of Unexpected
 		'divinity-unexpected-tithing'                   => 'divinity-unexpected-tithing',
