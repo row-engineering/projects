@@ -440,20 +440,27 @@ body {
 		padding: 0 0 60px;
 		margin: 0 auto;
 
-		& + .post:not(.post--full)::before,
+		&::before,
 		&::after {
 			content: '';
 			position: absolute;
 			width: 100%;
 			border-bottom: 1px solid black;
-			height: 1px;
-			background: none;
-			transform: none;
+			/* stylelint-disable declaration-no-important */
+			// override default infinite scroll post borders
+			height: 1px !important;
+			background: none !important;
+			transform: none !important;
+			/* stylelint-enable */
 		}
 
 		&:first-of-type {
 			padding-top: 0;
 			margin-top: calc((100vh - 60px) * -1); // bc of the full-height .religion-head
+
+			&::before {
+				content: none;
+			}
 		}
 	}
 
@@ -553,8 +560,8 @@ body {
 				opacity: 1;
 			}
 
-			// center-align the click feedback once there's room for that
-			@media (orientation: landscape), (orientation: portrait) and (min-width: $fullwell) {
+			@media (orientation: portrait) and (min-width: $tablet), (orientation: landscape) and (min-width: $desktop) {
+				top: -8px;
 				transform: translateX(-25%);
 
 				&::before {
@@ -562,10 +569,6 @@ body {
 					left: 25%;
 					transform: translateX(-50%);
 				}
-			}
-
-			@media (orientation: portrait) and (min-width: $tablet), (orientation: landscape) and (min-width: $desktop) {
-				top: -8px;
 
 				img {
 					width: 25px;
@@ -573,7 +576,12 @@ body {
 			}
 
 			@media (orientation: portrait) and (max-width: 767px) {
-				left: 6px;
+				left: 0;
+				padding-left: 6px;
+				
+				&::before {
+					left: 6px;
+				}
 			}
 
 			@media (orientation: portrait) and (min-width: $tablet) {
@@ -581,7 +589,12 @@ body {
 			}
 
 			@media (orientation: landscape) and (max-width: 991px) {
-				left: 10px;
+				left: 0;
+				padding-left: 10px;
+				
+				&::before {
+					left: 10px;
+				}
 			}
 
 			@media (orientation: landscape) and (min-width: $desktop) {
@@ -841,7 +854,6 @@ body {
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		border-bottom: 1px solid black;
 
 		&__credit {
 			display: flex;
@@ -1027,12 +1039,16 @@ body {
 			content: '';
 			display: block;
 			height: 40px;
-			width: 70%;
+			width: 100%;
 			margin: 30px auto 40px;
 			background-image: url(/wp-content/projects/2024/digital-divinity/article/assets/fauna-flourish.webp);
 			background-position: center;
 			background-size: contain;
 			background-repeat: no-repeat;
+
+			@media (orientation: landscape) {
+				width: 70%;
+			}
 		}
 	}
 
@@ -1441,8 +1457,8 @@ body {
 				display: block;
 				height: 40px;
 				width: 100%;
-				margin: 40px 0 20px;
-				background-image: url(/wp-content/projects/2024/digital-divinity/article/assets/flora-flourish.webp);
+				margin: 60px 0 0;
+				background-image: url(/wp-content/projects/2024/digital-divinity/assets/flora-flourish.webp);
 				background-position: center;
 				background-size: contain;
 				background-repeat: no-repeat;
@@ -1477,11 +1493,11 @@ body {
 	****************************/
 
 	.post-contributors {
+		text-align: center;
+		background-color: black;
+		padding: 30px 0 20px;
 		max-width: 600px;
 		margin: auto;
-		padding: 30px 0 2rem;
-		border-top: 1px solid white;
-		background-color: black;
 
 		&__container {
 			position: relative;

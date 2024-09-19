@@ -532,31 +532,40 @@ body {
 }
 
 .post-footer {
-	max-width: 600px;
-	margin: 0 20px 50px;
-	padding-top: 20px;
-	border-top: 1px solid white;
+	text-align: center;
+	width: calc(100% - 40px);
+	max-width: $content-width;
+	margin: 0 auto 50px;
+
+	&::before {
+		content: "";
+		display: block;
+		height: 40px;
+		width: 100%;
+		margin: 60px 0 0;
+		background-image: url(/wp-content/projects/2024/digital-divinity/assets/flora-flourish.webp);
+		background-position: center;
+		background-size: contain;
+		background-repeat: no-repeat;
+	}
 
 	&__contributors {
-		padding: 2.5rem 0 2rem;
+		padding: 60px 0 20px;
 
-		p, a {
+		p, 
+		a {
 			font-family: $monospace;
 			font-size: 1.2rem;
 			line-height: 1.5;
 			color: white;
 		}
+
 		a {
 			border-bottom: 0;
 			&:hover {
 				border-bottom: 1px solid $bright-70;
 			}
 		}
-	}
-
-	@media (min-width: $tablet) {
-		margin: 0 auto 50px;
-		max-width: 600px;
 	}
 }
 
