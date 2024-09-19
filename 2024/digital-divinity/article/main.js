@@ -396,7 +396,7 @@ import shuffle from '../../../shared/utils/shuffle'
 				link.addEventListener('click', ()  => {
 					gtag('event', 'click_footer_recirc', { 'link_id': link.href, 'link_text': link.dataset.title })
 				})
-			})	
+			})
 		},
 
 		tableOfContentsArticles() {
@@ -547,7 +547,7 @@ import shuffle from '../../../shared/utils/shuffle'
 						prevArticle.classList.remove('current')
 					}
 				}
-				
+
 				const currentChapterFullscreen = this.tocFullScreen.querySelector(`.section:nth-of-type(${chapterIdx + 1})`)
 				if (currentChapterFullscreen) {
 					currentChapterFullscreen.classList.add('current')
@@ -555,7 +555,7 @@ import shuffle from '../../../shared/utils/shuffle'
 					if (currentArticle) {
 						currentArticle.classList.add('current')
 					}
-				}		
+				}
 			}
 		},
 
@@ -797,18 +797,18 @@ import shuffle from '../../../shared/utils/shuffle'
 						const closeTOCBtn = document.querySelector('.close-btn')
 						if (closeTOCBtn) {
 							closeTOCBtn.addEventListener('click', () => document.body.classList.remove('religion-toc-open'))
-						}			
+						}
 						const toTopTOCBtn = document.querySelector('.to-top-btn')
 						if (toTopTOCBtn && this.tocFullScreen) {
 							toTopTOCBtn.addEventListener('click', () => this.tocFullScreen.scrollTo(0, 0))
-						}			
+						}
 						const tableOfContentsLinks = this.tocFullScreen.querySelectorAll('a')
 						tableOfContentsLinks.forEach((link) => {
 							link.addEventListener('click', ()  => {
 								gtag('event', 'click_table_contents', { 'link_id': link.href, 'link_text': link.dataset.title })
 							})
 						})
-			
+
 						setTimeout(() => {
 							//add set timeout so the slide in effect remains
 							document.body.classList.add('religion-toc-open')
@@ -822,7 +822,7 @@ import shuffle from '../../../shared/utils/shuffle'
 
 			this.bookmark.addEventListener('click', () => this.copyLink())
 
-			
+
 		},
 
 		onResize() {
@@ -834,8 +834,17 @@ import shuffle from '../../../shared/utils/shuffle'
 			if (!this.loading && !this.allLoaded && this.endOfPage[0].getBoundingClientRect().top < this.height * 3) {
 				this.loadNextArticle()
 			}
+			this.watchForGlows()
 			this.findCurrentArticle()
 			this.unfixATFNav()
+		},
+
+		watchForGlows() {
+			this.articles.forEach(article => {
+				if (article.el) {
+					r.inView(article.el) ? article.el.classList.add('in-view') : article.el.classList.remove('in-view')
+				}
+			})
 		},
 
 		unfixATFNav() {
