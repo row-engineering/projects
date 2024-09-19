@@ -1,17 +1,34 @@
 <?php
+/*
+	Rest of Religion - Data Structure
+
+	Generate JS and JSON file for RoR that will be used by:
+	- Article header
+	- Article navigation
+	- Article footer
+	- Landing Page
+
+	http://restofworld.test/wp-content/projects/2024/digital-divinity/navigation.php
+	http://restofworld.xyz/wp-content/projects/2024/digital-divinity/navigation.php
+	http://restofworld.org/wp-content/projects/2024/digital-divinity/navigation.php
+*/
+
 $its_over = false;
 if (!isset($_GET['key']) || $_GET['key'] !== '36biscuits') {
 	$its_over = true;
 }
 ?><html>
 	<head>
+		<title>Hello</title>
+		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1">
+		<link rel="shortcut icon" type="image/png" href="/wp-content/themes/orbis/static-assets/media/favicon-32.png" />
 	</head>
 	<body>
 		<style>body * {text-align: center; width: 100%; font-family: Helvetica, sans-serif; }</style>
-		<div style="font-size: 96px; margin-top: 40vh;">&nbsp;</div>
+		<div style="font-size: 122px; margin-top: 32vh;">&nbsp;</div>
 		<?php
-			if ($its_over) { echo '<p>No. Bad. Bad. Don\'t do that again.</p>'; }
+			if ($its_over) { echo '<p>No. Bad. Don\'t do that again.</p><style>div { color: red; }</style>'; }
 		?>
 		<script>
 		(function(){
@@ -22,37 +39,36 @@ if (!isset($_GET['key']) || $_GET['key'] !== '36biscuits') {
 		</script>
 <?php
 
-if ($its_over) {
-	exit();
-}
-
-/*
-
-	Rest of Religion - Data Structure
-
-	Generate JS and JSON file for RoR that will be used by:
-	- Article header
-	- Article navigation
-	- Article footer
-	- Landing Page
-*/
+if ($its_over) { exit(); }
 
 /* Configuration */
 
 $config = array(
 	/*
-	Series:
-	Series (slug) to represent this project.
+		Series:
+		Series (slug) to represent this project.
 	*/
 	'series' => 'digital-divinity',
 
-	/* Directory name */
+	/*
+		Home directory
+	*/
 	'destination_dir' => '/digital-divinity/',
 
 	/*
-	Chapters:
-	Tags (slug) used to denote and organize the stories into Chapters and
-	to indicate from which Story the illustration should be taken from.
+		Religion:
+		List of Labels to use if they match the Name of a Tag within a Story.
+	*/
+	'religion_terms' => array(
+		'Christianity', 'Islam', 
+		'Buddhism',     'Spirituality', 
+		'Traditional',  'Jainism',      'Hinduism'
+	),
+
+	/*
+		Chapters:
+		Tags (slug) used to denote and organize the stories into Chapters and
+		to indicate from which Story the illustration should be taken from.
 	*/
 	'chapter-tags' => array(
 		'book-of-ai'              => 'divinity-ai-biblely',
@@ -63,30 +79,11 @@ $config = array(
 	),
 
 	/*
-	Religion:
-	List of Labels to use if they match the Name of a Tag within a Story.
-	*/
-	'religion_terms' => array(
-		'Christianity', 'Islam', 
-		'Buddhism',     'Spirituality', 
-		'Traditional',  'Jainism',
-		'Hinduism'
-	),
-
-	/*
-	Story Illustrations:
-	Map the Slug of the Post to the Filename of custom image.
-	Example:
-	'image-name-1' results in relative path to large and small images
-		"large": "\/wp-content\/projects\/2024\/digital-divinity\/assets\/illustrations\/image-name-1.webp",
-		"small": "\/wp-content\/projects\/2024\/digital-divinity\/assets\/illustrations\/image-name-1-480.webp"
-		(where "480" should reflect the width of the image - once decided upon)
+		Story Illustrations
+		Intended slugs and corresponding image filenames.
+		Updated 09/18/2024
 	*/
 	'story-images' => array(
-
-	// Updated 09/18/2024
-	// Intended slugs and image filesnames.
-
 		// Book of AI
 		'divinity-ai-biblely'                         => '_placeholder',
 		'divinity-ai-teachers'                        => '_placeholder',
@@ -245,7 +242,7 @@ if (isset($config['destination_dir'])) {
 		file_put_contents("{$dir}/navigation.json", json_encode($index_data, JSON_PRETTY_PRINT));
 		file_put_contents("{$dir}/navigation.js", 'const ror_nav = ' . json_encode($index_data, JSON_PRETTY_PRINT) . ';');
 	}
-	print "<p><a href=\"/wp-content/projects/data{$config['destination_dir']}/navigation.json\" target=\"_blank\">navigation.json</a></p>";
+	print "<p><a href=\"/series/digital-divinity/\" target=\"_blank\">project</a> &#8226; <a href=\"/wp-content/projects/data{$config['destination_dir']}navigation.json\" target=\"_blank\">navigation.json</a></p>";
 }
 ?>
 </body>
