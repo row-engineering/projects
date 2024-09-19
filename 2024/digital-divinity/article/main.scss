@@ -668,7 +668,10 @@ body {
 	.post {
 		&-content {
 			margin-top: 0;
-
+			
+			a {
+				border-bottom: 1px solid $bright-70;
+			}
 			/********* SCREENSHOTS *********/
 			.image--screenshot-ios,
 			.image--screenshot-android,

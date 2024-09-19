@@ -6,6 +6,7 @@ import ajax from '../../../shared/utils/ajax'
 		init() {
 			this.description = document.querySelector('.archive-content__desc p')
 			this.dek = this.description.textContent
+			document.body.classList.add('shadow-ban')
 			this.initHeader()
 			this.fetchFeed()
 			this.pageLeaves()
