@@ -1406,8 +1406,8 @@ body {
 				}
 			}
 
-			// RABBITS
-			.rabbits {
+			// ILLUSTRATIONS ASIDE TOC
+			.side-illustrations {
 				position: sticky;
 				display: flex;
 				width: 100%;
@@ -1418,14 +1418,7 @@ body {
 				top: calc(100vh - 200px);
 
 				img {
-					width: 65px;
-
-					&.right {
-						position: relative;
-						right: -10px;
-						transform: scaleX(-1);
-						transform-origin: 50% 50%;
-					}
+					width: 95px;
 
 					&.left {
 						display: none;
@@ -1443,7 +1436,7 @@ body {
 					margin: 0 auto;
 
 					img {
-						width: 95px;
+						width: 120px;
 						bottom: 0;
 
 						&.left {
@@ -1562,7 +1555,7 @@ body {
 		color: white;
 		z-index: 15;
 
-		.rabbits {
+		.side-illustrations {
 			display: flex;
 			width: 100%;
 			z-index: 15;
@@ -1606,7 +1599,7 @@ body {
 		}
 
 		@media (min-width: $tablet) {
-			.rabbits {
+			.side-illustrations {
 				margin-top: -205px;
 
 				img {

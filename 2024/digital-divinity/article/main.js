@@ -346,9 +346,9 @@ import shuffle from '../../../shared/utils/shuffle'
 		tableOfContents() {
 			const tableOfContents = `
 				<div class="religion-toc religion-toc--fullscreen">
-					<div class="rabbits">
-						<img src="${_row.cdn}/${this.projectBase}/assets/rabbit.webp" class="left" alt="Illustration of rabbit facing table of contents">
-						<img src="${_row.cdn}/${this.projectBase}/assets/rabbit.webp" class="right" alt="Illustration of rabbit facing table of contents">
+					<div class="side-illustrations">
+						<img src="${_row.cdn}/${this.projectBase}/article/assets/angel-left.png" class="left" alt="Illustration of devil facing table of contents">
+						<img src="${_row.cdn}/${this.projectBase}/article/assets/devil-right.png" class="right" alt="Illustration of angel facing table of contents">
 					</div>
 					<div class="religion-toc__head">
 						<a class="landing-page-link" aria-label="Go to project landing page" href="/series/digital-divinity/">
