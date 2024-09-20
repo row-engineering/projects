@@ -71,11 +71,11 @@ $config = array(
 		to indicate from which Story the illustration should be taken from.
 	*/
 	'chapter-tags' => array(
-		'book-of-ai'              => 'divinity-ai-biblely',
+		'book-of-ai'              => 'divinity-ai-jaingpt',
 		'book-of-altered-reality' => 'divinity-altered-reality-tomb-sweeping',
-		'book-of-apps'            => 'divinity-apps-wooden-fish',
+		'book-of-apps'            => 'divinity-apps-dhikr',
 		'book-of-influence'       => 'divinity-influence-popmonkph',
-		'book-of-unexpected'      => 'divinity-unexpected-tithing'
+		'book-of-unexpected'      => 'divinity-unexpected-robot-elephants'
 	),
 
 	/*
