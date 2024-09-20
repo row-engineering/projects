@@ -4,18 +4,17 @@ import ajax from '../../../shared/utils/ajax'
 
 	const RestOfReligion = {
 		init() {
-			this.description = document.querySelector('.archive-content__desc p')
-			this.dek = this.description.textContent
 			document.body.classList.add('shadow-ban')
 			this.initHeader()
+			this.collapseDescription()
 			this.fetchFeed()
 			this.pageLeaves()
 			this.contributorCredits()
 		},
 
 		fetchFeed() {
-			let navPath = '/wp-content/projects/data/digital-divinity/navigation.json'
-			ajax(navPath, (r) => this.updateContent(r), console.warn('Unable to fetch navigation json'))
+			let feedPath = '/wp-content/projects/data/digital-divinity/navigation.json'
+			ajax(feedPath, (r) => this.addTableOfContents(r), () => console.warn('Unable to load articles in series'))
 		},
 
 		/**********
@@ -24,13 +23,17 @@ import ajax from '../../../shared/utils/ajax'
 
 		initHeader() {
 			const header = document.querySelector('.archive-header')
+			const description = document.querySelector('.archive-content__desc')
+			const dek = description.textContent
+			description.remove()
+
 			if (header) {
 				this.base = _row && _row.cdn ? _row.cdn : ''
 				header.innerHTML = `
 					<img src="${this.base}/wp-content/projects/2024/digital-divinity/landing/assets/digital-divinity.jpg">
 					<div class="dek">
 						<img src="${this.base}/wp-content/projects/2024/digital-divinity/landing/assets/blue-devil.jpg" class="left" alt="Illustration of blue devil looking at mobile phone">
-						${this.dek}
+						${dek}
 						<img class="right" src="${this.base}/wp-content/projects/2024/digital-divinity/landing/assets/red-angel.jpg" alt="Illustration of angel with hands togther in worship">
 					</div>`
 
@@ -62,24 +65,27 @@ import ajax from '../../../shared/utils/ajax'
 		 ***************/
 
 		collapseDescription() {
-			const tooTall = this.description.clientHeight > 450
-			if (tooTall) {
-				const expandBtnHTML = '<div class="expand-container"><button>Read More <svg><use xlink:href="#chevron"></use></svg></button></div>'
-				this.description.classList.add('tall')
-				this.description.insertAdjacentHTML('beforeend', expandBtnHTML)
-				const expandBtn = this.description.querySelector('.expand-container button')
-				expandBtn.addEventListener('click', (e) => this.toggleExpandedItem(e))
+			this.content = document.querySelector('.archive-content__series-content')
+			if (this.content) {
+				const tooTall = this.content.clientHeight > 450
+				if (tooTall) {
+					const expandBtnHTML = '<div class="expand-container"><button>Read More <svg><use xlink:href="#chevron"></use></svg></button></div>'
+					this.content.classList.add('tall')
+					this.content.insertAdjacentHTML('beforeend', expandBtnHTML)
+					const expandBtn = content.querySelector('.expand-container button')
+					expandBtn.addEventListener('click', (e) => this.toggleExpandedItem(e))
+				}	
 			}
 		},
 
 		toggleExpandedItem(e) {
 			const button = e.target
-			if (this.description.classList.contains('expanded')) {
-				this.description.classList.remove('expanded')
+			if (this.content.classList.contains('expanded')) {
+				this.content.classList.remove('expanded')
 				button.innerHTML = 'Read More <svg><use xlink:href="#chevron"></use></svg>'
 			} else {
-				this.description.style.setProperty('--height', `${this.description.scrollHeight + 70}px`)
-				this.description.classList.add('expanded')
+				this.content.style.setProperty('--height', `${this.content.scrollHeight + 70}px`)
+				this.content.classList.add('expanded')
 				button.innerHTML = 'Read Less <svg><use xlink:href="#chevron"></use></svg>'
 				gtag('event', 'click_read_more', {
 					'link_id': location.href,
@@ -91,18 +97,15 @@ import ajax from '../../../shared/utils/ajax'
 		/******************
 		 * SERIES CONTENT *
 		 ******************/
-		updateContent(responseText) {
+
+		addTableOfContents(responseText) {
 			let response
 			try {
 				response = JSON.parse(responseText)
 			} catch (e) {
 				console.warn('Unable to parse series feed')
 			}
-			this.addTableOfContents(response)
-			this.updateDescription(response)
-		},
 
-		addTableOfContents(response) {
 			if (response && response.chapters) {
 				let markup = `<div class="sponsor unloaded">
 						<a href="https://www.hluce.org/" target="_blank" aria-label="read more about the Henry Luce Foundation">Supported by <img data-src="${this.base}/wp-content/projects/2024/digital-divinity/assets/luce-logo.svg" alt="Henry Luce Foundation logo"></a>
@@ -127,13 +130,6 @@ import ajax from '../../../shared/utils/ajax'
 				} else {
 					window.addEventListener('lazyloadReady', () => LazyLoad.observe())
 				}
-			}
-		},
-
-		updateDescription(response) {
-			if (response && response.description) {
-				this.description.innerHTML = response.description;
-				this.collapseDescription()
 			}
 		},
 
