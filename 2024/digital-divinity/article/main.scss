@@ -1043,6 +1043,14 @@ body {
 				font-weight: normal;
 				line-height: 7rem;
 				padding-bottom: 4px;
+
+				&.has-quote {
+					padding: 0.1em 0 4px 0.1em;
+
+					span {
+						left: 0.55em;
+					}
+				}
 			}
 
 			@media (min-width: $tablet) {
