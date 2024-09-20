@@ -27,11 +27,11 @@ import ajax from '../../../shared/utils/ajax'
 			if (header) {
 				this.base = _row && _row.cdn ? _row.cdn : ''
 				header.innerHTML = `
-					<img src="${this.base}/wp-content/projects/2024/digital-divinity/landing/assets/digitaldivinity_landingpage_title.jpg">
+					<img src="${this.base}/wp-content/projects/2024/digital-divinity/landing/assets/digital-divinity.jpg">
 					<div class="dek">
-						<img src="${this.base}/wp-content/projects/2024/digital-divinity/landing/assets/digitaldivinity_landingpage_left.jpg" class="left" alt="Illustration of rabbit facing text">
+						<img src="${this.base}/wp-content/projects/2024/digital-divinity/landing/assets/blue-devil.jpg" class="left" alt="Illustration of blue devil looking at mobile phone">
 						${this.dek}
-						<img class="right" src="${this.base}/wp-content/projects/2024/digital-divinity/landing/assets/digitaldivinity_landingpage_right.jpg" alt="Illustration of rabbit facing text">
+						<img class="right" src="${this.base}/wp-content/projects/2024/digital-divinity/landing/assets/red-angel.jpg" alt="Illustration of angel with hands togther in worship">
 					</div>`
 
 				const borderIllosHTML = `
