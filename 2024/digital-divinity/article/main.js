@@ -133,7 +133,7 @@ import shuffle from '../../../shared/utils/shuffle'
 							<a class="religion-atf__nav-chapter__link" href="/2024/${firstArticleSlug}" data-chapter="${chapter.slug}" aria-label="Read articles in ${chapter.name}">
 								<div class="religion-atf__nav-chapter__book">
 									<div class="religion-atf__nav-chapter__cover">
-										<img src="${_row.cdn}/${chapter.image.srcs.small}" ${imgAlt}>
+										<img src="${_row.cdn}/${chapter.image.srcs.tiny}" ${imgAlt}>
 									</div>
 									<div class="religion-atf__nav-chapter__inside"></div>
 								</div>
@@ -568,7 +568,7 @@ import shuffle from '../../../shared/utils/shuffle'
 			link.href = `/2024/${chapter.items[0].slug}`
 			link.ariaLabel = `Read articles in ${chapter.name}`
 
-			img.src = `${_row.cdn}/${chapter.image.srcs.small}`
+			img.src = `${_row.cdn}/${chapter.image.srcs.tiny}`
 			if (chapter.image.alt_text) {
 				img.alt = chapter.image.alt_text
 			}

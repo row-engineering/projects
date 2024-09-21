@@ -121,14 +121,18 @@ $base_dir = $_SERVER['DOCUMENT_ROOT'];
 $theme_dir = $base_dir . '/wp-content/themes/orbis';
 require $base_dir . '/wp-load.php';
 
-function get_custom_image($slug) {
+function get_custom_image($slug, $is_chapter = false) {
 	global $config;
 	if (isset($config['story-images'][$slug])) {
 		$path = "/wp-content/projects/2024{$config['destination_dir']}assets/illustrations/{$config['story-images'][$slug]}";
-		return array(
+		$image = array(
 			'large' => $path . '.webp',
-			'small' => $path . '-480.webp',
+			'small' => $path . '-480.webp'
 		);
+		if ($is_chapter) {
+			$image['tiny'] = $path . '-270.webp';
+		}
+		return $image;
 	}
 	return array();
 }
@@ -171,7 +175,7 @@ foreach ( $config['chapter-tags'] as $chapter_tag => $story_slug ) {
 				'slug'        => $chapter_info->slug,
 				'description' => $chapter_info->description,
 				'image'       => array(
-					'srcs' => get_custom_image($story_slug)
+					'srcs' => get_custom_image($story_slug, true)
 				),
 				'items'       => array()
 			);
