@@ -27,7 +27,7 @@ import ajax from '../../../shared/utils/ajax'
 			if (header) {
 				this.base = _row && _row.cdn ? _row.cdn : ''
 				header.innerHTML = `
-					<img src="${this.base}/wp-content/projects/2024/digital-divinity/landing/assets/digital-divinity.jpg">
+					<img src="${this.base}/wp-content/projects/2024/digital-divinity/landing/assets/digital-divinity.webp">
 					<div class="dek">
 						<img src="${this.base}/wp-content/projects/2024/digital-divinity/landing/assets/blue-devil.jpg" class="left" alt="Illustration of blue devil looking at mobile phone">
 						${this.dek}
