@@ -276,90 +276,84 @@ body {
  *********************/
 
 .archive-content {
-	&__desc {
+	&__series-content {
 		position: relative;
 		margin: auto;
 
 		p {
 			font-family: $serif;
 			color: black;
+		}
 
-			br {
-				content: "";
-				display: block;
-				margin-bottom: 20px;
+		a {
+			border-bottom: 1px solid $bright-70;
+
+			&:hover {
+				color: $bright-70;
 			}
+		}
 
-			a {
-				border-bottom: 1px solid $bright-70;
+		&.tall {
+			max-height: 450px;
+			overflow: hidden;
+			transition: max-height 300ms cubic-bezier(0.19, 1, 0.22, 1);
 
-				&:hover {
-					color: $bright-70;
-				}
-			}
+			.expand-container {
+				display: flex;
+				position: absolute;
+				bottom: -1px;
+				left: 0;
+				width: 100%;
+				justify-content: center;
+				padding: 50px 0 15px;
+				background: linear-gradient(rgba(255, 255, 255, 0), white, white);
+				pointer-events: none;
 
-			&.tall {
-				max-height: 450px;
-				overflow: hidden;
-				transition: max-height 300ms cubic-bezier(0.19, 1, 0.22, 1);
+				button {
+					font-family: $monospace;
+					font-size: 1.2rem;
+					line-height: 1;
+					text-transform: uppercase;
+					padding: 5px 12px 4px;
+					border-radius: 20px;
+					background: white;
+					color: black;
+					border: 1px solid black;
+					transition: background-color 150ms ease-out;
+					cursor: pointer;
+					pointer-events: all;
 
-				.expand-container {
-					display: flex;
-					position: absolute;
-					bottom: -1px;
-					left: 0;
-					width: 100%;
-					justify-content: center;
-					padding: 50px 0 15px;
-					background: linear-gradient(rgba(255, 255, 255, 0), white, white);
-					pointer-events: none;
+					svg {
+						height: 10px;
+						width: 13px;
+						stroke-width: 3px;
+						stroke: black;
+						transition: none;
+						margin-left: 1px;
+					}
 
-					button {
-						font-family: $monospace;
-						font-size: 1.2rem;
-						line-height: 1;
-						text-transform: uppercase;
-						padding: 5px 12px 4px;
-						border-radius: 20px;
-						background: white;
-						color: black;
-						border: 1px solid black;
-						transition: background-color 150ms ease-out;
-						cursor: pointer;
-						pointer-events: all;
+					@media(hover: hover) and (pointer: fine) {
+						&:hover {
+							background-color: black;
+							color: white;
 
-						svg {
-							height: 10px;
-							width: 13px;
-							stroke-width: 3px;
-							stroke: black;
-							transition: none;
-							margin-left: 1px;
-						}
-
-						@media(hover: hover) and (pointer: fine) {
-							&:hover {
-								background-color: black;
-								color: white;
-
-								svg {
-									stroke: white;
-								}
+							svg {
+								stroke: white;
 							}
 						}
 					}
 				}
+			}
 
-				&.expanded {
-					max-height: var(--height);
-					padding-bottom: 65px;
+			&.expanded {
+				max-height: var(--height);
+				padding-bottom: 65px;
 
-					.expand-container {
-						background: none;
+				.expand-container {
+					background: none;
 
-						button svg {
-							transform: rotate(180deg);
-						}
+					button svg {
+						transform: rotate(180deg);
 					}
 				}
 			}
@@ -593,7 +587,7 @@ body {
 	}
 
 	@media (min-width: $desktop) {
-		&__desc p {
+		&__series-content p {
 			font-size: 2rem;
 		}
 
@@ -633,6 +627,7 @@ body {
 
 		a {
 			border-bottom: 0;
+
 			&:hover {
 				border-bottom: 1px solid $bright-70;
 			}
