@@ -85,13 +85,12 @@ $config = array(
 	*/
 	'story-images' => array(
 		// Book of AI
-		'divinity-ai-biblely'                         => '_placeholder',
-		'divinity-ai-teachers'                        => '_placeholder',
-		'divinity-ai-drawing'                         => '_placeholder',
-		'divinity-ai-jaingpt'                         => '_placeholder',
+		'divinity-ai-biblely'                           => 'divinity-ai-biblely',
+		'divinity-ai-teachers'                          => 'divinity-ai-teachers',
+		'divinity-ai-jaingpt'                           => 'divinity-ai-jaingpt',
 		// Book of Altered Reality
 		'divinity-altered-reality-tomb-sweeping'        => 'divinity-altered-reality-tomb-sweeping',
-		'divinity-altered-reality-taiwan-temples'       => 'divinity-altered-reality-killed',
+		'divinity-altered-reality-taiwan-temples'       => 'divinity-altered-reality-taiwan-temples',
 		'divinity-altered-reality-qibla-mapping'        => 'divinity-altered-reality-qibla-mapping',
 		'divinity-altered-reality-muslim-gaming'        => 'divinity-altered-reality-muslim-gaming',
 		'divinity-altered-reality-pilgrimage-simulator' => 'divinity-altered-reality-pilgrimage-simulator',
