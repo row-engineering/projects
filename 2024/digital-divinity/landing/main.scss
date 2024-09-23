@@ -84,25 +84,25 @@ body {
 			&:nth-child(1) {
 				top: 15px;
 				left: 30px;
-				background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/border/skull.webp);
+				background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/border/skull-sm.webp);
 			}
 
 			&:nth-child(2) {
 				top: 15px;
 				right: 15px;
-				background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/border/grail.webp);
+				background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/border/grail-sm.webp);
 			}
 
 			&:nth-child(3) {
 				bottom: 15px;
 				left: 30px;
-				background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/border/eye.webp);
+				background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/border/eye-sm.webp);
 			}
 
 			&:nth-child(4) {
 				bottom: 15px;
 				right: 15px;
-				background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/border/helmet.webp);
+				background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/border/helmet-sm.webp);
 			}
 		}
 
@@ -127,12 +127,12 @@ body {
 			}
 
 			&::before {
-				background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/border/left.webp);
+				background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/border/left-sm.webp);
 				left: 40px;
 			}
 
 			&::after {
-				background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/border/right.webp);
+				background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/border/right-sm.webp);
 				right: 31px;
 			}
 
@@ -145,12 +145,12 @@ body {
 			}
 
 			.archive-header::before {
-				background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/border/top.webp);
+				background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/border/top-sm.webp);
 				top: 20px;
 			}
 
 			.archive-content::after {
-				background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/border/bottom.webp);
+				background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/border/bottom-sm.webp);
 				bottom: 20px;
 			}
 
@@ -192,15 +192,47 @@ body {
 				top: 70px;
 			}
 
+			&::before {
+				background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/border/left.webp);
+			}
+
+			&::after {
+				background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/border/right.webp);
+			}
+
 			.archive-header::before,
 			.archive-content::after {
 				background-size: auto 100px;
 				height: 100px;
 			}
 
+			.archive-header::before {
+				background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/border/top.webp);
+			}
+
+			.archive-content::after {
+				background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/border/bottom.webp);
+			}
+
 			.border-illos span {
 				width: 100px;
 				height: 100px;
+
+				&:nth-child(1) {
+					background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/border/skull.webp);
+				}
+	
+				&:nth-child(2) {
+					background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/border/grail.webp);
+				}
+	
+				&:nth-child(3) {
+					background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/border/eye.webp);
+				}
+	
+				&:nth-child(4) {
+					background-image: url(/wp-content/projects/2024/digital-divinity/landing/assets/border/helmet.webp);
+				}				
 			}
 		}
 	}
