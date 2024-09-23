@@ -31,7 +31,7 @@ import ajax from '../../../shared/utils/ajax'
 				this.base = _row && _row.cdn ? _row.cdn : ''
 				header.innerHTML = `
 					<picture>
-					  <source media="(min-width:768px)" srcset="${this.base}/wp-content/projects/2024/digital-divinity/landing/assets/digital-divinity.webp">
+					  <source media="(min-width: 640px)" srcset="${this.base}/wp-content/projects/2024/digital-divinity/landing/assets/digital-divinity.webp">
 						<img src="${this.base}/wp-content/projects/2024/digital-divinity/landing/assets/digital-divinity-600.webp" alt="">
 					</picture>
 					<div class="dek">
