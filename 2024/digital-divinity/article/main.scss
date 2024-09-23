@@ -1351,6 +1351,10 @@ body {
 					left: 0;
 					border-bottom: none;
 
+					&:hover {
+						opacity: 0.7;
+					}
+
 					img {
 						width: 30px;
 						height: 30px;
@@ -1422,7 +1426,7 @@ body {
 				display: flex;
 				width: 100%;
 				justify-content: flex-end;
-				z-index: -1;
+				z-index: 0;
 				align-items: start;
 				height: 0;
 				top: calc(100vh - 200px);
@@ -1463,6 +1467,17 @@ body {
 				text-transform: uppercase;
 				display: block;
 				margin: 50px auto 35px;
+
+				&:hover {
+					color: $bright-70;
+
+					svg {
+						stroke: $bright-70;
+					}
+					span {
+						border-bottom: 1px solid $bright-70;
+					}
+				}
 
 				svg {
 					stroke: white;
@@ -1550,6 +1565,7 @@ body {
 			border-bottom: 0;
 			&:hover {
 				border-bottom: 1px solid $bright-70;
+				color: $bright-70;
 			}
 		}
 	}

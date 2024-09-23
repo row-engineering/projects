@@ -280,6 +280,7 @@ body {
 		color: black;
 		line-height: 1.2;
 		justify-content: space-around;
+		align-items: center;
 
 		img {
 			height: 118px;
@@ -375,13 +376,12 @@ body {
 
 			&.expanded {
 				max-height: var(--height);
-				padding-bottom: 65px;
 
 				.expand-container {
 					background: none;
 
-					button svg {
-						transform: rotate(180deg);
+					button {
+						display: none;
 					}
 				}
 			}
@@ -614,7 +614,13 @@ body {
 		}
 	}
 
-	@media (min-width: $desktop) {
+	@media (min-width: $tablet) {
+		&__series-content {
+			max-width: min(calc(100vw - 240px), $content-width);
+		}
+	}
+
+	@media (min-width: $desktop) {		
 		&__series-content p {
 			font-size: 2rem;
 		}
@@ -657,6 +663,7 @@ body {
 			border-bottom: 0;
 
 			&:hover {
+				color: $bright-70;
 				border-bottom: 1px solid $bright-70;
 			}
 		}
