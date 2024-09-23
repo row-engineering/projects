@@ -202,7 +202,7 @@ import shuffle from '../../../shared/utils/shuffle'
 							<picture>
 								<source media="(min-width: 768px), (orientation: landscape) and (min-width: 768px)" srcset="${path}/bookmark-desktop.webp">
 								<source srcset="${path}/bookmark-mobile.webp">
-								<img src="${path}/bookmark-mobile.webp">
+								<img src="${path}/bookmark-mobile.webp" alt="decorative image of a ribbon bookmark">
 							</picture>
 						</button>
 						<span class="religion-head__text meta">
@@ -314,7 +314,7 @@ import shuffle from '../../../shared/utils/shuffle'
 			const footerHTML = `
 				<div class="religion-footer">
 					<a class="religion-footer__credit" href="https://www.hluce.org/" target="_blank">
-						Supported by <img src="${_row.cdn}/${this.projectBase}/assets/luce-logo.svg">
+						Supported by <img src="${_row.cdn}/${this.projectBase}/assets/luce-logo.svg" alt="Henry Luce Foundation logo">
 					</a>
 				</div>`
 
@@ -354,9 +354,9 @@ import shuffle from '../../../shared/utils/shuffle'
 						<a class="landing-page-link" aria-label="Go to project landing page" href="/series/digital-divinity/">
 							<img src="${_row.cdn}/${this.projectBase}/article/assets/book-stack.svg">
 						</a>
-						<img class="floral-accent" src="${_row.cdn}/${this.projectBase}/article/assets/flora-flourish-left.webp">
+						<img class="floral-accent" src="${_row.cdn}/${this.projectBase}/article/assets/flora-flourish-left.webp" alt="decorative floral flourish">
 						Table of Contents
-						<img class="floral-accent" src="${_row.cdn}/${this.projectBase}/article/assets/flora-flourish-right.webp">
+						<img class="floral-accent" src="${_row.cdn}/${this.projectBase}/article/assets/flora-flourish-right.webp" alt="decorative floral flourish">
 						<button class="close-btn" aria-label="Close Table of Contents">
 							<svg><use xlink:href="#X"></use></svg>
 						</button>
