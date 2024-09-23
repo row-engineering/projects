@@ -333,7 +333,7 @@ import shuffle from '../../../shared/utils/shuffle'
 			const recircHTML = `
 				<div class="religion-toc religion-toc--footer">
 					<div class="religion-toc__content">
-						<h6 class="meta">Explore more chapters</h6>
+						<h4 class="meta">Explore more chapters</h6>
 						${this.tableOfContentsArticles()}
 					</div>
 				</div>`
@@ -365,7 +365,7 @@ import shuffle from '../../../shared/utils/shuffle'
 						${this.tableOfContentsArticles()}
 					</div>
 					<button class="to-top-btn">
-						Back to top
+						<span>Back to top</span>
 						<svg><use xlink:href="#chevron"></use></svg>
 					</button>
 				</div>`

@@ -30,12 +30,16 @@ import ajax from '../../../shared/utils/ajax'
 			if (header) {
 				this.base = _row && _row.cdn ? _row.cdn : ''
 				header.innerHTML = `
-					<img src="${this.base}/wp-content/projects/2024/digital-divinity/landing/assets/digital-divinity.webp">
+					<picture>
+					  <source media="(min-width:768px)" srcset="${this.base}/wp-content/projects/2024/digital-divinity/landing/assets/digital-divinity.webp">
+						<img src="${this.base}/wp-content/projects/2024/digital-divinity/landing/assets/digital-divinity-600.webp" alt="">
+					</picture>
 					<div class="dek">
 						<img src="${this.base}/wp-content/projects/2024/digital-divinity/landing/assets/blue-devil.jpg" class="left" alt="Illustration of blue devil looking at mobile phone">
 						${dek}
 						<img class="right" src="${this.base}/wp-content/projects/2024/digital-divinity/landing/assets/red-angel.jpg" alt="Illustration of angel with hands togther in worship">
-					</div>`
+					</div>
+					`
 
 				const borderIllosHTML = `
 					<div class="border-illos">
@@ -73,25 +77,18 @@ import ajax from '../../../shared/utils/ajax'
 					this.content.classList.add('tall')
 					this.content.insertAdjacentHTML('beforeend', expandBtnHTML)
 					const expandBtn = content.querySelector('.expand-container button')
-					expandBtn.addEventListener('click', (e) => this.toggleExpandedItem(e))
+					expandBtn.addEventListener('click', () => this.toggleExpandedItem())
 				}	
 			}
 		},
 
-		toggleExpandedItem(e) {
-			const button = e.target
-			if (this.content.classList.contains('expanded')) {
-				this.content.classList.remove('expanded')
-				button.innerHTML = 'Read More <svg><use xlink:href="#chevron"></use></svg>'
-			} else {
-				this.content.style.setProperty('--height', `${this.content.scrollHeight + 70}px`)
-				this.content.classList.add('expanded')
-				button.innerHTML = 'Read Less <svg><use xlink:href="#chevron"></use></svg>'
-				gtag('event', 'click_read_more', {
-					'link_id': location.href,
-					'link_text': document.title,
-				})
-			}
+		toggleExpandedItem() {
+			this.content.style.setProperty('--height', `${this.content.scrollHeight + 70}px`)
+			this.content.classList.add('expanded')
+			gtag('event', 'click_read_more', {
+				'link_id': location.href,
+				'link_text': document.title,
+			})
 		},
 
 		/******************
