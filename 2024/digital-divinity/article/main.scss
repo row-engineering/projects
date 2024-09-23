@@ -948,6 +948,10 @@ body {
 				max-width: 500px;
 				margin: 0 auto;
 
+				img {
+					aspect-ratio: 92 / 119;
+				}
+
 				.glow-video {
 					width: calc(100% - 2px);
 					height: calc(100% - 2px);
@@ -981,6 +985,12 @@ body {
 					@keyframes pulse {
 						0% { opacity: 0; }
 						100% { opacity: .5; }
+					}
+				}
+
+				&.unloaded {
+					.glow-video {
+						display: none;
 					}
 				}
 			}
