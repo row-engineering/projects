@@ -200,9 +200,9 @@ import shuffle from '../../../shared/utils/shuffle'
 					<div class="religion-head__container">
 						<button class="religion-head__bookmark meta" aria-label="Copy link">
 							<picture>
-								<source media="(min-width: 768px), (orientation: landscape) and (min-width: 768px)" srcset="${path}/bookmark-desktop.png">
-								<source srcset="${path}/bookmark-mobile.png">
-								<img src="${path}/bookmark-mobile.png">
+								<source media="(min-width: 768px), (orientation: landscape) and (min-width: 768px)" srcset="${path}/bookmark-desktop.webp">
+								<source srcset="${path}/bookmark-mobile.webp">
+								<img src="${path}/bookmark-mobile.webp">
 							</picture>
 						</button>
 						<span class="religion-head__text meta">
@@ -347,8 +347,8 @@ import shuffle from '../../../shared/utils/shuffle'
 			const tableOfContents = `
 				<div class="religion-toc religion-toc--fullscreen">
 					<div class="side-illustrations">
-						<img src="${_row.cdn}/${this.projectBase}/article/assets/angel-left.png" class="left" alt="Illustration of devil facing table of contents">
-						<img src="${_row.cdn}/${this.projectBase}/article/assets/devil-right.png" class="right" alt="Illustration of angel facing table of contents">
+						<img src="${_row.cdn}/${this.projectBase}/article/assets/angel-left.webp" class="left" alt="Illustration of devil facing table of contents">
+						<img src="${_row.cdn}/${this.projectBase}/article/assets/devil-right.webp" class="right" alt="Illustration of angel facing table of contents">
 					</div>
 					<div class="religion-toc__head">
 						<a class="landing-page-link" aria-label="Go to project landing page" href="/series/digital-divinity/">

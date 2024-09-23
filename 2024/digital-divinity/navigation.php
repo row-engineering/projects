@@ -60,8 +60,8 @@ $config = array(
 		List of Labels to use if they match the Name of a Tag within a Story.
 	*/
 	'religion_terms' => array(
-		'Christianity', 'Islam', 
-		'Buddhism',     'Spirituality', 
+		'Christianity', 'Islam',
+		'Buddhism',     'Spirituality',
 		'Traditional',  'Jainism',      'Hinduism'
 	),
 
@@ -105,7 +105,7 @@ $config = array(
 		'divinity-influence-sulemsi'                    => 'divinity-influence-sulemsi',
 		'divinity-influence-osunsemiloreadetutu'        => 'divinity-influence-osunsemiloreadetutu',
 		'divinity-influence-giacminhluat'               => 'divinity-influence-giacminhluat',
-		'divinity-influence-joseecattaneo'             => 'divinity-influence-joseecattaneo',
+		'divinity-influence-joseecattaneo'              => 'divinity-influence-joseecattaneo',
 		// Book of Unexpected
 		'divinity-unexpected-tithing'                   => 'divinity-unexpected-tithing',
 		'divinity-unexpected-donations'                 => 'divinity-unexpected-donations',
