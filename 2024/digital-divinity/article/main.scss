@@ -1428,10 +1428,10 @@ body {
 				display: flex;
 				width: 100%;
 				justify-content: space-between;
-				z-index: 0;
+				z-index: 1;
 				align-items: start;
 				height: 0;
-				top: calc(100vh - 200px);
+				top: calc(100vh - 150px);
 
 				img {
 					width: 60px;
@@ -1473,7 +1473,7 @@ body {
 						transform: translateY(0px);
 					}
 					50% {
-						transform: translateY(-20px);
+						transform: translateY(-10px);
 					}
 					100% {
 						transform: translateY(0px);
@@ -1487,7 +1487,7 @@ body {
 				font-size: 1.2rem;
 				text-transform: uppercase;
 				display: block;
-				margin: 50px auto 35px;
+				margin: 25px auto 35px;
 
 				&:hover {
 					color: $bright-70;
