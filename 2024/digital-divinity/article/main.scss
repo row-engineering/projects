@@ -1427,22 +1427,29 @@ body {
 				position: sticky;
 				display: flex;
 				width: 100%;
-				justify-content: flex-end;
+				justify-content: space-between;
 				z-index: 0;
 				align-items: start;
 				height: 0;
 				top: calc(100vh - 200px);
 
 				img {
-					width: 95px;
+					width: 60px;
+					animation: float 6s ease-in-out infinite;
+				}
 
-					&.left {
-						display: none;
+				@media (prefers-reduced-motion) {
+					img {
+						animation: none;
 					}
 				}
 
 				@media (min-width: $tablet) {
 					height: 0%;
+
+					img {
+						width: 120px;
+					}
 				}
 
 				@media (min-width: $desktop) {
@@ -1452,7 +1459,7 @@ body {
 					margin: 0 auto;
 
 					img {
-						width: 120px;
+						width: 150px;
 						bottom: 0;
 
 						&.left {
@@ -1460,6 +1467,18 @@ body {
 						}
 					}
 				}
+
+				@keyframes float {
+					0% {
+						transform: translateY(0px);
+					}
+					50% {
+						transform: translateY(-20px);
+					}
+					100% {
+						transform: translateY(0px);
+					}
+				}				
 			}
 
 			// BACK TO TOP BTN
