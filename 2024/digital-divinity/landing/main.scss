@@ -674,7 +674,8 @@ body {
 }
 
 .footer {
-	position: relative;
+	position: absolute;
+	width: 100vw;
 	background-color: $bright-70;
 
 	&::after {
