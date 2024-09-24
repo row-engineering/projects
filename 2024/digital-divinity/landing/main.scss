@@ -256,6 +256,7 @@ body {
 @media (min-width: $tablet) {
 	.archive-header,
 	.archive-content__desc,
+	.archive-content__series-content,
 	.post-footer {
 		max-width: min(calc(100vw - 240px), $content-width);
 	}
@@ -614,15 +615,13 @@ body {
 		}
 	}
 
-	@media (min-width: $tablet) {
-		&__series-content {
-			max-width: min(calc(100vw - 240px), $content-width);
-		}
-	}
-
 	@media (min-width: $desktop) {		
 		&__series-content p {
 			font-size: 2rem;
+		}
+
+		.articles {
+			max-width: min(calc(100vw - 340px), 760px);
 		}
 
 		.chapters {
@@ -630,6 +629,10 @@ body {
 		}
 	}
 }
+
+/**********
+ * FOOTER *
+ **********/
 
 .post-footer {
 	text-align: center;
@@ -671,7 +674,24 @@ body {
 }
 
 .footer {
+	position: relative;
 	background-color: $bright-70;
+
+	&::after {
+		content: "";
+		display: block;
+		width: 100%;
+		height: 90px;
+		position: absolute;
+		top: 0;
+		left: 0;
+		transform: translateY(-76%);
+		background-image: url(/wp-content/projects/2024/digital-divinity/assets/serpent.webp);
+		background-position: center;
+		background-size: contain;
+		background-repeat: no-repeat;
+		z-index: 15;
+	}
 
 	.footer-menu .menu__item a {
 		border-bottom: 1px solid $bright-70;
@@ -682,7 +702,9 @@ body {
 	}
 }
 
-/********* PAGE STACK *********/
+/**************
+ * PAGE STACK *
+ **************/
 
 .religion-leaf {
 	position: absolute;

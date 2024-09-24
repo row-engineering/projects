@@ -1572,77 +1572,29 @@ body {
 		}
 	}
 
-	/*****************
-	*	ARTICLE FOOTER *
-	******************/
-
-	.footer-recirc {
-		background-color: black;
-		border-top: 3px solid white;
-		position: relative;
-		color: white;
-		z-index: 15;
-
-		.side-illustrations {
-			display: flex;
-			width: 100%;
-			z-index: 15;
-			position: absolute;
-			justify-content: flex-end;
-			margin-top: -135px;
-
-			img {
-				height: 98px;
-				width: auto;
-			}
-		}
-
-		.recirc-story {
-			&__rubric a,
-			&__author a,
-			&__headline,
-			&__dek {
-				color: white;
-			}
-
-			&__rubric a,
-			&__author a {
-				&:hover {
-					border-bottom: 1px solid $bright-70;
-				}
-			}
-
-			&:hover {
-				.recirc-story__rubric,
-				.recirc-story__author,
-				.recirc-story__author,
-				.recirc-story__headline,
-				.recirc-story__dek {
-					&,
-					a {
-						color: $bright-70;
-					}
-				}
-			}
-		}
-
-		@media (min-width: $tablet) {
-			.side-illustrations {
-				margin-top: -205px;
-
-				img {
-					height: 154px;
-				}
-			}
-		}
-	}
-
 	/**************
 	*	PAGE FOOTER *
 	***************/
 
 	.footer {
+		position: relative;
 		background-color: $bright-70;
+
+		&::after {
+			content: "";
+			display: block;
+			width: 100%;
+			height: 90px;
+			position: absolute;
+			top: 0;
+			left: 0;
+			transform: translateY(-76%);
+			background-image: url(/wp-content/projects/2024/digital-divinity/assets/serpent.webp);
+			background-position: center;
+			background-size: contain;
+			background-repeat: no-repeat;
+			z-index: 15;
+		}
 
 		.footer-menu .menu__item a {
 			border-bottom: 1px solid $bright-70;
