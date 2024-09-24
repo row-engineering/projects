@@ -984,7 +984,9 @@ body {
 
 					@keyframes pulse {
 						0% { opacity: 0; }
-						100% { opacity: .5; }
+						40% { opacity: .5; }
+						60% { opacity: .5; }
+						100% { opacity: 0; }
 					}
 				}
 
@@ -1014,7 +1016,7 @@ body {
 
 		&.in-view {
 			.post-header__image .glow-video::after {
-				animation: pulse 1.5s ease infinite alternate;
+				animation: pulse 3s ease-in infinite forwards;
 			}
 		}
 
