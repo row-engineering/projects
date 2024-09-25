@@ -23,9 +23,13 @@ import ajax from '../../../shared/utils/ajax'
 
 		initHeader() {
 			const header = document.querySelector('.archive-header')
+
+			let dek = ''
 			const description = document.querySelector('.archive-content__desc')
-			const dek = description.textContent
-			description.remove()
+			if (description) {
+				dek = description.textContent
+				description.remove()
+			}
 
 			if (header) {
 				this.base = _row && _row.cdn ? _row.cdn : ''
@@ -119,7 +123,7 @@ import ajax from '../../../shared/utils/ajax'
 				})
 				markup += '</div>'
 
-				let archive = document.querySelector('.articles.block')
+				let archive = document.querySelector('.articles.block, .archive-content__no-result')
 				archive.innerHTML = markup
 
 				if (window.LazyLoad) {
@@ -140,7 +144,7 @@ import ajax from '../../../shared/utils/ajax'
 			if (el) {
 				return
 			}
-			fetch(`/wp-content/projects/2024/digital-divinity/assets/credits.html?100`)
+			fetch('/wp-content/projects/2024/digital-divinity/assets/credits.html?100')
 				.then(response => {
 					if (response.ok) {
 						return response.text()

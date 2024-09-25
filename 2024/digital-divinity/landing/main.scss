@@ -403,8 +403,14 @@ body {
 		}
 	}
 
-	.articles {
+	.articles,
+	.archive-content__no-result {
 		margin: 40px auto 0;
+	}
+
+	// for previewing before articles are published
+	.archive-content__no-result {
+		text-align: left;
 	}
 
 	.sponsor {
@@ -544,7 +550,8 @@ body {
 			margin-bottom: 45px;
 		}
 
-		.articles {
+		.articles,
+		.archive-content__no-result {
 			max-width: min(calc(100vw - 240px), 760px);
 		}
 
@@ -634,7 +641,8 @@ body {
 			font-size: 2rem;
 		}
 
-		.articles {
+		.articles,
+		.archive-content__no-result {
 			max-width: min(calc(100vw - 340px), 760px);
 		}
 
