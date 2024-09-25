@@ -22,22 +22,11 @@ import shuffle from '../../../shared/utils/shuffle'
 		globalFooter: document.querySelector('#global-footer'),
 
 		fetchFeed() {
-			const rubric = _row.rubric
-			const rubricLink = rubric.link
-			const book = rubricLink.replace('/series/the-book-of-', '')
-
-			// let feedPath = `/feed${rubric.link}/json`
-			let feedPath = '/wp-content/projects/data/digital-divinity/navigation.json'
-			let backupFeed = `/wp-content/projects/2024/digital-divinity/articles-${book}.json`
-
+			const feedPath = '/wp-content/projects/data/digital-divinity/navigation.json'
 			ajax(
 				feedPath,
-				(r) => this.getArticles(r, true),
-				() => ajax(
-					backupFeed,
-					(r) => this.getArticles(r, false),
-					() => console.warn('Unable to load other articles in series')
-				)
+				r => this.getArticles(r, true),
+				() => console.warn('Unable to load other articles in series')
 			)
 		},
 
