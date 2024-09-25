@@ -514,6 +514,14 @@ body {
 				}
 			}
 
+			.title {
+				display: flex;
+			}
+
+			.religion {
+				display: none;
+			}
+
 			&:visited {
 				color: #666666;
 
@@ -525,21 +533,13 @@ body {
 			&:hover {
 				color: $bright-70;
 
-				.title p:nth-child(2) {
+				.title__text {
 					text-decoration: underline;
 				}
 
-				&:after {
+				&::after {
 					border-bottom: dashed 1px $bright-70;
 				}
-			}
-
-			.title {
-				display: flex;
-			}
-
-			.religion {
-				display: none;
 			}
 		}
 	}
@@ -560,7 +560,6 @@ body {
 		}
 
 		.chapter_section {
-			max-width: 580px;
 			margin-left: auto;
 			margin-right: auto;
 			margin-bottom: 80px;
@@ -578,8 +577,8 @@ body {
 				border-bottom: none;
 				padding-bottom: 0;
 
-				div:first-child {
-					p:first-child {
+				.title {
+					&__index {
 						position: relative;
 						z-index: 1;
 						font-size: 2rem;
@@ -587,7 +586,7 @@ body {
 						padding-right: 10px;
 					}
 
-					p:nth-child(2) {
+					&__text {
 						margin-bottom: 0;
 						max-width: 460px;
 
@@ -601,15 +600,20 @@ body {
 					}
 				}
 
-				div:nth-child(2) {
+				.religion {
 					display: block;
-					width: fit-content;
 					position: relative;
+					text-align: right;
+					min-width: 130px;
 					z-index: 1;
-					padding-left: 12px;
-					font-size: 2rem;
-					font-style: italic;
-					background-color: white;
+					
+					span {
+						font-size: 2rem;
+						font-style: italic;
+						background-color: white;
+						padding-left: 12px;
+						margin: 0;
+					}
 				}
 
 				&:after {
@@ -627,10 +631,6 @@ body {
 					&:before {
 						top: 0;
 					}
-				}
-
-				.religion {
-					display: block;
 				}
 			}
 		}

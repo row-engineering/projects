@@ -112,12 +112,24 @@ import ajax from '../../../shared/utils/ajax'
 						<a href="https://www.hluce.org/" target="_blank" aria-label="read more about the Henry Luce Foundation">Supported by <img data-src="${this.base}/wp-content/projects/2024/digital-divinity/assets/luce-logo.svg" alt="Henry Luce Foundation logo"></a>
 					</div><div class="chapters">`;
 				response.chapters.forEach((chapter, chapterIdx) => {
-					markup += `<div class="chapter_section unloaded">
-						<img data-src="${this.base}${chapter.image.srcs.small}" alt="Chapter cover for ${chapter.name}">
-					<h3>${chapter.name}</h3>`
+					markup += `
+						<div class="chapter_section unloaded">
+							<img data-src="${this.base}${chapter.image.srcs.small}" alt="Chapter cover for ${chapter.name}">
+							<h3>${chapter.name}</h3>
+					`
 
 					chapter.items.forEach((item, idx) => {
-						markup += `<a href="/2024/${item.slug}" class="article"><div class="title"><p>${chapterIdx + 1}:${idx + 1}</p><p><span>${item.title}</span></p></div><div class="religion">${item.religion}</div></a>`
+						markup += `
+							<a href="/2024/${item.slug}" class="article">
+								<div class="title">
+									<p class="title__index">${chapterIdx + 1}:${idx + 1}</p>
+									<p class="title__text"><span>${item.title}</span></p>
+								</div>
+								<div class="religion">
+									<span>${item.religion}</span>
+								</div>
+							</a>
+						`
 					})
 					markup += '</div>'
 				})
