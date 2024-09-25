@@ -140,7 +140,7 @@ import ajax from '../../../shared/utils/ajax'
 			if (el) {
 				return
 			}
-			fetch(`${_row.cdn}/wp-content/projects/2024/digital-divinity/assets/credits.html?20`)
+			fetch(`/wp-content/projects/2024/digital-divinity/assets/credits.html?100`)
 				.then(response => {
 					if (response.ok) {
 						return response.text()

@@ -433,7 +433,7 @@ import shuffle from '../../../shared/utils/shuffle'
 			if (el) {
 				return
 			}
-			fetch(`${_row.cdn}/${this.projectBase}/assets/credits.html?20`)
+			fetch(`/${this.projectBase}/assets/credits.html?100`)
 				.then(response => {
 					if (response.ok) {
 						return response.text()
