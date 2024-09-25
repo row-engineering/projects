@@ -176,6 +176,7 @@ foreach ( $config['chapter-tags'] as $chapter_tag => $story_slug ) {
 			$query_params = array(
 				'numberposts'	 => -1,
 				'post_type'		 => 'post',
+				'post_status'	 => array('publish', 'draft'),
 				'posts_per_page' =>  5,
 				'paged'			 =>  1,
 				'orderby'        => 'post_date',
