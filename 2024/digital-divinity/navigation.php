@@ -69,13 +69,15 @@ $config = array(
 		Chapters:
 		Tags (slug) used to denote and organize the stories into Chapters and
 		to indicate from which Story the illustration should be taken from.
+
+		Apps > Altered Reality > Unexpected > AI > Influence
 	*/
 	'chapter-tags' => array(
-		'book-of-ai'              => 'divinity-ai-jaingpt',
-		'book-of-altered-reality' => 'divinity-altered-reality-tomb-sweeping',
 		'book-of-apps'            => 'divinity-apps-dhikr',
-		'book-of-influence'       => 'divinity-influence-popmonkph',
-		'book-of-unexpected'      => 'divinity-unexpected-robot-elephants'
+		'book-of-altered-reality' => 'divinity-altered-reality-tomb-sweeping',
+		'book-of-unexpected'      => 'divinity-unexpected-robot-elephants',
+		'book-of-ai'              => 'divinity-ai-jaingpt',
+		'book-of-influence'       => 'divinity-influence-popmonkph'
 	),
 
 	/*
