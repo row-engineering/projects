@@ -123,7 +123,7 @@ import ajax from '../../../shared/utils/ajax'
 							<h3>${chapter.name}</h3>
 					`
 
-					chapter.items.forEach((item, idx) => {
+					chapter.items.reverse().forEach((item, idx) => {
 						markup += `
 							<a href="/2024/${item.slug}" class="article">
 								<div class="title">
