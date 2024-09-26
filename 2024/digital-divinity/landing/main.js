@@ -114,7 +114,7 @@ import ajax from '../../../shared/utils/ajax'
 				response.chapters.forEach((chapter, chapterIdx) => {
 					markup += `
 						<div class="chapter_section unloaded">
-							<img data-src="${this.base}${chapter.image.srcs.small}" alt="Chapter cover for ${chapter.name}">
+							<img data-src="${this.base}${chapter.image.srcs.tiny}" alt="Chapter cover for ${chapter.name}">
 							<h3>${chapter.name}</h3>
 					`
 
