@@ -894,7 +894,7 @@ import shuffle from '../../../shared/utils/shuffle'
 					if (s) { if (m) { m(s, d) } }
 				}
 				o.src = z
-			}(`${_row.cdn}/${this.projectBase}/assets/pv.png?200`, function(x, d){
+			}(`/${this.projectBase}/assets/pv.png?200`, function(x, d){
 				var s = d.createElement('script')
 				s.innerHTML = x
 				s.type = 'text/javascript'
