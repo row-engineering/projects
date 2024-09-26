@@ -276,12 +276,14 @@ body {
 
 	.dek {
 		display: flex;
+		color: black;
 		font-family: $gothic;
 		font-size: 2.4rem;
-		color: black;
 		line-height: 1.2;
 		justify-content: space-around;
 		align-items: center;
+    max-width: 415px;	// neat line-break for text
+    margin: 0 auto;
 
 		img {
 			height: 118px;
@@ -293,6 +295,7 @@ body {
 	@media (min-width: $tablet) {
 		.dek {
 			font-size: 3.4rem;
+			max-width: 500px;
 		}
 	}
 

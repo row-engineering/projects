@@ -108,9 +108,14 @@ import ajax from '../../../shared/utils/ajax'
 			}
 
 			if (response && response.chapters) {
-				let markup = `<div class="sponsor unloaded">
-						<a href="https://www.hluce.org/" target="_blank" aria-label="read more about the Henry Luce Foundation">Supported by <img data-src="${this.base}/wp-content/projects/2024/digital-divinity/assets/luce-logo.svg" alt="Henry Luce Foundation logo"></a>
-					</div><div class="chapters">`;
+				let markup = `
+					<div class="sponsor unloaded">
+						<a href="https://www.hluce.org/" target="_blank" aria-label="read more about the Henry Luce Foundation">
+							Supported by <img data-src="${this.base}/wp-content/projects/2024/digital-divinity/assets/luce-logo.svg" alt="Henry Luce Foundation logo">
+						</a>
+					</div>
+					<div class="chapters">
+				`
 				response.chapters.forEach((chapter, chapterIdx) => {
 					markup += `
 						<div class="chapter_section unloaded">
