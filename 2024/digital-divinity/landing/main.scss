@@ -566,6 +566,18 @@ body {
 			max-width: min(calc(100vw - 240px), 760px);
 		}
 
+		&__series-content.tall {
+			max-height: var(--height);
+
+			.expand-container {
+				background: none;
+
+				button {
+					display: none;
+				}
+			}
+		}
+
 		.chapters {
 			padding: 70px 50px 10px;
 		}
