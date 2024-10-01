@@ -20,14 +20,17 @@ export const InlineNewsletter = {
 			if (!window.nlConfig) {
 				window.addEventListener('loadedNLConfig', () => { if (r.interaction) this.run() })
 			}
-			//window.addEventListener('inserted_article', (e) => this.run(e.detail.article))
+			window.addEventListener('inserted_article', 
+				(e) => { 
+					this.stopTimer(this.element)
+					this.run(e.detail.article) 
+				})
 		}
 	},
 
 	run(article = document.body) {
 		this.userNLStatus = this.getUserNLStatus()
 		this.nlConfig = this.getNLConfig()
-
 		const show = this.checkConditions(article)
 		if (show) {
 			this.insert(article)
@@ -45,14 +48,14 @@ export const InlineNewsletter = {
 	getNLConfig() {
 		let nl = false
 
-		if (!this.userNLStatus.subscribedDigitalDivinity) { 
+		if (!this.userNLStatus.subscribedDigitalDivinity) {
 			if (!this.userNLStatus.subscribedGlobal) {
 				nl = Math.random() <= 0.8 ? 'digital-divinity': 'global'
-			}	
+			}
 		} else if (!this.userNLStatus.subscribedGlobal) {
 			nl = 'global'
 		}
-		
+
 		return nl && nlConfig[nl] ? nlConfig[nl] : false
 	},
 
@@ -123,68 +126,78 @@ export const InlineNewsletter = {
 	},
 
 	stickyInit() {
-    this.watchForInView = () => this.inView()
+		this.watchForInView = () => this.inView(this.element)
 		window.addEventListener('throttledscroll', this.watchForInView)
 	},
-	inView() {
-		if (r.inView(this.element)) {
-			this.startTimer()
-			this.stickOnIntersect()
+
+	inView(element) {
+		if (r.inView(element)) {
+			this.startTimer(element)
+			this.stickOnIntersect(element)
+			gtag('event', `view_newsletter_promo_${this.nlConfig.id}`, {
+				'method': 'Referral Modal',
+				'page_referrer': document.referrer,
+				'non_interaction': true,
+				'ignore_referrer': false
+			})
 		}
 	},
 
-	startTimer() {
+	startTimer(element) {
 		if (!this.resetPromoPositionTimeout) {
-			this.resetPromoPositionTimeout = setTimeout(() => this.stopTimer(), 5000)
+			this.resetPromoPositionTimeout = setTimeout(() => this.stopTimer(element), 5000)
 		}
 	},
 
-	stickOnIntersect() {
+	stickOnIntersect(element) {
 		// make it sticky if/when it's about to scroll out of view before the timer is up
-		const topPos = this.element.getBoundingClientRect().top
+		const topPos = element.getBoundingClientRect().top
 		if (topPos >= 40 && topPos <= 100) {
 			this.isSticky = true
-			this.container.classList.add('inline-newsletter__container--stick')
+			element.parentElement.classList.add('inline-newsletter__container--stick')
 			window.removeEventListener('throttledscroll', this.watchForInView)
 		}
 	},
 
-	stopTimer() {
+	stopTimer(element) {
+		clearTimeout(this.resetPromoPositionTimeout)
+		this.resetPromoPositionTimeout = null;
+		window.removeEventListener('throttledscroll', this.watchForInView)
 		if (this.isSticky) {
-			this.scrollItAway()
-		} else {
-			window.removeEventListener('throttledscroll', this.watchForInView)
+			this.scrollItAway(element)
 		}
 	},
 
-	scrollItAway() {
+	scrollItAway(element = this.element) {
 		this.isSticky = false
-		document.body.style = `--inl-top-pos: ${this.container.offsetTop}px; --inl-height: ${this.container.clientHeight}px`
-		this.container.classList.remove('inline-newsletter__container--stick')
-		this.container.classList.add('inline-newsletter__container--scroll')
+		document.body.style = `--inl-top-pos: ${element.parentElement.offsetTop}px; --inl-height: ${element.parentElement.clientHeight}px`
+		element.parentElement.classList.remove('inline-newsletter__container--stick')
+		element.parentElement.classList.add('inline-newsletter__container--scroll')
 
-		this.watchForOutOfView = () => this.onOOV()
+		this.watchForOutOfView = () => this.onOOV(element)
 		window.addEventListener('throttledscroll', this.watchForOutOfView)
 	},
 
-	onOOV() {
-		const rect = this.element.getBoundingClientRect()
+	onOOV(element = this.element) {
+		const rect = element.getBoundingClientRect()
 		const outOfView = (rect.top < 0 || rect.top > window.innerHeight) && (rect.bottom < 0 || rect.bottom > window.innerHeight)
 		if (outOfView) {
-			this.container.classList.remove('inline-newsletter__container--scroll')
+			element.parentElement.classList.remove('inline-newsletter__container--scroll')
 			window.removeEventListener('throttledscroll', this.watchForOutOfView)
 		}
 	},
 
 	closeListener() {
 		const closeBtn = this.element.querySelector('.inline-newsletter__close')
+		const newsletterContainer = this.container
 		closeBtn.addEventListener('click', () => {
 			this.isSticky = false
-			this.container.classList.remove('inline-newsletter__container--stick')
-			this.container.classList.remove('inline-newsletter__container--scroll')
+			newsletterContainer.classList.remove('inline-newsletter__container--stick')
+			newsletterContainer.classList.remove('inline-newsletter__container--scroll')
 			window.removeEventListener('scroll', this.watchForOutOfView)
 			this.hideFor()
 			clearTimeout(this.resetPromoPositionTimeout)
+			this.resetPromoPositionTimeout = null
 		})
 	},
 
