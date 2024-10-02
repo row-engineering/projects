@@ -22,7 +22,17 @@ let config = {
 		},
 	},
 	'home': {
-		'ATF_subprop': {
+		'hp_promo_1': {
+			'units': [
+				{
+					'id': 'donate-promo',
+					'label': 'Donation Promo',
+					'url': '/wp-content/projects/creatives/donation/homepage/index.html'
+
+				}
+			]
+		},
+		'hp_promo_2': {
 			'units': [
 				{
 					'id': 'donate-promo',
