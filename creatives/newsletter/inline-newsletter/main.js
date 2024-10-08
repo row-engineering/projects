@@ -20,13 +20,14 @@ export const InlineNewsletter = {
 			if (!window.nlConfig) {
 				window.addEventListener('loadedNLConfig', () => { if (r.interaction) this.run() })
 			}
-			window.addEventListener('inserted_article', 
-				(e) => { 
-					this.stopTimer(this.element)
-					this.run(e.detail.article) 
-				})
 		}
-	},
+	
+		window.addEventListener('inserted_article', 
+			(e) => { 
+				this.stopTimer(this.element)
+				this.run(e.detail.article) 
+			})
+		},
 
 	run(article = document.body) {
 		this.userNLStatus = this.getUserNLStatus()
@@ -170,9 +171,10 @@ export const InlineNewsletter = {
 
 	scrollItAway(element = this.element) {
 		this.isSticky = false
-		document.body.style = `--inl-top-pos: ${element.parentElement.offsetTop}px; --inl-height: ${element.parentElement.clientHeight}px`
-		element.parentElement.classList.remove('inline-newsletter__container--stick')
-		element.parentElement.classList.add('inline-newsletter__container--scroll')
+		const parentElement = element.parentElement
+		document.body.style = `--inl-top-pos: ${parentElement.offsetTop}px; --inl-height: ${parentElement.clientHeight}px`
+		parentElement.classList.remove('inline-newsletter__container--stick')
+		parentElement.classList.add('inline-newsletter__container--scroll')
 
 		this.watchForOutOfView = () => this.onOOV(element)
 		window.addEventListener('throttledscroll', this.watchForOutOfView)
