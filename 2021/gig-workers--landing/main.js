@@ -402,6 +402,7 @@
 					const dataGrafBG = document.querySelector('.gig-workers__data-background')
 					const dataGrafImg = document.querySelector('.gig-workers__data-background .image')
 					const dataGrafIframe = document.querySelector('.gig-workers__data-background iframe')
+					const headerVideo = document.querySelector('#featured-video-player iframe')
 
 					dataGrafBG.classList.remove(`gig-workers__data-background--${this.orientation}`)
 					dataGrafBG.classList.add(`gig-workers__data-background--${orientation}`)
@@ -414,6 +415,8 @@
 					if (dataGrafIframe.dataset.src) {
 						dataGrafIframe.dataset.src = dataGrafIframe.dataset.src.replace(this.videoIDs[this.orientation], this.videoIDs[orientation])
 					}
+					headerVideo.src = orientation === 'landscape' ? this.players.header.background.dataset.videoLandscape : this.players.header.background.dataset.videoPortrait
+					headerVideo.dataset.src = orientation === 'landscape' ? this.players.header.background.dataset.videoLandscape : this.players.header.background.dataset.videoPortrait
 
 					this.orientation = orientation
 				}

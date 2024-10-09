@@ -94,10 +94,50 @@ html {
 			}
 		}
 
+		@media (orientation: portrait) and (max-aspect-ratio: 9/16) {
+			#{$video-container} {
+				display: block;
+        width: auto;
+        height: 100%;
+				/* stylelint-disable-next-line declaration-no-important */
+        top: 50%!important;
+        left: 50%;
+        aspect-ratio: 9 / 16;
+        transform: translate(-50%, -50%);
+				position: absolute;
+
+				iframe {
+					width: 100%;
+					height: 100%;
+					position: absolute;
+				}			
+			}
+		}
+
 		@media (orientation: landscape) {
 			iframe {
 				height: 56.25vw;
 				min-width: 177.77vh;
+			}
+		}
+
+		@media (orientation: landscape) and (max-aspect-ratio: 16/9) {
+			#featured-video-player {
+				display: block;
+        width: auto;
+        height: 100%;
+				/* stylelint-disable-next-line declaration-no-important */
+        top: 50%!important;
+        left: 50%;
+        aspect-ratio: 16 / 9;
+        transform: translate(-50%, -50%);
+				position: absolute;
+
+				iframe {
+					width: 100%;
+					height: 100%;
+					position: absolute;
+				}			
 			}
 		}
 
