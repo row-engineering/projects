@@ -47,6 +47,15 @@ let config = {
 				{
 					'id': 'audio-promo',
 					'url': '/wp-content/projects/creatives/audio/longreads-article/script.js',
+				},
+				{
+					'id': 'donate-promo-2',
+					'label': 'Donation Promo',
+					'url': '/wp-content/projects/creatives/donation/donation-2/index.html',
+				    "conditions": [{
+					       "key": "time",
+					       "match": [ '2024-10-01 00:00', '2024-12-31 00:00']
+					    }]
 				}
 			]
 		},

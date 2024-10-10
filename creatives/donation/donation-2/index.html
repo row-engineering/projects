@@ -1,0 +1,132 @@
+<html>
+<head>
+  <script src="../../common/script.js"></script>
+  <link rel="stylesheet" href="../../common/style.css"></link>
+  <style>
+	.donate__container {
+        display: flex;
+				justify-content: space-between;
+				flex-direction: column;
+        padding: 28px;
+        background-color: var(--white, white);
+        border-radius: 5px;
+				border: 1px solid var(--bright, #0043ef);
+      }
+
+			.donate--text p {
+        font-size: 20px;
+				font-family: Moderat, sans-serif;
+				text-align: center;
+				color: var(--black, black);
+				margin: 0 auto;
+				max-width: 250px;
+			}
+
+      .donate--text p:nth-child(2) {
+        font-weight: bold;
+				margin-bottom: 15px;
+      }
+
+      .donate__container a {
+        color: var(--black, black);
+        text-decoration: none;
+      }
+
+      .donate__container .button {
+        display: flex;
+        justify-content: center;
+        grid-area: button;
+        font-size: 12px;
+        font-family: "Input Mono", monospace;
+        letter-spacing: 0;
+        background-color: var(--bright, #0043ef);
+        color: var(--white, white);
+        border: 1px solid var(--bright, #0043ef);
+        border-radius: 5px;
+        height: 28px;
+        line-height: 28px;
+        white-space: nowrap;
+        padding: 0 18px;
+        text-decoration: none;
+        text-align: center;
+        transition: background-color ease-out 150ms, color ease-out 150ms;
+				max-width: 128px;
+    		margin: auto;
+
+      }
+
+			.dark-mode .donate__container {
+				color: var(--white, white);
+			}
+      .dark-mode .donate__container .button {
+        color: var(--white, white);
+        background-color: var(--bright);
+      }
+
+      .dark-mode .donate__container .button:hover {
+        color: var(--bright);
+        background-color: var(--white, white);
+      }
+
+      .button:hover {
+        background-color: var(--white, white);
+        color: var(--bright, #0043ef);
+      }
+
+      @media (min-width: 570px) {
+        .donate__container {
+          padding: 20px 30px;
+          grid-column-gap: 30px;
+					flex-direction: row;
+        }
+
+        .donate__container .button {
+          padding: 0 25px;
+					margin-right: 0;
+        }
+
+        .donate__container p {
+          max-width: none;
+          text-align: left;
+          font-size: 18px;
+        }
+
+				.donate__container p:nth-child(2) {
+					margin-bottom: 0;
+				}
+
+				.donate__container p br {
+					display: none;
+				}
+	}
+  </style>
+</head>
+<body>
+    <div class="donate__container">
+			<div class="donate--text">
+				<p>
+					<a
+					href="https://restofworld.org/donate/"
+					target="_parent"
+					class="promo-link"
+					>
+					Join our global </br>community of tech readers.
+					</a>
+				</p>
+			<p>
+				<a
+				href="https://restofworld.org/donate/2024-sustainer"
+				target="_parent"
+				class="promo-link"
+				>
+				Become a member today.
+				</a>
+			</p>
+	
+			</div>
+		<a class="button promo-link" target="_parent" href="https://restofworld.org/donate/2024-sustainer">
+		  <span>DONATE NOW</span></a
+		>
+	  </div>
+  </body>
+</html>
