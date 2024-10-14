@@ -19,17 +19,17 @@
 			"videoId": "1006381264",
 			"thumbnailSrc": "https://149346090.v2.pressablecdn.com/wp-content/projects/2024/gig-workers-rising/assets/HCMC.jpg",
 			"releaseMonth": "September",
-			"id": {
-				"prod": 75686,
-				"stag": 54362,
-				"dev": 72261
-			}
 		},
 		{
 			"title": "Crime in South Africa",
-			"videoId": "",
+			"videoId": "1019280332",
 			"thumbnailSrc": "https://149346090.v2.pressablecdn.com/wp-content/projects/2024/gig-workers-rising/assets/johannesburg-south-africa.jpg",
-			"releaseMonth": "October"
+			"releaseMonth": "October",
+			"id": {
+				"prod": 77275,
+				"stag": 76085,
+				"dev": 0
+			}
 		},
 		{
 			"title": "Safety in Mexico",
