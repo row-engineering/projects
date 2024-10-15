@@ -1,7 +1,7 @@
 /*
 		Example of the current site
 */
-let subprops_config = {
+window.subprops_config = {
 	'global': {
 		'nav_promo_1': {
 			'units': [
