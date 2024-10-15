@@ -76,6 +76,12 @@ html {
 		> * {
 			max-width: none;
 		}
+
+		@media (min-width: $maxwidth) {
+			width: 100vw;
+			overflow: visible;
+			margin-left: calc((100vw - 100%) / -2);
+		}	
 	}
 
 	/*** HEADER ***/
@@ -84,7 +90,7 @@ html {
 		background: var(--bright2);
 		padding: 80px 20px 50px;
 		width: 100vw;
-		max-width: $maxwidth;
+		max-width: none;
 		min-height: 100vh;
 
 		&__title {
@@ -148,6 +154,11 @@ html {
 			&__video {
 				margin-top: 50px;
 			}
+		}
+
+		@media (min-width: $maxwidth) {
+			padding: 140px 40px 100px calc((100vw - 100%)/2);
+			margin-left: calc((100vw - 100%) / -2);
 		}
 
 		@media (min-width: $xlarge) {
@@ -215,6 +226,11 @@ html {
 			display: flex;
 			justify-content: center;
 		}
+
+		@media (min-width: $maxwidth) {
+			margin-left: calc((100vw - 100%) / -2);
+			width: 100vw;
+		}
 	}
 
 	/*** SIGN-OFF ***/
@@ -277,7 +293,6 @@ html {
 	.anniversary-section {
 		background: var(--body);
 		width: 100vw;
-		max-width: $maxwidth;
 		margin-bottom: 0;
 
 		&:nth-child(4n + 1) { --bright2: #{$bright-60}; }
@@ -366,6 +381,10 @@ html {
 				.lp-art__comment p {
 					font-size: 1.8rem;
 				}
+			}
+
+			@media (min-width: $maxwidth) {
+				right: calc((100% - $maxwidth)/2);
 			}
 		}
 
@@ -831,6 +850,13 @@ html {
 					}
 				}
 			}
+
+			@media (min-width: $maxwidth) {
+				.anniversary-section__content {
+					max-width: $maxwidth;
+					margin: 0 auto;
+				}
+			}
 		}
 
 		/*** STORY FOLLOW-UPS ***/
@@ -1207,7 +1233,7 @@ html {
 
 			@media (min-width: $maxwidth) {
 				.anniversary-section__art {
-					transform: translateX(175px);
+					transform: translateX(350px);
 				}
 			}
 		}
