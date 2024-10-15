@@ -14,6 +14,9 @@ import loadScript from '../../shared/utils/load-script'
 		headerImg: document.getElementsByClassName('post-header__image'),
 		subheader: document.querySelector('.post-subheader'),
 		text: document.querySelector('.post-content'),
+		credits: document.querySelector('.post-footer__contributors'),
+		corrections: document.querySelector('.post-footer__corrections'),
+		postFooter: document.querySelector('.post-footer'),
 		footer: document.querySelector('.footer-recirc'),
 		availableNavBtns: document.getElementsByClassName('uprising__nav-link--available'),
 		navBtns: document.getElementsByClassName('uprising__nav-link'),
@@ -390,11 +393,25 @@ import loadScript from '../../shared/utils/load-script'
 			const header = article.querySelector('.post-header')
 			const subheader = article.querySelector('.post-subheader')
 			const text = article.querySelector('.post-content')
+			const credits = article.querySelector('.post-footer__contributors')
+			const corrections = article.querySelector('.post-footer__corrections')
 			const rowObj = article.querySelector('script#row_')
 
 			this.header.innerHTML = header.innerHTML
 			this.subheader.innerHTML = subheader.innerHTML
 			this.text.innerHTML = text.innerHTML
+			this.credits.innerHTML = credits.innerHTML
+			if (this.corrections) {
+				if (corrections) {
+					this.corrections.innerHTML = corrections.innerHTML
+				} else {
+					this.corrections.remove()
+					this.corrections = null
+				}
+			} else if (corrections) {
+				this.postFooter.insertAdjacentElement('afterbegin', corrections)
+				this.corrections = document.querySelector('.post-footer__corrections')
+			}
 
 			new Article(this.content, rowObj)
 			LazyLoad.observe(this.content)
