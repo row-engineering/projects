@@ -54,7 +54,7 @@ let config = {
 					'url': '/wp-content/projects/creatives/donation/donation-2/index.html',
 				    "conditions": [{
 					       "key": "time",
-					       "match": [ '2024-10-01 00:00', '2024-12-31 00:00']
+					       "match": [ '2024-10-01 00:00', '2024-11-15 00:00']
 					    }]
 				}
 			]

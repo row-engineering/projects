@@ -1,6 +1,20 @@
 <html>
 <head>
   <script src="../../common/script.js"></script>
+	<script> 
+	    document.addEventListener("DOMContentLoaded", function () {
+				const urlParams = new URLSearchParams(location.search);
+				const viewFrom = urlParams.get('location');
+        let links = document.querySelectorAll("a");
+        links.forEach((link) => {
+          link.href =
+            link.href +
+            "?utm_location=" +
+            viewFrom +
+            "_promo&utm_campaign=membership";
+        });
+			})
+	</script>
   <link rel="stylesheet" href="../../common/style.css"></link>
   <style>
 	.donate__container {
@@ -14,7 +28,7 @@
       }
 
 			.donate--text p {
-        font-size: 20px;
+      font-size: 18px;
 				font-family: Moderat, sans-serif;
 				text-align: center;
 				color: var(--black, black);
@@ -56,16 +70,17 @@
       }
 
 			.dark-mode .donate__container {
-				color: var(--white, white);
+			background-color: #111111;
 			}
+
       .dark-mode .donate__container .button {
-        color: var(--white, white);
+      color: #111111;
         background-color: var(--bright);
       }
 
       .dark-mode .donate__container .button:hover {
         color: var(--bright);
-        background-color: var(--white, white);
+      background-color: #111111;
       }
 
       .button:hover {
