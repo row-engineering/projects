@@ -37,9 +37,25 @@ window.subprops_config = {
 		'placement-2': {
 			'units': [
 				{
-					'id': 'inline-newsletter-container',
-					'url': '/wp-content/projects/creatives/newsletter/inline-newsletter/script.js'
+					'id': 'inline-newsletter__container--digital-divinity',
+					'url': '/wp-content/projects/creatives/newsletter/inline-newsletter/digital-divinity/script.js'
 				},
+				{
+					'id': 'inline-newsletter__container--global',
+					'url': '/wp-content/projects/creatives/newsletter/inline-newsletter/global/script.js'
+				},
+				{
+					'id': 'inline-newsletter__container--digital-divinity',
+					'url': '/wp-content/projects/creatives/newsletter/inline-newsletter/digital-divinity/script.js'
+				},
+				{
+					'id': 'inline-newsletter__container--digital-divinity',
+					'url': '/wp-content/projects/creatives/newsletter/inline-newsletter/digital-divinity/script.js'
+				},
+				{
+					'id': 'inline-newsletter__container--digital-divinity',
+					'url': '/wp-content/projects/creatives/newsletter/inline-newsletter/digital-divinity/script.js'
+				}
 			]
 		},
 		'placement-3': {

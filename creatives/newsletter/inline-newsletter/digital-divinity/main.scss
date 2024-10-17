@@ -1,0 +1,12 @@
+@import '../../../../symlinked-styles/production/variables';
+@import '../inline-newsletter';
+
+@media (min-width: $tablet) {
+	.inline-newsletter--digital-divinity {
+		.inline-newsletter__media figure {
+			width: 130px;
+			right: 25px;
+			top: -18px;
+		}
+	}
+}
