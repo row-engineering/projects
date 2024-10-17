@@ -111,19 +111,6 @@
   }
 
   @media (min-width: $tablet) {
-    &.inline-newsletter--south-asia,
-    &.inline-newsletter--latin-america {
-      margin-bottom: 40px;
-    }
-
-    &.inline-newsletter--exporter {
-      .inline-newsletter__media figure {
-        top: 0;
-        width: 210px;
-        right: -15px;
-      }
-    }
-
 		&.inline-newsletter--digital-divinity {
 			.inline-newsletter__media figure {
         width: 130px;
@@ -165,27 +152,6 @@
   @media (min-width: $maxwidth) {
     &__container--scroll .inline-newsletter {
       left: 360px;
-    }
-  }
-
-  &--south-asia,
-  &--latin-america {
-    .inline-newsletter {
-      &__content {
-        position: relative;
-        z-index: 1;
-      }
-
-      &__media {
-        width: 175px;
-
-        figure {
-          top: 10px;
-          right: -65px;
-          width: 255px;
-          transform: rotate(8deg);
-        }
-      }
     }
   }
 }

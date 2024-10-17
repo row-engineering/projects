@@ -5,7 +5,7 @@ Inline Sticky Newsletter Signup for Article
 export const InlineNewsletter = {
 	init() {
 		const cacheString = window._row && window._row.cache_key && window._row.cache_key.projects ? '?cache=' + _row.cache_key.projects : ''
-		fetch('/wp-content/projects/creatives/newsletter/inline-newsletter/style.css' + cacheString).then(response => response.text()).then(stylesheet => {
+		fetch('/wp-content/projects/creatives/newsletter/inline-newsletter/digital-divinity/style.css' + cacheString).then(response => response.text()).then(stylesheet => {
 			var styleElement = document.createElement('style');
 			styleElement.textContent = stylesheet;
 			document.head.append(styleElement);
@@ -31,13 +31,17 @@ export const InlineNewsletter = {
 
 	run(article = document.body) {
 		this.userNLStatus = this.getUserNLStatus()
-		this.nlConfig = this.getNLConfig()
-		const show = this.checkConditions(article)
+		if (!this.userNLStatus.subscribedDigitalDivinity) {
+			this.nlConfig = nlConfig['digital-divinity']
+		} 
+
+		const show = this.checkConditions()
 		if (show) {
 			this.insert(article)
-			this.element = article.querySelector('.inline-newsletter')
+			this.element = article.querySelector('.inline-newsletter__container--digital-divinity .inline-newsletter')
 
 			if (this.element) {
+				console.log('in this element loop', this.element)
 				this.container = this.element.parentElement
 				this.initNewsletterForm()
 				this.stickyInit()
@@ -46,24 +50,8 @@ export const InlineNewsletter = {
 		}
 	},
 
-	getNLConfig() {
-		let nl = false
-
-		if (!this.userNLStatus.subscribedDigitalDivinity) {
-			if (!this.userNLStatus.subscribedGlobal) {
-				nl = Math.random() <= 0.8 ? 'digital-divinity': 'global'
-			}
-		} else if (!this.userNLStatus.subscribedGlobal) {
-			nl = 'global'
-		}
-
-		return nl && nlConfig[nl] ? nlConfig[nl] : false
-	},
-
-	checkConditions(article) {
+	checkConditions() {
 		let hideForNow = false
-		let isExporterCustomNewsletterForm = article.querySelector('.inline-newsletter--exporter-series')
-
 		// has user dismissed the signup within the past 5 days, or seen this already today?
 		if (this.userNLStatus.hide_until) {
 			if (Date.now() <= this.userNLStatus.hide_until) {
@@ -73,11 +61,11 @@ export const InlineNewsletter = {
 				localStorage.setItem('nl', JSON.stringify(this.userNLStatus))
 			}
 		}
-		return this.nlConfig && !hideForNow && !isExporterCustomNewsletterForm
+		return this.nlConfig && !hideForNow
 	},
 
 	insert(article) {
-		let container = article.querySelector('.inline-newsletter-container:not(.loaded)')
+		let container = article.querySelector('.inline-newsletter__container--digital-divinity:not(.loaded)')
 		if (container) {
 			container.classList.add('loaded')
 			const markup = `
@@ -122,7 +110,7 @@ export const InlineNewsletter = {
 	},
 
 	initNewsletterForm() {
-		const form = this.element.querySelector('.inline-newsletter-container .newsletter-form')
+		const form = this.element.querySelector('.inline-newsletter__container--digital-divinity .newsletter-form')
 		new NewsletterSignup(form)
 	},
 
