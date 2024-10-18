@@ -130,7 +130,6 @@
 	&__seek {
 		@include slider-thumb(var(--bright));
 		position: relative;
-		margin-bottom: 10px;
 		background: linear-gradient(to right, #9E9E9E var(--buffered), var(--pumice, $pumice) var(--buffered));
 		width: 100%;
 
@@ -421,7 +420,7 @@
 
 			&__volume {
 				position: absolute;
-				top: 33px;
+				top: 24px;
 				left: 115px;
 				padding: 3px 5px;
 
