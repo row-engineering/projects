@@ -116,10 +116,6 @@
 	&__skip {
 		display: flex;
 		height: 25px;
-
-		button:first-child {
-			margin-right: 5px;
-		}
 	}
 
 	&__seek,
@@ -136,6 +132,7 @@
 		position: relative;
 		margin-bottom: 10px;
 		background: linear-gradient(to right, #9E9E9E var(--buffered), var(--pumice, $pumice) var(--buffered));
+		width: 100%;
 
 		&::before {
 			content: '';
@@ -158,6 +155,7 @@
 	&__speed {
     font-size: 1.2rem;
     font-weight: bold;
+		padding-top: 5px;
     line-height: 25px;
 		position: absolute;
     top: 38px;
@@ -282,7 +280,7 @@
 		}
 
 		&__skip {
-			height: 20px;
+			height: 30px;
 		}
 
 		&__time {
@@ -299,8 +297,9 @@
 				position: absolute;
 				width: 0;
 				padding: 7.5px 0;
+				background-color: transparent;
 				transition: width 150ms ease-out;
-
+				
 				&-input {
 					@include slider-thumb(black);
 					background: linear-gradient(to right, #9E9E9E var(--volume), var(--pumice, $pumice) var(--volume));
@@ -355,7 +354,6 @@
 			&__volume {
 				width: 32px;
 				height: 30px;
-				padding: 5px 7px;
 				margin-right: 3px;
 
 				&__range {
@@ -389,7 +387,7 @@
 
 		.reading-header & {
 			position: fixed;
-			width: 220px;
+			width: 230px;
 			bottom: 40px;
 			background: var(--body);
 			border: 1px solid var(--pumice, $pumice);
@@ -413,6 +411,7 @@
 
 			&__time {
 				font-size: 1rem;
+				transform: translateY(3px);
 
 				&-slash,
 				&-duration {
@@ -422,8 +421,8 @@
 
 			&__volume {
 				position: absolute;
-				top: 29px;
-				left: 110px;
+				top: 33px;
+				left: 115px;
 				padding: 3px 5px;
 
 				&__range {
