@@ -71,7 +71,6 @@ html {
       &__images-wrapper {
         position: inherit;
         margin: 0;
-        z-index: -1;
 
         .gallery__images {
           display: flex;
@@ -106,6 +105,7 @@ html {
           top: 0;
           height: 100%;
           width: 50px;
+					z-index: 1;
 
           svg {
             stroke: var(--black, black);
