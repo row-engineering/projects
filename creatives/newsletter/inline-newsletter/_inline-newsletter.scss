@@ -1,0 +1,149 @@
+@import '../../../symlinked-styles/production/variables';
+
+.inline-newsletter {
+  display: flex;
+  color: var(--white, white);
+  background: var(--bright);
+  padding: 20px;
+  min-height: 230px;
+  border-radius: 10px;
+
+  &__container {
+    &--stick,
+    &--scroll {
+      .inline-newsletter__close {
+        display: block;
+      }
+    }
+
+    &--stick {
+      position: sticky;
+      top: 20px;
+      z-index: 16;
+    }
+
+    &--scroll {
+      height: var(--inl-height, 230px);
+
+      .inline-newsletter {
+        position: absolute;
+        top: var(--inl-top-pos, 0px);
+        left: 20px;
+        margin-right: auto;
+        margin-left: auto;
+        max-width: $content-width--full;
+        z-index: 14;
+      }
+
+      & ~ .gallery {
+        z-index: 13;
+      }
+    }
+  }
+
+  &__close {
+    display: none;
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    cursor: pointer;
+
+    svg {
+      height: 15px;
+      width: 15px;
+      stroke: var(--white, white);
+    }
+  }
+
+  &__copy {
+    margin-bottom: 15px;
+
+    &-body {
+      display: block;
+      margin-top: 10px;
+    }
+  }
+
+  &__form {
+    .form {
+      &__field label {
+        background-color: var(--white, white);
+        color: var(--ash, $ash);
+        line-height: 37px;
+        text-transform: uppercase;
+      }
+
+      &__submit input {
+        color: var(--bright);
+        background: var(--white, white);
+        width: auto;
+
+        &:hover:not(:disabled) {
+          color: var(--white, white);
+          background: var(--bright);
+          border: 1px solid var(--white, white);
+        }
+      }
+    }
+  }
+
+  &__media {
+    display: none;
+    position: relative;
+    width: 150px;
+    flex-shrink: 0;
+    pointer-events: none;
+
+    figure {
+      position: absolute;
+      top: -45px;
+      right: 20px;
+      width: 110px;
+      transform: rotate(14deg);
+    }
+  }
+
+  @media (min-width: $fullwell) {
+    &__container--scroll .inline-newsletter {
+      left: calc(50vw - $half-content-width);
+      max-width: $content-width;
+    }    
+  }
+
+  @media (min-width: $tablet) {
+    &__container--stick {
+      top: 70px;
+    }
+
+    &__content {
+      margin-right: 30px;
+    }
+
+    &__media {
+      display: block;
+    }
+  }
+
+  @media (min-width: $desktop) {
+   &__container--scroll {
+    & ~ .image--landscape.image--fullwidth,
+    & ~ .image--screenshot-ios,
+    & ~ .image--screenshot-android {
+      z-index: 13;
+    }
+   }
+  }
+  
+  @media (min-width: $desktop) and (max-width: 1140px) {
+    &__container--scroll .inline-newsletter {
+      left: 270px;
+      max-width: $content-width--min-margin;
+    }
+  }
+
+  @media (min-width: $maxwidth) {
+    &__container--scroll .inline-newsletter {
+      left: 360px;
+    }
+  }
+}
