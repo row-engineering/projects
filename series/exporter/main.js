@@ -78,5 +78,6 @@
     }
   }
 
-  ExporterNewsletter.init()
+  // Disabling custom code post Exporter sunsetting
+  // ExporterNewsletter.init()
 }())
