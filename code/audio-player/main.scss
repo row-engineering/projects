@@ -319,6 +319,10 @@
 			&:hover {
 				background: #E4E4E4;
 			}
+
+			.dark-mode &:hover {
+				background: $ash;
+			}
 		}
 
 		&__speed {
