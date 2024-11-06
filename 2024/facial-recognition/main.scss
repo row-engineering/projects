@@ -138,9 +138,10 @@ body.facial-recognition.dark-mode {
 
 		@media (min-width: $tablet) {
 			&__text-container {
-				font-size: 2.1rem;
+				font-size: 2.4rem;
 				line-height: 1.4;
 				padding: 35px 30px 30px;
+				max-width: 600px;
 			}
 		}
 	}
