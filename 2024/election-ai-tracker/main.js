@@ -778,6 +778,7 @@ import Lightbox from '../../code/lightbox/main'
 						const isFeaturedMedia = (container === container.parentElement.firstElementChild)
 						if (isFeaturedMedia) {
 							container.parentElement.classList.add('vertical')
+							container.classList.add('vertical')
 						} else {
 							video.style.height = (height / width) * 100 + '%'
 						}
