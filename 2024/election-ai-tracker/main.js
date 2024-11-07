@@ -1208,7 +1208,7 @@ import Lightbox from '../../code/lightbox/main'
 
 			if (prevItem) {
 				const mainMedia = prevItem.querySelector('.election-ai__item-gallery__media:first-child')
-				if (mainMedia.classList.contains('unloaded')) {
+				if (mainMedia && mainMedia.classList.contains('unloaded')) {
 					const observer = new MutationObserver(mutations => {
 						mutations.forEach(() => {
 							// only adjust the scroll if the user hasn't already started scrolling
