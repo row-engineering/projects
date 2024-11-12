@@ -1,10 +1,5 @@
 /* stylelint-disable declaration-no-important */
 @import "../../symlinked-styles/production/variables";
-
-html {
-	background-color: var(--body);
-}
-
 .photo-contest {
   h1.page-heading__title {
     font-size: 5rem;
