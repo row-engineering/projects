@@ -1,0 +1,109 @@
+@import '../../symlinked-styles/production/variables';
+@import '../../symlinked-styles/production/helpers';
+
+.china-tariffs {
+
+	// ARTICLE OVERRIDES
+	.post-content {
+		.chapter_break {
+			width: auto;
+			border-bottom: 1px solid $pumice;
+
+			svg {
+				display: none;
+			}
+		}
+
+		.endmark {
+			display: none;
+		}
+
+		.country__container {
+			position: relative;
+			border: $default-border;
+			padding: 30px 50px 20px 50px;
+			border-radius: 5px;
+			background: var(--white, white);
+			margin-bottom: 40px;
+
+			h3,
+			h4 {
+				font-family: $sans-serif;
+				font-weight: bold;
+				text-align: center;
+			}
+
+			h3 {
+				font-size: 6.4rem;
+				margin-top: 0;
+				color: var(--bright);
+				border-bottom: 1px solid $pumice;
+				padding-bottom: 10px;
+			}
+
+			h4 {
+				font-size: 2.5rem;
+				margin-bottom: 0;
+				margin-top: 0;
+			}
+
+			h5 {
+				font-family: $monospace;
+				font-size: 1.2rem;
+				margin: 20px 0 15px;
+				text-align: center;
+				text-transform: uppercase;
+
+				mark {
+					background: #E2E2E2;
+					padding: 3px 4px;
+					white-space: nowrap;
+					display: block;
+					width: fit-content;
+					margin: auto;
+					margin-bottom: 10px;
+
+					&.china-specific {
+						background: #FFCCC9;
+					}
+				}
+
+				span {
+					display: none;
+				}
+			}
+
+			&::after {
+				content: '';
+				position: absolute;
+				top: 5px;
+				left: 4px;
+				border-radius: 5px;
+				width: 100%;
+				height: 100%;
+				background: var(--bright);
+				opacity: .5;
+				z-index: -1;
+			}
+		}
+
+		h2 {
+			text-align: center;
+			margin-bottom: 60px;
+		}
+
+		@media (min-width: 600px) {
+			.country__container h5 {
+
+				span,
+				mark {
+					display: inline;
+				}
+			}
+		}
+	}
+
+	&.dark-mode .post-content .country__container h5 mark {
+		color: $ash;
+	}
+}
