@@ -21,7 +21,7 @@
 		.country__container {
 			position: relative;
 			border: $default-border;
-			padding: 30px 50px 20px 50px;
+			padding: 30px 20px 20px 20px;
 			border-radius: 5px;
 			background: var(--white, white);
 			margin-bottom: 40px;
@@ -50,7 +50,7 @@
 			h5 {
 				font-family: $monospace;
 				font-size: 1.2rem;
-				margin: 20px 0 15px;
+				margin: 25px 0 15px;
 				text-align: center;
 				text-transform: uppercase;
 				letter-spacing: .15em;
@@ -100,6 +100,12 @@
 				mark {
 					display: inline;
 				}
+			}
+		}
+
+		@media (min-width: $tablet) {
+			.country__container {
+				padding: 30px 50px 20px 50px;
 			}
 		}
 	}
