@@ -22,7 +22,7 @@
 			const next = el.nextElementSibling
 			section.appendChild(el)
 			el = next			
-			while (el && el.tagName.toLowerCase() !== 'figure' && el.tagName.toLowerCase() !== 'h4') {
+			while (el && el.tagName.toLowerCase() !== 'figure' && el.tagName.toLowerCase() !== 'h4' && el.tagName.toLowerCase() !== 'h2') {
 				if (el.tagName.toLowerCase() === 'h5') {
 					const elementText = el.innerHTML.split('|')
 					elementText.forEach((text, idx) => {
