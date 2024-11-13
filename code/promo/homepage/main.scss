@@ -8,6 +8,7 @@
     margin: 10px auto 0;
     transition: max-height 0.15s ease-out;
     max-height: 175px;
+		padding: 0;
     
 	&.hide {
 		display: none;
@@ -72,7 +73,6 @@
 
     @media (min-width: $tablet) {
       .closeBtn {
-        right: 20px;
         margin-top: 0;
       }
       
@@ -80,7 +80,6 @@
 
     @media (min-width: 1320px) {
       .closeBtn {
-        right: calc((100vw - var(--max-width)) / 2);
         padding: 13px 16px;
       }
     }
