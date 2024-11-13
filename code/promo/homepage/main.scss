@@ -8,7 +8,8 @@
     margin: 10px auto 0;
     transition: max-height 0.15s ease-out;
     max-height: 175px;
-		padding: 0;
+		/* stylelint-disable-next-line declaration-no-important */
+		padding: 0!important;
     
 	&.hide {
 		display: none;
