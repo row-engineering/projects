@@ -26,7 +26,7 @@
 								this.palette = mutation.target.classList[0]
 								let iframe = this.header.querySelector('iframe')
 								if (iframe) {
-									iframe.setAttribute('src', `/wp-content/projects/code/promo/end-of-year-article.html?dark=${this.darkMode}&palette=${this.palette}`)
+									iframe.setAttribute('src', `/wp-content/projects/code/promo/article.html?dark=${this.darkMode}&palette=${this.palette}`)
 								}
 							}
 						}
@@ -38,7 +38,7 @@
 				this.palette = this.palette[0]
 			}
 			let articlePromoHTML = `<div  class="promo">
-				<iframe src="/wp-content/projects/code/promo/end-of-year-article.html?dark=${this.darkMode}&palette=${this.palette}" height="67" title="End of Year Donation Promo"></iframe>
+				<iframe src="/wp-content/projects/code/promo/article.html?dark=${this.darkMode}&palette=${this.palette}" height="67" title="Giving Tuesday Donation Promo"></iframe>
 			</div>`
 			this.header.insertAdjacentHTML('beforebegin', articlePromoHTML)
 		},
