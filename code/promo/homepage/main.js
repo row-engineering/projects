@@ -56,10 +56,10 @@
 	`
 			this.header.insertAdjacentHTML('afterbegin', hpPromoHTML)
 
-			let closeBtn = document.querySelector('.promo .closeBtn')
+			let closeBtn = document.querySelector('#hp_banner_promo .closeBtn')
 			if (closeBtn) {
 				closeBtn.addEventListener('click', () => {
-					document.querySelector('.promo').classList.add('hide')
+					document.querySelector('#hp_banner_promo').classList.add('hide')
 					const milliseconds = 1000 * 60 * 60 * 24
 					this.hpPromo.hide_until = Date.now() + milliseconds
 					localStorage.setItem('hpPromo', JSON.stringify(this.hpPromo))
