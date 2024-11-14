@@ -10,7 +10,7 @@ body.show-promo {
 		margin-top: 67px;
 	}
 
-	.promo {
+	#article_banner_promo {
 		position: absolute;
 		top: 0;
 		width: 100%;
@@ -59,14 +59,14 @@ body.show-promo {
 	}
 
 	@media (min-width: $maxwidth) {
-		.promo {
+		#article_banner_promo {
 			max-width: $maxwidth;
 			left: 0;
 			margin-left: calc((100vw - $maxwidth) / 2);
 		}
 
 		&[data-template*="full"] {
-			.promo {
+			#article_banner_promo {
 				max-width: $media-max-width;
 				margin-left: 0;
 			}
@@ -75,7 +75,7 @@ body.show-promo {
 
 	@media (min-width: $media-max-width) {
 		&[data-template*="full"] {
-			.promo {
+			#article_banner_promo {
 				margin-left: calc((100vw - $media-max-width) / 2);
 			}
 		}

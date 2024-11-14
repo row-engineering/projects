@@ -45,7 +45,7 @@
 			} else {
 				this.palette = this.palette[0]
 			}
-			let hpPromoHTML = `	<div  class="promo">
+			let hpPromoHTML = `	<div  class="promo" id="hp_banner_promo">
 			<div class="closeBtn">
 				<svg aria-label="Close">
 					<use xlink:href="#X"></use>

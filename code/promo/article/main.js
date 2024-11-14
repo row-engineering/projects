@@ -37,7 +37,7 @@
 			} else {
 				this.palette = this.palette[0]
 			}
-			let articlePromoHTML = `<div  class="promo">
+			let articlePromoHTML = `<div class="promo" id="article_banner_promo">
 				<iframe src="/wp-content/projects/code/promo/article.html?dark=${this.darkMode}&palette=${this.palette}" height="67" title="Giving Tuesday Donation Promo"></iframe>
 			</div>`
 			this.header.insertAdjacentHTML('beforebegin', articlePromoHTML)
