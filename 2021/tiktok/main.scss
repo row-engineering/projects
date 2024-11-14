@@ -50,6 +50,11 @@
 		fill: var(--white);
 	}
 
+	#search--mast,
+	#search--nav {
+		color: $pumice;
+	}
+
 	.post-footer__authors,
 	.post-footer__contributors {
 		border-color: var(--white);
