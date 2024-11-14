@@ -4,6 +4,7 @@
       this.setNewsletterImage()
       this.getUrlVars()
       this.insertResult()
+			this.loadMostPopular()
     },
 
     setNewsletterImage() {
@@ -113,7 +114,135 @@
           that.emojiContainer = clonedElement  
         }
       })
-    }
+		},
+
+		loadMostPopular() {
+			const cacheTime = localStorage.getItem('most-popular-cachetimee')
+			const now = Math.round(Date.now() / 1000)
+			if (cacheTime) {
+				if (now - 600 < parseInt(cacheTime, 10)) {
+					const response_cache = localStorage.getItem('most-popular-articles')
+					if (response_cache) {
+						this.insertRecirc(JSON.parse(response_cache))
+						return
+					}
+				}
+			}
+
+			const request = new XMLHttpRequest()
+			request.open('GET', '/open/endpoint/popular/', true)
+			request.onload = () => {
+				if (request.status >= 200 && request.status < 400) {
+					const response = request.response
+					localStorage.setItem('most-popular-cachetime', now)
+					localStorage.setItem('most-popular-articles', response)
+					const json = JSON.parse(response)
+					if (json) {
+						this.insertRecirc(json)
+					}
+				} else {
+					console.warn('an error was returned from /open/endpoint/popular/')
+				}
+			};
+			request.onerror = () => {
+				console.warn('we could not get anything from /open/endpoint/popular/')
+			};
+			request.send();
+		},
+
+		insertRecirc(data) {
+			let mostPopularStories = data.items.length ? data.items : false
+			let storyCount = 0
+			let storiesHTML = ''
+			for (const story of mostPopularStories) {
+				if (story.path !== location.pathname) {
+					storyCount++
+					if (storyCount > 3) {
+						break;
+					}
+					const hed = story.title
+					const link = story.path
+					const dek = story.dek
+					const byline = this.getRecircByline(story.authors)
+					const img = this.getRecircImg(story.images)
+					storiesHTML += `<article class="recirc-story">
+														<a class="recirc-story__image-wrapper" href="${link}" aria-label="${hed}">
+														${img}
+														</a>
+														<div class="recirc-story__text-wrapper">
+															<div class="recirc-story__text">
+																<div class="recirc-story__rubric"><span>Report</span></div>
+																<a class="recirc-story__link" href="${link}">
+																	<div class="recirc-story__headline">${hed}</div>
+																	<div class="recirc-story__dek">${dek}</div>
+																</a>
+																<div class="recirc-story__author">${byline}</div>
+															</div>
+														</div>
+													</article>`
+				}
+			}
+			const recirc = `
+				<div class="footer-recirc">
+					<div class="footer-recirc__header">Most Popular</div>
+					<div class="footer-recirc__stories">
+						${storiesHTML}
+					</div>
+				</div>`
+			const footer = document.querySelector('footer')
+			footer.insertAdjacentHTML('beforebegin', recirc)
+		},
+
+		getRecircByline(authors) {
+			const count = authors.length
+			let byline = ''
+
+			if (count === 1) {
+				byline = `By <span>${authors[0].name}</span>`
+			} else if (count === 2) {
+				byline = `By <span>${authors[0].name}</span> and <span>${authors[1].name}</span>`
+			} else if (count > 2) {
+				authors.forEach((a, i) => {
+					const delimeter = i === 0 ? 'By' : (i === authors.length - 1 ? ' and' : ',')
+					byline += `${delimeter} <span>${a.name}</span>`
+				})
+			}
+			return byline
+		},
+
+		getRecircImg(images) {
+			let img = ''
+
+			if (images.sizes) {
+				let sizes = []
+				let urls = []
+
+				if (images.sizes['0360-03-02']) {
+					sizes.push('360')
+					urls.push(images.sizes['0360-03-02'].url)
+				}
+				if (images.sizes['0720-03-02']) {
+					sizes.push('720')
+					urls.push(images.sizes['0720-03-02'].url)
+				}
+
+				if (sizes.length) {
+					let src = urls[0]
+					let srcset = []
+					sizes.forEach((s, i) => srcset.push(`${urls[i]} ${s}w`))
+					srcset.join(', ')
+
+					img = `<figure class="recirc-story__image image image--landscape unloaded">
+					<div class="image__container">
+						<div class="image__wrapper">
+							<img src="${src}" sizes="(min-width: 768px) calc(50vw - 60px), (min-width: 992px) calc(33vw - 50px), 100px" alt="" srcset="${srcset}">
+						</div>
+					</div>
+				</figure>`
+				}
+			}
+			return img
+		},
   }
   NewsletterQuiz.init()
 }())
