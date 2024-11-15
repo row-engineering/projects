@@ -1,76 +1,76 @@
 (function () {
-  const NewsletterQuiz = {
-    init() {
-      this.setNewsletterImage()
-      this.getUrlVars()
-      this.insertResult()
+	const NewsletterQuiz = {
+		init() {
+			this.setNewsletterImage()
+			this.getUrlVars()
+			this.insertResult()
 			this.loadMostPopular()
-    },
+		},
 
-    setNewsletterImage() {
-      let articleFeature = document.querySelector('.quiz__image')
-      let newsletterReplacementImage = document.querySelector('figure.image:not(.quiz__image)')
+		setNewsletterImage() {
+			let articleFeature = document.querySelector('.quiz__image')
+			let newsletterReplacementImage = document.querySelector('figure.image:not(.quiz__image)')
 
-      if (newsletterReplacementImage) {
-        articleFeature.parentNode.insertBefore(newsletterReplacementImage, articleFeature);
-        articleFeature.remove();
-        newsletterReplacementImage.classList.add('quiz__image')
-        newsletterReplacementImage.style.opacity = '1'
-      } else {
-        articleFeature.style.opacity = '1'
-      }
-    },
+			if (newsletterReplacementImage) {
+				articleFeature.parentNode.insertBefore(newsletterReplacementImage, articleFeature);
+				articleFeature.remove();
+				newsletterReplacementImage.classList.add('quiz__image')
+				newsletterReplacementImage.style.opacity = '1'
+			} else {
+				articleFeature.style.opacity = '1'
+			}
+		},
 
-    getUrlVars() {
-      let vars = {}
-      const p = window.location.href.replace(/[?&]+([^=&]+)=([^&]*)/gi, function (m, k, v) {
-        vars[k] = v.split('#')[0]
-      })
-      this.result = vars['answer']
-    },
+		getUrlVars() {
+			let vars = {}
+			const p = window.location.href.replace(/[?&]+([^=&]+)=([^&]*)/gi, function (m, k, v) {
+				vars[k] = v.split('#')[0]
+			})
+			this.result = vars['answer']
+		},
 
-    insertResult() {
-      let resultContainer = document.createElement('div')
-      resultContainer.className = 'quiz-result'
-      let result = document.createElement('h2')
+		insertResult() {
+			let resultContainer = document.createElement('div')
+			resultContainer.className = 'quiz-result'
+			let result = document.createElement('h2')
 
-      if (this.result === undefined) {
-        document.body.classList.add('generic-result')
-        resultContainer.className = 'quiz-result blank'
-        result = document.createElement('p')
-        result.innerHTML = 'You’ve reached the answer for this week! Every week, we publish a quiz as part of our Global Newsletter. You can <a href="https://restofworld.org/newsletters/world/">subscribe here</a> for the next one.'
-      } else if (this.result === 'c') {
-        let correctAnswers = [
-            '👏 You are so right.<br>Go you.', 
-            // '🎉 Nice! Or as they say in China, “做得好!”', 
-            '🎉 Nice! “做得好!”', 
-            '🎈 Success! Great job.',
-            '🎈 Correct! Well done!'
-        ]
-        let emoji = ['clap', 'confetti', 'balloon']
-        let idx = Math.floor(Math.random() * 3)
-        result.innerHTML = correctAnswers[idx]
-        this.insertEmoji(emoji[idx])
-      } else {
-        let incorrectAnswers = [
-            '🧐 Nope, sorry!<br>Wrong answer.', 
-            '🙃 Nope, sorry!<br>Try again next week.', 
-            '🙀 So very close!<br>Next time.'
-        ]
-        let emoji = ['monocle', 'upsidedown', 'cat']
-        let idx = Math.floor(Math.random() * 3)
-        result.innerHTML = incorrectAnswers[idx]
-        this.insertEmoji(emoji[idx])
-      }
+			if (this.result === undefined) {
+				document.body.classList.add('generic-result')
+				resultContainer.className = 'quiz-result blank'
+				result = document.createElement('p')
+				result.innerHTML = 'You’ve reached the answer for this week! Every week, we publish a quiz as part of our Global Newsletter. You can <a href="https://restofworld.org/newsletters/world/">subscribe here</a> for the next one.'
+			} else if (this.result === 'c') {
+				let correctAnswers = [
+					'👏 You are so right.<br>Go you.',
+					// '🎉 Nice! Or as they say in China, “做得好!”', 
+					'🎉 Nice! “做得好!”',
+					'🎈 Success! Great job.',
+					'🎈 Correct! Well done!'
+				]
+				let emoji = ['clap', 'confetti', 'balloon']
+				let idx = Math.floor(Math.random() * 3)
+				result.innerHTML = correctAnswers[idx]
+				this.insertEmoji(emoji[idx])
+			} else {
+				let incorrectAnswers = [
+					'🧐 Nope, sorry!<br>Wrong answer.',
+					'🙃 Nope, sorry!<br>Try again next week.',
+					'🙀 So very close!<br>Next time.'
+				]
+				let emoji = ['monocle', 'upsidedown', 'cat']
+				let idx = Math.floor(Math.random() * 3)
+				result.innerHTML = incorrectAnswers[idx]
+				this.insertEmoji(emoji[idx])
+			}
 
-      document.querySelector('.page-content').insertAdjacentElement('afterbegin', resultContainer)
-      resultContainer.insertAdjacentElement('afterbegin', result)
-    },
+			document.querySelector('.page-content').insertAdjacentElement('afterbegin', resultContainer)
+			resultContainer.insertAdjacentElement('afterbegin', result)
+		},
 
-    insertEmoji(emoji) {
-      this.emojiContainer = document.createElement('div')
-      this.emojiContainer.className = `emoji animate ${emoji}`
-      this.emojiContainer.innerHTML = `	
+		insertEmoji(emoji) {
+			this.emojiContainer = document.createElement('div')
+			this.emojiContainer.className = `emoji animate ${emoji}`
+			this.emojiContainer.innerHTML = `	
       <span class="emoji__swell"></span>
       <span class="emoji__swell"></span>
       <span class="emoji__swell"></span>
@@ -102,18 +102,18 @@
       <span class="emoji__swell"></span>
       <span class="emoji__swell"></span>
  `
-      let article = document.querySelector('article')
-      article.insertAdjacentElement('beforeend', this.emojiContainer)
-      let that = this
+			let article = document.querySelector('article')
+			article.insertAdjacentElement('beforeend', this.emojiContainer)
+			let that = this
 
-      document.querySelector('main').addEventListener('click', function(e){
-        if (!e.target.matches('a') && !e.target.matches('p') && !e.target.matches('span') && !e.target.matches('img') && !e.target.classList.contains('newsletter_quiz_article') && !e.target.classList.contains('page-heading__title') && !e.target.classList.contains('quiz__headline') && !e.target.classList.contains('quiz__rubric') && !e.target.classList.contains('.quiz__dek') && !e.target.classList.contains('quiz__author') && !e.target.classList.contains('figcaption')) {
-          article.classList.add('clicked')
-          const clonedElement = that.emojiContainer.cloneNode(true);
-          that.emojiContainer.parentNode.replaceChild(clonedElement, that.emojiContainer); 
-          that.emojiContainer = clonedElement  
-        }
-      })
+			document.querySelector('main').addEventListener('click', function (e) {
+				if (!e.target.matches('a') && !e.target.matches('p') && !e.target.matches('span') && !e.target.matches('img') && !e.target.classList.contains('newsletter_quiz_article') && !e.target.classList.contains('page-heading__title') && !e.target.classList.contains('quiz__headline') && !e.target.classList.contains('quiz__rubric') && !e.target.classList.contains('.quiz__dek') && !e.target.classList.contains('quiz__author') && !e.target.classList.contains('figcaption')) {
+					article.classList.add('clicked')
+					const clonedElement = that.emojiContainer.cloneNode(true);
+					that.emojiContainer.parentNode.replaceChild(clonedElement, that.emojiContainer);
+					that.emojiContainer = clonedElement
+				}
+			})
 		},
 
 		loadMostPopular() {
@@ -191,6 +191,7 @@
 				</div>`
 			const footer = document.querySelector('footer')
 			footer.insertAdjacentHTML('beforebegin', recirc)
+			this.trackRecirc()
 		},
 
 		getRecircByline(authors) {
@@ -243,6 +244,47 @@
 			}
 			return img
 		},
-  }
-  NewsletterQuiz.init()
+
+		trackRecirc() {
+			const el = document.querySelector('.footer-recirc')
+			if (el) {
+				const options = { root: null, rootMargin: '34%', threshold: 0.01 }
+
+				const observer = new IntersectionObserver(entries => {
+					const inView = entries[0].intersectionRatio > 0
+					if (inView) {
+						gtag('event', `view_standard_recirc`, {
+							'page_type': this.pageType,
+							'non_interaction': true
+						})
+						observer.unobserve(el)
+					}
+				}, options)
+				observer.observe(el)
+
+				const links = el.querySelectorAll('.recirc-story a')
+				links.forEach((link) => {
+					link.addEventListener('click', () => {
+						const articleEl = link.closest('li, article')
+						gtag('event', `click_standard_recirc`, {
+							'link_url': link.href,
+							'link_text': link.innerText.split(/[\n|\t]+/)[0],
+							'position': this.getArticlePosition(articleEl),
+							'page_type': this.pageType
+						})
+					})
+				})
+			}
+		},
+
+		getArticlePosition(storyEl) {
+			let position = -1
+			if (storyEl) {
+				const container = storyEl.parentElement
+				position = Array.from(container.children).indexOf(storyEl) + 1
+			}
+			return position
+		}
+	}
+	NewsletterQuiz.init()
 }())
