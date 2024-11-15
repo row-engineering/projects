@@ -1,3 +1,5 @@
+// https://restofworld.org/2022/axie-infinity-hack/
+
 (function() {
   const ParallaxHeader = {
     init() {
