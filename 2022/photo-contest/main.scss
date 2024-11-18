@@ -187,6 +187,16 @@ h1.page-heading__title {
 }
 
 @media (min-width: $maxwidth) {
+	main {
+		max-width: $maxwidth;
+		margin-left: auto;
+		margin-right: auto;
+	}
+	
+	body {
+		max-width: none;
+	}
+
 	.page-content {
 		.gallery {
 			width: calc(100vw - 40px);
