@@ -33,14 +33,11 @@ body.show-promo {
 			}
 		}
 
-		&:not(.sticky-bar) {
-			.masthead,
-			.progress-bar {
-				position: sticky;
-				max-width: $maxwidth;
-			}
-		}	
-
+		.masthead,
+		.progress-bar {
+			position: sticky;
+			max-width: $maxwidth;
+		}
 	}
 
 	@media (min-width: $desktop) {
