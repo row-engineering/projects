@@ -271,7 +271,19 @@ body:not(.uprising) {
 				bottom: 0;
 			}
 
+			body:not(.show-nav) & {
+				&.scroll.show-fade::after,
+				&.scroll.show-fade::before {
+					bottom: -100%;
+				}
+			}
+
 			&.scroll {
+				&::before,
+				&::after {
+					transition: bottom ease 320ms;
+				}
+
 				&::before {
 					content: url("data:image/svg+xml; utf8, <svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 33 52'><path d='M6 42L26 22.3077L6 2' stroke='white' fill='none' stroke-width='3'/></svg>");
 					position: fixed;
