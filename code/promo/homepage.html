@@ -44,7 +44,7 @@
 
       .promo img {
         max-width: 300px;
-        margin-top: 48px;
+        margin-top: 43px;
       }
 
       .promo img:nth-of-type(2) {
@@ -55,7 +55,6 @@
         display: inline-block;
         width: fit-content;
         height: 26px;
-        margin: 22px auto 0;
         padding: 0px 13px 1px;
         border-radius: 5px;
         font-family: "Input Mono";
@@ -77,16 +76,31 @@
         color: white;
         background: transparent;
       }
+
 	    div {
         width: 100%;
         max-width: 300px;
         margin: 0 auto;
         text-align: left;
       }
-      span {
+
+      .support {
+				display: flex;
+				align-items: flex-start;
         font-family: "Moderat";
         color: white;
+				margin: 13px 0 0;
+				width: fit-content;
+				column-gap: 7px;
       }
+
+			.support .text {
+				display: inline;
+				width: fit-content;
+				margin-right: 0;
+				margin-left: 0;
+				margin-top: 6px
+			}
 
 	    @media (min-width: 640px) {
         .promo {
@@ -101,16 +115,31 @@
 
         .promo img:nth-of-type(2) {
           display: block;
-          margin: 60px auto 0;
+          margin: 50px auto 0;
           max-width: 600px;
         }
 
         .promo img:nth-of-type(1) {
           display: none;
         }
+
+				.promo img {
+					margin-top: 48px;
+				}
+
+				.support .text {
+					margin-top: 4px;
+				}
+
         div {
-            text-align: center;
+					max-width: 325px;
+
+					text-align: center;
         }
+
+				.support {
+					font-size: 18px;
+				}
       }
 
       @media (min-width: 768px) {
@@ -136,10 +165,10 @@
         text-decoration: none;
       "
     >
-      <img src="./assets/EOY_Banner-Text-Mobile.png" alt="Giving Tuesday donation"/>
-      <img src="./assets/EOY_Banner-Text-Desktop.png" alt="Giving Tuesday donation"/>
+      <img src="./assets/GivingTuesday_HP_Mobile.png" alt="Giving Tuesday donation"/>
+      <img src="./assets/GivingTuesday_HP_Desktop.png" alt="Giving Tuesday donation"/>
       <div>
-        <span>Support Rest of World and <div class="button" target="_parent">Donate</div></span>
+        <div class="support"><div class="text">Support Rest of World and</div><div class="button" target="_parent">Donate</div></div>
       </div>
   </a>
   </body>
