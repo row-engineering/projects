@@ -99,7 +99,9 @@ body:not(.uprising) {
 			&__title {
 				text-align: center;
 				font-size: 3.4rem;
-				margin-top: 0.5em
+				margin-top: 0.5em;
+				/* stylelint-disable-next-line declaration-no-important */
+				max-width: (100vw - 40px)!important;
 			}
 
 			&__dek {
