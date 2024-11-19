@@ -289,7 +289,7 @@ body:not(.uprising) {
 					right: 0;
 					bottom: 0;
 					height: 168px;
-					width: 150px;
+					width: 100px;
 					background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--body) 70%);
 					opacity: 0;
 					z-index: 1;
@@ -463,7 +463,6 @@ body:not(.uprising) {
 					z-index: 14;
 
 					&.scroll::after {
-						width: 100px;
 						background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--body) 90%);
 						height: 142px;
 					}
