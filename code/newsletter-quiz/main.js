@@ -253,7 +253,7 @@
 				const observer = new IntersectionObserver(entries => {
 					const inView = entries[0].intersectionRatio > 0
 					if (inView) {
-						gtag('event', `view_standard_recirc`, {
+						gtag('event', 'view_standard_recirc', {
 							'page_type': this.pageType,
 							'non_interaction': true
 						})
@@ -266,7 +266,7 @@
 				links.forEach((link) => {
 					link.addEventListener('click', () => {
 						const articleEl = link.closest('li, article')
-						gtag('event', `click_standard_recirc`, {
+						gtag('event', 'click_standard_recirc', {
 							'link_url': link.href,
 							'link_text': link.innerText.split(/[\n|\t]+/)[0],
 							'position': this.getArticlePosition(articleEl),
