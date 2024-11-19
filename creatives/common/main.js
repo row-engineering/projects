@@ -13,8 +13,9 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   const viewFrom = params.get('placement');
+	const promo = params.get('promo')
   container = document.querySelector('body > *'); // searches for first child / container element of iframe
-  let data = { width: container.clientWidth, height: container.clientHeight + 15, placement: viewFrom };
+  let data = { width: container.clientWidth, height: container.clientHeight + 15, placement: viewFrom, promo: promo };
   window.parent.postMessage(JSON.stringify(data), location.origin);
 });
 
