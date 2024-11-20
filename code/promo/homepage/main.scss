@@ -24,29 +24,27 @@
 	.closeBtn {
 		display: block;
 		position: absolute;
-		right: 12px;
+		right: 3px;
 		margin-top: -5px;
 		cursor: pointer;
-		transition: border 150ms ease-out;
-		border-radius: 50%;
-		border: 1px solid transparent;
 		padding: 13px 10px;
 		z-index: 1;
 
 		&:hover {
 			svg {
-				border: 1px solid var(--white, white);
+				opacity: .4;
 			}
 		}
 
 		svg {
-			fill: var(--white, white);
-			stroke: var(--white, white);
-			width: 37px;
-			height: 37px;
+			transition: opacity 150ms ease-out;
+			opacity: 1;
+			fill: white;
+			stroke: white;
+			width: 29px;
+			height: 29px;
 			padding: 6px;
-			border: 1px solid transparent;
-			border-radius: 50%;
+			stroke-width: 1.5px;
 		}
 	}
 
@@ -74,7 +72,7 @@
 
 	@media (min-width: 1320px) {
 		.closeBtn {
-			padding: 13px 16px;
+			padding: 16px 19px;
 		}
 	}
 
