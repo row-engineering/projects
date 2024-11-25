@@ -24,9 +24,9 @@ if (mainCC) {
 							}
 							let promo_iframe = stub.querySelector('iframe')
 							if (promo_iframe.getAttribute('src')) {
-								promo_iframe.setAttribute('src', `/wp-content/projects/code/promo/donate-promo.html?location=homepage&palette=${palette}&dark=${darkMode}`)
+								promo_iframe.setAttribute('src', `/wp-content/projects/code/promo/homepage-donate-promo/donate-promo.html?location=homepage&palette=${palette}&dark=${darkMode}`)
 							} else {
-								promo_iframe.setAttribute('data-src', `/wp-content/projects/code/promo/donate-promo.html?location=homepage&palette=${palette}&dark=${darkMode}`)
+								promo_iframe.setAttribute('data-src', `/wp-content/projects/code/promo/homepage-donate-promo/donate-promo.html?location=homepage&palette=${palette}&dark=${darkMode}`)
 							}
 						}
 					}
@@ -38,7 +38,7 @@ if (mainCC) {
 		} else {
 			palette = palette[0]
 		}
-		let iframeHTML = `<iframe data-src="/wp-content/projects/code/promo/donate-promo.html?location=homepage&palette=${palette}&dark=${darkMode}" height="187" title="Donate Promo"></iframe>`
+		let iframeHTML = `<iframe data-src="/wp-content/projects/code/promo/homepage-donate-promo/donate-promo.html?location=homepage&palette=${palette}&dark=${darkMode}" height="187" title="Donate Promo"></iframe>`
 
 		stub.innerHTML = `
 		<div class="promo unloaded">
