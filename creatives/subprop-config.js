@@ -21,6 +21,26 @@ window.subprops_config = {
 			]
 		},
 	},
+	'home': {
+		'hp_promo_1': {
+			'units': [
+				{
+					'id': 'donate-promo',
+					'label': 'Donate promo',
+					'url': '/wp-content/projects/creatives/donation/donation-1/index.html'
+				}
+			]
+		},
+		'hp_promo_2': {
+			'units': [
+				{
+					'id': 'audio-long-reads',
+					'label': 'Long Reads',
+					'url': '/wp-content/projects/creatives/audio/longreads-iframe/index.html'
+				}
+			]
+		}
+	},
 	'article': {
 		'placement-1': {
 			'units': [
