@@ -1,6 +1,6 @@
 (function() {
   const ParallaxHeader = {
-    init() {
+    init(parallax = true, rellax = false) {
       // if the connection is slow, skip parallax to keep the page lightweight
       const connection = navigator.connection || false;
       const slowNetwork = connection && (connection.effectiveType.indexOf('3g') > -1 || connection.effectiveType.indexOf('2g') > -1)
@@ -14,10 +14,18 @@
       if (!this.container) return
 
       const min = location.host.split('.')[1] === 'org' ? '.min' : ''
-      this.loadScript( `rellax/rellax.row${min}.js`, this.run )
+
+			if (rellax) {
+				this.loadScript( `rellax/rellax.row${min}.js`, this.run )
+			}
+			if (parallax) {
+				this.loadScript( `parallax/parallax${min}.js`, this.run )
+			}
     },
 
     run() {
+			if (typeof Rellax === 'undefined' || typeof Parallax === 'undefined') return
+
       document.body.classList.add('parallax-header')
 
       this.breakpoint = this.getBreakpoint()
@@ -26,19 +34,26 @@
       this.addImgLayers()
       this.addResizeListener()
 
-      this.rellax = new Rellax('.parallax-header__layer', { horizontal: true })
+			if (Parallax !== 'undefined') {
+				const headerImg = document.querySelector('.post-header__image .image__wrapper')
+				this.parallax = new Parallax(headerImg, { hoverOnly: true, relativeInput: true })
+			}
+			if (Rellax !== 'undefined') {
+				this.rellax = new Rellax('.parallax-header__layer', { horizontal: true })
+			}
     },
 
     addImgLayers() {
       // add layers
-      const layerNames = ['bg', 'clouds-1', 'clouds-2', 'clouds-3', 'clouds-4']
-      const layerMvmts = [[0, 0], [4, 1], [11, 8], [-4, -1], [-11, -8]]
-      
+      const layerNames = ['bg', 'earth', 'phone', 'clouds-1', 'clouds-2', 'clouds-3', 'clouds-4']
+      const layerMvmts = [[0, 0, 0], [0, 0, .15], [0, 0, .2], [4, 1, .1], [11, 8, .3], [-4, -1, -.05], [-11, -8, -.3]]
+
       layerNames.forEach((file, i) => {
         const img = document.createElement('div')
         const path = '/wp-content/projects/2024/whatsapp-parallax-header/assets'
         const ext = i === 0 ? 'jpg' : 'png'
         img.style.backgroundImage = `url(${path}/${file}-${this.breakpoint}.${ext})`
+				img.dataset.depth = layerMvmts[i][2]
         img.dataset.rellaxSpeed = layerMvmts[i][0]
         img.dataset.rellaxMobileSpeed = layerMvmts[i][1]
 				img.dataset.rellaxVerticalScrollAxis = 'x'
@@ -84,5 +99,21 @@
     }
   }
 
-  ParallaxHeader.init()
+	if (window.config) {
+		ParallaxHeader.init(config.parallax, config.rellax)
+	} else {
+		let count = 1
+		const interval = setInterval(() => {
+			if (window.config) {
+				ParallaxHeader.init(config.parallax, config.rellax)
+				clearInterval(interval)
+			} else {
+				count++
+				if (count > 20) {
+					clearInterval(interval)
+					ParallaxHeader.init()
+				}
+			}
+		}, 200)
+	}
 }())
