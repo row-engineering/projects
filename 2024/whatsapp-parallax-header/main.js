@@ -1,6 +1,7 @@
 (function() {
   const ParallaxHeader = {
     init(parallax = true, rellax = false) {
+			this.config = { parallax, rellax }
       // if the connection is slow, skip parallax to keep the page lightweight
       const connection = navigator.connection || false;
       const slowNetwork = connection && (connection.effectiveType.indexOf('3g') > -1 || connection.effectiveType.indexOf('2g') > -1)
@@ -24,7 +25,9 @@
     },
 
     run() {
-			if (typeof Rellax === 'undefined' || typeof Parallax === 'undefined') return
+			if (this.config.parallax && this.config.rellax) {
+				if (typeof Rellax === 'undefined' || typeof Parallax === 'undefined') return
+			}
 
       document.body.classList.add('parallax-header')
 
@@ -34,11 +37,11 @@
       this.addImgLayers()
       this.addResizeListener()
 
-			if (Parallax !== 'undefined') {
+			if (this.config.parallax) {
 				const headerImg = document.querySelector('.post-header__image .image__wrapper')
 				this.parallax = new Parallax(headerImg, { hoverOnly: true, relativeInput: true })
 			}
-			if (Rellax !== 'undefined') {
+			if (this.config.rellax) {
 				this.rellax = new Rellax('.parallax-header__layer', { horizontal: true })
 			}
     },
