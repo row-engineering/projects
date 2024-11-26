@@ -1,0 +1,38 @@
+/* stylelint-disable declaration-no-important */
+
+@import '../../symlinked-styles/production/variables';
+
+.article--full.parallax-header {
+  .post-header__image {
+    .image__container,
+    .image__wrapper {
+      transform: none !important;
+    }
+
+    img {
+      object-position: center top;
+    }
+  }
+
+  .parallax-header__layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center top;
+
+    + .parallax-header__layer {
+      min-height: calc((100vw + 40px) / 1140 * 2027);
+    }
+  }
+
+  @media (min-width: $tablet) and (orientation: landscape) {
+    .parallax-header__layer + .parallax-header__layer {
+      min-height: calc((100vw + 40px) / 16 * 9);
+    }
+  }
+}
+
+/* stylelint-enable */
