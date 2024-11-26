@@ -27,7 +27,7 @@
 					const elementText = el.innerHTML.split('|')
 					elementText.forEach((text, idx) => {
 						if (idx === 0) {
-							const className = text.toLowerCase().includes('china specific') ? 'china-specific' : ''
+							const className = text.toLowerCase().includes('china-specific tariffs') ? 'china-specific' : ''
 							el.innerHTML = `<mark class="${className}">${text.trim()}</mark><span> | </span>`
 						} else {
 							el.innerHTML += text.trim()
