@@ -49,22 +49,32 @@
 					parallax: false,
 				},
 				{
-					name: 'clouds-1',
+					name: 'clouds-left-slow',
 					animClass: 'parallax',
-					parallax: [4, 1],
+					parallax: [4, .5],
 				},
 				{
-					name: 'clouds-2',
+					name: 'clouds-left-fast',
+					animClass: 'parallax',
+					parallax: [17, 7],
+				},
+				{
+					name: 'clouds-left-shake',
 					animClass: 'shake',
 					parallax: false,
 				},
 				{
-					name: 'clouds-3',
+					name: 'clouds-right-slow',
 					animClass: 'parallax',
-					parallax: [-4, -1],
+					parallax: [-4, -.5],
 				},
 				{
-					name: 'clouds-4',
+					name: 'clouds-right-fast',
+					animClass: 'parallax',
+					parallax: [-17, -7],
+				},
+				{
+					name: 'clouds-right-shake',
 					animClass: 'shake',
 					parallax: false,
 				},
