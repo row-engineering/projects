@@ -23,19 +23,9 @@
     height: 100%;
     background-size: cover;
     background-position: center center;
+	}
 
-    + .parallax-header__layer,
-		+ .parallax-header__layer div {
-      min-height: calc((100vw + 40px) / 1140 * 2027);
-    }
-
-		@media (min-width: $tablet) and (orientation: landscape) {
-			+ .parallax-header__layer,
-			+ .parallax-header__layer div {
-				min-height: calc((100vw + 40px) / 16 * 9);
-			}
-		}
-
+	.parallax-header__layer {
 		/*************************** ANIMATIONS ***************************/
 
 		&.swell div {
@@ -65,10 +55,14 @@
 		}
 
 		@keyframes bob {
-			0% { transform: translate(0) scale(1); }
-			33% { transform: translateY(4px) scale(1.033); }
-			66% { transform: translateY(-4px) scale(1.066); }
-			100% { transform: translate(0) scale(1.1); }
+			// 0% { transform: translate(0) scale(1); }
+			// 33% { transform: translateY(4px) scale(1.033); }
+			// 66% { transform: translateY(-4px) scale(1.066); }
+			// 100% { transform: translate(0) scale(1.1); }
+			0% { transform: rotate(0deg) scale(1); }
+			33% { transform: rotate(1deg) scale(1.033); }
+			66% { transform: rotate(-1deg) scale(1.066); }
+			100% { transform: rotate(0deg) scale(1.1); }
 		}
 
 		@keyframes sway {
