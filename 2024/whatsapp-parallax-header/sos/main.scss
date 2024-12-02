@@ -21,16 +21,16 @@
 
 		@keyframes swing-towards {
 			0% { transform: rotate(0deg) scale(1); }
-			33% { transform: rotate(.3deg) scale(1.01); }
-			66% { transform: rotate(-.3deg) scale(1.02); }
-			100% { transform: rotate(0deg) scale(1.03); }
+			33% { transform: rotate(.25deg) scale(1.005); }
+			66% { transform: rotate(-.25deg) scale(1.01); }
+			100% { transform: rotate(0deg) scale(1.015); }
 		}
 
 		@keyframes swing-away {
 			0% { transform: rotate(0deg) scale(1); }
-			33% { transform: rotate(.3deg) scale(.99); }
-			66% { transform: rotate(-.3deg) scale(.98); }
-			100% { transform: rotate(0deg) scale(.97); }
+			33% { transform: rotate(.25deg) scale(.995); }
+			66% { transform: rotate(-.25deg) scale(.99); }
+			100% { transform: rotate(0deg) scale(.985); }
 		}
   }
 }
