@@ -50,50 +50,52 @@
 				},
 				{
 					name: 'clouds-left-slow',
-					animClass: 'parallax',
+					animClass: 'sway parallax',
 					parallax: [4, .5],
 				},
 				{
 					name: 'clouds-left-fast',
-					animClass: 'parallax',
+					animClass: 'sway parallax',
 					parallax: [17, 7],
 				},
 				{
 					name: 'clouds-left-shake',
-					animClass: 'sway',
-					parallax: false,
+					animClass: 'sway parallax',
+					parallax: [11, 4],
 				},
 				{
 					name: 'clouds-right-slow',
-					animClass: 'parallax',
+					animClass: 'sway parallax',
 					parallax: [-4, -.5],
 				},
 				{
 					name: 'clouds-right-fast',
-					animClass: 'parallax',
+					animClass: 'sway parallax',
 					parallax: [-17, -7],
 				},
 				{
 					name: 'clouds-right-shake',
-					animClass: 'sway',
-					parallax: false,
+					animClass: 'sway parallax',
+					parallax: [-11, -4],
 				},
 			]
 
       layers.forEach((layer, i) => {
+				const imgContainer = document.createElement('div')
 				const img = document.createElement('div')
 				const path = '/wp-content/projects/2024/whatsapp-parallax-header/assets'
         const ext = i === 0 ? 'jpg' : 'png'
         img.style.backgroundImage = `url(${path}/${layer.name}-${this.breakpoint}.${ext})`
 
-				if (layer.animClass.includes('parallax')) {
-					img.dataset.rellaxSpeed = layer.parallax[0]
-					img.dataset.rellaxMobileSpeed = layer.parallax[1]
-					img.dataset.rellaxVerticalScrollAxis = 'x'
+				if (layer.parallax) {
+					imgContainer.dataset.rellaxSpeed = layer.parallax[0]
+					imgContainer.dataset.rellaxMobileSpeed = layer.parallax[1]
+					imgContainer.dataset.rellaxVerticalScrollAxis = 'x'
 				}
         
-				img.className = `parallax-header__layer ${layer.animClass}`
-        this.container.insertAdjacentElement('beforeend', img)
+				imgContainer.className = `parallax-header__layer ${layer.animClass}`
+        imgContainer.insertAdjacentElement('beforeend', img)
+        this.container.insertAdjacentElement('beforeend', imgContainer)
       })
 
       // update lazy load classes

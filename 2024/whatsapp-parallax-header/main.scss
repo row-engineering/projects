@@ -14,7 +14,8 @@
     }
   }
 
-  .parallax-header__layer {
+  .parallax-header__layer,
+  .parallax-header__layer div {
     position: absolute;
     top: 0;
     left: 0;
@@ -23,28 +24,39 @@
     background-size: cover;
     background-position: center center;
 
-    + .parallax-header__layer {
+    + .parallax-header__layer,
+		+ .parallax-header__layer div {
       min-height: calc((100vw + 40px) / 1140 * 2027);
     }
 
 		@media (min-width: $tablet) and (orientation: landscape) {
-			+ .parallax-header__layer {
+			+ .parallax-header__layer,
+			+ .parallax-header__layer div {
 				min-height: calc((100vw + 40px) / 16 * 9);
 			}
 		}
 
 		/*************************** ANIMATIONS ***************************/
 
-		&.swell {
+		&.swell div {
 			animation: swell 5s linear infinite alternate;
 		}
 
-		&.bob {
+		&.bob div {
 			animation: bob 5s linear infinite alternate;
 		}
 
 		&.sway {
-			animation: sway 5s linear infinite 200ms;
+			&:nth-child(1) div { animation: sway 5s linear infinite 0s; }
+			&:nth-child(2) div { animation: sway 5s linear infinite 150ms; }
+			&:nth-child(3) div { animation: sway 5s linear infinite 300ms; }
+			&:nth-child(4) div { animation: sway 5s linear infinite 450ms; }
+			&:nth-child(5) div { animation: sway 5s linear infinite 600ms; }
+			&:nth-child(6) div { animation: sway 5s linear infinite 750ms; }
+			&:nth-child(7) div { animation: sway 5s linear infinite 900ms; }
+			&:nth-child(8) div { animation: sway 5s linear infinite 1050ms; }
+			&:nth-child(9) div { animation: sway 5s linear infinite 1300ms; }
+			&:nth-child(10) div { animation: sway 5s linear infinite 1450ms; }
 		}
 
 		@keyframes swell {
@@ -61,10 +73,10 @@
 
 		@keyframes sway {
 			0% { transform: translate(0); }
-			20% { transform: translate(-2px, 2px); }
-			40% { transform: translate(-2px, -2px); }
-			60% { transform: translate(2px, 2px); }
-			80% { transform: translate(2px, -2px); }
+			20% { transform: translate(-1.5px, 1.5px); }
+			40% { transform: translate(-1.5px, -1.5px); }
+			60% { transform: translate(1.5px, 1.5px); }
+			80% { transform: translate(1.5px, -1.5px); }
 			100% { transform: translate(0); }
 		}
   }
