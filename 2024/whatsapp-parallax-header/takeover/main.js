@@ -83,7 +83,7 @@
       layers.forEach((layer, i) => {
 				const imgContainer = document.createElement('div')
 				const img = document.createElement('div')
-				const path = '/wp-content/projects/2024/whatsapp-parallax-header/assets'
+				const path = '/wp-content/projects/2024/whatsapp-parallax-header/takeover/assets'
         const ext = i === 0 ? 'jpg' : 'png'
         img.style.backgroundImage = `url(${path}/${layer.name}-${this.breakpoint}.${ext})`
 
