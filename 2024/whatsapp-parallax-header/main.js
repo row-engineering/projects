@@ -45,7 +45,7 @@
 				},
 				{
 					name: 'phone',
-					animClass: 'wobble',
+					animClass: 'bob',
 					parallax: false,
 				},
 				{
@@ -60,7 +60,7 @@
 				},
 				{
 					name: 'clouds-left-shake',
-					animClass: 'shake',
+					animClass: 'sway',
 					parallax: false,
 				},
 				{
@@ -75,7 +75,7 @@
 				},
 				{
 					name: 'clouds-right-shake',
-					animClass: 'shake',
+					animClass: 'sway',
 					parallax: false,
 				},
 			]

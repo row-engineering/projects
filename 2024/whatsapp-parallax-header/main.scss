@@ -36,55 +36,35 @@
 		/*************************** ANIMATIONS ***************************/
 
 		&.swell {
-			animation: swell 2s linear infinite alternate;
-			// transform-origin: center bottom;
+			animation: swell 5s linear infinite alternate;
 		}
 
-		&.wobble {
-			animation: wobble 2s linear infinite alternate;
-			// transform-origin: center bottom;
+		&.bob {
+			animation: bob 5s linear infinite alternate;
 		}
 
-		&.shake {
-			animation: shake 0.3s linear infinite;
+		&.sway {
+			animation: sway 5s linear infinite 200ms;
 		}
 
 		@keyframes swell {
 			0% { transform: scale(1); }
-			100% { transform: scale(1.15); }
+			100% { transform: scale(1.05); }
 		}
 
-		@keyframes wobble {
-			0% { transform: scale(1) translateX(0); }
-			75% { 
-				transform: scale(1.1125) translateX(0); 
-				animation-timing-function: ease-out;
-			}
-			78% {
-				transform: scale(1.05);
-				animation-timing-function: ease-in;
-			}
-			80% {
-				transform: scale(1.13);
-				animation-timing-function: ease-out;
-			}
-			83% {
-				transform: scale(1);
-				animation-timing-function: ease-in;
-			}
-			86%,
-			100% {
-				transform: scale(1.15);
-				animation-timing-function: ease-out;
-			}
-		}
-
-		@keyframes shake {
+		@keyframes bob {
 			0% { transform: translate(0); }
-			20% { transform: translate(-.07%, .07%); }
-			40% { transform: translate(-.07%, -.07%); }
-			60% { transform: translate(.07%, .07%); }
-			80% { transform: translate(.07%, -.07%); }
+			33% { transform: translateY(4px); }
+			66% { transform: translateY(-4px); }
+			100% { transform: translate(0); }
+		}
+
+		@keyframes sway {
+			0% { transform: translate(0); }
+			20% { transform: translate(-2px, 2px); }
+			40% { transform: translate(-2px, -2px); }
+			60% { transform: translate(2px, 2px); }
+			80% { transform: translate(2px, -2px); }
 			100% { transform: translate(0); }
 		}
   }
