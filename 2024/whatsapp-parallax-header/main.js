@@ -39,6 +39,16 @@
 					parallax: false,
 				},
 				{
+					name: 'clouds-left-shake',
+					animClass: 'sway parallax',
+					parallax: [11, 4],
+				},
+				{
+					name: 'clouds-right-shake',
+					animClass: 'sway parallax',
+					parallax: [-11, -4],
+				},
+				{
 					name: 'earth',
 					animClass: 'swell',
 					parallax: false,
@@ -59,11 +69,6 @@
 					parallax: [17, 7],
 				},
 				{
-					name: 'clouds-left-shake',
-					animClass: 'sway parallax',
-					parallax: [11, 4],
-				},
-				{
 					name: 'clouds-right-slow',
 					animClass: 'sway parallax',
 					parallax: [-4, -.5],
@@ -72,11 +77,6 @@
 					name: 'clouds-right-fast',
 					animClass: 'sway parallax',
 					parallax: [-17, -7],
-				},
-				{
-					name: 'clouds-right-shake',
-					animClass: 'sway parallax',
-					parallax: [-11, -4],
 				},
 			]
 

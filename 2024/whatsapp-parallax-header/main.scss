@@ -65,18 +65,18 @@
 		}
 
 		@keyframes bob {
-			0% { transform: translate(0); }
-			33% { transform: translateY(4px); }
-			66% { transform: translateY(-4px); }
-			100% { transform: translate(0); }
+			0% { transform: translate(0) scale(1); }
+			33% { transform: translateY(4px) scale(1.033); }
+			66% { transform: translateY(-4px) scale(1.066); }
+			100% { transform: translate(0) scale(1.1); }
 		}
 
 		@keyframes sway {
 			0% { transform: translate(0); }
-			20% { transform: translate(-1.5px, 1.5px); }
-			40% { transform: translate(-1.5px, -1.5px); }
-			60% { transform: translate(1.5px, 1.5px); }
-			80% { transform: translate(1.5px, -1.5px); }
+			20% { transform: translate(-.15%, .15%); }
+			40% { transform: translate(-.15%, -.15%); }
+			60% { transform: translate(.15%, .15%); }
+			80% { transform: translate(.15%, -.15%); }
 			100% { transform: translate(0); }
 		}
   }
