@@ -37,44 +37,8 @@ window.subprops_config = {
 		'placement-2': {
 			'units': [
 				{
-					'id': 'inline-newsletter__container--digital-divinity',
-					'url': '/wp-content/projects/creatives/newsletter/inline-newsletter/digital-divinity/script.js',
-					"conditions": [{
-						"key": "time",
-						"match": [ '2024-11-18 00:00', '2024-12-2 8:56']
-					}]
-				},
-				{
 					'id': 'inline-newsletter__container--global',
 					'url': '/wp-content/projects/creatives/newsletter/inline-newsletter/global/script.js',
-					"conditions": [{
-						"key": "time",
-						"match": [ '2024-11-18 00:00', '2027-12-2 8:56']
-					}]
-				},
-				{
-					'id': 'inline-newsletter__container--digital-divinity',
-					'url': '/wp-content/projects/creatives/newsletter/inline-newsletter/digital-divinity/script.js',
-					"conditions": [{
-						"key": "time",
-						"match": [ '2024-11-18 00:00', '2024-12-2 8:56']
-					}]
-				},
-				{
-					'id': 'inline-newsletter__container--digital-divinity',
-					'url': '/wp-content/projects/creatives/newsletter/inline-newsletter/digital-divinity/script.js',
-					"conditions": [{
-						"key": "time",
-						"match": [ '2024-11-18 00:00', '2024-12-2 8:56']
-					}]
-				},
-				{
-					'id': 'inline-newsletter__container--digital-divinity',
-					'url': '/wp-content/projects/creatives/newsletter/inline-newsletter/digital-divinity/script.js',
-					"conditions": [{
-						"key": "time",
-						"match": [ '2024-11-18 00:00', '2024-12-2 8:56']
-					}]
 				}
 			]
 		},
