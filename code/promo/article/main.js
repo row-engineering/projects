@@ -7,7 +7,7 @@
 			currentEST = new Date(currentEST)
 			let day = currentEST.getDate()
 			let month = currentEST.getMonth()
-			if (location.host !== 'restofworld.org' || (day === 30 && month === 11) || (day === 31 && month === 11)) { // months start at 0 for Jan
+			if (day === 3 && month === 11) { // months start at 0 for Jan
 				document.body.classList.add('show-promo')
 				this.insertPromo()
 			}
