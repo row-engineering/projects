@@ -9,14 +9,9 @@ import ParallaxHeader from '../shared.js'
 			parallax: false,
 		},
 		{
-			name: 'distance-1',
+			name: 'distance-4',
 			animClass: 'swing parallax',
-			parallax: [4, .5],
-		},
-		{
-			name: 'distance-2',
-			animClass: 'swing parallax',
-			parallax: [7, 2],
+			parallax: [17, 7],
 		},
 		{
 			name: 'distance-3',
@@ -24,9 +19,14 @@ import ParallaxHeader from '../shared.js'
 			parallax: [11, 4],
 		},
 		{
-			name: 'distance-4',
+			name: 'distance-2',
 			animClass: 'swing parallax',
-			parallax: [17, 7],
+			parallax: [7, 2],
+		},
+		{
+			name: 'distance-1',
+			animClass: 'swing parallax',
+			parallax: [4, .5],
 		},
 	]
 
