@@ -9,14 +9,14 @@ import ParallaxHeader from '../shared.js'
 			parallax: false,
 		},
 		{
-			name: 'clouds-left-shake',
+			name: 'bg-clouds-left',
 			animClass: 'sway parallax parallax--horizontal',
-			parallax: [11, 4],
+			parallax: [10, .02],
 		},
 		{
-			name: 'clouds-right-shake',
+			name: 'bg-clouds-right',
 			animClass: 'sway parallax parallax--horizontal',
-			parallax: [-11, -4],
+			parallax: [-10, -.02],
 		},
 		{
 			name: 'earth',
@@ -29,24 +29,24 @@ import ParallaxHeader from '../shared.js'
 			parallax: false,
 		},
 		{
-			name: 'clouds-left-slow',
+			name: 'slow-clouds-left',
 			animClass: 'sway parallax parallax--horizontal',
-			parallax: [4, .5],
+			parallax: [4, .01],
 		},
 		{
-			name: 'clouds-left-fast',
+			name: 'fast-clouds-left',
 			animClass: 'sway parallax parallax--horizontal',
-			parallax: [17, 7],
+			parallax: [13, .03],
 		},
 		{
-			name: 'clouds-right-slow',
+			name: 'slow-clouds-right',
 			animClass: 'sway parallax parallax--horizontal',
-			parallax: [-4, -.5],
+			parallax: [-4, -.01],
 		},
 		{
-			name: 'clouds-right-fast',
+			name: 'fast-clouds-right',
 			animClass: 'sway parallax parallax--horizontal',
-			parallax: [-17, -7],
+			parallax: [-13, -.03],
 		},
 	]
 
