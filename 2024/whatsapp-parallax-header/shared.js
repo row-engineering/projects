@@ -36,12 +36,11 @@ const ParallaxHeader = {
 	},
 
 	addImgLayers() {
-		this.layerConfig.forEach((layer, i) => {
+		this.layerConfig.forEach(layer => {
 			const imgContainer = document.createElement('div')
 			const img = document.createElement('img')
 			const path = `/wp-content/projects/2024/whatsapp-parallax-header/${this.subdirectory}/assets`
-			const ext = i === 0 ? 'jpg' : 'png'
-			img.src = `${path}/${layer.name}-${this.breakpoint}.${ext}`
+			img.src = `${path}/${layer.name}-${this.breakpoint}.webp`
 
 			if (layer.parallax) {
 				imgContainer.dataset.rellaxSpeed = layer.parallax[0]
