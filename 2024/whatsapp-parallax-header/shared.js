@@ -31,6 +31,7 @@ const ParallaxHeader = {
 
 		this.addImgLayers()
 		this.addResizeListener()
+		this.pauseOOV()
 
 		this.rellax = new Rellax('.parallax', { horizontal: true })
 	},
@@ -81,6 +82,18 @@ const ParallaxHeader = {
 
 	getBreakpoint() {
 		return r.isMobile() && innerHeight > innerWidth ? 'mobile' : 'desktop'
+	},
+
+	pauseOOV() {
+		const observer = new IntersectionObserver(entries => {
+			const entry = entries[0]
+			entry.isIntersecting ? this.container.classList.add('in-view') : this.container.classList.remove('in-view')
+		}, { threshold: .01, rootMargin: '0px 0px' })
+		observer.observe(this.container)
+
+		document.addEventListener('visibilitychange', () => {
+			document.hidden ? this.container.classList.remove('in-view') : this.container.classList.add('in-view')
+		})
 	},
 
 	loadScript(script, callback) {

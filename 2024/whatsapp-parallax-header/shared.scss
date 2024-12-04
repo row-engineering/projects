@@ -23,4 +23,16 @@
       object-position: center;
 		}
 	}
+
+	.image__wrapper:not(.in-view) {
+		.parallax-header__layer {
+			/* stylelint-disable-next-line declaration-no-important */
+			transform: none !important;
+
+			img {
+				/* stylelint-disable-next-line declaration-no-important */
+				animation: none !important;
+			}
+		}
+	}
 }
