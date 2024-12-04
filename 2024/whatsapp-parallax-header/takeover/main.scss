@@ -3,6 +3,11 @@
 
 .article--full.parallax-header {
 	.parallax-header__layer {
+		&.parallax {
+			width: 110%;
+			left: -5%;
+		}
+
 		&.swell img {
 			animation: swell 5s linear infinite alternate;
 		}
