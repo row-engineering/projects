@@ -19,8 +19,21 @@ const ParallaxHeader = {
 		this.subdirectory = subdirectory
 		this.layerConfig = layerConfig
 
+		this.replaceChapterBreaks()
+
 		const min = location.host.split('.')[1] === 'org' ? '.min' : ''
 		this.loadScript( `rellax/rellax.row${min}.js`, this.run )
+	},
+
+	replaceChapterBreaks() {
+		const dividers = document.querySelectorAll('hr, .chapter_break')
+		dividers.forEach(d => {
+			// replace WP default HRs, in case the article JS hasn't yet
+			const chapterBreak = document.createElement('span')
+			chapterBreak.className = 'chapter_break'
+			chapterBreak.innerHTML = '<img src="/wp-content/projects/2024/whatsapp-parallax-header/separator.webp">'
+			d.parentNode.replaceChild(chapterBreak, d)
+		})
 	},
 
 	run() {
