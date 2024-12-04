@@ -1,7 +1,14 @@
+@import '../../../symlinked-styles/production/variables';
 @import '../shared';
 
 .article--full.parallax-header {
 	.parallax-header__layer {
+		// mobile layers are cropped wide to account for the side-to-side swinging
+		height: 110%;
+		width: 110%;
+		top: -5%;
+		left: -5%;
+
 		img {
 			transform-origin: center top;
 		}
@@ -31,6 +38,13 @@
 			33% { transform: rotate(.25deg) scale(.995); }
 			66% { transform: rotate(-.25deg) scale(.99); }
 			100% { transform: rotate(0deg) scale(.985); }
+		}
+
+		@media (min-width: $tablet) {
+			height: 100%;
+			width: 100%;
+			top: 0;
+			left: 0;
 		}
   }
 }
