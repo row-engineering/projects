@@ -11,22 +11,22 @@ import ParallaxHeader from '../shared.js'
 		{
 			name: 'distance-4',
 			animClass: 'swing parallax',
-			parallax: [7, .5],
+			parallax: [7, 4],
 		},
 		{
 			name: 'distance-3',
 			animClass: 'swing parallax',
-			parallax: [11, .75],
+			parallax: [11, 6],
 		},
 		{
 			name: 'distance-2',
 			animClass: 'swing parallax',
-			parallax: [17, 1],
+			parallax: [17, 7],
 		},
 		{
 			name: 'distance-1',
 			animClass: 'swing parallax',
-			parallax: [4, .25],
+			parallax: [4, 2],
 		},
 	]
 

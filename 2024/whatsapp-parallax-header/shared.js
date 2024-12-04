@@ -58,7 +58,7 @@ const ParallaxHeader = {
 
 			if (layer.parallax) {
 				imgContainer.dataset.rellaxSpeed = layer.parallax[0]
-				imgContainer.dataset.rellaxMobileSpeed = layer.parallax[1]
+				imgContainer.dataset.rellaxXsSpeed = layer.parallax[1]
 
 				if (layer.animClass.includes('parallax--horizontal')) {
 					imgContainer.dataset.rellaxVerticalScrollAxis = 'x'

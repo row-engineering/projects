@@ -11,12 +11,12 @@ import ParallaxHeader from '../shared.js'
 		{
 			name: 'bg-clouds-left',
 			animClass: 'sway parallax parallax--horizontal',
-			parallax: [10, .02],
+			parallax: [3, 1.5],
 		},
 		{
 			name: 'bg-clouds-right',
 			animClass: 'sway parallax parallax--horizontal',
-			parallax: [-10, -.02],
+			parallax: [-3, -1.5],
 		},
 		{
 			name: 'earth',
@@ -31,22 +31,22 @@ import ParallaxHeader from '../shared.js'
 		{
 			name: 'slow-clouds-left',
 			animClass: 'sway parallax parallax--horizontal',
-			parallax: [4, .01],
+			parallax: [2, 1],
 		},
 		{
 			name: 'fast-clouds-left',
 			animClass: 'sway parallax parallax--horizontal',
-			parallax: [13, .03],
+			parallax: [7, 2],
 		},
 		{
 			name: 'slow-clouds-right',
 			animClass: 'sway parallax parallax--horizontal',
-			parallax: [-4, -.01],
+			parallax: [-2, -1],
 		},
 		{
 			name: 'fast-clouds-right',
 			animClass: 'sway parallax parallax--horizontal',
-			parallax: [-13, -.03],
+			parallax: [-7, -2],
 		},
 	]
 
