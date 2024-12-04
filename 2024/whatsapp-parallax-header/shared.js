@@ -74,7 +74,8 @@ const ParallaxHeader = {
 		const breakpoint = this.getBreakpoint()
 		if (breakpoint !== this.breakpoint) {
 			Array.from(this.layers).forEach(l => {
-				l.style.backgroundImage = l.style.backgroundImage.replace(`-${this.breakpoint}.`, `-${breakpoint}.`)
+				const img = l.querySelector('img')
+				img.src = img.src.replace(`-${this.breakpoint}.`, `-${breakpoint}.`)
 			})
 			this.breakpoint = breakpoint
 		}
