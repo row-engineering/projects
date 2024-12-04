@@ -3,11 +3,14 @@
 
 .article--full.parallax-header {
 	.parallax-header__layer {
-		// mobile layers are cropped wide to account for the side-to-side swinging
-		height: 110%;
-		width: 110%;
-		top: -5%;
-		left: -5%;
+		&.parallax {
+			// parallax layers are cropped larger, so they aren't cut off during animation. 
+			// percentage here should match percentage by which the canvas size was increased
+			height: 120%;
+			width: 120%;
+			top: -10%;
+			left: -10%;
+		}
 
 		img {
 			transform-origin: center top;
@@ -41,10 +44,12 @@
 		}
 
 		@media (min-width: $tablet) {
-			height: 100%;
-			width: 100%;
-			top: 0;
-			left: 0;
+			&.parallax {
+				height: 150%;
+				width: 100%;
+				top: -25%;
+				left: 0;
+			}
 		}
   }
 }
