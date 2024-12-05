@@ -10,12 +10,12 @@ import ParallaxHeader from '../shared.js'
 		},
 		{
 			name: 'distance-1',
-			animClass: 'bob parallax',
+			animClass: 'swell parallax',
 			parallax: [5, 2.5],
 		},
 		{
 			name: 'distance-2',
-			animClass: 'bob parallax',
+			animClass: 'sway parallax',
 			parallax: [4, 2],
 		},
 		{
@@ -25,7 +25,7 @@ import ParallaxHeader from '../shared.js'
 		},
 		{
 			name: 'distance-4',
-			animClass: 'bob parallax',
+			animClass: 'swell parallax',
 			parallax: [2.5, 1],
 		},
 	]

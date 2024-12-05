@@ -9,25 +9,68 @@
 		}
 
 		&.bob {
-			&:nth-child(1) img { animation: bob 4s linear infinite alternate 0s; }
-			&:nth-child(2) img { animation: bob 4s linear infinite alternate-reverse 200ms; }
-			&:nth-child(3) img { animation: bob 4s linear infinite alternate 400ms; }
-			&:nth-child(4) img { animation: bob 4s linear infinite alternate-reverse 600ms; }
-			&:nth-child(5) img { animation: bob 4s linear infinite alternate 800ms; }
-			&:nth-child(6) img { animation: bob 4s linear infinite alternate-reverse 1s; }
-			&:nth-child(7) img { animation: bob 4s linear infinite alternate 1.2s; }
-			&:nth-child(8) img { animation: bob 4s linear infinite alternate-reverse 1.4s; }
-			&:nth-child(9) img { animation: bob 4s linear infinite alternate 1.6s; }
-			&:nth-child(10) img { animation: bob 4s linear infinite alternate-reverse 1.8s; }
+			&:nth-child(1) img { animation: bob 4s linear infinite  0s; }
+			&:nth-child(2) img { animation: bob 4s linear infinite reverse 200ms; }
+			&:nth-child(3) img { animation: bob 4s linear infinite  400ms; }
+			&:nth-child(4) img { animation: bob 4s linear infinite reverse 600ms; }
+			&:nth-child(5) img { animation: bob 4s linear infinite  800ms; }
+			&:nth-child(6) img { animation: bob 4s linear infinite reverse 1s; }
+			&:nth-child(7) img { animation: bob 4s linear infinite  1.2s; }
+			&:nth-child(8) img { animation: bob 4s linear infinite reverse 1.4s; }
+			&:nth-child(9) img { animation: bob 4s linear infinite  1.6s; }
+			&:nth-child(10) img { animation: bob 4s linear infinite reverse 1.8s; }
+		}
+
+		&.sway {
+			&:nth-child(1) img { animation: sway 4s linear infinite  0s; }
+			&:nth-child(2) img { animation: sway 4s linear infinite reverse 200ms; }
+			&:nth-child(3) img { animation: sway 4s linear infinite  400ms; }
+			&:nth-child(4) img { animation: sway 4s linear infinite reverse 600ms; }
+			&:nth-child(5) img { animation: sway 4s linear infinite  800ms; }
+			&:nth-child(6) img { animation: sway 4s linear infinite reverse 1s; }
+			&:nth-child(7) img { animation: sway 4s linear infinite  1.2s; }
+			&:nth-child(8) img { animation: sway 4s linear infinite reverse 1.4s; }
+			&:nth-child(9) img { animation: sway 4s linear infinite  1.6s; }
+			&:nth-child(10) img { animation: sway 4s linear infinite reverse 1.8s; }
+		}
+
+		&.swell {
+			&:nth-child(1) img { animation: swell 4s linear infinite  0s; }
+			&:nth-child(2) img { animation: swell 4s linear infinite reverse 200ms; }
+			&:nth-child(3) img { animation: swell 4s linear infinite  400ms; }
+			&:nth-child(4) img { animation: swell 4s linear infinite reverse 600ms; }
+			&:nth-child(5) img { animation: swell 4s linear infinite  800ms; }
+			&:nth-child(6) img { animation: swell 4s linear infinite reverse 1s; }
+			&:nth-child(7) img { animation: swell 4s linear infinite  1.2s; }
+			&:nth-child(8) img { animation: swell 4s linear infinite reverse 1.4s; }
+			&:nth-child(9) img { animation: swell 4s linear infinite  1.6s; }
+			&:nth-child(10) img { animation: swell 4s linear infinite reverse 1.8s; }
 		}
 
 		@keyframes bob {
-			0% { transform: translate(0); }
-			20% { transform: translate(-.15%, .15%); }
-			40% { transform: translate(-.15%, -.15%); }
-			60% { transform: translate(.15%, -.15%); }
-			80% { transform: translate(.15%, .15%); }
-			100% { transform: translate(0); }
+			0% { transform: translate(0) scale(1); }
+			20% { transform: translate(-.15%, -.15%) scale(1.005); }
+			40% { transform: translate(.15%, -.15%) scale(1); }
+			60% { transform: translate(.15%, .15%) scale(.995); }
+			80% { transform: translate(-.15%, .15%) scale(1); }
+			100% { transform: translate(0) scale(1); }
+		}
+
+		@keyframes sway {
+			0% { transform: translateX(0) scale(1); }
+			20% { transform: translateX(-.15%) scale(1.005); }
+			40% { transform: translateX(.15%) scale(1); }
+			60% { transform: translateX(.15%) scale(.995); }
+			80% { transform: translateX(-.15%) scale(1); }
+			100% { transform: translateX(0) scale(1); }
+		}
+
+		@keyframes swell {
+			0% { transform: scale(1); }
+			20% { transform: scale(1.005); }
+			40% { transform: scale(1); }
+			60% { transform: scale(.995); }
+			80% { transform: scale(1); }
 		}
 
 		@media (min-width: $tablet) {
