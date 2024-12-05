@@ -1,3 +1,5 @@
+/************************* HEADER *************************/
+
 .article--full.parallax-header {
   .post-header__image {
     .image__container,
@@ -37,6 +39,8 @@
 	}
 }
 
+/************************* SEPARATORS *************************/
+
 .article--full .post-content span.chapter_break {
 	height: 40px;
 
@@ -44,5 +48,29 @@
 		height: 100%;
     width: auto;
     margin: 0 auto;
+	}
+}
+
+/************************* PULLQUOTES *************************/
+
+.article--full .pullquote.pullquote-flourish {
+	blockquote {
+		flex-direction: row;
+		align-items: flex-end;
+	}
+
+	img {
+		display: block;
+		height: 80px;
+		width: 80px;
+		object-fit: contain;
+		margin-left: 20px;
+	}
+
+	@media (min-width: $tablet) {
+		img {
+			height: 100px;
+			width: 100px;
+		}
 	}
 }

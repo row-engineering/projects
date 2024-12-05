@@ -1,39 +1,34 @@
 const ParallaxHeader = {
 	init(subdirectory, layerConfig) {
+		this.initAnimatedHeader(subdirectory, layerConfig)
+		this.replaceChapterBreaks()
+		this.addPullquoteIcons()
+	},
+
+	/************************* ANIMATED HEADER *************************/
+
+	initAnimatedHeader(subdirectory, layerConfig) {
 		if (!subdirectory || !layerConfig) {
 			return
 		}
 
-		// if the connection is slow, skip parallax to keep the page lightweight
+		this.subdirectory = subdirectory
+		this.layerConfig = layerConfig
+
 		const connection = navigator.connection || false;
 		const slowNetwork = connection && (connection.effectiveType.indexOf('3g') > -1 || connection.effectiveType.indexOf('2g') > -1)
-		// if the user has selected that they prefer reduced motion, skip parallax
 		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 		if (slowNetwork || reducedMotion) {
 			return
 		}
 
 		this.container = document.querySelector('.post-header__image .image__wrapper')
-		if (!this.container) return
-
-		this.subdirectory = subdirectory
-		this.layerConfig = layerConfig
-
-		this.replaceChapterBreaks()
+		if (!this.container) {
+			return
+		}
 
 		const min = location.host.split('.')[1] === 'org' ? '.min' : ''
 		this.loadScript( `rellax/rellax.row${min}.js`, this.run )
-	},
-
-	replaceChapterBreaks() {
-		const dividers = document.querySelectorAll('hr, .chapter_break')
-		dividers.forEach(d => {
-			// replace WP default HRs, in case the article JS hasn't yet
-			const chapterBreak = document.createElement('span')
-			chapterBreak.className = 'chapter_break'
-			chapterBreak.innerHTML = '<img src="/wp-content/projects/2024/whatsapp-parallax-header/separator.webp">'
-			d.parentNode.replaceChild(chapterBreak, d)
-		})
 	},
 
 	run() {
@@ -53,7 +48,7 @@ const ParallaxHeader = {
 		this.layerConfig.forEach(layer => {
 			const imgContainer = document.createElement('div')
 			const img = document.createElement('img')
-			const path = `/wp-content/projects/2024/whatsapp-parallax-header/${this.subdirectory}/assets`
+			const path = `${_row.cdn}/wp-content/projects/2024/whatsapp-parallax-header/${this.subdirectory}/assets`
 			img.src = `${path}/${layer.name}-${this.breakpoint}.webp?${_row.cache_key.projects}`
 
 			if (layer.parallax) {
@@ -109,6 +104,33 @@ const ParallaxHeader = {
 			document.hidden ? this.container.classList.remove('in-view') : this.container.classList.add('in-view')
 		})
 	},
+
+	/************************* INLINE FLOURISHES *************************/
+
+	replaceChapterBreaks() {
+		const dividers = document.querySelectorAll('hr, .chapter_break')
+		dividers.forEach(d => {
+			// replace WP default HRs, in case the article JS hasn't yet
+			const chapterBreak = document.createElement('span')
+			chapterBreak.className = 'chapter_break'
+			chapterBreak.innerHTML = `<img src="${_row.cdn}/wp-content/projects/2024/whatsapp-parallax-header/separator.webp">`
+			d.parentNode.replaceChild(chapterBreak, d)
+		})
+	},
+
+	addPullquoteIcons() {
+		const pullquotes = document.querySelectorAll('.pullquote')
+		pullquotes.forEach((pq, i) => {
+			const iconIdx = i % 3 + 1
+			const icon = document.createElement('img')
+			const blockquote = pq.querySelector('blockquote')
+			icon.src = `${_row.cdn}/wp-content/projects/2024/whatsapp-parallax-header/notification-${iconIdx}.webp`
+			blockquote.insertAdjacentElement('beforeend', icon)
+			pq.classList.add('pullquote-flourish')
+		})
+	},
+
+	/************************* UTILITIES *************************/
 
 	loadScript(script, callback) {
 		const el = document.createElement('script')
