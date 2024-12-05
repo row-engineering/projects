@@ -9,24 +9,24 @@
 		}
 
 		&.bob {
-			&:nth-child(1) img { animation: bob 5s linear infinite alternate 0s; }
-			&:nth-child(2) img { animation: bob 5s linear infinite alternate-reverse 200ms; }
-			&:nth-child(3) img { animation: bob 5s linear infinite alternate 400ms; }
-			&:nth-child(4) img { animation: bob 5s linear infinite alternate-reverse 600ms; }
-			&:nth-child(5) img { animation: bob 5s linear infinite alternate 800ms; }
-			&:nth-child(6) img { animation: bob 5s linear infinite alternate-reverse 1s; }
-			&:nth-child(7) img { animation: bob 5s linear infinite alternate 1.2s; }
-			&:nth-child(8) img { animation: bob 5s linear infinite alternate-reverse 1.4s; }
-			&:nth-child(9) img { animation: bob 5s linear infinite alternate 1.6s; }
-			&:nth-child(10) img { animation: bob 5s linear infinite alternate-reverse 1.8s; }
+			&:nth-child(1) img { animation: bob 4s linear infinite alternate 0s; }
+			&:nth-child(2) img { animation: bob 4s linear infinite alternate-reverse 200ms; }
+			&:nth-child(3) img { animation: bob 4s linear infinite alternate 400ms; }
+			&:nth-child(4) img { animation: bob 4s linear infinite alternate-reverse 600ms; }
+			&:nth-child(5) img { animation: bob 4s linear infinite alternate 800ms; }
+			&:nth-child(6) img { animation: bob 4s linear infinite alternate-reverse 1s; }
+			&:nth-child(7) img { animation: bob 4s linear infinite alternate 1.2s; }
+			&:nth-child(8) img { animation: bob 4s linear infinite alternate-reverse 1.4s; }
+			&:nth-child(9) img { animation: bob 4s linear infinite alternate 1.6s; }
+			&:nth-child(10) img { animation: bob 4s linear infinite alternate-reverse 1.8s; }
 		}
 
 		@keyframes bob {
 			0% { transform: translate(0); }
-			20% { transform: translate(-.1%, .1%); }
-			40% { transform: translate(-.1%, -.1%); }
-			60% { transform: translate(.1%, .1%); }
-			80% { transform: translate(.1%, -.1%); }
+			20% { transform: translate(-.15%, .15%); }
+			40% { transform: translate(-.15%, -.15%); }
+			60% { transform: translate(.15%, -.15%); }
+			80% { transform: translate(.15%, .15%); }
 			100% { transform: translate(0); }
 		}
 
