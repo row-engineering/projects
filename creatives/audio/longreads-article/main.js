@@ -33,59 +33,19 @@ const AudioPromo = {
 		const container = article.querySelector('.audio-promo')
 
 		if (container) {
-			let markup = '<div class="audio-promo unloaded"><div class="closeBtn"><svg aria-label="Close"><use xlink:href="#X"></use></svg></div><iframe data-src="/wp-content/projects/creatives/audio/longreads-iframe/index.html?placement=article" height="auto" scrolling="no" width="100%" title="Long Reads Audio Articles Promo"></iframe></div>'
-			let palette = document.querySelector('html').classList
-			let darkMode = document.body.classList.contains('dark-mode')
-			let html = document.querySelector('html')
-			const observer = new MutationObserver((mutations) => {
-				mutations.forEach((mutation) => {
-					if (mutation.attributeName === 'class') {
-						if (mutation.target.classList.length > 0) {
-							if (mutation.target.classList.value.includes('palette')) {
-								palette = mutation.target.classList[0]
-							}
+			let darkMode = false
+			if (document.body.classList.value.includes('dark-mode')) {
+				darkMode = true
+			}
 
-							if (document.body.classList.value.includes('dark-mode')) {
-								darkMode = true
-							} else {
-								darkMode = false
-							}
+			let palette = ''
+			if (document.documentElement.className.includes('palette')) {
+				palette = document.querySelector('html').classList[0]
+			}
 
-							let promo = article.querySelector('.audio-promo iframe')
-							if (promo) {
-								if (promo.getAttribute('src')) {
-									promo.setAttribute('src', `/wp-content/projects/creatives/audio/longreads-iframe/index.html?placement=article&palette=${palette}&dark=${darkMode}`)
-								} else {
-									promo.setAttribute('data-src', `/wp-content/projects/creatives/audio/longreads-iframe/index.html?placement=article&palette=${palette}&dark=${darkMode}`)
-								}
-							}
-						}
-					}
-				});
-			});
-			const config = { attributes: true, childList: false, subtree: false };
-			observer.observe(html, config)
-
+			let markup = `<div class="audio-promo unloaded"><div class="closeBtn"><svg aria-label="Close"><use xlink:href="#X"></use></svg></div><iframe data-src="/wp-content/projects/creatives/audio/longreads-iframe/index.html?location=article&placement=${container.id}&promo=audio-promo&dark=${darkMode}&palette=${palette}&cache=${_row.cache_key.projects}" height="auto" scrolling="no" width="100%" title="Long Reads Audio Articles Promo"></iframe></div>`
 			container.insertAdjacentHTML('beforeend', markup)
 			container.style.display = 'block'
-			const iframe = article.querySelector('.audio-promo iframe')
-
-			window.addEventListener('message', e => {
-				if (e.origin === location.origin) {
-					let data
-					try {
-						data = JSON.parse(e.data);
-
-					} catch (e) {
-						return
-					}
-					if (data && data.height && data.placement) {
-						if (iframe && data.placement === 'article') {
-							iframe.height = `${data.height}px`
-						}
-					}
-				}
-			})
 			this.trackViews(article)
 		}
 

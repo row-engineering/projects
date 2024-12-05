@@ -47,15 +47,6 @@ window.subprops_config = {
 				{
 					'id': 'audio-promo',
 					'url': '/wp-content/projects/creatives/audio/longreads-article/script.js',
-				},
-				{
-					'id': 'photo-contest',
-					'label': 'Photo contest',
-					'url': '/wp-content/projects/creatives/photo-contest/index.html',
-					"conditions": [{
-						"key": "time",
-						"match": [ '2024-11-18 00:00', '2024-11-30 00:00']
-					}]
 				}
 			]
 		},
