@@ -32,7 +32,7 @@
 								this.palette = mutation.target.classList[0]
 								let iframe = this.header.querySelector('iframe')
 								if (iframe) {
-									iframe.setAttribute('src', `/wp-content/projects/code/promo/homepage.html?dark=${this.darkMode}&palette=${this.palette}`)
+									iframe.setAttribute('src', `/wp-content/projects/code/promo/giving-tuesday/homepage/index.html?dark=${this.darkMode}&palette=${this.palette}`)
 								}
 
 							}
@@ -51,7 +51,7 @@
 					<use xlink:href="#X"></use>
 				</svg>
 			</div>
-				<iframe src="/wp-content/projects/code/promo/homepage.html?location=homepage" height="175" title="End of Year Homepage Promo"></iframe>
+				<iframe src="/wp-content/projects/code/promo/giving-tuesday/homepage/index.html?location=homepage" height="175" title="End of Year Homepage Promo"></iframe>
 		</div>
 	`
 			this.header.insertAdjacentHTML('afterbegin', hpPromoHTML)
