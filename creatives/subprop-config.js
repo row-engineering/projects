@@ -21,6 +21,16 @@ window.subprops_config = {
 			]
 		},
 	},
+	'home': {
+		'hp_banner_promo': {
+			'units': [
+				{
+					'id': 'end-of-year',
+					'url': '/wp-content/projects/creatives/donation/end-of-year/homepage/index.html'
+				}
+			]
+		}
+	},
 	'article': {
 		'placement-1': {
 			'units': [
@@ -55,6 +65,14 @@ window.subprops_config = {
 				{
 					'id': 'whatsapp',
 					'url': '/wp-content/projects/creatives/whatsapp/script.js',
+				}
+			]
+		},
+		'article_banner_promo': {
+			'units': [
+				{
+					'id': 'end-of-year',
+					'url': '/wp-content/projects/creatives/donation/end-of-year/article/index.html',
 				}
 			]
 		}

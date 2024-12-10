@@ -1,0 +1,173 @@
+<html>
+  <head>
+		<script src="../../../common/script.js"></script>
+		<link rel="stylesheet" href="../../../common/style.css"></link>
+    <style>
+			.palette-20, .palette-30, .palette-40, .palette-50, .palette-60, .palette-70 {
+			  --bright: #0043ef;
+			  --accent: #ffe0e0;
+			  --body: #fff3f3;
+			  --pastel: #b0c6ff;
+			  --dmb: #0043ef;
+			  --dma: #ffe0e0;
+			  --dmo: #fff3f3;
+			}
+			.dark-mode {
+			  --white: white;
+			  --black: #eee;
+			  --charcoal: #ddd;
+			  --basalt: #ddd;
+			  --ash: #cacaca;
+			  --pumice: #555555;
+			  --body: var(--white);
+			  --bright: #555;
+			  --accent: var(--pumice);
+			  --mast-accent: var(--dma);
+			  --mast-color: var(--black);
+			  color: var(--black);
+			}
+
+      body {
+        background-color: var(--bright, #0043ef);
+        color: var(--white, white);
+      }
+
+      .promo {
+        display: flex;
+        justify-content: flex-start;
+        padding-left: 20px;
+        align-items: center;
+      }
+
+      h3 {
+        font-family: "Moderat";
+        font-size: 15px;
+        margin: 0;
+        text-align: left;
+        color: var(--white, white);
+        max-width: 160px;
+      }
+
+      .promo .button {
+        font-family: "Input Mono";
+        font-size: 12px;
+        line-height: 18px;
+        text-transform: uppercase;
+        text-decoration: none;
+        text-align: center;
+        padding: 5px 10px 3px 10px;
+        border-radius: 5px;
+        background: transparent;
+        color: var(--bright, #0043ef);
+        background: var(--white, white);
+        border: 0.5px solid var(--white, white);
+        cursor: pointer;
+        transition: color 150ms ease-out;
+      }
+
+      .promo .button:hover {
+        color: var(--white, white);
+        background: var(--bright, #0043ef);
+      }
+
+      #img-mobile {
+        display: block;
+        max-height: 120px;
+        width: 85px;
+        margin-bottom: -20px;
+        margin-right: 10px;
+      }
+
+      #img-desktop-left,
+      #img-desktop-right {
+        display: none;
+      }
+
+			@media (max-width: 460px) {
+				.promo {
+					justify-content: space-evenly;
+					padding-right: 20px;
+				}
+			}
+
+      @media (min-width: 460px) {
+        .promo {
+          justify-content: center;
+          padding-left: 0;
+        }
+      }
+
+      @media (min-width: 768px) {
+        .promo .button {
+          font-size: 12px;
+          line-height: 27px;
+          padding: 1px 10px 0;
+          border: 1px solid var(--white, white);
+          margin-right: 40px;
+          margin-left: 10px;
+        }
+
+        h3 {
+          font-size: 18px;
+          margin-right: 5px;
+          margin-left: 40px;
+          min-width: 355px;
+        }
+
+        #img-mobile {
+          display: none;
+        }
+
+        #img-desktop-left {
+          display: block;
+          height: 130px;
+          min-width: 353px;
+          margin-bottom: -40px;
+        }
+
+        #img-desktop-right {
+          display: block;
+          height: 120px;
+          min-width: 323px;
+          margin-bottom: -20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a
+      href="https://restofworld.org/donate/eoy2024/"
+      target="_parent"
+      class="promo"
+      style="
+        margin: auto;
+        text-align: center;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 100%;
+        height: 45px;
+        vertical-align: middle;
+        text-decoration: none;
+      "
+    >
+      <img
+        id="img-desktop-left"
+        src="./assets/EOY_Article_Left_Desktop.png"
+        alt="Illustration of gift boxes"
+      />
+      <h3>Get your gift in before the end of the year</h3>
+      <img
+        id="img-mobile"
+        src="./assets/EOY_Article_Mobile.png"
+        alt="Illustration of gift boxes"
+      />
+      <div class="button" target="_parent">Donate</div>
+      <img
+        id="img-desktop-right"
+        src="./assets/EOY_Article_Right_Desktop.png"
+        alt="Illustration of gift boxes"
+      />
+    </a>
+  </body>
+</html>
