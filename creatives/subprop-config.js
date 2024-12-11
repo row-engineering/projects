@@ -26,7 +26,15 @@ window.subprops_config = {
 			'units': [
 				{
 					'id': 'end-of-year',
-					'url': '/wp-content/projects/creatives/donation/end-of-year/homepage/index.html'
+					'url': '/wp-content/projects/creatives/donation/end-of-year/homepage/index.html',
+					"conditions": [{
+						"key": "time",
+						"match": [ '2024-12-1 00:00', '2024-12-31 00:00']
+					},
+					{
+						"key": "environment",
+						"match": ['stag', 'dev']
+					}]
 				}
 			]
 		}
@@ -73,6 +81,14 @@ window.subprops_config = {
 				{
 					'id': 'end-of-year',
 					'url': '/wp-content/projects/creatives/donation/end-of-year/article/index.html',
+					"conditions": [{
+						"key": "time",
+						"match": [ '2024-12-26 00:00', '2024-12-31 00:00']
+					},					
+					{
+						"key": "environment",
+						"match": ['stag', 'dev']
+					}]
 				}
 			]
 		}
