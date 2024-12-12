@@ -29,7 +29,7 @@ window.subprops_config = {
 					'url': '/wp-content/projects/creatives/donation/end-of-year/homepage/index.html',
 					"conditions": [{
 						"key": "time",
-						"match": [ '2024-12-1 00:00', '2024-12-31 00:00']
+						"match": [ '2024-12-11 00:00', '2024-12-31 00:00']
 					},
 					{
 						"key": "environment",
@@ -83,7 +83,7 @@ window.subprops_config = {
 					'url': '/wp-content/projects/creatives/donation/end-of-year/article/index.html',
 					"conditions": [{
 						"key": "time",
-						"match": [ '2024-12-26 00:00', '2024-12-31 00:00']
+						"match": [ '2024-12-11 00:00', '2024-12-31 00:00']
 					},					
 					{
 						"key": "environment",
