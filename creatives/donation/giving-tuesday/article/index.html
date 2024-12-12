@@ -1,0 +1,106 @@
+<html>
+  <head>
+		<script src="../../../common/script.js"></script>
+		<link rel="stylesheet" href="../../../common/style.css"></link>
+		<style>				
+			body {
+				background-color: #0043ef;
+				color: white;
+			}
+
+			.promo {
+				display: flex;
+				justify-content: left;
+				align-items: center;
+				background: no-repeat center url("./assets/GivingTuesday_Article-Background-Mobile.png");
+				background-size: 488px 65px;
+				column-gap: 15px;
+			}
+
+			.promo img {
+				max-width: calc(100vw - 100px);
+				display: inline;
+			}
+
+			.promo .button {
+				padding: 5px 10px 3px 10px;
+				border-radius: 5px;
+				font-family: "Input Mono";
+				font-size: 12px;
+				line-height: 18px;
+				text-transform: uppercase;
+				text-decoration: none;
+				letter-spacing: 1px;
+				text-align: center;
+				color: white;
+				background: transparent;
+				color: #0043ef;
+				background: white;
+				border: 0.5px solid white;
+				cursor: pointer;
+				transition: color 150ms ease-out;
+			}
+
+			.promo .button:hover {
+				color: white;
+				background: #0043ef;
+			}
+
+			#img-mobile {
+				display: block !important;
+				max-height: 37px;
+				margin-left: 20px;
+			}
+
+			@media (min-width: 700px) {
+				.promo {
+					display: flex;
+					justify-content: center;
+					align-items: center;
+					background: no-repeat center url("./assets/GivingTuesday_Article-Background.png");
+					background-size: 1439px 65px;
+				}
+
+				.promo img {
+					max-width: 596px;
+				}
+
+				.promo .button {
+					padding: 1px 13px 0;
+					font-size: 12px;
+					line-height: 22px;
+					border: 1px solid white;
+				}
+
+				#img-mobile {
+					display: none !important;
+				}
+
+				#img-desktop {
+					display: block !important;
+				}
+
+			}
+		</style>
+	</head>
+	<body>
+		<a
+			href="https://restofworld.org/donate/eoy2024/"
+			target="_parent"
+			class="promo"
+			style="
+				text-align: center;
+				position: absolute;
+				top: 0;
+				bottom: 0;
+				width: 100%;
+				height: 65px;
+				vertical-align: middle;
+				text-decoration: none;
+			">
+			<img id="img-desktop" style="display:none;" src="./assets/GivingTuesday_Article_Desktop.png" alt="Today is GIVING TUESDAY around the world. Support Rest of World" />
+			<img id="img-mobile" style="display:none;" src="./assets/GivingTuesday_Article_Mobile.png" alt="Today is GIVING TUESDAY around the world. Support Rest of World" />
+			<div class="button" target="_parent">Donate</div>
+		</a>
+	</body>
+</html>
