@@ -3,7 +3,7 @@
 		<script src="../../../common/script.js"></script>
 		<link rel="stylesheet" href="../../../common/style.css"></link>
     <style>
-			.palette-20, .palette-30, .palette-40, .palette-50, .palette-60, .palette-70, :not(.dark-mode) {
+			.palette-20, .palette-30, .palette-40, .palette-50, .palette-60, .palette-70 {
 			  --bright: #0043ef;
 			  --accent: #ffe0e0;
 			  --body: #fff3f3;
@@ -27,7 +27,7 @@
 			  color: var(--black);
 			}
       body {
-        background-color: var(--bright);
+        background-color: var(--bright, #0A15F2);
         color: var(--white, white);
       }
 
@@ -53,7 +53,7 @@
         text-decoration: none;
         letter-spacing: 1px;
         text-align: center;
-        color: var(--bright);
+        color: var(--bright, #0A15F2);
         background: var(--white, white);
         border: 1px solid var(--white, white);
         cursor: pointer;
