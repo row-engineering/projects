@@ -76,6 +76,30 @@ window.subprops_config = {
 				}
 			]
 		},
+		'placement-5': {
+			'units': [
+				{
+					'id': 'photo-contest',
+					'url': '/wp-content/projects/creatives/photo-contest/index.html',
+					"conditions": [{
+						"key": "environment",
+						"match": ['stag', 'dev']
+					}]
+				}
+			]
+		},
+		'placement-6': {
+			'units': [
+				{
+					'id': 'donation-2',
+					'url': '/wp-content/projects/creatives/donation/donation-2/index.html',
+					"conditions": [{
+						"key": "environment",
+						"match": ['stag', 'dev']
+					}]
+				}
+			]
+		},
 		'article_banner_promo': {
 			'units': [
 				{
