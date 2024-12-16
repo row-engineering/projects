@@ -1,13 +1,13 @@
 const mainCC = document.querySelector('.curated-collection')
 if (mainCC) {
 	const stubLink = mainCC.querySelector('a[href*="/support-global-journalism"]')
-	
+
 	if (stubLink) {
 		const stub = stubLink.parentElement
 		let darkMode = document.body.classList.contains('dark-mode')
 		stub.classList.add('promo__container')
 		let palette = document.querySelector('html').classList
-		if (palette.length === 0) {
+		if (palette.length > 0) {
 			let html = document.querySelector('html')
 			const observer = new MutationObserver((mutations) => {
 				mutations.forEach((mutation) => {
@@ -35,9 +35,7 @@ if (mainCC) {
 			const config = { attributes: true, childList: false, subtree: false };
 			observer.observe(html, config)
 			observer.observe(document.body, config)
-		} else {
-			palette = palette[0]
-		}
+		} 
 		let iframeHTML = `<iframe data-src="/wp-content/projects/code/promo/homepage-donate-promo/donate-promo.html?location=homepage&palette=${palette}&dark=${darkMode}&cache=1" height="187" title="Donate Promo"></iframe>`
 
 		stub.innerHTML = `
