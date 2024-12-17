@@ -1,7 +1,10 @@
 const mainCC = document.querySelector('.curated-collection')
 if (mainCC) {
 	const stubLink = mainCC.querySelector('a[href*="/support-global-journalism"]')
-
+	const currentScript = document.currentScript
+	const scriptUrl = new URL(currentScript.src)
+	const version = scriptUrl.searchParams.get('ver')
+	const iframeBase = `/wp-content/projects/code/promo/homepage-donate-promo/${version === 'bright' ? 'bright-promo' : 'light-promo'}.html`
 	if (stubLink) {
 		const stub = stubLink.parentElement
 		let darkMode = document.body.classList.contains('dark-mode')
@@ -24,9 +27,9 @@ if (mainCC) {
 							}
 							let promo_iframe = stub.querySelector('iframe')
 							if (promo_iframe.getAttribute('src')) {
-								promo_iframe.setAttribute('src', `/wp-content/projects/code/promo/homepage-donate-promo/donate-promo.html?location=homepage&palette=${palette}&dark=${darkMode}&cache=1`)
+								promo_iframe.setAttribute('src', `${iframeBase}?location=homepage&palette=${palette}&dark=${darkMode}&cache=1`)
 							} else {
-								promo_iframe.setAttribute('data-src', `/wp-content/projects/code/promo/homepage-donate-promo/donate-promo.html?location=homepage&palette=${palette}&dark=${darkMode}&cache=1`)
+								promo_iframe.setAttribute('data-src', `${iframeBase}?location=homepage&palette=${palette}&dark=${darkMode}&cache=1`)
 							}
 						}
 					}
@@ -36,7 +39,7 @@ if (mainCC) {
 			observer.observe(html, config)
 			observer.observe(document.body, config)
 		} 
-		let iframeHTML = `<iframe data-src="/wp-content/projects/code/promo/homepage-donate-promo/donate-promo.html?location=homepage&palette=${palette}&dark=${darkMode}&cache=1" height="187" title="Donate Promo"></iframe>`
+		let iframeHTML = `<iframe data-src="${iframeBase}?location=homepage&palette=${palette}&dark=${darkMode}&cache=1" height="187" title="Donate Promo"></iframe>`
 
 		stub.innerHTML = `
 		<div class="promo unloaded">
