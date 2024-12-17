@@ -10,35 +10,34 @@ if (mainCC) {
 		let darkMode = document.body.classList.contains('dark-mode')
 		stub.classList.add('promo__container')
 		let palette = document.querySelector('html').classList
-		if (palette.length > 0) {
-			let html = document.querySelector('html')
-			const observer = new MutationObserver((mutations) => {
-				mutations.forEach((mutation) => {
-					if (mutation.attributeName === 'class') {
-						if (mutation.target.classList.length > 0) {
-							if (mutation.target.classList.value.includes('palette')) {
-								palette = mutation.target.classList[0]
-							}
+		let html = document.querySelector('html')
+		const observer = new MutationObserver((mutations) => {
+			mutations.forEach((mutation) => {
+				if (mutation.attributeName === 'class') {
+					if (mutation.target.classList.length > 0) {
+						if (mutation.target.classList.value.includes('palette')) {
+							palette = mutation.target.classList[0]
+						}
 
-							if (document.body.classList.value.includes('dark-mode')) {
-								darkMode = true
-							} else {
-								darkMode = false
-							}
-							let promo_iframe = stub.querySelector('iframe')
-							if (promo_iframe.getAttribute('src')) {
-								promo_iframe.setAttribute('src', `${iframeBase}?location=homepage&palette=${palette}&dark=${darkMode}&cache=1`)
-							} else {
-								promo_iframe.setAttribute('data-src', `${iframeBase}?location=homepage&palette=${palette}&dark=${darkMode}&cache=1`)
-							}
+						if (document.body.classList.value.includes('dark-mode')) {
+							darkMode = true
+						} else {
+							darkMode = false
+						}
+						let promo_iframe = stub.querySelector('iframe')
+						if (promo_iframe.getAttribute('src')) {
+							promo_iframe.setAttribute('src', `${iframeBase}?location=homepage&palette=${palette}&dark=${darkMode}&cache=1`)
+						} else {
+							promo_iframe.setAttribute('data-src', `${iframeBase}?location=homepage&palette=${palette}&dark=${darkMode}&cache=1`)
 						}
 					}
-				});
+				}
 			});
-			const config = { attributes: true, childList: false, subtree: false };
-			observer.observe(html, config)
-			observer.observe(document.body, config)
-		} 
+		});
+		const config = { attributes: true, childList: false, subtree: false };
+		observer.observe(html, config)
+		observer.observe(document.body, config)
+
 		let iframeHTML = `<iframe data-src="${iframeBase}?location=homepage&palette=${palette}&dark=${darkMode}&cache=1" height="187" title="Donate Promo"></iframe>`
 
 		stub.innerHTML = `
@@ -63,10 +62,10 @@ if (mainCC) {
 							const src = iframe.dataset.src
 							if (src) {
 								iframe.src = src
-								iframe.removeAttribute('data-src')	
+								iframe.removeAttribute('data-src')
 								el.classList.add('loaded')
 								el.classList.remove('unloaded')
-								observer.unobserve(el)		
+								observer.unobserve(el)
 							}
 						}
 					}
