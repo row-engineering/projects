@@ -41,6 +41,7 @@ h1 {
 
 .lab-item input {
 	height: 20px;
+	cursor: pointer;
 }
 
 /* Table */
@@ -141,10 +142,9 @@ table:hover .ls-toggle {
 }
 
 .dark-mode .lab-item-text span {
-    color: var(--body);
+	color: var(--body);
 }
 
 .dark-mode td.lab-ls-val span {
-    color: black;
+	color: black;
 }
-
