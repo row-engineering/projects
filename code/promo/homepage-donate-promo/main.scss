@@ -1,7 +1,7 @@
 @import '../../../symlinked-styles/production/variables';
 @import '../../../symlinked-styles/production/helpers';
 
-.promo {
+.promo__container .promo {
 	position: relative;
 	width: 100%;
 	line-height: 0;	// remove extra space beneath iframe
@@ -11,6 +11,8 @@
 	}
 
 	@media (min-width: $tablet) and (max-width: 991px) {
-		padding: 25px 0;
+		.promo__container & {
+			padding: 25px 0;
+		} 
 	}
 }
