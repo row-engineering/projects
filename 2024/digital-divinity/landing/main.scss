@@ -238,6 +238,10 @@ body {
 	}
 }
 
+input:focus {
+	color: white;
+}
+
 .masthead {
 	--mast-accent: white;
 	--mast-color: white;

@@ -31,6 +31,10 @@ body {
 	}
 }
 
+input:focus {
+	color: white;
+}
+
 .religion {
 	--body: white;
 	--divine-blue: #6EB5DA;
