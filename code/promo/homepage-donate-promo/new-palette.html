@@ -190,13 +190,13 @@
 			@media (min-width: 540px) {
 				.donate__container {
 					grid-template-areas:
-						"largeText smallText"
+						"smallText button"
 						"largeText button";
 					padding: 20px 30px;
 					grid-template-columns: auto 1fr;
 					grid-column-gap: 30px;
-					justify-items: end;
 					background-size: 100%;
+					align-items: center;
 				}
 
 				.dark-mode .donate__container {
@@ -205,12 +205,12 @@
 				}
 
 				.button {
-					width: -webkit-fill-available!important;
+					justify-self: end;
 				}
 
 				.donate__container p {
 					max-width: 310px;
-					text-align: left;
+					margin: 0;
 				}
 
 				.donate__container .subhead {
