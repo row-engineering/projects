@@ -129,6 +129,7 @@
 				font-weight: bold;
 				text-align: left;
 				color: var(--accent);
+				line-height: 1.1;
 			}
 
 			.donate__container .subhead .mono {
@@ -146,6 +147,7 @@
 				text-decoration: none;
 				margin: 9px auto 14px;
 				width: 100%;
+				line-height: 1.3;
 			}
 
 			.donate__container p span {
@@ -214,6 +216,12 @@
 				.donate__container .subhead {
 					align-self: end;
 					margin-bottom: 10px;
+				}
+			}
+
+			@media (max-width: 255px) {
+				.donate__container > a:first-of-type {
+					max-width: 150px;
 				}
 			}
 		</style>
