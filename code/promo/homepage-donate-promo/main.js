@@ -4,7 +4,19 @@ if (mainCC) {
 	const currentScript = document.currentScript
 	const scriptUrl = new URL(currentScript.src)
 	const version = scriptUrl.searchParams.get('ver')
-	const iframeBase = `/wp-content/projects/code/promo/homepage-donate-promo/${version === 'bright' ? 'bright-promo' : 'light-promo'}.html`
+	let iframe = 'light-promo'
+	switch(version) {
+		case 'bright':
+			iframe = 'bright-promo'
+			break;
+		case 'white':
+			iframe = 'light-promo'
+			break;
+		case 'image':
+			iframe = 'new-palette'
+	}
+	
+	const iframeBase = `/wp-content/projects/code/promo/homepage-donate-promo/${iframe}.html`
 	if (stubLink) {
 		const stub = stubLink.parentElement
 		let darkMode = document.body.classList.contains('dark-mode')
