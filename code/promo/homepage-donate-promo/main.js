@@ -38,9 +38,9 @@ if (mainCC) {
 						}
 						let promo_iframe = stub.querySelector('iframe')
 						if (promo_iframe.getAttribute('src')) {
-							promo_iframe.setAttribute('src', `${iframeBase}?location=homepage&palette=${palette}&dark=${darkMode}&cache=1`)
+							promo_iframe.setAttribute('src', `${iframeBase}?location=homepage&palette=${palette}&dark=${darkMode}&cache=2`)
 						} else {
-							promo_iframe.setAttribute('data-src', `${iframeBase}?location=homepage&palette=${palette}&dark=${darkMode}&cache=1`)
+							promo_iframe.setAttribute('data-src', `${iframeBase}?location=homepage&palette=${palette}&dark=${darkMode}&cache=2`)
 						}
 					}
 				}
@@ -50,7 +50,7 @@ if (mainCC) {
 		observer.observe(html, config)
 		observer.observe(document.body, config)
 
-		let iframeHTML = `<iframe data-src="${iframeBase}?location=homepage&palette=${palette}&dark=${darkMode}&cache=1" height="187" title="Donate Promo"></iframe>`
+		let iframeHTML = `<iframe data-src="${iframeBase}?location=homepage&palette=${palette}&dark=${darkMode}&cache=2" height="187" title="Donate Promo"></iframe>`
 
 		stub.innerHTML = `
 		<div class="promo unloaded">
