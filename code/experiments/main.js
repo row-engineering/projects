@@ -12,14 +12,37 @@ var labs = {
 			'status': 'hold',
 			'id': 'tts'
 		},
+		'brand-new': {
+			'name': 'Brand New',
+			'description': 'Our updated color palette',
+			'status': 'active',
+			'id': 'brand-new',
+			'callback': function(e) {
+				var htmlClass = document.documentElement.className
+				if (e.currentTarget.checked) {
+					document.documentElement.className = htmlClass.replace(/(^|\s)(palette\-[\d]{2})($|\s)/, 'brand-new')
+				} else {
+					var palette = 'palette-10'
+					var lsPalette = localStorage.getItem('_palette')
+					if (lsPalette) {
+						var palnums = lsPalette.split('palette-')
+						if (palnums.length === 2) {
+							palette = `palette-${palnums[1]}`
+						}
+					}
+					document.documentElement.className = htmlClass.replace('brand-new', palette)
+				}
+			}
+		},
 	},
 
 	labels: {
 		'most-popular-articles': 'Snapshot of most popular story data to display faster as you go from page to page',
 		'_palette': 'When a palette color is assigned, it is stored so we can use it consistently',
 		'most-popular-cachetime': 'Notes the last time Most Popular story data was requested. If older than 10 minutes we make a new request',
-		'nl': 'We don\'t want to ask you to sign-up for our newsletter of we happen to know that you already did or declined to do so',
-		'dark-mode': 'Dark mode setting',
+		'nl': 'We don\'t want to ask you to sign-up for our newsletter if we happen to know that you already did or declined to do so',
+		'dm': 'Dark mode setting',
+		'brand-new': 'Display our updated color palette?',
 		'list-hotspot-pulse': 'Article experience setting',
 	},
 
@@ -107,12 +130,15 @@ var labs = {
 		if (window.localStorage) {
 			var deleteBtnHTML = '<button class="ls-delete" title="Delete">&times;</button>';
 			for (var i = 0; i < localStorage.length; i++){
-				var k = localStorage.key( i );
-				var v = localStorage.getItem( k );
+				var k = localStorage.key(i);
+				var v = localStorage.getItem(k);
 
 				if (k.startsWith('WP_')) {
 					continue;
 				}
+
+				// escape HTML
+				v = v.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#039;');
 
 				var label = this.labels[k] || false
 
@@ -135,7 +161,7 @@ var labs = {
 					<table id="key-${cleanKey}">
 						<tr>
 							<td>Name</td>
-							<td class="lab-ls-val">${k}</td>
+							<td class="lab-ls-key">${k}</td>
 						</tr>
 						<tr>
 							<td>Value</td>
@@ -196,9 +222,12 @@ var labs = {
 		var key = e.target.name;
 		if (this.experiments[key]) {
 			if (e.target.checked === true) {
-				localStorage.setItem( key, '1');
+				localStorage.setItem(key, '1');
 			} else {
-				localStorage.removeItem( key );
+				localStorage.removeItem(key);
+			}
+			if (this.experiments[key].callback) {
+				this.experiments[key].callback(e)
 			}
 		}
 	},
