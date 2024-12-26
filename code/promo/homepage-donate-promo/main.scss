@@ -7,7 +7,8 @@
 	line-height: 0;	// remove extra space beneath iframe
 	
 	iframe {
-		&[src*="new-palette.html"] {
+		&[src*="new-palette.html"],
+		&[srcset*="new-palette.html"] {
 			border-radius: 5px;
 		}
 
