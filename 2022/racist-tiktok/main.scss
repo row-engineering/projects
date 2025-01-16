@@ -13,17 +13,13 @@
 		&__text {
 			margin-top: 40px;
 
-			&__title {
-				text-align: left;
-				font-weight: 700;
-			}
-
 			&__dek {
 				font-family: $sans-serif;
 			}
 		}
 
 		@media (min-width: $tablet) {
+			
 			min-height: 100vh;
 			&__text__title {
 				font-size: 6rem;
