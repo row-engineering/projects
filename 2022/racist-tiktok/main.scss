@@ -15,7 +15,7 @@
 			margin-top: 40px;
 
 			&__title {
-				font-size: 5.5rem;
+				font-size: 3.2rem;
 				text-align: left;
 				font-weight: 700;
 			}
@@ -27,7 +27,7 @@
 
 		@media (min-width: $tablet) {
 			&__text__title {
-				font-size: 7rem;
+				font-size: 6rem;
 			}
 		}
 
@@ -81,7 +81,7 @@
 	max-height: 900px;
 	max-width: $maxwidth;
 	margin: 0 20px;
-	z-index: 1;
+	z-index: 2;
 	pointer-events: none;
 
 	&__video {
