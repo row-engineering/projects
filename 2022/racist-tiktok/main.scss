@@ -5,7 +5,6 @@
 	/* Article Header */
 
 	.post-header {
-		min-height: 100vh;
 
 		&__image {
 			display: none;
@@ -15,7 +14,6 @@
 			margin-top: 40px;
 
 			&__title {
-				font-size: 3.2rem;
 				text-align: left;
 				font-weight: 700;
 			}
@@ -26,9 +24,11 @@
 		}
 
 		@media (min-width: $tablet) {
+			min-height: 100vh;
 			&__text__title {
 				font-size: 6rem;
 			}
+			
 		}
 
 		@media (min-height: 900px) {
