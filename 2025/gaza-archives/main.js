@@ -119,26 +119,23 @@ import loadScript from '../../shared/utils/load-script'
 
 			if (sceneConfig.text) {
 				[...this.introText].forEach((el, idx) => {
-					if (sceneConfig.text[idx] !== undefined) {
-						el.style.opacity = sceneConfig.text[idx]
-					}
+					const configIdx = idx % sceneConfig.text.length
+					el.style.opacity = sceneConfig.text[configIdx]
 				})
 			}
 
 			if (sceneConfig.media) {
 				if (sceneConfig.media['post']) {
 					[...this.introPosts].forEach((el, idx) => {
-						if (sceneConfig.media['post'][idx] !== undefined) {
-							el.style.opacity = sceneConfig.media['post'][idx]
-						}
+						const configIdx = idx % sceneConfig.media['post'].length
+    				el.style.opacity = sceneConfig.media['post'][configIdx]
 					})
 				}
 
 				if (sceneConfig.media['404']) {
 					[...this.intro404s].forEach((el, idx) => {
-						if (sceneConfig.media['404'][idx] !== undefined) {
-							el.style.opacity = sceneConfig.media['404'][idx]
-						}
+						const configIdx = idx % sceneConfig.media['404'].length
+						el.style.opacity = sceneConfig.media['404'][configIdx]
 					})
 				}
 			}
