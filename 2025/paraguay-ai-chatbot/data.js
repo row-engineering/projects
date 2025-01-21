@@ -10,7 +10,7 @@ const chats = [
 			recipient: {
 				color: '',
 				textColor: '',
-				name: 'Eva',
+				name: false,
 				avatar: '/wp-content/projects/2025/paraguay-ai-chatbot/assets/eva-ai.jpg'
 			},
 		},
