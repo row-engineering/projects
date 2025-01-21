@@ -45,7 +45,7 @@ import loadScript from '../../shared/utils/load-script'
 				this.header.setAttribute('style', `--blur: ${percent}px; --opacity: calc(1 - ${percent}/10);`)
 			}
 
-			// fix bug where if user scrolls up to quickly, conveyor isn't fixed
+			// fix bug where if user scrolls up too quickly, conveyor isn't fixed
 			let conveyor = this.conveyor.getBoundingClientRect()
 			if (conveyor.bottom >= window.innerHeight) {
 				this.header.classList.add('fixed')
