@@ -101,15 +101,16 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		setScene(headerTop, headerHeight) {
-			const pctScrolled = Math.floor(Math.abs(headerTop)/headerHeight * 100)
+			const pctScrolled = Math.floor(Math.abs(headerTop)/(headerHeight - this.windowHeight) * 100)
 			const triggerPt = this.findTriggerPt(pctScrolled)
 
+			// console.log(pctScrolled, Math.abs(headerTop), headerHeight - this.windowHeight)
 			if (this.triggerPt === triggerPt) return
 
 			this.triggerPt = triggerPt
 
 			const sceneConfig = config.triggerPts[triggerPt]
-			// console.log(this.triggerPt, sceneConfig)
+			// console.log('scene:', this.triggerPt, sceneConfig)
 
 			this.postHeader.className = this.postHeader.className.replace(/\s\b(scene\-[\w\-]+)\b/, '')
 			if (sceneConfig.class) {

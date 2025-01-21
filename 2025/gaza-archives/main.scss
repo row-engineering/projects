@@ -9,6 +9,7 @@ body.article--full {
 
 	.post-header__image,
 	.post-header__text,
+	.post-image-credit::before,
 	.post-subheader::before {
 		display: none;
 	}
@@ -19,7 +20,7 @@ body.article--full {
 
 	.post-header {
 		background-color: black;
-		height: 700vh;
+		height: 1000vh;
 	}
 
 	.gaza-header {
@@ -28,7 +29,7 @@ body.article--full {
 		&__posts-404 {
 			transition: opacity .5s ease;
 		}
-		
+
 		&__intro-text {
 			transition: opacity 1s ease;
 		}
@@ -51,41 +52,37 @@ body.article--full {
 					top: -30vw;
 					left: 50%;
 				}
-
 				&:nth-child(2) {
 					top: 5%;
 					left: -5%;
 					z-index: 1;
 				}
-
 				&:nth-child(3) {
 					top: 15%;
 					left: 65vw;
 				}
-
 				&:nth-child(4) {
 					top: 25%;
 					left: 10%;
 				}
-
 				&:nth-child(5) {
 					top: 55%;
 					left: 70%;
 				}
-
 				&:nth-child(6) {
 					top: 65%;
 					left: -10%;
 				}
-
 				&:nth-child(7) {
 					top: 75%;
 					left: 50%;
 				}
-
 				&:nth-child(8),
 				&:nth-child(9),
-				&:nth-child(10) {
+				&:nth-child(10),
+				&:nth-child(11),
+				&:nth-child(12),
+				&:nth-child(13) {
 					display: none;
 				}
 
@@ -124,7 +121,10 @@ body.article--full {
 					}
 					&:nth-child(8),
 					&:nth-child(9),
-					&:nth-child(10) {
+					&:nth-child(10),
+					&:nth-child(11),
+					&:nth-child(12),
+					&:nth-child(13) {
 						display: block;
 					}
 					&:nth-child(8) {
@@ -228,6 +228,7 @@ body.article--full {
 				flex-direction: column;
 				justify-content: center;
 				align-items: center;
+				padding: 0 20px;
 				opacity: 0;
 				pointer-events: none;
 
@@ -243,8 +244,14 @@ body.article--full {
 					margin-right: auto;
 				}
 
-				h1 span {
-					font-size: 9rem;
+				h1 {
+					/* stylelint-disable-next-line declaration-no-important */
+					max-width: unset !important;	// override headline balancer
+
+					span {
+						display: block;
+						font-size: 9rem;
+					}
 				}
 
 				@media (min-width: $tablet) {
@@ -292,19 +299,12 @@ body.article--full {
 				}
 			}
 
-			&-unseen {
-				.gaza-header__posts-media,
-				.gaza-header__posts-404 {
-					transition: opacity 100ms ease;
-				}
-			}
-
 			&-outro {
 				.gaza-header__posts {
 					&-media {
 						opacity: 0;
 					}
-					
+
 					&-404 {
 						opacity: .5;
 					}
@@ -316,6 +316,19 @@ body.article--full {
 					}
 				}
 			}
+
+			// &-hed {
+			// 	.gaza-header__posts-post {
+			// 		opacity: 0;
+			// 	}
+
+			// 	.gaza-header__intro-text {
+			// 		&:nth-child(3) {
+			// 			@include text-active;
+			// 			transition-duration: 2s;
+			// 		}
+			// 	}
+			// }
 		}
 	}
 
