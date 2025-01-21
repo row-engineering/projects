@@ -10,7 +10,7 @@ const chats = [
 			recipient: {
 				color: '',
 				textColor: '',
-				name: false,
+				name: 'Eva',
 				avatar: '/wp-content/projects/2025/paraguay-ai-chatbot/assets/eva-ai.jpg'
 			},
 		},
@@ -26,6 +26,10 @@ const chats = [
 			{
 				sender: false, 
 				message: 'But, of course, I am in prison, so some journalists made this chatbot with everything I told them.'
+			},
+			{
+				sender: false, 
+				message: 'Tell me, what would you like to know about me?'
 			}
 		]
 	},
@@ -40,7 +44,7 @@ const chats = [
 			recipient: {
 				color: '',
 				textColor: '',
-				name: 'Eva',
+				name: false,
 				avatar: '/wp-content/projects/2025/paraguay-ai-chatbot/assets/eva-ai.jpg'
 			},
 		},
