@@ -78,8 +78,8 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		randomRellaxSpeed() {
-			const min = 2
-			const max = 2.5
+			const min = 1
+			const max = 1.5
 			return Math.round((Math.random() * (max - min) + min) * 10) / 10
 		},
 
