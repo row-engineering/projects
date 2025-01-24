@@ -19,16 +19,22 @@ import loadScript from '../../shared/utils/load-script'
 			this.postHeader.classList.add('scene-intro')
 			this.postHeader.innerHTML = ''
 
+			this.triggerPts = this.sortTriggerPtsNumerically()
+
 			this.insertAssets()
 			this.insertText()
 			this.watchScroll()
-	
-			loadScript( 'rellax/rellax.row.min.js', () => this.initParallax() )
+
+			// loadScript( 'rellax/rellax.row.min.js', () => this.initParallax() )
+		},
+
+		sortTriggerPtsNumerically() {
+			return Object.keys(config.triggerPts).map(pt => parseFloat(pt)).sort((a, b) => a - b)
 		},
 
 		insertAssets() {
 			const imgExtensions = ['jpg', 'jpeg', 'png', 'webp']
-			const vidExtensions = ['mov', 'mp4']
+			const vidExtensions = ['mp4']
 			const assetPath = `${_row.cdn}/wp-content/projects/2025/gaza-archives/assets`
 
 			let assetsHTML = '<div class="gaza-header__posts">'
@@ -47,7 +53,9 @@ import loadScript from '../../shared/utils/load-script'
 					<div class="gaza-header__posts-post" data-rellax-speed="${this.randomRellaxSpeed()}">
 						${assetHTML}
 						<div class="gaza-header__posts-404">
-							<span>⚠️</span>
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 88.1">
+								<path d="M45.7,28.8c0-5.7,8.6-5.7,8.6,0v21.3c0,5.7-8.6,5.7-8.6,0V28.8z M46.6,12.2L11.5,70.8c-1.3,2.6,0.4,5.8,3.4,5.8h70   c3,0,4.8-3.3,3.4-5.9L53.3,12.1C51.7,9.7,48.1,9.8,46.6,12.2z M4.2,66.3L39,8.1c4.1-8.2,16.5-8.5,21.5-0.6   c9.9,15.1,27.6,43.1,35.2,58.8c4.8,8.2-1,18.8-10.8,18.9H14.9C5.1,85.1-0.5,74.8,4.2,66.3z M50,67.7c-2.4,0-4.4-1.9-4.4-4.3   c0-2.4,1.9-4.3,4.4-4.3c2.4,0,4.3,1.9,4.3,4.3C54.3,65.8,52.4,67.7,50,67.7z"/>
+							</svg>
 							<span>Content Removed</span>
 						</div>
 					</div>
@@ -100,7 +108,7 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		setScene(headerTop, headerHeight) {
-			const pctScrolled = Math.floor(Math.abs(headerTop)/(headerHeight - this.windowHeight) * 100)
+			const pctScrolled = Math.floor(Math.abs(headerTop)/(headerHeight - this.windowHeight) * 100 * 10) / 10	// round to 1 decimal place
 			const triggerPt = this.findTriggerPt(pctScrolled)
 
 			// console.log(pctScrolled, Math.abs(headerTop), headerHeight - this.windowHeight)
@@ -109,10 +117,10 @@ import loadScript from '../../shared/utils/load-script'
 			this.triggerPt = triggerPt
 
 			const sceneConfig = config.triggerPts[triggerPt]
-			// console.log('scene:', this.triggerPt, sceneConfig)
+			console.log('scene:', this.triggerPt, sceneConfig)
 
-			this.postHeader.className = this.postHeader.className.replace(/\s\b(scene\-[\w\-]+)\b/, '')
 			if (sceneConfig.class) {
+				this.postHeader.className = this.postHeader.className.replace(/\s\b(scene\-[\w\-]+)\b/, '')
 				this.clearInlineStyles()
 				this.postHeader.classList.add(sceneConfig.class)
 			}
@@ -143,8 +151,8 @@ import loadScript from '../../shared/utils/load-script'
 
 		findTriggerPt(pctScrolled) {
 			let triggerPt = 0
-			for (let pt in config.triggerPts) {
-				pt = parseInt(pt)
+			for (let pt of this.triggerPts) {
+				pt = parseFloat(pt)
 				if (pctScrolled > pt) {
 					triggerPt = pt
 				} else {
@@ -163,4 +171,14 @@ import loadScript from '../../shared/utils/load-script'
 	}
 
 	GazaArchive.init()
+
+	// utility function for calculating stops for config.js
+	window.calculateStops = function(start, interval, numStops) {
+		let stops = []
+		for (let i = 0; i < numStops; i++) {
+			const stop = Math.floor((start + (interval * i)) * 10) / 10
+			stops.push(stop)
+		}
+		return stops
+	}
 }())

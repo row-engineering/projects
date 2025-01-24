@@ -19,8 +19,7 @@ body.article--full {
 	**********/
 
 	.post-header {
-		background-color: black;
-		height: 1000vh;
+		height: 500vh;
 	}
 
 	.gaza-header {
@@ -32,6 +31,10 @@ body.article--full {
 
 		&__intro-text {
 			transition: opacity 1s ease;
+
+			&--hed {
+				transition-duration: .5s;
+			}
 		}
 
 		&__posts {
@@ -201,19 +204,25 @@ body.article--full {
 				background: $pumice;
 				opacity: 0;
 
+				svg,
+				span {
+					opacity: .6;
+				}
+
+				svg {
+					width: 70px;
+					height: 70px;
+					margin-bottom: 15px;
+				}
+
 				span {
 					display: block;
 					color: black;
-
-					&:first-child {
-						font-size: 5rem;
-					}
-
-					&:last-child {
-						font-size: 1.8rem;
-    				text-align: center;
-						max-width: 100px;
-					}
+					font-weight: bold;
+					font-size: 1.8rem;
+					line-height: 1.3;
+					text-align: center;
+					max-width: 100px;
 				}
 			}
 		}
@@ -235,11 +244,12 @@ body.article--full {
 				p,
 				h1 {
 					font-family: $sans-serif;
-					font-size: 2rem;
+					font-size: 1.6rem;
+					letter-spacing: 2px;
 					font-weight: bold;
 					text-align: center;
 					text-transform: uppercase;
-					max-width: 960px;
+					max-width: 800px;
 					margin-left: auto;
 					margin-right: auto;
 				}
@@ -250,18 +260,29 @@ body.article--full {
 
 					span {
 						display: block;
-						font-size: 9rem;
+						font-family: $monospace;
+						font-size: 10rem;
+						padding-top: 20px;
 					}
 				}
 
 				@media (min-width: $tablet) {
 					p,
 					h1 {
-						font-size: 3rem;
+						font-size: 2rem;
+						letter-spacing: 3px;
 					}
 
-					h1 span {
-						font-size: 20rem;
+					h1 {
+						svg {
+							width: 90px;
+							height: 90px;
+						}
+
+						span {
+							font-size: 24rem;
+							padding-top: 30px;
+						}
 					}
 				}
 			}
@@ -274,6 +295,11 @@ body.article--full {
 		@mixin text-active($opacity: 1) {
 			opacity: $opacity;
 			pointer-events: all;
+		}
+
+		@mixin text-inactive() {
+			opacity: 0;
+			pointer-events: none;
 		}
 
 		// @mixin content-removed($t-delay-media, $t-delay-404) {
@@ -292,28 +318,36 @@ body.article--full {
 					opacity: .1;
 				}
 
-				.gaza-header__intro-text {
-					&:nth-child(1) {
-						@include text-active;
-					}
+				.gaza-header__intro-text:nth-child(1) {
+					@include text-active;
+				}
+			}
+
+			&-intro-end {
+				.gaza-header__intro-text:nth-child(1) {
+					@include text-inactive;
 				}
 			}
 
 			&-outro {
-				.gaza-header__posts {
-					&-media {
-						opacity: 0;
-					}
+				// .gaza-header__posts {
+				// 	&-media {
+				// 		opacity: 0;
+				// 	}
 
-					&-404 {
-						opacity: .5;
-					}
+				// 	&-404 {
+				// 		opacity: .5;
+				// 	}
+				// }
+
+				.gaza-header__intro-text:nth-child(2) {
+					@include text-active;
 				}
+			}
 
-				.gaza-header__intro-text {
-					&:nth-child(2) {
-						@include text-active;
-					}
+			&-outro-end {
+				.gaza-header__intro-text:nth-child(2) {
+					@include text-inactive;
 				}
 			}
 
@@ -323,11 +357,14 @@ body.article--full {
 			// 	}
 
 			// 	.gaza-header__intro-text {
-			// 		&:nth-child(3) {
-			// 			@include text-active;
-			// 			transition-duration: 2s;
-			// 		}
+			// 		transition-duration: .5s;
 			// 	}
+
+			// 	// .gaza-header__intro-text {
+			// 	// 	&:nth-child(3) {
+			// 	// 		@include text-active;
+			// 	// 	}
+			// 	// }
 			// }
 		}
 	}
