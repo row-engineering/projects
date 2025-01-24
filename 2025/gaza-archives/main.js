@@ -38,7 +38,6 @@ import loadScript from '../../shared/utils/load-script'
 				if (imgExtensions.includes(extension)) {
 					assetHTML = `<img class="gaza-header__posts-media" src="${assetPath}/${asset}">`
 				} else if (vidExtensions.includes(extension)) {
-					const mime = extension === 'mp4' ? extension : 'quicktime'	// browser (Chrome) not playing .mov videos unless mime type set to mp4
 					assetHTML = `
 						<video class="gaza-header__posts-media" width="100%" height="100%" autoplay loop muted playsinline>
 							<source src="${assetPath}/${asset}" type="video/mp4">
