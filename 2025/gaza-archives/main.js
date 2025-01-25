@@ -26,6 +26,7 @@ import loadScript from '../../shared/utils/load-script'
 			this.watchScroll()
 
 			if (window.gazaArchive && gazaArchive.parallax) {
+				this.parallax = true
 				loadScript( 'rellax/rellax.row.min.js', () => this.initParallax() )
 			}
 		},
@@ -51,8 +52,9 @@ import loadScript from '../../shared/utils/load-script'
 							<source src="${assetPath}/${asset}" type="video/mp4">
 						</video>`
 				}
+				const rellaxSpeed = this.parallax ? `data-rellax-speed="${this.randomRellaxSpeed()}"` : ''
 				assetsHTML += `
-					<div class="gaza-header__posts-post" data-rellax-speed="${this.randomRellaxSpeed()}">
+					<div class="gaza-header__posts-post" ${rellaxSpeed}>
 						${assetHTML}
 						<div class="gaza-header__posts-404">
 							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 88.1">
@@ -173,7 +175,11 @@ import loadScript from '../../shared/utils/load-script'
 		}
 	}
 
-	window.addEventListener('DOMContentLoaded', () => GazaArchive.init())
+	if (document.readyState !== 'loading') {
+		GazaArchive.init()
+	} else {
+		window.addEventListener('DOMContentLoaded', () => GazaArchive.init())
+	}
 
 	// utility function for calculating stops for config.js
 	window.calculateStops = function(start, interval, numStops) {
