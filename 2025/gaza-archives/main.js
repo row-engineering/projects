@@ -25,7 +25,9 @@ import loadScript from '../../shared/utils/load-script'
 			this.insertText()
 			this.watchScroll()
 
-			// loadScript( 'rellax/rellax.row.min.js', () => this.initParallax() )
+			if (window.gazaArchive && gazaArchive.parallax) {
+				loadScript( 'rellax/rellax.row.min.js', () => this.initParallax() )
+			}
 		},
 
 		sortTriggerPtsNumerically() {
@@ -85,12 +87,13 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		randomRellaxSpeed() {
-			const min = 1
-			const max = 1.5
+			const min = gazaArchive.parallaxMin ? gazaArchive.parallaxMin : 1.8
+			const max = gazaArchive.parallaxMax ? gazaArchive.parallaxMax : 2
 			return Math.round((Math.random() * (max - min) + min) * 10) / 10
 		},
 
 		initParallax() {
+			document.body.classList.add('gaza--parallax')
 			this.rellax = new Rellax('.gaza-header__posts-post')
 		},
 
@@ -170,7 +173,7 @@ import loadScript from '../../shared/utils/load-script'
 		}
 	}
 
-	GazaArchive.init()
+	window.addEventListener('DOMContentLoaded', () => GazaArchive.init())
 
 	// utility function for calculating stops for config.js
 	window.calculateStops = function(start, interval, numStops) {
