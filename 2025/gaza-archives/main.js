@@ -21,12 +21,15 @@ import loadScript from '../../shared/utils/load-script'
 
 			this.triggerPts = this.sortTriggerPtsNumerically()
 
+			if (window.gazaArchive && gazaArchive.parallax) {
+				this.parallax = true
+			}
+
 			this.insertAssets()
 			this.insertText()
 			this.watchScroll()
 
-			if (window.gazaArchive && gazaArchive.parallax) {
-				this.parallax = true
+			if (this.parallax) {
 				loadScript( 'rellax/rellax.row.min.js', () => this.initParallax() )
 			}
 		},
