@@ -241,7 +241,7 @@ body.article--full {
 		&__intro {
 			&-text {
 				position: absolute;
-				top: 0;
+				bottom: 0;
 				width: 100%;
 				height: 100vh;
 				display: flex;
@@ -361,7 +361,7 @@ body.article--full {
 				height: 700vh;
 			}
 		}
-	
+
 		.gaza-header__posts-post {
 			width: 38vw;
 
