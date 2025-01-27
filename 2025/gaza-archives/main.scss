@@ -221,10 +221,17 @@ body.article--full {
 					display: block;
 					color: black;
 					font-weight: bold;
-					font-size: 1.8rem;
-					line-height: 1.3;
+					font-size: 1.4rem;
+					line-height: 1.2;
 					text-align: center;
 					max-width: 100px;
+				}
+
+				@media (min-width: $tablet) {
+					span {
+						font-size: 1.8rem;
+						line-height: 1.3;
+					}
 				}
 			}
 		}
@@ -234,9 +241,9 @@ body.article--full {
 		&__intro {
 			&-text {
 				position: absolute;
-				bottom: 0;
+				top: 0;
 				width: 100%;
-				height: calc(100 * var(--vh, 1vh));
+				height: 100vh;
 				display: flex;
 				flex-direction: column;
 				justify-content: center;

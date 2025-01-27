@@ -30,7 +30,7 @@ const config = {
 		},
 		{
 			type: 'hed',
-			content: 'Remembering and <br/>archiving the war on <span>Gaza</span>'
+			content: 'Remembering and archiving the war on <span>Gaza</span>'
 		},
 	],
 	triggerPts: {

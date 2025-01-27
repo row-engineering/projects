@@ -105,7 +105,7 @@ import loadScript from '../../shared/utils/load-script'
 		watchScroll() {
 			window.addEventListener('scroll', () => {
 				const rect = this.postHeader.getBoundingClientRect()
-				if (rect.top <= 0 && rect.bottom >= this.windowHeight) {
+				if (rect.bottom >= this.windowHeight) {
 					document.body.classList.add('gaza--fixed-header')
 					this.setScene(rect.top, rect.height)
 				} else {
