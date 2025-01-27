@@ -242,7 +242,7 @@ body.article--full {
 				position: absolute;
 				bottom: 0;
 				width: 100%;
-				height: 100vh;
+				height: 100%;
 				display: flex;
 				flex-direction: column;
 				justify-content: center;
@@ -262,6 +262,10 @@ body.article--full {
 					max-width: 800px;
 					margin-left: auto;
 					margin-right: auto;
+
+					&:last-child {
+						margin-bottom: 0;
+					}
 				}
 
 				h1 {
