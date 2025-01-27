@@ -43,7 +43,7 @@ body.article--full {
 			position: absolute;
 			bottom: 0;
 			width: 100%;
-			min-height: 100vh;
+			min-height: calc(100 * var(--vh, 1vh));
 
 			&-post {
 				position: absolute;
@@ -236,7 +236,7 @@ body.article--full {
 				position: absolute;
 				bottom: 0;
 				width: 100%;
-				height: 100vh;
+				height: calc(100 * var(--vh, 1vh));
 				display: flex;
 				flex-direction: column;
 				justify-content: center;
@@ -348,7 +348,11 @@ body.article--full {
 
 	&.gaza--parallax {
 		.post-header {
-			height: 700vh;
+			height: 500vh;
+
+			@media (min-width: $tablet) {
+				height: 700vh;
+			}
 		}
 	
 		.gaza-header__posts-post {
