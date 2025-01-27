@@ -112,7 +112,12 @@ import loadScript from '../../shared/utils/load-script'
 					document.body.classList.remove('gaza--fixed-header')
 				}
 			})
-			window.addEventListener('debouncedresize', () => this.windowHeight = innerHeight)
+			window.addEventListener('debouncedresize', () => this.setScreenHeight())
+		},
+
+		setScreenHeight() {
+			this.windowHeight = innerHeight
+			document.documentElement.style.setProperty('--vh', `${this.windowHeight/100}px`);
 		},
 
 		setScene(headerTop, headerHeight) {
@@ -125,7 +130,7 @@ import loadScript from '../../shared/utils/load-script'
 			this.triggerPt = triggerPt
 
 			const sceneConfig = config.triggerPts[triggerPt]
-			console.log('scene:', this.triggerPt, sceneConfig)
+			// console.log('scene:', this.triggerPt, sceneConfig)
 
 			if (sceneConfig.class) {
 				this.postHeader.className = this.postHeader.className.replace(/\s\b(scene\-[\w\-]+)\b/, '')
