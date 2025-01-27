@@ -25,15 +25,14 @@ body.article--full {
 	.gaza-header {
 		&__posts-post,
 		&__posts-media,
-		&__posts-404 {
+		&__posts-404,
+		&__intro-text {
 			transition: opacity .5s ease;
 		}
-
-		&__intro-text {
-			transition: opacity 1s ease;
-
-			&--hed {
-				transition-duration: .5s;
+	
+		@media (min-width: $tablet) {
+			&__intro-text:not(.gaza-header__intro-text--hed) {
+				transition-duration: 1s;
 			}
 		}
 
