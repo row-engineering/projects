@@ -106,10 +106,14 @@ import loadScript from '../../shared/utils/load-script'
 			window.addEventListener('scroll', () => {
 				const rect = this.postHeader.getBoundingClientRect()
 				if (rect.bottom >= this.windowHeight) {
-					document.body.classList.add('gaza--fixed-header')
+					if (!document.body.classList.contains('gaza--fixed-header')) {
+						document.body.classList.add('gaza--fixed-header')
+					}
 					this.setScene(rect.top, rect.height)
 				} else {
-					document.body.classList.remove('gaza--fixed-header')
+					if (document.body.classList.contains('gaza--fixed-header')) {
+						document.body.classList.remove('gaza--fixed-header')
+					}
 				}
 			})
 			window.addEventListener('debouncedresize', () => this.setScreenHeight())
