@@ -10,26 +10,18 @@ const chats = [
 			recipient: {
 				color: '',
 				textColor: '',
-				name: 'Eva',
+				name: false,
 				avatar: '/wp-content/projects/2025/paraguay-ai-chatbot/assets/eva-ai.jpg'
 			},
 		},
 		convo: [
 			{
 				sender: true,
-				message: 'So are you guilty?'
+				message: 'Why doesn\'t it belong to you?'
 			},
 			{
 				sender: false,
-				message: 'My story is real. I am real.'
-			},
-			{
-				sender: false, 
-				message: 'But, of course, I am in prison, so some journalists made this chatbot with everything I told them.'
-			},
-			{
-				sender: false, 
-				message: 'Tell me, what would you like to know about me?'
+				message: '[The authorities] can confirm I have nothing, that I\'ve never been a criminal, and I don\'t consider myself one because I don\'t know how to commit crimes.'
 			}
 		]
 	},
@@ -55,7 +47,11 @@ const chats = [
 			},
 			{
 				sender: false,
-				message: 'I simply had to carry a suitcase on the plane. As always, they said everything was arranged.Everything happened normally and there was a call for us to board.'
+				message: 'I simply had to carry a suitcase on the plane. As always, they said everything was arranged.'
+			},
+			{
+				sender: false,
+				message: 'Everything happened normally and there was a call for us to board.'
 			},
 			{
 				sender: false,
