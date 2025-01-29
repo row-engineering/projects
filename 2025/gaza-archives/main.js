@@ -190,6 +190,9 @@ import loadScript from '../../shared/utils/load-script'
 					[...this.introPosts].forEach((el, idx) => {
 						const configIdx = idx % sceneConfig.media['post'].length
     				el.style.opacity = sceneConfig.media['post'][configIdx]
+						if (el.tagName === 'VIDEO') {
+							sceneConfig.media['post'][configIdx] > 0 ? el.play() : el.pause()
+						}
 					})
 				}
 
