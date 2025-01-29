@@ -121,7 +121,7 @@ import loadScript from '../../shared/utils/load-script'
 
 		setScreenHeight() {
 			this.windowHeight = innerHeight
-			document.documentElement.style.setProperty('--vh', `${this.windowHeight/100}px`);
+			// document.documentElement.style.setProperty('--vh', `${this.windowHeight/100}px`);
 		},
 
 		setScene(headerTop, headerHeight) {

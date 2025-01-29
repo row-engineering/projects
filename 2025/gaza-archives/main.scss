@@ -29,7 +29,7 @@ body.article--full {
 		&__intro-text {
 			transition: opacity .5s ease;
 		}
-	
+
 		@media (min-width: $tablet) {
 			&__intro-text:not(.gaza-header__intro-text--hed) {
 				transition-duration: 1s;
@@ -238,11 +238,16 @@ body.article--full {
 		/************ TEXT ************/
 
 		&__intro {
+			position: absolute;
+			bottom: 0;
+			width: 100%;
+			height: 100vh;
+
 			&-text {
 				position: absolute;
 				bottom: 0;
 				width: 100%;
-				height: calc(100 * var(--vh, 1vh));
+				height: 100%;
 				display: flex;
 				flex-direction: column;
 				justify-content: center;
