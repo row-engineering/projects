@@ -43,7 +43,15 @@ import loadScript from '../../shared/utils/load-script'
 			const vidExtensions = ['mp4']
 			const assetPath = `${_row.cdn}/wp-content/projects/2025/gaza-archives/assets`
 
-			let assetsHTML = '<div class="gaza-header__posts" data-rellax-speed="2" data-rellax-xs-speed="4">'
+			let mobileParallax = '', desktopParallax = ''
+			if (window.gazaArchive && gazaArchive.parallax) {
+				const mobileSpeed = gazaArchive.mobileSpeed ? gazaArchive.mobileSpeed : 4
+				const desktopSpeed = gazaArchive.desktopSpeed ? gazaArchive.desktopSpeed : 2
+				mobileParallax = `data-rellax-xs-speed="${mobileSpeed}"`
+				desktopParallax = `data-rellax-speed="${desktopSpeed}"`
+			}
+
+			let assetsHTML = `<div class="gaza-header__posts" ${desktopParallax} ${mobileParallax}>`
 			config.assets.forEach(asset => {
 				let assetHTML = ''
 				const extension = asset.split('.').pop()
@@ -109,12 +117,7 @@ import loadScript from '../../shared/utils/load-script'
 					}
 				}
 			})
-			window.addEventListener('debouncedresize', () => this.setScreenHeight())
-		},
-
-		setScreenHeight() {
-			this.windowHeight = innerHeight
-			// document.documentElement.style.setProperty('--vh', `${this.windowHeight/100}px`);
+			window.addEventListener('debouncedresize', () => this.windowHeight = innerHeight)
 		},
 
 		setScene(headerTop, headerHeight) {
