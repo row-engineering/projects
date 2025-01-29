@@ -43,15 +43,13 @@ import loadScript from '../../shared/utils/load-script'
 			const vidExtensions = ['mp4']
 			const assetPath = `${_row.cdn}/wp-content/projects/2025/gaza-archives/assets`
 
-			let mobileParallax = '', desktopParallax = ''
+			let mobileParallax = ''
+			let desktopParallax = ''
 			if (window.gazaArchive && gazaArchive.parallax) {
-				const mobileSpeed = gazaArchive.mobileSpeed ? gazaArchive.mobileSpeed : 4
-				const desktopSpeed = gazaArchive.desktopSpeed ? gazaArchive.desktopSpeed : 2
-				mobileParallax = `data-rellax-xs-speed="${mobileSpeed}"`
-				desktopParallax = `data-rellax-speed="${desktopSpeed}"`
+				mobileParallax = `data-rellax-xs-speed="${this.mobileRellaxSpeed()}"`
 			}
 
-			let assetsHTML = `<div class="gaza-header__posts" ${desktopParallax} ${mobileParallax}>`
+			let assetsHTML = `<div class="gaza-header__posts" ${mobileParallax}>`
 			config.assets.forEach(asset => {
 				let assetHTML = ''
 				const extension = asset.split('.').pop()
@@ -61,10 +59,14 @@ import loadScript from '../../shared/utils/load-script'
 					assetHTML = `
 						<video class="gaza-header__posts-media" width="100%" height="100%" autoplay loop muted playsinline>
 							<source src="${assetPath}/${asset}" type="video/mp4">
-						</video>`
+						</video>
+					`
+				}
+				if (window.gazaArchive && gazaArchive.parallax) {
+					desktopParallax = `data-rellax-speed="${this.desktopRellaxSpeed()}"`
 				}
 				assetsHTML += `
-					<div class="gaza-header__posts-post">
+					<div class="gaza-header__posts-post" ${desktopParallax}>
 						${assetHTML}
 						<div class="gaza-header__posts-404">
 							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 88.1">
@@ -100,7 +102,24 @@ import loadScript from '../../shared/utils/load-script'
 
 		initParallax() {
 			document.body.classList.add('gaza--parallax')
-			this.rellax = new Rellax('.gaza-header__posts')
+			this.rellax = r.isMobile() ? new Rellax('.gaza-header__posts') : new Rellax('.gaza-header__posts-post')
+		},
+
+		desktopRellaxSpeed() {
+			let min = 1.8, max = 2
+			if (gazaArchive.parallaxSpeed && gazaArchive.parallaxSpeed.desktop) {
+				min = parseFloat(gazaArchive.parallaxSpeed.desktop[0])
+				max = parseFloat(gazaArchive.parallaxSpeed.desktop[1])
+			}
+			return Math.round((Math.random() * (max - min) + min) * 10) / 10
+		},
+
+		mobileRellaxSpeed() {
+			let speed = 4
+			if (gazaArchive.parallaxSpeed && gazaArchive.parallaxSpeed.mobile) {
+				speed = parseFloat(gazaArchive.parallaxSpeed.mobile)
+			}
+			return speed
 		},
 
 		watchScroll() {
