@@ -123,7 +123,7 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		watchScroll() {
-			window.addEventListener('scroll', () => {
+			const onScroll = () => {
 				const rect = this.postHeader.getBoundingClientRect()
 				if (rect.bottom >= this.windowHeight) {
 					if (!document.body.classList.contains('gaza--fixed-header')) {
@@ -135,7 +135,9 @@ import loadScript from '../../shared/utils/load-script'
 						document.body.classList.remove('gaza--fixed-header')
 					}
 				}
-			})
+				requestAnimationFrame(onScroll)
+			}
+			requestAnimationFrame(onScroll)
 			window.addEventListener('debouncedresize', () => this.windowHeight = innerHeight)
 		},
 
