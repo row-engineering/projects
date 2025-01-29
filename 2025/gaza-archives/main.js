@@ -42,8 +42,7 @@ import loadScript from '../../shared/utils/load-script'
 		insertAssets() {
 			const imgExtensions = ['jpg', 'jpeg', 'png', 'webp']
 			const vidExtensions = ['mp4']
-			const assetPath = `${_row.cdn}/wp-content/projects/2025/gaza-archives/assets`
-			// const assetPath = `https://fastly.restofworld.org/uploads/projects/2025/gaza-archives/assets`
+			const assetPath = 'https://fastly.restofworld.org/projects/2025/gaza-archives/assets'
 
 			let mobileParallax = ''
 			// if (window.gazaArchive && gazaArchive.parallax) {
@@ -54,12 +53,13 @@ import loadScript from '../../shared/utils/load-script'
 			config.assets.forEach(asset => {
 				let assetHTML = ''
 				const extension = asset.split('.').pop()
+				const assetSrc = `${assetPath}/${asset}?width=170&dpr=1.5`
 				if (imgExtensions.includes(extension)) {
-					assetHTML = `<img class="gaza-header__posts-media" src="${assetPath}/${asset}">`
+					assetHTML = `<img class="gaza-header__posts-media" src="${assetSrc}">`
 				} else if (vidExtensions.includes(extension)) {
 					assetHTML = `
 						<video class="gaza-header__posts-media" width="100%" height="100%" autoplay loop muted playsinline>
-							<source src="${assetPath}/${asset}" type="video/mp4">
+							<source src="${assetSrc}" type="video/mp4">
 						</video>
 					`
 				}
