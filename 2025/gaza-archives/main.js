@@ -43,7 +43,7 @@ import loadScript from '../../shared/utils/load-script'
 			const vidExtensions = ['mp4']
 			const assetPath = `${_row.cdn}/wp-content/projects/2025/gaza-archives/assets`
 
-			let assetsHTML = '<div class="gaza-header__posts">'
+			let assetsHTML = '<div class="gaza-header__posts" data-rellax-speed="2" data-rellax-xs-speed="3">'
 			config.assets.forEach(asset => {
 				let assetHTML = ''
 				const extension = asset.split('.').pop()
@@ -55,9 +55,8 @@ import loadScript from '../../shared/utils/load-script'
 							<source src="${assetPath}/${asset}" type="video/mp4">
 						</video>`
 				}
-				const rellaxSpeed = this.parallax ? `data-rellax-speed="${this.randomRellaxSpeed()}"` : ''
 				assetsHTML += `
-					<div class="gaza-header__posts-post" ${rellaxSpeed}>
+					<div class="gaza-header__posts-post">
 						${assetHTML}
 						<div class="gaza-header__posts-404">
 							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 88.1">
@@ -91,15 +90,9 @@ import loadScript from '../../shared/utils/load-script'
 			this.postHeader.insertAdjacentHTML('beforeend', introHTML)
 		},
 
-		randomRellaxSpeed() {
-			const min = gazaArchive.parallaxMin ? gazaArchive.parallaxMin : 1.8
-			const max = gazaArchive.parallaxMax ? gazaArchive.parallaxMax : 2
-			return Math.round((Math.random() * (max - min) + min) * 10) / 10
-		},
-
 		initParallax() {
 			document.body.classList.add('gaza--parallax')
-			this.rellax = new Rellax('.gaza-header__posts-post')
+			this.rellax = new Rellax('.gaza-header__posts')
 		},
 
 		watchScroll() {
