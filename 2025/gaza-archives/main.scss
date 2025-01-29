@@ -42,7 +42,7 @@ body.article--full {
 			position: absolute;
 			bottom: 0;
 			width: 100%;
-			min-height: calc(100 * var(--vh, 1vh));
+			min-height: 100vh;
 
 			&-post {
 				position: absolute;
