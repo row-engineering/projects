@@ -43,7 +43,7 @@ import loadScript from '../../shared/utils/load-script'
 			const vidExtensions = ['mp4']
 			const assetPath = `${_row.cdn}/wp-content/projects/2025/gaza-archives/assets`
 
-			let assetsHTML = '<div class="gaza-header__posts" data-rellax-speed="3">'
+			let assetsHTML = '<div class="gaza-header__posts">'
 			config.assets.forEach(asset => {
 				let assetHTML = ''
 				const extension = asset.split('.').pop()
@@ -99,7 +99,7 @@ import loadScript from '../../shared/utils/load-script'
 
 		initParallax() {
 			document.body.classList.add('gaza--parallax')
-			this.rellax = new Rellax('.gaza-header__posts')
+			this.rellax = new Rellax('.gaza-header__posts-post')
 		},
 
 		watchScroll() {
