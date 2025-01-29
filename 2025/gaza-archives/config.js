@@ -1,13 +1,13 @@
 const config = {
 	assets: [
+		'video-2.mp4',
 		'screenshot-2.jpg',
 		'screenshot-4.jpg',
 		'screenshot-8.jpg',
-		'video-2.mp4',
 		'screenshot-3.jpg',
+		'video-3.mp4',
 		'screenshot-7.jpg',
 		'screenshot-6.jpg',
-		'video-3.mp4',
 		'screenshot-9.jpg',
 		'screenshot-1.jpg',
 		'video-1.mp4',

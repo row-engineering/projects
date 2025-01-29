@@ -5,6 +5,7 @@ import loadScript from '../../shared/utils/load-script'
 	const GazaArchive = {
 		triggerPt: 0,
 		windowHeight: innerHeight,
+		isMobile: r.isMobile(),
 
 		postHeader: document.querySelector('.post-header'),
 		introText: document.getElementsByClassName('gaza-header__intro-text'),
@@ -21,7 +22,7 @@ import loadScript from '../../shared/utils/load-script'
 
 			this.triggerPts = this.sortTriggerPtsNumerically()
 
-			if (window.gazaArchive && gazaArchive.parallax) {
+			if (window.gazaArchive && gazaArchive.parallax && !this.isMobile) {
 				this.parallax = true
 			}
 
@@ -30,7 +31,7 @@ import loadScript from '../../shared/utils/load-script'
 			this.watchScroll()
 
 			if (this.parallax) {
-				loadScript( 'rellax/rellax.row.min.js', () => this.initParallax() )
+				this.initParallax()
 			}
 		},
 
@@ -42,12 +43,12 @@ import loadScript from '../../shared/utils/load-script'
 			const imgExtensions = ['jpg', 'jpeg', 'png', 'webp']
 			const vidExtensions = ['mp4']
 			const assetPath = `${_row.cdn}/wp-content/projects/2025/gaza-archives/assets`
+			// const assetPath = `https://fastly.restofworld.org/uploads/projects/2025/gaza-archives/assets`
 
 			let mobileParallax = ''
-			let desktopParallax = ''
-			if (window.gazaArchive && gazaArchive.parallax) {
-				mobileParallax = `data-rellax-xs-speed="${this.mobileRellaxSpeed()}"`
-			}
+			// if (window.gazaArchive && gazaArchive.parallax) {
+			// 	mobileParallax = `data-rellax-xs-speed="${this.mobileRellaxSpeed()}"`
+			// }
 
 			let assetsHTML = `<div class="gaza-header__posts" ${mobileParallax}>`
 			config.assets.forEach(asset => {
@@ -62,6 +63,7 @@ import loadScript from '../../shared/utils/load-script'
 						</video>
 					`
 				}
+				let desktopParallax = ''
 				if (window.gazaArchive && gazaArchive.parallax) {
 					desktopParallax = `data-rellax-speed="${this.desktopRellaxSpeed()}"`
 				}
@@ -101,8 +103,11 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		initParallax() {
-			document.body.classList.add('gaza--parallax')
-			this.rellax = r.isMobile() ? new Rellax('.gaza-header__posts') : new Rellax('.gaza-header__posts-post')
+			loadScript( 'rellax/rellax.row.min.js', () => {
+				document.body.classList.add('gaza--parallax')
+				this.rellax = new Rellax('.gaza-header__posts-post')
+				// this.rellax = r.isMobile() ? new Rellax('.gaza-header__posts') : new Rellax('.gaza-header__posts-post')
+			})
 		},
 
 		desktopRellaxSpeed() {
@@ -114,13 +119,13 @@ import loadScript from '../../shared/utils/load-script'
 			return Math.round((Math.random() * (max - min) + min) * 10) / 10
 		},
 
-		mobileRellaxSpeed() {
-			let speed = 4
-			if (gazaArchive.parallaxSpeed && gazaArchive.parallaxSpeed.mobile) {
-				speed = parseFloat(gazaArchive.parallaxSpeed.mobile)
-			}
-			return speed
-		},
+		// mobileRellaxSpeed() {
+		// 	let speed = 4
+		// 	if (gazaArchive.parallaxSpeed && gazaArchive.parallaxSpeed.mobile) {
+		// 		speed = parseFloat(gazaArchive.parallaxSpeed.mobile)
+		// 	}
+		// 	return speed
+		// },
 
 		watchScroll() {
 			const onScroll = () => {
@@ -138,7 +143,21 @@ import loadScript from '../../shared/utils/load-script'
 				requestAnimationFrame(onScroll)
 			}
 			requestAnimationFrame(onScroll)
-			window.addEventListener('debouncedresize', () => this.windowHeight = innerHeight)
+			
+			window.addEventListener('debouncedresize', () => {
+				this.windowHeight = innerHeight
+				
+				if (r.isMobile() !== this.isMobile) {
+					this.isMobile = r.isMobile()
+					
+					if (this.isMobile && this.parallax) {
+						this.rellax.destroy()
+						document.body.classList.remove('gaza--parallax')
+					} else if (!this.isMobile && !this.parallax) {
+						this.initParallax()
+					}
+				}
+			})
 		},
 
 		setScene(headerTop, headerHeight) {

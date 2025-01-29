@@ -39,55 +39,71 @@ body.article--full {
 		/************ POSTS ************/
 
 		&__posts {
-			position: absolute;
-			bottom: 0;
+			position: relative;
 			width: 100%;
-			min-height: 100vh;
+			height: 100%;
 
 			&-post {
 				position: absolute;
-				width: 35vw;
+				width: 40vw;
 				height: auto;
 				display: flex;
 				border-radius: 10px;
 				overflow: hidden;
 
 				&:nth-child(1) {
-					top: -30vw;
+					top: 6vw;
 					left: 50%;
 				}
 				&:nth-child(2) {
-					top: 5%;
-					left: -5%;
+					top: 7%;
+					left: -3%;
 					z-index: 1;
 				}
 				&:nth-child(3) {
-					top: 15%;
+					top: 13%;
 					left: 65vw;
 				}
 				&:nth-child(4) {
-					top: 25%;
-					left: 10%;
+					top: 18%;
+					left: 12%;
 				}
 				&:nth-child(5) {
-					top: 55%;
-					left: 70%;
+					top: 27%;
+					left: 51%;
 				}
 				&:nth-child(6) {
-					top: 65%;
-					left: -10%;
+					top: 32%;
+					left: -4%;
 				}
 				&:nth-child(7) {
-					top: 75%;
-					left: 50%;
+					top: 39%;
+					left: 29%;
 				}
-				&:nth-child(8),
-				&:nth-child(9),
-				&:nth-child(10),
-				&:nth-child(11),
-				&:nth-child(12),
+				&:nth-child(8) {
+					top: 48%;
+					left: 67%;
+				}
+				&:nth-child(9) {
+					top: 52%;
+					left: 14%;
+				}
+				&:nth-child(10) {
+					top: 59%;
+					left: 45%;
+				}
+				&:nth-child(11) {
+					top: 65%;
+					left: 10%;
+				}
+				&:nth-child(12) {
+					top: 71%;
+					left: 68%;
+					z-index: 1;
+				}
 				&:nth-child(13) {
-					display: none;
+					top: 76%;
+					left: 2%;
 				}
 
 				@media (orientation: landscape) or (min-width: $tablet) {
@@ -123,14 +139,6 @@ body.article--full {
 						left: 68%;
 						z-index: 1;
 					}
-					&:nth-child(8),
-					&:nth-child(9),
-					&:nth-child(10),
-					&:nth-child(11),
-					&:nth-child(12),
-					&:nth-child(13) {
-						display: block;
-					}
 					&:nth-child(8) {
 						top: 60%;
 						left: 25%;
@@ -156,35 +164,6 @@ body.article--full {
 						top: 80%;
 						left: 62%;
 					}
-					// &:nth-child(14) {
-					// 	top: 107%;
-					// 	left: 80%;
-					// }
-					// &:nth-child(15) {
-					// 	top: 140%;
-					// 	left: -3%;
-					// }
-					// &:nth-child(16) {
-					// 	top: 130%;
-					// 	left: 45%;
-					// }
-					// &:nth-child(17) {
-					// 	top: 156%;
-					// 	left: 68%;
-					// 	z-index: 1;
-					// }
-					// &:nth-child(18) {
-					// 	top: 160%;
-					// 	left: 25%;
-					// }
-					// &:nth-child(19) {
-					// 	top: 180%;
-					// 	left: 55%;
-					// }
-					// &:nth-child(20) {
-					// 	top: 165%;
-					// 	left: 90%;
-					// }
 				}
 			}
 
@@ -232,6 +211,12 @@ body.article--full {
 						line-height: 1.3;
 					}
 				}
+			}
+
+			@media (min-width: $tablet) {
+				position: absolute;
+				bottom: 0;
+				height: 100vh;
 			}
 		}
 
@@ -354,10 +339,16 @@ body.article--full {
 
 	&.gaza--fixed-header {
 		.masthead,
-		.gaza-header__posts,
 		.gaza-header__intro-text {
 			/* stylelint-disable-next-line declaration-no-important */
 			position: fixed !important;
+		}
+
+		@media (min-width: $tablet) {
+			.gaza-header__posts {
+				/* stylelint-disable-next-line declaration-no-important */
+				position: fixed !important;
+			}
 		}
 	}
 
