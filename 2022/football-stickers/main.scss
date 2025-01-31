@@ -79,8 +79,8 @@
       &-wrapper {
         display: flex;
         column-gap: 10px;
-        max-width: 992px;
-        z-index: 15;
+        max-width: $desktop;
+        z-index: 14;
         position: relative;
       }
 
