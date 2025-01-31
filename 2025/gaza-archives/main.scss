@@ -471,4 +471,128 @@ body.article--full {
 			}
 		}
 	}
+
+	/***********
+	* TIMELINE *
+	************/
+
+	.gaza-timeline {
+		position: relative;
+		width: calc(100vw - 40px);
+		max-width: $maxwidth;
+		padding: 0 20px;
+		margin-bottom: 20px;
+		border-top: 1px solid var(--accent);
+		border-bottom: 5px solid var(--accent);
+		overflow-x: hidden;
+
+		&__wrapper {
+			display: flex;
+			width: 100vw;
+			padding: 0 20px;
+			margin-left: -40px;
+			overflow-x: scroll;
+			scroll-snap-type: x mandatory;
+			@include hide-scrollbar();
+		}
+
+		&__item {
+			width: 300px;
+			flex: calc(100vw - 40px) 1 0;
+			margin: 70px 35px 50px;
+			scroll-snap-align: start;
+			scroll-margin-left: 20px;
+			scroll-snap-stop: always;
+
+			&--title {
+				border-right: 1px dashed var(--accent);
+				margin: 50px 0;
+				padding-right: 40px;
+
+				h3 {
+					font-family: $sans-serif;
+					color: white;
+					font-size: 2.2rem;
+					line-height: 1.5125;
+					font-weight: bold;
+					margin-bottom: 24px;
+				}
+			}
+
+			span {
+				font-family: $monospace;
+				font-weight: 700;
+				color: white;
+				font-size: 4rem;
+
+				&::before {
+					content: '';
+					display: block;
+					border-bottom: 2px dashed var(--accent);
+					width: calc(100% - 35px);
+					margin-left: 35px;
+					margin-bottom: -20px;
+				}
+
+				&::after {
+					content: '';
+					display: block;
+					width: 21px;
+					height: 2px;
+					background-color: var(--accent);
+					margin-left: 4px;
+				}
+			}
+
+			p {
+				font-family: $serif;
+				color: white;
+				font-size: 1.8rem;
+				line-height: 1.5;
+				margin-top: 1em;
+			}
+
+			&:last-child {
+				margin-right: 0;
+				padding-right: 5px;
+
+				span::before {
+					width: 0;
+				}
+			}
+		}
+
+		@media (min-width: 500px) {
+			&__item {
+				flex-basis: 350px;
+
+				span::before {
+					width: 360px;
+				}
+
+				&:last-child {
+					margin-right: 15px;
+				}
+			}
+		}
+
+		@media (min-width: $mw-minus) {
+			&__wrapper {
+        padding: 0 calc(((100vw - $mw-minus) / 2) + 10px);
+			}
+
+			&__item {
+				scroll-margin-left: calc(((100vw - $mw-minus) / 2) + 10px);
+			}
+		}
+
+		@media (min-width: $mw-plus) {
+			padding: 0;
+	
+			&__wrapper {
+				padding: 0 calc((100vw - $mw-minus) / 2);
+    		margin-left: calc((100% - 100vw) / 2);
+			}
+		}
+	}
 }

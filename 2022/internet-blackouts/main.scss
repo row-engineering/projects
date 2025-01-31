@@ -622,7 +622,7 @@ body.blackouts.dark-mode {
     }
 
     @media (min-width: $maxwidth) and (max-width: $mw-plus) {
-      margin-left: calc((100vw - 1320px)/-2);
+      margin-left: calc((100vw - $maxwidth)/-2);
     }
 
     @media (min-width: $mw-minus) and (max-width: $mw-plus) {

@@ -1,3 +1,5 @@
+// https://restofworld.org/2022/blackouts/
+
 import config from './config'
 import loadScript from '../../shared/utils/load-script'
 
@@ -28,6 +30,7 @@ import loadScript from '../../shared/utils/load-script'
 
 			this.insertAssets()
 			this.insertText()
+			this.insertTimeline()
 			this.watchScroll()
 
 			if (this.parallax) {
@@ -102,6 +105,42 @@ import loadScript from '../../shared/utils/load-script'
 			this.postHeader.insertAdjacentHTML('beforeend', introHTML)
 		},
 
+		insertTimeline() {
+			const list = document.querySelector('h3 + p + ol')
+			if (list) {
+				const timeline = document.createElement('div')
+				timeline.className = 'gaza-timeline'
+
+				let timelineHTML = '<div class="gaza-timeline__wrapper">'
+
+				const listItems = list.querySelectorAll('li')
+				const description = list.previousElementSibling
+				const title = description.previousElementSibling
+
+				list.parentElement.removeChild(title)
+				list.parentElement.removeChild(description)
+
+				timelineHTML += `
+					<div class="gaza-timeline__item gaza-timeline__item--title">
+						<h3>${title.innerText}</h3>
+						<p>${description.innerText}</p>
+					</div>
+				`
+				for (let i = 0, l = listItems.length; i < l; i++) {
+					timelineHTML += `
+						<div class="gaza-timeline__item">
+							<span>${i + 1}</span>
+							<p>${listItems[i].innerText}</p>
+						</div>
+					`
+				}
+				timelineHTML += '</div>'
+
+				timeline.innerHTML = timelineHTML
+				list.parentElement.replaceChild(timeline, list)
+			}
+		},
+
 		initParallax() {
 			loadScript( 'rellax/rellax.row.min.js', () => {
 				document.body.classList.add('gaza--parallax')
@@ -143,13 +182,13 @@ import loadScript from '../../shared/utils/load-script'
 				requestAnimationFrame(onScroll)
 			}
 			requestAnimationFrame(onScroll)
-			
+
 			window.addEventListener('debouncedresize', () => {
 				this.windowHeight = innerHeight
-				
+
 				if (r.isMobile() !== this.isMobile) {
 					this.isMobile = r.isMobile()
-					
+
 					if (this.isMobile && this.parallax) {
 						this.rellax.destroy()
 						document.body.classList.remove('gaza--parallax')
