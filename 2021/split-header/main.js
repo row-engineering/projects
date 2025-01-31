@@ -19,18 +19,7 @@
 		getImgSrcset: function() {
 			const loaded = !!this.img.srcset
 			const srcset = loaded ? this.img.srcset : this.img.dataset.srcset
-			const imgUrl = srcset.match(/(\/[\w\d\/-]*)-[\d]{1,4}x[\d]{1,4}[-\d]*\.(jpg|jpeg|png|webp)\s[\d]+w/)
-			let newSrcset = srcset
-			if (imgUrl) {
-				const path = imgUrl[1]
-				const ext = imgUrl[2]
-				newSrcset = `
-					${path}-900x900.${ext} 900w,
-					${path}-640x640.${ext} 640w,
-					${path}-320x320.${ext} 320w,
-					${path}-160x160.${ext} 160w
-				`
-			}
+			const newSrcset = srcset.replaceAll('crop=16:9', 'crop=1:1')
 
 			return newSrcset
 		},
@@ -43,7 +32,7 @@
 			} else {
 				this.img.dataset.srcset = this.srcset
 			}
-			this.img.sizes = '(max-width: 768px) 100vw, 50vw'
+			this.img.sizes = '(min-width: 1320px) 660px, (min-width: 768px) 50vw, 100vw'
 			imgContainer.style.display = 'block'
 		}
 	}

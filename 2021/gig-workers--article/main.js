@@ -232,18 +232,7 @@
 
 				// srcset
 				const srcset = loaded ? source.srcset : source.dataset.srcset
-				const imgUrl = srcset.match(/(\/[\w\d\/-]*)-[\d]{1,4}x[\d]{1,4}[-\d]*\.(jpg|jpeg|png|webp)\s[\d]+w/)
-				let newSrcset = srcset
-				if (imgUrl) {
-					const path = imgUrl[1]
-					const ext = imgUrl[2]
-					newSrcset = `
-						${path}-900x900.${ext} 900w,
-						${path}-640x640.${ext} 640w,
-						${path}-320x320.${ext} 320w,
-						${path}-160x160.${ext} 160w
-					`
-				}
+				const newSrcset = srcset.replaceAll('crop=16:9', 'crop=1:1')
 				if (loaded) {
 					figure.classList.remove('unloaded')
 					figure.classList.remove('preload')
@@ -253,7 +242,7 @@
 				}
 
 				// sizes
-				img.sizes = '(min-width: 1440px) 720px, (min-width: 768px) 50vw, 100vw'
+				img.sizes = '(min-width: 1900px) 950px, (min-width: 768px) 50vw, 100vw'
 
 				// remove the <picture> element
 				figure = `

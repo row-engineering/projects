@@ -109,7 +109,7 @@ html {
 					width: 100%;
 					height: 100%;
 					position: absolute;
-				}			
+				}
 			}
 		}
 
@@ -120,7 +120,7 @@ html {
 			}
 		}
 
-		@media (orientation: landscape) and (max-aspect-ratio: 16/9) {
+		@media (orientation: landscape) and (max-aspect-ratio: 16/9) and (max-width: 1899px) {
 			#featured-video-player {
 				display: block;
         width: auto;
@@ -135,20 +135,19 @@ html {
 					width: 100%;
 					height: 100%;
 					position: absolute;
-				}			
+				}
 			}
 		}
 
 		@media (min-width: $maxwidth) {
-      
       #{$video-container} iframe {
         height: 56.25vw;
       }
 		}
 
 		@media (min-width: $media-max-width) {
-				#{$video-container},
-				.image__container {
+			#{$video-container},
+			.image__container {
 				width: 100vw;
 				max-width: $media-max-width;
 				margin-left: calc((100vw - $media-max-width)/2);
@@ -199,7 +198,7 @@ html {
 					&:not(.active) {
 						#featured-video-player {
 							margin-left: 0;
-						}	
+						}
 					}
 				}
 			}
@@ -658,7 +657,7 @@ html {
 				.gig-workers__data-background__video,
 				.image__container {
 					max-width: $maxwidth;
-					margin-left: 0;				
+					margin-left: 0;
 				}
 			}
 		}
