@@ -3,9 +3,9 @@
 
 body.article--full {
 
-	/********************
-	* ARTICLE OVERRIDES *
-	*********************/
+	/*********
+	* HEADER *
+	**********/
 
 	.post-header__image,
 	.post-header__text,
@@ -14,12 +14,12 @@ body.article--full {
 		display: none;
 	}
 
-	/*********
-	* HEADER *
-	**********/
-
 	.post-header {
-		height: 500vh;
+		height: 400vh;
+
+		@media (min-width: $tablet) {
+			height: min(700vh, 6300px);
+		}
 	}
 
 	.gaza-header {
@@ -28,6 +28,12 @@ body.article--full {
 		&__posts-404,
 		&__intro-text {
 			transition: opacity .5s ease;
+		}
+
+		&__posts,
+		&__intro,
+		&__intro-text {
+			width: min(100%, $media-max-width);
 		}
 
 		@media (min-width: $tablet) {
@@ -40,135 +46,160 @@ body.article--full {
 
 		&__posts {
 			position: relative;
-			width: 100%;
 			height: 100%;
 
 			&-post {
 				position: absolute;
-				width: 40vw;
+				width: min(48vw, 22vh);	// 22vh wide = ~40vh tall, which is the max to maintain the desired image layout 
 				height: auto;
 				display: flex;
 				border-radius: 10px;
 				overflow: hidden;
 
 				&:nth-child(1) {
-					top: 4%;
-					left: 50%;
+					top: 1.5%;
+					left: 48%;
 				}
 				&:nth-child(2) {
-					top: 9%;
-					left: -3%;
-					z-index: 1;
+					top: 8%;
+					left: -5%;
 				}
 				&:nth-child(3) {
-					top: 15%;
-					left: 64%;
+					top: 14%;
+					left: 61%;
 				}
 				&:nth-child(4) {
-					top: 21%;
-					left: 16%;
+					top: 20%;
+					left: 7%;
+					z-index: 1;
 				}
 				&:nth-child(5) {
-					top: 28%;
+					top: 27%;
 					left: 43%;
 				}
 				&:nth-child(6) {
-					top: 34%;
-					left: -7%;
+					top: 33%;
+					left: 7%;
 				}
 				&:nth-child(7) {
 					top: 39%;
-					left: 57%;
+					left: 62%;
 				}
 				&:nth-child(8) {
-					top: 46%;
-					left: 42%;
+					top: 44%;
+					left: -2%;
 				}
 				&:nth-child(9) {
-					top: 52%;
-					left: 14%;
-				}
-				&:nth-child(10) {
-					top: 59%;
-					left: 45%;
-				}
-				&:nth-child(11) {
-					top: 65%;
-					left: 10%;
-				}
-				&:nth-child(12) {
-					top: 71%;
-					left: 68%;
+					top: 51%;
+					left: 38%;
 					z-index: 1;
 				}
+				&:nth-child(10) {
+					top: 57%;
+					left: 6%;
+				}
+				&:nth-child(11) {
+					top: 62%;
+					left: 68%;
+				}
+				&:nth-child(12) {
+					top: 65%;
+					left: -11%;
+				}
 				&:nth-child(13) {
-					top: 76%;
-					left: 2%;
+					top: 70%;
+					left: 47%;
 				}
 
 				@media (orientation: landscape) or (min-width: $tablet) {
-					width: min(15vw, 285px);
-
+					width: min(18vw, 320px);
+	
 					&:nth-child(1) {
-						top: 5%;
-						left: 10%;
+						top: 17%;
+						left: 6%;
 					}
 					&:nth-child(2) {
 						top: -2%;
-						left: 35%;
+						left: 33%;
 						z-index: 1;
 					}
 					&:nth-child(3) {
-						top: -20%;
-						left: 62%;
+						top: 3%;
+						left: 59%;
+						z-index: 1;
 					}
 					&:nth-child(4) {
-						top: 7%;
-						left: 80%;
+						top: 19%;
+						left: 82%;
 					}
 					&:nth-child(5) {
-						top: 40%;
-						left: -3%;
+						top: 55%;
+						left: -6%;
 					}
 					&:nth-child(6) {
-						top: 30%;
-						left: 45%;
+						top: 65%;
+						left: 20%;
 					}
 					&:nth-child(7) {
-						top: 56%;
+						top: 45%;
+						left: 45%;
+					}
+					&:nth-child(8) {
+						top: 59%;
 						left: 68%;
 						z-index: 1;
 					}
-					&:nth-child(8) {
-						top: 60%;
-						left: 25%;
-					}
 					&:nth-child(9) {
-						top: 120%;
-						left: 55%;
+						top: 67%;
+						left: 92%;
 					}
 					&:nth-child(10) {
-						top: 65%;
-						left: 90%;
+						top: 100%;
+						left: 6%;
 					}
 					&:nth-child(11) {
-						top: 105%;
-						left: 10%;
+						top: 106%;
+						left: 32%;
 					}
 					&:nth-child(12) {
-						top: 98%;
-						left: 35%;
+						top: 100%;
+						left: 55%;
 						z-index: 1;
 					}
 					&:nth-child(13) {
-						top: 80%;
-						left: 62%;
+						top: 110%;
+						left: 80%;
 					}
 				}
 			}
 
 			&-media {
+				width: 100%;
 				opacity: 1;
+
+				&__mobile,
+				&__desktop {
+					width: 100%;
+					height: auto;
+				}
+
+				&__desktop {
+					display: none;
+				}
+
+				&__mobile {
+					display: block;
+				}
+
+				@media (orientation: landscape) or (min-width: $tablet) {
+					&__mobile {
+						display: none;
+					}
+
+					&__desktop {
+						display: block;
+					}
+				}
 			}
 
 			&-404 {
@@ -225,13 +256,12 @@ body.article--full {
 		&__intro {
 			position: absolute;
 			bottom: 0;
-			width: 100%;
 			height: 100vh;
+			z-index: 1;
 
 			&-text {
 				position: absolute;
 				bottom: 0;
-				width: 100%;
 				height: 100%;
 				display: flex;
 				flex-direction: column;
@@ -348,126 +378,6 @@ body.article--full {
 			.gaza-header__posts {
 				/* stylelint-disable-next-line declaration-no-important */
 				position: fixed !important;
-			}
-		}
-	}
-
-	&.gaza--parallax {
-		.post-header {
-			height: 500vh;
-
-			@media (min-width: $tablet) {
-				height: 700vh;
-			}
-		}
-
-		.gaza-header__posts-post {
-			width: 38vw;
-
-			&:nth-child(1) {
-				top: -11vw;
-				left: 50%;
-			}
-			&:nth-child(2) {
-				top: 17%;
-				left: -5%;
-				z-index: 1;
-			}
-			&:nth-child(3) {
-				top: 38%;
-				left: 65vw;
-			}
-			&:nth-child(4) {
-				top: 62%;
-				left: 10%;
-			}
-			&:nth-child(5) {
-				top: 82%;
-				left: 70%;
-			}
-			&:nth-child(6) {
-				top: 96%;
-				left: -10%;
-			}
-			&:nth-child(7) {
-				top: 117%;
-				left: 50%;
-			}
-			&:nth-child(8),
-			&:nth-child(9),
-			&:nth-child(10),
-			&:nth-child(11),
-			&:nth-child(12),
-			&:nth-child(13) {
-				display: none;
-			}
-
-			@media (orientation: landscape) or (min-width: $tablet) {
-				width: min(17vw, 320px);
-
-				&:nth-child(1) {
-					top: -2%;
-					left: 35%;
-					z-index: 1;
-				}
-				&:nth-child(2) {
-					top: 6%;
-					left: 62%;
-				}
-				&:nth-child(3) {
-					top: 17%;
-					left: 10%;
-				}
-				&:nth-child(4) {
-					top: 42%;
-					left: 82%;
-				}
-				&:nth-child(5) {
-					top: 44%;
-					left: 47%;
-				}
-				&:nth-child(6) {
-					top: 55%;
-					left: -3%;
-				}
-				&:nth-child(7) {
-					top: 70%;
-					left: 22%;
-				}
-				&:nth-child(8),
-				&:nth-child(9),
-				&:nth-child(10),
-				&:nth-child(11),
-				&:nth-child(12),
-				&:nth-child(13) {
-					display: block;
-				}
-				&:nth-child(8) {
-					top: 80%;
-					left: 68%;
-					z-index: 1;
-				}
-				&:nth-child(9) {
-					top: 90%;
-					left: 90%;
-				}
-				&:nth-child(10) {
-					top: 113%;
-					left: 10%;
-				}
-				&:nth-child(11) {
-					top: 119%;
-					left: 35%;
-					z-index: 1;
-				}
-				&:nth-child(12) {
-					top: 120%;
-					left: 55%;
-				}
-				&:nth-child(13) {
-					top: 130%;
-					left: 77%;
-				}
 			}
 		}
 	}

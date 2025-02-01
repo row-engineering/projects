@@ -24,16 +24,13 @@ import loadScript from '../../shared/utils/load-script'
 
 			this.triggerPts = this.sortTriggerPtsNumerically()
 
-			if (window.gazaArchive && gazaArchive.parallax && !this.isMobile) {
-				this.parallax = true
-			}
-
 			this.insertAssets()
 			this.insertText()
 			this.insertTimeline()
 			this.watchScroll()
 
-			if (this.parallax) {
+			if (!this.isMobile) {
+				this.parallax = true
 				this.initParallax()
 			}
 		},
@@ -43,36 +40,12 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		insertAssets() {
-			const imgExtensions = ['jpg', 'jpeg', 'png', 'webp']
-			const vidExtensions = ['mp4']
-			const assetPath = 'https://fastly.restofworld.org/projects/2025/gaza-archives/assets'
+			let assetsHTML = ''
 
-			let mobileParallax = ''
-			// if (window.gazaArchive && gazaArchive.parallax) {
-			// 	mobileParallax = `data-rellax-xs-speed="${this.mobileRellaxSpeed()}"`
-			// }
-
-			let assetsHTML = `<div class="gaza-header__posts" ${mobileParallax}>`
 			config.assets.forEach(asset => {
-				let assetHTML = ''
-				const extension = asset.split('.').pop()
-				const assetSrc = `${assetPath}/${asset}?width=170&dpr=1.5`
-				if (imgExtensions.includes(extension)) {
-					assetHTML = `<img class="gaza-header__posts-media" src="${assetSrc}">`
-				} else if (vidExtensions.includes(extension)) {
-					assetHTML = `
-						<video class="gaza-header__posts-media" width="100%" height="100%" autoplay loop muted playsinline>
-							<source src="${assetSrc}" type="video/mp4">
-						</video>
-					`
-				}
-				let desktopParallax = ''
-				if (window.gazaArchive && gazaArchive.parallax) {
-					desktopParallax = `data-rellax-speed="${this.desktopRellaxSpeed()}"`
-				}
 				assetsHTML += `
-					<div class="gaza-header__posts-post" ${desktopParallax}>
-						${assetHTML}
+					<div class="gaza-header__posts-post" data-rellax-speed="${this.desktopRellaxSpeed()}">
+						${this.getAssetHTML(asset)}
 						<div class="gaza-header__posts-404">
 							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 88.1">
 								<path d="M45.7,28.8c0-5.7,8.6-5.7,8.6,0v21.3c0,5.7-8.6,5.7-8.6,0V28.8z M46.6,12.2L11.5,70.8c-1.3,2.6,0.4,5.8,3.4,5.8h70   c3,0,4.8-3.3,3.4-5.9L53.3,12.1C51.7,9.7,48.1,9.8,46.6,12.2z M4.2,66.3L39,8.1c4.1-8.2,16.5-8.5,21.5-0.6   c9.9,15.1,27.6,43.1,35.2,58.8c4.8,8.2-1,18.8-10.8,18.9H14.9C5.1,85.1-0.5,74.8,4.2,66.3z M50,67.7c-2.4,0-4.4-1.9-4.4-4.3   c0-2.4,1.9-4.3,4.4-4.3c2.4,0,4.3,1.9,4.3,4.3C54.3,65.8,52.4,67.7,50,67.7z"/>
@@ -82,9 +55,49 @@ import loadScript from '../../shared/utils/load-script'
 					</div>
 				`
 			})
-			assetsHTML += '</div>'
+
+			assetsHTML = `<div class="gaza-header__posts">${assetsHTML}</div>`
 
 			this.postHeader.insertAdjacentHTML('beforeend', assetsHTML)
+		},
+
+		getAssetHTML(asset) {
+			const imgExtensions = ['jpg', 'jpeg', 'png', 'webp']
+			const vidExtensions = ['mp4']
+			const assetPath = 'https://fastly.restofworld.org/projects/2025/gaza-archives/assets'
+
+			if (!Array.isArray(asset)) {
+				asset = [asset]
+			}
+
+			let assetHTML = ''
+			
+			asset.forEach((fileName, idx) => {
+				let assetClass = []
+				if (idx === 0) {
+					assetClass.push('gaza-header__posts-media__mobile')
+				}
+				if (idx === asset.length - 1) {
+					assetClass.push('gaza-header__posts-media__desktop')
+				}
+				assetClass = assetClass.join(' ')
+
+				const extension = fileName.split('.').pop()
+				const assetSrc = `${assetPath}/${fileName}?width=170&dpr=1.5`
+				if (imgExtensions.includes(extension)) {
+					assetHTML += `<img class="${assetClass}" src="${assetSrc}">`
+				} else if (vidExtensions.includes(extension)) {
+					assetHTML += `
+						<video class="${assetClass}" width="100%" height="100%" autoplay loop muted playsinline>
+							<source src="${assetSrc}" type="video/mp4">
+						</video>
+					`
+				}
+			})
+
+			assetHTML = `<div class="gaza-header__posts-media">${assetHTML}</div>`
+
+			return assetHTML
 		},
 
 		insertText() {
@@ -145,26 +158,13 @@ import loadScript from '../../shared/utils/load-script'
 			loadScript( 'rellax/rellax.row.min.js', () => {
 				document.body.classList.add('gaza--parallax')
 				this.rellax = new Rellax('.gaza-header__posts-post')
-				// this.rellax = r.isMobile() ? new Rellax('.gaza-header__posts') : new Rellax('.gaza-header__posts-post')
 			})
 		},
 
 		desktopRellaxSpeed() {
 			let min = 1.8, max = 2
-			if (gazaArchive.parallaxSpeed && gazaArchive.parallaxSpeed.desktop) {
-				min = parseFloat(gazaArchive.parallaxSpeed.desktop[0])
-				max = parseFloat(gazaArchive.parallaxSpeed.desktop[1])
-			}
 			return Math.round((Math.random() * (max - min) + min) * 10) / 10
 		},
-
-		// mobileRellaxSpeed() {
-		// 	let speed = 4
-		// 	if (gazaArchive.parallaxSpeed && gazaArchive.parallaxSpeed.mobile) {
-		// 		speed = parseFloat(gazaArchive.parallaxSpeed.mobile)
-		// 	}
-		// 	return speed
-		// },
 
 		watchScroll() {
 			const onScroll = () => {
@@ -272,12 +272,12 @@ import loadScript from '../../shared/utils/load-script'
 	}
 
 	// utility function for calculating stops for config.js
-	window.calculateStops = function(start, interval, numStops) {
-		let stops = []
-		for (let i = 0; i < numStops; i++) {
-			const stop = Math.floor((start + (interval * i)) * 10) / 10
-			stops.push(stop)
-		}
-		return stops
-	}
+	// window.calculateStops = function(start, interval, numStops) {
+	// 	let stops = []
+	// 	for (let i = 0; i < numStops; i++) {
+	// 		const stop = Math.floor((start + (interval * i)) * 10) / 10
+	// 		stops.push(stop)
+	// 	}
+	// 	return stops
+	// }
 }())
