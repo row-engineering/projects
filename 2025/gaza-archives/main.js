@@ -5,10 +5,6 @@ import loadScript from '../../shared/utils/load-script'
 
 (function () {
 	const GazaArchive = {
-		triggerPt: 0,
-		windowHeight: innerHeight,
-		isMobile: r.isMobile(),
-
 		postHeader: document.querySelector('.post-header'),
 		introText: document.getElementsByClassName('gaza-header__intro-text'),
 		introPosts: document.getElementsByClassName('gaza-header__posts-media'),
@@ -22,7 +18,11 @@ import loadScript from '../../shared/utils/load-script'
 			this.postHeader.classList.add('scene-intro')
 			this.postHeader.innerHTML = ''
 
-			this.triggerPts = this.sortTriggerPtsNumerically()
+			this.triggerPt    = 0
+			this.windowHeight = innerHeight
+			this.isMobile     = r.isMobile()
+			this.autoplay     = !this.skipVideo()
+			this.triggerPts   = this.sortTriggerPtsNumerically()
 
 			this.insertAssets()
 			this.insertText()
@@ -33,6 +33,14 @@ import loadScript from '../../shared/utils/load-script'
 				this.parallax = true
 				this.initParallax()
 			}
+		},
+
+		skipVideo() {
+			const connection = navigator.connection || false;
+			const slowNetwork = connection && (connection.effectiveType.indexOf('3g') > -1 || connection.effectiveType.indexOf('2g') > -1)
+			const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+			
+			return (slowNetwork || reducedMotion)
 		},
 
 		sortTriggerPtsNumerically() {
@@ -87,8 +95,10 @@ import loadScript from '../../shared/utils/load-script'
 				if (imgExtensions.includes(extension)) {
 					assetHTML += `<img class="${assetClass}" src="${assetSrc}">`
 				} else if (vidExtensions.includes(extension)) {
+					const autoplay = this.autoplay ? 'autoplay' : ''
+					const posterSrc = assetSrc.replace('.mp4', '.jpg')
 					assetHTML += `
-						<video class="${assetClass}" width="100%" height="100%" autoplay loop muted playsinline>
+						<video class="${assetClass}" width="100%" height="100%" ${autoplay} loop muted playsinline poster="${posterSrc}">
 							<source src="${assetSrc}" type="video/mp4">
 						</video>
 					`
@@ -228,7 +238,7 @@ import loadScript from '../../shared/utils/load-script'
 				if (sceneConfig.media['post']) {
 					[...this.introPosts].forEach((el, idx) => {
 						const configIdx = idx % sceneConfig.media['post'].length
-    				el.style.opacity = sceneConfig.media['post'][configIdx]
+						el.style.opacity = sceneConfig.media['post'][configIdx]
 						if (el.tagName === 'VIDEO') {
 							sceneConfig.media['post'][configIdx] > 0 ? el.play() : el.pause()
 						}
