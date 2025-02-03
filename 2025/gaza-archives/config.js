@@ -1,18 +1,18 @@
 const config = {
 	assets: [
-		'screenshot-2.jpg',
-		'screenshot-4.jpg',
-		['screenshot-3.jpg', 'video-1.mp4'],
-		['video-1.mp4', 'screenshot-3.jpg'],
-		['screenshot-4.jpg', 'video-2.mp4'],
-		'screenshot-7.jpg',
-		'screenshot-6.jpg',
-		['screenshot-8.jpg', 'video-3.mp4'],
-		'screenshot-9.jpg',
-		'screenshot-1.jpg',
-		'screenshot-2.jpg',
-		'screenshot-3.jpg',
-		'screenshot-4.jpg',
+		'image-1.jpg',
+		'image-2.jpg',
+		['image-3.jpg', 'video-1.mp4'],
+		['video-1.mp4', 'image-3.jpg'],
+		['video-2.jpg', 'video-2.mp4'],
+		'image-4.jpg',
+		'image-5.jpg',
+		['video-3.jpg', 'video-3.mp4'],
+		'image-6.jpg',
+		'image-7.jpg',
+		'image-8.jpg',
+		'image-9.jpg',
+		'image-10.jpg'
 	],
 	text: [
 		{
