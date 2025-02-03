@@ -214,6 +214,7 @@ body.article--full {
 				height: 100%;
 				background: $pumice;
 				opacity: 0;
+				pointer-events: none;
 
 				svg,
 				span {
@@ -328,12 +329,20 @@ body.article--full {
 
 		@mixin text-active($opacity: 1) {
 			opacity: $opacity;
-			pointer-events: all;
+
+			p,
+			h1 {
+				pointer-events: all;
+			}
 		}
 
 		@mixin text-inactive() {
 			opacity: 0;
-			pointer-events: none;
+
+			p,
+			h1 {
+				pointer-events: none;
+			}
 		}
 
 		&.scene {
