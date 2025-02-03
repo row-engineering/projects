@@ -1,6 +1,16 @@
 @import '../../../../symlinked-styles/production/variables';
 @import '../inline-newsletter';
 
+.inline-newsletter {
+	&__media figure {
+		transform: rotate(14deg);
+	}
+
+	&__copy-header {
+		color: var(--white, white);
+	}
+}
+
 @media (min-width: $tablet) {
 	.inline-newsletter--digital-divinity {
 		.inline-newsletter__media figure {
