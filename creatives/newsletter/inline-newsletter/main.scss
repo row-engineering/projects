@@ -58,10 +58,6 @@
   &__copy {
     margin-bottom: 15px;
 
-    &-header {
-      color: var(--accent)
-    }
-
     &-body {
       display: block;
       margin-top: 10px;
@@ -103,6 +99,7 @@
       top: -45px;
       right: 20px;
       width: 110px;
+      transform: rotate(14deg);
     }
   }
 
@@ -186,6 +183,7 @@
           top: 10px;
           right: -65px;
           width: 255px;
+          transform: rotate(8deg);
         }
       }
     }

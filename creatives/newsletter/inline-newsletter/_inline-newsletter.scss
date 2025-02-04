@@ -4,7 +4,7 @@
   display: flex;
   color: var(--white, white);
   background: var(--bright);
-  padding: 30px 20px;
+  padding: 20px;
   min-height: 230px;
   border-radius: 10px;
 
@@ -56,47 +56,32 @@
   }
 
   &__copy {
-    margin-bottom: 10px;
-
-    &-header {
-      font-size: 2rem;
-      font-weight: bold;
-      color: var(--accent);
-    }
+    margin-bottom: 15px;
 
     &-body {
       display: block;
-      line-height: 1.4;
+      margin-top: 10px;
     }
   }
 
   &__form {
     .form {
-      &__field {
-        margin-bottom: 15px;
-        label {
-          padding: 0;
-          background-color: transparent;
-          color: var(--white, white);
-          border-bottom: 1px solid var(--white, white);
-          line-height: 37px;
-          text-transform: none;
-        }
-  
+      &__field label {
+        background-color: var(--white, white);
+        color: var(--ash, $ash);
+        line-height: 37px;
+        text-transform: uppercase;
       }
 
-      &__submit input.form__submit__btn {
-        color: var(--black, black);
-        background: var(--accent);
-        border: 1px solid var(--accent);
-        height: 30px;
+      &__submit input {
+        color: var(--bright);
+        background: var(--white, white);
         width: auto;
-        min-width: 135px;
 
         &:hover:not(:disabled) {
           color: var(--white, white);
-          background: transparent;
-          border: 1px solid var(--accent);
+          background: var(--bright);
+          border: 1px solid var(--white, white);
         }
       }
     }
@@ -105,14 +90,16 @@
   &__media {
     display: none;
     position: relative;
-    width: 105px;
+    width: 150px;
     flex-shrink: 0;
     pointer-events: none;
-    margin-left: 20px;
 
     figure {
       position: absolute;
-      bottom: -16px;
+      top: -45px;
+      right: 20px;
+      width: 110px;
+      transform: rotate(14deg);
     }
   }
 
@@ -124,21 +111,12 @@
   }
 
   @media (min-width: $tablet) {
-		&.inline-newsletter--digital-divinity {
-			.inline-newsletter__media figure {
-        width: 105px;
-        right: 25px;
-        top: -18px;
-			}
-		}
-
     &__container--stick {
       top: 70px;
     }
 
     &__content {
-      margin-right: 20px;
-      margin-left: 20px;
+      margin-right: 30px;
     }
 
     &__media {

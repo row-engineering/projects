@@ -52,7 +52,7 @@ window.subprops_config = {
 			'units': [
 				{
 					'id': 'inline-newsletter__container--global',
-					'url': '/wp-content/projects/creatives/newsletter/inline-newsletter/global-rebrand-v2/script.js',
+					'url': '/wp-content/projects/creatives/newsletter/inline-newsletter/global/script.js',
 				}
 			]
 		},
