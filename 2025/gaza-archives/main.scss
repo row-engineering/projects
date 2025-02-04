@@ -287,10 +287,9 @@ body.article--full {
 				p,
 				h1 {
 					font-family: $sans-serif;
-					font-size: 2rem;
-					line-height: 1.2;
+					font-size: 1.6rem;
+					line-height: 1.4;
 					letter-spacing: .2em;
-					font-weight: bold;
 					text-align: center;
 					text-transform: uppercase;
 					max-width: 800px;
@@ -309,7 +308,6 @@ body.article--full {
 					span {
 						display: block;
 						font-family: $monospace;
-						font-weight: normal;
 
 						&:first-child {
 							font-size: min(4.2rem, 8vw);
@@ -329,17 +327,17 @@ body.article--full {
 				@media (min-width: $tablet) {
 					p,
 					h1 {
-						font-size: 3rem;
+						font-size: 2rem;
 					}
 
 					h1 {
 						span {
 							&:first-child {
-								font-size: 7.3rem;
+								font-size: 5rem;
 							}
 
 							&:last-child {
-								font-size: 24rem;
+								font-size: 17rem;
 								margin-bottom: 0;
 							}
 						}
