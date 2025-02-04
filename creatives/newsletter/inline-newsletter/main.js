@@ -85,9 +85,14 @@ export const InlineNewsletter = {
 					<button class="inline-newsletter__close" aria-label="close newsletter signup">
 						<svg><use xlink:href="#X"></use></svg>
 					</button>
+					<div class="inline-newsletter__media">
+						<figure>
+							<img width="345" height="840" src="${this.nlConfig.image}" alt="Preview of newsletter on mobile device with protective case that looks like a bunny">
+						</figure>
+					</div>
 					<div class="inline-newsletter__content">
 						<div class="inline-newsletter__copy">
-							<span class="inline-newsletter__copy-header meta">
+							<span class="inline-newsletter__copy-header">
 								${this.nlConfig.head}
 							</span>
 							<span class="inline-newsletter__copy-body">
@@ -108,11 +113,6 @@ export const InlineNewsletter = {
 								</div>
 							</form>
 						</div>
-					</div>
-					<div class="inline-newsletter__media">
-						<figure>
-							<img width="345" height="840" src="${this.nlConfig.image}" alt="Preview of newsletter on mobile device with protective case that looks like a bunny">
-						</figure>
 					</div>
 				</div>
 			`

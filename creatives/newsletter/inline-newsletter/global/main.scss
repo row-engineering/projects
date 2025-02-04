@@ -1,1 +1,43 @@
 @import '../inline-newsletter';
+
+.inline-newsletter {
+	&__media figure {
+		transform: rotate(14deg);
+	}
+
+	&__copy {
+		margin-bottom: 15px;
+		&-header {
+			font-size: 1.6rem;
+			font-weight: normal;
+			color: var(--white, white);
+		}	
+		&-body {
+			margin-top: 10px;
+		}
+	}
+
+	&__form {
+    .form {
+      &__field label {
+        background-color: var(--white, white);
+        color: var(--ash, $ash);
+        line-height: 37px;
+        text-transform: uppercase;
+      }
+		}
+
+		&__submit input {
+			color: var(--bright);
+			background: var(--white, white);
+			width: auto;
+
+			&:hover:not(:disabled) {
+				color: var(--white, white);
+				background: var(--bright);
+				border: 1px solid var(--white, white);
+			}
+		}
+
+	}
+}
