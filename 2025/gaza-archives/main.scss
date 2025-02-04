@@ -3,6 +3,8 @@
 
 body.article--full {
 
+	$header-max-width: 1500px;
+
 	/*********
 	* HEADER *
 	**********/
@@ -16,9 +18,14 @@ body.article--full {
 
 	.post-header {
 		height: 400vh;
+		max-width: $header-max-width;
 
 		@media (min-width: $tablet) {
 			height: min(700vh, 6300px);
+		}
+
+		@media (min-width: $header-max-width) {
+			margin-left: calc(($header-max-width - $maxwidth) / 2 * -1);
 		}
 	}
 
@@ -33,7 +40,7 @@ body.article--full {
 		&__posts,
 		&__intro,
 		&__intro-text {
-			width: min(100%, $media-max-width);
+			width: min(100%, $header-max-width);
 		}
 
 		@media (min-width: $tablet) {
@@ -112,7 +119,7 @@ body.article--full {
 				}
 
 				@media (orientation: landscape) or (min-width: $tablet) {
-					width: min(18vw, 320px);
+					width: min(17vw, 260px);
 	
 					&:nth-child(1) {
 						top: 17%;

@@ -91,9 +91,9 @@ import loadScript from '../../shared/utils/load-script'
 				assetClass = assetClass.join(' ')
 
 				const extension = fileName.split('.').pop()
-				const sizes = '(min-width: 1900px) 320px, (orientation: landscape) 18vw, (min-width: 768px) 18vw, 48vw'
+				const sizes = '(min-width: 1500px) 255px, (orientation: landscape) 17vw, (min-width: 768px) 17vw, 48vw'
 				const assetSrc = `${assetPath}/${fileName}?width=180&dpr=1.5`
-				const assetSrcset = `${assetPath}/${fileName}?width=180&dpr=1.5 180w, ${assetPath}/${fileName}?width=320&dpr=1.5 320w`
+				const assetSrcset = `${assetPath}/${fileName}?width=180&dpr=1.5 270w, ${assetPath}/${fileName}?width=260&dpr=1.5 390w`
 				if (imgExtensions.includes(extension)) {
 					assetHTML += `<img class="${assetClass}" src="${assetSrc}" srcset="${assetSrcset}" sizes="${sizes}">`
 				} else if (vidExtensions.includes(extension)) {
@@ -101,7 +101,7 @@ import loadScript from '../../shared/utils/load-script'
 					const posterSrc = assetSrc.replace('.mp4', '.jpg')
 					assetHTML += `
 						<video class="${assetClass}" width="100%" height="100%" ${autoplay} loop muted playsinline poster="${posterSrc}">
-							<source src="${assetSrc}" srcset="${assetSrcset}" sizes="${sizes}" type="video/mp4">
+							<source srcset="${assetSrcset}" sizes="${sizes}" type="video/mp4">
 						</video>
 					`
 				}
