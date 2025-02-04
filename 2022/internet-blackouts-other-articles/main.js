@@ -4,6 +4,7 @@
   window.BlackoutsArticle = {
     init() {
       document.body.classList.add('blackouts')
+      document.body.classList.add('dark-mode')
       this.recircObserver()
       this.createStepThrough()
     },

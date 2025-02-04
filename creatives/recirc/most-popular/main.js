@@ -91,7 +91,6 @@ const MostPopular = {
 			if (images) {
 
 				[src, srcset] = this.getImgSrcs(images, '01-01')
-				console.log(src, 'imagesss')
 
 				if (src) {
 					imageHTML = `<img src="${src}" srcset="${srcset}" alt="" />`

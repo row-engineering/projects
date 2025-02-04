@@ -23,7 +23,12 @@
 	.pullquote {
 		position: relative;
 		margin-top: 40px;
-
+		
+		blockquote {
+			border-top: $default-border;
+			border-bottom: $accent-border;
+		}
+	
 		.preacher-emojis {
 			position: absolute;
 			top: 0;

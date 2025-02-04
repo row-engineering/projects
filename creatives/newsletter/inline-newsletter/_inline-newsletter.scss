@@ -3,10 +3,34 @@
 .inline-newsletter {
   display: flex;
   color: var(--white, white);
-  background: var(--bright);
+  background: $bright;
   padding: 30px 20px;
   min-height: 230px;
   border-radius: 10px;
+
+  .dark-mode & {
+    background: $bright-dark;
+
+    .inline-newsletter__copy-header {
+      color: $accent-dark;
+    }
+
+    .inline-newsletter__form {
+
+      input {
+        color: black;
+      }
+
+      .form__submit__btn {
+        background: $accent-dark;
+        border: 1px solid $accent-dark;
+        
+        &:hover:not(:disabled) {
+          border: 1px solid $accent-dark;
+        }
+      }  
+    }
+  }
 
   &__container {
     &--stick,
@@ -61,7 +85,10 @@
     &-header {
       font-size: 2rem;
       font-weight: bold;
-      color: var(--accent);
+      color: $accent;
+      line-height: 1.25;
+      margin-bottom: 5px;
+      display: inline-block;
     }
 
     &-body {
@@ -87,8 +114,8 @@
 
       &__submit input.form__submit__btn {
         color: var(--black, black);
-        background: var(--accent);
-        border: 1px solid var(--accent);
+        background: $accent;
+        border: 1px solid $accent;
         height: 30px;
         width: auto;
         min-width: 135px;
@@ -96,7 +123,7 @@
         &:hover:not(:disabled) {
           color: var(--white, white);
           background: transparent;
-          border: 1px solid var(--accent);
+          border: 1px solid $accent;
         }
       }
     }
@@ -143,6 +170,11 @@
 
     &__media {
       display: block;
+    }
+
+    &__copy-header {
+      display: inline;
+      line-height: 1.5;
     }
   }
 

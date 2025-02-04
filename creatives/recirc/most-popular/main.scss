@@ -10,6 +10,11 @@
 		overflow: visible;
 		background-color: var(--pastel);
 
+		html[class^='palette'] & {
+			background-color: transparent;
+			border: 1px solid var(--ash, $ash);
+		}
+
 		&__title {
 			color: var(--bright);
 			margin-bottom: 1.2rem;

@@ -86,6 +86,10 @@ body.article--full {
   }
 
   main .post {
+    .glossary__wrapper .card_container .card .front {
+      background: transparent;
+     }
+
     &.left,
     &.right,
     &.center {
