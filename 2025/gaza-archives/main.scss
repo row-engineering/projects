@@ -288,9 +288,8 @@ body.article--full {
 				h1 {
 					font-family: $sans-serif;
 					font-size: 1.6rem;
-					line-height: 1.4;
-					letter-spacing: .2em;
-					text-align: center;
+					line-height: 1.6;
+					letter-spacing: .1em;
 					text-transform: uppercase;
 					text-wrap: balance;
 					max-width: 680px;
@@ -303,6 +302,7 @@ body.article--full {
 				}
 
 				h1 {
+					text-align: center;
 					font-weight: normal;
 					/* stylelint-disable-next-line declaration-no-important */
 					max-width: unset !important;	// override headline balancer
@@ -321,6 +321,7 @@ body.article--full {
 							font-size: min(14rem, 27vw);
 							letter-spacing: .2em;
 							margin-right: -.2em;
+							line-height: 1;
 						}
 					}
 				}
@@ -328,7 +329,11 @@ body.article--full {
 				@media (min-width: $tablet) {
 					p,
 					h1 {
-						font-size: 2rem;
+						font-size: 1.8rem;
+					}
+
+					p {
+						text-align: center;
 					}
 
 					h1 {
@@ -339,7 +344,6 @@ body.article--full {
 
 							&:last-of-type {
 								font-size: 17rem;
-								margin-bottom: 0;
 							}
 						}
 					}
