@@ -287,7 +287,6 @@ body.article--full {
 				p,
 				h1 {
 					font-family: $sans-serif;
-					font-size: 1.6rem;
 					line-height: 1.6;
 					letter-spacing: .1em;
 					text-transform: uppercase;
@@ -301,9 +300,14 @@ body.article--full {
 					}
 				}
 
+				p {
+					font-size: 1.6rem;
+				}
+
 				h1 {
-					text-align: center;
+					font-size: 1.8rem;
 					font-weight: normal;
+					text-align: center;
 					/* stylelint-disable-next-line declaration-no-important */
 					max-width: unset !important;	// override headline balancer
 
@@ -314,36 +318,34 @@ body.article--full {
 						&:first-of-type {
 							font-size: min(4.2rem, 8vw);
 							letter-spacing: .5em;
-							margin-right: -.5em;
+							margin-right: -.3em;
 						}
 
 						&:last-of-type {
 							font-size: min(14rem, 27vw);
 							letter-spacing: .2em;
 							margin-right: -.2em;
-							line-height: 1;
 						}
 					}
 				}
 
 				@media (min-width: $tablet) {
-					p,
-					h1 {
-						font-size: 1.8rem;
-					}
-
 					p {
+						font-size: 1.8rem;
 						text-align: center;
 					}
 
 					h1 {
+						font-size: 2.3rem;
+					
 						span {
 							&:first-of-type {
 								font-size: 5rem;
+								margin-right: -.4em;
 							}
 
 							&:last-of-type {
-								font-size: 17rem;
+								font-size: 16.5rem;
 							}
 						}
 					}
