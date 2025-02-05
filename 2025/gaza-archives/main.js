@@ -101,7 +101,7 @@ import loadScript from '../../shared/utils/load-script'
 					const posterSrc = assetSrc.replace('.mp4', '.jpg')
 					assetHTML += `
 						<video class="${assetClass}" width="100%" height="100%" ${autoplay} loop muted playsinline poster="${posterSrc}">
-							<source srcset="${assetSrcset}" sizes="${sizes}" type="video/mp4">
+							<source src="${assetSrc}" sizes="${sizes}" type="video/mp4">
 						</video>
 					`
 				}
