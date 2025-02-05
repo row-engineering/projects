@@ -38,6 +38,11 @@
 		}
 	}
 
+	blockquote {
+		border-top: $default-border;
+		border-bottom: 5px solid var(--bright);
+	}
+
 	#mt_disclaimer_before + .flame.dropcap-accent{
 		display: none;
 	}
