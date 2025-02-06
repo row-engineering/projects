@@ -139,8 +139,8 @@ body.dark-mode {
 
 		&.button--selected {
 			color: black;
-			background-color: var(--dma);
-			border-color: var(--dma);
+			background-color: var(--pastel);
+			border-color: var(--pastel);
 		}
 
 		@media (max-width: 375px) {
@@ -169,8 +169,8 @@ body.dark-mode {
 
 			&.button--selected:hover:not(:disabled) {
 				color: black;
-				background-color: var(--dma);
-				border-color: var(--dma);
+				background-color: var(--pastel);
+				border-color: var(--pastel);
 			}
 		}
 	}
@@ -208,7 +208,7 @@ body.dark-mode {
 			}
 
 			&.saturate {
-				border: 1px solid var(--dma);
+				border: 1px solid var(--pastel);
 
 				img {
 					filter: saturate(1) brightness(1.1);
