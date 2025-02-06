@@ -30,9 +30,9 @@ import chatData from './data'
 
 		insertChat(container, content) {
 			const senderColor = content.config.sender.color ? content.config.sender.color : 'var(--bright)'
-			const recipientColor = content.config.recipient.color ? content.config.recipient.color : 'var(--accent)'
-			const senderTextColor = content.config.sender.textColor ? content.config.sender.textColor : 'white'
-			const recipientTextColor = content.config.recipient.textColor ? content.config.recipient.textColor : 'black'
+			const recipientColor = content.config.recipient.color ? content.config.recipient.color : 'var(--pastel)'
+			const senderTextColor = content.config.sender.textColor ? content.config.sender.textColor : 'var(--white, white)'
+			const recipientTextColor = content.config.recipient.textColor ? content.config.recipient.textColor : 'var(--black, black)'
 
 			container.className = 'chat'
 			container.style = `--senderColor: ${senderColor}; --recipientColor: ${recipientColor}; --senderTextColor: ${senderTextColor}; --recipientTextColor: ${recipientTextColor};`

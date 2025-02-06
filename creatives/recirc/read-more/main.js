@@ -79,12 +79,11 @@ const ReadMore = {
 			const images = (item.images && item.images.sizes) ? item.images.sizes : false
 			let imageHTML = ''
 
-			let src, srcset
 			if (images) {
-				[src, srcset] = this.getImgSrcs(images, '01-01')
+				let [src] = this.getImgSrcs(images, '01-01')
 
 				if (src) {
-					imageHTML = `<img src="${src}" srcset="${srcset}" alt="" />`
+					imageHTML = `<img src="${src}" alt="" />`
 					hasImages = true
 				}
 			}

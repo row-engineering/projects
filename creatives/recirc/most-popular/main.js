@@ -52,7 +52,6 @@ const MostPopular = {
 		try {
 			json = JSON.parse(response)
 			items = json.items || false
-			console.log(items)
 		} catch (e) {
 			console.log('Most Popular: Cannot parse data')
 			return
@@ -87,13 +86,12 @@ const MostPopular = {
 			const images = item.images.sizes || false
 			let imageHTML = ''
 
-			let src, srcset, sizes
 			if (images) {
 
-				[src, srcset] = this.getImgSrcs(images, '01-01')
+				let [src] = this.getImgSrcs(images, '01-01')
 
 				if (src) {
-					imageHTML = `<img src="${src}" srcset="${srcset}" alt="" />`
+					imageHTML = `<img src="${src}" alt="" />`
 					hasImages = true
 				}
 			}
