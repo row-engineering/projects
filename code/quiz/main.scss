@@ -140,7 +140,7 @@
 			}
 
 			&__answer {
-				background: var(--accent);
+				background: var(--pastel);
 				font-size: 1.8rem;
 				margin-top: 30px;
 				max-height: 0;
@@ -284,9 +284,7 @@
 	*	SUMMARY *
 	**********/
 	&-summary {
-		background-color: var(--accent);
 		padding: 40px;
-		margin-top: 40px;
 		width: calc(100vw - 40px);
 
 		&__msg {
