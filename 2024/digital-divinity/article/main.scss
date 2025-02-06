@@ -83,12 +83,12 @@ input:focus {
 		}
 
 		.masthead-navigation__cta .button {
-			&.campaign, .masthead-navigation__cta .campaign.form__submit__btn {
+			&.campaign {
 				background-color: #D74E45;
 				border:1px solid #D74E45;
 			}
-			
-			&.button--subtle, .masthead-navigation__cta .campaign.form__submit__btn:hover {
+
+			&.button--subtle:hover {
 				background-color: #D74E45;
 				border:1px solid #D74E45;
 			}
