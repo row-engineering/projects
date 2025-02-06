@@ -86,11 +86,19 @@ input:focus {
 			&.campaign {
 				background-color: #D74E45;
 				border:1px solid #D74E45;
+				&:hover {
+					background-color: transparent;
+					border: 1px solid white;
+				}
 			}
 
-			&.button--subtle:hover {
-				background-color: #D74E45;
-				border:1px solid #D74E45;
+			&.button--subtle {
+				background-color: transparent;
+				border: 1px solid white;
+				&:hover {
+					background-color: #D74E45;
+					border:1px solid #D74E45;	
+				}
 			}
 		}
 	}
@@ -701,6 +709,9 @@ input:focus {
 			
 			a {
 				border-bottom: 1px solid $bright-70;
+				&:hover {
+					color: $bright-70;
+				}
 			}
 			/********* SCREENSHOTS *********/
 			.image--screenshot-ios,
