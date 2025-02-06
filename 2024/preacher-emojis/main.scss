@@ -28,9 +28,8 @@
 			border-top: $default-border;
 			border-bottom: 5px solid var(--bright);
 
-			&::after, 
-			&::before {
-				content: none;
+			.highlight {
+				background: none;
 			}	
 		}
 	
