@@ -1,35 +1,35 @@
 const config = {
 	assets: [
-		['image-7.jpg', 'image-1.jpg'],
-		['image-3.jpg', 'image-7.jpg'],
-		['image-2.jpg', 'video-1.mp4'],
-		['video-1.mp4', 'image-2.jpg'],
-		['image-10.jpg', 'video-2.mp4'],
-		['image-4.jpg', 'image-8.jpg'],
-		['image-8.jpg', 'image-4.jpg'],
-		['video-3.jpg', 'video-3.mp4'],
-		['image-5.jpg', 'image-9.jpg'],
-		['video-2.jpg', 'image-3.jpg'],
-		['image-9.jpg', 'image-10.jpg'],
-		'image-6.jpg',
-		['image-1.jpg', 'image-5.jpg'],
+		['press.jpg', 'soldiers.jpg'],
+		['refugee-family.jpg', 'press.jpg'],
+		['water-girls.jpg', 'displacement.mp4'],
+		['displacement.mp4', 'water-girls.jpg'],
+		['hunger.jpg', 'burial.mp4'],
+		['mother-daughter.jpg', 'hospital.jpg'],
+		['hospital.jpg', 'mother-daughter.jpg'],
+		['explosion.jpg', 'explosion.mp4'],
+		['image-5.jpg', 'street.jpg'],
+		['burial.jpg', 'refugee-family.jpg'],
+		['street.jpg', 'hunger.jpg'],
+		'mourning.jpg',
+		['soldiers.jpg', 'image-5.jpg'],
 	],
 	text: [
 		{
 			type: 'intro',
 			content: [
-				'With communication blackouts and a physical blockade by Israel, nearly all of the war-time documentation from Gaza reached the outside world via social media.'
+				'Since the start of the Gaza war, gathering documentation has been perilous — and social media companies have taken down content shared from Palestine.'
 			]
 		},
 		{
 			type: 'intro',
 			content: [
-				'But what do you do when platforms are deleting these photos and videos — which may be lost forever?'
+				'So how do you preserve the memory of a conflict in the face of censorship and airstrikes?'
 			]
 		},
 		{
 			type: 'hed',
-			content: '<span>Archiving</span> <span>Gaza</span> The race to save evidence of war'
+			content: '<span>Archiving</span> <span>Gaza</span> The race to save the evidence of war.'
 		},
 	],
 	triggerPts: {
