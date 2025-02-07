@@ -1,5 +1,9 @@
 @import '../../symlinked-styles/production/variables';
 
+html {
+  --mast-accent: #D231A0;
+}
+
 .article--regular {
   // Default overrides
   --bright: #D231A0;
