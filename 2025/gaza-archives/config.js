@@ -29,7 +29,7 @@ const config = {
 		},
 		{
 			type: 'hed',
-			content: '<span>Archiving</span> <span>Gaza</span> The race to save the evidence of war.'
+			content: '<span>Archiving</span> <span>Gaza</span> The race to save the evidence of war'
 		},
 	],
 	triggerPts: {
