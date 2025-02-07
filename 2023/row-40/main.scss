@@ -3,7 +3,6 @@
 
 html {
 	scroll-padding-top: 80px;
-	--bright: #F91313;
 }
 
 .article {
@@ -11,6 +10,7 @@ html {
 	/* ARTICLE OVERRIDES */
 
 	--body: #FFF3E4;
+	--bright: #F91313;
 
 	.progress-bar,
 	.masthead-eyebrow,
