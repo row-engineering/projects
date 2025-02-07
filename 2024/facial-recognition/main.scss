@@ -4,6 +4,8 @@
 /*********************
 * ARTICLE OVERRIDES *
 *********************/
+.brand-new, 
+.brand-new body.facial-recognition.dark-mode,
 body.facial-recognition,
 body.facial-recognition.dark-mode {
 	--dmb: #00FFD1;
@@ -40,6 +42,10 @@ body.facial-recognition.dark-mode {
 		top: 80px;
 		z-index: 14;
 	}
+
+	.pullquote .highlight {
+    background: none;
+  }
 
 	@media (min-width: $tablet) {
 		.placement#read-more-article,

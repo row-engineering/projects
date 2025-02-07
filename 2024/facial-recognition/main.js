@@ -38,6 +38,7 @@
 
 		init() {
 			document.body.classList.add('facial-recognition')
+			document.body.classList.add('dark-mode')
 
 			this.headings = [...document.querySelectorAll('.post-content h5 + h2')]
 			this.sections = []

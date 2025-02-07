@@ -1,8 +1,10 @@
 @import '../../symlinked-styles/production/variables';
 @import '../tech-markets/main';
 
+.brand-new .page--article {
+	--bright: #78FFBB;
+}
 .post--full {
-
 	/* HEADER */
 
 	.post-header {
