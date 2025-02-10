@@ -8,11 +8,11 @@ const config = {
 		['mother-daughter.jpg', 'hospital.jpg'],
 		['hospital.jpg', 'mother-daughter.jpg'],
 		['explosion.jpg', 'explosion.mp4'],
-		['image-5.jpg', 'street.jpg'],
+		['cookfire.jpg', 'street.jpg'],
 		['burial.jpg', 'refugee-family.jpg'],
 		['street.jpg', 'hunger.jpg'],
 		'mourning.jpg',
-		['soldiers.jpg', 'image-5.jpg'],
+		['soldiers.jpg', 'cookfire.jpg'],
 	],
 	text: [
 		{
