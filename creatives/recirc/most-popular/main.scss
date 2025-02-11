@@ -10,7 +10,7 @@
 		overflow: visible;
 		background-color: var(--pastel);
 
-		html[class^='palette'] & {
+		article[data-flags*='has-custom-color-palette'] & {
 			background-color: transparent;
 			border: 1px solid var(--ash, $ash);
 		}
