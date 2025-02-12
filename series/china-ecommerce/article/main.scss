@@ -62,6 +62,7 @@
 
 			&.bottom::after {
 				border-bottom: 10px solid var(--white, white);
+				border-top: 7px solid transparent;
 			}
 		}
 	}
