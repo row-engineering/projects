@@ -2,7 +2,8 @@
 @import '../../symlinked-styles/production/helpers';
 
 .blackouts,
-body.blackouts.dark-mode {
+body.blackouts.dark-mode,
+.brand-new body.dark-mode:not(.shadow-ban) {
   // always dark mode
   --white: #{$basalt};
   --black: #EEE;
@@ -12,11 +13,14 @@ body.blackouts.dark-mode {
   --pumice: #{$ash};
   --body: var(--white);
   --mast-color: var(--black);
-  --bright: var(--dmb);
+  --bright: #0DCC6C;
   --accent: var(--pumice);
-	--mast-accent: var(--bright);
+	--mast-accent: #0DCC6C;
+  --dmb: #0DCC6C;
   color: var(--black);
+}
 
+.blackouts {
   .progress-bar {
     background: white;
 

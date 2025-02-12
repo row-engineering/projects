@@ -1,6 +1,11 @@
 @import "../baubles/main";
 
 .china-ecommerce {
+	--body: var(--white, white);
+	--bright: #E45E00;
+	--dmb: #E45E00;
+	--mast-accent: var(--bright);
+	
 	&.dark-mode {
 		&.china-ecommerce--nav-open .china-ecommerce__nav-header {
 			border-bottom: 1px solid $basalt;
