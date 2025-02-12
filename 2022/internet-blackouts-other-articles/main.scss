@@ -1,10 +1,11 @@
 @import '../../symlinked-styles/production/variables';
 @import '../../symlinked-styles/production/helpers';
 
-
 .blackouts,
-body.blackouts.dark-mode {
+body.blackouts.dark-mode:not(.shadow-ban) {
   // always dark mode
+	--dmb: #0DCC6C;
+	--bright: var(--dmb);
   --white: #{$basalt};
   --black: #EEE;
   --charcoal: #DDD;
@@ -14,10 +15,11 @@ body.blackouts.dark-mode {
   --body: var(--white);
   --mast-color: var(--black);
 	--mast-accent: var(--bright);
-  --bright: var(--dmb);
   --accent: var(--pumice);
   color: var(--black);
+}
 
+.blackouts {
 	.post-subheader__meta {
 		border-bottom: none;
 	}

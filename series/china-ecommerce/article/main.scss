@@ -52,6 +52,20 @@
 		}
 	}
 
+	.explainer-tag {
+		.description {
+			background: var(--white, white);
+
+			&::after {
+				border-top: 10px solid var(--white, white);
+			}
+
+			&.bottom::after {
+				border-bottom: 10px solid var(--white, white);
+			}
+		}
+	}
+
 	#mt_disclaimer_before + .flame.dropcap-accent{
 		display: none;
 	}
