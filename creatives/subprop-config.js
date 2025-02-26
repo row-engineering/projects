@@ -107,6 +107,14 @@ window.subprops_config = {
 					}]
 				}
 			]
+		},
+		'article_end_promo': {
+			'units': [
+				{
+					'id': 'personalized-membership',
+					'url': '/wp-content/projects/creatives/donation/sustainer/main.js',
+				}
+			]
 		}
 	}
 };
