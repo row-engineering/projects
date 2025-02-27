@@ -1,3 +1,5 @@
+// https://restofworld.org/2024/cuba-dancers-social-media-restrictions/
+
 (function() {
 	const PhotoEssay = {
 		init() {
