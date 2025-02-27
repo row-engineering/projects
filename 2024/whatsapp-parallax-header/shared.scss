@@ -55,8 +55,14 @@
 
 .article--full .pullquote.pullquote-flourish {
 	blockquote {
+		position: relative;
 		flex-direction: row;
 		align-items: flex-end;
+
+		&::before {
+			position: absolute;
+			top: 30px;
+		}
 	}
 
 	img {
@@ -71,6 +77,12 @@
 		img {
 			height: 100px;
 			width: 100px;
+		}
+	}
+
+	@media (min-width: $desktop) {
+		blockquote::before {
+			top: 4rem;
 		}
 	}
 }
