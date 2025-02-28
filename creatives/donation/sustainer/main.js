@@ -106,7 +106,7 @@ const PersonalizedPromo = {
 		if (container) {
 			const fireGAViewEvent = function (entries) {
 				entries.forEach((entry) => {
-					gtag('event', 'view_promo', {
+					gtag('event', 'view_donor_promo', {
 						'count': this.count,
 						'type': this.isPersonalized ? 'personalized' : 'default',
 						'non_interaction': true
@@ -123,7 +123,7 @@ const PersonalizedPromo = {
 			const links = container.querySelectorAll('a')
 			links.forEach((link) => {
 				link.addEventListener('click', () => {
-					gtag('event', 'click_promo', {
+					gtag('event', 'click_donor_promo', {
 						'count': this.count,
 						'link_url': link.href,
 						'link_text': link.innerText.split(/[\n|\t]+/)[0],
