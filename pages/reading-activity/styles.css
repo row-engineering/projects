@@ -1,0 +1,20 @@
+.history-list {
+    list-style-type: none;
+    max-height: 126px;
+    overflow-y: auto;
+    background-color: white;
+    border: 1px solid #ccc;
+    padding: 6px 7px !important;
+}
+
+.history-list li {
+    padding: 0px 0;
+    border-bottom: 0;
+    font-size: 18px;
+    margin-bottom: 1px;
+}
+
+#reset-history {
+    margin: 0;
+    max-width: 160px;
+}
