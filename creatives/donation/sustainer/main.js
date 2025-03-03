@@ -74,7 +74,7 @@ const PersonalizedPromo = {
 					target="_parent"
 					class="sustainer_campaign-body">
 					<p>
-						${this.isPersonalized ? "You’re a fan!" : "Thanks for reading us!"} Please join hundreds of like-minded readers by becoming a member, and support our independent, nonprofit journalism by making a monthly donation. Members receive benefits like exclusive behind-the-scenes access, impact reports, and invitations to special events. Your donation supports our writers, editors, developers, fact-checkers, and artists who bring global tech stories — that can’t be found elsewhere — to light.
+						${this.isPersonalized ? 'You’re a fan!' : 'Thanks for reading us!'} Please join hundreds of like-minded readers by becoming a member, and support our independent, nonprofit journalism by making a monthly donation. Members receive benefits like exclusive behind-the-scenes access, impact reports, and invitations to special events. Your donation supports our writers, editors, developers, fact-checkers, and artists who bring global tech stories — that can’t be found elsewhere — to light.
 					</p>
 				</a>
 				<div class="sustainer_campaign-bottom">
