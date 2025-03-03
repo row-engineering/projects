@@ -23,7 +23,7 @@ const PersonalizedPromo = {
 	},
 
 	run(article = document.body) {
-		this.header = 'Support our award-winning global journalism'
+		this.header = 'Support independent, nonprofit journalism'
 		this.isPersonalized = false
 		this.count = 0 // count of number of articles read in period. 0 on non-personalized promo
 		this.checkPersonalization()
@@ -51,9 +51,9 @@ const PersonalizedPromo = {
 				const timeDiff = new Date().getTime() - since;
 				const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
 				const weekDiff = Math.ceil(daysDiff / 7);
-				const timeString = (weekDiff % 4 === 0) ? (`${weekDiff / 4 === 1 ? 'month' : weekDiff / 4 + ' months'}.`) : ((weekDiff === 1) ? 'week.' : weekDiff + ' weeks.')
+				const timeString = (weekDiff % 4 === 0) ? (`${weekDiff / 4 === 1 ? 'month' : weekDiff / 4 + ' months'}`) : ((weekDiff === 1) ? 'week' : weekDiff + ' weeks')
 				this.isPersonalized = true
-				this.header = `You've read <span>${this.count} stories</span> from us in the last <span>${timeString}</span>`
+				this.header = `You have read <span>${this.count} stories</span> from us in the last <span>${timeString}</span>.`
 			}
 		}
 	},
@@ -64,31 +64,31 @@ const PersonalizedPromo = {
 			const markup = `
 			<div class="sustainer_campaign${this.isPersonalized ? ' personalized' : ''}">
 				<a
-				href="https://restofworld.org/donate/"
+				href="https://www.restofworld.org/donate/sustainer25?utm_source=direct&utm_medium=${this.isPersonalized ? 'article_promo_personalized':'article_promo_default'}&utm_campaign=2025sustainer_campaign"
 				target="_parent"
 				class="sustainer_campaign-head">
 					<h3 class="subhead">${this.header}</h3>
 				</a>
 				<a
-					href="https://restofworld.org/donate/"
+					href="https://www.restofworld.org/donate/sustainer25?utm_source=direct&utm_medium=${this.isPersonalized ? 'article_promo_personalized':'article_promo_default'}&utm_campaign=2025sustainer_campaign"
 					target="_parent"
 					class="sustainer_campaign-body">
 					<p>
-						We rely like readers like you to support our most impactful journalism, and to keep the show on the road. Become a member by making a small donation monthly and get membership benefits like exclusive behind the scenes access, regular impact reports and free access to member events.			
+						${this.isPersonalized ? "You’re a fan!" : "Thanks for reading us!"} Please join hundreds of like-minded readers by becoming a member, and support our independent, nonprofit journalism by making a monthly donation. Members receive benefits like exclusive behind-the-scenes access, impact reports, and invitations to special events. Your donation supports our writers, editors, developers, fact-checkers, and artists who bring global tech stories — that can’t be found elsewhere — to light.
 					</p>
 				</a>
-				<div class="bottom">
+				<div class="sustainer_campaign-bottom">
 					<a
 						target="_parent"
 						class="sustainer_campaign-privacy-policy"
-						href="https://restofworld.org/donate/">
+						href="https://restofworld.org/about/privacy-reading-activity/">
 						<span>Learn more about our privacy policy</span>
 					</a>
 					<a
 						class="button"
 						target="_parent"
-						href="https://restofworld.org/donate/">
-						<span>Donate</span>
+						href="https://www.restofworld.org/donate/sustainer25?utm_source=direct&utm_medium=${this.isPersonalized ? 'article_promo_personalized':'article_promo_default'}&utm_campaign=2025sustainer_campaign">
+						<span>Support us</span>
 					</a>
 				</div>
 			</div>

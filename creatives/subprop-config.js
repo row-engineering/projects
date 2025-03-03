@@ -113,6 +113,10 @@ window.subprops_config = {
 				{
 					'id': 'personalized-membership',
 					'url': '/wp-content/projects/creatives/donation/sustainer/main.js',
+					"conditions": [{
+						"key": "environment",
+						"match": ['stag', 'dev']
+					}]
 				}
 			]
 		}
