@@ -81,7 +81,7 @@ const PersonalizedPromo = {
 					<a
 						target="_parent"
 						class="sustainer_campaign-privacy-policy"
-						href="https://restofworld.org/about/privacy-reading-activity/">
+						href="/about/privacy-reading-activity/">
 						<span>Learn more about our privacy policy</span>
 					</a>
 					<a
@@ -108,8 +108,7 @@ const PersonalizedPromo = {
 				entries.forEach((entry) => {
 					gtag('event', 'view_donor_promo', {
 						'count': this.count,
-						'type': this.isPersonalized ? 'personalized' : 'default',
-						'non_interaction': true
+						'type': this.isPersonalized ? 'Personalized' : 'Default',
 					})
 					const el = entry.target
 					observer.unobserve(el)

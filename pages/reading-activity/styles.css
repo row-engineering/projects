@@ -19,5 +19,6 @@
     max-width: 160px;
 }
 #reset-history:focus {
+    background-color: var(--bright);
     color: var(--white, white);
 }
