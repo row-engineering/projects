@@ -51,13 +51,14 @@ body {
 }
 
 .brand-new {
-	--bright: #0A15F2;
-	--accent: #FFECEC;
+	--bright: #242EF7;
+	--accent: #FFBEF0;
 	--body: #FFFFFF;
-	--pastel: #B0C6FF;
-	--dmb: #0A15F2;
-	--dma: #FFECEC;
+	--pastel: #E4F3F7;
+	--dmb: #242EF7;
+	--dma: #FFBEF0;
 	--dmo: #FFFFFF;
+	--body-accent: #0B2566;
 }
 
 .palette-10 {
@@ -138,8 +139,8 @@ body {
 	--ash: #cacaca;
 	--pumice: #555555;
 	--body: var(--white);
-	--bright: var(--dma);
-	--accent: var(--pumice);
+	--bright: #9EE9DF;
+	--accent: #D231A0;
 	--mast-accent: var(--dma);
 	--mast-color: var(--black);
 	color: var(--black);
