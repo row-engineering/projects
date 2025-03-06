@@ -9,7 +9,7 @@
   border-radius: 10px;
 
   .dark-mode & {
-    background: $body-dark;
+    background: #{$ash};
 
     .inline-newsletter__copy-header {
       color: $accent-dark;

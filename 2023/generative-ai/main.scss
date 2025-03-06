@@ -20,7 +20,7 @@ body.dark-mode {
   --accent: var(--pumice);
 	--mast-accent: var(--dma);
 	--mast-color: white;
-	--pastel: $body-dark;
+	--pastel: #{$ash};
   color: var(--black);
 }
 
