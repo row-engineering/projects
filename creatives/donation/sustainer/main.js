@@ -4,7 +4,8 @@ Personalized/Sustainer Donation Promo for Articles
 
 const PersonalizedPromo = {
 	init() {
-		if (_row.flags && (_row.flags.indexOf('has-custom-color-palette') > -1)) {
+		const supportedTemplates = ['regular', 'medium', 'full', 'contributor']
+		if ((_row.flags && (_row.flags.indexOf('hide-footer-promo') > -1)) || !supportedTemplates.includes(_row.template)) {
 			return
 		}
 
@@ -79,10 +80,10 @@ const PersonalizedPromo = {
 				</a>
 				<div class="sustainer_campaign-bottom">
 					<a
-						target="_parent"
+						target="_blank"
 						class="sustainer_campaign-privacy-policy"
 						href="/about/privacy-reading-activity/">
-						<span>Learn more about our privacy policy</span>
+						<span>About this message</span>
 					</a>
 					<a
 						class="button"

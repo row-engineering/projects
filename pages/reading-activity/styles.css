@@ -2,7 +2,7 @@
     list-style-type: none;
     max-height: 126px;
     overflow-y: auto;
-    background-color: white;
+    background-color: var(--white, white);
     border: 1px solid #ccc;
     padding: 6px 7px !important;
 }
