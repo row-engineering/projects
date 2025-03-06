@@ -65,17 +65,17 @@ const PersonalizedPromo = {
 			const markup = `
 			<div class="sustainer_campaign${this.isPersonalized ? ' personalized' : ''}">
 				<a
-				href="https://www.restofworld.org/donate/sustainer25?utm_source=direct&utm_medium=${this.isPersonalized ? 'article_promo_personalized':'article_promo_default'}&utm_campaign=2025sustainer_campaign"
+				href="https://www.restofworld.org/donate/sustainer25?utm_source=direct&utm_medium=${this.isPersonalized ? 'article_promo_personalized' : 'article_promo_default'}&utm_campaign=2025sustainer_campaign"
 				target="_parent"
 				class="sustainer_campaign-head">
 					<h3 class="subhead">${this.header}</h3>
 				</a>
 				<a
-					href="https://www.restofworld.org/donate/sustainer25?utm_source=direct&utm_medium=${this.isPersonalized ? 'article_promo_personalized':'article_promo_default'}&utm_campaign=2025sustainer_campaign"
+					href="https://www.restofworld.org/donate/sustainer25?utm_source=direct&utm_medium=${this.isPersonalized ? 'article_promo_personalized' : 'article_promo_default'}&utm_campaign=2025sustainer_campaign"
 					target="_parent"
 					class="sustainer_campaign-body">
 					<p>
-						${this.isPersonalized ? 'You’re a fan!' : 'Thanks for reading us!'} Please join hundreds of like-minded readers by becoming a member, and support our independent, nonprofit journalism by making a monthly donation. Members receive benefits like exclusive behind-the-scenes access, impact reports, and invitations to special events. Your donation supports our writers, editors, developers, fact-checkers, and artists who bring global tech stories — that can’t be found elsewhere — to light.
+						${this.isPersonalized ? 'We rely on readers like you to support our independent, nonprofit tech journalism. A small monthly donation directly supports our writers, editors, and fact-checkers—ensuring vital global tech stories remain independent and accessible to all. If our work matters to you, help sustain it today.' : 'Join a community of readers who value in-depth and impactful tech reporting. A monthly donation directly supports our writers, editors, fact-checkers, and designers—bringing untold global tech stories to light. Support journalism that makes a difference.'}
 					</p>
 				</a>
 				<div class="sustainer_campaign-bottom">
@@ -88,7 +88,7 @@ const PersonalizedPromo = {
 					<a
 						class="button"
 						target="_parent"
-						href="https://www.restofworld.org/donate/sustainer25?utm_source=direct&utm_medium=${this.isPersonalized ? 'article_promo_personalized':'article_promo_default'}&utm_campaign=2025sustainer_campaign">
+						href="https://www.restofworld.org/donate/sustainer25?utm_source=direct&utm_medium=${this.isPersonalized ? 'article_promo_personalized' : 'article_promo_default'}&utm_campaign=2025sustainer_campaign">
 						<span>Support us</span>
 					</a>
 				</div>
