@@ -90,8 +90,8 @@ window.subprops_config = {
 					'id': 'donation-2',
 					'url': '/wp-content/projects/creatives/donation/donation-2/index.html',
 					"conditions": [{
-						"key": "environment",
-						"match": ['stag', 'dev']
+						"key": "time",
+						"match": [ '2025-03-18T05:00:00.000Z', '2025-04-18T05:00:00.000Z']
 					}]
 				}
 			]
