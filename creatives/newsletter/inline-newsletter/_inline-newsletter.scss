@@ -3,14 +3,12 @@
 .inline-newsletter {
   display: flex;
   color: var(--white, white);
-  background: $bright;
+  background: var(--bright);
   padding: 30px 20px;
   min-height: 230px;
   border-radius: 10px;
 
   .dark-mode & {
-    background: #{$ash};
-
     .inline-newsletter__copy-header {
       color: $accent-dark;
     }
