@@ -39,6 +39,12 @@ article.page--event {
 	}
 
 	.event__content {
+		.speakers.events-fullwidth-section {
+			.section_content {
+				background-color: #555555;
+			}
+		}
+		
 		.events-fullwidth-section {
 			.section_content {
 				.header {

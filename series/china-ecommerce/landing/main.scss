@@ -12,9 +12,9 @@ body {
 
 	&.dark-mode:not(.shadow-ban) {
 		/* stylelint-disable-next-line declaration-no-important */
-		--mast-accent: #E45E00!important;
+		--mast-accent: #E45E00 !important;
 		/* stylelint-disable-next-line declaration-no-important */
-		--bright: #E45E00!important;
+		--bright: #E45E00 !important;
 		--dmb: #E45E00;
 	}
 }
