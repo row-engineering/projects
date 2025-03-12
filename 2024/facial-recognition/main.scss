@@ -22,7 +22,7 @@ body.facial-recognition.dark-mode {
 	--mast-accent: var(--dmb);
 	--bright: var(--dmb);
 	--accent: var(--pumice);
-	--pastel: $body-dark;
+	--pastel: #{$ash};;
 	color: var(--black);
 
 	.progress-bar {

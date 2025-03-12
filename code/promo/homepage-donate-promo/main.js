@@ -16,7 +16,7 @@ if (mainCC) {
 			iframe = 'new-palette'
 	}
 	
-	const iframeBase = `/wp-content/projects/code/promo/homepage-donate-promo/${iframe}.html`
+	const iframeBase = `/wp-content/projects/code/promo/homepage-donate-promo/${iframe}.html?1`
 	if (stubLink) {
 		const stub = stubLink.parentElement
 		let darkMode = document.body.classList.contains('dark-mode')
