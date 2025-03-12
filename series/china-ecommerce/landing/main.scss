@@ -1,5 +1,22 @@
 @import '../baubles/main';
 
+// override bright blue to orange
+
+html {
+	--mast-accent: #E45E00;
+}
+
+body {
+	--bright: #E45E00;
+	--dmb: #E45E00;
+
+	&.dark-mode:not(.shadow-ban) {
+		--mast-accent: #E45E00;
+		--bright: #E45E00;
+		--dmb: #E45E00;
+	}
+}
+
 /*********
 *	HEADER *
 *********/
