@@ -1,20 +1,5 @@
 <html>
 <head>
-  <script src="../common/script.js"></script>
-	<script> 
-	    document.addEventListener("DOMContentLoaded", function () {
-				const urlParams = new URLSearchParams(location.search);
-				const viewFrom = urlParams.get('location');
-        let links = document.querySelectorAll("a");
-        links.forEach((link) => {
-          link.href =
-            link.href +
-            "?utm_location=" +
-            viewFrom +
-            "_promo&utm_campaign=photo-contest";
-        });
-			})
-	</script>
   <link rel="stylesheet" href="../common/style.css?1"></link>
   <style>
 	.photo-promo__container {
@@ -117,6 +102,22 @@
 				}
 	}
   </style>
+  <script src="../common/script.js"></script>
+  <script> 
+      document.addEventListener("DOMContentLoaded", function () {
+        const urlParams = new URLSearchParams(location.search);
+        const viewFrom = urlParams.get('location');
+        let links = document.querySelectorAll("a");
+        links.forEach((link) => {
+          link.href =
+            link.href +
+            "?utm_location=" +
+            viewFrom +
+            "_promo&utm_campaign=photo-contest";
+        });
+      })
+  </script>
+  
 </head>
 <body>
     <div class="photo-promo__container">

@@ -1,42 +1,5 @@
 <html>
 	<head>
-		<script>
-			let container = "";
-			document.addEventListener("DOMContentLoaded", function () {
-				const params = new URLSearchParams(location.search);
-				const palette = params.get("palette");
-				let body = document.documentElement;
-				const darkMode = params.get("dark");
-				if (darkMode === "true") {
-					body.classList.add("dark-mode");
-				} else if (darkMode === "false") {
-					body.classList.remove("dark-mode");
-				}
-
-				if (palette) {
-					body.classList.add(palette);
-				}
-				const viewFrom = params.get("location");
-				container = document.querySelector(".donate__container");
-				let data = { height: container.clientHeight + 5, placement: viewFrom };
-				window.parent.postMessage(JSON.stringify(data), location.origin);
-				let links = container.querySelectorAll("a");
-				links.forEach((link) => {
-					link.href =
-						link.href +
-						"?utm_location=" +
-						viewFrom +
-						"_promo&utm_campaign=membership";
-				});
-			});
-
-			window.addEventListener("resize", () => {
-				const params = new URLSearchParams(location.search);
-				const viewFrom = params.get("location");
-				let data = { height: container.clientHeight + 5, placement: viewFrom };
-				window.parent.postMessage(JSON.stringify(data), location.origin);
-			});
-		</script>
 		<style>
 			@font-face {
 				font-family: "Input Mono";
@@ -302,6 +265,43 @@
 				}
 			}
 		</style>
+		<script>
+			let container = "";
+			document.addEventListener("DOMContentLoaded", function () {
+				const params = new URLSearchParams(location.search);
+				const palette = params.get("palette");
+				let body = document.documentElement;
+				const darkMode = params.get("dark");
+				if (darkMode === "true") {
+					body.classList.add("dark-mode");
+				} else if (darkMode === "false") {
+					body.classList.remove("dark-mode");
+				}
+
+				if (palette) {
+					body.classList.add(palette);
+				}
+				const viewFrom = params.get("location");
+				container = document.querySelector(".donate__container");
+				let data = { height: container.clientHeight + 5, placement: viewFrom };
+				window.parent.postMessage(JSON.stringify(data), location.origin);
+				let links = container.querySelectorAll("a");
+				links.forEach((link) => {
+					link.href =
+						link.href +
+						"?utm_location=" +
+						viewFrom +
+						"_promo&utm_campaign=membership";
+				});
+			});
+
+			window.addEventListener("resize", () => {
+				const params = new URLSearchParams(location.search);
+				const viewFrom = params.get("location");
+				let data = { height: container.clientHeight + 5, placement: viewFrom };
+				window.parent.postMessage(JSON.stringify(data), location.origin);
+			});
+		</script>
 	</head>
 	<body>
 		<div class="donate__container">
