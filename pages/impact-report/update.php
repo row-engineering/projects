@@ -11,6 +11,10 @@ https://restofworld.test/wp-content/projects/pages/impact-report/update.php?key=
 https://restofworld.test/wp-content/projects/pages/impact-report/code.js
 https://restofworld.test/wp-content/projects/pages/impact-report/styles.js
 
+This script will download the source HTML from the SquareSpace page and save it to a local file
+within its own folder. It will also look for local CSS and JS within that folder
+in case local changes are nesesary.
+
 */
 date_default_timezone_set('America/New_York');
 
@@ -19,14 +23,27 @@ header('X-Clacks-Overhead: GNU Terry Pratchett');
 
 class Impact_Report {
 
+	public  $config = array();
+
+	private $destination_dir = '';
+
 	public function __construct() {
 
 		$this->config = array(
 			'env'             => $this->getEnv(),
-			'source'          => 'https://sunfish-arugula-22c3.squarespace.com/?password=oxfordcomma',
-			'canonical_url'   => 'https://restofworld.org/impact-report/',
-			'destination_dir' => $this->manage_destination_dir(),
+			'source_host'     => 'https://sunfish-arugula-22c3.squarespace.com',
+			'canonical_url'   => 'https://restofworld.org/impact-report',
+
+		/*   New */
+			'password'         => 'oxfordcomma',
+			'map' => array(
+				'2024'  => '2024', /* /impact-report/2024/index.html */
+				'2023'  => '2023'  /* /impact-report/2023/index.html */
+			),
+			'index' => '2024',     /* /impact-report/index.html */
 		);
+
+		$this->destination_dir = $this->manage_destination_dir();
 
 		if ($this->config['env'] !== 'org') {
 			$this->config['canonical_url'] = str_replace('org', $this->config['env'], $this->config['canonical_url']);
@@ -36,13 +53,40 @@ class Impact_Report {
 
 	public function run($options = array()) {
 
-		$html = $this->getHTMLFromSource($this->config['source']);
-		$html = $this->modifyHTML($html);
+		$page = isset($_REQUEST['page']) ? $_REQUEST['page'] : $this->config['map'][0];
 
-		$this->saveHTMLToFile($html, $this->config['destination_dir'] . 'index.html');
+// print $page; exit;
+// print_r($this->config['map']); exit;
+
+		if (isset($this->config['map'][$page])) {
+			$is_index = ($page === $this->config['index']) ? true : false;
+			$this->get_by_page($page, $is_index);
+		} else {
+			echo "<p style=\"font:Arial, Helvetica;font-size:1.2em;\">Invalid year. Please try again.</p>";
+		}
+	}
+
+	private function get_by_page($page, $is_index) {
+
+		$page_dest_dir = $this->destination_dir . $page;
+		if (!file_exists($page_dest_dir)) {
+			mkdir($page_dest_dir, 0755, true);
+		}
+
+		$source_url = $this->config['source_host'] . '/' . $page . '?password=' . $this->config['password'];
+		$html   = $this->getHTMLFromSource( $source_url );
+		$html   = $this->modifyHTML($html);
+
+		$this->saveHTMLToFile($html, $page_dest_dir . '/index.html');
 		$this->saveHTMLToFile($html, './local.html');
 
-		echo "<p style=\"font:Arial, Helvetica;font-size:1.2em;\">Updated. <a href=\"{$this->config['canonical_url']}\" target=\"_blank\">Link</a></p>";
+		// Update index.html
+		if ($is_index) {
+			$this->saveHTMLToFile($html, $this->destination_dir . '/index.html');
+		}
+
+		$link = $this->config['canonical_url'] . '/' . $page . '/';
+		echo "<p style=\"font:Arial, Helvetica;font-size:1.2em;\">Updated. <a href=\"{$link}\" target=\"_blank\">{$page}</a></p>";
 	}
 
 	private function manage_destination_dir(){
@@ -56,10 +100,23 @@ class Impact_Report {
 
 	private function modifyHTML($html) {
 		$findReplaceList = array(
-			"    " => "",
-			"\n\n" => "",
+			"XXX" => "",
+			"XXX" => "",
+			"XXX" => "",
+			"XXX" => "",
+			"XXX" => "",
+			"XXX" => "",
+			"XXX" => "",
+			'<link rel="preconnect" href="https://use.typekit.net" crossorigin>' => "",
+			'<link rel="preconnect" href="https://p.typekit.net" crossorigin>' => "",
+			'<script type="text/javascript">try{Typekit.load();}catch(e){}</script>' => "",
+			"<!-- sunfish-arugula-22c3 -->" => "",
 			"<!-- This is Squarespace. -->" => "",
-			"https://sunfish-arugula-22c3.squarespace.com" => $this->config['canonical_url'],
+			"<!-- End of Squarespace Headers -->" => "",
+			$this->config['source_host'] => $this->config['canonical_url'],
+			"    " => "",
+			"   " => "",
+			"\n\n" => "",
 		);
 
 		// Don't index unless Production
