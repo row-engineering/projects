@@ -1,6 +1,6 @@
 const AudioPromo = {
 	init() {
-		const cacheString = window._row && window._row.cache_key && window._row.cache_key.projects ? '?cache=' + _row.cache_key.projects : ''
+		const cacheString = window._row && window._row.cacheKey && window._row.cacheKey.projects ? '?cache=' + _row.cacheKey.projects : ''
 		fetch('/wp-content/projects/creatives/audio/longreads-article/style.css' + cacheString).then(response => response.text()).then(stylesheet => {
 			var styleElement = document.createElement('style');
 			styleElement.textContent = stylesheet;
@@ -43,7 +43,7 @@ const AudioPromo = {
 				palette = document.querySelector('html').classList[0]
 			}
 
-			let markup = `<div class="audio-promo unloaded"><div class="closeBtn"><svg aria-label="Close"><use xlink:href="#X"></use></svg></div><iframe data-src="/wp-content/projects/creatives/audio/longreads-iframe/index.html?location=article&placement=${container.id}&promo=audio-promo&dark=${darkMode}&palette=${palette}&cache=${_row.cache_key.projects}" height="auto" scrolling="no" width="100%" title="Long Reads Audio Articles Promo"></iframe></div>`
+			let markup = `<div class="audio-promo unloaded"><div class="closeBtn"><svg aria-label="Close"><use xlink:href="#X"></use></svg></div><iframe data-src="/wp-content/projects/creatives/audio/longreads-iframe/index.html?location=article&placement=${container.id}&promo=audio-promo&dark=${darkMode}&palette=${palette}&cache=${_row.cacheKey.projects}" height="auto" scrolling="no" width="100%" title="Long Reads Audio Articles Promo"></iframe></div>`
 			container.insertAdjacentHTML('beforeend', markup)
 			container.style.display = 'block'
 			this.trackViews(article)
