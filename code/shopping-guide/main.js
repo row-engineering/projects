@@ -162,10 +162,10 @@ import ajax from '../../shared/utils/ajax'
 				const priceRange = parseFloat(item['price-usd']) < priceCeiling ? this.priceRange[0] : this.priceRange[1]
 				itemsHTML += `
 					<div class="shopping-guide__item" data-region="${item.region}" data-occasion="${occasion}" data-region="${item.region}" data-category="${itemType}" data-price="${priceRange}">
-						<figure class="shopping-guide__item-image image">
+						<figure class="shopping-guide__item-image image unloaded">
 							<div class="image__container">
 								<div class="image__wrapper">
-									<img src="/wp-content/projects/code/shopping-guide/images/${item['image']}">
+									<img src="${_row.fastlyCDN}/projects/code/shopping-guide/images/${item['image']}" loading="lazy">
 								</div>
 							</div>
 						</figure>

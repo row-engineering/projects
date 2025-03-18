@@ -1,5 +1,5 @@
 WF_Config = {
-	baseDir: '/wp-content/projects/2020/homescreens/',
+	baseDir: `${_row.fastlyCDN}/projects/2020/homescreens/`,
 	imageDir: 'images',
 	scripts: [
 		// noop

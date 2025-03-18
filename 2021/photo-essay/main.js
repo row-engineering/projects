@@ -296,21 +296,19 @@ import Lightbox from '../../code/lightbox/main'
 				const activeClass = i === 1 ? 'active' : ''
 
 				let srcset = `
-				/wp-content/uploads/2021/03/Square-WFH-${i}-400x400.jpg 400w,
-				/wp-content/uploads/2021/03/Square-WFH-${i}-600x600.jpg 600w,
-				/wp-content/uploads/2021/03/Square-WFH-${i}-900x900.jpg 900w,
-				/wp-content/uploads/2021/03/Square-WFH-${i}-1000x1000.jpg 1000w
+					${_row.fastlyCDN}/uploads/2021/03/Square-WFH-${i}.jpg?width=200&dpr=2&crop=1:1 400w,
+					${_row.fastlyCDN}/uploads/2021/03/Square-WFH-${i}.jpg?width=300&dpr=2&crop=1:1 600w,
+					${_row.fastlyCDN}/uploads/2021/03/Square-WFH-${i}.jpg?width=400&dpr=2&crop=1:1 800w,
+					${_row.fastlyCDN}/uploads/2021/03/Square-WFH-${i}.jpg?width=500&dpr=2&crop=1:1 1000w,
+					${_row.fastlyCDN}/uploads/2021/03/Square-WFH-${i}.jpg?width=800&dpr=2&crop=1:1 1600w
 				`
-				// img 6 is too small for 1600x1600
-				if (i !== 6) srcset += `, /wp-content/uploads/2021/03/Square-WFH-${i}-1600x1600.jpg 1600w`
 
 				imagesHTML += `
 					<img
 						class="${activeClass}"
 						data-idx="${i}"
-						data-srcset="${srcset}"
-						data-src="/wp-content/uploads/2021/03/Square-WFH-${i}-600x600.jpg"
-						src="/wp-content/uploads/2021/03/Square-WFH-${i}-40x40.jpg"
+						srcset="${srcset}"
+						src="${_row.fastlyCDN}/uploads/2021/03/Square-WFH-${i}.jpg?width=300&dpr=2&crop=1:1"
 					/>
 				`
 			}
@@ -371,7 +369,6 @@ import Lightbox from '../../code/lightbox/main'
 				this.headerImg.classList.remove('unloaded')
 
 				this.headerImgContainer.classList.remove('unloaded')
-				this.headerImgContainer.classList.remove('preload')
 				this.headerImgContainer.classList.add('loaded')
 
 				this.slideshowInitiated = true

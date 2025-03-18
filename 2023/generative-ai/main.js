@@ -64,15 +64,15 @@ import Lightbox from '../../code/lightbox/main'
 			let imagesHTML = '<div class="gener-ai__items">'
 
 			data[idx].images.forEach(image => {
-				const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
 				imagesHTML += `
 					<div class="gener-ai__item" data-stereotype="${image.stereotypes.join(',')}">
 						<figure class="gener-ai__item-image image">
 							<div class="image__container">
 								<div class="image__wrapper">
 									<img
-										data-src="${base}/wp-content/projects/2023/generative-ai/assets/${image.srcs.thumb}"
-										data-lightbox-src="${base}/wp-content/projects/2023/generative-ai/assets/${image.srcs.full}"
+										src="${_row.fastlyCDN}/projects/2023/generative-ai/assets/${image.srcs.thumb}"
+										data-lightbox-src="${_row.fastlyCDN}/projects/2023/generative-ai/assets/${image.srcs.full}"
+										loading="lazy"
 									/>
 								</div>
 							</div>

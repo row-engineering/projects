@@ -1,5 +1,5 @@
 const config = {
-	base: 'wp-content/uploads/2022/07',
+	base: `${_row.fastlyCDN}/uploads/2022/07`,
 	videos: {
 		header: [
 			{

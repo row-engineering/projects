@@ -31,13 +31,13 @@ const chats = [
 				color: '',
 				textColor: '',
 				name: 'Arjuna',
-				avatar: ' /wp-content/projects/2023/ai-chatbots/assets/arjuna.jpg'
+				avatar: `${_row.fastlyCDN}/projects/2023/ai-chatbots/assets/arjuna.jpg`
 			},
 			recipient: {
 				color: '',
 				textColor: '',
 				name: 'Gita AI',
-				avatar: '/wp-content/projects/2023/ai-chatbots/assets/gita-ai.jpg'
+				avatar: `${_row.fastlyCDN}/projects/2023/ai-chatbots/assets/gita-ai.jpg`
 			},
 		},
 		convo: [
@@ -67,7 +67,7 @@ const chats = [
 				color: '',
 				textColor: '',
 				name: false,
-				avatar: '/wp-content/projects/2023/ai-chatbots/assets/gita-gpt.jpg'
+				avatar: `${_row.fastlyCDN}/projects/2023/ai-chatbots/assets/gita-gpt.jpg`
 			},
 		},
 		convo: [

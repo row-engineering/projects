@@ -4,26 +4,26 @@
 			document.body.classList.add('uprising-video')
 			this.loadScript(this.run)
 			this.data = [{
-				'title': 'Were all fighting the giant: Gig workers around the world are finally organizing Video 1',
-				'videoId': '712164428',
-				'thumbnailSrc': 'https://restofworld.org/wp-content/uploads/2024/07/2024-P0067-Merino-16-768x432.jpg',
-				'releaseMonth': 'September'
+				title: 'Were all fighting the giant: Gig workers around the world are finally organizing Video 1',
+				videoId: '712164428',
+				thumbnailSrc: 'https://fastly.restofworld.org/uploads/2024/07/2024-P0067-Merino-16.jpg?width=400&dpr=2&crop=16:9',
+				releaseMonth: 'September'
 			},
 			{
-				'title': 'Video 2: Were all fighting the giant: Gig workers around the world are finally organizing',
-				'videoId': '712164428',
-				'thumbnailSrc': 'https://restofworld.org/wp-content/uploads/2024/07/2024-P0067-Merino-16-768x432.jpg',
-				'releaseMonth': 'October'
+				title: 'Video 2: Were all fighting the giant: Gig workers around the world are finally organizing',
+				videoId: '712164428',
+				thumbnailSrc: 'https://fastly.restofworld.org/uploads/2024/07/2024-P0067-Merino-16.jpg?width=400&dpr=2&crop=16:9',
+				releaseMonth: 'October'
 			}, {
-				'title': 'Video 3: Were all fighting the giant: Gig workers around the world are finally organizing',
-				'videoId': '712164428',
-				'thumbnailSrc': 'https://restofworld.org/wp-content/uploads/2024/07/2024-P0067-Merino-16-768x432.jpg',
-				'releaseMonth': 'October'
+				title: 'Video 3: Were all fighting the giant: Gig workers around the world are finally organizing',
+				videoId: '712164428',
+				thumbnailSrc: 'https://fastly.restofworld.org/uploads/2024/07/2024-P0067-Merino-16.jpg?width=400&dpr=2&crop=16:9',
+				releaseMonth: 'October'
 			}, {
-				'title': 'Video 4: Were all fighting the giant: Gig workers around the world are finally organizing',
-				'videoId': '712164428',
-				'thumbnailSrc': 'https://restofworld.org/wp-content/uploads/2024/07/2024-P0067-Merino-16-768x432.jpg',
-				'releaseMonth': 'October'
+				title: 'Video 4: Were all fighting the giant: Gig workers around the world are finally organizing',
+				videoId: '712164428',
+				thumbnailSrc: 'https://fastly.restofworld.org/uploads/2024/07/2024-P0067-Merino-16.jpg?width=400&dpr=2&crop=16:9',
+				releaseMonth: 'October'
 			},
 			]
 		},
@@ -124,14 +124,21 @@
 		insertPlaylist() {
 			let container = document.querySelector('.post-container')
 			if (container) {
-				let playlistHTML = '<div class="video-player__container"><div class="video-player__wrapper"><div class="video-player__block title"><h3>Gig Workers Rising</h3><p>Short description of the series go here over two or three lines.</p></div>'
+				let playlistHTML = `
+					<div class="video-player__container">
+						<div class="video-player__wrapper">
+							<div class="video-player__block title">
+								<h3>Gig Workers Rising</h3>
+								<p>Short description of the series go here over two or three lines.</p>
+							</div>
+				`
 				this.data.forEach((video, index) => {
 					playlistHTML += `
 					<div class="video-player__block">
 						<p class="meta video-idx" data-video-id=${video.videoId}>0${index + 1}</p>
 						<div class="video-player__block--main">
-						<div class="image unloaded"><img alt="Thumbnail for ${video.title}" src="${video.thumbnailSrc} data-src="${video.thumbnailSrc}"></div>
-						<h3>${video.title}</h3>
+							<div class="image unloaded"><img alt="Thumbnail for ${video.title}" src="${video.thumbnailSrc} loading="lazy"></div>
+							<h3>${video.title}</h3>
 						</div>
 					</div>`
 				})

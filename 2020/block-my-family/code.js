@@ -69,7 +69,7 @@ var BlockMyFamily = {
 		if (this.isMobile || this.is2G) {
 			image = image.replace('.png', '-160.png');
 		}
-		document.querySelector('#custom-header img').src = '/wp-content/projects/2020/block-my-family/' + image;
+		document.querySelector('#custom-header img').src = `${_row.fastlyCDN}/projects/2020/block-my-family/${image}`
 	},
 
 	buildStage: function() {

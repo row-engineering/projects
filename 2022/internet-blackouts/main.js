@@ -60,13 +60,13 @@
 				let fallbackVideo = header.querySelector('#featured-video-player iframe')
 				if (fallbackVideo && portraitVideo) {
 					fallbackVideo.setAttribute('data-src', portraitVideo)
-					fallbackVideo.setAttribute('src', portraitVideo)  
+					fallbackVideo.setAttribute('src', portraitVideo)
 				} else {
 					window.addEventListener('featuredvideo', function(e){
 						fallbackVideo = header.querySelector('#featured-video-player iframe')
 						if (fallbackVideo) {
 							fallbackVideo.setAttribute('data-src', portraitVideo)
-							fallbackVideo.setAttribute('src', portraitVideo)      
+							fallbackVideo.setAttribute('src', portraitVideo)
 						}
 					})
 				}
@@ -303,7 +303,7 @@
 					this.setEmbedFallbackImg(embed)
 				}
 			})
-			
+
 			if (window.LazyLoad) {
 				LazyLoad.observe()
 			} else {
@@ -318,23 +318,13 @@
 				const embedWrapper = embed.querySelector('.embed__wrapper')
 				const embedId = embedWrapper.id.replace('-index', '')
 				const img = imageWrapper.querySelector('img')
-				const loaded = !image.classList.contains('unloaded')
-				const imgDir = `/wp-content/projects/2022/internet-blackouts/embeds/${embedId}/fallbacks`
-	
-				let src, srcset
-				if (!loaded) {
-					src = 'data-src'
-					srcset = 'data-srcset'
-				} else {
-					src = 'src'
-					srcset = 'srcset'
-				}
-	
+				const imgDir = `${_row.fastlyCDN}/projects/2022/internet-blackouts/embeds/${embedId}/fallbacks`
+
 				imageWrapper.innerHTML = `
 					<picture>
-						<source ${srcset}="${imgDir}/desktop.png" media="(min-width: 768px)">
-						<source ${srcset}="${imgDir}/mobile.png" media="(max-width: 768px)">
-						<img sizes="${img.sizes}" ${src}="${imgDir}/mobile.png">
+						<source srcset="${imgDir}/desktop.png" media="(min-width: 768px)">
+						<source srcset="${imgDir}/mobile.png" media="(max-width: 768px)">
+						<img sizes="${img.sizes}" src="${imgDir}/mobile.png" loading="lazy">
 					</picture>
 				`
 			}

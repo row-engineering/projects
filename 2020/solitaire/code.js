@@ -150,7 +150,7 @@ var Solitaire = {
 			imgs.length = 6;
 		}
 
-		image.src = '/wp-content/projects/2020/solitaire/cards/' + imgs[ Math.floor(Math.random() * imgs.length) ] + '.png';
+		image.src = `${_row.fastlyCDN}/projects/2020/solitaire/cards/${imgs[ Math.floor(Math.random() * imgs.length) ]}.png`
 		return image;
 	},
 

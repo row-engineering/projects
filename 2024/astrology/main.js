@@ -23,8 +23,7 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		insertHeaderImages() {
-			const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
-			const path = `${base}/wp-content/projects/2024/astrology/assets`
+			const path = `${_row.fastlyCDN}/projects/2024/astrology/assets`
 
 			const headerImg = document.querySelector('.post-header__image .image__wrapper')
 			headerImg.innerHTML = ''
@@ -178,8 +177,7 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		setCardHTML() {
-			const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
-			const path = `${base}/wp-content/projects/2024/astrology/assets`
+			const path = `${_row.fastlyCDN}/projects/2024/astrology/assets`
 
 			const rightRailCards = document.querySelectorAll('.image--right-rail .image__container')
 			rightRailCards.forEach(card => {
@@ -188,10 +186,9 @@ import loadScript from '../../shared/utils/load-script'
 				const mainImg = card.querySelector('.image__wrapper')
 				mainImg.className = 'astrology-card__img'
 
-				const srcAttr = mainImg.dataset.src ? 'data-src' : 'src'
 				const imgHTML = `
 					<div class="image__wrapper astrology-card__img astrology-card__img--back">
-						<img ${srcAttr}="${path}/back.jpg">
+						<img src="${path}/back.jpg" loading="lazy">
 					</div>
 				`
 				card.insertAdjacentHTML('beforeend', imgHTML)
@@ -221,7 +218,7 @@ import loadScript from '../../shared/utils/load-script'
 			dividers.forEach(d => {
 				d.outerHTML = `
 					<span class="chapter_break">
-						<img src="/wp-content/projects/2024/astrology/assets/divider.png">
+						<img src="${_row.fastlyCDN}/projects/2024/astrology/assets/divider.png" loading="lazy">
 					</span>
 				`
 			})

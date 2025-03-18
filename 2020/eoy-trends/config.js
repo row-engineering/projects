@@ -1,5 +1,5 @@
 WF_Config = {
-	baseDir: '/wp-content/projects/2020/eoy-trends/',
+	baseDir: `${_row.fastlyCDN}/projects/2020/eoy-trends/`,
 	imageDir: 'images',
 	scripts: [ 'events.js' ],
 	styles: [

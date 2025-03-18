@@ -251,7 +251,7 @@ import loadScript from '../../shared/utils/load-script'
 						<${linkTag} class="uprising__nav-link ${linkClass}" ${linkLabel}>
 							<div class="image unloaded">
 								<div class="video-cover">${overlayContent}</div>
-								<img alt="Thumbnail for ${video.title}" data-src="${thumbnailImg}">
+								<img alt="Thumbnail for ${video.title}" src="${thumbnailImg}" loading="lazy">
 							</div>
 							<h3>${video.title}</h3>
 						</${linkTag}>
@@ -295,7 +295,7 @@ import loadScript from '../../shared/utils/load-script'
 					<div class="series-callout__desc">${this.series.description}</div>
 					<div class="series-callout__collab">
 						This series is a collaboration with
-						<a href="https://www.context.news/" aria-label="read more about context newsroom"><img src="/wp-content/projects/2024/gig-workers-rising/context-logo.svg" alt="context newsroom logo"></a>
+						<a href="https://www.context.news/" aria-label="read more about context newsroom"><img src="${_row.fastlyCDN}/projects/2024/gig-workers-rising/context-logo.svg" alt="context newsroom logo"></a>
 					</div>
 				`
 			}

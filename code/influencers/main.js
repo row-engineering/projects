@@ -48,7 +48,6 @@ import '../../shared/utils/template'
           inf['intro-bio']                !== '' &&
           inf['profile-image']            !== '' &&
           inf['profile-image-thumbnail']  !== '' &&
-          inf['profile-image-preload']    !== '' &&
           (inf.city !== '' || inf.country !== '')
         )
       })

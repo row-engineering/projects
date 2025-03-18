@@ -35,14 +35,14 @@ const TelegramPromo = {
 	insert(article) {
 		const container = article.querySelector('div.placement.telegram')
 		if (container) {
-      const imgSrc = `/wp-content/projects/creatives/telegram/assets/${this.version === 'duck' ? 'telegram-duck.gif' : 'telegram.png'}`
+      const imgSrc = `${_row.fastlyCDN}/projects/creatives/telegram/assets/${this.version === 'duck' ? 'telegram-duck.gif' : 'telegram.png'}`
       const imgAlt = this.version === 'duck' ? 'Cute GIF of the Telegram duck throwing a paper airplane' : 'Telegram logo'
       const externalLink = `https://restofworld.org/go/${this.version === 'duck' ? 'telegram-duck' : 'telegram-icon'}`
       const markup = `
 				<a class="telegram-promo" href="${externalLink}" target="_blank" data-version="${this.version}" data-action="click_telegram_promo">
 					<div class="telegram-promo__content">
 						<div class="telegram-promo__logo telegram-promo__logo--${this.version}">
-              <img src="${imgSrc}" aria-label="${imgAlt}">
+              <img src="${imgSrc}" aria-label="${imgAlt}" loading="lazy">
 						</div>
 						<div class="telegram-promo__copy">
 							Follow us on Telegram and get our stories wherever you are.

@@ -51,9 +51,9 @@ import chatData from './data'
 						const filenameMatches = msg.content.match(/<-- ([\w\-]+.(jpg|jpeg|png)) -->/)
 						if (filenameMatches) {
 							isImg = true
-							imgPath = `/wp-content/projects/2023/laughing-bento/assets/${filenameMatches[1]}`
+							imgPath = `${_row.fastlyCDN}/projects/2023/laughing-bento/assets/${filenameMatches[1]}`
 							alt = msg.alt ? msg.alt : ''
-							content = `<figure class="unloaded"><img data-src="${imgPath}" alt="${alt}"></figure>`
+							content = `<figure class="unloaded"><img src="${imgPath}" alt="${alt}" loading="lazy"></figure>`
 						}
 					} else {
 						// text
@@ -111,7 +111,7 @@ import chatData from './data'
 						<div class="chat-header">
 							<span class="chat-header__time">23:33</span>
 							<figure class="chat-header__thread">
-								<img src="/wp-content/projects/2023/laughing-bento/assets/header-bubbles.png">
+								<img src="${_row.fastlyCDN}/projects/2023/laughing-bento/assets/header-bubbles.png">
 								<figcaption>Rest of World</figcaption>
 							</figure>
 							<span class="chat-header__battery">${batterySVG}</span>

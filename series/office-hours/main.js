@@ -39,7 +39,7 @@
 			const layerMvmts = [.05, .35, .2, .45, 1, .05]
 			for (let i = 1; i <= layersCount; i++) {
 				const img = document.createElement('img')
-				const path = '/wp-content/projects/series/office-hours/assets'
+				const path = `${_row.fastlyCDN}/projects/series/office-hours/assets`
 				const ext = i === 1 ? 'jpg' : 'png'
 				img.src = `${path}/office_hours_desktop-${i}.${ext}`
 				img.srcset = `${path}/office_hours_desktop-${i}.${ext} 2800w, ${path}/office_hours_mobile-${i}.${ext} 1200w`
@@ -53,7 +53,6 @@
 			if (wrapper) {
 				wrapper.classList.add('loaded')
 				wrapper.classList.remove('unloaded')
-				wrapper.classList.remove('preload')
 			}
 
 			// remove fallback image
@@ -131,7 +130,7 @@
 		},
 
 		handleFallbackImg() {
-			const path = '/wp-content/projects/series/office-hours/assets'
+			const path = `${_row.fastlyCDN}/projects/series/office-hours/assets`
 			this.container.innerHTML = `
 				<img src="${path}/office_hours_mobile.jpg"
 						 srcset="${path}/office_hours_desktop.jpg 2800w, ${path}/office_hours_mobile.jpg 800w"
@@ -139,11 +138,6 @@
 				/>
 			`
 			const wrapper = document.querySelector('.post-header__image')
-			if (wrapper.classList.contains('unloaded')) {
-				wrapper.classList.remove('unloaded')
-				wrapper.classList.remove('preload')
-				wrapper.classList.add('loaded')
-			}
 			const headerText = document.querySelector('.post-header__text')
 			headerText.classList.add('no-parallax')
 			wrapper.classList.add('no-parallax')

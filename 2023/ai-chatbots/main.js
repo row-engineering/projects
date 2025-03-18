@@ -53,8 +53,12 @@ import chatData from './data'
 				if (useAvatar) {
 					const avatarSrc = user.avatar ? user.avatar : 'https://secure.gravatar.com/avatar/?s=120&d=mm&r=g'
 					const avatarName = username ? username : 'User'
-					avatarHTML = `<figure class="chat-msg__user-avatar unloaded"><img data-src="${avatarSrc}" alt="Avatar for ${avatarName}"></figure>`
 					avatarClass = 'has-avatar'
+					avatarHTML = `
+						<figure class="chat-msg__user-avatar unloaded">
+							<img src="${avatarSrc}" alt="Avatar for ${avatarName}" loading="lazy">
+						</figure>
+					`
 				}
 
 				const message = msg.message.replace('\n\n', '</p><p>').replace('\n', '<br/>')

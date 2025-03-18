@@ -67,23 +67,16 @@ import social from '../../shared/social'
 		insertHeaderPhotos() {
 			const headerMediaContainer = document.querySelector('.post-header__image .image__wrapper')
 			if (headerMediaContainer) {
-				const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
-				const path = `${base}/wp-content/projects/2023/internet-cafes--landing/assets`
+				const path = `${_row.fastlyCDN}/projects/2023/internet-cafes--landing/assets`
 
 				let totalImgs = 0
 				let imagesHTML = ''
 				headerImages.forEach((m, i) => {
-					imagesHTML += `
-					<div class="internet-cafes__header-image">
-						<img src="${path}/${m.path}">
-					</div>
-					`
+					imagesHTML += `<div class="internet-cafes__header-image"><img src="${path}/${m.path}"></div>`
 
 					if (i / 2 < cafes.length && i % 2 === 1) {
-						let x = Math.round(i / 2) - 1
-						imagesHTML += `
-						<h3 class="internet-cafes__header-text palette-${cafes[x].palette}" data-order=${x}>${cafes[x].place}</h3>
-						`
+						const x = Math.round(i / 2) - 1
+						imagesHTML += `<h3 class="internet-cafes__header-text palette-${cafes[x].palette}" data-order=${x}>${cafes[x].place}</h3>`
 					}
 
 					totalImgs++

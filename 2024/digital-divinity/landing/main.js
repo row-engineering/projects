@@ -3,6 +3,8 @@ import ajax from '../../../shared/utils/ajax'
 (function () {
 
 	const RestOfReligion = {
+		base: `${_row.fastlyCDN}/projects/2024/digital-divinity`,
+
 		init() {
 			document.body.classList.add('shadow-ban')
 			this.initHeader()
@@ -32,16 +34,15 @@ import ajax from '../../../shared/utils/ajax'
 			}
 
 			if (header) {
-				this.base = _row && _row.cdn ? _row.cdn : ''
 				header.innerHTML = `
 					<picture>
-					  <source media="(min-width: 640px)" srcset="${this.base}/wp-content/projects/2024/digital-divinity/landing/assets/digital-divinity.webp">
-						<img src="${this.base}/wp-content/projects/2024/digital-divinity/landing/assets/digital-divinity-600.webp" alt="">
+					  <source media="(min-width: 640px)" srcset="${this.base}/landing/assets/digital-divinity.webp">
+						<img src="${this.base}/landing/assets/digital-divinity-600.webp">
 					</picture>
 					<div class="dek">
-						<img src="${this.base}/wp-content/projects/2024/digital-divinity/landing/assets/blue-devil.webp" class="left" alt="Illustration of blue devil looking at mobile phone">
+						<img src="${this.base}/landing/assets/blue-devil.webp" class="left" alt="Illustration of blue devil looking at mobile phone">
 						${dek}
-						<img class="right" src="${this.base}/wp-content/projects/2024/digital-divinity/landing/assets/red-angel.webp" alt="Illustration of angel with hands togther in worship">
+						<img class="right" src="${this.base}/landing/assets/red-angel.webp" alt="Illustration of angel with hands togther in worship">
 					</div>
 					`
 
@@ -82,7 +83,7 @@ import ajax from '../../../shared/utils/ajax'
 					this.content.insertAdjacentHTML('beforeend', expandBtnHTML)
 					const expandBtn = content.querySelector('.expand-container button')
 					expandBtn.addEventListener('click', () => this.toggleExpandedItem())
-				}	
+				}
 			}
 		},
 
@@ -111,15 +112,16 @@ import ajax from '../../../shared/utils/ajax'
 				let markup = `
 					<div class="sponsor unloaded">
 						<a href="https://www.hluce.org/" target="_blank" aria-label="read more about the Henry Luce Foundation">
-							Supported by <img data-src="${this.base}/wp-content/projects/2024/digital-divinity/assets/luce-logo.svg" alt="Henry Luce Foundation logo">
+							Supported by <img src="${this.base}/assets/luce-logo.svg" alt="Henry Luce Foundation logo" loading="lazy">
 						</a>
 					</div>
 					<div class="chapters">
 				`
 				response.chapters.forEach((chapter, chapterIdx) => {
+					const imgPath = chapter.image.srcs.tiny.replace('/wp-content', '')
 					markup += `
 						<div class="chapter_section unloaded">
-							<img data-src="${this.base}${chapter.image.srcs.tiny}" alt="Chapter cover for ${chapter.name}">
+							<img src="${_row.fastlyCDN}/${imgPath}" alt="Chapter cover for ${chapter.name}" loading="lazy">
 							<h3>${chapter.name}</h3>
 					`
 
@@ -170,12 +172,12 @@ import ajax from '../../../shared/utils/ajax'
 				})
 				.then(html => {
 					if (html) {
-						document.querySelector('footer').insertAdjacentHTML('beforebegin', [
-							'<footer class="post-footer">',
-								'<div class="post-footer__contributors">',
-									html,
-								'</div>',
-							'</footer>'].join('')
+						document.querySelector('footer').insertAdjacentHTML('beforebegin', `
+							<footer class="post-footer">
+								<div class="post-footer__contributors">
+									${html}
+								</div>
+							</footer>`
 						);
 					}
 				})

@@ -74,7 +74,7 @@ export const InlineNewsletter = {
 					</button>
 					<div class="inline-newsletter__media">
 						<figure>
-							<img width="345" height="840" src="${this.nlConfig.image}" alt="Preview of newsletter on mobile device with protective case that looks like a bunny">
+							<img width="345" height="840" src="${this.nlConfig.image}" alt="Preview of newsletter on mobile device with protective case that looks like a bunny" loading="lazy">
 						</figure>
 					</div>
 					<div class="inline-newsletter__content">

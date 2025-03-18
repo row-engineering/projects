@@ -87,11 +87,9 @@ const MostPopular = {
 			let imageHTML = ''
 
 			if (images) {
-
 				let [src] = this.getImgSrcs(images, '01-01')
-
 				if (src) {
-					imageHTML = `<img src="${src}" alt="" />`
+					imageHTML = `<img src="${src}" loading="lazy"/>`
 					hasImages = true
 				}
 			}
