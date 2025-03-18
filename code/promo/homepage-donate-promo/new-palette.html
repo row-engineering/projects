@@ -213,14 +213,6 @@
 				container = document.querySelector(".donate__container");
 				let data = { height: container.clientHeight, placement: viewFrom };
 				window.parent.postMessage(JSON.stringify(data), location.origin);
-				let links = container.querySelectorAll("a");
-				links.forEach((link) => {
-					link.href =
-						link.href +
-						"?utm_location=" +
-						viewFrom +
-						"_promo&utm_campaign=membership";
-				});
 			});
 
 			window.addEventListener("resize", () => {
@@ -234,24 +226,24 @@
 	<body>
 		<div class="donate__container">
 			<a
-			href="https://restofworld.org/donate/"
+			href="https://restofworld.org/donate/sustainer25/?utm_source=direct&utm_medium=homepage_promo&utm_campaign=2025sustainer_campaign"
 			target="_parent"
 			class="promo-link"
 		>
 <span class="subhead"><span class="underline-hover">Become a member</span> <span class="mono">></span></span></a>
 			<p>
 				<a
-					href="https://restofworld.org/donate/"
+					href="https://restofworld.org/donate/sustainer25/?utm_source=direct&utm_medium=homepage_promo&utm_campaign=2025sustainer_campaign"
 					target="_parent"
 					class="promo-link"
 				>
-					Support global tech stories that can't be found elsewhere
+					Support independent, nonprofit journalism
 				</a>
 			</p>
 			<a
 				class="button promo-link"
 				target="_parent"
-				href="https://restofworld.org/donate/"
+				href="https://restofworld.org/donate/sustainer25/?utm_source=direct&utm_medium=homepage_promo&utm_campaign=2025sustainer_campaign"
 			>
 				<span>JOIN NOW</span></a
 			>
