@@ -29,7 +29,7 @@ window.subprops_config = {
 					'url': '/wp-content/projects/creatives/donation/end-of-year/homepage/index.html',
 					"conditions": [{
 						"key": "time",
-						"match": [ '2024-12-26T00:00:00.000Z', '2025-01-01T00:00:00.000Z']
+						"match": [ '2024-12-26', '2025-01-01']
 					}]
 				}
 			]
@@ -103,7 +103,7 @@ window.subprops_config = {
 					'url': '/wp-content/projects/creatives/donation/end-of-year/article/index.html',
 					"conditions": [{
 						"key": "time",
-						"match": [ '2024-12-26T05:00:00.000Z', '2025-01-01T05:00:00.000Z']
+						"match": [ '2024-12-26', '2025-01-01']
 					}]
 				}
 			]
@@ -115,7 +115,7 @@ window.subprops_config = {
 					'url': '/wp-content/projects/creatives/donation/sustainer/main.js',
 					"conditions": [{
 						"key": "time",
-						"match": [ '2025-03-18T05:00:00.000Z', '2025-04-18T05:00:00.000Z']
+						"match": [ '2025-03-18', '2025-04-18']
 					}]
 				}
 			]
