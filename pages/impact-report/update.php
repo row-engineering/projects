@@ -34,13 +34,22 @@ class Impact_Report {
 			'source_host'     => 'https://sunfish-arugula-22c3.squarespace.com',
 			'canonical_url'   => 'https://restofworld.org/impact-report',
 
-		/*   New */
-			'password'         => 'oxfordcomma',
+			'password'        => 'oxfordcomma',
+
 			'map' => array(
-				'2024'  => '2024', /* /impact-report/2024/index.html */
-				'2023'  => '2023'  /* /impact-report/2023/index.html */
+				'2024'  => array( /* /impact-report/2024/index.html */
+					'index' => true,
+					'dir'   => 2024,
+					'css'   => true,
+					'js'    => true,
+				),
+				'2023'  => array( /* /impact-report/2023/index.html */
+					'index' => false,
+					'dir'   => 2023,
+					'css'   => false,
+					'js'    => false,
+				),
 			),
-			'index' => '2024',     /* /impact-report/index.html */
 		);
 
 		$this->destination_dir = $this->manage_destination_dir();
@@ -48,45 +57,47 @@ class Impact_Report {
 		if ($this->config['env'] !== 'org') {
 			$this->config['canonical_url'] = str_replace('org', $this->config['env'], $this->config['canonical_url']);
 		}
-
 	}
 
 	public function run($options = array()) {
 
-		$page = isset($_REQUEST['page']) ? $_REQUEST['page'] : $this->config['map'][0];
-
-// print $page; exit;
-// print_r($this->config['map']); exit;
-
+		$page = isset($_REQUEST['page']) ? $_REQUEST['page'] : $this->config['map'][0]['dir'];
 		if (isset($this->config['map'][$page])) {
-			$is_index = ($page === $this->config['index']) ? true : false;
-			$this->get_by_page($page, $is_index);
+
+			$this->get_by_page( $this->config['map'][$page] );
+
 		} else {
 			echo "<p style=\"font:Arial, Helvetica;font-size:1.2em;\">Invalid year. Please try again.</p>";
 		}
 	}
 
-	private function get_by_page($page, $is_index) {
+	private function get_by_page($page = array()) {
 
-		$page_dest_dir = $this->destination_dir . $page;
+		$dir      = $page['dir'];
+		$is_index = $page['index'];
+
+		$page_dest_dir = $this->destination_dir . $dir;
 		if (!file_exists($page_dest_dir)) {
 			mkdir($page_dest_dir, 0755, true);
 		}
 
-		$source_url = $this->config['source_host'] . '/' . $page . '?password=' . $this->config['password'];
-		$html   = $this->getHTMLFromSource( $source_url );
-		$html   = $this->modifyHTML($html);
+		$source_url = $this->config['source_host'] . '/' . $dir . '?password=' . $this->config['password'];
+
+		$html = $this->getHTMLFromSource( $source_url );
+		$html = $this->modifyHTML($html, $page);
 
 		$this->saveHTMLToFile($html, $page_dest_dir . '/index.html');
 		$this->saveHTMLToFile($html, './local.html');
 
-		// Update index.html
+		$link = $this->config['canonical_url'] . '/' . $dir . '/';
+
 		if ($is_index) {
-			$this->saveHTMLToFile($html, $this->destination_dir . '/index.html');
+			$this->saveHTMLToFile(implode('', array(
+				'<html><head><meta http-equiv="refresh" content="0; url=' . $link . '"></head></html>'
+			)), $this->destination_dir . '/index.html');
 		}
 
-		$link = $this->config['canonical_url'] . '/' . $page . '/';
-		echo "<p style=\"font:Arial, Helvetica;font-size:1.2em;\">Updated. <a href=\"{$link}\" target=\"_blank\">{$page}</a></p>";
+		echo "<p style=\"font:Arial, Helvetica;font-size:1.2em;\">Updated. <a href=\"{$link}\" target=\"_blank\">{$dir}</a></p>";
 	}
 
 	private function manage_destination_dir(){
@@ -98,30 +109,33 @@ class Impact_Report {
 		return $dir;
 	}
 
-	private function modifyHTML($html) {
+	private function modifyHTML($html, $page) {
 		$findReplaceList = array(
-			"XXX" => "",
-			"XXX" => "",
-			"XXX" => "",
-			"XXX" => "",
-			"XXX" => "",
-			"XXX" => "",
-			"XXX" => "",
-			'<link rel="preconnect" href="https://use.typekit.net" crossorigin>' => "",
-			'<link rel="preconnect" href="https://p.typekit.net" crossorigin>' => "",
+			'<link rel="preconnect" href="https://use.typekit.net" crossorigin>'     => "",
+			'<link rel="preconnect" href="https://p.typekit.net" crossorigin>'       => "",
 			'<script type="text/javascript">try{Typekit.load();}catch(e){}</script>' => "",
+
 			"<!-- sunfish-arugula-22c3 -->" => "",
-			"<!-- This is Squarespace. -->" => "",
-			"<!-- End of Squarespace Headers -->" => "",
 			$this->config['source_host'] => $this->config['canonical_url'],
+
 			"    " => "",
-			"   " => "",
+			"   "  => "",
 			"\n\n" => "",
 		);
 
 		// Don't index unless Production
 		if ($this->config['env'] !== 'org') {
 			$html = str_replace("</title>", "</title>\n<meta name='robots' content='noindex, nofollow' />", $html);
+		}
+
+		$base_path = '/wp-content/projects/pages/impact-report';
+
+		if ($page['css']) {
+			$html = str_replace("</head>", "<link rel=\"stylesheet\" type=\"text/css\" href=\"{$base_path}/{$page['dir']}/style.css\"></head>", $html);
+		}
+
+		if ($page['js']) {
+			$html = str_replace("</body>", "<script href=\"{$base_path}/{$page['dir']}/main.js\"><script></body>", $html);
 		}
 
 		foreach ($findReplaceList as $find => $replace) {
@@ -134,7 +148,6 @@ class Impact_Report {
 	}
 
 	private function removeScriptByDomain($html, $domain){
-		// $pattern = '/<script[^>]*src="https?:\/\/[^\/]*(typekit\.net)[^"]*"[^>]*>.*?<\/script>/i';
 		$pattern = '/<script[^>]*src="\/\/[^\/]*(typekit\.net)[^"]*"[^>]*>.*?<\/script>/i';
 		$modifiedHtml = preg_replace($pattern, '', $html);
 		return $modifiedHtml;
