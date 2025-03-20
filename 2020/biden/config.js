@@ -1,3 +1,5 @@
+// https://restofworld.org/2020/biden-administration-impact-global-technology/
+
 WF_Config = {
 	baseDir: `${_row.fastlyCDN}/projects/2020/biden/`,
 	imageDir: 'images',

@@ -307,8 +307,8 @@ import Lightbox from '../../code/lightbox/main'
 					<img
 						class="${activeClass}"
 						data-idx="${i}"
-						srcset="${srcset}"
-						src="${_row.fastlyCDN}/uploads/2021/03/Square-WFH-${i}.jpg?width=300&dpr=2&crop=1:1"
+						data-srcset="${srcset}"
+						data-src="${_row.fastlyCDN}/uploads/2021/03/Square-WFH-${i}.jpg?width=300&dpr=2&crop=1:1"
 					/>
 				`
 			}

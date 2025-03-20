@@ -96,6 +96,7 @@
 
 				if (src) {
 					image.src = src
+					image.style.aspectRatio = '1:1'
 				}
 			})
 

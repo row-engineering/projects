@@ -11,7 +11,7 @@ const Bumblebee = {
 		link.rel = 'stylesheet';
 		link.type = 'text/css';
 		link.media = 'all';
-		link.href = `${_row.cdn}/wp-content/projects/vendor/csshake/shake.css`;
+		link.href = '/wp-content/wp-content/projects/vendor/csshake/shake.css';
 		document.getElementsByTagName('head')[0].appendChild( link );
 	},
 
