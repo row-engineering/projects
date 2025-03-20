@@ -219,12 +219,14 @@
 				let urls = []
 
 				if (images.sizes['0360-03-02']) {
+					const src = images.sizes['0360-03-02'].url.replace(_row.cdn, _row.fastlyCDN).replace('/wp-content', '')
 					sizes.push('360')
-					urls.push(images.sizes['0360-03-02'].url)
+					urls.push(src)
 				}
 				if (images.sizes['0720-03-02']) {
+					const src = images.sizes['0720-03-02'].url.replace(_row.cdn, _row.fastlyCDN).replace('/wp-content', '')
 					sizes.push('720')
-					urls.push(images.sizes['0720-03-02'].url)
+					urls.push(src)
 				}
 
 				if (sizes.length) {
@@ -233,13 +235,14 @@
 					sizes.forEach((s, i) => srcset.push(`${urls[i]} ${s}w`))
 					srcset.join(', ')
 
-					img = `<figure class="recirc-story__image image image--landscape unloaded">
-					<div class="image__container">
-						<div class="image__wrapper">
-							<img src="${src}" sizes="(min-width: 768px) calc(50vw - 60px), (min-width: 992px) calc(33vw - 50px), 100px" alt="" srcset="${srcset}">
+					img = `
+					<figure class="recirc-story__image image image--landscape unloaded">
+						<div class="image__container">
+							<div class="image__wrapper">
+								<img src="${src}" sizes="(min-width: 768px) calc(50vw - 60px), (min-width: 992px) calc(33vw - 50px), 100px" alt="" srcset="${srcset}">
+							</div>
 						</div>
-					</div>
-				</figure>`
+					</figure>`
 				}
 			}
 			return img

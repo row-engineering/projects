@@ -35,7 +35,7 @@ import posts from './data'
 				let loadedCt = 0
 				const layerNames = ['FeministHeaderBackground', 'FeministHeaderMain']
 				for (let i = 1; i <= 2; i++) {
-					const path = '/wp-content/projects/2023/feminist-chinese-slang/assets'
+					const path = `${_row.fastlyCDN}/projects/2023/feminist-chinese-slang/assets`
 					const file = layerNames[i - 1]
 					const ext = i === 1 ? 'jpg' : 'png'
 					const src = `${path}/${file}-${this.breakpoint}.${ext}`

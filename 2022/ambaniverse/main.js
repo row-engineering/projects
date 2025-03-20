@@ -188,7 +188,7 @@ import scenes from './data'
         }
         overlay = `
           <div class="image__overlay" aria-hidden="true">
-            <img data-src="${scenes[idx].img.src}" data-srcset="${scenes[idx].img.srcset}" sizes="${sizes}">
+            <img src="${scenes[idx].img.src}" srcset="${scenes[idx].img.srcset}" sizes="${sizes}" loading="lazy">
           </div>
         `
       } else {
@@ -197,10 +197,10 @@ import scenes from './data'
       }
 
       return `
-        <div class="ambaniverse__images-image ambaniverse__images-image--${slideType} image unloaded preload">
+        <div class="ambaniverse__images-image ambaniverse__images-image--${slideType} image unloaded">
           <div class="image__container">
             <div class="image__wrapper">
-              <img alt="${scenes[idx].img.alt}" src="${scenes[idx].img.preload}" data-src="${scenes[idx].img.src}" data-srcset="${scenes[idx].img.srcset}" sizes="${sizes}">
+              <img alt="${scenes[idx].img.alt}" src="${scenes[idx].img.src}" srcset="${scenes[idx].img.srcset}" sizes="${sizes}" loading="lazy">
             </div>
             ${overlay}
           </div>

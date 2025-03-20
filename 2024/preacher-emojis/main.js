@@ -74,7 +74,7 @@ import shuffle from '../../shared/utils/shuffle'
 		},
 
 		emojiImg(emoji, idx) {
-			return `<img class="preacher-emojis" data-src="/wp-content/projects/2024/preacher-emojis/assets/${emoji}.png" data-idx="${idx + 1}">`
+			return `<img class="preacher-emojis" src="${_row.fastlyCDN}/projects/2024/preacher-emojis/assets/${emoji}.png" data-idx="${idx + 1}" loading="lazy">`
 		},
 
 		randomMix(count = 1) {

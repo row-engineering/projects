@@ -573,23 +573,13 @@ import loadScript from '../../shared/utils/load-script'
         const embedWrapper = embed.querySelector('.embed__wrapper')
         const embedId = embedWrapper.id.replace('-index', '')
         const img = imageWrapper.querySelector('img')
-        const loaded = !image.classList.contains('unloaded')
-        const imgDir = `/wp-content/projects/2023/tech-downturn/embeds/${embedId}/fallbacks`
-
-        let src, srcset
-        if (!loaded) {
-          src = 'data-src'
-          srcset = 'data-srcset'
-        } else {
-          src = 'src'
-          srcset = 'srcset'
-        }
+        const imgDir = `${_row.fastlyCDN}/projects/2023/tech-downturn/embeds/${embedId}/fallbacks`
 
         imageWrapper.innerHTML = `
           <picture>
-            <source ${srcset}="${imgDir}/desktop.jpg" media="(min-width: 768px)">
-            <source ${srcset}="${imgDir}/mobile.jpg" media="(max-width: 768px)">
-            <img sizes="${img.sizes}" ${src}="${imgDir}/mobile.jpg">
+            <source srcset="${imgDir}/desktop.jpg" media="(min-width: 768px)">
+            <source srcset="${imgDir}/mobile.jpg" media="(max-width: 768px)">
+            <img sizes="${img.sizes}" src="${imgDir}/mobile.jpg">
           </picture>
         `
       }

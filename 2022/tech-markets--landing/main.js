@@ -81,8 +81,7 @@ const TechMarkets = {
 	insertHeaderSlides() {
 		const headerMediaContainer = document.querySelector('.post-header__image .image__wrapper')
 		if (headerMediaContainer) {
-			const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
-			const path = `${base}/wp-content/projects/2022/tech-markets--landing/assets`
+			const path = `${_row.fastlyCDN}/projects/2022/tech-markets--landing/assets`
 
 			let imagesHTML = ''
 			markets.forEach(m => {

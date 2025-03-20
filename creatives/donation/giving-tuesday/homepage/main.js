@@ -1,7 +1,7 @@
 (function () {
 	const HomepagePromo = {
 		init() {
-			const cacheString = window._row && window._row.cache_key && window._row.cache_key.projects ? '?cache=' + _row.cache_key.projects : ''
+			const cacheString = window._row && window._row.cacheKey && window._row.cacheKey.projects ? '?cache=' + _row.cacheKey.projects : ''
 			fetch('/wp-content/projects/creatives/donation/giving-tuesday/homepage/style.css' + cacheString).then(response => response.text()).then(stylesheet => {
 				var styleElement = document.createElement('style');
 				styleElement.textContent = stylesheet;
@@ -31,7 +31,7 @@
 					<use xlink:href="#X"></use>
 				</svg>
 			</div>
-				<iframe src="/wp-content/projects/creatives/donation/giving-tuesday/homepage/index.html?location=homepage&placement=hp_banner_promo&promo=giving-tuesday&palette=${this.palette}&dark=${this.darkMode}&cache=${_row.cache_key.projects}" height="175" title="Giving Tuesday Homepage Promo"></iframe>
+				<iframe src="/wp-content/projects/creatives/donation/giving-tuesday/homepage/index.html?location=homepage&placement=hp_banner_promo&promo=giving-tuesday&palette=${this.palette}&dark=${this.darkMode}&cache=${_row.cacheKey.projects}" height="175" title="Giving Tuesday Homepage Promo"></iframe>
 	`
 			this.promo.insertAdjacentHTML('afterbegin', hpPromoHTML)
 

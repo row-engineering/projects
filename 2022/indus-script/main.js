@@ -7,24 +7,24 @@ import shuffle from '../../shared/utils/shuffle'
     run() {
       this.chapterBreakImgs = shuffle([
         {
-          400: 'https://restofworld.org/wp-content/uploads/2022/02/breaks2-400x58.png',
-          600: 'https://restofworld.org/wp-content/uploads/2022/02/breaks2-600x86.png'
+          400: 'https://fastly.restofworld.org/uploads/2022/02/breaks2.png?width=200&dpr=2',
+          600: 'https://fastly.restofworld.org/uploads/2022/02/breaks2.png?width=300&dpr=2'
         },
         {
-          400: 'https://restofworld.org/wp-content/uploads/2022/02/breaks3-400x58.png',
-          600: 'https://restofworld.org/wp-content/uploads/2022/02/breaks3-600x86.png'
+          400: 'https://fastly.restofworld.org/uploads/2022/02/breaks3.png?width=200&dpr=2',
+          600: 'https://fastly.restofworld.org/uploads/2022/02/breaks3.png?width=300&dpr=2'
         },
         {
-          400: 'https://restofworld.org/wp-content/uploads/2022/02/breaks4-400x58.png',
-          600: 'https://restofworld.org/wp-content/uploads/2022/02/breaks4-600x86.png'
+          400: 'https://fastly.restofworld.org/uploads/2022/02/breaks4.png?width=200&dpr=2',
+          600: 'https://fastly.restofworld.org/uploads/2022/02/breaks4.png?width=300&dpr=2'
         },
         {
-          400: 'https://restofworld.org/wp-content/uploads/2022/02/breaks5-400x58.png',
-          600: 'https://restofworld.org/wp-content/uploads/2022/02/breaks5-600x86.png'
+          400: 'https://fastly.restofworld.org/uploads/2022/02/breaks5.png?width=200&dpr=2',
+          600: 'https://fastly.restofworld.org/uploads/2022/02/breaks5.png?width=300&dpr=2'
         },
         {
-          400: 'https://restofworld.org/wp-content/uploads/2022/02/Break3-400x58.png',
-          600: 'https://restofworld.org/wp-content/uploads/2022/02/Break3-600x86.png'
+          400: 'https://fastly.restofworld.org/uploads/2022/02/Break3.png?width=200&dpr=2',
+          600: 'https://fastly.restofworld.org/uploads/2022/02/Break3.png?width=300&dpr=2'
         },
       ])
       this.chapterBreaks = document.getElementsByClassName('chapter_break')
@@ -55,7 +55,7 @@ import shuffle from '../../shared/utils/shuffle'
       Array.from(this.chapterBreaks).forEach((cb, i) => {
         const image  = this.chapterBreakImgs[i % this.chapterBreakImgs.length]
         const srcset = Object.keys(image).map(w => `${image[w]} ${w}w`).join(', ')
-        cb.innerHTML = `<img srcset="${srcset}" src="${srcset.split(' ')[0]}" sizes="280px">`
+        cb.innerHTML = `<img srcset="${srcset}" src="${srcset.split(' ')[0]}" sizes="280px" loading="lazy">`
       })
     }
   }

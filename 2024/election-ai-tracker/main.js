@@ -501,7 +501,7 @@ import Lightbox from '../../code/lightbox/main'
 
 			monthsHTML += `
 				<div class="election-ai__nodata hidden">
-					<img src="/wp-content/projects/2024/election-ai-tracker/womp-womp.svg">
+					<img src="${_row.cdn}/wp-content/projects/2024/election-ai-tracker/womp-womp.svg">
 					<h3>No results found</h3>
 					<p>Try another set of filters to see more posts</p>
 				</div>
@@ -605,7 +605,7 @@ import Lightbox from '../../code/lightbox/main'
 				if (!mediaType) return
 
 				if (mediaType === 'image') {
-					let imgHTML = `<img data-src="${link}">`
+					let imgHTML = `<img src="${link}" loading="lazy">`
 					let verticalClass = ''
 					if (item['assets'] && item['assets'][key]) {
 						if (key === 'position-1' && item['assets'][key]['height'] > item['assets'][key]['width']) {
@@ -623,15 +623,12 @@ import Lightbox from '../../code/lightbox/main'
 							}
 						}
 
-						if (link.includes('restofworld.org/')) {
-							link = link.replace('restofworld.org/', '149346090.v2.pressablecdn.com/')
-						}
-
+						link = link.replace('restofworld.org/wp-content/', 'fastly.restofworld.org/')
 						if (item['assets'][key]['original'].includes('restofworld.org/')) {
-							link = item['assets'][key]['original'].replace('restofworld.org/', '149346090.v2.pressablecdn.com/')
+							link = item['assets'][key]['original'].replace('restofworld.org/wp-content/', 'fastly.restofworld.org/')
 						}
 
-						imgHTML = `<img data-src=${link} data-lightbox-src="${item['assets'][key]['original']}">`
+						imgHTML = `<img src=${link} data-lightbox-src="${item['assets'][key]['original']}" loading="lazy">`
 					}
 
 					const imageHTML = `
@@ -693,7 +690,7 @@ import Lightbox from '../../code/lightbox/main'
 							<figure class="election-ai__item-gallery__media election-ai__item-gallery__media--image youtube image unloaded" data-id="${videoID}">
 								<div class="image__container youtube">
 									<div class="image__wrapper">
-										<img data-src="https://i.ytimg.com/vi/${videoID}/hqdefault.jpg">
+										<img src="https://i.ytimg.com/vi/${videoID}/hqdefault.jpg" loading="lazy">
 									</div>
 								</div>
 								<span class="iframe-cover"><div class="play_button"><svg xmlns="http://www.w3.org/2000/svg" width="45" height="43" viewBox="0 0 63 79" fill="none"><path d="M63 39.5L3.99968e-06 78.0381L7.36879e-06 0.961866L63 39.5Z" fill="white"/></svg></div></span>

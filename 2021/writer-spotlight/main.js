@@ -10,7 +10,7 @@ import '../../shared/utils/template'
 	const Influencers = {
 		loadData() {
 			this.key = 'writer-spotlights'
-			const indexData = `/wp-content/projects/data/${this.key}/index.json`
+			const indexData = `${_row.cdn}/wp-content/projects/data/${this.key}/index.json`
 			ajax(indexData, this.init.bind(this), this.redirect404 )
 		},
 
@@ -38,8 +38,7 @@ import '../../shared/utils/template'
 			let requiredFields = [
 				'name',
 				'profile-image',
-				'profile-image-thumbnail',
-				'profile-image-preload'
+				'profile-image-thumbnail'
 			]
 			// filter out entries that don't have all required fields
 			data = data.filter(inf => {

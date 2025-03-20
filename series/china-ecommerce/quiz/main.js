@@ -40,9 +40,8 @@ import questions from './data'
 			if (headerImg) {
 				const imgWrapper = headerImg.querySelector('.image__wrapper')
 				if (imgWrapper) {
-					const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
-					const path = `${base}/wp-content/projects/series/china-ecommerce/quiz/assets/`
-					imgWrapper.innerHTML = `<img src="${path}/quiz-header-sm.gif" srcset="${path}/quiz-header-sm.gif 900w, ${path}/quiz-header-lg.gif 1200w" sizes="(min-height: 850px) 600px, 70vh"/>`
+					const path = `${_row.fastlyCDN}/projects/series/china-ecommerce/quiz/assets/`
+					imgWrapper.innerHTML = `<img src="${path}/quiz-header-sm.gif" srcset="${path}/quiz-header-sm.gif 900w, ${path}/quiz-header-lg.gif 1200w" sizes="(min-height: 850px) 600px, 70vh" loading="lazy"/>`
 				}
 				headerImg.closest('.post-header__image').classList.add('ready')
 			}
@@ -89,8 +88,7 @@ import questions from './data'
 		insertQuizMarkup(insertionPt) {
 			let questionsHTML = ''
 			questions.forEach((q, qI) => {
-				const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
-				const imgPath = `${base}/wp-content/projects/series/china-ecommerce/quiz/assets`
+				const imgPath = `${_row.fastlyCDN}/projects/series/china-ecommerce/quiz/assets`
 
 				let answersHTML = ''
 				shuffle(q.answers).forEach((a, aI) => answersHTML += `<li data-idx="${aI}"><button>${a.text}</button></li>`)
@@ -98,10 +96,10 @@ import questions from './data'
 				let explanationImgHTML = ''
 				if (q.explanation.image.src) {
 					explanationImgHTML = `
-						<figure class="image unloaded preload">
+						<figure class="image unloaded">
 							<div class="image__container">
 								<div class="image__wrapper">
-									<img data-src="${imgPath}/${q.explanation.image.src}"/>
+									<img src="${imgPath}/${q.explanation.image.src}" loading="lazy"/>
 								</div>
 							</div>
 						</figure>
@@ -111,10 +109,10 @@ import questions from './data'
 				questionsHTML += `
 					<li class="quiz-q" data-idx="${qI}">
 						<h4 class="quiz-q__text">${q.question}</h4>
-						<figure class="quiz-q__image image unloaded preload">
+						<figure class="quiz-q__image image unloaded">
 							<div class="image__container">
 								<div class="image__wrapper">
-									<img data-src="${imgPath}/${q.image.src}" alt="${q.image.alt}"/>
+									<img src="${imgPath}/${q.image.src}" alt="${q.image.alt}" loading="lazy"/>
 								</div>
 							</div>
 						</figure>

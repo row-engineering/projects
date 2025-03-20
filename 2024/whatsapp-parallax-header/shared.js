@@ -48,8 +48,8 @@ const ParallaxHeader = {
 		this.layerConfig.forEach(layer => {
 			const imgContainer = document.createElement('div')
 			const img = document.createElement('img')
-			const path = `${_row.cdn}/wp-content/projects/2024/whatsapp-parallax-header/${this.subdirectory}/assets`
-			img.src = `${path}/${layer.name}-${this.breakpoint}.webp?${_row.cache_key.projects}`
+			const path = `${_row.fastlyCDN}/projects/2024/whatsapp-parallax-header/${this.subdirectory}/assets`
+			img.src = `${path}/${layer.name}-${this.breakpoint}.webp?${_row.cacheKey.projects}`
 
 			if (layer.parallax) {
 				imgContainer.dataset.rellaxSpeed = layer.parallax[0]
@@ -70,7 +70,6 @@ const ParallaxHeader = {
 		if (llContainer) {
 			llContainer.classList.add('loaded')
 			llContainer.classList.remove('unloaded')
-			llContainer.classList.remove('preload')
 		}
 	},
 
@@ -113,7 +112,7 @@ const ParallaxHeader = {
 			// replace WP default HRs, in case the article JS hasn't yet
 			const chapterBreak = document.createElement('span')
 			chapterBreak.className = 'chapter_break'
-			chapterBreak.innerHTML = `<img src="${_row.cdn}/wp-content/projects/2024/whatsapp-parallax-header/separator.webp">`
+			chapterBreak.innerHTML = `<img src="${_row.fastlyCDN}/projects/2024/whatsapp-parallax-header/separator.webp">`
 			d.parentNode.replaceChild(chapterBreak, d)
 		})
 	},
@@ -124,7 +123,7 @@ const ParallaxHeader = {
 			const iconIdx = i % 3 + 1
 			const icon = document.createElement('img')
 			const blockquote = pq.querySelector('blockquote')
-			icon.src = `${_row.cdn}/wp-content/projects/2024/whatsapp-parallax-header/notification-${iconIdx}.webp`
+			icon.src = `${_row.fastlyCDN}/projects/2024/whatsapp-parallax-header/notification-${iconIdx}.webp`
 			blockquote.insertAdjacentElement('beforeend', icon)
 			pq.classList.add('pullquote-flourish')
 		})

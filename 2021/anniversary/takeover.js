@@ -26,7 +26,7 @@ var Takeover = {
 		this.pauseEffect();
 
 		var self = this;
-		this.insertCSS( '/wp-content/projects/2021/anniversary/takeover.css', function(){
+		this.insertCSS( `${_row.cdn}/wp-content/projects/2021/anniversary/takeover.css`, function(){
 			self.run();
 		} );
 	},
@@ -41,7 +41,7 @@ var Takeover = {
 			return;
 		}
 
-		this.insertJS( '/wp-content/projects/2021/anniversary/confetti.js' );
+		this.insertJS( `${_row.cdn}/wp-content/projects/2021/anniversary/confetti.js` );
 		this.insertTakeover( );
 		this.insertEmojiButton();
 

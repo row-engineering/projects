@@ -66,20 +66,20 @@
 		},
 	
 		getPlayerHTML: function ( gifUrl, displayName ) {
-			var html = [
-				'<figure class="image--screenshot-android unloaded image image--portrait">',
-					'<div class="image__container">',
-						'<div class="image__wrapper">',
-							'<img src="/wp-content/projects/2020/connectivity/' + gifUrl + '"/>',
-						'</div>',
-					'</div>',
-					'<figcaption class="figcaption">',
-						displayName,
-						'<br><span>&nbsp;</span>',
-					'</figcaption>',
-				'</figure>',
-			].join('');
-			return html;
+			var html = `
+				<figure class="image--screenshot-android unloaded image image--portrait">
+					<div class="image__container">
+						<div class="image__wrapper">
+							<img src="${_row.fastlyCDN}/projects/2020/connectivity/${gifUrl}"/>
+						</div>
+					</div>
+					<figcaption class="figcaption">
+						${displayName}
+						<br><span>&nbsp;</span>
+					</figcaption>
+				</figure>
+			`
+			return html
 		},
 	
 		startTime: function() {

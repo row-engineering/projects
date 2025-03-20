@@ -38,7 +38,7 @@
 			const layerMvmts = [[0, 0], [4, 6], [7, 9], [10, 12]]
 			for (let i = 1; i <= layersCount; i++) {
 				const img = document.createElement('div')
-				const path = '/wp-content/projects/2022/IT-castes-header/assets'
+				const path = `${_row.fastlyCDN}/projects/2022/IT-castes-header/assets`
 				const file = layerNames[i - 1]
 				const ext = i === 1 ? 'jpg' : 'png'
 				img.style.backgroundImage = `url(${path}/${file}-${this.breakpoint}.${ext})`
@@ -53,7 +53,6 @@
 			if (llContainer) {
 				llContainer.classList.add('loaded')
 				llContainer.classList.remove('unloaded')
-				llContainer.classList.remove('preload')
 			}
 
 			// remove parallax classes

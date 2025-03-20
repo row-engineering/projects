@@ -4,7 +4,7 @@ Inline Sticky Newsletter Signup for Article
 
 export const InlineNewsletter = {
 	init() {
-		const cacheString = window._row && window._row.cache_key && window._row.cache_key.projects ? '?cache=' + _row.cache_key.projects : ''
+		const cacheString = window._row && window._row.cacheKey && window._row.cacheKey.projects ? '?cache=' + _row.cacheKey.projects : ''
 		fetch('/wp-content/projects/creatives/newsletter/inline-newsletter/global-rebrand-v2/style.css' + cacheString).then(response => response.text()).then(stylesheet => {
 			var styleElement = document.createElement('style');
 			styleElement.textContent = stylesheet;
@@ -74,7 +74,7 @@ export const InlineNewsletter = {
 					</button>
 					<div class="inline-newsletter__media">
 						<figure>
-							<img width="345" height="840" src="${this.nlConfig.image}" alt="Preview of newsletter on mobile device with protective case that looks like a bunny">
+							<img width="345" height="840" src="${this.nlConfig.image}" alt="Preview of newsletter on mobile device with protective case that looks like a bunny" loading="lazy">
 						</figure>
 					</div>
 					<div class="inline-newsletter__content">

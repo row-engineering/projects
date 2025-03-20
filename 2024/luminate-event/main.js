@@ -5,8 +5,8 @@
 		if (name) {
 			const lastName = name.split(' ').pop().toLowerCase()
 			const monthUploaded = ['pinto', 'syed'].includes(lastName) ? '08' : '07'
-			const imgPath = `https://149346090.v2.pressablecdn.com/wp-content/uploads/2024/${monthUploaded}/${lastName}.jpg`
-			const imgHTML = `<div class="speaker-headshot unloaded"><img alt="Headshot of ${name}" data-src="${imgPath}"></div>`
+			const imgPath = `https://fastly.restofworld.org/uploads/2024/${monthUploaded}/${lastName}.jpg`
+			const imgHTML = `<div class="speaker-headshot unloaded"><img alt="Headshot of ${name}" src="${imgPath}" loading="lazy"></div>`
 			s.insertAdjacentHTML('afterbegin', imgHTML)
 		}
 	})

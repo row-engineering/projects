@@ -38,7 +38,7 @@
       
       layerNames.forEach((file, i) => {
         const img = document.createElement('div')
-        const path = '/wp-content/projects/2022/tech-bro-header/assets'
+        const path = `${_row.fastlyCDN}/projects/2022/tech-bro-header/assets`
         const ext = i === 0 ? 'jpg' : 'png'
         img.style.backgroundImage = `url(${path}/${file}-${this.breakpoint}.${ext})`
         img.dataset.rellaxSpeed = layerMvmts[i][0]
@@ -52,7 +52,6 @@
       if (llContainer) {
         llContainer.classList.add('loaded')
         llContainer.classList.remove('unloaded')
-        llContainer.classList.remove('preload')
       }
     },
 

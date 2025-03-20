@@ -24,7 +24,7 @@
 			dividers.forEach(d => {
 				d.outerHTML = `
 					<span class="chapter_break">
-						<img src="/wp-content/projects/2022/youtube-scambaiters/assets/string.png">
+						<img src="${_row.fastlyCDN}/projects/2022/youtube-scambaiters/assets/string.png">
 					</span>
 				`
 			})
@@ -33,8 +33,7 @@
 		// addSmoke() {
 		// 	const ftImg = document.querySelector('.post-header__image')
 		// 	if (ftImg) {
-		// 		const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
-		// 		const path = `${base}/wp-content/projects/2022/youtube-scambaiters/assets`
+		// 		const path = `${_row.fastlyCDN}/projects/2022/youtube-scambaiters/assets`
 		// 		const smokeImgs = `
 		// 			<div class="smoke-bomb animate">
 		// 				<img src="${path}/smoke1-sm.png" srcset="${path}/smoke1.png 2000w, ${path}/smoke1-sm.png 1000w" sizes="100vw" style="--i: 1;">

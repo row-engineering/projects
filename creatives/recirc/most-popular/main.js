@@ -11,7 +11,7 @@
 
 const MostPopular = {
 	init() {
-		const cacheString = window._row && window._row.cache_key && window._row.cache_key.projects ? '?cache=' + _row.cache_key.projects : ''
+		const cacheString = window._row && window._row.cacheKey && window._row.cacheKey.projects ? '?cache=' + _row.cacheKey.projects : ''
 		fetch('/wp-content/projects/creatives/recirc/most-popular/style.css' + cacheString).then(response => response.text()).then(stylesheet => {
 			var styleElement = document.createElement('style');
 			styleElement.textContent = stylesheet;
@@ -87,11 +87,9 @@ const MostPopular = {
 			let imageHTML = ''
 
 			if (images) {
-
 				let [src] = this.getImgSrcs(images, '01-01')
-
 				if (src) {
-					imageHTML = `<img src="${src}" alt="" />`
+					imageHTML = `<img src="${src}" loading="lazy"/>`
 					hasImages = true
 				}
 			}

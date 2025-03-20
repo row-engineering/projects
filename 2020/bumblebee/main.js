@@ -11,7 +11,7 @@ const Bumblebee = {
 		link.rel = 'stylesheet';
 		link.type = 'text/css';
 		link.media = 'all';
-		link.href = '/wp-content/projects/vendor/csshake/shake.css';
+		link.href = `${_row.cdn}/wp-content/projects/vendor/csshake/shake.css`;
 		document.getElementsByTagName('head')[0].appendChild( link );
 	},
 
@@ -47,13 +47,13 @@ const Bumblebee = {
 					}
 					timelineStyle += '"';
 				}
-				el.innerHTML = [
-					'<svg width="' + svg.width + '" height="' + svg.height + '" viewBox="0 0 ' + svg.width + ' ' + svg.height + '" fill="none" xmlns="http://www.w3.org/2000/svg">',
-					pathsMarkup,
-					'</svg>',
-					'<img class="' + imgClassName + '" style="' + imgStyle + '" src="/wp-content/projects/2020/bumblebee/bumblebee.png"/>',
-					'<span class="timeline"' + timelineStyle + '>' + title + '</span>'
-				].join('');
+				el.innerHTML = `
+					<svg width="${svg.width}" height="${svg.height}" viewBox="0 0 ${svg.width} ${svg.height}" fill="none" xmlns="http://www.w3.org/2000/svg">
+						${pathsMarkup}
+					</svg>
+					<img class="${imgClassName}" style="${imgStyle}" src="${_row.fastlyCDN}/projects/2020/bumblebee/bumblebee.png"/>
+					<span class="timeline" ${timelineStyle}>${title}</span>
+				`
 			}
 		}
 	},

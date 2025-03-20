@@ -423,7 +423,7 @@
       Array.from(chapterBreaks).forEach((cb, i) => {
 				cb.innerHTML = ''
 				for (let i = 0, t = 3; i < t; i++) {
-					cb.innerHTML += '<img src="/wp-content/projects/2024/facial-recognition/layers/bullet-active.png">'
+					cb.innerHTML += `<img src="${_row.fastlyCDN}/projects/2024/facial-recognition/layers/bullet-active.png">`
 				}
       })
     },

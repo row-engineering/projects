@@ -90,8 +90,7 @@ const RoW40 = {
 			`
 			header.insertAdjacentHTML('afterbegin', introHTML)
 
-			const base = _row.env === 'prod' ? 'https://149346090.v2.pressablecdn.com' : ''
-			const path = `${base}/wp-content/projects/2023/row-40/assets`
+			const path = `${_row.fastlyCDN}/projects/2023/row-40/assets`
 			const imgHTML = `
 				<div class="row-40__art">
 					<div class="row-40__art-glove left">
@@ -431,7 +430,7 @@ const RoW40 = {
 		const callout = company.querySelector('.blockquote')
 		if (callout) {
 			const img = document.createElement('img')
-			img.src = `${_row.cdn}/wp-content/projects/2023/row-40/assets/rest.png`
+			img.src = `${_row.fastlyCDN}/projects/2023/row-40/assets/rest.png`
 			callout.insertAdjacentElement('afterbegin', img)
 			callout.classList.add('row-40__company-callout')
 		}

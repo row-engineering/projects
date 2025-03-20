@@ -5,7 +5,7 @@ Custom SubProp JS Component
 const SubProp = {
 	init() {
 		// replace style sheet path with name of current folder
-		const cacheString = window._row && window._row.cache_key && window._row.cache_key.projects ? '?cache=' + _row.cache_key.projects : ''
+		const cacheString = window._row && window._row.cacheKey && window._row.cacheKey.projects ? '?cache=' + _row.cacheKey.projects : ''
 		fetch('/wp-content/projects/creatives/CURRENT_FOLDER/style.css' + cacheString).then(response => response.text()).then(stylesheet => {
 			var styleElement = document.createElement('style');
 			styleElement.textContent = stylesheet;

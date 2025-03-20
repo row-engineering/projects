@@ -71,7 +71,7 @@ import shuffle from '../../../shared/utils/shuffle'
 		 *****************/
 
 		customMarkup() {
-			this.projectBase = 'wp-content/projects/2024/digital-divinity'
+			this.projectBase = `${_row.fastlyCDN}/projects/2024/digital-divinity`
 
 			this.chapterNav()
 			this.bookHead()
@@ -122,7 +122,7 @@ import shuffle from '../../../shared/utils/shuffle'
 							<a class="religion-atf__nav-chapter__link" href="/2024/${firstArticleSlug}" data-chapter="${chapter.slug}" aria-label="Read articles in ${chapter.name}">
 								<div class="religion-atf__nav-chapter__book">
 									<div class="religion-atf__nav-chapter__cover">
-										<img src="${_row.cdn}/${chapter.image.srcs.tiny}" ${imgAlt}>
+										<img src="${_row.fastlyCDN}/${chapter.image.srcs.tiny}" ${imgAlt}>
 									</div>
 									<div class="religion-atf__nav-chapter__inside"></div>
 								</div>
@@ -183,7 +183,7 @@ import shuffle from '../../../shared/utils/shuffle'
 		},
 
 		bookHead() {
-			const path = `${_row.cdn}/${this.projectBase}/article/assets`
+			const path = `${this.projectBase}/article/assets`
 			const headHTML = `
 				<div class="religion-head">
 					<div class="religion-head__container">
@@ -243,9 +243,9 @@ import shuffle from '../../../shared/utils/shuffle'
 
 			const glowingVideoHTML = `
 				<div class="glow-video">
-					<video poster="${_row.cdn}/${this.projectBase}/article/assets/white.jpg" preload="auto" video autoplay loop muted playsinline>
-						<source src="${_row.cdn}/${this.projectBase}/article/assets/white.webm" type="video/webm">
-						<source src="${_row.cdn}/${this.projectBase}/article/assets/white.mp4" type="video/mp4">
+					<video poster="${this.projectBase}/article/assets/white.jpg" preload="auto" video autoplay loop muted playsinline>
+						<source src="${this.projectBase}/article/assets/white.webm" type="video/webm">
+						<source src="${this.projectBase}/article/assets/white.mp4" type="video/mp4">
 					</video>
 				</div>
 			`
@@ -254,7 +254,7 @@ import shuffle from '../../../shared/utils/shuffle'
 			const srcset = `${currentArticle.image.srcs.small} 480w, ${currentArticle.image.srcs.large} 1000w`
 			const sizes = '(min-width: 900px) 400px, (orientation: landscape) calc(50vw - 50px), calc(100vw - 50px)'
 			const alt = currentArticle.image.alt_text ? `alt="${currentArticle.image.alt_text}"` : ''
-			const imgHTML = `<img data-src="${src}" data-srcset="${srcset}" sizes="${sizes}" ${alt}>`
+			const imgHTML = `<img src="${src}" srcset="${srcset}" sizes="${sizes}" ${alt} loading="lazy">`
 
 			const featuredIlloHTML = `
 				<figure class="post-header__image image image--portrait unloaded">
@@ -303,7 +303,7 @@ import shuffle from '../../../shared/utils/shuffle'
 			const footerHTML = `
 				<div class="religion-footer">
 					<a class="religion-footer__credit" href="https://www.hluce.org/" target="_blank">
-						Supported by <img src="${_row.cdn}/${this.projectBase}/assets/luce-logo.svg" alt="Henry Luce Foundation logo">
+						Supported by <img src="${this.projectBase}/assets/luce-logo.svg" alt="Henry Luce Foundation logo" loading="lazy">
 					</a>
 				</div>`
 
@@ -336,16 +336,16 @@ import shuffle from '../../../shared/utils/shuffle'
 			const tableOfContents = `
 				<div class="religion-toc religion-toc--fullscreen">
 					<div class="side-illustrations">
-						<img src="${_row.cdn}/${this.projectBase}/article/assets/angel-left.webp" class="left" alt="Illustration of devil facing table of contents">
-						<img src="${_row.cdn}/${this.projectBase}/article/assets/devil-right.webp" class="right" alt="Illustration of angel facing table of contents">
+						<img src="${this.projectBase}/article/assets/angel-left.webp" class="left" alt="Illustration of devil facing table of contents">
+						<img src="${this.projectBase}/article/assets/devil-right.webp" class="right" alt="Illustration of angel facing table of contents">
 					</div>
 					<div class="religion-toc__head">
 						<a class="landing-page-link" aria-label="Go to project landing page" href="/series/digital-divinity/">
-							<img src="${_row.cdn}/${this.projectBase}/article/assets/book-stack.svg">
+							<img src="${this.projectBase}/article/assets/book-stack.svg">
 						</a>
-						<img class="floral-accent" src="${_row.cdn}/${this.projectBase}/article/assets/flora-flourish-left.webp" alt="decorative floral flourish">
+						<img class="floral-accent" src="${this.projectBase}/article/assets/flora-flourish-left.webp" alt="decorative floral flourish">
 						Table of Contents
-						<img class="floral-accent" src="${_row.cdn}/${this.projectBase}/article/assets/flora-flourish-right.webp" alt="decorative floral flourish">
+						<img class="floral-accent" src="${this.projectBase}/article/assets/flora-flourish-right.webp" alt="decorative floral flourish">
 						<button class="close-btn" aria-label="Close Table of Contents">
 							<svg><use xlink:href="#X"></use></svg>
 						</button>
