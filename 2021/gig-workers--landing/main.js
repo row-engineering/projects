@@ -328,6 +328,7 @@
 			if (img) {
 				img.srcset = img.srcset.replaceAll('&dpr=2', '&crop=1:1&dpr=2')
 				img.sizes = '(min-width: 1440px) 300px, (min-width: 768px) 25vw, 50vw'
+				img.style = 'aspect-ratio: 1/1'
 			}
 
 			return figure

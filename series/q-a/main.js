@@ -6,29 +6,18 @@
 			this.img = document.querySelector('.post-header__image img')
 			if (!this.img) return
 
-			this.srcset = this.getImgSrcset()
+			this.srcset = this.img.srcset.replaceAll('crop=16:9', 'crop=1:1')
 
 			this.amendImage()
 			this.addReadingHeader()
 		},
 
-		getImgSrcset() {
-			const loaded = !!this.img.srcset
-			const srcset = loaded ? this.img.srcset : this.img.dataset.srcset
-			const newSrcset = srcset.replaceAll('crop=16:9', 'crop=1:1')
-
-			return newSrcset
-		},
-
-		amendImage() {
+		amendImage: function(){
 			const imgContainer = document.querySelector('.post-header__image')
-			const loaded = !!this.img.srcset
-			if (loaded) {
-				this.img.srcset = this.srcset
-			} else {
-				this.img.dataset.srcset = this.srcset
-			}
+			this.img.src = this.img.src.replace('crop=16:9', 'crop=1:1')
+			this.img.srcset = this.srcset
 			this.img.sizes = '(min-width: 1320px) 660px, (min-width: 768px) 50vw, 100vw'
+			this.img.style = 'aspect-ratio: 1/1'
 			imgContainer.style.display = 'block'
 		},
 

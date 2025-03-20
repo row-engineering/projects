@@ -230,6 +230,7 @@
 			if (img && source) {
 				img.srcset = source.srcset.replaceAll('crop=16:9', 'crop=1:1')
 				img.sizes = '(min-width: 1900px) 950px, (min-width: 768px) 50vw, 100vw'
+				img.style = 'aspect-ratio: 1/1'
 
 				// remove the <picture> element
 				figure = `
