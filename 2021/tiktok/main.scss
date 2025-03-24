@@ -16,6 +16,14 @@
 		color: var(--white);
 	}
 
+	#most-popular, 
+	.sustainer_campaign {
+		a:not(.button),
+		a:visited:not(.button) {
+			color: var(--black);
+		}	
+	}
+
 	.progress-bar {
 		background: var(--white);
 	}
@@ -36,7 +44,7 @@
 			&__open {
 				svg {
 					fill: var(--white);
-					filter: drop-shadow(-2px -2px 0px $bright-30) drop-shadow(2px 2px 0px $bright-50);
+					filter: drop-shadow(-2px -2px 0px #3AB091) drop-shadow(2px 2px 0px #D231A0);
 					transition: fill 150ms ease;
 				}
 
@@ -108,7 +116,7 @@
 				font-size: 5.5rem;
 				text-align: left;
 				font-weight: 700;
-				text-shadow: -3px -3px 0px $bright-30, 3px 3px 0px $bright-50;
+				text-shadow: -3px -3px 0px #3AB091, 3px 3px 0px #D231A0;
 			}
 
 			&__dek {

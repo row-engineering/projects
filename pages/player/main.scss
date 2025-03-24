@@ -48,6 +48,7 @@ body.dark-mode:not(.shadow-ban) {
     height: calc(100vh + var(--listOverflow, 0px));
     margin-top: 0;
     padding: 0;
+    --bright: #0DCC6C;
   }
 
   article {

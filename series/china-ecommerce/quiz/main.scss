@@ -121,7 +121,7 @@ body:not(.china-ecommerce) .post-header__image {
 
 					&.correct {
 						background-color: #7DC8B4;
-						border-color: $bright-30;
+						border-color: #3AB091;
 
 						&::after {
 							background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 16'%3E%3Cline x1='9.00672' y1='14.6691' x2='1.939' y2='7.60134' stroke='white' stroke-width='3'/%3E%3Cline x1='6.88954' y1='14.6727' x2='19.8895' y2='1.67274' stroke='white' stroke-width='3'/%3E%3C/svg%3E");
@@ -133,7 +133,7 @@ body:not(.china-ecommerce) .post-header__image {
 
 					&.incorrect {
 						background-color: #ED8E87;
-						border-color: $bright-70;
+						border-color: #D74E45;
 
 						&::after {
 							background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 17'%3E%3Cline x1='1.06066' y1='1.10243' x2='15.7022' y2='15.7439' stroke='white' stroke-width='3'/%3E%3Cline x1='16.0607' y1='1.06066' x2='1.41914' y2='15.7022' stroke='white' stroke-width='3'/%3E%3C/svg%3E");

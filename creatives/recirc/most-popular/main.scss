@@ -1,5 +1,13 @@
 @import '../../../symlinked-styles/production/variables';
 .placement#most-popular-article {
+	--bright: #242EF7;
+	--accent: #FFBEF0;
+  
+	.dark-mode & {
+	  --bright: #9EE9DF;
+	  --accent: #D231A0;  
+	}
+  
 	max-width: initial;
 
 	.recirc {

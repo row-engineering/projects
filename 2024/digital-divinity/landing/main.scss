@@ -345,10 +345,10 @@ input:focus {
 		}
 
 		a {
-			border-bottom: 1px solid $bright-70;
+			border-bottom: 1px solid #D74E45;
 
 			&:hover {
-				color: $bright-70;
+				color: #D74E45;
 			}
 		}
 
@@ -546,14 +546,14 @@ input:focus {
 			}
 
 			&:hover {
-				color: $bright-70;
+				color: #D74E45;
 
 				.title__text {
 					text-decoration: underline;
 				}
 
 				&::after {
-					border-bottom: dashed 1px $bright-70;
+					border-bottom: dashed 1px #D74E45;
 				}
 			}
 		}
@@ -716,8 +716,8 @@ input:focus {
 			border-bottom: 0;
 
 			&:hover {
-				color: $bright-70;
-				border-bottom: 1px solid $bright-70;
+				color: #D74E45;
+				border-bottom: 1px solid #D74E45;
 			}
 		}
 	}
@@ -726,7 +726,7 @@ input:focus {
 .footer {
 	position: absolute;
 	width: 100vw;
-	background-color: $bright-70;
+	background-color: #D74E45;
 
 	&::after {
 		content: "";
@@ -745,7 +745,7 @@ input:focus {
 	}
 
 	.footer-menu .menu__item a {
-		border-bottom: 1px solid $bright-70;
+		border-bottom: 1px solid #D74E45;
 
 		&:hover {
 			border-bottom: 1px solid white;

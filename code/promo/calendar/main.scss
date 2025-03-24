@@ -15,7 +15,7 @@ body.page--donate.show-promo main {
 		flex-direction: row-reverse;
 
 		&__container {
-			background-color: $bright-10;
+			background-color: var(--bright);
 			border-radius: 10px;
 			padding: 10px;
 			max-width: 440px;
