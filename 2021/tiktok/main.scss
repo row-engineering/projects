@@ -1,5 +1,7 @@
 @import '../../symlinked-styles/production/variables';
 /* stylelint-disable declaration-no-important */
+$bright-green: #3AB091;
+$bright-pink: #D231A0; 
 
 .article--regular {
 
@@ -44,7 +46,7 @@
 			&__open {
 				svg {
 					fill: var(--white);
-					filter: drop-shadow(-2px -2px 0px #3AB091) drop-shadow(2px 2px 0px #D231A0);
+					filter: drop-shadow(-2px -2px 0px $bright-green) drop-shadow(2px 2px 0px $bright-pink);
 					transition: fill 150ms ease;
 				}
 
@@ -116,7 +118,7 @@
 				font-size: 5.5rem;
 				text-align: left;
 				font-weight: 700;
-				text-shadow: -3px -3px 0px #3AB091, 3px 3px 0px #D231A0;
+				text-shadow: -3px -3px 0px $bright-green, 3px 3px 0px $bright-pink;
 			}
 
 			&__dek {

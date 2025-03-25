@@ -1,7 +1,7 @@
 @import '../../symlinked-styles/production/variables';
 @import '../../symlinked-styles/production/helpers';
 @import '../../code/lightbox/main';
-
+$green: #0dcc6c;
 /* stylelint-disable declaration-no-important */
 html {
 	--max-content-width: 1000px;
@@ -169,7 +169,7 @@ html {
 	&__updated {
 		background-color: #0043EFD1;
 		padding: 25px 25px 20px;
-		border: 1px solid #0dcc6c;
+		border: 1px solid $green;
 		border-radius: 5px;
 	}
 
@@ -240,7 +240,7 @@ html {
 		margin-top: 40px !important;
 
 		&-header {
-			color: #0dcc6c;
+			color: $green;
 			font-weight: normal;
 			font-size: 1.2rem;
 			letter-spacing: 0;
@@ -268,7 +268,7 @@ html {
         width: 6px;
         height: 6px;
         display: block;
-        background: #0dcc6c;
+        background: $green;
         top: 7px;
     		left: -18px !important;
 				border-radius: 50%;
@@ -309,7 +309,7 @@ html {
 		svg {
 			width: 14px;
 			height: 8px;
-			stroke: #0dcc6c;
+			stroke: $green;
 			stroke-width: 3px;
 		}
 
@@ -422,7 +422,7 @@ html {
 						font-size: 1.4rem;
 						color: white;
 						background-color: var(--bright);
-						border-color: #0dcc6c;
+						border-color: $green;
 
 						&:hover {
 							background-color: rgba(255,255,255, 0.3);
@@ -454,7 +454,7 @@ html {
 
 			&.category-open {
 				span {
-					color: #0dcc6c;
+					color: $green;
 				}
 
 				h5 svg {
@@ -482,7 +482,7 @@ html {
 			@media (hover: none) {
 				&:hover {
 					span {
-						color: #0dcc6c;
+						color: $green;
 					}
 				}
 			}
@@ -648,7 +648,7 @@ html {
 
 			&__dot {
 				display: block;
-				background: #0dcc6c;
+				background: $green;
 				width: 15px;
 				height: 15px;
 				border-radius: 50%;
@@ -802,7 +802,7 @@ html {
 				content: '•';
 				display: inline-block;
 				margin-right: 7px;
-				color: #0dcc6c;
+				color: $green;
 			}
 		}
 
@@ -824,7 +824,7 @@ html {
 
 				.pipe {
 					display: inline-block;
-					color: #0dcc6c;
+					color: $green;
 					transform: translateY(-1px);
 				}
 			}
@@ -850,7 +850,7 @@ html {
 						content: "•";
 						display: inline-block;
 						margin-left: 7px;
-						color: #0dcc6c;
+						color: $green;
 					}
 				}
 			}

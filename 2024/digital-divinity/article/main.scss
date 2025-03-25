@@ -9,7 +9,7 @@
 }
 
 $gothic: 'PirataOne', $sans-serif;
-
+$red: #D74E45;
 /*************************
 *	HIDE CONTENT TIL READY *
 *************************/
@@ -84,8 +84,8 @@ input:focus {
 
 		.masthead-navigation__cta .button {
 			&.campaign {
-				background-color: #D74E45;
-				border:1px solid #D74E45;
+				background-color: $red;
+				border:1px solid $red;
 				&:hover {
 					background-color: transparent;
 					border: 1px solid white;
@@ -96,8 +96,8 @@ input:focus {
 				background-color: transparent;
 				border: 1px solid white;
 				&:hover {
-					background-color: #D74E45;
-					border:1px solid #D74E45;	
+					background-color: $red;
+					border:1px solid $red;	
 				}
 			}
 		}
@@ -264,7 +264,7 @@ input:focus {
 							box-shadow:
 								inset -1px 1px 3px rgba(0, 0, 0, 0.2),
 								inset 0 -1px 2px rgba(0, 0, 0, 0.5);
-							border-right: 1px inset #D74E45;
+							border-right: 1px inset $red;
 							transform-origin: 0 50%;
 							transition: all 300ms ease-in-out;
 
@@ -286,7 +286,7 @@ input:focus {
 							width: calc(100% - 2px);
 							height: 96%;
 							background: white;
-							border: solid #D74E45;
+							border: solid $red;
 							border-width: 1px 3px 1px 0px;
 							box-shadow:
 								inset -1px 0 0 $pumice,
@@ -340,7 +340,7 @@ input:focus {
 							box-shadow:
 								inset -1px 1px 3px rgba(0, 0, 0, 0.2),
 								inset 0 -1px 2px rgba(0, 0, 0, 0.5);
-							border-right: 2px inset #D74E45;
+							border-right: 2px inset $red;
 							transform-origin: 0 50%;
 							transform: perspective(2000px) rotateY(-20deg);
 							transform-style: preserve-3d;
@@ -353,7 +353,7 @@ input:focus {
 							width: 100%;
 							height: 100%;
 							background: white;
-							border: solid #D74E45;
+							border: solid $red;
 							border-width: 1px 3px 1px 0px;
 							box-shadow:
 								inset -1px 0 0 $pumice,
@@ -445,8 +445,8 @@ input:focus {
 		max-width: 1560px;
 		margin: var(--atf-height, 100vh) auto 0;
 		padding: 0 15px 0 0;
-		border-top: 30px solid #D74E45;
-		border-bottom: 30px solid #D74E45;
+		border-top: 30px solid $red;
+		border-bottom: 30px solid $red;
 		z-index: 15;
 
 		@media (orientation: landscape) {
@@ -454,8 +454,8 @@ input:focus {
 		}
 
 		@media (min-width: 1500px) {
-			border-left: min(calc((100vw - 1500px) / 2), 30px) solid #D74E45;
-			border-right: min(calc((100vw - 1500px) / 2), 30px) solid #D74E45;
+			border-left: min(calc((100vw - 1500px) / 2), 30px) solid $red;
+			border-right: min(calc((100vw - 1500px) / 2), 30px) solid $red;
 		}
 	}
 
@@ -708,9 +708,9 @@ input:focus {
 			margin-top: 0;
 			
 			a {
-				border-bottom: 1px solid #D74E45;
+				border-bottom: 1px solid $red;
 				&:hover {
-					color: #D74E45;
+					color: $red;
 				}
 			}
 			/********* SCREENSHOTS *********/
@@ -766,7 +766,7 @@ input:focus {
 			/********* HEADSHOTS *********/
 			.image--right-rail {
 				.image__container {
-					border: 3px solid #D74E45;
+					border: 3px solid $red;
 					border-radius: 90px 90px 0 0;
 					overflow: hidden;
 				}
@@ -963,8 +963,8 @@ input:focus {
 						transition: color 150ms ease-out, border 150ms ease-out;
 
 						&:hover {
-							color: #D74E45;
-							border-bottom: 1px solid #D74E45;
+							color: $red;
+							border-bottom: 1px solid $red;
 						}
 					}
 				}
@@ -1207,14 +1207,14 @@ input:focus {
 						}
 
 						&:hover {
-							color: #D74E45;
+							color: $red;
 
 							.title p:nth-child(2) {
 								text-decoration: underline;
 							}
 
 							&:after {
-								border-bottom: dashed 1px #D74E45;
+								border-bottom: dashed 1px $red;
 							}
 						}
 
@@ -1426,11 +1426,11 @@ input:focus {
 			.section {
 				.articles .article {
 					&.current {
-						color: #D74E45;
+						color: $red;
 						pointer-events: none;
 
 						&:after {
-							border-bottom: dashed 1px #D74E45;
+							border-bottom: dashed 1px $red;
 						}
 
 						&:before {
@@ -1518,13 +1518,13 @@ input:focus {
 				margin: 25px auto 35px;
 
 				&:hover {
-					color: #D74E45;
+					color: $red;
 
 					svg {
-						stroke: #D74E45;
+						stroke: $red;
 					}
 					span {
-						border-bottom: 1px solid #D74E45;
+						border-bottom: 1px solid $red;
 					}
 				}
 
@@ -1614,8 +1614,8 @@ input:focus {
 		a {
 			border-bottom: 0;
 			&:hover {
-				border-bottom: 1px solid #D74E45;
-				color: #D74E45;
+				border-bottom: 1px solid $red;
+				color: $red;
 			}
 		}
 	}
@@ -1626,7 +1626,7 @@ input:focus {
 
 	.footer {
 		position: relative;
-		background-color: #D74E45;
+		background-color: $red;
 
 		&::after {
 			content: "";
@@ -1645,7 +1645,7 @@ input:focus {
 		}
 
 		.footer-menu .menu__item a {
-			border-bottom: 1px solid #D74E45;
+			border-bottom: 1px solid $red;
 
 			&:hover {
 				border-bottom: 1px solid white;

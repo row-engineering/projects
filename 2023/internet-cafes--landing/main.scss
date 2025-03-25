@@ -1,6 +1,12 @@
 @import '../../symlinked-styles/production/variables';
 @import '../internet-cafes/main';
 
+$pastel-green: #78FFBB;
+$pastel-blue: #87FFE2;
+$pastel-purple: #E496FF;
+$pastel-pink: #FF9CE0;
+$pastel-orange: #FFB886;
+$pastel-red: #FF8C85;
 // styles that should apply ASAP, before custom class is added
 .page--article {
 	.masthead-navigation__cta .button {
@@ -147,7 +153,7 @@
 						&:nth-child(1) {
 							grid-column: 2/span 5;
 							z-index: -1;
-							border: 1px solid #E496FF;
+							border: 1px solid $pastel-purple;
 							transition-delay: .15s;
 						}
 
@@ -156,7 +162,7 @@
 							grid-column: 8 / span 4;
 							margin-left: -35px;
 							margin-top: 130%;
-							border: 1px solid #87ffe2;
+							border: 1px solid $pastel-blue;
 							transition-delay: .25s;
 						}
 
@@ -171,14 +177,14 @@
 							grid-row: 1;
 							margin-top: 50%;
 							margin-left: -25px;
-							border: 1px solid #E496FF;
+							border: 1px solid $pastel-purple;
 							transition-delay: .37s;
 						}
 
 						&:nth-child(5) {
 							grid-column: 1 / span 5;
 							margin-top: 130%;
-							border: 1px solid #87ffe2;
+							border: 1px solid $pastel-blue;
 						}
 
 						&:nth-child(6) {
@@ -194,13 +200,13 @@
 							grid-row: 4;
 							margin-top: -5%;
 							margin-left: -30px;
-							border: 1px solid #ffb886;
+							border: 1px solid $pastel-orange;
 							transition-delay: .45s;
 						}
 
 						&:nth-child(8) {
 							display: none;
-							border: 1px solid #ffb886;
+							border: 1px solid $pastel-orange;
 							transition-delay: .18s;
 						}
 
@@ -214,14 +220,14 @@
 
 						&:nth-child(10) {
 							display: none;
-							border: 1px solid #ff9ce0;
+							border: 1px solid $pastel-pink;
 						}
 
 						&:nth-child(11) {
 							grid-column: 1 / span 5;
 							margin-top: 15px;
 							z-index: -1;
-							border: 1px solid #ff9ce0;
+							border: 1px solid $pastel-pink;
 						}
 
 						&:nth-child(12) {
@@ -236,7 +242,7 @@
 							z-index: -1;
 
 							img {
-								border: 1px solid #ff8c85;
+								border: 1px solid $pastel-red;
 							}
 						}
 
@@ -244,7 +250,7 @@
 							grid-column: 8 / span 4;
 							margin-top: -100%;
 							margin-left: -20%;
-							border: 1px solid #ff8c85;
+							border: 1px solid $pastel-red;
 							z-index: 1;
 						}
 
@@ -262,7 +268,7 @@
 							grid-row: 11;
 
 							img {
-								border: 1px solid #78ffbb;
+								border: 1px solid $pastel-green;
 							}
 						}
 
@@ -270,7 +276,7 @@
 							grid-column: 2 / span 6;
 							margin-top: -20%;
 							z-index: 1;
-							border: 1px solid #78ffbb;
+							border: 1px solid $pastel-green;
 						}
 
 						&:nth-child(18) {
