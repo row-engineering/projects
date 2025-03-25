@@ -23,7 +23,7 @@ body.dark-mode:not(.shadow-ban) .inline-newsletter {
 
   .dark-mode & {
     .inline-newsletter__copy-header {
-      color: $accent-dark;
+      color: $dm-accent-pink;
     }
 
     .inline-newsletter__form {
@@ -33,11 +33,11 @@ body.dark-mode:not(.shadow-ban) .inline-newsletter {
       }
 
       .form__submit__btn {
-        background: $accent-dark;
-        border: 1px solid $accent-dark;
+        background: $dm-accent-pink;
+        border: 1px solid $dm-accent-pink;
         
         &:hover:not(:disabled) {
-          border: 1px solid $accent-dark;
+          border: 1px solid $dm-accent-pink;
         }
       }  
     }
@@ -96,7 +96,7 @@ body.dark-mode:not(.shadow-ban) .inline-newsletter {
     &-header {
       font-size: 2rem;
       font-weight: bold;
-      color: $accent;
+      color: $accent-pink;
       line-height: 1.25;
       margin-bottom: 5px;
       display: inline-block;
@@ -125,8 +125,8 @@ body.dark-mode:not(.shadow-ban) .inline-newsletter {
 
       &__submit input.form__submit__btn {
         color: var(--black, black);
-        background: $accent;
-        border: 1px solid $accent;
+        background: $accent-pink;
+        border: 1px solid $accent-pink;
         height: 30px;
         width: auto;
         min-width: 135px;
@@ -134,7 +134,7 @@ body.dark-mode:not(.shadow-ban) .inline-newsletter {
         &:hover:not(:disabled) {
           color: var(--white, white);
           background: transparent;
-          border: 1px solid $accent;
+          border: 1px solid $accent-pink;
         }
       }
     }
