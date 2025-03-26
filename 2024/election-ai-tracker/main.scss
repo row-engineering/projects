@@ -2,6 +2,7 @@
 @import '../../symlinked-styles/production/helpers';
 @import '../../code/lightbox/main';
 $green: #0dcc6c;
+$blue: #0043ef;
 /* stylelint-disable declaration-no-important */
 html {
 	--max-content-width: 1000px;
@@ -363,7 +364,7 @@ html {
 
 		/************************************* FILTER OPTIONS ROW *************************************/
 		&-select {
-			background: var(--bright);
+			background: $blue;
 			height: 48px;
 
 			.election-ai__filters-wrapper {
@@ -396,7 +397,7 @@ html {
 				top: 0;
 				left: 0;
 				padding-left: 20px;
-				background-color: var(--bright);
+				background-color: $blue;
 				transition: top 0.26s ease, z-index 0s ease 0s;
 				pointer-events: none;
 				z-index: -1;
@@ -408,7 +409,7 @@ html {
 					top: 0;
 					height: 100%;
 					width: 100px;
-					background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--bright) 90%);
+					background: linear-gradient(90deg, rgba(255, 255, 255, 0), $blue 90%);
 					pointer-events: none;
 				}
 
@@ -421,7 +422,7 @@ html {
 					button {
 						font-size: 1.4rem;
 						color: white;
-						background-color: var(--bright);
+						background-color: $blue;
 						border-color: $green;
 
 						&:hover {
@@ -431,7 +432,7 @@ html {
 						}
 
 						&.filter-selected {
-							color: var(--bright);
+							color: $blue;
 							background-color: white;
 							border-color: white;
 						}
@@ -495,7 +496,7 @@ html {
 
 			&.empty {
 				padding: 1px;
-				background-color: var(--bright);
+				background-color: $blue;
 				opacity: 0;
 
 				.filters-clear {
@@ -508,7 +509,7 @@ html {
 				margin-top: 2px;
 				width: 100vw;
 				border-top: rgba(255,255,255,0.4) 1px solid;
-				background: var(--bright);
+				background: $blue;
 				z-index: -2;
 				opacity: 1;
 				.election-ai__filters-wrapper:not(.hide-fade) {
@@ -519,7 +520,7 @@ html {
 						top: 0;
 						height: 33px;
 						width: 70%;
-						background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--bright) 100%);
+						background: linear-gradient(90deg, rgba(255, 255, 255, 0), $blue 100%);
 						pointer-events: none;
 					}
 				}
