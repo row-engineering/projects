@@ -1,4 +1,6 @@
 @import '../../../symlinked-styles/production/variables';
+@import '../../../symlinked-styles/production/helpers';
+
 .placement#related-recirc {
 	max-width: initial;
 
@@ -46,9 +48,10 @@
 			}
 
 			&-hed {
+				@include overflow-line-ellipsis(5);
+				font-size: 1.6rem;
 				font-weight: normal;
 				margin: 0;
-				font-size: 1.6rem;
 			}
 		}
 
