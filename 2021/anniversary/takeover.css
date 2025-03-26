@@ -27,7 +27,7 @@ body.takeover .masthead-messaging {
   -o-transition: height 300ms ease-in-out;
   height: 0px;
   overflow: hidden;
-  background-color: #0043ef;
+  background-color: #242EF7;
   color: white;
 }
 
@@ -90,7 +90,7 @@ body.article.mast-ahoy #anniversary-button {
 }
 
 #anniversary-button button:hover {
-  background-color: #0043EF;
+  background-color: #242EF7;
 }
 
 @media (min-width: 992px) {
@@ -159,7 +159,7 @@ body.gift .post-content > p {
 }
 
 #anniversary-explainer > div {
-  background-color: #0043EF;
+  background-color: #242EF7;
   border-radius: 15px;
   margin: 0;
   padding: 15px 20px;

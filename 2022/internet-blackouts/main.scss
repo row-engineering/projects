@@ -2,8 +2,7 @@
 @import '../../symlinked-styles/production/helpers';
 
 .blackouts,
-body.blackouts.dark-mode,
-.brand-new body.dark-mode:not(.shadow-ban) {
+body.blackouts.dark-mode {
   // always dark mode
   --white: #{$basalt};
   --black: #EEE;

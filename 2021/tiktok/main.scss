@@ -1,5 +1,7 @@
 @import '../../symlinked-styles/production/variables';
 /* stylelint-disable declaration-no-important */
+$bright-green: #3AB091;
+$bright-pink: #D231A0; 
 
 .article--regular {
 
@@ -14,6 +16,14 @@
 	a,
 	a:visited {
 		color: var(--white);
+	}
+
+	#most-popular, 
+	.sustainer_campaign {
+		a:not(.button),
+		a:visited:not(.button) {
+			color: var(--black);
+		}	
 	}
 
 	.progress-bar {
@@ -36,7 +46,7 @@
 			&__open {
 				svg {
 					fill: var(--white);
-					filter: drop-shadow(-2px -2px 0px $bright-30) drop-shadow(2px 2px 0px $bright-50);
+					filter: drop-shadow(-2px -2px 0px $bright-green) drop-shadow(2px 2px 0px $bright-pink);
 					transition: fill 150ms ease;
 				}
 
@@ -108,7 +118,7 @@
 				font-size: 5.5rem;
 				text-align: left;
 				font-weight: 700;
-				text-shadow: -3px -3px 0px $bright-30, 3px 3px 0px $bright-50;
+				text-shadow: -3px -3px 0px $bright-green, 3px 3px 0px $bright-pink;
 			}
 
 			&__dek {

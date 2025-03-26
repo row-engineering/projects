@@ -11,29 +11,7 @@ var labs = {
 			'description': 'Sandbox to use browsers text-to-speech API to allow articles to be read',
 			'status': 'hold',
 			'id': 'tts'
-		},
-		'brand-new': {
-			'name': 'Brand New',
-			'description': 'Our updated color palette',
-			'status': 'active',
-			'id': 'brand-new',
-			'callback': function(e) {
-				var htmlClass = document.documentElement.className
-				if (e.currentTarget.checked) {
-					document.documentElement.className = htmlClass.replace(/(^|\s)(palette\-[\d]{2})($|\s)/, 'brand-new')
-				} else {
-					var palette = 'palette-10'
-					var lsPalette = localStorage.getItem('_palette')
-					if (lsPalette) {
-						var palnums = lsPalette.split('palette-')
-						if (palnums.length === 2) {
-							palette = `palette-${palnums[1]}`
-						}
-					}
-					document.documentElement.className = htmlClass.replace('brand-new', palette)
-				}
-			}
-		},
+		}
 	},
 
 	labels: {
@@ -42,7 +20,6 @@ var labs = {
 		'most-popular-cachetime': 'Notes the last time Most Popular story data was requested. If older than 10 minutes we make a new request',
 		'nl': 'We don\'t want to ask you to sign-up for our newsletter if we happen to know that you already did or declined to do so',
 		'dm': 'Dark mode setting',
-		'brand-new': 'Display our updated color palette?',
 		'list-hotspot-pulse': 'Article experience setting',
 	},
 

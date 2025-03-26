@@ -1326,7 +1326,7 @@ import Lightbox from '../../code/lightbox/main'
 				]
 			]
 			this.colors = {
-				'blue'  : '#0043ef',
+				'blue'  : '#242EF7',
 				'green' : '#0dcc6c',
 				'grey'  : '#1a56f1',
 				'white' : '#ffffff',

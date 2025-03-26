@@ -144,10 +144,10 @@
 			}
 		}
 
-		&[data-key="region"] 		{ --bright: #{$bright-60}; }
-		&[data-key="occasion"] 	{ --bright: #{$bright-50}; }
-		&[data-key="category"] 	{ --bright: #{$bright-20}; }
-		&[data-key="price"] 		{ --bright: #{$bright-10}; }
+		&[data-key="region"] 		{ --bright: #ef7f31; }
+		&[data-key="occasion"] 	{ --bright: #d231a0; }
+		&[data-key="category"] 	{ --bright: #0dcc6c; }
+		&[data-key="price"] 		{ --bright: #242EF7; }
 
 		&[data-key="occasion"],
 		&[data-key="category"] {

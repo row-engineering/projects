@@ -22,7 +22,7 @@ h1 {
 
 a {
   display: inline;
-  border-bottom: 1px solid #0043ef;
+  border-bottom: 1px solid #242EF7;
   color: #000;
   text-decoration: none;
 }
@@ -130,7 +130,7 @@ ol {
 
 .number {
   font-family: Inputmono, sans-serif;
-  color: #0043ef;
+  color: #242EF7;
   font-size: 80px;
   line-height: 1em;
   font-weight: 400;

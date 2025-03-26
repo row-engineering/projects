@@ -1,6 +1,16 @@
 @import '../../../symlinked-styles/production/variables';
 
 .sustainer_campaign {
+  --bright: #242EF7;
+	--accent: #FFBEF0;
+
+	.dark-mode & {
+    --pastel: #555555;
+	  --bright: #9EE9DF;
+	  --accent: #D231A0;  
+	}
+  
+
   background: var(--pastel);
   margin-bottom: 3.5rem;
   padding: 30px 20px;

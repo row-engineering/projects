@@ -1,8 +1,15 @@
 @import '../../../symlinked-styles/production/variables';
 
 .placement#read-more-article {
+	--bright: #242EF7;
+	--accent: #FFBEF0;
 	max-width: initial;
 
+	.dark-mode & {
+	  --bright: #9EE9DF;
+	  --accent: #D231A0;  
+	}
+  
 	.recirc {
 		width: calc(100vw - 4rem);
 		margin: 0 20px 30px 20px;

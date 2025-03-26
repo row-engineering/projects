@@ -9,6 +9,7 @@
 }
 
 $gothic: 'PirataOne', $sans-serif;
+$red: #D74E45;
 
 body {
 	--body: white;
@@ -345,10 +346,10 @@ input:focus {
 		}
 
 		a {
-			border-bottom: 1px solid $bright-70;
+			border-bottom: 1px solid $red;
 
 			&:hover {
-				color: $bright-70;
+				color: $red;
 			}
 		}
 
@@ -470,7 +471,7 @@ input:focus {
 			left: 0;
 			border-radius: 450px 450px 0 0;
 			z-index: 0;
-			border: 4px solid #D74E45;
+			border: 4px solid $red;
 		}
 	}
 
@@ -546,14 +547,14 @@ input:focus {
 			}
 
 			&:hover {
-				color: $bright-70;
+				color: $red;
 
 				.title__text {
 					text-decoration: underline;
 				}
 
 				&::after {
-					border-bottom: dashed 1px $bright-70;
+					border-bottom: dashed 1px $red;
 				}
 			}
 		}
@@ -716,8 +717,8 @@ input:focus {
 			border-bottom: 0;
 
 			&:hover {
-				color: $bright-70;
-				border-bottom: 1px solid $bright-70;
+				color: $red;
+				border-bottom: 1px solid $red;
 			}
 		}
 	}
@@ -726,7 +727,7 @@ input:focus {
 .footer {
 	position: absolute;
 	width: 100vw;
-	background-color: $bright-70;
+	background-color: $red;
 
 	&::after {
 		content: "";
@@ -745,7 +746,7 @@ input:focus {
 	}
 
 	.footer-menu .menu__item a {
-		border-bottom: 1px solid $bright-70;
+		border-bottom: 1px solid $red;
 
 		&:hover {
 			border-bottom: 1px solid white;
