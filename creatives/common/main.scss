@@ -59,7 +59,7 @@ body {
 	transition: background-color 150ms ease-out, color 150ms ease-out;
 }
 
-.dark-mode {
+.dark-mode body {
 	--white: #262626;
 	--black: #eee;
 	--charcoal: #ddd;
