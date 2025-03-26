@@ -44,8 +44,8 @@ import social from '../../shared/social'
 		},
 
 		init(articles) {
-			window.addEventListener('imagesloaded', () => document.body.classList.add('internet-cafes'))
-
+			window.addEventListener('imagesloaded', () => document.body.classList.add('internet-cafes', 'shadow-ban'))
+			
 			this.addCustomHeader()
 			this.fadeInImages(document)
 			this.initHistory()
