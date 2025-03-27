@@ -1,9 +1,10 @@
 @import "../baubles/main";
 
 .china-ecommerce {
+	$orange: #E45E00;
 	--body: var(--white, white);
-	--bright: #E45E00;
-	--dmb: #E45E00;
+	--bright: #{$orange};
+	--dmb: #{$orange};
 	--mast-accent: var(--bright);
 	
 	&.dark-mode {
@@ -55,6 +56,21 @@
 	.explainer-tag {
 		.description {
 			background: white;
+
+			.read-more {
+				a {
+					color: $orange;
+
+					&:hover span {
+						color:$orange;
+						border-bottom: 1px solid $orange;
+					}
+				}
+				
+				svg {
+					stroke: $orange;
+				}
+			}
 
 			&::after {
 				border-top: 10px solid white;
