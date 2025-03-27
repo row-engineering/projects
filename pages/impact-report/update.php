@@ -42,12 +42,14 @@ class Impact_Report {
 					'dir'   => 2024,
 					'css'   => true,
 					'js'    => true,
+					'pub'   => 'April XX, 2025'
 				),
 				'2023'  => array( /* /impact-report/2023/index.html */
 					'index' => false,
 					'dir'   => 2023,
 					'css'   => false,
 					'js'    => false,
+					'pub'   => 'April 23, 2024'
 				),
 			),
 		);
@@ -118,6 +120,9 @@ class Impact_Report {
 			"<!-- sunfish-arugula-22c3 -->" => "",
 			$this->config['source_host'] => $this->config['canonical_url'],
 
+			'IMPACT REPORTS LINKS' => $this->generateImpactReportLinks($page['dir']),
+			'PUBLISH DATE' => "Published {$page['pub']}",
+
 			"    " => "",
 			"   "  => "",
 			"\n\n" => "",
@@ -145,6 +150,18 @@ class Impact_Report {
 		$html = $this->removeScriptByDomain($html, 'use.typekit.net');
 
 		return $html;
+	}
+
+	private function generateImpactReportLinks($currentYear){
+		error_log('WE HERE');
+		$links = array();
+		foreach ($this->config['map'] as $year => $data) {
+			$active = ($year == $currentYear) ? 'current-year' : '';
+			$links[] = "<a href=\"/impact-report/{$year}/\" class=\"impact-report-link {$active}\">{$year}</a>";
+		}
+		$linksHTML = 'IMPACT REPORTS: ' . implode(' ', $links);
+		error_log(json_encode($links));
+		return $linksHTML;
 	}
 
 	private function removeScriptByDomain($html, $domain){
