@@ -61,14 +61,14 @@
 				a {
 					color: $orange;
 
+					svg {
+						stroke: $orange;
+					}
+	
 					&:hover span {
 						color:$orange;
 						border-bottom: 1px solid $orange;
 					}
-				}
-				
-				svg {
-					stroke: $orange;
 				}
 			}
 
