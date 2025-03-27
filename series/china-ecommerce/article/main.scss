@@ -54,14 +54,14 @@
 
 	.explainer-tag {
 		.description {
-			background: var(--white, white);
+			background: white;
 
 			&::after {
-				border-top: 10px solid var(--white, white);
+				border-top: 10px solid white;
 			}
 
 			&.bottom::after {
-				border-bottom: 10px solid var(--white, white);
+				border-bottom: 10px solid white;
 				border-top: 7px solid transparent;
 			}
 		}
