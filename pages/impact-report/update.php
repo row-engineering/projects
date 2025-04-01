@@ -42,7 +42,7 @@ class Impact_Report {
 					'dir'   => 2024,
 					'css'   => true,
 					'js'    => true,
-					'pub'   => 'April XX, 2025'
+					'pub'   => 'April 10, 2025'
 				),
 				'2023'  => array( /* /impact-report/2023/index.html */
 					'index' => false,
@@ -153,7 +153,6 @@ class Impact_Report {
 	}
 
 	private function generateImpactReportLinks($currentYear){
-		error_log('WE HERE');
 		$links = array();
 		foreach ($this->config['map'] as $year => $data) {
 			$active = ($year == $currentYear) ? 'current-year' : '';
@@ -205,7 +204,7 @@ class Impact_Report {
 		curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 1200);
 		$response = curl_exec($ch);
 		curl_close($ch);
-	
+
 		return $response;
 	}
 
