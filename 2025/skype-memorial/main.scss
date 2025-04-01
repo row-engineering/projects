@@ -1,0 +1,91 @@
+@import '../../symlinked-styles/production/variables';
+
+.skype-memorial {
+	--body: #72BEF2;
+
+	.masthead {
+		position: absolute;
+	}
+
+	.progress-bar {
+		display: none;
+	}
+
+	.skype-memorial {
+		&__intro,
+		&__banner,
+		&__content {
+			width: 100vw;
+			max-width: 100vw;
+
+			@media (min-width: $mw-plus) {
+				margin-left: calc((100vw - #{$maxwidth}) / -2);
+			}
+		}
+
+		&__intro {
+			padding-bottom: 15vh;
+		
+			> p:first-of-type {
+				margin-top: 30px;
+			}
+		}
+
+		&__intro > p,
+		&__content > * {
+			width: calc(100vw - 40px);
+			margin-left: auto;
+			margin-right: auto;
+
+			@media (min-width: $fullwell) {
+				max-width: 600px;
+			}
+		}
+
+		&__content {
+			background-color: white;
+		}
+	}
+
+	&--1 {
+		.skype-memorial {
+			&__banner {
+				position: sticky;
+				top: 0;
+				z-index: 15;
+				margin-bottom: -1px;
+			}
+
+			&__content {
+				> * {
+					position: relative;
+					z-index: 15;
+
+					&:not(.image):not(.placement):not(.chapter_break) {
+						padding: 20px;
+						background-color: white;
+					}
+				}
+			}
+		}
+	}
+
+	&--2 {
+		&.ascend {
+			.skype-memorial {
+				&__intro {
+					position: fixed;
+					bottom: 0;
+				}
+
+				&__banner {
+					margin-top: var(--intro);
+				}
+
+				&__content {
+					position: relative;
+				}
+			}
+		}
+	}
+}
