@@ -1,34 +1,38 @@
 (function () {
 	const SkypeMemorial = {
 		init() {
-			this.version = this.getVersion()
-			document.body.className += ` skype-memorial skype-memorial--${this.version} shadow-ban`
+			this.getVersion().then(version => {
+				this.version = version
+				document.body.className += ` skype-memorial skype-memorial--${this.version} shadow-ban`
 
-			this.groupContent()
-			this.saveSelectors()
-			this.addObservers()
+				this.groupContent()
+				this.saveSelectors()
+				this.addObservers()
+			})
 		},
 
 		getVersion() {
-			let version = '1'
-			if (window.skype && skype.version) {
-				version = skype.version
-			} else {
+			return new Promise(resolve => {
+				if (window.skype && skype.version) {
+					resolve(skype.version)
+					return
+				}
+
 				let attempts = 0
+				const maxAttempts = 10
 				const interval = setInterval(() => {
 					if (window.skype && skype.version) {
-						version = skype.version
 						clearInterval(interval)
+						resolve(skype.version)
 					} else {
 						attempts++
-						if (attempts > 10) {
+						if (attempts >= maxAttempts) {
 							clearInterval(interval)
+							resolve('1') // default version
 						}
 					}
 				}, 300)
-			}
-
-			return version
+			})
 		},
 
 		groupContent() {
