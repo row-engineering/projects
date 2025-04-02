@@ -40,7 +40,7 @@
 				const stairwayImgPath = `${_row.fastlyCDN}/projects/2025/skype-memorial/assets/stairway-to-heaven.webp`
 				const stairwayToHeaven = document.createElement('figure')
 				stairwayToHeaven.className = 'skype-memorial__heaven image'
-				stairwayToHeaven.innerHTML = `<img srcset="${stairwayImgPath}?width=1400&dpr=2 2800w, ${stairwayImgPath}?width=900&dpr=2 1800w, ${stairwayImgPath}?width=400&dpr=2 800w" src="${stairwayImgPath}?width=400&dpr=2" sizes="100vw" alt=""/>`
+				stairwayToHeaven.innerHTML = `<img srcset="${stairwayImgPath}?width=1400&dpr=1 2800w, ${stairwayImgPath}?width=900&dpr=1 1800w, ${stairwayImgPath}?width=400&dpr=1 800w" src="${stairwayImgPath}?width=400&dpr=1" sizes="100vw" alt=""/>`
 
 				// cloud image
 
