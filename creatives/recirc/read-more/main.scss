@@ -1,13 +1,13 @@
 @import '../../../symlinked-styles/production/variables';
 
 .placement#read-more-article {
-	--bright: #242EF7;
-	--accent: #FFBEF0;
 	max-width: initial;
-
-	.dark-mode & {
-	  --bright: #90EFE2;
-	  --accent: #242EF7;  
+	--bright: #{$primary};
+	--accent: #{$accent-pink};
+  
+	.dark-mode:not(.shadow-ban) & {
+	  --bright: #{$dm-primary};
+	  --accent: #{$dm-accent-pink};  
 	}
   
 	.recirc {

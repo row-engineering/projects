@@ -124,7 +124,7 @@ const Awards = {
 					}
 				},
 				color: {
-					value: ['#66FFB2', '#FF691F', '#90EFE2', '#D231A0', '#242EF7', '#FFBEF0', '#90EFE2']
+					value: ['#66FFB2', '#FF691F', '#9EE9DF', '#D231A0', '#242EF7', '#FFBEF0', '#9EE9DF']
 				},
 				life: {
 					duration: {

@@ -1,13 +1,13 @@
 @import '../../symlinked-styles/production/variables';
 
 .whatsapp-promo {
-  --bright: #242EF7;
-	--accent: #FFBEF0;
+  --bright: #{$primary};
+  --accent: #{$accent-pink};
 
-	.dark-mode & {
-	  --bright: #90EFE2;
-	  --accent: #242EF7;  
-	}
+  .dark-mode:not(.shadow-ban) & {
+    --bright: #{$dm-primary};
+    --accent: #{$dm-accent-pink};  
+  }
 
   display: flex;
   padding: 20px 10px;

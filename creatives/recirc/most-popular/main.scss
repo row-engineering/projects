@@ -1,15 +1,14 @@
 @import '../../../symlinked-styles/production/variables';
 .placement#most-popular-article {
-	--bright: #242EF7;
-	--accent: #FFBEF0;
-  
-	.dark-mode & {
-	  --bright: #90EFE2;
-	  --accent: #242EF7;  
+	--bright: #{$primary};
+	--accent: #{$accent-pink};
+  	max-width: initial;
+
+	.dark-mode:not(.shadow-ban) & {
+	  --bright: #{$dm-primary};
+	  --accent: #{$dm-accent-pink};  
 	}
   
-	max-width: initial;
-
 	.recirc {
 		width: calc(100vw - 4rem);
 		margin: 0 20px 30px 20px;

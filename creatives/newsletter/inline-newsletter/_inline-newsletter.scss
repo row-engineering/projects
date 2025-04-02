@@ -1,12 +1,12 @@
 @import '../../../symlinked-styles/production/variables';
 
 .inline-newsletter {
-  --bright: #242EF7;
-  --accent: #FFBEF0;
+  --bright: #{$primary};
+  --accent: #{$accent-pink};
 
-  .dark-mode & {
-    --bright: #90EFE2;
-    --accent: #242EF7;  
+  .dark-mode:not(.shadow-ban) & {
+    --bright: #{$dm-primary};
+    --accent: #{$dm-accent-pink};  
   }
 
   display: flex;
@@ -16,9 +16,9 @@
   min-height: 230px;
   border-radius: 10px;
 
-  .dark-mode & {
+  .dark-mode:not(.shadow-ban) & {
     .inline-newsletter__copy-header {
-      color: $primary;
+      color: $dm-accent-pink;
     }
 
     .inline-newsletter__form {
@@ -28,11 +28,11 @@
       }
 
       .form__submit__btn {
-        background: $primary;
-        border: 1px solid $primary;
+        background: $dm-accent-pink;
+        border: 1px solid $dm-accent-pink;
         
         &:hover:not(:disabled) {
-          border: 1px solid $primary;
+          border: 1px solid $dm-accent-pink;
         }
       }  
     }
