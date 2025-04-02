@@ -1,6 +1,15 @@
 (function () {
 	const SkypeMemorial = {
 		init() {
+			this.version = this.getVersion()
+			document.body.className += ` skype-memorial skype-memorial--${this.version} shadow-ban`
+
+			this.groupContent()
+			this.saveSelectors()
+			this.addObservers()
+		},
+
+		getVersion() {
 			let version = '1'
 			if (window.skype && skype.version) {
 				version = skype.version
@@ -19,20 +28,35 @@
 				}, 300)
 			}
 
-			document.body.className += ` skype-memorial skype-memorial--${version} shadow-ban`
+			return version
+		},
 
+		groupContent() {
 			const contentDivider = document.querySelector('.post-content > hr, .post-content > .chapter_break')
 			if (contentDivider) {
-				const img = version === '1' ? 'clouds' : 'clouds-transparent'
-				const cloudBanner = document.createElement('figure')
-				cloudBanner.className = 'skype-memorial__banner image image--landscape image--fullwidth'
-				cloudBanner.innerHTML = `<img src="${_row.fastlyCDN}/projects/2025/skype-memorial/assets/${img}.webp"/>`
+
+				// stairway to heaven image
+
+				const stairwayToHeaven = document.createElement('figure')
+				stairwayToHeaven.className = 'skype-memorial__heaven image'
+				stairwayToHeaven.innerHTML = `<img src="${_row.fastlyCDN}/projects/2025/skype-memorial/assets/stairway-to-heaven.webp"/>`
+
+				// cloud image
+
+				const img = this.version === '1' ? 'clouds' : 'clouds-transparent'
+				const cloudTransition = document.createElement('figure')
+				cloudTransition.className = 'skype-memorial__cloud image image--landscape image--fullwidth'
+				cloudTransition.innerHTML = `<img src="${_row.fastlyCDN}/projects/2025/skype-memorial/assets/${img}.webp" alt=""/>`
+
+				// create containers for intro & content
 
 				const introContainer = document.createElement('div')
 				introContainer.className = 'skype-memorial__intro'
 
 				const contentContainer = document.createElement('div')
 				contentContainer.className = 'skype-memorial__content'
+
+				// move elements into intro/content containers
 
 				const headerContent = document.querySelectorAll('.post-header, .post-subheader, .post-image-credit')
 				headerContent.forEach(el => introContainer.appendChild(el))
@@ -52,26 +76,57 @@
 					}
 				}
 
+				// insert containers & images into DOM
+
 				const articleContainer = document.querySelector('.post')
 				articleContainer.insertAdjacentElement('afterbegin', introContainer)
-				introContainer.insertAdjacentElement('afterend', cloudBanner)
-				cloudBanner.insertAdjacentElement('afterend', contentContainer)
-
-				if (version === '2') {
-					const observer = new IntersectionObserver((entries) => {
-						entries.forEach((entry) => {
-							if (entry.isIntersecting) {
-								document.body.setAttribute('style', `--intro: ${introContainer.clientHeight}px`)
-								document.body.classList.add('ascend')
-							} else {
-								document.body.classList.remove('ascend')
-							}
-						})
-					}, { rootMargin: '0px', threshold: .01 })
-					observer.observe(cloudBanner)
-				}
+				introContainer.insertAdjacentElement('afterbegin', stairwayToHeaven)
+				introContainer.insertAdjacentElement('afterend', cloudTransition)
+				cloudTransition.insertAdjacentElement('afterend', contentContainer)
 			}
-		}
+		},
+
+		saveSelectors() {
+			this.cloud = document.querySelector('.skype-memorial__cloud')
+			this.intro = document.querySelector('.skype-memorial__intro')
+			this.videos = document.querySelectorAll('.video-candy')
+		},
+
+		addObservers() {
+			this.addStickyIntroObserver()
+			this.addPopInVideoObserver()
+		},
+
+		addStickyIntroObserver() {
+			if (this.version === '2') {
+				const stickIntro = (entries) => {
+					entries.forEach((entry) => {
+						if (entry.isIntersecting) {
+							document.body.setAttribute('style', `--intro: ${this.intro.clientHeight}px`)
+							document.body.classList.add('ascend')
+						} else {
+							document.body.classList.remove('ascend')
+						}
+					})
+				}
+				const observer = new IntersectionObserver(entries => stickIntro(entries), { rootMargin: '0px', threshold: .01 })
+				observer.observe(this.cloud)
+			}
+		},
+
+		addPopInVideoObserver() {
+			const popin = (entries) => {
+				entries.forEach((entry) => {
+					if (entry.isIntersecting) {
+						const el = entry.target
+						el.classList.add('pop-in')
+						observer.unobserve(el)
+					}
+				})
+			}
+			const observer = new IntersectionObserver(entries => popin(entries), { threshold: 1, rootMargin: '0px 50%' })
+			this.videos.forEach(v => observer.observe(v))
+		},
 	}
 
 	if (document.readyState !== 'loading') {
