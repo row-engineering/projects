@@ -37,16 +37,18 @@
 
 				// stairway to heaven image
 
+				const stairwayImgPath = `${_row.fastlyCDN}/projects/2025/skype-memorial/assets/stairway-to-heaven.webp`
 				const stairwayToHeaven = document.createElement('figure')
 				stairwayToHeaven.className = 'skype-memorial__heaven image'
-				stairwayToHeaven.innerHTML = `<img src="${_row.fastlyCDN}/projects/2025/skype-memorial/assets/stairway-to-heaven.webp"/>`
+				stairwayToHeaven.innerHTML = `<img srcset="${stairwayImgPath}?width=1400&dpr=2 2800w, ${stairwayImgPath}?width=900&dpr=2 1800w, ${stairwayImgPath}?width=400&dpr=2 800w" src="${stairwayImgPath}?width=400&dpr=2" sizes="100vw" alt=""/>`
 
 				// cloud image
 
 				const img = this.version === '1' ? 'clouds' : 'clouds-transparent'
+				const cloudImgPath = `${_row.fastlyCDN}/projects/2025/skype-memorial/assets/${img}.webp`
 				const cloudTransition = document.createElement('figure')
 				cloudTransition.className = 'skype-memorial__cloud image image--landscape image--fullwidth'
-				cloudTransition.innerHTML = `<img src="${_row.fastlyCDN}/projects/2025/skype-memorial/assets/${img}.webp" alt=""/>`
+				cloudTransition.innerHTML = `<img srcset="${cloudImgPath}?width=1400&dpr=2 2800w, ${cloudImgPath}?width=900&dpr=2 1800w, ${cloudImgPath}?width=400&dpr=2 800w" src="${cloudImgPath}?width=400&dpr=2" sizes="100vw" alt=""/>`
 
 				// create containers for intro & content
 
