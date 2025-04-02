@@ -68,6 +68,7 @@
 		}
 
 		&__intro {
+			position: relative;
 			padding-top: calc(40px + var(--masthead-height));
 			padding-bottom: 15vh;
 
