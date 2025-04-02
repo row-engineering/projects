@@ -41,14 +41,14 @@
 
 				// stairway to heaven image
 
-				const stairwayImgPath = `${_row.fastlyCDN}/projects/2025/skype-memorial/assets/stairway-to-heaven.webp`
+				const stairwayImgPath = `${_row.fastlyCDN}/projects/2025/skype-memorial/assets/stairway-to-heaven-bg.webp`
 				const stairwayToHeaven = document.createElement('figure')
 				stairwayToHeaven.className = 'skype-memorial__heaven image'
 				stairwayToHeaven.innerHTML = `<img srcset="${stairwayImgPath}?width=1400&dpr=1 2800w, ${stairwayImgPath}?width=900&dpr=1 1800w, ${stairwayImgPath}?width=400&dpr=1 800w" src="${stairwayImgPath}?width=400&dpr=1" sizes="100vw" alt=""/>`
 
 				// cloud image
 
-				const img = this.version === '1' ? 'clouds' : 'clouds-transparent'
+				const img = this.version === '1' ? 'cloud-border' : 'cloud-border-transparent'
 				const cloudImgPath = `${_row.fastlyCDN}/projects/2025/skype-memorial/assets/${img}.webp`
 				const cloudTransition = document.createElement('figure')
 				cloudTransition.className = 'skype-memorial__cloud image image--landscape image--fullwidth'
