@@ -5,8 +5,8 @@
   --accent: #FFBEF0;
 
   .dark-mode & {
-    --bright: #9EE9DF;
-    --accent: #D231A0;  
+    --bright: #90EFE2;
+    --accent: #242EF7;  
   }
 
   display: flex;
@@ -18,7 +18,7 @@
 
   .dark-mode & {
     .inline-newsletter__copy-header {
-      color: $dm-accent-pink;
+      color: $primary;
     }
 
     .inline-newsletter__form {
@@ -28,11 +28,11 @@
       }
 
       .form__submit__btn {
-        background: $dm-accent-pink;
-        border: 1px solid $dm-accent-pink;
+        background: $primary;
+        border: 1px solid $primary;
         
         &:hover:not(:disabled) {
-          border: 1px solid $dm-accent-pink;
+          border: 1px solid $primary;
         }
       }  
     }

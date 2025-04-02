@@ -29,7 +29,7 @@ $secondary-glacier: #E4F3F7;
 $accent-pink: #FFBEF0;
 
 // Dark Mode
-$dm-primary: #9EE9DF;
+$dm-primary: #90EFE2;
 $dm-accent-pink: #D231A0;
 
 body {
@@ -60,7 +60,7 @@ body {
 
 		--body: var(--white);
 		--bright: #{$dm-primary};
-		--accent: #{$dm-accent-pink};
+		--accent: #{$primary};
 		--mast-accent: #{$dm-primary};
 		--body-accent: #{$secondary-glacier};
 		--mast-color: var(--black);
