@@ -1,8 +1,25 @@
 (function () {
 	const SkypeMemorial = {
 		init() {
-			const version = window.skype ? skype.version : '1'
-			document.body.className += ` skype-memorial skype-memorial--${version}`
+			let version = '1'
+			if (window.skype && skype.version) {
+				version = skype.version
+			} else {
+				let attempts = 0
+				const interval = setInterval(() => {
+					if (window.skype && skype.version) {
+						version = skype.version
+						clearInterval(interval)
+					} else {
+						attempts++
+						if (attempts > 10) {
+							clearInterval(interval)
+						}
+					}
+				}, 300)
+			}
+
+			document.body.className += ` skype-memorial skype-memorial--${version} shadow-ban`
 
 			const contentDivider = document.querySelector('.post-content > hr, .post-content > .chapter_break')
 			if (contentDivider) {
@@ -52,7 +69,7 @@
 						})
 					}, { rootMargin: '0px', threshold: .01 })
 					observer.observe(cloudBanner)
-				}				
+				}
 			}
 		}
 	}
