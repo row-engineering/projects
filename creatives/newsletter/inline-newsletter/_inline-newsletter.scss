@@ -102,6 +102,11 @@
     .form {
       &__field {
         margin-bottom: 15px;
+
+        input {
+          color: $basalt;
+        }
+
         label {
           padding: 0;
           background-color: transparent;
