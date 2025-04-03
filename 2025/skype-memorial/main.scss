@@ -2,6 +2,9 @@
 
 .skype-memorial {
 	$skype-blue: #00AFF0;
+	$med-blue:   #99DFF9;
+	$pale-blue:  #D9F3FD;
+
 	--body: #{$skype-blue};
 
 	.masthead {
@@ -141,6 +144,305 @@
 
 				&__content {
 					position: relative;
+				}
+			}
+		}
+	}
+
+	/********************
+	*       AUDIO       *
+	*********************/
+	.audio {
+		margin-bottom: 20px;
+	}
+
+	&__audio {
+		display: flex;
+		align-items: center;
+
+		.skype-player {
+			--played: 0%;
+			--buffered: 0%;
+			position: relative;
+			display: flex;
+			align-items: center;
+			width: 100%;
+
+			@media (max-width: 350px) {
+				padding-bottom: 5px;
+			}
+
+			&[data-active="false"] {
+				.skype-player__controls {
+					opacity: 0;
+				}
+			}
+
+			&[data-active="true"] {
+				.skype-player__intro {
+					opacity: 0;
+					pointer-events: none;
+				}
+			}
+
+			&[data-play="pause"] svg#pause-icon {
+				display: none;
+			}
+
+			&[data-play="play"] svg#play-icon {
+				display: none;
+			}
+
+			h3,
+			p,
+			span,
+			button,
+			a {
+				color: var(--black, black);
+				line-height: 1.2;
+			}
+
+			.meta {
+				font-size: 1rem;
+			}
+
+			button {
+				cursor: pointer;
+
+				&:focus {
+					outline-color: var(--bright);
+				}
+			}
+
+			input[type="range"] {
+				padding: 0;
+				height: 5px;
+				border-radius: 2px;
+				-webkit-appearance: none;
+				cursor: pointer;
+			}
+
+			&__wrapper {
+				@media (min-width: 768px) {
+					padding: 20px 30px;
+				}
+			}
+
+			&__icon {
+				svg {
+					display: block;
+					fill: var(--black, black);
+				}
+
+				&--small {
+					display: flex;
+					justify-content: center;
+					align-items: center;
+					width: 30px;
+					height: 30px;
+					padding: 5px;
+
+					svg {
+						width: 20px;
+						height: 20px;
+					}
+				}
+
+				&--large svg {
+					width: 35px;
+					height: 35px;
+
+					@media (max-width: 350px) {
+						width: 30px;
+						height: 35px;
+					}
+				}
+			}
+
+			&__intro {
+				position: absolute;
+				width: 100%;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				opacity: 1;
+				transition: opacity 300ms ease-out;
+				z-index: 1;
+			}
+
+			&__cta {
+				display: flex;
+				align-items: center;
+				cursor: pointer;
+
+				span {
+					display: block;
+					text-align: left;
+				}
+
+				&__icon {
+					margin-right: 15px;
+				}
+
+				&__msg {
+					display: flex;
+					align-items: center;
+
+					&-text {
+						font-family: Moderat, Arial, Helvetica, sans-serif;
+						font-size: 1.4rem;
+						font-weight: bold;
+						text-align: left;
+						transition: color 150ms ease-out;
+					}
+				}
+			}
+
+			&__about {
+				color: var(--ash, $ash);
+				font-size: 1.2rem;
+				line-height: 1;
+				border-bottom: 1px solid var(--ash, $ash);
+			}
+
+			&__controls {
+				display: grid;
+				grid-template-areas: "play bwd fwd seek time volume speed";
+				grid-template-columns: repeat(3, auto) 1fr repeat(3, auto);
+				grid-row-gap: 5px;
+				align-items: center;
+				width: 100%;
+				opacity: 1;
+				transition: opacity 300ms ease-out;
+			}
+
+			&__play {
+				grid-area: play;
+				align-self: start;
+				margin-right: 15px;
+
+				@media (max-width: 350px) {
+					margin-right: 10px;
+				}
+			}
+
+			&__seek {
+				grid-area: seek;
+				position: relative;
+				width: calc(100% - 20px);
+				min-width: 50px;
+				margin: 0 15px 0 5px;
+				background-color: var(--ash, $ash);
+				transition: width 150ms ease-out;
+
+				&::-webkit-slider-thumb {
+					-webkit-appearance: none;
+					width: 4px;
+					height: 4px;
+					background: black;
+					border-radius: 50%;
+					cursor: pointer;
+					opacity: 0;
+					transform: scale(1);
+					transition: all 150ms ease-in;
+				}
+
+				&::-moz-range-thumb {
+					-webkit-appearance: none;
+					width: 4px;
+					height: 4px;
+					background: black;
+					border-radius: 50%;
+					cursor: pointer;
+					opacity: 0;
+					transform: scale(1);
+					transition: all 150ms ease-in;
+				}
+
+				&::-ms-thumb {
+					-webkit-appearance: none;
+					width: 4px;
+					height: 4px;
+					background: black;
+					border-radius: 50%;
+					cursor: pointer;
+					opacity: 0;
+					transform: scale(1);
+					transition: all 150ms ease-in;
+				}
+
+				&:active {
+					&::-webkit-slider-thumb {
+						opacity: 1;
+						transform: scale(1.2);
+					}
+
+					&::-moz-range-thumb {
+						opacity: 1;
+						transform: scale(1.2);
+					}
+
+					&::-ms-thumb {
+						opacity: 1;
+						transform: scale(1.2);
+					}
+				}
+
+				&::before,
+				&::after {
+					content: "";
+					position: absolute;
+					height: 5px;
+					left: 0;
+					top: 0;
+					border-radius: 2px;
+					cursor: pointer;
+				}
+
+				&::before {
+					background-color: $med-blue;
+					width: var(--buffered);
+					max-width: 100%;
+				}
+
+				&::after {
+					background-color: $skype-blue;
+					width: var(--played);
+					max-width: 100%;
+				}
+			}
+
+			&__time {
+				grid-area: time;
+				color: var(--ash, $ash);
+
+				@media (min-width: $desktop) and (max-width: $xlarge) {
+					font-size: 1.1rem;
+				}
+			}
+
+			@media (hover: hover) {
+				&__icon:hover svg,
+				&__cta:hover svg {
+					fill: var(--bright);
+				}
+
+				&__cta:hover .skype-player__cta__msg-text {
+					color: var(--bright);
+					border-bottom: 1px solid var(--bright);
+					transform: translateY(0.5px);
+				}
+
+				&__about:hover {
+					color: var(--bright);
+					border-bottom-color: var(--bright);
+				}
+
+				&__seek:hover::-webkit-slider-thumb,
+				&__seek:hover::-moz-range-thumb,
+				&__seek:hover::-ms-thumb {
+					opacity: 1;
+					transform: scale(1.2);
 				}
 			}
 		}
