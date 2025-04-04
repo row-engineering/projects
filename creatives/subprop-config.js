@@ -39,6 +39,14 @@ window.subprops_config = {
 		'placement-1': {
 			'units': [
 				{
+					'id': 'related',
+					'url': '/wp-content/projects/creatives/recirc/related/script.js',
+					'conditions': [{
+						'key': 'environment',
+						'match': ['dev', 'stag']
+					}]
+				},
+				{
 					'id': 'most-popular',
 					'url': '/wp-content/projects/creatives/recirc/most-popular/script.js'
 				},
