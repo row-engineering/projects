@@ -22,19 +22,11 @@ const MostPopular = {
 		}
 
 		if (r.interaction) {
-			this.runOnFirstInteraction()
-		} else {
-			if (!r.interaction) {
-				window.addEventListener('firstinteraction', () => this.runOnFirstInteraction())
-			}
-		}
-	},
-
-	runOnFirstInteraction() {
-		if (r.interaction) {
 			this.run()
 		} else {
-			window.addEventListener('firstinteraction', () => this.run() )
+			if (!r.interaction) {
+				window.addEventListener('firstinteraction', () => this.run())
+			}
 		}
 	},
 

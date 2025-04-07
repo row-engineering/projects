@@ -1,4 +1,6 @@
 @import '../../../symlinked-styles/production/variables';
+@import '../../../symlinked-styles/production/helpers';
+
 .placement#most-popular-article {
 	--bright: #{$primary};
 	--accent: #{$accent-pink};
@@ -53,9 +55,10 @@
 			}
 
 			&-hed {
+				@include overflow-line-ellipsis(5);
+				font-size: 1.6rem;
 				font-weight: normal;
 				margin: 0;
-				font-size: 1.6rem;
 			}
 		}
 
