@@ -30,7 +30,6 @@ const PersonalizedPromo = {
 		this.checkPersonalization()
 
 		this.insert(article)
-		this.trackViews(article)
 	},
 
 	checkPersonalization() {
@@ -99,6 +98,8 @@ const PersonalizedPromo = {
 			if (footerTextDonatePromo) {
 				footerTextDonatePromo.style.display = 'none'
 			}
+
+			this.trackViews(article)
 		}
 	},
 
@@ -107,17 +108,19 @@ const PersonalizedPromo = {
 		if (container) {
 			const fireGAViewEvent = function (entries) {
 				entries.forEach((entry) => {
-					gtag('event', 'view_donor_promo', {
-						'count': this.count,
-						'type': this.isPersonalized ? 'Personalized' : 'Default',
-					})
-					const el = entry.target
-					observer.unobserve(el)
+					if (entry.isIntersecting) {
+						gtag('event', 'view_donor_promo', {
+							'count': this.count,
+							'type': this.isPersonalized ? 'Personalized' : 'Default',
+						})
+						const el = entry.target
+						observer.unobserve(el)
+					}
 				})
 			}
-			const options = { root: null, rootMargin: '0px 0px 0px 0px', threshold: 0.5 }
+			const options = { rootMargin: '0px 0px 0px 0px', threshold: 0.5 }
 
-			const observer = new IntersectionObserver((entries) => fireGAViewEvent(entries), options)
+			const observer = new IntersectionObserver(fireGAViewEvent.bind(this), options)
 			observer.observe(container)
 
 			const links = container.querySelectorAll('a')
