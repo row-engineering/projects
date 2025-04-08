@@ -96,57 +96,115 @@
 		}
 	}
 
-	&--1 {
-		.skype-memorial {
-			&__intro::after {
-				content: '';
-				display: block;
-				position: absolute;
-				bottom: 0;
-				left: 0;
-				width: 100%;
-				height: 20%;
-				background: linear-gradient(0deg, $skype-blue, transparent);
+	.skype-memorial {
+		&__intro::after {
+			content: '';
+			display: block;
+			position: absolute;
+			bottom: 0;
+			left: 0;
+			width: 100%;
+			height: 20%;
+			background: linear-gradient(0deg, $skype-blue, transparent);
+		}
+
+		&__cloud {
+			position: sticky;
+			top: 0;
+			z-index: 15;
+			margin-bottom: -1px;
+		}
+	}
+
+	// &--2 {
+	// 	&.ascend {
+	// 		.skype-memorial {
+	// 			&__intro {
+	// 				position: fixed;
+	// 				bottom: 0;
+	// 			}
+
+	// 			&__cloud {
+	// 				margin-top: var(--intro);
+	// 			}
+
+	// 			&__content {
+	// 				position: relative;
+	// 			}
+	// 		}
+	// 	}
+	// }
+
+	/**********************
+	*       CONTENT       *
+	***********************/
+	&__content {
+		padding-top: 60px;
+
+		> * {
+			position: relative;
+			z-index: 15;
+			margin-bottom: 70px;
+
+			@media (min-width: $tablet) {
+				margin-bottom: 40px;
+			}
+		}
+	}
+
+	&__story-header h2,
+	&__story-header h5,
+	&__story-content p,
+	&__factoid {
+		font-size: 2.1rem;
+	}
+
+	&__story {
+		width: calc(100% - 40px);
+		max-width: $content-width;
+		padding: 30px 40px 25px;
+		background-color: $pale-blue;
+		border: 1px solid $pumice;
+		border-radius: 5px;
+
+		&-header {
+			display: flex;
+			flex-direction: column;
+			margin-bottom: 20px;
+
+			&__name {
+				color: $skype-blue;
+				font-weight: bold;
+				margin-bottom: 10px;
 			}
 
-			&__cloud {
-				position: sticky;
-				top: 0;
-				z-index: 15;
-				margin-bottom: -1px;
+			&__meta {
+				color: $ash;
+				font-weight: normal;
 			}
+		}
 
-			&__content {
-				> * {
-					position: relative;
-					z-index: 15;
+		&-content p {
+			line-height: 1.4;
+		}
 
-					&:not(.image):not(.placement):not(.chapter_break) {
-						padding: 20px;
-						background-color: white;
-					}
+		@media (min-width: $tablet) {
+			&-header {
+				flex-direction: row;
+
+				&__name {
+					margin: 0 10px 0 0;
 				}
 			}
 		}
 	}
 
-	&--2 {
-		&.ascend {
-			.skype-memorial {
-				&__intro {
-					position: fixed;
-					bottom: 0;
-				}
-
-				&__cloud {
-					margin-top: var(--intro);
-				}
-
-				&__content {
-					position: relative;
-				}
-			}
-		}
+	&__factoid {
+		font-family: $sans-serif;
+		background-color: white;
+		border: 1px dashed $skype-blue;
+		border-radius: 20px;
+		padding: 30px 40px;
 	}
 
 	/********************

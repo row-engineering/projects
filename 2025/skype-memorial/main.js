@@ -1,42 +1,19 @@
 (function () {
 	const SkypeMemorial = {
 		init() {
-			this.getVersion().then(version => {
-				this.version = version
-				document.body.className += ` skype-memorial skype-memorial--${this.version} shadow-ban`
+			document.body.className += ' skype-memorial shadow-ban'
 
-				this.groupContent()
-				this.initAudioPlayers()
-				this.saveSelectors()
-				this.addObservers()
-			})
-		},
-
-		getVersion() {
-			return new Promise(resolve => {
-				if (window.skype && skype.version) {
-					resolve(skype.version)
-					return
-				}
-
-				let attempts = 0
-				const maxAttempts = 10
-				const interval = setInterval(() => {
-					if (window.skype && skype.version) {
-						clearInterval(interval)
-						resolve(skype.version)
-					} else {
-						attempts++
-						if (attempts >= maxAttempts) {
-							clearInterval(interval)
-							resolve('1') // default version
-						}
-					}
-				}, 300)
-			})
+			this.groupContent()
+			this.initAudioPlayers()
+			this.addObservers()
 		},
 
 		groupContent() {
+			this.groupIntro()
+			this.groupBody()
+		},
+
+		groupIntro() {
 			const contentDivider = document.querySelector('.post-content > hr, .post-content > .chapter_break')
 			if (contentDivider) {
 
@@ -49,8 +26,7 @@
 
 				// cloud image
 
-				const img = this.version === '1' ? 'cloud-border' : 'cloud-border-transparent'
-				const cloudImgPath = `${_row.fastlyCDN}/projects/2025/skype-memorial/assets/${img}.webp`
+				const cloudImgPath = `${_row.fastlyCDN}/projects/2025/skype-memorial/assets/cloud-border.webp`
 				const cloudTransition = document.createElement('figure')
 				cloudTransition.className = 'skype-memorial__cloud image image--landscape image--fullwidth'
 				cloudTransition.innerHTML = `<img srcset="${cloudImgPath}?width=1400&dpr=2 2800w, ${cloudImgPath}?width=900&dpr=2 1800w, ${cloudImgPath}?width=400&dpr=2 800w" src="${cloudImgPath}?width=400&dpr=2" sizes="100vw" alt=""/>`
@@ -93,35 +69,49 @@
 			}
 		},
 
-		saveSelectors() {
-			this.cloud = document.querySelector('.skype-memorial__cloud')
-			this.intro = document.querySelector('.skype-memorial__intro')
-			this.videos = document.querySelectorAll('.video-candy')
+		groupBody() {
+			let group, headerGroup
+
+			const els = document.querySelectorAll('.skype-memorial__content > *')
+			els.forEach(el => {
+				if (el.tagName === 'P') {
+					el.classList.add('skype-memorial__factoid')
+				} else if (el.classList.contains('video-candy')) {
+					el.classList.add('skype-memorial__video')
+				} else {
+					if (el.tagName === 'H2') {
+						el.classList.add('skype-memorial__story-header__name')
+
+						group = document.createElement('div')
+						group.className = 'skype-memorial__story'
+						el.insertAdjacentElement('beforebegin', group)
+
+						headerGroup = document.createElement('div')
+						headerGroup.className = 'skype-memorial__story-header'
+						headerGroup.appendChild(el)
+						group.appendChild(headerGroup)
+					} else if (el.tagName === 'H5' && headerGroup) {
+						el.classList.add('skype-memorial__story-header__meta')
+						headerGroup.appendChild(el)
+					} else {
+						el.className = 'skype-memorial__story-content'
+						if (!group) {
+							group = document.createElement('div')
+							group.className = 'skype-memorial__story'
+							el.insertAdjacentElement('beforebegin', group)
+						}
+						group.appendChild(el)
+					}
+				}
+			})
 		},
 
 		addObservers() {
-			this.addStickyIntroObserver()
 			this.addPopInVideoObserver()
 		},
 
-		addStickyIntroObserver() {
-			if (this.version === '2') {
-				const stickIntro = (entries) => {
-					entries.forEach((entry) => {
-						if (entry.isIntersecting) {
-							document.body.setAttribute('style', `--intro: ${this.intro.clientHeight}px`)
-							document.body.classList.add('ascend')
-						} else {
-							document.body.classList.remove('ascend')
-						}
-					})
-				}
-				const observer = new IntersectionObserver(entries => stickIntro(entries), { rootMargin: '0px', threshold: .01 })
-				observer.observe(this.cloud)
-			}
-		},
-
 		addPopInVideoObserver() {
+			const videos = document.querySelectorAll('.video-candy')
 			const popin = (entries) => {
 				entries.forEach((entry) => {
 					if (entry.isIntersecting) {
@@ -132,7 +122,7 @@
 				})
 			}
 			const observer = new IntersectionObserver(entries => popin(entries), { threshold: 1, rootMargin: '0px 50%' })
-			this.videos.forEach(v => observer.observe(v))
+			videos.forEach(v => observer.observe(v))
 		},
 
 		/**
@@ -157,7 +147,8 @@
 
 		insertNewPlayer() {
 			const audio = this.container.querySelector('audio')
-			const caption = this.container.querySelector('figcaption')
+			const figcaption = this.container.querySelector('figcaption')
+			const caption = figcaption ? figcaption.innerText : 'Listen to the memory'
 			const src = audio.dataset.src ? audio.dataset.src : audio.src
 			this.container.innerHTML = `
 				<div class="skype-memorial__audio">
@@ -169,7 +160,7 @@
 									<svg id="play-icon" class="play-icon"><use xlink:href="#play"></use></svg>
 								</div>
 								<div class="skype-player__cta__msg">
-									<span class="skype-player__cta__msg-text">${caption.innerText}</span>
+									<span class="skype-player__cta__msg-text">${caption}</span>
 								</div>
 							</button>
 						</div>
