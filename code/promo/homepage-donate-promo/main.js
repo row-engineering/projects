@@ -14,47 +14,33 @@ if (mainCC) {
 			break;
 		case 'image':
 			iframe = 'new-palette'
+			break;
+		case 'impact':
+			iframe = 'impact-report'
 	}
 	
-	const iframeBase = `/wp-content/projects/code/promo/homepage-donate-promo/${iframe}.html?1`
+	const iframeBase = `/wp-content/projects/code/promo/homepage-donate-promo/${iframe}.html`
 	if (stubLink) {
 		const stub = stubLink.parentElement
 		let darkMode = document.body.classList.contains('dark-mode')
 		stub.classList.add('promo__container')
-		let palette = ''
-		for (const className of document.querySelector('html').classList) {
-			if (className.includes('palette') || className.includes('brand-new')) {
-				palette = className
-				break
-			}
-		}
-
 		let html = document.querySelector('html')
 		const observer = new MutationObserver((mutations) => {
 			mutations.forEach((mutation) => {
 				if (mutation.attributeName === 'class') {
 					if (mutation.target.classList.length > 0) {
-						let tempPalette = ''
-						for (const className of document.querySelector('html').classList) {
-							if (className.includes('palette') || className.includes('brand-new')) {
-								tempPalette = className
-								break
-							}
-						}
-
 						let tempDarkMode = false
 						if (document.body.classList.value.includes('dark-mode')) {
 							tempDarkMode = true
 						}
 
-						if (tempPalette !== palette || darkMode !== tempDarkMode) {
-							palette = tempPalette
+						if (darkMode !== tempDarkMode) {
 							darkMode = tempDarkMode
 							let promo_iframe = stub.querySelector('iframe')
 							if (promo_iframe.getAttribute('src')) {
-								promo_iframe.setAttribute('src', `${iframeBase}?location=homepage&palette=${palette}&dark=${darkMode}&cache=4`)
+								promo_iframe.setAttribute('src', `${iframeBase}?location=homepage&dark=${darkMode}&cache=4`)
 							} else {
-								promo_iframe.setAttribute('data-src', `${iframeBase}?location=homepage&palette=${palette}&dark=${darkMode}&cache=4`)
+								promo_iframe.setAttribute('data-src', `${iframeBase}?location=homepage&dark=${darkMode}&cache=4`)
 							}
 						}
 					}
@@ -110,6 +96,7 @@ if (mainCC) {
 				} catch (e) {
 					return
 				}
+
 				if (data && data.height && data.placement) {
 					if (iframe && data.placement === 'homepage') {
 						iframe.height = `${data.height}px`

@@ -7,12 +7,13 @@
 	line-height: 0;	// remove extra space beneath iframe
 	
 	iframe {
+		width: 100%;
 		&[src*="new-palette.html"],
-		&[srcset*="new-palette.html"] {
+		&[srcset*="new-palette.html"],
+		&[src*="impact-report.html"],
+		&[srcset*="impact-report.html"]  {
 			border-radius: 5px;
 		}
-
-		width: 100%;
 	}
 
 	@media (min-width: $tablet) and (max-width: 991px) {

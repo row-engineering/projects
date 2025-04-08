@@ -1,0 +1,243 @@
+<html>
+	<head>
+		<style>
+			@font-face {
+				font-family: "Input Mono";
+				src: url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/InputMono-Regular.woff2")
+						format("woff2"),
+					url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/InputMono-Regular.woff")
+						format("woff"),
+					url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/InputMono-Regular.eot?#iefix")
+						format("embedded-opentype");
+				font-weight: normal;
+				font-style: normal;
+				font-display: swap;
+			}
+			@font-face {
+				font-family: "Moderat";
+				src: url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/Moderat-Regular.woff2")
+						format("woff2"),
+					url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/Moderat-Regular.woff")
+						format("woff"),
+					url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/Moderat-Regular.eot?#iefix")
+						format("embedded-opentype");
+				font-weight: normal;
+				font-style: normal;
+				font-display: swap;
+			}
+
+			@font-face {
+				font-family: "Moderat";
+				src: url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/Moderat-Bold.woff2")
+						format("woff2"),
+					url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/Moderat-Bold.woff")
+						format("woff"),
+					url("https://149346090.v2.pressablecdn.com/wp-content/themes/orbis/assets/fonts/Moderat-Bold.eot?#iefix")
+						format("embedded-opentype");
+				font-weight: bold;
+				font-style: normal;
+				font-display: swap;
+			}
+
+			html {
+				--bright: #242EF7;
+				--accent: #ffbef0;
+				--map-dot: #0b2566;
+			}
+
+			html,
+			body {
+				margin: 0;
+				padding: 0;
+				border: 0;
+				width: 100%;
+				height: fit-content;
+				overflow: hidden;
+				background: var(--bright);
+			}
+
+			.dark-mode {
+				--bright: #9EE9DF;
+				--map-dot: white;
+				--accent: #BA0582;
+				background: var(--bright);
+				--white: black;
+			  --black: #eee;
+				color: black;
+			}
+
+			.donate__container {
+				display: grid;
+				grid-template-areas:
+					"smallText"
+					"largeText"
+					"button";
+				padding: 30px;
+				padding-bottom: 25px;
+				background-color: var(--bright);
+				border-radius: 5px;
+				background: center no-repeat url("./assets/PatternBanner_Navy_CobaltBlue.jpg");
+        background-size: 150%;
+			}
+
+			.dark-mode .donate__container {
+				background: center no-repeat url("./assets/PatternBannerDarkMode.jpg");
+				background-size: 150%;
+			}
+
+			.donate__container .subhead {
+				grid-area: smallText;
+				font-size: 20px;
+				font-family: Moderat, sans-serif;
+				font-weight: bold;
+				text-align: left;
+				color: var(--accent);
+				line-height: 1.1;
+			}
+
+			.donate__container .subhead:hover .underline-hover {
+				text-decoration: underline;
+			}
+
+			.donate__container .subhead .mono {
+				font-family: "Input Mono", "SFMono-Regular", "Roboto Mono", "Lucida Console", Monaco, Courier, monospace;
+		    letter-spacing: 0.08em;
+		    text-transform: uppercase;
+		    font-weight: normal;
+			}
+
+			.donate__container p {
+				grid-area: largeText;
+				font-family: Moderat, sans-serif;
+				font-size: 16px;
+				color: var(--white, white);
+				text-align: center;
+				text-decoration: none;
+				margin: 9px auto 14px;
+				width: 100%;
+				line-height: 1.3;
+			}
+
+			.donate__container p span {
+				line-height: 1;
+			}
+
+			.donate__container a {
+				color: var(--white, white);
+				text-decoration: none;
+			}
+
+			.donate__container .button {
+				display: flex;
+				justify-content: center;
+				justify-self: center;
+				grid-area: button;
+				font-size: 12px;
+				font-family: "Input Mono", monospace;
+				letter-spacing: 1px;
+				background-color: var(--accent);
+				color: var(--black, black);
+				border: 1px solid var(--accent);
+				border-radius: 5px;
+				height: 28px;
+				line-height: 29px;
+				white-space: nowrap;
+				padding: 0 10px;
+				text-decoration: none;
+				text-align: center;
+				transition: background-color ease-out 150ms, color ease-out 150ms;
+				max-width: 170px;
+				width: 120px;
+			}
+
+			.button:hover {
+				color: var(--accent);
+				background-color: transparent;
+				border: 1px solid var(--accent);
+			}
+
+			@media (min-width: 540px) {
+				.donate__container {
+					grid-template-areas:
+						"smallText button"
+						"largeText button";
+					padding: 20px 30px;
+					grid-template-columns: auto 1fr;
+					grid-column-gap: 30px;
+					grid-row-gap: 5px;
+					background-size: 100%;
+					align-items: center;
+				}
+
+				.dark-mode .donate__container {
+					background-size: 100%;
+				}
+
+				.donate__container .button {
+					justify-self: end;
+				}
+
+				.donate__container p {
+					max-width: 240px;
+					margin: 0;
+				}
+
+				.donate__container .subhead {
+					align-self: end;
+					margin-bottom: 10px;
+				}
+			}
+
+			@media (max-width: 255px) {
+				.donate__container > a:first-of-type {
+					max-width: 150px;
+				}
+			}
+		</style>
+		<script>
+			let container = "";
+			document.addEventListener("DOMContentLoaded", function () {
+				const params = new URLSearchParams(location.search);
+				let body = document.documentElement;
+				const darkMode = params.get("dark");
+				if (darkMode === "true") {
+					body.classList.add("dark-mode");
+				} else if (darkMode === "false") {
+					body.classList.remove("dark-mode");
+				}
+				const viewFrom = params.get("location");
+				container = document.querySelector(".donate__container");
+				console.log(container, container.clientHeight)
+				let data = { height: container.clientHeight, placement: viewFrom };
+				window.parent.postMessage(JSON.stringify(data), location.origin);
+			});
+
+			window.addEventListener("resize", () => {
+				const params = new URLSearchParams(location.search);
+				const viewFrom = params.get("location");
+				let data = { height: container.clientHeight, placement: viewFrom };
+				window.parent.postMessage(JSON.stringify(data), location.origin);
+			});
+		</script>		
+	</head>
+	<body>
+		<div class="donate__container">
+			<p>
+				<a
+					href="https://restofworld.org/impact-report/2024/utm_source=direct&utm_medium=homepage_promo&utm_campaign=2024impact"
+					target="_parent"
+					class="promo-link"
+				>
+				Explore Rest of World's <br><b>2024 Impact Report</b>
+				</a>
+			</p>
+			<a
+				class="button promo-link"
+				target="_parent"
+				href="https://restofworld.org/impact-report/2024/utm_source=direct&utm_medium=homepage_promo&utm_campaign=2024impact"
+			>
+				<span>READ NOW</span></a
+			>
+		</div>
+	</body>
+</html>
