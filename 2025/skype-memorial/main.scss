@@ -1,5 +1,9 @@
 @import '../../symlinked-styles/production/variables';
 
+html {
+	scroll-behavior: smooth;
+}
+
 .skype-memorial {
 	$skype-blue: #00AFF0;
 	$med-blue:   #99DFF9;
