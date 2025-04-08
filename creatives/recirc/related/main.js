@@ -10,7 +10,7 @@
 
 const RelatedRecirc = {
 	init() {
-		const cacheString = window._row && window._row.cacheKey && window._row.cacheKey.projects ? '?cache=' + _row.cacheKey.projects : ''
+		const cacheString = window._row && _row.cacheKey && _row.cacheKey.projects ? '?cache=' + _row.cacheKey.projects : ''
 		fetch('/wp-content/projects/creatives/recirc/related/style.css' + cacheString).then(response => response.text()).then(stylesheet => {
 			var styleElement = document.createElement('style');
 			styleElement.textContent = stylesheet;
@@ -126,11 +126,11 @@ const RelatedRecirc = {
 	},
 
 	load(url, success, failure) {
-		const cacheTime = localStorage.getItem('related-cachetime')
+		const cacheTime = localStorage.getItem(`related-cachetime-${_row.id}`)
 		const now = Math.round(Date.now() / 1000)
 		if (cacheTime) {
-			if (now - 600 < parseInt(cacheTime, 10)) {
-				const response_cache = localStorage.getItem('related-articles')
+			if (now - 600 < parseInt(cacheTime, 10)) {	// 10 minutes
+				const response_cache = localStorage.getItem(`related-articles-${_row.id}`)
 				if (response_cache) {
 					success(response_cache)
 					return
