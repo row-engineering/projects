@@ -40,20 +40,16 @@ window.subprops_config = {
 			'units': [
 				{
 					'id': 'related',
-					'url': '/wp-content/projects/creatives/recirc/related/script.js',
-					'conditions': [{
-						'key': 'environment',
-						'match': ['dev', 'stag']
-					}]
+					'url': '/wp-content/projects/creatives/recirc/related/script.js'
+				},
+				{
+					'id': 'read-more',
+					'url': '/wp-content/projects/creatives/recirc/read-more/script.js'
 				},
 				{
 					'id': 'most-popular',
 					'url': '/wp-content/projects/creatives/recirc/most-popular/script.js'
 				},
-				{
-					'id': 'read-more',
-					'url': '/wp-content/projects/creatives/recirc/read-more/script.js'
-				}
 			]
 		},
 		'placement-2': {
