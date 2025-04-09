@@ -19,7 +19,7 @@
 
 				// stairway to heaven image
 
-				const stairwayImgPath = `${_row.fastlyCDN}/projects/2025/skype-memorial/assets/stairway-to-heaven-bg.webp`
+				const stairwayImgPath = `${_row.fastlyCDN}/projects/2025/skype-memorial/assets/heavenly-bg.webp`
 				const stairwayToHeaven = document.createElement('figure')
 				stairwayToHeaven.className = 'skype-memorial__heaven image'
 				stairwayToHeaven.innerHTML = `<img srcset="${stairwayImgPath}?width=1400&dpr=1 2800w, ${stairwayImgPath}?width=900&dpr=1 1800w, ${stairwayImgPath}?width=400&dpr=1 800w" src="${stairwayImgPath}?width=400&dpr=1" sizes="100vw" alt=""/>`
@@ -64,15 +64,25 @@
 				const articleContainer = document.querySelector('.post')
 				articleContainer.insertAdjacentElement('afterbegin', introContainer)
 				introContainer.insertAdjacentElement('afterbegin', stairwayToHeaven)
-				introContainer.insertAdjacentElement('afterend', cloudTransition)
-				cloudTransition.insertAdjacentElement('afterend', contentContainer)
+				introContainer.insertAdjacentElement('afterend', contentContainer)
+				contentContainer.insertAdjacentElement('afterbegin', cloudTransition)
+
+				// show content once header background is ready
+				const heavenBG = document.querySelector('.skype-memorial__heaven img')
+				if (heavenBG.complete) {
+					document.body.classList.add('skype-ready')
+				} else {
+					heavenBG.addEventListener('load', () => {
+						document.body.classList.add('skype-ready')
+					})
+				}
 			}
 		},
 
 		groupBody() {
 			let group, headerGroup
 
-			const els = document.querySelectorAll('.skype-memorial__content > *')
+			const els = document.querySelectorAll('.skype-memorial__content > *:not(.skype-memorial__cloud)')
 			els.forEach(el => {
 				if (el.tagName === 'P') {
 					el.classList.add('skype-memorial__factoid')
