@@ -20,6 +20,13 @@
 			const contentDivider = document.querySelector('.post-content > hr, .post-content > .chapter_break')
 			if (contentDivider) {
 
+				// hed SVG
+
+				const hedImgPath = '/wp-content/projects/2025/skype-memorial/assets/skype-hed.svg'
+				const hedImgHTML = `<img class="skype-memorial__intro-hed" src="${hedImgPath}" alt=""/>`
+				const hed = document.querySelector('.post-header__text__title')
+				hed.insertAdjacentHTML('afterend', hedImgHTML)
+
 				// stairway to heaven image
 
 				const stairwayImgPath = `${_row.fastlyCDN}/projects/2025/skype-memorial/assets/heavenly-bg.webp`
@@ -29,7 +36,7 @@
 
 				// cloud image
 
-				const cloudImgPath = `${_row.fastlyCDN}/projects/2025/skype-memorial/assets/cloud-border.webp`
+				const cloudImgPath = `${_row.fastlyCDN}/projects/2025/skype-memorial/assets/cloud.webp`
 				const cloudTransition = document.createElement('figure')
 				cloudTransition.className = 'skype-memorial__cloud image image--landscape image--fullwidth'
 				cloudTransition.innerHTML = `<img srcset="${cloudImgPath}?width=1400&dpr=2 2800w, ${cloudImgPath}?width=900&dpr=2 1800w, ${cloudImgPath}?width=400&dpr=2 800w" src="${cloudImgPath}?width=400&dpr=2" sizes="100vw" alt=""/>`
