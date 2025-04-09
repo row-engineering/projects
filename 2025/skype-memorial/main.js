@@ -1,4 +1,7 @@
 (function () {
+	
+	/********************* ARTICLE *********************/
+
 	const SkypeMemorial = {
 		init() {
 			document.body.className += ' skype-memorial shadow-ban'
@@ -145,9 +148,14 @@
 		},
 	}
 
+	/********************* AUDIO PLAYER *********************/
+
 	class AudioPlayer {
 		constructor(player) {
 			this.container = player
+			this.playing   = false
+			this.muted 		 = false
+			this.volume		 = 100
 
 			this.insertNewPlayer()
 			this.saveSelectors()
@@ -156,6 +164,8 @@
 		}
 
 		insertNewPlayer() {
+			const phoneSVG = '<svg id="phone-icon" class="phone-icon" viewBox="0 0 32 27"><path xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd" clip-rule="evenodd" d="M0.74425 7.00772C0.0795684 5.77192 0.785537 4.42214 1.80017 3.11608C5.58717 -1.62909 6.3882 0.23655 8.02038 2.05873C11.9781 6.47651 11.3002 4.81386 10.1211 9.17245C9.70669 10.7031 13.3433 13.7058 14.8504 14.9166C16.3643 16.1185 20.0979 19.0026 21.5266 18.2825C25.5948 16.2313 23.8075 15.925 29.0093 18.8223C31.1545 20.0176 33.1692 20.401 29.2636 25.0518C28.1829 26.3047 26.9941 27.2694 25.6316 26.8855C16.989 24.0858 5.325 14.7694 0.74425 7.00772Z"/></svg>'
+			
 			const audio = this.container.querySelector('audio')
 			const figcaption = this.container.querySelector('figcaption')
 			const caption = figcaption ? figcaption.innerText : 'Listen to the memory'
@@ -166,8 +176,8 @@
 						<audio class="skype-player__track" preload="metadata" src="${src}"></audio>
 						<div class="skype-player__intro">
 							<button class="skype-player__cta">
-								<div class="skype-player__cta__icon skype-player__icon skype-player__icon--large">
-									<svg id="play-icon" class="play-icon"><use xlink:href="#play"></use></svg>
+								<div class="skype-player__cta__icon skype-player__play-btn">
+									${phoneSVG}
 								</div>
 								<div class="skype-player__cta__msg">
 									<span class="skype-player__cta__msg-text">${caption}</span>
@@ -175,10 +185,18 @@
 							</button>
 						</div>
 						<div class="skype-player__controls">
-							<button class="skype-player__play skype-player__icon skype-player__icon--large" aria-label="Play/pause">
-								<svg id="play-icon" class="play-icon"><use xlink:href="#play"></use></svg>
-								<svg id="pause-icon"><use xlink:href="#pause"></use></svg>
+							<button class="skype-player__play skype-player__play-btn" aria-label="Play/pause">
+								${phoneSVG}
 							</button>
+							<div class="skype-player__volume">
+								<div class="skype-player__volume__range">
+									<input class="skype-player__volume__range-input" type="range" max="100" value="100" aria-label="adjust volume">
+								</div>
+								<button class="skype-player__volume-btn" aria-label="mute/unmute">
+									<svg id="unmuted-icon"><use xlink:href="#volume-unmuted"></use></svg>
+									<svg id="muted-icon"><use xlink:href="#volume-muted"></use></svg>
+								</button>
+							</div>
 							<input class="skype-player__seek" type="range" max="100" value="0" aria-label="seek">
 							<div class="skype-player__time meta">
 								<span class="skype-player__time-played">0:00</span><span class="skype-player__time-slash">/</span><span class="skype-player__time-duration">0:00</span>
@@ -191,12 +209,14 @@
 		}
 
 		saveSelectors() {
-			this.audio  = this.container.querySelector('audio')
-			this.player = this.container.querySelector('.skype-player')
-			this.cta    = this.container.querySelector('.skype-player__cta')
-			this.play   = this.container.querySelector('.skype-player__play')
-			this.seek   = this.container.querySelector('.skype-player__seek')
-			this.played = this.container.querySelector('.skype-player__time-played')
+			this.audio     = this.container.querySelector('audio')
+			this.player    = this.container.querySelector('.skype-player')
+			this.cta       = this.container.querySelector('.skype-player__cta')
+			this.play      = this.container.querySelector('.skype-player__play')
+			this.seek      = this.container.querySelector('.skype-player__seek')
+			this.volumeRng = this.container.querySelector('.skype-player__volume__range-input')
+			this.volumeBtn = this.container.querySelector('.skype-player__volume__button')
+			this.played    = this.container.querySelector('.skype-player__time-played')
 		}
 
 		getAudioDuration() {
@@ -223,6 +243,11 @@
 			this.seek.addEventListener('input', (e) => this.onSliderInput(e.currentTarget.value))
 			this.audio.addEventListener('progress', () => this.displayBuffered())
 			this.audio.addEventListener('ended', () => this.reset())
+			this.volumeRng.addEventListener('input', (e) => this.adjustVolume(e))
+			this.volumeBtn.addEventListener('click', () => {
+				// on mobile, you need click to open the volume slider, so we don't want it to toggle mute, too
+				window.matchMedia('(hover: hover)').matches ? this.toggleMute() : this.volumeBtn.parentElement.classList.toggle('active')
+			})
 		}
 
 		initialize() {
@@ -265,6 +290,40 @@
 			}
 
 			this.updateDisplay()
+		}
+		
+		adjustVolume(e) {
+			this.volume = parseInt(e.target.value)
+			this.audio.volume = this.volume / 100
+			this.player.style.setProperty('--volume', `${this.volume}%`)
+
+			if (this.volume === 0) {
+				this.mute()
+			} else if (this.muted) {
+				this.unmute()
+			}
+		}
+
+		toggleMute() {
+			if (this.muted === false) {
+				this.mute()
+				this.player.style.setProperty('--volume', '0%')
+			} else {
+				this.unmute()
+				this.player.style.setProperty('--volume', `${this.volume}%`)
+			}
+		}
+
+		mute() {
+			this.audio.muted = true
+			this.muted = true
+			this.player.dataset.volume = 'off'
+		}
+
+		unmute() {
+			this.audio.muted = false
+			this.muted = false
+			this.player.dataset.volume = 'on'
 		}
 
 		whilePlaying() {
