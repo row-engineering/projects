@@ -215,7 +215,7 @@
 			this.play      = this.container.querySelector('.skype-player__play')
 			this.seek      = this.container.querySelector('.skype-player__seek')
 			this.volumeRng = this.container.querySelector('.skype-player__volume__range-input')
-			this.volumeBtn = this.container.querySelector('.skype-player__volume__button')
+			this.volumeBtn = this.container.querySelector('.skype-player__volume-btn')
 			this.played    = this.container.querySelector('.skype-player__time-played')
 		}
 
