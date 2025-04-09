@@ -38,9 +38,9 @@ if (mainCC) {
 							darkMode = tempDarkMode
 							let promo_iframe = stub.querySelector('iframe')
 							if (promo_iframe.getAttribute('src')) {
-								promo_iframe.setAttribute('src', `${iframeBase}?location=homepage&dark=${darkMode}&cache=4`)
+								promo_iframe.setAttribute('src', `${iframeBase}?location=homepage&dark=${darkMode}&cache=5`)
 							} else {
-								promo_iframe.setAttribute('data-src', `${iframeBase}?location=homepage&dark=${darkMode}&cache=4`)
+								promo_iframe.setAttribute('data-src', `${iframeBase}?location=homepage&dark=${darkMode}&cache=5`)
 							}
 						}
 					}
@@ -51,7 +51,7 @@ if (mainCC) {
 		observer.observe(html, config)
 		observer.observe(document.body, config)
 
-		let iframeHTML = `<iframe data-src="${iframeBase}?location=homepage&dark=${darkMode}&cache=4" height="187" title="Donate Promo"></iframe>`
+		let iframeHTML = `<iframe data-src="${iframeBase}?location=homepage&dark=${darkMode}&cache=5" height="187" title="Donate Promo"></iframe>`
 
 		stub.innerHTML = `
 		<div class="promo unloaded">
