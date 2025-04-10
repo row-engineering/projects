@@ -225,8 +225,35 @@ html {
 			}
 		}
 
-		&-content p {
-			line-height: 1.4;
+		&-content {
+			> p {
+				line-height: 1.4;
+			}
+
+			.pullquote {
+				padding-bottom: 10px;
+
+				blockquote {
+					padding: 0;
+
+					&::before {
+						display: none;
+					}
+
+					p {
+						color: black;
+						font-family: $serif;
+						font-size: 3.4rem;
+						font-weight: normal;
+						margin: 0;
+					}
+
+					.highlight {
+						background: none;
+					}
+				}
+
+			}
 		}
 
 		@media (min-width: $tablet) {

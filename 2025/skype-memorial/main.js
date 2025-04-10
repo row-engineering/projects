@@ -115,6 +115,7 @@
 						headerGroup.appendChild(el)
 					} else {
 						el.className = 'skype-memorial__story-content'
+						this.tweakPullquoteStyle(el)
 						if (!group) {
 							group = document.createElement('div')
 							group.className = 'skype-memorial__story'
@@ -123,6 +124,14 @@
 						group.appendChild(el)
 					}
 				}
+			})
+		},
+
+		tweakPullquoteStyle(storyEl) {
+			const pullquotes = storyEl.querySelectorAll('.pullquote.quote-treatment')
+			pullquotes.forEach(pq => {
+				const text = pq.querySelector('.highlight')
+				text.innerText = `“${text.innerText}”`
 			})
 		},
 
