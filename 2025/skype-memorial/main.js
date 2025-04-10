@@ -1,5 +1,9 @@
+import avatars from './avatars.js'
+
 (function () {
-	
+
+	const phoneSVG = '<svg id="phone-icon" class="phone-icon" viewBox="0 0 32 27"><path xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd" clip-rule="evenodd" d="M0.74425 7.00772C0.0795684 5.77192 0.785537 4.42214 1.80017 3.11608C5.58717 -1.62909 6.3882 0.23655 8.02038 2.05873C11.9781 6.47651 11.3002 4.81386 10.1211 9.17245C9.70669 10.7031 13.3433 13.7058 14.8504 14.9166C16.3643 16.1185 20.0979 19.0026 21.5266 18.2825C25.5948 16.2313 23.8075 15.925 29.0093 18.8223C31.1545 20.0176 33.1692 20.401 29.2636 25.0518C28.1829 26.3047 26.9941 27.2694 25.6316 26.8855C16.989 24.0858 5.325 14.7694 0.74425 7.00772Z"/></svg>'
+
 	/********************* ARTICLE *********************/
 
 	const SkypeMemorial = {
@@ -81,7 +85,7 @@
 				introContainer.insertAdjacentElement('afterend', contentContainer)
 				contentContainer.insertAdjacentElement('afterbegin', cloudTransition)
 				this.addIntroEmoji(introContainer)
-				
+
 				// show content once header background is ready
 				const heavenBG = document.querySelector('.skype-memorial__heaven img')
 				if (heavenBG.complete) {
@@ -98,11 +102,11 @@
 			const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
 			const images = ['angry', 'beer', 'birthday-cake', 'blossom', 'bug', 'call-me', 'clapping', 'clock', 'cloud-with-rain', 'cocktail', 'heart', 'dollar', 'middle-finger', 'nerd', 'pizza', 'partying', 'horns', 'yawning', 'phone', 'kissing-face']
 			const emojiPath = `${_row.fastlyCDN}/projects/2025/skype-memorial/assets/emoji/`
-			const imgPath = mediaQuery.matches ? '.webp' : '.png' 
+			const imgPath = mediaQuery.matches ? '.webp' : '.png'
 			introContainer.innerHTML = introContainer.innerHTML.replace(/(\ud83c[\ud000-\udfff]|\ud83d[\ud000-\udfff]|\ud83e[\ud000-\udfff])/g, function() {
 				const randomEmoji = images[Math.floor(Math.random() * images.length)];
 				return `<img class="emoji" src="${emojiPath + randomEmoji + imgPath}">`;
-			});		
+			});
 		},
 
 		groupBody() {
@@ -126,6 +130,7 @@
 						headerGroup.className = 'skype-memorial__story-header'
 						headerGroup.appendChild(el)
 						group.appendChild(headerGroup)
+						this.insertAvatars(headerGroup, el.id)
 					} else if (el.tagName === 'H5' && headerGroup) {
 						el.classList.add('skype-memorial__story-header__meta')
 						headerGroup.appendChild(el)
@@ -143,6 +148,27 @@
 			})
 		},
 
+		insertAvatars(headerGroup, id) {
+			let imgPath = `${_row.fastlyCDN}/themes/orbis/assets/media/fallback-headshot.jpg`
+			if (avatars.includes(id)) {
+				imgPath = `${_row.fastlyCDN}/projects/2025/skype-memorial/assets/avatars/${id}.webp`
+			}
+			imgPath += '?width=90&dpr=2&crop=1:1'
+
+			const avatarHTML = `
+				<figure class="skype-memorial__story-avatar">
+					<div class="avatar-block">
+						<div class="avatar-icon">${phoneSVG}</div>
+						<div class="avatar-image">
+							<img src="${imgPath}" alt="" />
+						</div>
+					</div>
+				</figure>
+			`
+
+			headerGroup.insertAdjacentHTML('beforebegin', avatarHTML)
+		},
+
 		tweakPullquoteStyle(storyEl) {
 			const pullquotes = storyEl.querySelectorAll('.pullquote.quote-treatment')
 			pullquotes.forEach(pq => {
@@ -152,7 +178,27 @@
 		},
 
 		addObservers() {
+			this.addAvatarObserver()
 			this.addPopInVideoObserver()
+		},
+
+		addAvatarObserver() {
+			const avatars = document.querySelectorAll('.skype-memorial__story-avatar')
+			const calling = (entries) => {
+				entries.forEach((entry) => {
+					const el = entry.target
+					const image = el.querySelector('.avatar-image')
+					if (entry.isIntersecting) {
+						// image.classList.remove('hidden')
+						image.classList.add('popout')
+					} else {
+						// image.classList.add('hidden')
+						image.classList.remove('popout')
+					}
+				})
+			}
+			const observer = new IntersectionObserver(entries => calling(entries), { threshold: 0.1, rootMargin: '0px 0px -50% 0px' })
+			avatars.forEach(a => observer.observe(a))
 		},
 
 		addPopInVideoObserver() {
@@ -196,8 +242,6 @@
 		}
 
 		insertNewPlayer() {
-			const phoneSVG = '<svg id="phone-icon" class="phone-icon" viewBox="0 0 32 27"><path xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd" clip-rule="evenodd" d="M0.74425 7.00772C0.0795684 5.77192 0.785537 4.42214 1.80017 3.11608C5.58717 -1.62909 6.3882 0.23655 8.02038 2.05873C11.9781 6.47651 11.3002 4.81386 10.1211 9.17245C9.70669 10.7031 13.3433 13.7058 14.8504 14.9166C16.3643 16.1185 20.0979 19.0026 21.5266 18.2825C25.5948 16.2313 23.8075 15.925 29.0093 18.8223C31.1545 20.0176 33.1692 20.401 29.2636 25.0518C28.1829 26.3047 26.9941 27.2694 25.6316 26.8855C16.989 24.0858 5.325 14.7694 0.74425 7.00772Z"/></svg>'
-			
 			const audio = this.container.querySelector('audio')
 			const figcaption = this.container.querySelector('figcaption')
 			const caption = figcaption ? figcaption.innerText : 'Listen to the memory'
@@ -323,7 +367,7 @@
 
 			this.updateDisplay()
 		}
-		
+
 		adjustVolume(e) {
 			this.volume = parseInt(e.target.value)
 			this.audio.volume = this.volume / 100
