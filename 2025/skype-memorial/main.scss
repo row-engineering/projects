@@ -228,6 +228,23 @@ html {
 			&:first-of-type {
 				margin-top: 30px;
 			}
+
+			.emoji {
+				display: inline;
+				width: 25px;
+			}
+
+			&.has-drop-cap>span:first-child {
+				float: left;
+				background-image: url(/wp-content/projects/2025/skype-memorial/assets/skype-dropcap.svg);
+				font-size: 12rem;
+				line-height: 9rem;
+				background-repeat: no-repeat;
+				background-size: contain;
+				margin: 4px 15px;
+				color: transparent;
+				background-position-y: center;
+			}
 		}
 
 		&::after {

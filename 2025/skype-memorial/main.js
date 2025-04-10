@@ -80,7 +80,8 @@
 				introContainer.insertAdjacentElement('afterbegin', stairwayToHeaven)
 				introContainer.insertAdjacentElement('afterend', contentContainer)
 				contentContainer.insertAdjacentElement('afterbegin', cloudTransition)
-
+				this.addIntroEmoji(introContainer)
+				
 				// show content once header background is ready
 				const heavenBG = document.querySelector('.skype-memorial__heaven img')
 				if (heavenBG.complete) {
@@ -91,6 +92,17 @@
 					})
 				}
 			}
+		},
+
+		addIntroEmoji(introContainer) {
+			const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+			const images = ['angry', 'beer', 'birthday-cake', 'blossom', 'bug', 'call-me', 'clapping', 'clock', 'cloud-with-rain', 'cocktail', 'heart', 'dollar', 'middle-finger', 'nerd', 'pizza', 'partying', 'horns', 'yawning', 'phone', 'kissing-face']
+			const emojiPath = `${_row.fastlyCDN}/projects/2025/skype-memorial/assets/emoji/`
+			const imgPath = mediaQuery.matches ? '.webp' : '.png' 
+			introContainer.innerHTML = introContainer.innerHTML.replace(/(\ud83c[\ud000-\udfff]|\ud83d[\ud000-\udfff]|\ud83e[\ud000-\udfff])/g, function() {
+				const randomEmoji = images[Math.floor(Math.random() * images.length)];
+				return `<img class="emoji" src="${emojiPath + randomEmoji + imgPath}">`;
+			});		
 		},
 
 		groupBody() {
