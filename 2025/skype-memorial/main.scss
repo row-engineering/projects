@@ -97,9 +97,90 @@ html {
 
 		.post {
 			&-header__text {
-				&__section,
-				&__title {
+				&__section {
 					display: none;
+				}
+
+				&__title {
+					color: white;
+					text-align: center;
+					text-shadow:
+						$skype-blue 0.1em 0 0,
+						$skype-blue 0.0995em 0.01em 0,
+						$skype-blue 0.098em 0.0199em 0,
+						$skype-blue 0.0955em 0.0296em 0,
+						$skype-blue 0.0921em 0.0389em 0,
+						$skype-blue 0.0878em 0.0479em 0,
+						$skype-blue 0.0825em 0.0565em 0,
+						$skype-blue 0.0765em 0.0644em 0,
+						$skype-blue 0.0697em 0.0717em 0,
+						$skype-blue 0.0622em 0.0783em 0,
+						$skype-blue 0.054em 0.0841em 0,
+						$skype-blue 0.0454em 0.0891em 0,
+						$skype-blue 0.0362em 0.0932em 0,
+						$skype-blue 0.0267em 0.0964em 0,
+						$skype-blue 0.017em 0.0985em 0,
+						$skype-blue 0.0071em 0.0997em 0,
+						$skype-blue -0.0029em 0.1em 0,
+						$skype-blue -0.0129em 0.0992em 0,
+						$skype-blue -0.0227em 0.0974em 0,
+						$skype-blue -0.0323em 0.0946em 0,
+						$skype-blue -0.0416em 0.0909em 0,
+						$skype-blue -0.0505em 0.0863em 0,
+						$skype-blue -0.0589em 0.0808em 0,
+						$skype-blue -0.0666em 0.0746em 0,
+						$skype-blue -0.0737em 0.0675em 0,
+						$skype-blue -0.0801em 0.0598em 0,
+						$skype-blue -0.0857em 0.0516em 0,
+						$skype-blue -0.0904em 0.0427em 0,
+						$skype-blue -0.0942em 0.0335em 0,
+						$skype-blue -0.0971em 0.0239em 0,
+						$skype-blue -0.099em 0.0141em 0,
+						$skype-blue -0.0999em 0.0042em 0,
+						$skype-blue -0.0998em -0.0058em 0,
+						$skype-blue -0.0987em -0.0158em 0,
+						$skype-blue -0.0967em -0.0256em 0,
+						$skype-blue -0.0936em -0.0351em 0,
+						$skype-blue -0.0897em -0.0443em 0,
+						$skype-blue -0.0848em -0.053em 0,
+						$skype-blue -0.0791em -0.0612em 0,
+						$skype-blue -0.0726em -0.0688em 0,
+						$skype-blue -0.0654em -0.0757em 0,
+						$skype-blue -0.0575em -0.0818em 0,
+						$skype-blue -0.049em -0.0872em 0,
+						$skype-blue -0.0401em -0.0916em 0,
+						$skype-blue -0.0307em -0.0952em 0,
+						$skype-blue -0.0211em -0.0978em 0,
+						$skype-blue -0.0112em -0.0994em 0,
+						$skype-blue -0.0012em -0.1em 0,
+						$skype-blue 0.0087em -0.0996em 0,
+						$skype-blue 0.0187em -0.0982em 0,
+						$skype-blue 0.0284em -0.0959em 0,
+						$skype-blue 0.0378em -0.0926em 0,
+						$skype-blue 0.0469em -0.0883em 0,
+						$skype-blue 0.0554em -0.0832em 0,
+						$skype-blue 0.0635em -0.0773em 0,
+						$skype-blue 0.0709em -0.0706em 0,
+						$skype-blue 0.0776em -0.0631em 0,
+						$skype-blue 0.0835em -0.0551em 0,
+						$skype-blue 0.0886em -0.0465em 0,
+						$skype-blue 0.0927em -0.0374em 0,
+						$skype-blue 0.096em -0.0279em 0,
+						$skype-blue 0.0983em -0.0182em 0,
+						$skype-blue 0.0997em -0.0083em 0;
+					/* stylelint-disable-next-line declaration-no-important */
+					max-width: none !important;
+					margin-bottom: 45px;
+
+					img {
+						animation: float 6s ease-in-out infinite;
+
+						@keyframes float {
+							0% { transform: translate(0, 0); }
+							50% { transform: translate(0, -2%); }
+							100% { transform: translate(0, 0); }
+						}
+					}
 				}
 
 				&__dek {
@@ -128,14 +209,14 @@ html {
 			}
 		}
 
-		&-hed {
-			width: calc(100vw - 40px);
-			height: calc((100vw - 40px) / 1.75);
-			max-width: 800px;
-			max-height: 457px;
-			object-fit: contain;
-			margin-bottom: 45px;
-		}
+		// &-hed {
+		// 	width: calc(100vw - 40px);
+		// 	height: calc((100vw - 40px) / 1.75);
+		// 	max-width: 800px;
+		// 	max-height: 457px;
+		// 	object-fit: contain;
+		// 	margin-bottom: 45px;
+		// }
 
 		> p {
 			position: relative;

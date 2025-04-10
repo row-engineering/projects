@@ -20,12 +20,16 @@
 			const contentDivider = document.querySelector('.post-content > hr, .post-content > .chapter_break')
 			if (contentDivider) {
 
-				// hed SVG
+				// hed
 
-				const hedImgPath = '/wp-content/projects/2025/skype-memorial/assets/skype-hed.svg'
-				const hedImgHTML = `<img class="skype-memorial__intro-hed" src="${hedImgPath}" alt=""/>`
+				const logoSVGPath = '/wp-content/projects/2025/skype-memorial/assets/skype.svg'
+				const hedHTML = `
+					<span>When the world connected via</span>
+					<img src="${logoSVGPath}" alt="Skype"/>
+					<span>2003-2025</span>
+				`
 				const hed = document.querySelector('.post-header__text__title')
-				hed.insertAdjacentHTML('afterend', hedImgHTML)
+				hed.innerHTML = hedHTML
 
 				// stairway to heaven image
 
