@@ -130,6 +130,7 @@ const PersonalizedPromo = {
 						'count': this.count,
 						'link_url': link.href,
 						'link_text': link.innerText.split(/[\n|\t]+/)[0],
+						'type': this.isPersonalized ? 'Personalized' : 'Default',
 					})
 				})
 			})
