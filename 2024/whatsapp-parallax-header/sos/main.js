@@ -1,3 +1,5 @@
+// https://restofworld.org/2024/whatsapp-lifeline-conflict-zone-natural-disaster/
+
 import ParallaxHeader from '../shared.js'
 
 (function() {

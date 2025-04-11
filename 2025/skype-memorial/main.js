@@ -44,7 +44,7 @@ import avatars from './avatars.js'
 
 				// cloud image
 
-				const cloudImgPath = `${_row.fastlyCDN}/projects/2025/skype-memorial/assets/cloud.webp`
+				const cloudImgPath = `${_row.fastlyCDN}/projects/2025/skype-memorial/assets/cloud-border.webp`
 				const cloudTransition = document.createElement('figure')
 				cloudTransition.className = 'skype-memorial__cloud image image--landscape image--fullwidth'
 				cloudTransition.innerHTML = `<img srcset="${cloudImgPath}?width=1400&dpr=2 2800w, ${cloudImgPath}?width=900&dpr=2 1800w, ${cloudImgPath}?width=400&dpr=2 800w" src="${cloudImgPath}?width=400&dpr=2" sizes="100vw" alt=""/>`
@@ -186,18 +186,17 @@ import avatars from './avatars.js'
 			const avatars = document.querySelectorAll('.skype-memorial__story-avatar')
 			const calling = (entries) => {
 				entries.forEach((entry) => {
-					const el = entry.target
-					const image = el.querySelector('.avatar-image')
+					const image = entry.target.querySelector('.avatar-image')
 					if (entry.isIntersecting) {
-						// image.classList.remove('hidden')
-						image.classList.add('popout')
-					} else {
-						// image.classList.add('hidden')
-						image.classList.remove('popout')
+						const el = entry.target
+						avatars.forEach(a => {
+							const image = a.querySelector('.avatar-image')
+							el === a ? image.classList.add('popout') : image.classList.remove('popout')
+						})
 					}
 				})
 			}
-			const observer = new IntersectionObserver(entries => calling(entries), { threshold: 0.1, rootMargin: '0px 0px -50% 0px' })
+			const observer = new IntersectionObserver(entries => calling(entries), { threshold: 0.1, rootMargin: '-20% 0px -30% 0px' })
 			avatars.forEach(a => observer.observe(a))
 		},
 

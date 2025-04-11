@@ -1,3 +1,5 @@
+// https://restofworld.org/2024/how-whatsapp-for-business-changed-the-world/
+
 import ParallaxHeader from '../shared.js'
 
 (function() {

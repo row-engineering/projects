@@ -89,7 +89,7 @@ html {
 	&__intro {
 		position: relative;
 		padding-top: calc(60px + var(--masthead-height));
-		padding-bottom: 15vh;
+		padding-bottom: 3vh;
 
 		@media (min-width: $tablet) {
 			padding-top: calc(70px + var(--masthead-height));
@@ -172,12 +172,28 @@ html {
 					margin-bottom: 45px;
 
 					img {
+						width: min(75vw, 520px);
+						margin: 30px auto;
 						animation: float 6s ease-in-out infinite;
 
 						@keyframes float {
-							0% { transform: translate(0, 0); }
-							50% { transform: translate(0, -2%); }
-							100% { transform: translate(0, 0); }
+							0%, 100% {
+								transform: translateY(0);
+								filter: drop-shadow(0px -10px 10px rgba(255, 255, 255, .6));
+							}
+							50% {
+								transform: translateY(-4%);
+								filter: drop-shadow(0px -10px 100px rgb(255, 255, 255));
+							}
+						}
+					}
+
+					span {
+						position: relative;
+						z-index: 1;
+
+						&:last-child {
+							font-size: .75em;
 						}
 					}
 				}
@@ -271,7 +287,7 @@ html {
 			width: 100vw;
     	max-width: 100vw;
 			z-index: 15;
-			margin-bottom: -1px;
+			margin: -1px 0;
 		}
 
 		> *:not(.skype-memorial__cloud) {
@@ -313,7 +329,7 @@ html {
 			height: 0;
 
 			.avatar-block {
-				width: 90px;
+				width: 70px;
 				position: absolute;
 				top: 50%;
 				left: 50%;
@@ -323,17 +339,18 @@ html {
 			.avatar-image {
 				position: relative;
 				background: $skype-blue;
-				width: 90px;
-				height: 90px;
-				padding: 10px;
+				width: 70px;
+				height: 70px;
+				padding: 7px;
 				border-radius: 50%;
-				box-shadow: 0 0 0 21px #FFFFFF33, 0 0 0 42px #FFFFFF33, 0 0 0 63px #FFFFFF1A;
+				box-shadow: 0 0 0 8px #FFFFFF33, 0 0 0 16px #FFFFFF33, 0 0 0 24px #FFFFFF1A;
 				transform: scale(0);
-				transition: transform 300ms $outexpo;
+				transition: transform 500ms ease-out;
 				animation: pulse 2s ease-out infinite;
 
 				&.popout {
 					transform: scale(1.15);
+					transition: transform 300ms $outexpo;
 				}
 
 				img {
@@ -362,11 +379,11 @@ html {
 				}
 
 				&::before {
-					margin: -17px;
+					margin: -9px;
 				}
 
 				&::after {
-					margin: 17px;
+					margin: 9px;
 				}
 			}
 
@@ -392,8 +409,8 @@ html {
 
 			@media (min-width: $desktop) {
 				position: sticky;
-				top: 100px;
-				margin-left: -200px;
+				top: 85px;
+        margin-left: -175px;
 			}
 
 			@keyframes pulse {

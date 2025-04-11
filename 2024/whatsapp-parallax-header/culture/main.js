@@ -1,3 +1,5 @@
+// https://restofworld.org/2024/how-whatsapp-became-a-global-cultural-force/
+
 import ParallaxHeader from '../shared.js'
 
 (function() {
