@@ -174,7 +174,10 @@ html {
 					img {
 						width: min(75vw, 520px);
 						margin: 30px auto;
-						animation: float 6s ease-in-out infinite;
+
+						body:not(.reduce-motion) & {
+							animation: float 6s ease-in-out infinite;
+						}
 
 						@keyframes float {
 							0%, 100% {
@@ -343,10 +346,13 @@ html {
 				height: 70px;
 				padding: 7px;
 				border-radius: 50%;
-				box-shadow: 0 0 0 8px #FFFFFF33, 0 0 0 16px #FFFFFF33, 0 0 0 24px #FFFFFF1A;
 				transform: scale(0);
 				transition: transform 500ms ease-out;
-				animation: pulse 2s ease-out infinite;
+
+				body:not(.reduce-motion) & {
+					box-shadow: 0 0 0 8px #FFFFFF33, 0 0 0 16px #FFFFFF33, 0 0 0 24px #FFFFFF1A;
+					animation: pulse 2s ease-out infinite;
+				}
 
 				&.popout {
 					transform: scale(1.15);

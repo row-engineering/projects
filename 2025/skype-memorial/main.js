@@ -8,8 +8,13 @@ import loadScript from '../../shared/utils/load-script'
 	/********************* ARTICLE *********************/
 
 	const SkypeMemorial = {
+		reduceMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+
 		init() {
-			document.body.className += ' skype-memorial shadow-ban'
+			document.body.classList.add('skype-memorial', 'shadow-ban')
+			if (this.reduceMotion) {
+				document.body.classList.add('reduce-motion')
+			}
 
 			this.groupContent()
 			this.initAudioPlayers()
@@ -101,10 +106,9 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		addIntroEmoji(introContainer) {
-			const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
 			const images = ['angry', 'beer', 'birthday-cake', 'blossom', 'bug', 'call-me', 'clapping', 'clock', 'cloud-with-rain', 'cocktail', 'heart', 'dollar', 'middle-finger', 'nerd', 'pizza', 'partying', 'horns', 'yawning', 'phone', 'kissing-face']
 			const emojiPath = '/wp-content/projects/2025/skype-memorial/assets/emoji/'
-			const imgPath = mediaQuery.matches ? '.webp' : '.png' 
+			const imgPath = this.reduceMotion ? '.webp' : '.png'
 			introContainer.innerHTML = introContainer.innerHTML.replace(/(\ud83c[\ud000-\udfff]|\ud83d[\ud000-\udfff]|\ud83e[\ud000-\udfff])/g, function() {
 				const randomEmoji = images[Math.floor(Math.random() * images.length)];
 				return `<img class="emoji" src="${emojiPath + randomEmoji + imgPath}">`;
@@ -191,19 +195,26 @@ import loadScript from '../../shared/utils/load-script'
 
 		addAvatarObserver() {
 			const avatars = document.querySelectorAll('.skype-memorial__story-avatar')
-			const calling = (entries) => {
-				entries.forEach((entry) => {
-					if (entry.isIntersecting) {
-						const el = entry.target
-						avatars.forEach(a => {
-							const image = a.querySelector('.avatar-image')
-							el === a ? image.classList.add('popout') : image.classList.remove('popout')
-						})
-					}
+			if (!this.reduceMotion) {
+				const calling = (entries) => {
+					entries.forEach((entry) => {
+						if (entry.isIntersecting) {
+							const el = entry.target
+							avatars.forEach(a => {
+								const image = a.querySelector('.avatar-image')
+								el === a ? image.classList.add('popout') : image.classList.remove('popout')
+							})
+						}
+					})
+				}
+				const observer = new IntersectionObserver(entries => calling(entries), { threshold: 0.1, rootMargin: '-20% 0px -30% 0px' })
+				avatars.forEach(a => observer.observe(a))
+			} else {
+				avatars.forEach(a => {
+					const image = a.querySelector('.avatar-image')
+					image.classList.add('popout')
 				})
 			}
-			const observer = new IntersectionObserver(entries => calling(entries), { threshold: 0.1, rootMargin: '-20% 0px -30% 0px' })
-			avatars.forEach(a => observer.observe(a))
 		},
 
 		addPopInVideoObserver() {
@@ -233,7 +244,7 @@ import loadScript from '../../shared/utils/load-script'
 						imgPath = `${_row.fastlyCDN}/projects/2025/skype-memorial/assets/avatars/${profilePicId}.webp`
 					}
 					imgPath += '?width=90&dpr=2&crop=1:1'
-		
+
 					const markup = `
 						<div class="incoming-call">
 							<div class="incoming-call__header"><p>Incoming call</p></div>
