@@ -918,15 +918,11 @@ html {
 				border-top: none;
 
 				.logo {
-					display: flex;
-					justify-content: flex-end;
-	
-					img {
-						display: block;
-						width: 75px;
-						margin: 25px 0;
-						margin-right: 18px;
-					}	
+					background-image: url(/wp-content/projects/2025/skype-memorial/assets/skype-transparent.svg);
+					background-repeat: no-repeat;
+					background-position: right;
+					height: 35px;
+					margin: 25px 0;
 				}
 
 				.hangup {
@@ -954,10 +950,6 @@ html {
 			&::after {
 				content: none;
 			}
-		}
-
-		.video-candy__video-wrapper + img {
-			display: none;
 		}
 
 		.incoming-call {

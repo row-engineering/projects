@@ -246,7 +246,7 @@ import loadScript from '../../shared/utils/load-script'
 					videoCandy.insertAdjacentHTML('beforeend', markup)
 					const imgWrapper  = videoCandy.querySelector('.image__wrapper')
 					imgWrapper.insertAdjacentHTML('beforeend', `<div class="hangup">${phoneSVG}</div>`)
-					imgWrapper.insertAdjacentHTML('afterbegin', '<div class="logo"><img src="/wp-content/projects/2025/skype-memorial/assets/skype-transparent.svg" loading="lazy"></div>')
+					imgWrapper.insertAdjacentHTML('afterbegin', '<div class="logo"></div>')
 					if (iframe.src)	{
 						this.initVimeoObject(videoCandy)
 					}
