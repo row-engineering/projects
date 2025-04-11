@@ -254,7 +254,7 @@ html {
 				float: left;
 				background-image: url(/wp-content/projects/2025/skype-memorial/assets/skype-dropcap.svg);
 				font-size: 12rem;
-				line-height: 9rem;
+				line-height: 8rem;
 				background-repeat: no-repeat;
 				background-size: contain;
 				margin: 4px 15px;
@@ -891,6 +891,140 @@ html {
 		&.pop-in {
 			transform: scale(1);
 			transition: transform 400ms cubic-bezier(0.550, 0.055, 0.675, 0.190);
+		}
+
+		&.calling {
+			.incoming-call {
+				opacity: 1;
+				z-index: 1;
+			}
+
+			.image__container {
+				opacity: 0;
+				pointer-events: none;
+			}
+		}
+
+		.image__container {
+			display: flex;
+			align-items: center;
+			min-height: 570px;
+			padding-top: 0;
+			border-radius: 0;
+			border-width: 0;
+			background: radial-gradient(91.08% 100.22% at 50% 50%, #0084B5 46.92%, #000000 100%);
+
+			.image__wrapper {
+				border-top: none;
+
+				.hangup {
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					margin: 0 auto;
+					width: 55px;
+					height: 55px;
+					background: $red;
+					border-radius: 50%;
+
+					svg {
+						width: 29px;
+						height: 29px;
+						fill: white;
+						transform: rotate(140deg);
+					}
+				}
+			}
+
+			&::before, 
+			&::after {
+				content: none;
+			}
+		}
+
+		.incoming-call {
+			position: absolute;
+			top: 0;
+			left: calc((100% - 410px)/2);		
+			z-index: -1;
+			opacity: 1;
+			width: min(410px, 100%);
+			background: $basalt;
+			border-radius: 5px;
+
+			&__header {
+				background-color: black;
+				border-radius: 5px 5px 0 0;
+				border-bottom: 1px solid $ash;
+
+				p {
+					font-family: $sans-serif;
+					color: white;
+					padding: 3px 0;
+					font-size: 18px;
+					text-align: center;
+					margin-bottom: 0;
+				}
+			}
+
+			&__image {
+				display: flex;
+				justify-content: center;
+				align-content: center;
+				width: 375px;
+				height: 375px;
+				margin: 18px auto 12px;
+				align-items: center;
+				background: rgba(0, 0, 0, 0.20);
+				border-radius: 3px;
+				border: 1px solid $ash;
+
+				img {
+					border: 1px solid $ash;
+					width: 148px;
+					height: 148px;
+				}
+			}
+
+			h3 {
+				font-size: 3.2rem;
+				text-align: center;
+				color: white;
+			}
+
+			.buttons__container {
+				display: flex;
+				column-gap: 15px;
+				margin-top: 12px;
+				justify-content: center;
+				
+				.btn {
+					display: flex;
+					justify-content: center;
+					width: 180px;
+					margin-bottom: 30px;
+					padding: 4px 0;
+					border-radius: 20px;
+
+					svg {
+						fill: white;
+						width: 23px;
+						height: 33px;
+					}	
+				}
+
+				.end-call {
+					background: $red;
+
+					svg {
+						transform: rotate(140deg);
+					}
+				}
+
+				.pickup-call {
+					background: $green;
+				}
+			}
 		}
 
 		figcaption {

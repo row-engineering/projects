@@ -1,4 +1,5 @@
 import avatars from './avatars.js'
+import loadScript from '../../shared/utils/load-script'
 
 (function () {
 
@@ -12,6 +13,7 @@ import avatars from './avatars.js'
 
 			this.groupContent()
 			this.initAudioPlayers()
+			this.initVideos()
 			this.addObservers()
 		},
 
@@ -101,8 +103,8 @@ import avatars from './avatars.js'
 		addIntroEmoji(introContainer) {
 			const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
 			const images = ['angry', 'beer', 'birthday-cake', 'blossom', 'bug', 'call-me', 'clapping', 'clock', 'cloud-with-rain', 'cocktail', 'heart', 'dollar', 'middle-finger', 'nerd', 'pizza', 'partying', 'horns', 'yawning', 'phone', 'kissing-face']
-			const emojiPath = `${_row.fastlyCDN}/projects/2025/skype-memorial/assets/emoji/`
-			const imgPath = mediaQuery.matches ? '.webp' : '.png'
+			const emojiPath = '/wp-content/projects/2025/skype-memorial/assets/emoji/'
+			const imgPath = mediaQuery.matches ? '.webp' : '.png' 
 			introContainer.innerHTML = introContainer.innerHTML.replace(/(\ud83c[\ud000-\udfff]|\ud83d[\ud000-\udfff]|\ud83e[\ud000-\udfff])/g, function() {
 				const randomEmoji = images[Math.floor(Math.random() * images.length)];
 				return `<img class="emoji" src="${emojiPath + randomEmoji + imgPath}">`;
@@ -169,6 +171,11 @@ import avatars from './avatars.js'
 			headerGroup.insertAdjacentHTML('beforebegin', avatarHTML)
 		},
 
+		initVideos() {
+			const videoiframes = document.querySelectorAll('.video-candy iframe')
+			loadScript( 'vimeo/player.min.js', () => this.addVideoCallScreen(videoiframes) )
+		},
+
 		tweakPullquoteStyle(storyEl) {
 			const pullquotes = storyEl.querySelectorAll('.pullquote.quote-treatment')
 			pullquotes.forEach(pq => {
@@ -212,6 +219,63 @@ import avatars from './avatars.js'
 			}
 			const observer = new IntersectionObserver(entries => popin(entries), { threshold: 1, rootMargin: '0px 50%' })
 			videos.forEach(v => observer.observe(v))
+		},
+
+		addVideoCallScreen(videos) {
+			if (window.Vimeo && Vimeo.Player) {
+				videos.forEach(iframe => {
+					const videoCandy = iframe.closest('.video-candy')
+					videoCandy.classList.add('calling')
+					const callerId = videoCandy.querySelector('figcaption .figcaption__caption').innerText.trim()
+					const profilePicId = callerId.trim().toLowerCase().replace(/\s+/g, '-');
+					let imgPath = `${_row.fastlyCDN}/themes/orbis/assets/media/fallback-headshot.jpg`
+					if (avatars.includes(profilePicId)) {
+						imgPath = `${_row.fastlyCDN}/projects/2025/skype-memorial/assets/avatars/${profilePicId}.webp`
+					}
+					imgPath += '?width=90&dpr=2&crop=1:1'
+		
+					const markup = `
+						<div class="incoming-call">
+							<div class="incoming-call__header"><p>Incoming call</p></div>
+							<div class="incoming-call__image"><img src="${imgPath}" loading="lazy"></div>
+							<h3>${callerId}</h3>
+							<div class="buttons__container"><div class="end-call btn">${phoneSVG}</div><div class="pickup-call btn">${phoneSVG}</div></div>
+						</div>
+					`
+
+					videoCandy.insertAdjacentHTML('beforeend', markup)
+					const imgWrapper  = videoCandy.querySelector('.image__wrapper')
+					imgWrapper.insertAdjacentHTML('beforeend', `<div class="hangup">${phoneSVG}</div>`)
+					if (iframe.src)	{
+						this.initVimeoObject(videoCandy)
+					}
+
+					const observer = new MutationObserver(mutations => {
+						mutations.forEach(mutationRecord => {
+							const iframe = mutationRecord.target
+							if (iframe.src && iframe.src.indexOf('vimeo') > -1) {
+								const videoCandy = iframe.closest('.video-candy')
+								this.initVimeoObject(videoCandy)
+							}
+						})
+					})
+					observer.observe(iframe, { attributes : true, attributeFilter : ['src'] })
+				})
+			}
+		},
+
+		initVimeoObject(videoCandy) {
+			const iframe = videoCandy.querySelector('iframe')
+			const playBtn = videoCandy.querySelector('.pickup-call')
+			let player = new Vimeo.Player(iframe)
+			playBtn.addEventListener('click', () => {
+				videoCandy.classList.remove('calling')
+				player.play()
+				videoCandy.querySelector('.hangup').addEventListener('click', () => {
+					player.pause()
+					videoCandy.classList.add('calling')
+				})
+			})
 		},
 
 		/**
