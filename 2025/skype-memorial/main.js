@@ -46,10 +46,10 @@ import loadScript from '../../shared/utils/load-script'
 
 				// cloud image
 
-				const cloudImgPath = `${_row.fastlyCDN}/projects/2025/skype-memorial/assets/clouds-border.webp`
+				const cloudImgPath = '/wp-content/projects/2025/skype-memorial/assets/cloud-border.svg'
 				const cloudTransition = document.createElement('figure')
 				cloudTransition.className = 'skype-memorial__cloud image image--landscape image--fullwidth'
-				cloudTransition.innerHTML = `<img srcset="${cloudImgPath}?width=1400&dpr=2 2800w, ${cloudImgPath}?width=900&dpr=2 1800w, ${cloudImgPath}?width=400&dpr=2 800w" src="${cloudImgPath}?width=400&dpr=2" sizes="100vw" alt=""/>`
+				cloudTransition.innerHTML = `<img src="${cloudImgPath}" sizes="100vw" alt=""/>`
 
 				// create containers for intro & content
 
