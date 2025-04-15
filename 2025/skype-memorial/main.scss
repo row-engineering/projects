@@ -91,10 +91,6 @@ html {
 		padding-top: calc(60px + var(--masthead-height));
 		padding-bottom: 3vh;
 
-		@media (min-width: $tablet) {
-			padding-top: calc(70px + var(--masthead-height));
-		}
-
 		.post {
 			&-header__text {
 				&__section {
@@ -227,15 +223,6 @@ html {
 			}
 		}
 
-		// &-hed {
-		// 	width: calc(100vw - 40px);
-		// 	height: calc((100vw - 40px) / 1.75);
-		// 	max-width: 800px;
-		// 	max-height: 457px;
-		// 	object-fit: contain;
-		// 	margin-bottom: 45px;
-		// }
-
 		> p {
 			position: relative;
 			width: calc(100vw - 40px);
@@ -246,11 +233,6 @@ html {
 
 			&:first-of-type {
 				margin-top: 30px;
-			}
-
-			.emoji {
-				display: inline;
-				width: 25px;
 			}
 
 			&.has-drop-cap>span:first-child {
@@ -266,6 +248,19 @@ html {
 			}
 		}
 
+		strong a,
+		a strong {
+			font-family: $sans-serif;
+			font-weight: normal;
+			background-color: white;
+			padding: 5px 4px 3px;
+		}
+
+		.emoji {
+			display: inline;
+			width: 25px;
+		}
+
 		&::after {
 			content: '';
 			display: block;
@@ -275,6 +270,10 @@ html {
 			width: 100%;
 			height: 20%;
 			background: linear-gradient(0deg, $med-blue, transparent);
+		}
+
+		@media (min-width: $tablet) {
+			padding-top: calc(70px + var(--masthead-height));
 		}
 	}
 
