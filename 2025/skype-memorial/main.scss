@@ -326,8 +326,8 @@ html {
 		&-avatar {
 			position: absolute;
 			top: 0;
-			right: 0;
-			width: 100px;
+			right: -35px;
+			width: 170px;
 			height: 0;
 
 			.avatar-block {
@@ -415,7 +415,17 @@ html {
 			@media (min-width: $desktop) {
 				position: sticky;
 				top: 85px;
+        margin-top: 30px;
         margin-left: -175px;
+
+				&__container {
+					position: absolute;
+					top: 0;
+					left: 0;
+					width: 100%;
+					height: calc(100% - 85px);
+					pointer-events: none;
+				}
 			}
 
 			@keyframes pulse {

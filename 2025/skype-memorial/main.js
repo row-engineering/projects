@@ -176,14 +176,16 @@ import loadScript from '../../shared/utils/load-script'
 			imgPath += '?width=90&dpr=2&crop=1:1'
 
 			const avatarHTML = `
-				<figure class="skype-memorial__story-avatar">
-					<div class="avatar-block">
-						<div class="avatar-icon">${phoneSVG}</div>
-						<div class="avatar-image">
-							<img src="${imgPath}" alt="" />
+				<div class="skype-memorial__story-avatar__container">
+					<figure class="skype-memorial__story-avatar">
+						<div class="avatar-block">
+							<div class="avatar-icon">${phoneSVG}</div>
+							<div class="avatar-image">
+								<img src="${imgPath}" alt="" />
+							</div>
 						</div>
-					</div>
-				</figure>
+					</figure>
+				</div>
 			`
 
 			headerGroup.insertAdjacentHTML('beforebegin', avatarHTML)
@@ -212,16 +214,19 @@ import loadScript from '../../shared/utils/load-script'
 			if (!this.reduceMotion) {
 				const calling = (entries) => {
 					entries.forEach((entry) => {
+						const el = entry.target
 						if (entry.isIntersecting) {
-							const el = entry.target
 							avatars.forEach(a => {
 								const image = a.querySelector('.avatar-image')
 								el === a ? image.classList.add('popout') : image.classList.remove('popout')
 							})
+						} else {
+							const image = el.querySelector('.avatar-image')
+							image.classList.remove('popout')
 						}
 					})
 				}
-				const observer = new IntersectionObserver(entries => calling(entries), { threshold: 0.1, rootMargin: '-20% 0px -30% 0px' })
+				const observer = new IntersectionObserver(entries => calling(entries), { threshold: 0.1, rootMargin: '-20% 0px -20% 0px' })
 				avatars.forEach(a => observer.observe(a))
 			} else {
 				avatars.forEach(a => {
