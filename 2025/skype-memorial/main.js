@@ -33,7 +33,7 @@ import loadScript from '../../shared/utils/load-script'
 
 				// hed
 
-				const logoSVGPath = '/wp-content/projects/2025/skype-memorial/assets/skype-logo.svg'
+				const logoSVGPath = '/wp-content/projects/2025/skype-memorial/assets/skype-blue.svg'
 				const hedHTML = `
 					<span>When the world connected via</span>
 					<img src="${logoSVGPath}" alt="Skype"/>

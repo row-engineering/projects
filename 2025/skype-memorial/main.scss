@@ -375,8 +375,8 @@ html {
 					background: $skype-blue;
 					display: block;
 					position: absolute;
-					width: 55px;
-					height: 55px;
+					width: 37px;
+					height: 37px;
 					float: left;
 					border-radius: 50%;
 					left: 50%;
@@ -385,11 +385,11 @@ html {
 				}
 
 				&::before {
-					margin: -9px;
+					margin: -17px;
 				}
 
 				&::after {
-					margin: 9px;
+					margin: 17px;
 				}
 			}
 
