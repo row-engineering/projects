@@ -987,7 +987,7 @@ html {
 				display: flex;
 				justify-content: center;
 				align-content: center;
-				width: 375px;
+				width: calc(100% - 35px);
 				height: 375px;
 				margin: 18px auto 12px;
 				align-items: center;
@@ -1011,13 +1011,13 @@ html {
 			.buttons__container {
 				display: flex;
 				column-gap: 15px;
-				margin-top: 12px;
+				margin: 12px 17.5px 0;
 				justify-content: center;
 				
 				.btn {
 					display: flex;
 					justify-content: center;
-					width: 180px;
+					width: calc(50% - 7.5px);
 					margin-bottom: 30px;
 					padding: 4px 0;
 					border-radius: 20px;
@@ -1047,13 +1047,10 @@ html {
 			display: none;
 		}
 
-		@media (min-width: $maxwidth) {
-			&.calling {
-				.incoming-call {
-					left: calc((100% - 410px)/2);		
-				}
+		@media (min-width: 450px) {
+			.incoming-call {
+				left: calc((100% - 410px)/2);		
 			}
-		
 		}
 	}
 }
