@@ -233,6 +233,7 @@ import loadScript from '../../shared/utils/load-script'
 
 		addPopInVideoObserver() {
 			const videos = document.querySelectorAll('.video-candy')
+			videos.forEach((video) => video.classList.add('skype-memorial__video-call'))
 			const popin = (entries) => {
 				entries.forEach((entry) => {
 					if (entry.isIntersecting) {

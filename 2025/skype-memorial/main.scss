@@ -890,7 +890,7 @@ html {
 	/********************
 	*       VIDEO       *
 	*********************/
-	.video-candy {
+	&__video-call {
 		transform: scale(0);
 
 		&.pop-in {
@@ -902,11 +902,25 @@ html {
 			.incoming-call {
 				opacity: 1;
 				z-index: 1;
+
+				body:not(.reduce-motion) & .pickup-call {
+					box-shadow: 0 0 0 2px #00aff099, 0 0 0 4px #00AFF033, 0 0 0 6px #00AFF01A;
+					animation: ringing 2s ease-out infinite;
+				}	
 			}
 
 			.image__container {
 				opacity: 0;
 				pointer-events: none;
+			}
+
+			@keyframes ringing {
+				0% {
+					box-shadow: 0 0 0 1px #00aff099;
+				}
+				70% {
+					box-shadow: 0 0 0 6px #00aff099;
+				}
 			}
 		}
 
