@@ -1,4 +1,5 @@
 import avatars from './avatars.js'
+import emoji from './emoji.js'
 import loadScript from '../../shared/utils/load-script'
 
 (function () {
@@ -106,12 +107,25 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		addIntroEmoji(introContainer) {
-			const images = ['angry', 'beer', 'birthday-cake', 'blossom', 'bug', 'call-me', 'clapping', 'clock', 'cloud-with-rain', 'cocktail', 'heart', 'dollar', 'middle-finger', 'nerd', 'pizza', 'partying', 'horns', 'yawning', 'phone', 'kissing-face']
-			const emojiPath = '/wp-content/projects/2025/skype-memorial/assets/emoji/'
-			const imgPath = this.reduceMotion ? '.webp' : '.png'
-			introContainer.innerHTML = introContainer.innerHTML.replace(/(\ud83c[\ud000-\udfff]|\ud83d[\ud000-\udfff]|\ud83e[\ud000-\udfff])/g, function() {
-				const randomEmoji = images[Math.floor(Math.random() * images.length)];
-				return `<img class="emoji" src="${emojiPath + randomEmoji + imgPath}">`;
+			const imgPath = this.reduceMotion ? '.webp' : '.png';
+
+			function escapeEmoji(str) {
+				return [...str].map(c => `\\u{${c.codePointAt(0).toString(16)}}`).join('');
+			}
+		
+			const sortedEmoji = [...emoji].sort((a, b) => b.char.length - a.char.length);
+		
+			const emojiMap = Object.fromEntries(sortedEmoji.map(e => [e.char, e.name]));
+			const emojiRegex = new RegExp(
+				sortedEmoji.map(e => escapeEmoji(e.char)).join('|'),
+				'gu'
+			);
+		
+			introContainer.innerHTML = introContainer.innerHTML.replace(emojiRegex, match => {
+				const name = emojiMap[match];
+				const imageName = 'Emoticon_' + name;
+				const path = `/wp-content/projects/2025/skype-memorial/assets/emoji/${imageName}${imgPath}`;
+				return `<img class="emoji" src="${path}" alt="${match}">`;
 			});
 		},
 

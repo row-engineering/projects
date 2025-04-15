@@ -961,7 +961,7 @@ html {
 		.incoming-call {
 			position: absolute;
 			top: 0;
-			left: calc((100% - 410px)/2);		
+			left: 0;		
 			z-index: -1;
 			opacity: 1;
 			width: min(410px, 100%);
@@ -1045,6 +1045,15 @@ html {
 
 		figcaption {
 			display: none;
+		}
+
+		@media (min-width: $maxwidth) {
+			&.calling {
+				.incoming-call {
+					left: calc((100% - 410px)/2);		
+				}
+			}
+		
 		}
 	}
 }
