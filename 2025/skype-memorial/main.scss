@@ -190,7 +190,7 @@ html {
 							width: min(75vw, 520px);
 							margin: 30px auto;
 
-							body:not(.reduce-motion) & {
+							body:not(.reduce-motion) &.float {
 								animation: float 4.5s ease-in-out infinite;
 							}
 
@@ -989,7 +989,7 @@ html {
 				z-index: 1;
 
 				body:not(.reduce-motion) & .pickup-call {
-					box-shadow: 0 0 0 2px #00aff099, 0 0 0 4px #00AFF033, 0 0 0 6px #00AFF01A;
+					box-shadow: 0 0 0 2px #00AFF099, 0 0 0 4px #00AFF033, 0 0 0 6px #00AFF01A;
 					animation: ringing 2s ease-out infinite;
 				}
 			}
@@ -1004,10 +1004,10 @@ html {
 
 			@keyframes ringing {
 				0% {
-					box-shadow: 0 0 0 1px #00aff099;
+					box-shadow: 0 0 0 1px #00AFF099;
 				}
 				70% {
-					box-shadow: 0 0 0 6px #00aff099;
+					box-shadow: 0 0 0 6px #00AFF099;
 				}
 			}
 		}

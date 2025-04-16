@@ -38,7 +38,7 @@ import loadScript from '../../shared/utils/load-script'
 				const logoSVGPath = '/wp-content/projects/2025/skype-memorial/assets/skype-blue.svg'
 				const hedHTML = `
 					<span>${hed.innerText.replace(' Skype', '')}</span>
-					<img src="${logoSVGPath}" alt="Skype"/>
+					<img class="float" src="${logoSVGPath}" alt="Skype"/>
 					<span>2003-2025</span>
 				`
 				hed.innerHTML = hedHTML
@@ -207,6 +207,7 @@ import loadScript from '../../shared/utils/load-script'
 		addObservers() {
 			this.addAvatarObserver()
 			this.addPopInVideoObserver()
+			this.animationsOOVObservers()
 		},
 
 		addAvatarObserver() {
@@ -249,6 +250,24 @@ import loadScript from '../../shared/utils/load-script'
 			}
 			const observer = new IntersectionObserver(entries => popin(entries), { threshold: 1, rootMargin: '0px 50%' })
 			videos.forEach(v => observer.observe(v))
+		},
+
+		animationsOOVObservers() {
+			if (!this.reduceMotion) {
+				// pause all animations when tab is not visible
+				document.addEventListener('visibilitychange', function () {
+					document.hidden ? document.body.classList.add('reduce-motion') : document.body.classList.remove('reduce-motion')
+				})
+
+				// pause header animation when scrolled out of view
+				const headerLogo = document.querySelector('.post-header__text__title img')
+				const animate = (entries) => {
+					const entry = entries[0]
+					entry.isIntersecting ? headerLogo.classList.add('float') : headerLogo.classList.remove('float')
+				}
+				const observer = new IntersectionObserver(entries => animate(entries), { threshold: .01, rootMargin: '10%' })
+				observer.observe(headerLogo)
+			}
 		},
 
 		addVideoCallScreen(videos) {
