@@ -304,6 +304,13 @@ import loadScript from '../../shared/utils/load-script'
 			const iframe = videoCandy.querySelector('iframe')
 			const playBtn = videoCandy.querySelector('.pickup-call')
 			let player = new Vimeo.Player(iframe)
+			player.setLoop(false)
+			player.on('ended', () => {
+				player.setCurrentTime(0)
+				player.pause()
+				videoCandy.classList.add('calling')
+			});
+			  			  
 			let playerReady = false
 			player.ready().then(() => { playerReady = true })
 			this.videoCalls.push({ player, iframe, playerReady })

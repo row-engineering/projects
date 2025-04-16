@@ -1052,6 +1052,10 @@ html {
 					margin-top: 16px;
 					margin-bottom: 20px;
 
+					&:hover {
+						background: #C31E2E;
+					}
+
 					svg {
 						width: 25px;
 						height: 25px;
