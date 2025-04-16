@@ -34,13 +34,13 @@ import loadScript from '../../shared/utils/load-script'
 
 				// hed
 
+				const hed = document.querySelector('.post-header__text__title')
 				const logoSVGPath = '/wp-content/projects/2025/skype-memorial/assets/skype-blue.svg'
 				const hedHTML = `
-					<span>When the world connected via</span>
+					<span>${hed.innerText.replace(' Skype', '')}</span>
 					<img src="${logoSVGPath}" alt="Skype"/>
 					<span>2003-2025</span>
 				`
-				const hed = document.querySelector('.post-header__text__title')
 				hed.innerHTML = hedHTML
 
 				// stairway to heaven image
