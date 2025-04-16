@@ -67,6 +67,8 @@ html {
 			width: calc(100% - 40px);
 			max-width: $content-width;
 			margin: 0 auto 20px;
+			position: relative;
+			z-index: 1;
 		}
 
 		&::after {
@@ -257,7 +259,7 @@ html {
 				margin-top: 30px;
 			}
 
-			&:last-of-type {
+			&:last-child {
 				margin-bottom: 0;
 			}
 
