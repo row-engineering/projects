@@ -303,37 +303,40 @@ import loadScript from '../../shared/utils/load-script'
 		initVimeoObject(videoCandy) {
 			const iframe = videoCandy.querySelector('iframe')
 			const playBtn = videoCandy.querySelector('.pickup-call')
+			const hangupBtn = videoCandy.querySelector('.hangup')
+			
 			let player = new Vimeo.Player(iframe)
 			player.setLoop(false)
+		
+			let playerReady = false
+			player.ready().then(() => { playerReady = true })
+			this.videoCalls.push({ player, iframe, playerReady })
+		
 			player.on('ended', () => {
 				player.setCurrentTime(0)
 				player.pause()
 				videoCandy.classList.add('calling')
-			});
-			  			  
-			let playerReady = false
-			player.ready().then(() => { playerReady = true })
-			this.videoCalls.push({ player, iframe, playerReady })
-			playBtn.addEventListener('click', () => {
+			})
+		
+			hangupBtn.addEventListener('click', () => {
+				player.setCurrentTime(0)
+				player.pause()
+				videoCandy.classList.add('calling')
+			})
+		
+			playBtn.addEventListener('click', () => {		
 				videoCandy.classList.remove('calling')
 				const video = this.videoCalls.find(v => v.iframe === iframe)
 				if (video.playerReady) {
 					video.player.play()
 				} else {
 					video.player.ready().then(() => {
-						video.playerReady = true; 
+						video.playerReady = true
 						video.player.play()
 					})
 				}
-
-				videoCandy.querySelector('.hangup').addEventListener('click', () => {
-					video.player.setCurrentTime(0)
-					player.pause()
-					videoCandy.classList.add('calling')
-				})
 			})
 		},
-
 		/**
 		 * AUDIO
 		 */
