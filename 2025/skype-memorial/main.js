@@ -192,8 +192,9 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		initVideos() {
+			this.videoCalls = []
 			const videoiframes = document.querySelectorAll('.video-candy iframe')
-			loadScript( 'vimeo/player.min.js', () => this.addVideoCallScreen(videoiframes) )
+			loadScript('vimeo/player.min.js', () => this.addVideoCallScreen(videoiframes))
 		},
 
 		tweakPullquoteStyle(storyEl) {
@@ -238,7 +239,6 @@ import loadScript from '../../shared/utils/load-script'
 
 		addPopInVideoObserver() {
 			const videos = document.querySelectorAll('.video-candy')
-			videos.forEach((video) => video.classList.add('skype-memorial__video-call'))
 			const popin = (entries) => {
 				entries.forEach((entry) => {
 					if (entry.isIntersecting) {
@@ -300,10 +300,23 @@ import loadScript from '../../shared/utils/load-script'
 			const iframe = videoCandy.querySelector('iframe')
 			const playBtn = videoCandy.querySelector('.pickup-call')
 			let player = new Vimeo.Player(iframe)
+			let playerReady = false
+			player.ready().then(() => { playerReady = true })
+			this.videoCalls.push({ player, iframe, playerReady })
 			playBtn.addEventListener('click', () => {
 				videoCandy.classList.remove('calling')
-				player.play()
+				const video = this.videoCalls.find(v => v.iframe === iframe)
+				if (video.playerReady) {
+					video.player.play()
+				} else {
+					video.player.ready().then(() => {
+						video.playerReady = true; 
+						video.player.play()
+					})
+				}
+
 				videoCandy.querySelector('.hangup').addEventListener('click', () => {
+					video.player.setCurrentTime(0)
 					player.pause()
 					videoCandy.classList.add('calling')
 				})

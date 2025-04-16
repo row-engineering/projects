@@ -239,7 +239,7 @@ html {
 				float: left;
 				background-image: url(/wp-content/projects/2025/skype-memorial/assets/skype-dropcap.svg);
 				font-size: 12rem;
-				line-height: 8rem;
+				line-height: 9.2rem;
 				background-repeat: no-repeat;
 				background-size: contain;
 				margin: 4px 15px 0 0;
@@ -259,6 +259,7 @@ html {
 		.emoji {
 			display: inline;
 			width: 25px;
+			margin-bottom: -3px;
 		}
 
 		&::after {
@@ -900,7 +901,7 @@ html {
 	/********************
 	*       VIDEO       *
 	*********************/
-	&__video-call {
+	&__video {
 		transform: scale(0);
 
 		&.pop-in {
@@ -908,9 +909,19 @@ html {
 			transition: transform 400ms cubic-bezier(0.550, 0.055, 0.675, 0.190);
 		}
 
-		&.calling {
+		.incoming-call {
+			transform: scale(0);
+			transition: transform 250ms cubic-bezier(0.550, 0.055, 0.675, 0.190);
+		}
+
+		.image__container {
+			transform: scale(1);
+			transition: transform 250ms cubic-bezier(0.550, 0.055, 0.675, 0.190);
+		}
+
+		&.calling {	
 			.incoming-call {
-				opacity: 1;
+				transform: scale(1);
 				z-index: 1;
 
 				body:not(.reduce-motion) & .pickup-call {
@@ -920,8 +931,7 @@ html {
 			}
 
 			.image__container {
-				opacity: 0;
-				pointer-events: none;
+				transform: scale(0);
 			}
 
 			@keyframes ringing {
@@ -934,7 +944,7 @@ html {
 			}
 		}
 
-		.image__container {
+		&.image--screenshot-browser .image__container {
 			display: flex;
 			align-items: center;
 			min-height: 570px;
@@ -1061,7 +1071,12 @@ html {
 				}
 
 				.pickup-call {
-					background: $green;
+					background: $green;	
+					transition: color 100ms linear;
+
+					&:hover {
+						background: #5EAA31;
+					}
 				}
 			}
 		}
