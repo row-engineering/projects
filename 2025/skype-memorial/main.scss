@@ -282,6 +282,7 @@ html {
 			font-weight: normal;
 			background-color: white;
 			padding: 5px 4px 3px;
+			border-bottom: none;
 		}
 
 		.emoji {
@@ -360,13 +361,12 @@ html {
 	}
 
 	&__story-header h2,
-	&__story-header h5,
-	&__story-content p,
-	&__factoid {
+	&__story-header h5 {
 		font-size: 1.9rem;
+		line-height: 1;
 
 		@media (min-width: $tablet) {
-			font-size: 2.1rem;
+			font-size: 2rem;
 		}
 	}
 
@@ -397,13 +397,9 @@ html {
 		}
 
 		&-content {
-			> p {
-				line-height: 1.4;
-
-				&:last-child {
-					margin-bottom: 0;
-					padding-bottom: 0;
-				}
+			> p:last-child {
+				margin-bottom: 0;
+				padding-bottom: 0;
 			}
 
 			.pullquote {
