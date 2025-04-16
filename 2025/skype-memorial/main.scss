@@ -266,13 +266,13 @@ html {
 			&.has-drop-cap>span:first-child {
 				float: left;
 				background-image: url(/wp-content/projects/2025/skype-memorial/assets/skype-dropcap.svg);
-				font-size: 12rem;
-				line-height: 9.2rem;
+				font-size: 14rem;
+				line-height: 8rem;
 				background-repeat: no-repeat;
 				background-size: contain;
 				margin: 4px 15px 0 0;
 				color: transparent;
-				background-position-y: center;
+				background-position-y: top;
 			}
 		}
 
@@ -1000,6 +1000,10 @@ html {
 
 			.image__container {
 				transform: scale(0);
+
+				iframe {
+					pointer-events: none;
+				}
 			}
 
 			@keyframes ringing {
@@ -1029,7 +1033,11 @@ html {
 					background-repeat: no-repeat;
 					background-position: right;
 					height: 35px;
-					margin: 25px 14px 25px 0;
+					margin: 15px 14px 15px 0;
+				}
+
+				iframe {
+					pointer-events: all;
 				}
 
 				.hangup {
@@ -1037,16 +1045,16 @@ html {
 					align-items: center;
 					justify-content: center;
 					margin: 0 auto;
-					width: 55px;
-					height: 55px;
+					width: 50px;
+					height: 50px;
 					background: $red;
 					border-radius: 50%;
 					margin-top: 16px;
 					margin-bottom: 20px;
 
 					svg {
-						width: 29px;
-						height: 29px;
+						width: 25px;
+						height: 25px;
 						fill: white;
 						transform: rotate(140deg);
 					}
@@ -1090,7 +1098,7 @@ html {
 				align-content: center;
 				width: calc(100% - 35px);
 				height: 375px;
-				margin: 18px auto 12px;
+				margin: 28px auto 12px;
 				align-items: center;
 				background: rgba(0, 0, 0, 0.20);
 				border-radius: 3px;
@@ -1107,12 +1115,13 @@ html {
 				font-size: 3.2rem;
 				text-align: center;
 				color: white;
+				margin: 20px 0 10px;
 			}
 
 			.buttons__container {
 				display: flex;
 				column-gap: 15px;
-				margin: 12px 17.5px 0;
+				margin: 12px 17.5px 20px;
 				justify-content: center;
 
 				.btn {
