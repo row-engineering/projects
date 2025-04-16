@@ -4,7 +4,9 @@ $skype-blue: #00AFF0;
 $med-blue:   #99DFF9;
 $pale-blue:  #D9F3FD;
 $green:      #6CCB34;
+$dark-green: #5EAA31;
 $red:        #F42539;
+$dark-red:   #C31E2E;
 
 html {
 	--bright: #{$skype-blue};
@@ -39,179 +41,197 @@ html {
 		margin-top: 0;
 	}
 
-	.skype-memorial {
-		/*****************************
-		*       PAGE STRUCTURE       *
-		******************************/
-		&__intro,
-		&__content {
-			width: 100vw;
-			max-width: 100vw;
-		}
+	/*****************************
+	*       PAGE STRUCTURE       *
+	******************************/
+	&__intro,
+	&__content {
+		width: 100vw;
+		max-width: 100vw;
+	}
 
-		&__content,
-		.post-footer {
-			background-color: white;
-		}
+	&__content,
+	.post-footer {
+		background-color: white;
 	}
 
 	/********************
 	*       INTRO       *
 	*********************/
-	&__heaven {
-		position: absolute;
-		top: 0;
-		width: 100%;
-		height: 100%;
-		max-width: none;
-		object-fit: cover;
-		z-index: -1;
-		pointer-events: none;
-		filter: blur(20px);
-
-		img {
-			height: 100%;
-		}
-
-		// &::after {
-		// 	content: '';
-		// 	display: block;
-		// 	position: absolute;
-		// 	top: 0;
-		// 	left: 0;
-		// 	width: 100%;
-		// 	height: 100%;
-		// 	background: white;
-		// 	mix-blend-mode: soft-light;
-		// }
-	}
-
 	&__intro {
 		position: relative;
 		padding-top: calc(60px + var(--masthead-height));
 		padding-bottom: 3vh;
 
+		> * {
+			width: calc(100% - 40px);
+			max-width: $content-width;
+			margin: 0 auto 20px;
+		}
+
+		&::after {
+			content: '';
+			display: block;
+			position: absolute;
+			bottom: 0;
+			left: 0;
+			width: 100%;
+			height: 20%;
+			background: linear-gradient(0deg, $med-blue, transparent);
+			pointer-events: none;
+		}
+
+		@media (min-width: $tablet) {
+			padding-top: calc(70px + var(--masthead-height));
+		}
+
+		/****************** BACKGROUND IMAGE ******************/
+
+		.skype-memorial__heaven {
+			position: absolute;
+			top: 0;
+			width: 100%;
+			height: 100%;
+			max-width: none;
+			object-fit: cover;
+			z-index: -1;
+			pointer-events: none;
+			filter: blur(20px);
+
+			img {
+				height: 100%;
+			}
+		}
+
+		/****************** HEADER ******************/
+
 		.post {
-			&-header__text {
-				&__section {
-					display: none;
-				}
+			&-header {
+				max-width: 800px;
 
-				&__title {
-					color: white;
-					text-align: center;
-					text-shadow:
-						$skype-blue 0.1333em 0 0,
-						$skype-blue 0.1327em 0.0133em 0,
-						$skype-blue 0.1307em 0.0265em 0,
-						$skype-blue 0.1273em 0.0395em 0,
-						$skype-blue 0.1228em 0.0519em 0,
-						$skype-blue 0.1171em 0.0639em 0,
-						$skype-blue 0.11em 0.0752em 0,
-						$skype-blue 0.102em 0.0859em 0,
-						$skype-blue 0.0929em 0.0956em 0,
-						$skype-blue 0.0829em 0.1044em 0,
-						$skype-blue 0.072em 0.1121em 0,
-						$skype-blue 0.0605em 0.1188em 0,
-						$skype-blue 0.0483em 0.1243em 0,
-						$skype-blue 0.0356em 0.1285em 0,
-						$skype-blue 0.0227em 0.1313em 0,
-						$skype-blue 0.0095em 0.1329em 0,
-						$skype-blue -0.0039em 0.1333em 0,
-						$skype-blue -0.0172em 0.1323em 0,
-						$skype-blue -0.0303em 0.1299em 0,
-						$skype-blue -0.0431em 0.1261em 0,
-						$skype-blue -0.0555em 0.1212em 0,
-						$skype-blue -0.0673em 0.1151em 0,
-						$skype-blue -0.0785em 0.1077em 0,
-						$skype-blue -0.0883em 0.0993em 0,
-						$skype-blue -0.098em 0.09em 0,
-						$skype-blue -0.1068em 0.0797em 0,
-						$skype-blue -0.1143em 0.0688em 0,
-						$skype-blue -0.1205em 0.0569em 0,
-						$skype-blue -0.1256em 0.0447em 0,
-						$skype-blue -0.1295em 0.0319em 0,
-						$skype-blue -0.132em 0.0188em 0,
-						$skype-blue -0.1332em 0.0056em 0,
-						$skype-blue -0.1331em -0.0077em 0,
-						$skype-blue -0.1316em -0.0211em 0,
-						$skype-blue -0.1289em -0.0341em 0,
-						$skype-blue -0.1196em -0.0468em 0,
-						$skype-blue -0.1131em -0.0591em 0,
-						$skype-blue -0.1061em -0.0707em 0,
-						$skype-blue -0.0981em -0.0816em 0,
-						$skype-blue -0.0888em -0.0917em 0,
-						$skype-blue -0.078em -0.1009em 0,
-						$skype-blue -0.0653em -0.1088em 0,
-						$skype-blue -0.052em -0.1221em 0,
-						$skype-blue -0.0409em -0.1221em 0,
-						$skype-blue -0.0281em -0.1269em 0,
-						$skype-blue -0.0143em -0.13em 0,
-						$skype-blue -0.0016em -0.1333em 0,
-						$skype-blue 0.0116em -0.1328em 0,
-						$skype-blue 0.0249em -0.1309em 0,
-						$skype-blue 0.0379em -0.1279em 0,
-						$skype-blue 0.0504em -0.1235em 0,
-						$skype-blue 0.0625em -0.1109em 0,
-						$skype-blue 0.0738em -0.1109em 0,
-						$skype-blue 0.0845em -0.1031em 0,
-						$skype-blue 0.0945em -0.0941em 0,
-						$skype-blue 0.1035em -0.0841em 0,
-						$skype-blue 0.1113em -0.0732em 0,
-						$skype-blue 0.1181em -0.0613em 0,
-						$skype-blue 0.1236em -0.0489em 0,
-						$skype-blue 0.1284em -0.0362em 0,
-						$skype-blue 0.132em -0.0243em 0,
-						$skype-blue 0.1329em -0.0111em 0;
-					/* stylelint-disable-next-line declaration-no-important */
-					max-width: none !important;
-					margin-bottom: 45px;
+				&__text {
+					&__section {
+						display: none;
+					}
 
-					img {
-						width: min(75vw, 520px);
-						margin: 30px auto;
+					&__title {
+						color: white;
+						text-align: center;
+						text-shadow:
+							$skype-blue 0.1333em 0 0,
+							$skype-blue 0.1327em 0.0133em 0,
+							$skype-blue 0.1307em 0.0265em 0,
+							$skype-blue 0.1273em 0.0395em 0,
+							$skype-blue 0.1228em 0.0519em 0,
+							$skype-blue 0.1171em 0.0639em 0,
+							$skype-blue 0.11em 0.0752em 0,
+							$skype-blue 0.102em 0.0859em 0,
+							$skype-blue 0.0929em 0.0956em 0,
+							$skype-blue 0.0829em 0.1044em 0,
+							$skype-blue 0.072em 0.1121em 0,
+							$skype-blue 0.0605em 0.1188em 0,
+							$skype-blue 0.0483em 0.1243em 0,
+							$skype-blue 0.0356em 0.1285em 0,
+							$skype-blue 0.0227em 0.1313em 0,
+							$skype-blue 0.0095em 0.1329em 0,
+							$skype-blue -0.0039em 0.1333em 0,
+							$skype-blue -0.0172em 0.1323em 0,
+							$skype-blue -0.0303em 0.1299em 0,
+							$skype-blue -0.0431em 0.1261em 0,
+							$skype-blue -0.0555em 0.1212em 0,
+							$skype-blue -0.0673em 0.1151em 0,
+							$skype-blue -0.0785em 0.1077em 0,
+							$skype-blue -0.0883em 0.0993em 0,
+							$skype-blue -0.098em 0.09em 0,
+							$skype-blue -0.1068em 0.0797em 0,
+							$skype-blue -0.1143em 0.0688em 0,
+							$skype-blue -0.1205em 0.0569em 0,
+							$skype-blue -0.1256em 0.0447em 0,
+							$skype-blue -0.1295em 0.0319em 0,
+							$skype-blue -0.132em 0.0188em 0,
+							$skype-blue -0.1332em 0.0056em 0,
+							$skype-blue -0.1331em -0.0077em 0,
+							$skype-blue -0.1316em -0.0211em 0,
+							$skype-blue -0.1289em -0.0341em 0,
+							$skype-blue -0.1196em -0.0468em 0,
+							$skype-blue -0.1131em -0.0591em 0,
+							$skype-blue -0.1061em -0.0707em 0,
+							$skype-blue -0.0981em -0.0816em 0,
+							$skype-blue -0.0888em -0.0917em 0,
+							$skype-blue -0.078em -0.1009em 0,
+							$skype-blue -0.0653em -0.1088em 0,
+							$skype-blue -0.052em -0.1221em 0,
+							$skype-blue -0.0409em -0.1221em 0,
+							$skype-blue -0.0281em -0.1269em 0,
+							$skype-blue -0.0143em -0.13em 0,
+							$skype-blue -0.0016em -0.1333em 0,
+							$skype-blue 0.0116em -0.1328em 0,
+							$skype-blue 0.0249em -0.1309em 0,
+							$skype-blue 0.0379em -0.1279em 0,
+							$skype-blue 0.0504em -0.1235em 0,
+							$skype-blue 0.0625em -0.1109em 0,
+							$skype-blue 0.0738em -0.1109em 0,
+							$skype-blue 0.0845em -0.1031em 0,
+							$skype-blue 0.0945em -0.0941em 0,
+							$skype-blue 0.1035em -0.0841em 0,
+							$skype-blue 0.1113em -0.0732em 0,
+							$skype-blue 0.1181em -0.0613em 0,
+							$skype-blue 0.1236em -0.0489em 0,
+							$skype-blue 0.1284em -0.0362em 0,
+							$skype-blue 0.132em -0.0243em 0,
+							$skype-blue 0.1329em -0.0111em 0;
+						/* stylelint-disable-next-line declaration-no-important */
+						max-width: none !important;
+						margin-bottom: 45px;
 
-						body:not(.reduce-motion) & {
-							animation: float 6s ease-in-out infinite;
+						img {
+							width: min(75vw, 520px);
+							margin: 30px auto;
+
+							body:not(.reduce-motion) & {
+								animation: float 4.5s ease-in-out infinite;
+							}
+
+							@keyframes float {
+								0%, 100% {
+									transform: translateY(0);
+									filter: drop-shadow(0px -10px 10px rgba(255, 255, 255, .6));
+								}
+								50% {
+									transform: translateY(-4%);
+									filter: drop-shadow(0px -10px 100px rgb(255, 255, 255));
+								}
+							}
 						}
 
-						@keyframes float {
-							0%, 100% {
-								transform: translateY(0);
-								filter: drop-shadow(0px -10px 10px rgba(255, 255, 255, .6));
-							}
-							50% {
-								transform: translateY(-4%);
-								filter: drop-shadow(0px -10px 100px rgb(255, 255, 255));
+						span {
+							position: relative;
+							z-index: 1;
+
+							&:last-child {
+								font-size: .75em;
 							}
 						}
 					}
 
-					span {
-						position: relative;
-						z-index: 1;
+					&__dek {
+						font-family: $sans-serif;
+						font-size: 2rem;
+						text-align: center;
+						max-width: $content-width;
+						margin: 0 auto 80px;
 
-						&:last-child {
-							font-size: .75em;
+						@media (min-width: $tablet) {
+							font-size: 2.6rem;
+							margin-bottom: 70px;
 						}
-					}
-				}
-
-				&__dek {
-					font-family: $sans-serif;
-					font-size: 2rem;
-					text-align: center;
-					max-width: 600px;
-					margin: 0 auto 80px;
-
-					@media (min-width: $tablet) {
-						font-size: 2.6rem;
-						margin-bottom: 70px;
 					}
 				}
 			}
 
 			&-subheader {
+				z-index: 2;
+
 				&__meta {
 					border-bottom: 1px solid $pumice;
 				}
@@ -223,6 +243,8 @@ html {
 			}
 		}
 
+		/****************** INTRO TEXT ******************/
+
 		> p {
 			position: relative;
 			width: calc(100vw - 40px);
@@ -233,6 +255,10 @@ html {
 
 			&:first-of-type {
 				margin-top: 30px;
+			}
+
+			&:last-of-type {
+				margin-bottom: 0;
 			}
 
 			&.has-drop-cap>span:first-child {
@@ -261,39 +287,18 @@ html {
 			width: 25px;
 			margin-bottom: -3px;
 		}
-
-		&::after {
-			content: '';
-			display: block;
-			position: absolute;
-			bottom: 0;
-			left: 0;
-			width: 100%;
-			height: 20%;
-			background: linear-gradient(0deg, $med-blue, transparent);
-		}
-
-		@media (min-width: $tablet) {
-			padding-top: calc(70px + var(--masthead-height));
-		}
 	}
 
 	/**********************
 	*       CONTENT       *
 	***********************/
+
 	&__content {
 		padding-bottom: 100px;
 
-		.skype-memorial__cloud {
-			position: sticky;
-			top: -11vw;
-			width: 100vw;
-    	max-width: 100vw;
-			z-index: 15;
-			margin: -1px 0;
-		}
-
-		> *:not(.skype-memorial__cloud) {
+		.skype-memorial__factoid,
+		.skype-memorial__story,
+		.skype-memorial__video {
 			width: calc(100vw - 40px);
 			margin: 0 auto 70px;
 			position: relative;
@@ -309,132 +314,67 @@ html {
 		}
 	}
 
+	/****************** CLOUD BORDER ******************/
+
+	&__cloud.image {
+		position: sticky;
+		top: 0;
+		width: 100vw;
+		max-width: 100vw;
+		margin: -1px 0;
+		z-index: 15;
+		overflow: hidden;
+
+		img {
+			width: 150vw;
+			max-width: 150vw;
+		}
+
+		@media (min-width: $tablet) {
+			top: -5vw;
+
+			img {
+				width: 100vw;
+				max-width: 100vw;
+			}
+		}
+	}
+
+	/****************** FACTOIDS ******************/
+
+	&__factoid {
+		font-family: $sans-serif;
+		background-color: rgba(255, 255, 255, 0.8);
+		border: 3px dashed $skype-blue;
+		border-radius: 20px;
+		padding: 30px 40px;
+	}
+
+	/****************** STORIES ******************/
+
+	&__stories {
+		padding-top: 85px;
+		overflow: hidden;
+	}
+
 	&__story-header h2,
 	&__story-header h5,
 	&__story-content p,
 	&__factoid {
-		font-size: 2.1rem;
+		font-size: 1.9rem;
+
+		@media (min-width: $tablet) {
+			font-size: 2.1rem;
+		}
 	}
 
 	&__story {
 		width: calc(100% - 40px);
 		max-width: $content-width;
-		padding: 30px 40px 25px;
+		padding: 20px 20px 25px;
 		background-color: $pale-blue;
 		border: 1px solid $pumice;
 		border-radius: 5px;
-
-		&-avatar {
-			position: absolute;
-			top: 0;
-			right: -35px;
-			width: 170px;
-			height: 0;
-
-			.avatar-block {
-				width: 70px;
-				position: absolute;
-				top: 50%;
-				left: 50%;
-				transform: translate(-50%, -50%);
-			}
-
-			.avatar-image {
-				position: relative;
-				background: $skype-blue;
-				width: 70px;
-				height: 70px;
-				padding: 7px;
-				border-radius: 50%;
-				transform: scale(0);
-				transition: transform 500ms ease-out;
-
-				body:not(.reduce-motion) & {
-					box-shadow: 0 0 0 8px #FFFFFF33, 0 0 0 16px #FFFFFF33, 0 0 0 24px #FFFFFF1A;
-					animation: pulse 2s ease-out infinite;
-				}
-
-				&.popout {
-					transform: scale(1.15);
-					transition: transform 300ms $outexpo;
-				}
-
-				img {
-					display: block;
-					width: 100%;
-					height: 100%;
-					border-radius: 50%;
-					overflow: hidden;
-					position: relative;
-					z-index: 2;
-				}
-
-				&::before,
-				&::after {
-					content: '';
-					background: $skype-blue;
-					display: block;
-					position: absolute;
-					width: 37px;
-					height: 37px;
-					float: left;
-					border-radius: 50%;
-					left: 50%;
-					top: 50%;
-					transform: translate(-50%, -50%);
-				}
-
-				&::before {
-					margin: -17px;
-				}
-
-				&::after {
-					margin: 17px;
-				}
-			}
-
-			.avatar-icon {
-				background: $skype-blue;
-				position: absolute;
-				top: 50%;
-				left: 50%;
-				transform: translate(-50%, -50%);
-				width: 55px;
-				height: 55px;
-				padding: 12px;
-				border-radius: 50%;
-				transition: transform 300ms ease;
-
-				svg {
-					fill: white;
-					display: block;
-					width: 100%;
-					height: 100%;
-				}
-			}
-
-			@media (min-width: $desktop) {
-				position: sticky;
-				top: 85px;
-        margin-top: 30px;
-        margin-left: -175px;
-
-				&__container {
-					position: absolute;
-					top: 0;
-					left: 0;
-					width: 100%;
-					height: calc(100% - 85px);
-					pointer-events: none;
-				}
-			}
-
-			@keyframes pulse {
-				66% {
-					box-shadow: 0 0 0 37px #00AFF033, 0 0 0 12px #00AFF033, 0 0 0 25px #00AFF01A;
-				}
-			}
-		}
 
 		&-header {
 			display: flex;
@@ -456,10 +396,15 @@ html {
 		&-content {
 			> p {
 				line-height: 1.4;
+
+				&:last-child {
+					margin-bottom: 0;
+					padding-bottom: 0;
+				}
 			}
 
 			.pullquote {
-				padding-bottom: 10px;
+				margin-bottom: 10px;
 
 				blockquote {
 					padding: 0;
@@ -467,24 +412,25 @@ html {
 					&::before {
 						display: none;
 					}
-
-					p {
-						color: black;
-						font-family: $serif;
-						font-size: 3.4rem;
-						font-weight: normal;
-						margin: 0;
-					}
-
-					.highlight {
-						background: none;
-					}
 				}
 
+				p {
+					color: black;
+					font-family: $serif;
+					font-size: 2.8rem;
+					font-weight: normal;
+					margin: 0;
+				}
+
+				.highlight {
+					background: none;
+				}
 			}
 		}
 
 		@media (min-width: $tablet) {
+			padding: 30px 40px 25px;
+
 			&-header {
 				flex-direction: row;
 
@@ -492,15 +438,125 @@ html {
 					margin: 0 10px 0 0;
 				}
 			}
+
+			&-content .pullquote p {
+				font-size: 3.4rem;
+			}
 		}
 	}
 
-	&__factoid {
-		font-family: $sans-serif;
-		background-color: rgba(255, 255, 255, 0.8);
-		border: 1px dashed $skype-blue;
-		border-radius: 20px;
-		padding: 30px 40px;
+	/****************** AVATARS ******************/
+
+	&__avatar {
+		position: absolute;
+		top: 0;
+		right: -35px;
+		width: 170px;
+		height: 0;
+
+		.avatar-block {
+			width: 70px;
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+		}
+
+		.avatar-image {
+			position: relative;
+			background: $skype-blue;
+			width: 70px;
+			height: 70px;
+			padding: 7px;
+			border-radius: 50%;
+			transform: scale(0);
+			transition: transform 500ms ease-out;
+
+			body:not(.reduce-motion) & {
+				box-shadow: 0 0 0 8px #FFFFFF33, 0 0 0 16px #FFFFFF33, 0 0 0 24px #FFFFFF1A;
+				animation: pulse 2s ease-out infinite;
+			}
+
+			&.popout {
+				transform: scale(1.15);
+				transition: transform 300ms $outexpo;
+			}
+
+			img {
+				display: block;
+				width: 100%;
+				height: 100%;
+				border-radius: 50%;
+				overflow: hidden;
+				position: relative;
+				z-index: 2;
+			}
+
+			&::before,
+			&::after {
+				content: '';
+				background: $skype-blue;
+				display: block;
+				position: absolute;
+				width: 37px;
+				height: 37px;
+				float: left;
+				border-radius: 50%;
+				left: 50%;
+				top: 50%;
+				transform: translate(-50%, -50%);
+			}
+
+			&::before {
+				margin: -17px;
+			}
+
+			&::after {
+				margin: 17px;
+			}
+		}
+
+		.avatar-icon {
+			background: $skype-blue;
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			width: 55px;
+			height: 55px;
+			padding: 12px;
+			border-radius: 50%;
+			transition: transform 300ms ease;
+
+			svg {
+				fill: white;
+				display: block;
+				width: 100%;
+				height: 100%;
+			}
+		}
+
+		@media (min-width: $desktop) {
+			position: sticky;
+			top: 85px;
+			margin-top: 30px;
+			margin-left: -175px;
+
+			&-container {
+				position: absolute;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: calc(100% - 85px);
+				pointer-events: none;
+			}
+		}
+
+		@keyframes pulse {
+			66% {
+				box-shadow: 0 0 0 37px #00AFF033, 0 0 0 12px #00AFF033, 0 0 0 25px #00AFF01A;
+			}
+		}
 	}
 
 	/********************
@@ -539,6 +595,10 @@ html {
 
 			&[data-play="pause"] .skype-player__play-btn {
 				background-color: $green;
+
+				&:hover {
+					background-color: $dark-green;
+				}
 			}
 
 			&[data-play="play"] .skype-player__play-btn {
@@ -546,6 +606,10 @@ html {
 
 				svg {
 					transform: rotate(141deg);
+				}
+
+				&:hover {
+					background-color: $dark-red;
 				}
 			}
 
@@ -595,6 +659,7 @@ html {
 			&__play-btn {
 				padding: 10px;
 				border-radius: 50%;
+				transition: background-color 200ms ease;
 
 				svg {
 					display: block;
@@ -927,7 +992,7 @@ html {
 				body:not(.reduce-motion) & .pickup-call {
 					box-shadow: 0 0 0 2px #00aff099, 0 0 0 4px #00AFF033, 0 0 0 6px #00AFF01A;
 					animation: ringing 2s ease-out infinite;
-				}	
+				}
 			}
 
 			.image__container {
@@ -985,7 +1050,7 @@ html {
 				}
 			}
 
-			&::before, 
+			&::before,
 			&::after {
 				content: none;
 			}
@@ -994,7 +1059,7 @@ html {
 		.incoming-call {
 			position: absolute;
 			top: 0;
-			left: 0;		
+			left: 0;
 			z-index: -1;
 			opacity: 1;
 			width: min(410px, 100%);
@@ -1046,7 +1111,7 @@ html {
 				column-gap: 15px;
 				margin: 12px 17.5px 0;
 				justify-content: center;
-				
+
 				.btn {
 					display: flex;
 					justify-content: center;
@@ -1059,7 +1124,7 @@ html {
 						fill: white;
 						width: 23px;
 						height: 33px;
-					}	
+					}
 				}
 
 				.end-call {
@@ -1087,7 +1152,7 @@ html {
 
 		@media (min-width: 450px) {
 			.incoming-call {
-				left: calc((100% - 410px)/2);		
+				left: calc((100% - 410px)/2);
 			}
 		}
 	}

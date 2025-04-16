@@ -52,7 +52,7 @@ import loadScript from '../../shared/utils/load-script'
 
 				// cloud image
 
-				const cloudImgPath = '/wp-content/projects/2025/skype-memorial/assets/cloud-border.svg'
+				const cloudImgPath = '/wp-content/projects/2025/skype-memorial/assets/cloud-border-v2.svg'
 				const cloudTransition = document.createElement('figure')
 				cloudTransition.className = 'skype-memorial__cloud image image--landscape image--fullwidth'
 				cloudTransition.innerHTML = `<img src="${cloudImgPath}" sizes="100vw" alt=""/>`
@@ -64,6 +64,9 @@ import loadScript from '../../shared/utils/load-script'
 
 				const contentContainer = document.createElement('div')
 				contentContainer.className = 'skype-memorial__content'
+				
+				const storiesContainer = document.createElement('div')
+				storiesContainer.className = 'skype-memorial__stories'
 
 				// move elements into intro/content containers
 
@@ -81,7 +84,7 @@ import loadScript from '../../shared/utils/load-script'
 							introContainer.appendChild(el)
 						}
 					} else {
-						contentContainer.appendChild(el)
+						storiesContainer.appendChild(el)
 					}
 				}
 
@@ -92,6 +95,7 @@ import loadScript from '../../shared/utils/load-script'
 				introContainer.insertAdjacentElement('afterbegin', stairwayToHeaven)
 				introContainer.insertAdjacentElement('afterend', contentContainer)
 				contentContainer.insertAdjacentElement('afterbegin', cloudTransition)
+				contentContainer.insertAdjacentElement('beforeend', storiesContainer)
 				this.addIntroEmoji(introContainer)
 
 				// show content once header background is ready
@@ -132,7 +136,7 @@ import loadScript from '../../shared/utils/load-script'
 		groupBody() {
 			let group, headerGroup
 
-			const els = document.querySelectorAll('.skype-memorial__content > *:not(.skype-memorial__cloud)')
+			const els = document.querySelectorAll('.skype-memorial__stories > *')
 			els.forEach(el => {
 				if (el.tagName === 'P') {
 					el.classList.add('skype-memorial__factoid')
@@ -176,8 +180,8 @@ import loadScript from '../../shared/utils/load-script'
 			imgPath += '?width=90&dpr=2&crop=1:1'
 
 			const avatarHTML = `
-				<div class="skype-memorial__story-avatar__container">
-					<figure class="skype-memorial__story-avatar">
+				<div class="skype-memorial__avatar-container">
+					<figure class="skype-memorial__avatar">
 						<div class="avatar-block">
 							<div class="avatar-icon">${phoneSVG}</div>
 							<div class="avatar-image">
@@ -211,7 +215,7 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		addAvatarObserver() {
-			const avatars = document.querySelectorAll('.skype-memorial__story-avatar')
+			const avatars = document.querySelectorAll('.skype-memorial__avatar')
 			if (!this.reduceMotion) {
 				const calling = (entries) => {
 					entries.forEach((entry) => {
