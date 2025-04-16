@@ -14,7 +14,6 @@ const avatars = [
 	'nguyen-tuan-anh',
 	'amrutha-rao',
 	'william-rubin',
-	'dela-sharifi',
 	'sharan-bishwakarma',
 	'lucia-tejo',
 	'sunayna-roy',

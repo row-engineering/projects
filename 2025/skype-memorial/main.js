@@ -64,7 +64,7 @@ import loadScript from '../../shared/utils/load-script'
 
 				const contentContainer = document.createElement('div')
 				contentContainer.className = 'skype-memorial__content'
-				
+
 				const storiesContainer = document.createElement('div')
 				storiesContainer.className = 'skype-memorial__stories'
 
@@ -116,15 +116,15 @@ import loadScript from '../../shared/utils/load-script'
 			function escapeEmoji(str) {
 				return [...str].map(c => `\\u{${c.codePointAt(0).toString(16)}}`).join('');
 			}
-		
+
 			const sortedEmoji = [...emoji].sort((a, b) => b.char.length - a.char.length);
-		
+
 			const emojiMap = Object.fromEntries(sortedEmoji.map(e => [e.char, e.name]));
 			const emojiRegex = new RegExp(
 				sortedEmoji.map(e => escapeEmoji(e.char)).join('|'),
 				'gu'
 			);
-		
+
 			introContainer.innerHTML = introContainer.innerHTML.replace(emojiRegex, match => {
 				const name = emojiMap[match];
 				const imageName = 'Emoticon_' + name;
@@ -173,12 +173,7 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		insertAvatars(headerGroup, id) {
-			let imgPath = `${_row.fastlyCDN}/themes/orbis/assets/media/fallback-headshot.jpg`
-			if (avatars.includes(id)) {
-				imgPath = `${_row.fastlyCDN}/projects/2025/skype-memorial/assets/avatars/${id}.webp`
-			}
-			imgPath += '?width=90&dpr=2&crop=1:1'
-
+			const imgPath = this.getAvatarPath(id)
 			const avatarHTML = `
 				<div class="skype-memorial__avatar-container">
 					<figure class="skype-memorial__avatar">
@@ -263,11 +258,7 @@ import loadScript from '../../shared/utils/load-script'
 					videoCandy.classList.add('calling')
 					const callerId = videoCandy.querySelector('figcaption .figcaption__caption').innerText.trim()
 					const profilePicId = callerId.trim().toLowerCase().replace(/\s+/g, '-');
-					let imgPath = `${_row.fastlyCDN}/themes/orbis/assets/media/fallback-headshot.jpg`
-					if (avatars.includes(profilePicId)) {
-						imgPath = `${_row.fastlyCDN}/projects/2025/skype-memorial/assets/avatars/${profilePicId}.webp`
-					}
-					imgPath += '?width=90&dpr=2&crop=1:1'
+					const imgPath = this.getAvatarPath(profilePicId)
 
 					const markup = `
 						<div class="incoming-call">
@@ -304,27 +295,27 @@ import loadScript from '../../shared/utils/load-script'
 			const iframe = videoCandy.querySelector('iframe')
 			const playBtn = videoCandy.querySelector('.pickup-call')
 			const hangupBtn = videoCandy.querySelector('.hangup')
-			
+
 			let player = new Vimeo.Player(iframe)
 			player.setLoop(false)
-		
+
 			let playerReady = false
 			player.ready().then(() => { playerReady = true })
 			this.videoCalls.push({ player, iframe, playerReady })
-		
+
 			player.on('ended', () => {
 				player.setCurrentTime(0)
 				player.pause()
 				videoCandy.classList.add('calling')
 			})
-		
+
 			hangupBtn.addEventListener('click', () => {
 				player.setCurrentTime(0)
 				player.pause()
 				videoCandy.classList.add('calling')
 			})
-		
-			playBtn.addEventListener('click', () => {		
+
+			playBtn.addEventListener('click', () => {
 				videoCandy.classList.remove('calling')
 				const video = this.videoCalls.find(v => v.iframe === iframe)
 				if (video.playerReady) {
@@ -337,9 +328,16 @@ import loadScript from '../../shared/utils/load-script'
 				}
 			})
 		},
-		/**
-		 * AUDIO
-		 */
+
+		getAvatarPath(id) {
+			let imgPath = `${_row.fastlyCDN}/themes/orbis/assets/media/fallback-headshot.jpg`
+			if (avatars.includes(id)) {
+				imgPath = `${_row.fastlyCDN}/projects/2025/skype-memorial/assets/avatars/${id}-416.webp`
+			}
+			imgPath += '?width=90&dpr=2&crop=1:1'
+
+			return imgPath
+		},
 
 		initAudioPlayers() {
 			const players = document.querySelectorAll('figure.audio')
