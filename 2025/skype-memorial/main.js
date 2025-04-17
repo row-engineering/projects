@@ -276,6 +276,7 @@ import loadScript from '../../shared/utils/load-script'
 					const videoCandy = iframe.closest('.video-candy')
 					videoCandy.classList.add('calling')
 					const callerId = videoCandy.querySelector('figcaption .figcaption__caption').innerText.trim()
+					iframe.setAttribute('alt', `Video of ${callerId}`)
 					const profilePicId = callerId.trim().toLowerCase().replace(/\s+/g, '-');
 					const imgPath = this.getAvatarPath(profilePicId)
 
