@@ -255,7 +255,12 @@ import loadScript from '../../shared/utils/load-script'
 					</div>
 				`
 				outro.insertAdjacentHTML('beforeend', socialHTML)
-				Sharing.customize(content)
+
+				if (window.Sharing) {
+					Sharing.customize(content)
+				} else {
+					window.addEventListener('sharingReady', () => Sharing.customize())
+				}
 			}
 		},
 
