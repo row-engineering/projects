@@ -154,7 +154,7 @@ import loadScript from '../../shared/utils/load-script'
 						headerGroup.className = 'skype-memorial__story-header'
 						headerGroup.appendChild(el)
 						group.appendChild(headerGroup)
-						this.insertAvatars(headerGroup, el.id)
+						this.insertAvatars(headerGroup, el)
 					} else if (el.tagName === 'H5' && headerGroup) {
 						el.classList.add('skype-memorial__story-header__meta')
 						headerGroup.appendChild(el)
@@ -172,15 +172,15 @@ import loadScript from '../../shared/utils/load-script'
 			})
 		},
 
-		insertAvatars(headerGroup, id) {
-			const imgPath = this.getAvatarPath(id)
+		insertAvatars(headerGroup, name) {
+			const imgPath = this.getAvatarPath(name.id)
 			const avatarHTML = `
 				<div class="skype-memorial__avatar-container">
 					<figure class="skype-memorial__avatar">
 						<div class="avatar-block">
 							<div class="avatar-icon">${phoneSVG}</div>
 							<div class="avatar-image">
-								<img src="${imgPath}" alt="" />
+								<img src="${imgPath}" alt="${name.innerText}'s profile picture" loading="lazy" />
 							</div>
 						</div>
 					</figure>
@@ -282,7 +282,7 @@ import loadScript from '../../shared/utils/load-script'
 					const markup = `
 						<div class="incoming-call">
 							<div class="incoming-call__header"><p>Incoming call</p></div>
-							<div class="incoming-call__image"><img src="${imgPath}" loading="lazy"></div>
+							<div class="incoming-call__image"><img src="${imgPath}" alt="${callerId}'s profile picture" loading="lazy"></div>
 							<h3>${callerId}</h3>
 							<div class="buttons__container"><div class="end-call btn">${phoneSVG}</div><div class="pickup-call btn">${phoneSVG}</div></div>
 						</div>
