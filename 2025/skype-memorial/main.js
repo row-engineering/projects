@@ -1,5 +1,6 @@
 import avatars from './avatars.js'
 import emoji from './emoji.js'
+import social from '../../shared/social'
 import loadScript from '../../shared/utils/load-script'
 
 (function () {
@@ -24,40 +25,17 @@ import loadScript from '../../shared/utils/load-script'
 		},
 
 		groupContent() {
-			this.groupIntro()
+			this.createSections()
+			this.modifyIntro()
 			this.groupBody()
+			this.addShareTools()
 		},
 
-		groupIntro() {
-			const contentDivider = document.querySelector('.post-content > hr, .post-content > .chapter_break')
-			if (contentDivider) {
+		createSections() {
+			const contentDividers = Array.from(document.querySelectorAll('.post-content > hr, .post-content > .chapter_break'))
+			if (contentDividers) {
 
-				// hed
-
-				const hed = document.querySelector('.post-header__text__title')
-				const logoSVGPath = '/wp-content/projects/2025/skype-memorial/assets/skype-blue.svg'
-				const hedHTML = `
-					<span>${hed.innerText.replace(' Skype', '')}</span>
-					<img class="float" src="${logoSVGPath}" alt="Skype"/>
-					<span>2003-2025</span>
-				`
-				hed.innerHTML = hedHTML
-
-				// stairway to heaven image
-
-				const stairwayImgPath = `${_row.fastlyCDN}/projects/2025/skype-memorial/assets/heavenly-bg.webp`
-				const stairwayToHeaven = document.createElement('figure')
-				stairwayToHeaven.className = 'skype-memorial__heaven image'
-				stairwayToHeaven.innerHTML = `<img srcset="${stairwayImgPath}?width=1400&dpr=1 2800w, ${stairwayImgPath}?width=900&dpr=1 1800w, ${stairwayImgPath}?width=400&dpr=1 800w" src="${stairwayImgPath}?width=400&dpr=1" sizes="100vw" alt=""/>`
-
-				// cloud image
-
-				const cloudImgPath = '/wp-content/projects/2025/skype-memorial/assets/cloud-border-v2.svg'
-				const cloudTransition = document.createElement('figure')
-				cloudTransition.className = 'skype-memorial__cloud image image--landscape image--fullwidth'
-				cloudTransition.innerHTML = `<img src="${cloudImgPath}" sizes="100vw" alt=""/>`
-
-				// create containers for intro & content
+				// create containers
 
 				const introContainer = document.createElement('div')
 				introContainer.className = 'skype-memorial__intro'
@@ -68,45 +46,91 @@ import loadScript from '../../shared/utils/load-script'
 				const storiesContainer = document.createElement('div')
 				storiesContainer.className = 'skype-memorial__stories'
 
+				const outroContainer = document.createElement('div')
+				outroContainer.className = 'skype-memorial__outro'
+
 				// move elements into intro/content containers
 
 				const headerContent = document.querySelectorAll('.post-header, .post-subheader, .post-image-credit')
 				headerContent.forEach(el => introContainer.appendChild(el))
 
-				let introContent = true
+				let introContent = true, outroContent = false
 				const articleContent = document.querySelectorAll('.post-content > *')
 				for (const el of articleContent) {
 					if (introContent) {
-						if (el === contentDivider) {
+						if (el === contentDividers[0]) {
 							introContent = false
 							el.parentElement.removeChild(el)
 						} else {
 							introContainer.appendChild(el)
 						}
+					} else if (!outroContent) {
+						if (contentDividers.includes(el)) {
+							outroContent = true
+							el.parentElement.removeChild(el)
+						} else {
+							storiesContainer.appendChild(el)
+						}
 					} else {
-						storiesContainer.appendChild(el)
+						outroContainer.appendChild(el)
 					}
 				}
 
-				// insert containers & images into DOM
+				// insert into DOM
 
 				const articleContainer = document.querySelector('.post')
 				articleContainer.insertAdjacentElement('afterbegin', introContainer)
-				introContainer.insertAdjacentElement('afterbegin', stairwayToHeaven)
 				introContainer.insertAdjacentElement('afterend', contentContainer)
-				contentContainer.insertAdjacentElement('afterbegin', cloudTransition)
 				contentContainer.insertAdjacentElement('beforeend', storiesContainer)
-				this.addIntroEmoji(introContainer)
+				contentContainer.insertAdjacentElement('afterend', outroContainer)
+			}
+		},
 
-				// show content once header background is ready
-				const heavenBG = document.querySelector('.skype-memorial__heaven img')
-				if (heavenBG.complete) {
+		modifyIntro() {
+			const introContainer = document.querySelector('.skype-memorial__intro')
+			const contentContainer = document.querySelector('.skype-memorial__content')
+
+			// hed
+
+			const hed = document.querySelector('.post-header__text__title')
+			const logoSVGPath = '/wp-content/projects/2025/skype-memorial/assets/skype-blue.svg'
+			const hedHTML = `
+				<span>${hed.innerText.replace(' Skype', '')}</span>
+				<img class="float" src="${logoSVGPath}" alt="Skype"/>
+				<span>2003-2025</span>
+			`
+			hed.innerHTML = hedHTML
+
+			// stairway to heaven image
+
+			const stairwayImgPath = `${_row.fastlyCDN}/projects/2025/skype-memorial/assets/heavenly-bg.webp`
+			const stairwayToHeaven = document.createElement('figure')
+			stairwayToHeaven.className = 'skype-memorial__heaven image'
+			stairwayToHeaven.innerHTML = `<img srcset="${stairwayImgPath}?width=1400&dpr=1 2800w, ${stairwayImgPath}?width=900&dpr=1 1800w, ${stairwayImgPath}?width=400&dpr=1 800w" src="${stairwayImgPath}?width=400&dpr=1" sizes="100vw" alt=""/>`
+
+			// cloud image
+
+			const cloudImgPath = '/wp-content/projects/2025/skype-memorial/assets/cloud-border-v2.svg'
+			const cloudTransition = document.createElement('figure')
+			cloudTransition.className = 'skype-memorial__cloud image image--landscape image--fullwidth'
+			cloudTransition.innerHTML = `<img src="${cloudImgPath}" sizes="100vw" alt=""/>`
+
+			introContainer.insertAdjacentElement('afterbegin', stairwayToHeaven)
+			contentContainer.insertAdjacentElement('afterbegin', cloudTransition)
+
+			// intro emojis
+
+			this.addIntroEmoji(introContainer)
+
+			// show content once header background is ready
+
+			const heavenBG = document.querySelector('.skype-memorial__heaven img')
+			if (heavenBG.complete) {
+				document.body.classList.add('skype-ready')
+			} else {
+				heavenBG.addEventListener('load', () => {
 					document.body.classList.add('skype-ready')
-				} else {
-					heavenBG.addEventListener('load', () => {
-						document.body.classList.add('skype-ready')
-					})
-				}
+				})
 			}
 		},
 
@@ -202,6 +226,37 @@ import loadScript from '../../shared/utils/load-script'
 				const text = pq.querySelector('.highlight')
 				text.innerText = `“${text.innerText}”`
 			})
+		},
+
+		addShareTools() {
+			const outro = document.querySelector('.skype-memorial__outro')
+			if (outro) {
+				const hed = document.querySelector('.post-header__text__title').innerText + ' Skype'
+				const link = location.href + '?utm-source=sharing'
+				const linkEncoded = encodeURIComponent(link)
+
+				let socialLinks = ''
+				social.forEach(platform => {
+					let link = platform.link
+					link = link.replace(/_HEAD_/g, hed)
+					link = link.replace(/_LINK_/g, link)
+					link = link.replace(/_ENCODEDLINK_/g, linkEncoded)
+
+					socialLinks += `
+						<li><a href="${link}" title="Share on ${platform.medium}" data-platform="${platform.medium}" target="_blank" rel="noopener noreferrer" class="share-btns__btn share-icon share-icon--${platform.medium}">
+							<svg><use xlink:href="#${platform.medium}"></use></svg>
+						</a></li>
+					`
+				})
+
+				const socialHTML = `
+					<div class="skype-memorial__outro-social">
+						<ul>${socialLinks}</ul>
+					</div>
+				`
+				outro.insertAdjacentHTML('beforeend', socialHTML)
+				Sharing.customize(content)
+			}
 		},
 
 		addObservers() {
