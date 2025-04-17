@@ -28,7 +28,7 @@ import loadScript from '../../shared/utils/load-script'
 			this.createSections()
 			this.modifyIntro()
 			this.groupBody()
-			this.addShareTools()
+			this.modifyOutro()
 		},
 
 		createSections() {
@@ -228,6 +228,17 @@ import loadScript from '../../shared/utils/load-script'
 			})
 		},
 
+		modifyOutro() {
+			const outro = document.querySelector('.skype-memorial__outro')
+			const brokenHeartHTML = `
+				<figure class="skype-memorial__outro-img">
+					<img src="/wp-content/projects/2025/skype-memorial/assets/emoji/Emoticon_BrokenHeart.png" alt="Animated skype emoji of a broken heart" loading="lazy"/>
+				</figure>
+			`
+			outro.insertAdjacentHTML('afterbegin', brokenHeartHTML)
+			this.addShareTools()
+		},
+
 		addShareTools() {
 			const outro = document.querySelector('.skype-memorial__outro')
 			if (outro) {
@@ -243,15 +254,15 @@ import loadScript from '../../shared/utils/load-script'
 					link = link.replace(/_ENCODEDLINK_/g, linkEncoded)
 
 					socialLinks += `
-						<li><a href="${link}" title="Share on ${platform.medium}" data-platform="${platform.medium}" target="_blank" rel="noopener noreferrer" class="share-btns__btn share-icon share-icon--${platform.medium}">
+						<a class="share-btns__btn share-icon share-icon--${platform.medium}" href="${link}" title="Share on ${platform.medium}" data-platform="${platform.medium}" target="_blank" rel="noopener noreferrer">
 							<svg><use xlink:href="#${platform.medium}"></use></svg>
-						</a></li>
+						</a>
 					`
 				})
 
 				const socialHTML = `
 					<div class="skype-memorial__outro-social">
-						<ul>${socialLinks}</ul>
+						${socialLinks}
 					</div>
 				`
 				outro.insertAdjacentHTML('beforeend', socialHTML)
