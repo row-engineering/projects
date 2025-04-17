@@ -424,6 +424,10 @@ html {
 				.highlight {
 					background: none;
 				}
+
+				&.quote-treatment p {
+					margin-left: 0;
+				}
 			}
 		}
 
