@@ -1019,13 +1019,15 @@ html {
 		&.image--screenshot-browser .image__container {
 			display: flex;
 			align-items: center;
-			min-height: 438px;
 			padding-top: 0;
 			border-radius: 0;
 			border-width: 0;
 			background: radial-gradient(91.08% 100.22% at 50% 50%, #0084B5 46.92%, #000000 100%);
 
 			.image__wrapper {
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
 				border-top: none;
 
 				.logo {
@@ -1046,6 +1048,7 @@ html {
 					background: $red;
 					border-radius: 50%;
 					margin-bottom: 20px;
+					margin-top: 20px;
 
 					&:hover {
 						background: #C31E2E;
@@ -1096,7 +1099,7 @@ html {
 				justify-content: center;
 				align-content: center;
 				width: calc(100% - 35px);
-				height: 260px;
+				height: calc(75vw - 44px);
 				margin: 10px auto;
 				align-items: center;
 				background: rgba(0, 0, 0, 0.20);
@@ -1164,23 +1167,39 @@ html {
 		@media (min-width: 450px) {
 			.incoming-call {
 				left: calc((100% - 410px)/2);
+				
+				&__image {
+					height: calc(75vw - 74px);
+				}
 
 				h3 {
 					font-size: 3.2rem;
+				}
+
+				.buttons__container .btn {
+					margin-bottom: 30px;
+				}
+			}
+
+			&.image--screenshot-browser {
+				.image__container .image__wrapper {
+					
+					.hangup {
+						width: 50px;
+						height: 50px;
+						margin-top: 16px;
+		
+						svg {
+							width: 25px;
+							height: 25px;
+						}
+					}
 				}
 			}
 		}
 
 		@media (min-width: $fullwell) {
 			.incoming-call {
-				h3 {
-					margin: 30px 0 20px;
-				}
-
-				.buttons__container .btn {
-					margin-bottom: 30px;
-				}
-
 				&__image {
 					margin: 28px auto 12px;
 					height: 375px;
@@ -1189,21 +1208,10 @@ html {
 						width: 148px;
 						height: 148px;
 					}	
-				}	
-			}
-			
-			&.image--screenshot-browser .image__container {
-				min-height: 570px;
+				}
 
-				.image__wrapper .hangup {
-					width: 50px;
-					height: 50px;
-					margin-top: 16px;
-	
-					svg {
-						width: 25px;
-						height: 25px;
-					}
+				h3 {
+					margin: 30px 0 20px;
 				}
 			}
 		}
