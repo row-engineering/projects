@@ -103,9 +103,12 @@
 				}
 
 				&--pullquote {
-					background-color: transparent;
 					border-top-color: white;
 					border-bottom-color: white;
+
+					.highlight {
+						background-color: transparent;
+					}
 
 					p {
 						color: white;
