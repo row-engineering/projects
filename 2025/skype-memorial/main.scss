@@ -1035,7 +1035,7 @@ html {
 					background-repeat: no-repeat;
 					background-position: right;
 					height: 35px;
-					margin: 15px 14px 15px 0;
+					margin: 20px 14px 45px 0;
 				}
 
 				.hangup {
@@ -1099,8 +1099,8 @@ html {
 				justify-content: center;
 				align-content: center;
 				width: calc(100% - 35px);
-				height: calc(75vw - 44px);
-				margin: 10px auto;
+				height: calc(75vw - 27px);
+				margin: 28px auto 10px;
 				align-items: center;
 				background: rgba(0, 0, 0, 0.20);
 				border-radius: 3px;
@@ -1169,7 +1169,7 @@ html {
 				left: calc((100% - 410px)/2);
 				
 				&__image {
-					height: calc(75vw - 74px);
+					height: calc(75vw - 68px);
 				}
 
 				h3 {
@@ -1183,7 +1183,10 @@ html {
 
 			&.image--screenshot-browser {
 				.image__container .image__wrapper {
-					
+					.logo {
+						margin: 20px 14px 31px 0;
+					}
+
 					.hangup {
 						width: 50px;
 						height: 50px;
@@ -1202,7 +1205,7 @@ html {
 			.incoming-call {
 				&__image {
 					margin: 28px auto 12px;
-					height: 375px;
+					height: 400px;
 
 					img {
 						width: 148px;
