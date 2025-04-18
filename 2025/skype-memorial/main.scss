@@ -1096,7 +1096,7 @@ html {
 				justify-content: center;
 				align-content: center;
 				width: calc(100% - 35px);
-				height: 300px;
+				aspect-ratio: 1/1;
 				margin: 10px auto;
 				align-items: center;
 				background: rgba(0, 0, 0, 0.20);
@@ -1183,7 +1183,6 @@ html {
 
 				&__image {
 					margin: 28px auto 12px;
-					height: 375px;
 				}	
 			}
 			
