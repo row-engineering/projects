@@ -1019,7 +1019,7 @@ html {
 		&.image--screenshot-browser .image__container {
 			display: flex;
 			align-items: center;
-			min-height: 570px;
+			min-height: 487px;
 			padding-top: 0;
 			border-radius: 0;
 			border-width: 0;
@@ -1041,11 +1041,10 @@ html {
 					align-items: center;
 					justify-content: center;
 					margin: 0 auto;
-					width: 55px;
-					height: 55px;
+					width: 60px;
+					height: 60px;
 					background: $red;
 					border-radius: 50%;
-					margin-top: 16px;
 					margin-bottom: 20px;
 
 					&:hover {
@@ -1053,8 +1052,8 @@ html {
 					}
 
 					svg {
-						width: 28px;
-						height: 28px;
+						width: 30px;
+						height: 30px;
 						fill: white;
 						transform: rotate(140deg);
 					}
@@ -1097,8 +1096,8 @@ html {
 				justify-content: center;
 				align-content: center;
 				width: calc(100% - 35px);
-				height: 375px;
-				margin: 28px auto 12px;
+				height: 300px;
+				margin: 10px auto;
 				align-items: center;
 				background: rgba(0, 0, 0, 0.20);
 				border-radius: 3px;
@@ -1115,7 +1114,7 @@ html {
 				font-size: 2.8rem;
 				text-align: center;
 				color: white;
-				margin: 30px 0 20px;
+				margin: 20px 0;
 			}
 
 			.buttons__container {
@@ -1128,7 +1127,7 @@ html {
 					display: flex;
 					justify-content: center;
 					width: calc(50% - 7.5px);
-					margin-bottom: 30px;
+					margin-bottom: 20px;
 					padding: 4px 0;
 					border-radius: 20px;
 
@@ -1170,17 +1169,38 @@ html {
 					font-size: 3.2rem;
 				}
 			}
+		}
 
-			&.image--screenshot-browser .image__container .image__wrapper .hangup {
-				width: 50px;
-				height: 50px;
+		@media (min-width: $fullwell) {
+			.incoming-call {
+				h3 {
+					margin: 30px 0 20px;
+				}
 
-				svg {
-					width: 25px;
-					height: 25px;
+				.buttons__container .btn {
+					margin-bottom: 30px;
+				}
+
+				&__image {
+					margin: 28px auto 12px;
+					height: 375px;
+				}	
+			}
+			
+			&.image--screenshot-browser .image__container {
+				min-height: 570px;
+
+				.image__wrapper .hangup {
+					width: 50px;
+					height: 50px;
+					margin-top: 16px;
+	
+					svg {
+						width: 25px;
+						height: 25px;
+					}
 				}
 			}
-
 		}
 	}
 
