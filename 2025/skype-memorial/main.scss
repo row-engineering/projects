@@ -302,7 +302,7 @@ html {
 	&__content {
 		.skype-memorial__stories > * {
 			width: calc(100vw - 40px);
-			margin: 0 auto 70px;
+			margin: 0 auto 90px;
 			position: relative;
 			z-index: 15;
 
@@ -386,7 +386,7 @@ html {
 				color: $skype-blue;
 				font-weight: bold;
 				margin-bottom: 10px;
-				scroll-margin-top: 40px;
+				scroll-margin-top: 80px;
 			}
 
 			&__meta {
@@ -438,6 +438,7 @@ html {
 
 				&__name {
 					margin: 0 10px 0 0;
+					scroll-margin-top: 40px;
 				}
 			}
 
