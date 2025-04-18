@@ -298,7 +298,8 @@ import loadScript from '../../shared/utils/load-script'
 						}
 					})
 				}
-				const observer = new IntersectionObserver(entries => calling(entries), { threshold: 0.1, rootMargin: '0px 0px -40% 0px' })
+				const rootMargin = innerWidth < 768 ? '0px 0px -40% 0px' : '0px 0px -50% 0px'
+				const observer = new IntersectionObserver(entries => calling(entries), { threshold: 0.1, rootMargin })
 				avatars.forEach(a => observer.observe(a))
 			} else {
 				avatars.forEach(a => {

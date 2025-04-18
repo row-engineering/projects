@@ -539,6 +539,10 @@ html {
 			}
 		}
 
+		@media (max-width: 350px) {
+			right: -50px;
+		}
+
 		@media (min-width: $desktop) {
 			position: sticky;
 			top: 85px;
