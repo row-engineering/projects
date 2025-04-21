@@ -6,6 +6,7 @@ const avatars = [
 	'gloria-bettoni',
 	'joel-burke',
 	'kazi-prottoy-ahmed',
+	'kazi-and-zaki',
 	'lucía-tejo-arribas',
 	'marta-angelillis',
 	'matt-schiavenza',
