@@ -424,7 +424,7 @@ import loadScript from '../../shared/utils/load-script'
 		getAvatarPath(id) {
 			let imgPath = `${_row.fastlyCDN}/themes/orbis/assets/media/fallback-headshot.jpg`
 			if (avatars.includes(id)) {
-				imgPath = `${_row.fastlyCDN}/projects/2025/skype-memorial/assets/avatars/${id}-416.webp`
+				imgPath = `${_row.fastlyCDN}/projects/2025/skype-memorial/assets/avatars/${id}-421.webp`
 			}
 			imgPath += '?width=90&dpr=2&crop=1:1'
 
