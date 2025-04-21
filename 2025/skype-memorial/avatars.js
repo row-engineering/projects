@@ -11,6 +11,7 @@ const avatars = [
 	'marta-angelillis',
 	'matt-schiavenza',
 	'nguyễn-tuấn-anh',
+	'nicole',
 	'sharan-bishwakarma',
 	'william-rubin',
 	'zaki-wamia-aunushua'
