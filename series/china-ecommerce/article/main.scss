@@ -4,7 +4,6 @@
 	$orange: #E45E00;
 	--body: var(--white, white);
 	--primary: #{$orange};
-	--dmb: #{$orange};
 	--mast-accent: var(--primary);
 	
 	&.dark-mode {

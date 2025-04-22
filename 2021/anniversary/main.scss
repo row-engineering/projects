@@ -39,11 +39,11 @@ html {
 	--max-width: 1040px;
 
 	/*** COLOR PALETTE ***/
-	$bright-green: #0dcc6c;
-	--primary: #{$bright-green};
+	$green: #0dcc6c;
+	--primary: #{$green};
 	--primary2: #{$cobalt};
 	--mast-color: white;
-	--mast-accent: #{$bright-green};
+	--mast-accent: #{$green};
 
 	/*** DEFAULT PAGE STYLE OVERRIDES ***/
 	.masthead {
@@ -298,7 +298,7 @@ html {
 
 		&:nth-child(4n + 1) { --primary2: #ef7f31; }
 		&:nth-child(4n + 2) { --primary2: #d231a0; }
-		&:nth-child(4n + 3) { --primary2: #{$bright-green}; }
+		&:nth-child(4n + 3) { --primary2: #{$green}; }
 		&:nth-child(4n + 4) { --primary2: #{$cobalt}; }
 
 		&.collapsed {
@@ -542,7 +542,7 @@ html {
 						a {
 							position: relative;
 							border-bottom: none;
-							background: linear-gradient(180deg, $transparent 50%, var(--half-bright, var(--primary)) 50%);
+							background: linear-gradient(180deg, $transparent 50%, var(--half-primary, var(--primary)) 50%);
 
 							&:hover {
 								color: black;
@@ -662,7 +662,7 @@ html {
 
 		/*** OUR FAVES ***/
 		&--our-favorites {
-			--half-bright: rgb(210, 49, 160, .5);
+			--half-primary: rgb(210, 49, 160, .5);
 
 			.lp-quotes {
 				.lp-quote {
@@ -862,7 +862,7 @@ html {
 
 		/*** STORY FOLLOW-UPS ***/
 		&--follow-ups {
-			--half-bright: rgb(0, 67, 239, .5);
+			--half-primary: rgb(0, 67, 239, .5);
 
 			.lp-quote__header-source {
 				display: none;
@@ -1242,7 +1242,7 @@ html {
 		/*** FROM THE COMMENTS ***/
 		&--comments {
 			--art-height: 600px;
-			--half-bright: rgb(0, 67, 239, .5);
+			--half-primary: rgb(0, 67, 239, .5);
 
 			background: var(--primary2);
 

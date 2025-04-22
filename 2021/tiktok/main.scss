@@ -1,7 +1,7 @@
 @import '../../symlinked-styles/production/variables';
 /* stylelint-disable declaration-no-important */
-$bright-green: #3AB091;
-$bright-pink: #D231A0; 
+$green: #3AB091;
+$pink: #D231A0; 
 
 .article--regular {
 
@@ -46,12 +46,12 @@ $bright-pink: #D231A0;
 			&__open {
 				svg {
 					fill: var(--white);
-					filter: drop-shadow(-2px -2px 0px $bright-green) drop-shadow(2px 2px 0px $bright-pink);
+					filter: drop-shadow(-2px -2px 0px $green) drop-shadow(2px 2px 0px $pink);
 					transition: fill 150ms ease;
 				}
 
 				&:hover svg {
-					fill: var(--dmb);
+					fill: $cobalt;
 				}
 			}
 		}
@@ -118,7 +118,7 @@ $bright-pink: #D231A0;
 				font-size: 5.5rem;
 				text-align: left;
 				font-weight: 700;
-				text-shadow: -3px -3px 0px $bright-green, 3px 3px 0px $bright-pink;
+				text-shadow: -3px -3px 0px $green, 3px 3px 0px $pink;
 			}
 
 			&__dek {

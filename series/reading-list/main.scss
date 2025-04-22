@@ -174,7 +174,7 @@
 			> p:nth-last-of-type(1) a,
 			> p:nth-last-of-type(2) a {
 				&:hover {
-					color: var(--primary, bright);
+					color: var(--primary, $cobalt);
 				}
 			}
 
