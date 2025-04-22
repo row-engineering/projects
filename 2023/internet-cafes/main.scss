@@ -15,7 +15,7 @@
 	--ash: #{$pumice};
 	--pumice: #{$ash};
 	--body: var(--white);
-	--bright: var(--dmb);
+	--primary: var(--dmb);
 	--accent: var(--pumice);
 	--mast-color: var(--black);
 	--mast-accent: var(--black);
@@ -34,13 +34,13 @@
 	}
 
 	// PASTEL PALETTE
-	.palette-10 &, .palette-10 { --bright: #B0C6FF; }
-	.palette-20 &, .palette-20 { --bright: #78FFBB; }
-	.palette-30 &, .palette-30 { --bright: #87FFE2; }
-	.palette-40 &, .palette-40 { --bright: #E496FF; }
-	.palette-50 &, .palette-50 { --bright: #FF9CE0; }
-	.palette-60 &, .palette-60 { --bright: #FFB886; }
-	.palette-70 &, .palette-70 { --bright: #FF8C85; }
+	.palette-10 &, .palette-10 { --primary: #B0C6FF; }
+	.palette-20 &, .palette-20 { --primary: #78FFBB; }
+	.palette-30 &, .palette-30 { --primary: #87FFE2; }
+	.palette-40 &, .palette-40 { --primary: #E496FF; }
+	.palette-50 &, .palette-50 { --primary: #FF9CE0; }
+	.palette-60 &, .palette-60 { --primary: #FFB886; }
+	.palette-70 &, .palette-70 { --primary: #FF8C85; }
 
 	// ARTICLE OVERRIDES
 	.progress-bar,
@@ -73,7 +73,7 @@
 
 		&-header {
 			position: fixed;
-			background: var(--bright);
+			background: var(--primary);
 			width: 100%;
 			height: 50px;
 			top: -50px;
@@ -118,7 +118,7 @@
 		}
 
 		&-menu {
-			background-color: var(--bright);
+			background-color: var(--primary);
 			position: fixed;
 			top: 50px;
 			left: 0;
@@ -219,7 +219,7 @@
 				text-align: left;
 				min-width: fit-content;
 				color: transparent;
-				-webkit-text-stroke-color: var(--bright);
+				-webkit-text-stroke-color: var(--primary);
 				-webkit-text-stroke-width: 1px;
 				background: none;
 				font-size: 7.5rem;
@@ -240,7 +240,7 @@
 			font-size: 1.4rem;
 			text-align: center;
 			margin-bottom: 30px;
-			color: var(--bright);
+			color: var(--primary);
 			font-family: $monospace;
 			text-transform: uppercase;
 			letter-spacing: 1px;
@@ -314,7 +314,7 @@
 							background-color: black;
 
 							svg {
-								fill: var(--bright);
+								fill: var(--primary);
 							}
 						}
 					}
@@ -362,7 +362,7 @@
 					font-size: 5.5rem;
 					z-index: 10;
 					color: transparent;
-					-webkit-text-stroke: 1px var(--bright);
+					-webkit-text-stroke: 1px var(--primary);
 					line-height: 1.2;
 					margin-bottom: -2rem;
 					margin-right: 5px;
@@ -372,7 +372,7 @@
 					font-size: 3.6rem;
 					line-height: 1.1;
 					font-weight: bold;
-					color: var(--bright);
+					color: var(--primary);
 					max-width: none !important;
 					margin: 20px 0 15px;
 				}
@@ -481,7 +481,7 @@
 
 			span {
 				color: black;
-				background-color: var(--bright);
+				background-color: var(--primary);
 				padding: 3px 0;
 			}
 		}

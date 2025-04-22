@@ -22,13 +22,13 @@ main {
 			letter-spacing: 1px;
 			text-transform: uppercase;
 			color: var(--white, white);
-			background: var(--bright);
+			background: var(--primary);
 		}
 	}
 
 	.page-content {
 		strong {
-			color: var(--bright);
+			color: var(--primary);
 		}
 
 		>p:first-child {
@@ -76,7 +76,7 @@ main {
 		.newsletter_quiz_article {
 			max-width: 460px;
 			padding: 30px;
-			background-color: var(--pastel);
+			background-color: var(--secondary-light);
 			margin-top: 30px;
 
 			.quiz {
@@ -88,7 +88,7 @@ main {
 
 					&:hover {
 						&+.quiz__text-wrapper a {
-							color: var(--bright);
+							color: var(--primary);
 						}
 					}
 				}
@@ -101,11 +101,11 @@ main {
 					text-transform: uppercase;
 					margin-bottom: 8px;
 					padding-top: 10px;
-					color: var(--bright);
+					color: var(--primary);
 
 					a {
 						border-bottom: none;
-						color: var(--bright);
+						color: var(--primary);
 					}
 				}
 
@@ -262,11 +262,11 @@ main {
 
 			&,
 			a {
-				color: var(--bright);
+				color: var(--primary);
 			}
 
 			a:hover {
-				color: var(--bright);
+				color: var(--primary);
 				border-bottom: $default-border;
 			}
 		}
@@ -356,7 +356,7 @@ main {
 			.recirc-story__dek,
 			.recirc-story__author,
 			.recirc-story__author a {
-				color: var(--bright);
+				color: var(--primary);
 				transition: color 150ms ease-out;
 			}
 		}

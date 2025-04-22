@@ -147,7 +147,7 @@ html {
 
 	&.dark-mode:not(.shadow-ban) {
 		background-color: $basalt;
-		--bright: #9FC5FF;
+		--primary: #9FC5FF;
 
 		.election-ai__month-header {
 			background: $basalt;
@@ -548,7 +548,7 @@ html {
 				}
 
 				&.filter-selected {
-					color: var(--bright);
+					color: var(--primary);
 					border-color: var(--white, white);
 
 					svg.x {
@@ -693,7 +693,7 @@ html {
 					flex-direction: column;
 					align-items: flex-start;
 					padding: 35px 0 10px 10px;
-					color: var(--bright);
+					color: var(--primary);
 					border-bottom: none;
 
 					h2 {
@@ -722,7 +722,7 @@ html {
 			color: var(--black);
 			background: var(--white, white);
 			padding: 22px 20px;
-			border: 1px solid var(--bright);
+			border: 1px solid var(--primary);
 			border-radius: 5px;
 			filter: drop-shadow(4px 4px #242EF733);
 
@@ -750,7 +750,7 @@ html {
 						padding: 5px 16px 4px;
 						border-radius: 20px;
 						background: var(--white, white);
-						color: var(--bright);
+						color: var(--primary);
 						border: $default-border;
 						transition: background-color 150ms ease-out;
 						cursor: pointer;
@@ -760,7 +760,7 @@ html {
 							height: 10px;
 							width: 13px;
 							stroke-width: 3px;
-							stroke: var(--bright);
+							stroke: var(--primary);
 							margin-left: 5px;
 						}
 
@@ -795,7 +795,7 @@ html {
 		}
 
 		&-meta {
-			color: var(--bright);
+			color: var(--primary);
 			margin-bottom: 8px;
 
 			&__date::before {
@@ -818,7 +818,7 @@ html {
 			> span {
 				display: inline-block;
 				color: var(--white, white);
-				background-color: var(--bright);
+				background-color: var(--primary);
 				padding: 6px 8px 4px;
 				border-radius: 5px;
 
@@ -1042,7 +1042,7 @@ html {
 			margin-top: 25px;
 
 			&-header {
-				color: var(--bright);
+				color: var(--primary);
 				padding-bottom: 1rem;
 				margin-bottom: 1.5rem;
 				border-bottom: $default-border;
@@ -1106,10 +1106,10 @@ html {
 
 			&:hover,
 			&.feedback {
-				border-color: var(--bright);
+				border-color: var(--primary);
 
 				svg {
-					fill: var(--bright);
+					fill: var(--primary);
 				}
 			}
 

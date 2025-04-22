@@ -216,7 +216,7 @@ body,
 				}
 
 				&::after {
-					background: var(--bright);
+					background: var(--primary);
 					height: 0;
 					// transition: height 500ms ease;
 				}
@@ -245,7 +245,7 @@ body,
 						height: 10px;
 						top: 11px;
 						left: -20px;
-						background: var(--bright);
+						background: var(--primary);
 						border-radius: 50%;
 					}
 				}
@@ -265,10 +265,10 @@ body,
 					}
 
 					.company {
-						color: var(--bright);
+						color: var(--primary);
 
 						&::before {
-							background-color: var(--bright);
+							background-color: var(--primary);
 						}
 					}
 				}
@@ -304,7 +304,7 @@ body,
 						height: 30px;
 						width: 30px;
 						margin-right: 10px;
-						background-color: var(--bright);
+						background-color: var(--primary);
 						border: $default-border;
 						border-radius: 50%;
 						transition: background-color 300ms ease, border-color 300ms ease;
@@ -347,7 +347,7 @@ body,
 			bottom: 0;
 			left: 20px;
 			width: 200px;
-			border-bottom: 2px solid var(--bright);
+			border-bottom: 2px solid var(--primary);
 		}
 	}
 

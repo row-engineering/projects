@@ -267,7 +267,7 @@ import ajax from '../../shared/utils/ajax'
       <div class="h2b__newsletter">
         <div class="h2b__newsletter-header meta">Curious for more?</div>
         <div class="h2b__newsletter-subheader"><em>How to buy</em> is an ongoing series. Get an email when the next story is published.</div>
-        <form class="h2b__newsletter-form newsletter-form form form--short form--bright form--flex" data-newsletter-id="how-to-buy" data-action="H2B Email alert signup" method="post" data-location="H2B Article">
+        <form class="h2b__newsletter-form newsletter-form form form--short form--primary form--flex" data-newsletter-id="how-to-buy" data-action="H2B Email alert signup" method="post" data-location="H2B Article">
           <div class="h2b__newsletter-form__field form__field form__field--email">
             <label for="email">Email</label>
             <input id="email" name="email" type="text" required onblur="if(this.value==''){this.style.background='transparent';}" onfocus="this.style.background='var(--white, white)'">

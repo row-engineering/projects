@@ -1,18 +1,18 @@
 @import '../../symlinked-styles/production/variables';
 
 .whatsapp-promo {
-  --bright: #{$cobalt};
+  --primary: #{$cobalt};
   --accent: #{$lotus};
 
   .dark-mode:not(.shadow-ban) & {
-    --bright: #{$aqua};
+    --primary: #{$aqua};
     --accent: #{$hibiscus};  
   }
 
   display: flex;
   padding: 20px 10px;
   border-top: $default-border;
-  border-bottom: 5px solid var(--bright);
+  border-bottom: 5px solid var(--primary);
 
   &__content {
     display: flex;

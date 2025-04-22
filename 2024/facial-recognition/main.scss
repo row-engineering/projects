@@ -18,9 +18,9 @@ body.facial-recognition.dark-mode {
 	--body: var(--white);
 	--mast-color: var(--black);
 	--mast-accent: var(--dmb);
-	--bright: var(--dmb);
+	--primary: var(--dmb);
 	--accent: var(--pumice);
-	--pastel: #{$ash};;
+	--secondary-light: #{$ash};;
 	color: var(--black);
 
 	.progress-bar {
@@ -539,7 +539,7 @@ body.facial-recognition.dark-mode {
 				position: absolute;
 				background: var(--body);
 				bottom: 0;
-				border-bottom: 2px solid var(--bright);
+				border-bottom: 2px solid var(--primary);
 				transform: translateY(0%);
 				transition: transform 300ms $outexpo;
 
@@ -587,7 +587,7 @@ body.facial-recognition.dark-mode {
 
 		> h5 {
 			font-family: $monospace;
-			color: var(--bright);
+			color: var(--primary);
 			font-size: 1.2rem;
 			letter-spacing: 1px;
 			text-transform: uppercase;
@@ -653,7 +653,7 @@ body.facial-recognition.dark-mode {
 				align-items: center;
 				width: 24px;
 				height: 24px;
-				background-color: var(--bright);
+				background-color: var(--primary);
 				margin-left: 10px;
 				position: relative;
 				top: 2px;

@@ -15,7 +15,7 @@
 	.reading-list__item {
 		margin-top: 40px;
 		padding-bottom: 15px;
-		border-bottom: 2px solid var(--bright);
+		border-bottom: 2px solid var(--primary);
 		position: relative;
 		overflow: auto;
 
@@ -158,7 +158,7 @@
 				border-bottom: $default-border;
 
 				&:hover {
-					color: var(--bright);
+					color: var(--primary);
 				}
 			}
 
@@ -174,7 +174,7 @@
 			> p:nth-last-of-type(1) a,
 			> p:nth-last-of-type(2) a {
 				&:hover {
-					color: var(--bright, bright);
+					color: var(--primary, bright);
 				}
 			}
 
@@ -214,7 +214,7 @@
 				position: absolute;
 				left: -1px;
 				top: calc(100% + 1px);
-				border-top: solid 10px var(--bright);
+				border-top: solid 10px var(--primary);
 				border-left: solid 10px transparent;
 			}
 		}
@@ -267,7 +267,7 @@
 	.post-content > hr,
 	span.chapter_break {
 		width: 100%;
-		border-bottom: 2px solid var(--bright);
+		border-bottom: 2px solid var(--primary);
 		margin-top: 30px;
 		margin-bottom: 0;
 		 

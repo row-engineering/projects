@@ -9,7 +9,7 @@ $bright-pink: #D231A0;
 
 	--body: black;
 	--white: #EEE;
-	--bright: #A732D0;
+	--primary: #A732D0;
 
 	color: var(--white);
 
@@ -72,7 +72,7 @@ $bright-pink: #D231A0;
 	}
 
 	.footer-recirc .recirc-story a:hover {
-		color: var(--bright);
+		color: var(--primary);
 	}
 
 	/* Masthead */

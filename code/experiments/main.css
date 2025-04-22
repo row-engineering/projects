@@ -19,7 +19,7 @@ h1 {
 
 .lab-item-text span {
 	font-size: 11px;
-	background-color: var(--bright);
+	background-color: var(--primary);
 	color: var(--white, white);
 	padding: 4px 6px;
 	border-radius: 3px;
@@ -138,7 +138,7 @@ table:hover .ls-toggle {
 
 .ls-delete:hover,
 .ls-toggle:hover {
-	border: 1px solid var(--bright);
+	border: 1px solid var(--primary);
 }
 
 .dark-mode .lab-item-text span {

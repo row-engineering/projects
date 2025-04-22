@@ -39,7 +39,7 @@
       top: -2px;
       left: -1px;
       border-width: 0 22px 22px 0;
-      border-color: var(--bright) $transparent-white;
+      border-color: var(--primary) $transparent-white;
     }
 
     // drop shadow
@@ -63,7 +63,7 @@
       bottom: 0;
       left: -1px;
       border-width: 22px 22px 0 0;
-      border-color: $transparent-white var(--bright);
+      border-color: $transparent-white var(--primary);
     }
 
     // drop shadow
@@ -71,7 +71,7 @@
       top: -13px;
       left: 15px;
       border-width: 22px 22px 0 0;
-      border-color: $transparent-white var(--bright);
+      border-color: $transparent-white var(--primary);
       z-index: -1;
       transition: top 300ms ease, left 300ms ease;
     }
@@ -97,7 +97,7 @@
       bottom: -2px;
       left: -1px;
       border-width: 22px 22px 0 0;
-      border-color: var(--bright) $transparent-white;
+      border-color: var(--primary) $transparent-white;
     }
 
     // drop shadow
@@ -105,7 +105,7 @@
       bottom: -9px;
       left: 5px;
       border-width: 17px 17px 0 0;
-      border-color: var(--bright) $transparent-white;
+      border-color: var(--primary) $transparent-white;
       z-index: -1;
       transition: bottom 300ms ease, border-width 300ms ease;
     }
@@ -131,7 +131,7 @@
       top: 0;
       left: -1px;
       border-width: 0 22px 22px 0;
-      border-color: $transparent-white var(--bright);
+      border-color: $transparent-white var(--primary);
     }
 
     // drop shadow
@@ -139,7 +139,7 @@
       top: 12px;
       left: 16px;
       border-width: 0 17px 17px 0;
-      border-color: $transparent-white var(--bright);
+      border-color: $transparent-white var(--primary);
       transition: top 300ms ease, border-width 300ms ease;
     }
   }
@@ -195,7 +195,7 @@ ul:not(.pronunciation-guide__items),   // hide list before it's styled
       position: absolute;
       top: 10px;
       left: 10px;
-      background: var(--bright);
+      background: var(--primary);
       border-radius: 5px;
       opacity: .5;
       z-index: -1;
@@ -259,7 +259,7 @@ ul:not(.pronunciation-guide__items),   // hide list before it's styled
     margin: 5px 0;
 
     svg {
-      fill: var(--bright);
+      fill: var(--primary);
       width: 18px;
       height: 18px;
       margin-right: 5px;

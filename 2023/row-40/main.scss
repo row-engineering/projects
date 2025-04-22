@@ -10,7 +10,7 @@ html {
 	/* ARTICLE OVERRIDES */
 
 	--body: #FFF3E4;
-	--bright: #F91313;
+	--primary: #F91313;
 
 	.progress-bar,
 	.masthead-eyebrow,
@@ -494,8 +494,8 @@ html {
 	}
 
 	&__company {
-		--company-bright: var(--bright);
-		--company-highlight: var(--pastel);
+		--company-bright: var(--primary);
+		--company-highlight: var(--secondary-light);
 
 		background: var(--white, white);
     padding: 45px 30px 25px;

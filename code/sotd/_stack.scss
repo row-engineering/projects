@@ -20,7 +20,7 @@
 		display: flex;
 		flex-direction: column;
 		justify-content: space-between;
-		border: 2px solid var(--bright);
+		border: 2px solid var(--primary);
 		cursor: pointer;
 
 		&.animate {
@@ -188,7 +188,7 @@
 			height: 50px;
 			width: 80%;
 			margin: 0 10%;
-			background-color: var(--bright);
+			background-color: var(--primary);
 			color: var(--white, white);
 			font-size: 1.6rem;
 			cursor: pointer;

@@ -1,17 +1,17 @@
 @import '../../../symlinked-styles/production/variables';
 
 .inline-newsletter {
-  --bright: #{$cobalt};
+  --primary: #{$cobalt};
   --accent: #{$lotus};
 
   .dark-mode:not(.shadow-ban) & {
-    --bright: #{$aqua};
+    --primary: #{$aqua};
     --accent: #{$hibiscus};  
   }
 
   display: flex;
   color: var(--white, white);
-  background: var(--bright);
+  background: var(--primary);
   padding: 30px 20px;
   min-height: 230px;
   border-radius: 10px;

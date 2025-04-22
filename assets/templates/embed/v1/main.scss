@@ -33,14 +33,14 @@ $aqua: #9EE9DF;
 $hibiscus: #BA0582;
 
 body {
-	--bright: #{$cobalt};
+	--primary: #{$cobalt};
 	--accent: #{$lotus};
 	--body:   #{$body};
-	--pastel: #{$glacier};
+	--secondary-light: #{$glacier};
 	--dmb:  #{$cobalt};
 	--dma:  #{$lotus};
 	--dmo:  #{$body};
-	--body-accent: #{$navy};
+	--secondary-dark: #{$navy};
 	--white:   white;
 	--black:   black;
 	--charcoal:  #{$charcoal};
@@ -59,12 +59,12 @@ body {
 		--pumice: #{$ash};
 
 		--body: var(--white);
-		--bright: #{$aqua};
+		--primary: #{$aqua};
 		--accent: #{$cobalt};
 		--mast-accent: #{$aqua};
-		--body-accent: #{$glacier};
+		--secondary-dark: #{$glacier};
 		--mast-color: var(--black);
-		--pastel: #{$ash};
+		--secondary-light: #{$ash};
 	
 		color:    var(--black);
 	}

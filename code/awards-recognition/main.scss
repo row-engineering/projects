@@ -1,7 +1,7 @@
 @import "../../symlinked-styles/production/variables";
 
 .awards {
-	--bright: #{$aqua};
+	--primary: #{$aqua};
 	--body: #{$basalt};
 	--black: white;
 	--mast-accent: #{$aqua};
@@ -43,7 +43,7 @@
 		span:first-of-type {
 			-webkit-text-fill-color: $basalt;
 			-webkit-text-stroke-width: 1px;
-			-webkit-text-stroke-color: var(--bright);
+			-webkit-text-stroke-color: var(--primary);
 		}
 	}
 
@@ -60,7 +60,7 @@
 			padding-bottom: 20px;
 			font-size: 2.6rem;
 			font-family: $monospace;
-			color: var(--bright);
+			color: var(--primary);
 
 			&:after {
 				content: "";
@@ -69,7 +69,7 @@
 				width: calc(100% - 75px);
 				margin-left: 75px;
 				margin-top: -20px;
-				background: var(--bright);
+				background: var(--primary);
 			}
 		}
 

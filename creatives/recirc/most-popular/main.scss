@@ -2,12 +2,12 @@
 @import '../../../symlinked-styles/production/helpers';
 
 .placement#most-popular-article {
-	--bright: #{$cobalt};
+	--primary: #{$cobalt};
 	--accent: #{$lotus};
   	max-width: initial;
 
 	.dark-mode:not(.shadow-ban) & {
-	  --bright: #{$aqua};
+	  --primary: #{$aqua};
 	  --accent: #{$hibiscus};  
 	}
   
@@ -17,7 +17,7 @@
 		padding: 34px 30px 50px;
 		border-radius: 10px;
 		overflow: visible;
-		background-color: var(--pastel);
+		background-color: var(--secondary-light);
 
 		article[data-flags*='has-custom-color-palette'] & {
 			background-color: transparent;
@@ -25,7 +25,7 @@
 		}
 
 		&__title {
-			color: var(--bright);
+			color: var(--primary);
 			margin-bottom: 1.2rem;
 			margin-top: 0;
 		}

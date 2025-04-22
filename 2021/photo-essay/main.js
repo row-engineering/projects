@@ -450,9 +450,9 @@ import Lightbox from '../../code/lightbox/main'
 		setNextBtnColors() {
 			const currentSlide = document.body.style.getPropertyValue('--i')
 			if (currentSlide && parseInt(currentSlide) % 2 === 0 && currentSlide !== '0') {
-				this.mobileNextBtn.style = '--background: var(--bright); --headline: var(--body);'
+				this.mobileNextBtn.style = '--background: var(--primary); --headline: var(--body);'
 			} else {
-				this.mobileNextBtn.style = '--background: var(--body); --headline: var(--bright);'
+				this.mobileNextBtn.style = '--background: var(--body); --headline: var(--primary);'
 			}
 		},
 

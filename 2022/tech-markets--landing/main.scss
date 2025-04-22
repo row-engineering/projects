@@ -2,7 +2,7 @@
 @import '../tech-markets/main';
 
 .page--article {
-	--bright: #78FFBB;
+	--primary: #78FFBB;
 }
 .post--full {
 	/* HEADER */
@@ -44,7 +44,7 @@
 
 				.city {
 					display: block;
-					color: var(--bright);
+					color: var(--primary);
 					font-family: $sans-serif;
 					font-size: 7rem;
 					font-weight: normal;
@@ -60,7 +60,7 @@
 			}
 
 			&__dek {
-				color: var(--bright);
+				color: var(--primary);
 				font-size: 1.4rem;
 				text-transform: uppercase;
 				letter-spacing: 3px;

@@ -9,7 +9,7 @@
 	.page-content {
 		.contact__container {
 			padding: 23px;
-			background: var(--pastel);
+			background: var(--secondary-light);
 			border-radius: 10px;
 			max-width: 613px;
 			padding-bottom: 5px;
@@ -20,7 +20,7 @@
 			}
 
 			hr {
-				background: var(--bright);
+				background: var(--primary);
 			}
 
 			p {
@@ -43,19 +43,19 @@
 					font-size: 1.2rem;
 					display: inline-block;
 					width: auto;
-					color: var(--bright);
+					color: var(--primary);
 					margin: 0 0 20px;
 					margin-right: 50px;
 					line-height: 0;
 
 					a {
 						overflow: hidden;
-						color: var(--bright);
+						color: var(--primary);
 						text-decoration: none;
 						border-bottom: none;
 
 						&:hover {
-							border-bottom: 1px solid var(--bright);
+							border-bottom: 1px solid var(--primary);
 						}
 					}
 				}
@@ -66,11 +66,11 @@
 					height: 12px;
 
 					path:nth-child(1) {
-						stroke: var(--bright);
+						stroke: var(--primary);
 					}
 
 					path:nth-child(2) {
-						fill: var(--bright);
+						fill: var(--primary);
 					}
 				}
 			}

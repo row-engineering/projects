@@ -7,14 +7,14 @@ html {
 }
 
 body {
-	--bright: #E45E00;
+	--primary: #E45E00;
 	--dmb: #E45E00;
 
 	&.dark-mode:not(.shadow-ban) {
 		/* stylelint-disable-next-line declaration-no-important */
 		--mast-accent: #E45E00 !important;
 		/* stylelint-disable-next-line declaration-no-important */
-		--bright: #E45E00 !important;
+		--primary: #E45E00 !important;
 		--dmb: #E45E00;
 	}
 }
@@ -244,7 +244,7 @@ body {
 				svg {
 					height: 18px;
 					width: 23px;
-					fill: var(--bright);
+					fill: var(--primary);
 
 					.bauble-shape {
 						stroke: var(--black, black);

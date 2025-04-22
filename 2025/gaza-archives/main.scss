@@ -431,8 +431,8 @@ body.article--full {
 		max-width: $maxwidth;
 		padding: 0 20px;
 		margin-bottom: 20px;
-		border-top: 1px solid var(--bright);
-		border-bottom: 5px solid var(--bright);
+		border-top: 1px solid var(--primary);
+		border-bottom: 5px solid var(--primary);
 		overflow-x: hidden;
 
 		&__wrapper {
@@ -454,7 +454,7 @@ body.article--full {
 			scroll-snap-stop: always;
 
 			&--title {
-				border-right: 1px dashed var(--bright);
+				border-right: 1px dashed var(--primary);
 				margin: 50px 0;
 				padding-right: 40px;
 
@@ -477,7 +477,7 @@ body.article--full {
 				&::before {
 					content: '';
 					display: block;
-					border-bottom: 2px dashed var(--bright);
+					border-bottom: 2px dashed var(--primary);
 					width: calc(100% - 35px);
 					margin-left: 35px;
 					margin-bottom: -20px;
@@ -488,7 +488,7 @@ body.article--full {
 					display: block;
 					width: 21px;
 					height: 2px;
-					background-color: var(--bright);
+					background-color: var(--primary);
 					margin-left: 4px;
 				}
 			}

@@ -67,7 +67,7 @@ body:not(.china-ecommerce) .post-subheader {
 	}
 
 	&.article--full:not(.mast-ahoy) .masthead-content {
-		border-bottom: 2px solid var(--bright);
+		border-bottom: 2px solid var(--primary);
 	}
 
 	.post-header {
@@ -106,7 +106,7 @@ body:not(.china-ecommerce) .post-subheader {
 
 					&:hover {
 						opacity: 1;
-						color: var(--bright);
+						color: var(--primary);
 						border: $default-border;
 
 					}

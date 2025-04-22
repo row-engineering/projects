@@ -25,7 +25,7 @@
 			display: block;
 			width: 100%;
 			height: 2px;
-			background: var(--bright);
+			background: var(--primary);
 		}
 
 		svg {
@@ -123,7 +123,7 @@
 			color: var(--white, white);
 
 			&:hover {
-				background-color: var(--bright);
+				background-color: var(--primary);
 				color: var(--white, white);
 				border: none;
 			}
@@ -134,20 +134,20 @@
 			&.button--subtle {
 				&:not(:disabled) {
 					background: var(--white);
-					color: var(--bright);
+					color: var(--primary);
 				}	
 			}
 
 			&:not(.button--subtle) { 
-				background-color: var(--bright);
+				background-color: var(--primary);
 				color: var(--white, white);
 			}
 		}
 
-		&[data-key="region"] 		{ --bright: #ef7f31; }
-		&[data-key="occasion"] 	{ --bright: #d231a0; }
-		&[data-key="category"] 	{ --bright: #0dcc6c; }
-		&[data-key="price"] 		{ --bright: #242EF7; }
+		&[data-key="region"] 		{ --primary: #ef7f31; }
+		&[data-key="occasion"] 	{ --primary: #d231a0; }
+		&[data-key="category"] 	{ --primary: #0dcc6c; }
+		&[data-key="price"] 		{ --primary: #242EF7; }
 
 		&[data-key="occasion"],
 		&[data-key="category"] {
@@ -188,7 +188,7 @@
 			&::before {
 				content: '';
 				position: absolute;
-				background-color: var(--bright);
+				background-color: var(--primary);
 			}
 
 			&::before {
@@ -223,7 +223,7 @@
 		}
 
 		a.shopping-guide__item-link {
-			color: var(--bright);
+			color: var(--primary);
 
 			&:not(:hover) {
 				border-bottom: none;

@@ -45,14 +45,14 @@ html {
 }
 
 body {
-	--bright: #0A15F2;
+	--primary: #0A15F2;
 	--accent: #FFECEC;
 	--body: #FFFFFF;
-	--pastel: #B0C6FF;
+	--secondary-light: #B0C6FF;
 	--dmb: #0A15F2;
 	--dma: #FFECEC;
 	--dmo: #FFFFFF;
-	--body-accent: #0B2566;
+	--secondary-dark: #0B2566;
 
 	overflow-x: hidden;
 	background-color: transparent;
@@ -67,7 +67,7 @@ body {
 	--ash: #cacaca;
 	--pumice: #555555;
 	--body: var(--white);
-	--bright: #9EE9DF;
+	--primary: #9EE9DF;
 	--accent: #BA0582;
 	--mast-accent: var(--dma);
 	--mast-color: var(--black);

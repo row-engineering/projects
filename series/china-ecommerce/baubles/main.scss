@@ -6,12 +6,12 @@
 **********/
 :root {
 	--body: var(--white, white);
-	--bright: #E45E00;
+	--primary: #E45E00;
 	--dmb: #E45E00;
 }
 
 body.dark-mode:not(.shadow-ban) {
-	--bright: #E45E00;
+	--primary: #E45E00;
 	--mast-accent: #E45E00;
 }
 

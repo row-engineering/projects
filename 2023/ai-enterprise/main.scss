@@ -13,7 +13,7 @@ $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
 @mixin mono-highlight {
 	font-family: $monospace;
 	color: $basalt;
-	background: var(--bright);
+	background: var(--primary);
 	text-transform: uppercase;
 	padding: 2px 4px 0;
 }
@@ -243,7 +243,7 @@ $fullscreen-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 200px);
 				}
 
 				p strong {
-					color: var(--bright);
+					color: var(--primary);
 					font-weight: normal;
 				}
 			}

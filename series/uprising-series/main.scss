@@ -19,7 +19,7 @@ body:not(.uprising-video) .post-subheader {
 	}
 
 	&.article--full:not(.mast-ahoy) .masthead-content {
-		border-bottom: 2px solid var(--bright);
+		border-bottom: 2px solid var(--primary);
 	}
 
 	&.playing {
@@ -93,7 +93,7 @@ body:not(.uprising-video) .post-subheader {
 
 					&:hover {
 						opacity: 1;
-						color: var(--bright);
+						color: var(--primary);
 						border: $default-border;
 
 					}
@@ -213,7 +213,7 @@ body:not(.uprising-video) .post-subheader {
 
 				h3 {
 					font-size: 1.8rem;
-					color: var(--bright);
+					color: var(--primary);
 				}
 
 				p {
@@ -241,7 +241,7 @@ body:not(.uprising-video) .post-subheader {
 
 			.video-idx {
 				font-size: 1.6rem;
-				color: var(--bright);
+				color: var(--primary);
 				margin-right: 10px;
 			}
 		}

@@ -42,7 +42,7 @@
 	/* HEADER */
 	.post.left .post-header {
 		color: var(--white);
-		background: var(--bright);
+		background: var(--primary);
 
 		&::before {
 			content: '';
@@ -363,7 +363,7 @@
         width: 10px;
         height: 10px;
         display: block;
-        background: var(--bright);
+        background: var(--primary);
         position: absolute;
         top: 3px;
         left: 0;
@@ -403,7 +403,7 @@
 					display: block;
 					padding: 20px 40px 15px 0;
 					margin: 0 20px;
-					border-bottom: 2px solid var(--bright);
+					border-bottom: 2px solid var(--primary);
 
 					span {
 						@include overflow-line-ellipsis(1);
@@ -423,12 +423,12 @@
           pointer-events: none;
 
           &.chevron {
-            stroke: var(--bright);
+            stroke: var(--primary);
             opacity: 1;
           }
 
           &.x {
-            fill: var(--bright);
+            fill: var(--primary);
             opacity: 0;
           }
         }
@@ -442,7 +442,7 @@
         position: absolute;
         background: var(--body);
         bottom: 0;
-        border-bottom: 2px solid var(--bright);
+        border-bottom: 2px solid var(--primary);
         transform: translateY(0%);
         transition: transform 300ms $outexpo;
 
@@ -475,7 +475,7 @@
         &::after {
           content: '';
           height: 1px;
-          background: var(--bright);
+          background: var(--primary);
           width: calc(100% - 20px);
           position: absolute;
           bottom: -10px;

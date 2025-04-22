@@ -7,7 +7,7 @@
 
 body.uprising.dark-mode:not(.shadow-ban),
 body.uprising {
-	--bright: #C5D5FF;
+	--primary: #C5D5FF;
 	--accent: #1A1A1A;
 	--body: #{$basalt};
 	--white: #{$basalt};
@@ -38,7 +38,7 @@ body:not(.uprising) {
 	}
 
 	&.article--full:not(.mast-ahoy) .masthead-content {
-		border-bottom: 2px solid var(--bright);
+		border-bottom: 2px solid var(--primary);
 	}
 
 	/*********
@@ -356,13 +356,13 @@ body:not(.uprising) {
 
 					&:hover {
 						h3 {
-							color: var(--bright);
+							color: var(--primary);
 							text-decoration: underline;
 						}
 
 						svg {
 							path {
-								fill: var(--bright);
+								fill: var(--primary);
 							}
 						}
 					}
@@ -391,7 +391,7 @@ body:not(.uprising) {
 			&--current {
 				.video-cover {
 					opacity: .7;
-					background: var(--bright);
+					background: var(--primary);
 					color: var(--accent);
 				}
 			}
@@ -406,7 +406,7 @@ body:not(.uprising) {
 				h3 {
 					font-size: 1.8rem;
 					margin-bottom: 10px;
-					color: var(--bright);
+					color: var(--primary);
 				}
 
 				p {
@@ -425,7 +425,7 @@ body:not(.uprising) {
 
 		&-idx {
 			font-size: 1.6rem;
-			color: var(--bright);
+			color: var(--primary);
 			margin-right: 10px;
 			cursor: default;
 		}
@@ -513,7 +513,7 @@ body:not(.uprising) {
 		line-height: 1.4;
 		padding-top: 20px;
     padding-bottom: 0;
-		border-top: 2px solid var(--bright);
+		border-top: 2px solid var(--primary);
 		border-bottom: none;
 
 		&__wrapper {
@@ -533,7 +533,7 @@ body:not(.uprising) {
 			margin-bottom: 15px;
 
 			span {
-				color: var(--bright);
+				color: var(--primary);
 			}
 		}
 
@@ -595,7 +595,7 @@ body:not(.uprising) {
 		}
 
 		&__contributors {
-			border-top: 1px solid var(--bright);
+			border-top: 1px solid var(--primary);
 		}
 	}
 }

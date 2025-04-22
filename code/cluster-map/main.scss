@@ -14,14 +14,14 @@
 }
 
 .state {
-  stroke: var(--bright);
+  stroke: var(--primary);
 	stroke-opacity: 0.3;
 	fill: var(--accent);
 }
 
 .point {
 	circle {
-		fill: var(--bright);
+		fill: var(--primary);
 		opacity: 0.6;
 		cursor: pointer;
 	}

@@ -52,8 +52,8 @@ $content-width--min-margin: calc(100vw - 540px);
 # Etc.
 --------------------------------------------------------------*/
 // Borders
-$default-border: 1px solid var(--bright);
-$accent-border: 3px solid var(--bright);
+$default-border: 1px solid var(--primary);
+$accent-border: 3px solid var(--primary);
 
 // Easings
 $outexpo: cubic-bezier(0.19, 1, 0.22, 1);

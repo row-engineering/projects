@@ -6,7 +6,7 @@ html {
 
 .article--regular {
   // Default overrides
-  --bright: #D231A0;
+  --primary: #D231A0;
   --body: #F3FFFC;
 
   .post-header,
@@ -47,7 +47,7 @@ html {
       width: 2px;
       left: 50%;
       top: -55px;
-      background: var(--bright);
+      background: var(--primary);
     }
 
     &::after {
@@ -225,7 +225,7 @@ html {
           text-align: center;
           margin: 4px 10px 0 0;
           padding-top: 0.1em;
-          background: var(--bright);
+          background: var(--primary);
           color: var(--body);
         }
       }
@@ -268,7 +268,7 @@ html {
         }
 
         &__euphemism {
-          color: var(--bright);
+          color: var(--primary);
           margin-bottom: 15px;
         }
 

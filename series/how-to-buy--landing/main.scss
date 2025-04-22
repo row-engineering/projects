@@ -75,7 +75,7 @@
     @include article-width;
     padding: 30px 20px 25px;
     margin-top: 60px;
-    border: 2px solid var(--bright);
+    border: 2px solid var(--primary);
     border-radius: 10px;
 
     &-header,
@@ -88,7 +88,7 @@
       font-size: 1.6rem;
     }
 
-    .h2b__newsletter-form.form--bright {
+    .h2b__newsletter-form.form--primary {
       .form__field input {
         border: 1px solid var(--pumice, $pumice);
       }
@@ -96,18 +96,18 @@
       .form__submit input {
         &:hover {
           color: var(--white, white);
-          background-color: var(--bright);
+          background-color: var(--primary);
         }
 
         &:not(:hover) {
-          color: var(--bright);
+          color: var(--primary);
           background-color: var(--white, white);
           border: $default-border;
         }
       }
 
       .form__submit__success {
-        color: var(--bright);
+        color: var(--primary);
         text-align: left;
         background-color: transparent;
         top: 50px;
