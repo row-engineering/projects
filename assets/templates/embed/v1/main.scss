@@ -22,25 +22,25 @@ $basalt:   #262626;
 $ash:      #555555;
 $pumice:   #CACACA;
 
-$primary:   #242EF7;
+$cobalt:   #242EF7;
 $body:     #FFFFFF;
-$secondary-navy: #0B2566;
-$secondary-glacier: #E4F3F7;
-$accent-pink: #FFBEF0;
+$navy: #0B2566;
+$glacier: #E4F3F7;
+$lotus: #FFBEF0;
 
 // Dark Mode
-$dm-primary: #9EE9DF;
-$dm-accent-pink: #BA0582;
+$aqua: #9EE9DF;
+$hibiscus: #BA0582;
 
 body {
-	--bright: #{$primary};
-	--accent: #{$accent-pink};
+	--bright: #{$cobalt};
+	--accent: #{$lotus};
 	--body:   #{$body};
-	--pastel: #{$secondary-glacier};
-	--dmb:  #{$primary};
-	--dma:  #{$accent-pink};
+	--pastel: #{$glacier};
+	--dmb:  #{$cobalt};
+	--dma:  #{$lotus};
 	--dmo:  #{$body};
-	--body-accent: #{$secondary-navy};
+	--body-accent: #{$navy};
 	--white:   white;
 	--black:   black;
 	--charcoal:  #{$charcoal};
@@ -59,10 +59,10 @@ body {
 		--pumice: #{$ash};
 
 		--body: var(--white);
-		--bright: #{$dm-primary};
-		--accent: #{$primary};
-		--mast-accent: #{$dm-primary};
-		--body-accent: #{$secondary-glacier};
+		--bright: #{$aqua};
+		--accent: #{$cobalt};
+		--mast-accent: #{$aqua};
+		--body-accent: #{$glacier};
 		--mast-color: var(--black);
 		--pastel: #{$ash};
 	

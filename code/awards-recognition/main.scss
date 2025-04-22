@@ -1,10 +1,10 @@
 @import "../../symlinked-styles/production/variables";
 
 .awards {
-	--bright: #{$dm-primary};
+	--bright: #{$aqua};
 	--body: #{$basalt};
 	--black: white;
-	--mast-accent: #{$dm-primary};
+	--mast-accent: #{$aqua};
 	--mast-color: white;
 
 	#confetti {

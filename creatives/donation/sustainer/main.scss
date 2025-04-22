@@ -1,13 +1,13 @@
 @import '../../../symlinked-styles/production/variables';
 
 .sustainer_campaign {
-  --bright: #{$primary};
-  --accent: #{$accent-pink};
+  --bright: #{$cobalt};
+  --accent: #{$lotus};
 
 	.dark-mode:not(.shadow-ban) & {
     --pastel: #{$ash};
-    --bright: #{$dm-primary};
-    --accent: #{$dm-accent-pink};  
+    --bright: #{$aqua};
+    --accent: #{$hibiscus};  
 	}
 
   background: var(--pastel);

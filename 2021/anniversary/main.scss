@@ -41,7 +41,7 @@ html {
 	/*** COLOR PALETTE ***/
 	$bright-green: #0dcc6c;
 	--bright: #{$bright-green};
-	--bright2: #{$primary};
+	--bright2: #{$cobalt};
 	--mast-color: white;
 	--mast-accent: #{$bright-green};
 
@@ -299,7 +299,7 @@ html {
 		&:nth-child(4n + 1) { --bright2: #ef7f31; }
 		&:nth-child(4n + 2) { --bright2: #d231a0; }
 		&:nth-child(4n + 3) { --bright2: #{$bright-green}; }
-		&:nth-child(4n + 4) { --bright2: #{$primary}; }
+		&:nth-child(4n + 4) { --bright2: #{$cobalt}; }
 
 		&.collapsed {
 			.anniversary-section {

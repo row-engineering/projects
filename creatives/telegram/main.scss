@@ -1,11 +1,11 @@
 @import '../../symlinked-styles/production/variables';
 .telegram-promo {
-  --bright: #{$primary};
-  --accent: #{$accent-pink};
+  --bright: #{$cobalt};
+  --accent: #{$lotus};
 
   .dark-mode:not(.shadow-ban) & {
-    --bright: #{$dm-primary};
-    --accent: #{$dm-accent-pink};  
+    --bright: #{$aqua};
+    --accent: #{$hibiscus};  
   }
 
   display: flex;
