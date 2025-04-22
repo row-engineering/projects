@@ -17,7 +17,7 @@
 						<picture class="image unloaded">
 							<source media="(min-width: 768px)" srcset="${_row.fastlyCDN}/projects/code/promo/homepage-readers/assets/companies-desktop.webp">
 							<source srcset="${_row.fastlyCDN}/projects/code/promo/homepage-readers/assets/companies-mobile.webp">
-							<img src="${_row.fastlyCDN}/projects/code/promo/homepage-readers/assets/companies-desktop.webp" loading="lazy">
+							<img src="${_row.fastlyCDN}/projects/code/promo/homepage-readers/assets/companies-desktop.webp" alt="Logos from common companies where our readers work: Meta, Microsoft, Amazon, Open AI, Nvidia, GitHub, ByteDance, TSMC" loading="lazy">
 						</picture>
 						<p>Receive the next story they read in your inbox</p>
 						<form data-newsletter-id="global" data-action="subscribe_global" class="newsletter-form form form--short form--flex newsletter-form--confetti" action="https://restofworld.us20.list-manage.com/subscribe/post?u=c76200c89df50977d8e39d720&amp;id=b91e039431" method="post" data-location="Homepage Logos">
