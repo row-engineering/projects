@@ -207,7 +207,6 @@
 				}
 				const viewFrom = params.get("location");
 				container = document.querySelector(".donate__container");
-				console.log(container, container.clientHeight)
 				let data = { height: container.clientHeight, placement: viewFrom };
 				window.parent.postMessage(JSON.stringify(data), location.origin);
 			});

@@ -57,7 +57,6 @@
 				this.headersText.push(header.textContent)
 				header.innerHTML = 'restofworld<strong></strong>'
 				let boldedURL = header.querySelector('strong')
-				console.log(boldedURL)
 				this.headersHTMLObject.push(boldedURL)
 				observer.observe(boldedURL)
 			})

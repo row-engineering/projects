@@ -88,7 +88,6 @@ import loadScript from '../../shared/utils/load-script'
 				const path = video.path
 				const id = path.replace('.', '-')
 				const src = `${config.base}/${path}`
-				console.log(src)
 	
 				html += `
 					<div class="parallax-header__video rellax" data-rellax-speed="${video.speed}">
