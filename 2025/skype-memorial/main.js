@@ -149,12 +149,15 @@ import loadScript from '../../shared/utils/load-script'
 				'gu'
 			);
 
-			introContainer.innerHTML = introContainer.innerHTML.replace(emojiRegex, match => {
-				const name = emojiMap[match];
-				const imageName = 'Emoticon_' + name;
-				const path = `/wp-content/projects/2025/skype-memorial/assets/emoji/${imageName}${imgPath}`;
-				return `<img class="emoji" src="${path}" alt="${match}">`;
-			});
+			const introParagraphs = introContainer.querySelectorAll('p')
+			introParagraphs.forEach(p => {
+				p.innerHTML = p.innerHTML.replace(emojiRegex, match => {
+					const name = emojiMap[match];
+					const imageName = 'Emoticon_' + name;
+					const path = `/wp-content/projects/2025/skype-memorial/assets/emoji/${imageName}${imgPath}`;
+					return `<img class="emoji" src="${path}" alt="${match}">`;
+				})
+			})
 		},
 
 		groupBody() {
