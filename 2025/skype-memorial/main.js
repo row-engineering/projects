@@ -242,7 +242,7 @@ import loadScript from '../../shared/utils/load-script'
 		addShareTools() {
 			const outro = document.querySelector('.skype-memorial__outro')
 			if (outro) {
-				const hed = document.querySelector('.post-header__text__title').innerText + ' Skype'
+				const hed = 'When the world connected on Skype'
 				const link = location.href + '?utm-source=sharing'
 				const linkEncoded = encodeURIComponent(link)
 
