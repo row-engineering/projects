@@ -1,12 +1,15 @@
 (function() {
 	const ReaderPromo = {
+		darkMode: document.body.classList.contains('dark-mode'),
+		container: document.getElementById('freeform-reader-promo'),
+
 		init() {
-			this.container = document.getElementById('freeform-reader-promo')
 			if (!this.container) {
 				return
 			}
 
 			this.insertPromo()
+			this.darkModeListener()
 		},
 
 		insertPromo() {
@@ -15,9 +18,7 @@
 					<div class="readers-promo__container">
 						<h5>Our stories are trusted by readers across the tech industry</h5>
 						<picture class="image unloaded">
-							<source media="(min-width: 768px)" srcset="${_row.fastlyCDN}/projects/code/promo/homepage-readers/assets/companies-desktop.webp">
-							<source srcset="${_row.fastlyCDN}/projects/code/promo/homepage-readers/assets/companies-mobile.webp">
-							<img src="${_row.fastlyCDN}/projects/code/promo/homepage-readers/assets/companies-desktop.webp" alt="Logos from common companies where our readers work: Meta, Microsoft, Amazon, Open AI, Nvidia, GitHub, ByteDance, TSMC" loading="lazy">
+							${this.getPictureSource()}
 						</picture>
 						<p>Receive the next story they read in your inbox</p>
 						<form data-newsletter-id="global" data-action="subscribe_global" class="newsletter-form form form--short form--flex newsletter-form--confetti" action="https://restofworld.us20.list-manage.com/subscribe/post?u=c76200c89df50977d8e39d720&amp;id=b91e039431" method="post" data-location="Homepage Logos">
@@ -36,6 +37,34 @@
 				</div>
 			`
 			this.container.insertAdjacentHTML('afterbegin', promoHTML)
+		},
+
+		getPictureSource() {
+			const basePath = `${_row.fastlyCDN}/projects/code/promo/homepage-readers/assets`
+			const darkModeVersion = this.darkMode ? '-white' : ''
+
+			return `
+				<source media="(min-width: 768px)" srcset="${basePath}/companies-desktop${darkModeVersion}.webp">
+				<source srcset="${basePath}/companies-mobile${darkModeVersion}.webp">
+				<img src="${basePath}/companies-desktop${darkModeVersion}.webp" alt="Logos from common companies where our readers work: Meta, Microsoft, Amazon, Open AI, Nvidia, GitHub, ByteDance, TSMC" loading="lazy">
+			`
+		},
+
+		darkModeListener() {
+			const picture = document.querySelector('.readers-promo picture')
+
+			const observer = new MutationObserver((mutations) => {
+				mutations.forEach((mutation) => {
+					if (mutation.attributeName === 'class') {
+						const darkMode = document.body.classList.contains('dark-mode')
+						if (darkMode !== this.darkMode) {
+							this.darkMode = darkMode
+							picture.innerHTML = this.getPictureSource()
+						}
+					}
+				});
+			});
+			observer.observe(document.body, { attributes: true, childList: false, subtree: false })
 		}
 	}
 
