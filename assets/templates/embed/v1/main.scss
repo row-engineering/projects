@@ -21,26 +21,25 @@ $charcoal: #111111;
 $basalt:   #262626;
 $ash:      #555555;
 $pumice:   #CACACA;
-
 $cobalt:   #242EF7;
-$body:     #FFFFFF;
-$navy: #0B2566;
 $glacier: #E4F3F7;
-$lotus: #FFBEF0;
-
-// Dark Mode
+$navy: #0B2566;
 $aqua: #9EE9DF;
+$lotus: #FFBEF0;
 $hibiscus: #BA0582;
 
+
 body {
+	--body:   white;
 	--primary: #{$cobalt};
-	--accent: #{$lotus};
-	--body:   #{$body};
+	--secondary-dark: #{$navy}; 
+	--secondary-light: #{$glacier};
+	--accent: #{$lotus}; 
+
 	--dmb:  #{$cobalt};
 	--dma:  #{$lotus};
-	--dmo:  #{$body};
-	--secondary-dark: #{$navy};
-	--secondary-light: #{$glacier};
+	--dmo:  white;
+
 	--white:   white;
 	--black:   black;
 	--charcoal:  #{$charcoal};
@@ -58,14 +57,15 @@ body {
 		--ash:    #{$pumice};
 		--pumice: #{$ash};
 
-		--body: var(--white);
+		--body: #{$basalt};
 		--primary: #{$aqua};
-		--accent: #{$cobalt};
-		--mast-accent: #{$aqua};
 		--secondary-dark: #{$glacier};
-		--mast-color: var(--black);
 		--secondary-light: #{$ash};
-	
-		color:    var(--black);
+		--accent: #{$hibiscus};
+
+		--mast-accent: #{$aqua};
+		--mast-color: var(--black);
+
+		color: var(--black);
 	}
 }
