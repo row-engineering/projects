@@ -16,6 +16,10 @@
 		display: block;
 		/* stylelint-disable-next-line declaration-no-important */
 		margin-bottom: 40px !important;
+
+		.dark-mode & {
+			filter: grayscale(1) invert(1);
+		}
 	}
 
 	p {
