@@ -44,7 +44,7 @@
 			const darkModeVersion = this.darkMode ? '-white' : ''
 
 			return `
-				<source media="(min-width: 768px)" srcset="${basePath}/companies-desktop${darkModeVersion}.webp">
+				<source media="(min-width: 500px)" srcset="${basePath}/companies-desktop${darkModeVersion}.webp">
 				<source srcset="${basePath}/companies-mobile${darkModeVersion}.webp">
 				<img src="${basePath}/companies-desktop${darkModeVersion}.webp" alt="Logos from common companies where our readers work: Meta, Microsoft, Amazon, Open AI, Nvidia, GitHub, ByteDance, TSMC" loading="lazy">
 			`
