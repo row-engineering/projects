@@ -26,6 +26,11 @@
 	}
 
 	@media (min-width: 500px) {
+		&__container {
+			max-width: 620px;
+			margin: 0 auto;
+		}
+
 		h5 {
 			text-align: left;
 			max-width: none;
@@ -42,19 +47,19 @@
 					min-width: 150px;
 					margin-bottom: 0;
 					margin-right: 25px;
-	
+
 					&--invalid .form__field__error {
 						position: absolute;
 					}
 				}
-	
+
 				&__submit {
 					margin-top: 0;
-	
+
 					&__btn {
 						width: 100%;
 					}
-	
+
 					&__success {
 						display: none;
 						position: absolute;
@@ -66,10 +71,10 @@
 					}
 				}
 			}
-	
+
 			&.form--submitted {
 				position: relative;
-				
+
 				.form__submit__success {
 					display: block;
 					text-align: left;
@@ -87,7 +92,7 @@
 	@media (min-width: $desktop) {
 		display: grid;
 		grid-template-columns: repeat(16, 1fr);
-		
+
 		&__container {
 			grid-column: 5 / span 8;
 		}
