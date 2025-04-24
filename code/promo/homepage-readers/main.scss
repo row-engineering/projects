@@ -6,10 +6,11 @@
 	border-bottom: 4px solid var(--bright);
 
 	h5 {
-		font-size: 2rem;
+		font-size: 1.6rem;
 		line-height: 1.2;
 		text-align: center;
-		margin-bottom: 30px;
+		max-width: 300px;
+		margin: 0 auto 30px;
 	}
 
 	picture {
@@ -24,49 +25,58 @@
 		margin-bottom: 15px;
 	}
 
-	form {
-		display: flex;
-		align-items: flex-end;
-
+	@media (min-width: 350px) {
 		.form {
-			&__field {
-				width: auto;
-				flex-grow: 1;
-				min-width: 200px;
-				margin-bottom: 0;
-				margin-right: 25px;
+			display: flex;
+			align-items: flex-end;
 
-				&--invalid .form__field__error {
-					position: absolute;
+			.form {
+				&__field {
+					width: auto;
+					flex-grow: 1;
+					min-width: 150px;
+					margin-bottom: 0;
+					margin-right: 25px;
+	
+					&--invalid .form__field__error {
+						position: absolute;
+					}
+				}
+	
+				&__submit {
+					margin-top: 0;
+	
+					&__btn {
+						width: 100%;
+					}
+	
+					&__success {
+						display: none;
+						position: absolute;
+						width: 100%;
+						bottom: -20px;
+						right: 0;
+						margin: 0;
+						text-align: right;
+					}
 				}
 			}
-
-			&__submit {
-				margin-top: 0;
-
-				&__btn {
-					width: 100%;
-				}
-
-				&__success {
-					display: none;
-					position: absolute;
-					width: 100%;
-					bottom: -20px;
-					right: 0;
-					margin: 0;
-					text-align: right;
+	
+			&.form--submitted {
+				position: relative;
+				
+				.form__submit__success {
+					display: block;
+					text-align: left;
 				}
 			}
 		}
+	}
 
-		&.form--submitted {
-			position: relative;
-			
-			.form__submit__success {
-				display: block;
-				text-align: left;
-			}
+	@media (min-width: $tablet) {
+		h5 {
+			font-size: 2rem;
+			max-width: none;
 		}
 	}
 
@@ -75,7 +85,7 @@
 		grid-template-columns: repeat(16, 1fr);
 		
 		&__container {
-			grid-column: 5 / span 12;
+			grid-column: 5 / span 8;
 		}
 
 		h5 {
@@ -84,15 +94,6 @@
 
 		p {
 			margin-bottom: 10px;
-		}
-	}
-
-	@media (min-width: $xlarge) {
-		display: grid;
-		grid-template-columns: repeat(16, 1fr);
-		
-		&__container {
-			grid-column: 5 / span 8;
 		}
 	}
 }
