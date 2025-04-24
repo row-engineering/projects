@@ -25,7 +25,12 @@
 		margin-bottom: 15px;
 	}
 
-	@media (min-width: 350px) {
+	@media (min-width: 500px) {
+		h5 {
+			text-align: left;
+			max-width: none;
+		}
+
 		.form {
 			display: flex;
 			align-items: flex-end;
@@ -76,7 +81,6 @@
 	@media (min-width: $tablet) {
 		h5 {
 			font-size: 2rem;
-			max-width: none;
 		}
 	}
 
@@ -86,10 +90,6 @@
 		
 		&__container {
 			grid-column: 5 / span 8;
-		}
-
-		h5 {
-			text-align: left;
 		}
 
 		p {
