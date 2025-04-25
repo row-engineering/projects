@@ -17,7 +17,7 @@
 				<div class="readers-promo">
 					<div class="readers-promo__container">
 						<h5>Our stories are trusted by readers across the tech industry</h5>
-						<picture class="image unloaded">
+						<picture class="image">
 							${this.getPictureSource()}
 						</picture>
 						<p>Receive the next story they read in your inbox</p>
@@ -41,12 +41,12 @@
 
 		getPictureSource() {
 			const basePath = `${_row.fastlyCDN}/projects/code/promo/homepage-readers/assets`
-			const darkModeVersion = this.darkMode ? '-white' : ''
+			const version = this.darkMode ? 'white' : 'color'
 
 			return `
-				<source media="(min-width: 500px)" srcset="${basePath}/companies-desktop${darkModeVersion}.webp">
-				<source srcset="${basePath}/companies-mobile${darkModeVersion}.webp">
-				<img src="${basePath}/companies-desktop${darkModeVersion}.webp" alt="Logos from common companies where our readers work: Meta, Microsoft, Amazon, Open AI, Nvidia, GitHub, ByteDance, TSMC" loading="lazy">
+				<source media="(min-width: 500px)" srcset="${basePath}/desktop-companies-${version}.webp">
+				<source srcset="${basePath}/mobile-companies-${version}.webp">
+				<img src="${basePath}/desktop-companies-${version}.webp" alt="Logos from common companies where our readers work: Meta, Microsoft, Amazon, Open AI, Nvidia, GitHub, ByteDance, TSMC" loading="lazy">
 			`
 		},
 
