@@ -10,7 +10,7 @@ const textGraphics = {
       .text-me-too span::after {
         content: '';
         display: block;
-        background: var(--bright);
+        background: var(--primary);
         position: absolute;
         top: 50%;
         transform: translate3d(0, -50%, 0) scale3d(0, 1, 1);
@@ -115,72 +115,72 @@ const textGraphics = {
         animation: tenth-char 3s ease infinite;
       }
       @keyframes first-char {
-        0% { fill: var(--bright); }
-        9.9% { fill: var(--bright); }
+        0% { fill: var(--primary); }
+        9.9% { fill: var(--primary); }
         10% { fill: var(--black, black); }
         100% { fill: var(--black, black); }
       }
       @keyframes second-char {
         0% { fill: var(--black, black); }
         9.9% { fill: var(--black, black); }
-        10% { fill: var(--bright); }
-        19.9% { fill: var(--bright); }
+        10% { fill: var(--primary); }
+        19.9% { fill: var(--primary); }
         50% { fill: var(--black, black); }
       }
       @keyframes third-char {
         0% { fill: var(--black, black); }
         19.9% { fill: var(--black, black); }
-        20% { fill: var(--bright); }
-        29.9% { fill: var(--bright); }
+        20% { fill: var(--primary); }
+        29.9% { fill: var(--primary); }
         30% { fill: var(--black, black); }
       }
       @keyframes fourth-char {
         0% { fill: var(--black, black); }
         29.9% { fill: var(--black, black); }
-        30% { fill: var(--bright); }
-        39.9% { fill: var(--bright); }
+        30% { fill: var(--primary); }
+        39.9% { fill: var(--primary); }
         40% { fill: var(--black, black); }
       }
       @keyframes fifth-char {
         0% { fill: var(--black, black); }
         39.9% { fill: var(--black, black); }
-        40% { fill: var(--bright); }
-        49.9% { fill: var(--bright); }
+        40% { fill: var(--primary); }
+        49.9% { fill: var(--primary); }
         50% { fill: var(--black, black); }
       }
       @keyframes sixth-char {
         0% { fill: var(--black, black); }
         49.9% { fill: var(--black, black); }
-        50% { fill: var(--bright); }
-        59.9% { fill: var(--bright); }
+        50% { fill: var(--primary); }
+        59.9% { fill: var(--primary); }
         60% { fill: var(--black, black); }
       }
       @keyframes seventh-char {
         0% { fill: var(--black, black); }
         59.9% { fill: var(--black, black); }
-        60% { fill: var(--bright); }
-        69.9% { fill: var(--bright); }
+        60% { fill: var(--primary); }
+        69.9% { fill: var(--primary); }
         70% { fill: var(--black, black); }
       }
       @keyframes eighth-char {
         0% { fill: var(--black, black); }
         69.9% { fill: var(--black, black); }
-        70% { fill: var(--bright); }
-        79.9% { fill: var(--bright); }
+        70% { fill: var(--primary); }
+        79.9% { fill: var(--primary); }
         80% { fill: var(--black, black); }
       }
       @keyframes ninth-char {
         0% { fill: var(--black, black); }
         79.9% { fill: var(--black, black); }
-        80% { fill: var(--bright); }
-        89.9% { fill: var(--bright); }
+        80% { fill: var(--primary); }
+        89.9% { fill: var(--primary); }
         90% { fill: var(--black, black); }
       }
       @keyframes tenth-char {
         0% { fill: var(--black, black); }
         89.9% { fill: var(--black, black); }
-        90% { fill: var(--bright); }
-        99.9% { fill: var(--bright); }
+        90% { fill: var(--primary); }
+        99.9% { fill: var(--primary); }
         100% { fill: var(--black, black); }
       }
     `,
@@ -214,7 +214,7 @@ const textGraphics = {
       }
       .text-henan span:first-child .cc-graphic__char:last-child::after {
         content: 'nán';
-        color: var(--bright);
+        color: var(--primary);
       }
       .text-henan > .cc-graphic__char:last-child::after {
         content: 'The Netherlands';
@@ -224,7 +224,7 @@ const textGraphics = {
       }
       .text-henan span:last-child .cc-graphic__char:last-child::after {
         content: 'lán';
-        color: var(--bright);
+        color: var(--primary);
       }
       .text-henan .cc-graphic__arrow {
         transform: rotate(-90deg);

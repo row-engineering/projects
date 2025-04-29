@@ -16,11 +16,11 @@ body.dark-mode {
   --pumice: #{$ash};
   --body: #{$basalt};
   --mast-color: var(--black);
-  --bright: var(--dma);
+  --primary: var(--dma);
   --accent: var(--pumice);
 	--mast-accent: var(--dma);
 	--mast-color: white;
-	--pastel: #{$ash};
+	--secondary-light: #{$ash};
   color: var(--black);
 }
 
@@ -84,7 +84,7 @@ body.dark-mode {
 	&__prompt {
 		display: flex;
     flex-direction: column-reverse;
-    color: var(--bright);
+    color: var(--primary);
 		font-weight: normal;
 		margin-bottom: 20px;
 
@@ -139,8 +139,8 @@ body.dark-mode {
 
 		&.button--selected {
 			color: black;
-			background-color: var(--bright);
-			border-color: var(--bright);
+			background-color: var(--primary);
+			border-color: var(--primary);
 		}
 
 		@media (max-width: 375px) {
@@ -169,8 +169,8 @@ body.dark-mode {
 
 			&.button--selected:hover:not(:disabled) {
 				color: black;
-				background-color: var(--bright);
-				border-color: var(--bright);
+				background-color: var(--primary);
+				border-color: var(--primary);
 			}
 		}
 	}
@@ -208,7 +208,7 @@ body.dark-mode {
 			}
 
 			&.saturate {
-				border: 1px solid var(--pastel);
+				border: 1px solid var(--secondary-light);
 
 				img {
 					filter: saturate(1) brightness(1.1);

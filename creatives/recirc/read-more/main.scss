@@ -3,12 +3,12 @@
 
 .placement#read-more-article {
 	max-width: initial;
-	--bright: #{$primary};
-	--accent: #{$accent-pink};
+	--primary: #{$cobalt};
+	--accent: #{$lotus};
   
 	.dark-mode:not(.shadow-ban) & {
-	  --bright: #{$dm-primary};
-	  --accent: #{$dm-accent-pink};  
+	  --primary: #{$aqua};
+	  --accent: #{$hibiscus};  
 	}
   
 	.recirc {
@@ -17,7 +17,7 @@
 		padding: 34px 30px 50px;
 		border-radius: 10px;
 		overflow: visible;
-		background-color: var(--pastel);
+		background-color: var(--secondary-light);
 
 		article[data-flags*='has-custom-color-palette'] & {
 			background-color: transparent;
@@ -25,7 +25,7 @@
 		}
 
 		&__title {
-			color: var(--bright);
+			color: var(--primary);
 			margin-bottom: 1.2rem;
 			margin-top: 0;
 		}

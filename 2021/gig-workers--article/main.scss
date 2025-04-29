@@ -70,7 +70,7 @@ html {
 		}
 
 		&-heading {
-			color: var(--bright);
+			color: var(--primary);
 			font-size: 1.2rem;
 			padding: 25px 0 15px;
 			margin-top: 10px;
@@ -89,7 +89,7 @@ html {
 				margin: 0;
 
 				span {
-					color: var(--bright);
+					color: var(--primary);
 					font-weight: bold;
 				}
 
@@ -325,7 +325,7 @@ html {
     border-top: $default-border;
 
 		&-header {
-			color: var(--bright);
+			color: var(--primary);
 			text-align: center;
 			margin-bottom: 30px;
 		}
@@ -339,7 +339,7 @@ html {
 			}
 
 			span {
-				color: var(--bright);
+				color: var(--primary);
 			}
 
 			a {
@@ -403,7 +403,7 @@ html {
 					&--lg { font-size: 7.5rem; }
 
 					span {
-						color: var(--bright);
+						color: var(--primary);
 						background: linear-gradient(180deg, transparent 30%, var(--accent) 30%);
 					}
 				}
@@ -603,13 +603,13 @@ html {
 				height: 20px;
 				font-size: 1.2rem;
 				color: var(--white, white);
-				background: var(--bright);
+				background: var(--primary);
 				border-radius: 50%;
 				cursor: pointer;
 				transition: background-color ease-out 150ms, color ease-out 150ms;
 
 				&:hover {
-					color: var(--bright);
+					color: var(--primary);
 					background: var(--body);
 					border: $default-border;
 				}

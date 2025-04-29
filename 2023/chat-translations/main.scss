@@ -197,18 +197,18 @@
 
 		&.chat-msg--sender {
 			.chat-msg__content-container.translated {
-				background-color: var(--bright);
+				background-color: var(--primary);
 			}
 		}
 
 		&.chat-msg--recipient {
 			.chat-msg__content-container.translated {
-				color: var(--bright);
+				color: var(--primary);
 
 				ol,
 				ul {
 					> li::before {
-						color: var(--bright);
+						color: var(--primary);
 					}
 				}
 			}

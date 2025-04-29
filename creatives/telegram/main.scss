@@ -1,17 +1,17 @@
 @import '../../symlinked-styles/production/variables';
 .telegram-promo {
-  --bright: #{$primary};
-  --accent: #{$accent-pink};
+  --primary: #{$cobalt};
+  --accent: #{$lotus};
 
   .dark-mode:not(.shadow-ban) & {
-    --bright: #{$dm-primary};
-    --accent: #{$dm-accent-pink};  
+    --primary: #{$aqua};
+    --accent: #{$hibiscus};  
   }
 
   display: flex;
   padding: 20px 10px;
   border-top: $default-border;
-  border-bottom: 5px solid var(--bright);
+  border-bottom: 5px solid var(--primary);
 
   &__content {
     display: flex;

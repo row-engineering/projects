@@ -96,7 +96,7 @@ import chatData from './data'
 				const msgClass = isReplier ? 'chat-msgs--replier' : 'chat-msgs--sender'
 
 				convoHTML += `
-					<div class="chat-msgs ${msgClass}" data-total="${totalMsgs}" style="--avatar: '${emoji}'; --pastel: var(--pastel-${bgPalette});">
+					<div class="chat-msgs ${msgClass}" data-total="${totalMsgs}" style="--avatar: '${emoji}'; --secondary-light: var(--secondary-light-${bgPalette});">
 						${usernameHTML}
 						<div class="chat-msgs__content">
 							${messagesHTML}

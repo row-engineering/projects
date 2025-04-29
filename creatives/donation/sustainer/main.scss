@@ -1,16 +1,16 @@
 @import '../../../symlinked-styles/production/variables';
 
 .sustainer_campaign {
-  --bright: #{$primary};
-  --accent: #{$accent-pink};
+  --primary: #{$cobalt};
+  --accent: #{$lotus};
 
 	.dark-mode:not(.shadow-ban) & {
-    --pastel: #{$ash};
-    --bright: #{$dm-primary};
-    --accent: #{$dm-accent-pink};  
+    --secondary-light: #{$ash};
+    --primary: #{$aqua};
+    --accent: #{$hibiscus};  
 	}
 
-  background: var(--pastel);
+  background: var(--secondary-light);
   margin-bottom: 3.5rem;
   padding: 30px 20px;
   border-radius: 5px;
@@ -38,7 +38,7 @@
     }
 
     span {
-      color: var(--bright);
+      color: var(--primary);
     }
   }
 
@@ -60,7 +60,7 @@
       font-size: 1.2rem!important;
       width: 200px;
       color: var(--white, white);
-      border: 1px solid var(--bright);
+      border: 1px solid var(--primary);
       letter-spacing: .08em;
 
       &:hover {

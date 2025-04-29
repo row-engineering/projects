@@ -29,8 +29,8 @@ import chatData from './data'
 		},
 
 		insertChat(container, content) {
-			const senderColor = content.config.sender.color ? content.config.sender.color : 'var(--bright)'
-			const recipientColor = content.config.recipient.color ? content.config.recipient.color : 'var(--pastel)'
+			const senderColor = content.config.sender.color ? content.config.sender.color : 'var(--primary)'
+			const recipientColor = content.config.recipient.color ? content.config.recipient.color : 'var(--secondary-light)'
 			const senderTextColor = content.config.sender.textColor ? content.config.sender.textColor : 'var(--white, white)'
 			const recipientTextColor = content.config.recipient.textColor ? content.config.recipient.textColor : 'var(--black, black)'
 

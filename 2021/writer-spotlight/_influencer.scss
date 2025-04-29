@@ -38,7 +38,7 @@
     margin: 0 -5px;
     width: 100vw;
 
-    &__wrapper { border-bottom: 1px solid var(--bright); }
+    &__wrapper { border-bottom: 1px solid var(--primary); }
 
     &__section { display: flex; }
 
@@ -67,7 +67,7 @@
             width: 56px;
 
             &-wrapper {
-              border: 1px solid var(--bright);
+              border: 1px solid var(--primary);
               border-radius: 50%;
               padding: 1px;
             }
@@ -103,13 +103,13 @@
       .share-btns__btn:first-child { margin-left: 0; }
 
       .share-icon {
-        background-color: var(--bright);
+        background-color: var(--primary);
         padding: 15px;
 
         &:first-child::after {
           content: 'Share This';
           font-family: $monospace;
-          color: var(--bright);
+          color: var(--primary);
           font-size: 1rem;
           letter-spacing: 1px;
           text-transform: uppercase;
@@ -135,7 +135,7 @@
   &-header {
     &__person,
     &__meta {
-      color: var(--bright);
+      color: var(--primary);
     }
 
     &__person {
@@ -180,7 +180,7 @@
   &-content {
     &__img {
       margin: 0 -15px;
-      border: 1px solid var(--bright);
+      border: 1px solid var(--primary);
 
       &-container { margin-bottom: 30px;}
 
@@ -200,7 +200,7 @@
         margin-top: 10px;
 
         &-likes {
-          color: var(--bright);
+          color: var(--primary);
           font-size: 1.2rem;
 
           &:not(:empty) {
@@ -214,7 +214,7 @@
         }
 
         a {
-          color: var(--bright);
+          color: var(--primary);
           border-bottom: none;
         }
       }
@@ -255,7 +255,7 @@
         line-height: 1.2;
 
         a {
-          color: var(--bright);
+          color: var(--primary);
           border-bottom: 0;
         }
       }

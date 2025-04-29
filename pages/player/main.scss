@@ -21,7 +21,7 @@ body.dark-mode:not(.shadow-ban) {
   }
 
   .masthead {
-    --bright: white;
+    --primary: white;
     background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4) 0%, $transparent-white 100%);
 
     &-content {
@@ -48,7 +48,7 @@ body.dark-mode:not(.shadow-ban) {
     height: calc(100vh + var(--listOverflow, 0px));
     margin-top: 0;
     padding: 0;
-    --bright: #0DCC6C;
+    --primary: #0DCC6C;
   }
 
   article {
@@ -104,8 +104,8 @@ body.hide-tracklist {
     }
 
     &:hover svg {
-      fill: var(--bright);
-      stroke: var(--bright);
+      fill: var(--primary);
+      stroke: var(--primary);
     }
   }
 
@@ -437,7 +437,7 @@ body.hide-tracklist {
         }
 
         &:hover {
-          border-color: var(--bright);
+          border-color: var(--primary);
         }
       }
 
@@ -450,7 +450,7 @@ body.hide-tracklist {
 
         .song-progress {
           display: block;
-          background-color: var(--bright);
+          background-color: var(--primary);
           width: 0%;
           height: 5px;
         }
@@ -530,7 +530,7 @@ body.hide-tracklist {
 
         &.active {
           h2 {
-            color: var(--bright);
+            color: var(--primary);
           }
         }
       }
@@ -543,7 +543,7 @@ body.hide-tracklist {
       font-size: 1.2rem;
 
 			a {
-				color: var(--bright);
+				color: var(--primary);
 			}
     }
   }

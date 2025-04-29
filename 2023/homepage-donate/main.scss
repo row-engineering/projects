@@ -6,7 +6,7 @@
 	background: var(--accent);
 	border: 1px solid var(--black);
 	border-radius: 12px;
-	box-shadow: 8px 8px 0px 0px var(--bright);
+	box-shadow: 8px 8px 0px 0px var(--primary);
 	overflow: hidden;
 	transform: translateZ(0); // 🙄 Safari
 
@@ -26,7 +26,7 @@
 			height: 120%;
 			top: -10%;
 			left: -10%;
-			fill: var(--bright);
+			fill: var(--primary);
 		}
 
 		&::after {
@@ -48,7 +48,7 @@
 		margin-bottom: 15px;
 
 		strong {
-			color: var(--bright);
+			color: var(--primary);
 		}
 	}
 
@@ -61,7 +61,7 @@
 			border: $default-border;
 
 			&:hover {
-				color: var(--bright);
+				color: var(--primary);
 				background-color: var(--white);
 			}
 		}

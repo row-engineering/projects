@@ -37,7 +37,7 @@
       font-size: 8rem;
       line-height: 1;
       font-weight: bold;
-      color: var(--bright);
+      color: var(--primary);
       margin-bottom: 0;
 
       &--sm { font-size: 5rem; }
@@ -45,7 +45,7 @@
 
       a {
         border-bottom: 0;
-        color: var(--bright);
+        color: var(--primary);
       }
     }
   }
@@ -97,7 +97,7 @@
 
     &__btn {
       font-family: $sans-serif;
-      color: var(--bright);
+      color: var(--primary);
       height: 34px;
       width: 25px;
       font-size: 22px;
@@ -126,7 +126,7 @@
         cursor: pointer;
 
         &--active {
-          background: var(--bright);
+          background: var(--primary);
           transform: scale(1.5);
         }
       }
@@ -141,10 +141,10 @@
     &--xl { display: none; }
 
     a {
-      color: var(--bright);
+      color: var(--primary);
       font-size: 1.2rem;
       border-bottom: 0;
-      &:hover { border-bottom: 1px solid var(--bright); }
+      &:hover { border-bottom: 1px solid var(--primary); }
 	  }
   }
 

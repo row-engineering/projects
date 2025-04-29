@@ -25,7 +25,7 @@
   max-width: 250px !important;
   min-height: 200px;
   border-radius: 35px;
-  border-color: var(--bright);
+  border-color: var(--primary);
 }
 
 #row-connectivity > figure:nth-child(2) .image__wrapper {

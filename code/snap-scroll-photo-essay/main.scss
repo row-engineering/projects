@@ -9,7 +9,7 @@
 }
 
 .chevron {
-	stroke: var(--bright);
+	stroke: var(--primary);
 	stroke-width: 2;
 }
 
@@ -34,7 +34,7 @@
 		&-content {
 			width: calc(100% - 40px);
 			max-width: $media-max-width;
-			border-bottom: 2px solid var(--bright);
+			border-bottom: 2px solid var(--primary);
 		}
 	}
 
@@ -364,7 +364,7 @@
 				align-items: center;
 				width: 24px;
 				height: 24px;
-				background-color: var(--bright);
+				background-color: var(--primary);
 				margin-left: 10px;
 				position: relative;
 				top: 2px;
@@ -421,7 +421,7 @@
 		}
 
 		span {
-			color: var(--bright);
+			color: var(--primary);
 			font-size: 1rem;
 			line-height: 1.25;
 			margin-top: 10px;

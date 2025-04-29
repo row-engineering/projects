@@ -44,7 +44,7 @@ const WhatsAppPromo = {
             Join our WhatsApp channel to follow our biggest stories.
 						</div>
           </div>
-          <svg class="whatsapp-promo__arrow" width="26" height="15" viewBox="0 0 26 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L13 13L25 1" stroke="var(--bright)" stroke-width="2"></path></svg>
+          <svg class="whatsapp-promo__arrow" width="26" height="15" viewBox="0 0 26 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L13 13L25 1" stroke="var(--primary)" stroke-width="2"></path></svg>
 				</a>
 			`
 			container.insertAdjacentHTML('beforeend', markup)

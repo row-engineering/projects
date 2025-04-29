@@ -9,7 +9,7 @@ $red:        #F42539;
 $dark-red:   #C31E2E;
 
 html {
-	--bright: #{$skype-blue};
+	--primary: #{$skype-blue};
 
 	scroll-behavior: smooth;
 }
@@ -645,7 +645,7 @@ html {
 				cursor: pointer;
 
 				&:focus {
-					outline-color: var(--bright);
+					outline-color: var(--primary);
 				}
 			}
 
@@ -945,8 +945,8 @@ html {
 
 			@media (hover: hover) {
 				&__cta:hover .skype-player__cta__msg-text {
-					color: var(--bright);
-					// border-bottom: 1px solid var(--bright);
+					color: var(--primary);
+					// border-bottom: 1px solid var(--primary);
 					// transform: translateY(0.5px);
 				}
 

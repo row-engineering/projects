@@ -11,7 +11,7 @@ html {
 	/* Article Overrides */
 
 	&:not(.mast-ahoy) .masthead {
-		--bright: white;
+		--primary: white;
 
 		&-eyebrow {
 			color: white;
@@ -41,7 +41,7 @@ html {
 
 			&__section span,
 			&__section a {
-				color: var(--bright);
+				color: var(--primary);
 				background: var(--white, white);
 				border-bottom: none;
 			}
@@ -229,7 +229,7 @@ html {
 			bottom: -20px;
 			left: 50%;
 			transform: translateX(-50%);
-			background: var(--bright);
+			background: var(--primary);
 			height: 35px;
     	width: 115px;
 			padding: 12px 35px 12px 20px;

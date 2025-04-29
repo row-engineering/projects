@@ -12,7 +12,7 @@ body.blackouts.dark-mode {
   --pumice: #{$ash};
   --body: var(--white);
   --mast-color: var(--black);
-  --bright: #0DCC6C;
+  --primary: #0DCC6C;
   --accent: var(--pumice);
 	--mast-accent: #0DCC6C;
   --dmb: #0DCC6C;
@@ -213,7 +213,7 @@ body.blackouts.dark-mode {
 
     > h5 {
       font-family: $monospace;
-      color: var(--bright);
+      color: var(--primary);
       font-size: 1.2rem;
       letter-spacing: 1px;
       text-transform: uppercase;
@@ -230,7 +230,7 @@ body.blackouts.dark-mode {
         align-items: center;
         width: 24px;
         height: 24px;
-        background-color: var(--bright);
+        background-color: var(--primary);
         margin-left: 10px;
         position: relative;
         top: 2px;
@@ -476,7 +476,7 @@ body.blackouts.dark-mode {
         position: absolute;
         background: var(--body);
         bottom: 0;
-        border-bottom: 2px solid var(--bright);
+        border-bottom: 2px solid var(--primary);
         transform: translateY(0%);
         transition: transform 300ms $outexpo;
 

@@ -2,10 +2,10 @@
   padding: 30px 20px;
 }
 .founders-note__header-meta .meta-header__text {
-  color: var(--bright);
+  color: var(--primary);
 }
 .founders-note__header-title {
-  color: var(--bright);
+  color: var(--primary);
   font-size: 2.8rem;
   line-height: 1;
   font-weight: bold;
@@ -26,7 +26,7 @@
   margin-bottom: 30px;
 }
 .founders-note__content-graphic iframe {
-  border: 1px solid var(--bright);
+  border: 1px solid var(--primary);
 }
 .founders-note__content-note__text {
   margin-bottom: 30px;
@@ -71,7 +71,7 @@
   width: 30px;
   height: 14px;
   margin-top: 5px;
-  stroke: var(--bright);
+  stroke: var(--primary);
 }
 .founders-note__content-note__signoff > div {
   display: flex;
@@ -81,7 +81,7 @@
   width: 90px;
   border-radius: 50%;
   overflow: hidden;
-  border: 1px solid var(--bright);
+  border: 1px solid var(--primary);
 }
 .founders-note__content-note__signoff__img {
   height: 100%;
@@ -98,7 +98,7 @@
   display: block;
 }
 .founders-note__content-note__signoff__author-name {
-  color: var(--bright);
+  color: var(--primary);
   font-weight: bold;
 }
 @media (min-width: 768px) {

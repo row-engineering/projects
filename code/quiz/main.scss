@@ -80,7 +80,7 @@ $wrong-red: #D74E45;
 				li {
 					font-family: $sans-serif;
 					background-color: var(--body);
-					border: 1px solid var(--bright);
+					border: 1px solid var(--primary);
 					border-radius: 10px;
 					transition: background-color 300ms ease;
 
@@ -142,7 +142,7 @@ $wrong-red: #D74E45;
 			}
 
 			&__answer {
-				background: var(--pastel);
+				background: var(--secondary-light);
 				font-size: 1.8rem;
 				margin-top: 30px;
 				max-height: 0;
@@ -168,7 +168,7 @@ $wrong-red: #D74E45;
 
 			&:not(.answered) {
 				.quiz-q__options li:hover {
-					background-color: var(--bright);
+					background-color: var(--primary);
 
 					button {
 						color: var(--white);
@@ -248,7 +248,7 @@ $wrong-red: #D74E45;
 		}
 
 		&__count {
-			color: var(--bright);
+			color: var(--primary);
 			display: block;
 			font-weight: bold;
 			font-size: 3.2rem;
@@ -305,7 +305,7 @@ $wrong-red: #D74E45;
 				margin-bottom: 30px;
 
 				span {
-					color: var(--bright);
+					color: var(--primary);
 					font-weight: bold;
 				}
 			}

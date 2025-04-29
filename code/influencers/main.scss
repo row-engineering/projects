@@ -45,7 +45,7 @@
     --mast-accent: var(--white, white);
 
     position: fixed;
-    background: var(--bright);
+    background: var(--primary);
 
     &-content { padding: 10px 0; }
 
@@ -57,7 +57,7 @@
 
         .search-form__submit {
           background-color: var(--white, white);
-          color: var(--bright);
+          color: var(--primary);
         }
 
         input[name="search"] { color: var(--white, white); }

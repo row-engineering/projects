@@ -82,7 +82,7 @@ export const InlineNewsletter = {
 							</span>
 						</div>
 						<div class="inline-newsletter__form">
-							<form data-newsletter-id="${this.nlConfig.id}" class="newsletter-form form form--short form--bright" action="https://gmail.us20.list-manage.com/subscribe/post?u=c76200c89df50977d8e39d720&amp;id=${this.nlConfig.listId}" method="post" data-location="Article Sticky Bar">
+							<form data-newsletter-id="${this.nlConfig.id}" class="newsletter-form form form--short form--primary" action="https://gmail.us20.list-manage.com/subscribe/post?u=c76200c89df50977d8e39d720&amp;id=${this.nlConfig.listId}" method="post" data-location="Article Sticky Bar">
 								<div class="newsletter-form__field form__field form__field--email">
 									<label for="email-sticky">Email</label>
 									<input id="email-sticky" name="email-sticky" type="email" autocomplete="email" required="" onblur="if(this.value==''){this.style.background='transparent';}" onfocus="this.style.background='white'">

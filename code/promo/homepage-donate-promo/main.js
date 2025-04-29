@@ -6,8 +6,8 @@ if (mainCC) {
 	const version = scriptUrl.searchParams.get('ver')
 	let iframe = 'light-promo'
 	switch(version) {
-		case 'bright':
-			iframe = 'bright-promo'
+		case 'primary':
+			iframe = 'primary-promo'
 			break;
 		case 'white':
 			iframe = 'light-promo'

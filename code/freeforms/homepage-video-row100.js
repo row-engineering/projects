@@ -30,7 +30,7 @@ var row100Video = {
             z-index: 1;
             pointer-events: none;
             overflow: hidden;
-            border: 1px solid var(--bright);
+            border: 1px solid var(--primary);
         }
         #featured-video-player iframe {
             width: 100%;

@@ -28,13 +28,13 @@
 		}
 
 		&__submit input {
-			color: var(--bright);
+			color: var(--primary);
 			background: var(--white, white);
 			width: auto;
 
 			&:hover:not(:disabled) {
 				color: var(--white, white);
-				background: var(--bright);
+				background: var(--primary);
 				border: 1px solid var(--white, white);
 			}
 		}

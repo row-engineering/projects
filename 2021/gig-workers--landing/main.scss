@@ -7,9 +7,9 @@ html {
 }
 
 .gig-workers {
-	--bright: #EF7F31;
+	--primary: #EF7F31;
 	--body: #F3FFF9;
-	--mast-accent: var(--bright);
+	--mast-accent: var(--primary);
 
 	/* Article Overrides */
 
@@ -231,7 +231,7 @@ html {
 				transition: color 150ms ease;
 
 				&:hover {
-					color: var(--bright);
+					color: var(--primary);
 				}
 			}
 
@@ -244,7 +244,7 @@ html {
 					width: 15px;
 					height: 15px;
 					margin-left: 8px;
-					fill: var(--bright);
+					fill: var(--primary);
 					transition: fill 150ms ease;
 				}
 			}
@@ -312,7 +312,7 @@ html {
 		display: none;
 
 		svg {
-			fill: var(--bright);
+			fill: var(--primary);
 			transition: transform 150ms ease;
 		}
 
@@ -330,7 +330,7 @@ html {
 			}
 
 			a:hover svg {
-				fill: var(--bright);
+				fill: var(--primary);
 			}
 		}
 	}
@@ -387,7 +387,7 @@ html {
 			}
 
 			&:hover {
-				color: var(--bright);
+				color: var(--primary);
 			}
 
 			&:last-child {
@@ -395,7 +395,7 @@ html {
 			}
 
 			span {
-				color: var(--bright);
+				color: var(--primary);
 				font-weight: bold;
 			}
 		}
@@ -465,12 +465,12 @@ html {
 		}
 
 		&-stat {
-			color: var(--bright);
+			color: var(--primary);
 			line-height: 1.16;
 			text-transform: none;
 
 			&:visited {
-				color: var(--bright);
+				color: var(--primary);
 			}
 
 			&:hover {
@@ -486,7 +486,7 @@ html {
 			line-height: 1.2;
 
 			strong {
-				color: var(--bright);
+				color: var(--primary);
 			}
 		}
 
@@ -517,7 +517,7 @@ html {
 		&-link {
 			position: absolute;
 			display: inline-block;
-			background-color: var(--bright);
+			background-color: var(--primary);
 			font-size: 1.2rem;
 			line-height: 15px;
 			padding: 7px 10px;
@@ -544,11 +544,11 @@ html {
 				border: $default-border;
 
 				&:visited {
-					color: var(--bright);
+					color: var(--primary);
 				}
 
 				svg {
-					fill: var(--bright);
+					fill: var(--primary);
 				}
 			}
 		}
@@ -676,7 +676,7 @@ html {
 
 		a {
 			color: var(--white, white);
-			background: linear-gradient(180deg, transparent 20%, var(--bright) 20%);
+			background: linear-gradient(180deg, transparent 20%, var(--primary) 20%);
 			border: none;
 			transition: color 150ms ease, background 150ms ease;
 
@@ -687,7 +687,7 @@ html {
 		}
 
 		strong {
-			color: var(--bright);
+			color: var(--primary);
 		}
 
 		@media (min-width: $tablet) {

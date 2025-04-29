@@ -16,7 +16,7 @@ h1.page-heading__title {
 	hr:first-of-type {
 		height: 3px;
 		margin: 40px auto 35px;
-		background-color: var(--bright);
+		background-color: var(--primary);
 
 		&~p {
 			font-family: $serif;
@@ -27,11 +27,11 @@ h1.page-heading__title {
 		margin-top: 40px;
 		padding: 20px 25px 25px;
 		border-radius: 10px;
-		background: var(--pastel);
+		background: var(--secondary-light);
 
 		h3 {
 			margin-top: 0;
-			color: var(--bright);
+			color: var(--primary);
 		}
 
 		p {

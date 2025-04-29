@@ -5,7 +5,7 @@
 body.blackouts.dark-mode:not(.shadow-ban) {
   // always dark mode
 	--dmb: #0DCC6C;
-	--bright: var(--dmb);
+	--primary: var(--dmb);
   --white: #{$basalt};
   --black: #EEE;
   --charcoal: #DDD;
@@ -14,7 +14,7 @@ body.blackouts.dark-mode:not(.shadow-ban) {
   --pumice: #{$ash};
   --body: var(--white);
   --mast-color: var(--black);
-	--mast-accent: var(--bright);
+	--mast-accent: var(--primary);
   --accent: var(--pumice);
   color: var(--black);
 }

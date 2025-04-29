@@ -10,7 +10,7 @@ html {
 	/* ARTICLE OVERRIDES */
 
 	--body: #FFF3E4;
-	--bright: #F91313;
+	--primary: #F91313;
 
 	.progress-bar,
 	.masthead-eyebrow,
@@ -494,27 +494,27 @@ html {
 	}
 
 	&__company {
-		--company-bright: var(--bright);
-		--company-highlight: var(--pastel);
+		--company-primary: var(--primary);
+		--company-highlight: var(--secondary-light);
 
 		background: var(--white, white);
     padding: 45px 30px 25px;
 		margin-bottom: 35px;
     border: 2px solid var(--black, black);
-		box-shadow: 10px 10px 0px 0px var(--company-bright);
+		box-shadow: 10px 10px 0px 0px var(--company-primary);
 
 		&:nth-child(3n + 1) {
-			--company-bright: #F91313;
+			--company-primary: #F91313;
 			--company-highlight: #FFD8BC;
 		}
 
 		&:nth-child(3n + 2) {
-			--company-bright: #558001;
+			--company-primary: #558001;
 			--company-highlight: #E9F2D8;
 		}
 
 		&:nth-child(3n + 3) {
-			--company-bright: #FDA601;
+			--company-primary: #FDA601;
 			--company-highlight: #FBE6BE;
 		}
 
@@ -554,10 +554,10 @@ html {
 		}
 
 		a {
-			border-color: var(--company-bright);
+			border-color: var(--company-primary);
 
 			&:hover {
-				color: var(--company-bright);
+				color: var(--company-primary);
 			}
 		}
 
@@ -622,7 +622,7 @@ html {
 
 			p {
 				strong {
-					background-color: var(--company-bright);
+					background-color: var(--company-primary);
 				}
 
 				a {

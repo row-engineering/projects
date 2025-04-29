@@ -29,7 +29,7 @@
 		margin-bottom: 20px;
 
 		em {
-			color: var(--bright);
+			color: var(--primary);
 			font-style: normal;
 		}
 	}
@@ -58,7 +58,7 @@
 		width: 100%;
 		max-width: $maxwidth;
 		background: var(--body);
-		border-bottom: 2px solid var(--bright);
+		border-bottom: 2px solid var(--primary);
 		z-index: 10;
 		transition: top 150ms $outexpo;
 
@@ -88,11 +88,11 @@
 			}
 
 			&:hover {
-				color: var(--bright);
+				color: var(--primary);
 			}
 
 			&.selected {
-				color: var(--bright);
+				color: var(--primary);
 				pointer-events: none;
 			}
 		}
@@ -102,12 +102,12 @@
 
 	&__stat {
 		background: var(--white, white);
-    border: 2px solid var(--bright);
+    border: 2px solid var(--primary);
     padding: 30px;
 		margin: 30px auto;
 
 		&-stat {
-			color: var(--bright);
+			color: var(--primary);
 			text-transform: none;
 
 			&--sm { font-size: 4.5rem; }
