@@ -189,7 +189,7 @@
    }
   }
   
-  @media (min-width: $desktop) and (max-width: 1140px) {
+  @media (min-width: $desktop) and (max-width: 1060px) {
     &__container--scroll .inline-newsletter {
       left: 270px;
       max-width: $content-width--min-margin;
