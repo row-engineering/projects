@@ -189,12 +189,14 @@
    }
   }
   
-  @media (min-width: $desktop) and (max-width: 1060px) {
+  @media (min-width: $desktop) and (max-width: 1140px) {
     &__container--scroll .inline-newsletter {
       left: 270px;
       max-width: $content-width--min-margin;
     }
+  }
 
+  @media (min-width: $desktop) and (max-width: 1060px) {
     .inline-newsletter__media figure {
       bottom: 2px;
     }
