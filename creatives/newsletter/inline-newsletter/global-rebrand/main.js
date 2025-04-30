@@ -67,6 +67,11 @@ export const InlineNewsletter = {
 		let container = article.querySelector('.inline-newsletter__container--global:not(.loaded)')
 		if (container) {
 			container.classList.add('loaded')
+			let img = this.nlConfig.image
+			if (Array.isArray(img)) {
+				img = this.getGlobalPromoImg(img)
+			}
+
 			const markup = `
 				<div class="inline-newsletter inline-newsletter--${this.nlConfig.id}">
 					<button class="inline-newsletter__close" aria-label="close newsletter signup">
@@ -74,7 +79,7 @@ export const InlineNewsletter = {
 					</button>
 					<div class="inline-newsletter__media">
 						<figure>
-							<img width="345" height="840" src="${this.nlConfig.image}" alt="Preview of newsletter on mobile device with protective case that looks like a bunny" loading="lazy">
+							<img width="345" height="840" src="${img}" alt="Preview of newsletter on mobile device with a fun case" loading="lazy">
 						</figure>
 					</div>
 					<div class="inline-newsletter__content">
@@ -107,6 +112,19 @@ export const InlineNewsletter = {
 			container.style.display = 'block'
 		}
 	},
+
+	// get randomized global promo image based on week
+	getGlobalPromoImg(images) {
+		const currentDate = new Date();
+		const firstDayOfYear = new Date(currentDate.getFullYear(), 0, 1);
+		const firstDayOfYearDay = firstDayOfYear.getDay(); 
+		const firstDay = new Date(currentDate.getFullYear(), 0, 1 + ((11 - firstDayOfYearDay) % 7));
+		const diff = currentDate - firstDay;
+		const weekNumber = Math.floor(diff / (7 * 24 * 60 * 60 * 1000)) + 1;
+		
+		return images[weekNumber % images.length];
+	  },
+	  
 
 	initNewsletterForm() {
 		const form = this.element.querySelector('.inline-newsletter__container--global .newsletter-form')

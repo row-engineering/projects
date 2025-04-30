@@ -138,14 +138,14 @@
   &__media {
     display: none;
     position: relative;
-    width: 105px;
+    width: 140px;
     flex-shrink: 0;
     pointer-events: none;
-    margin-left: 20px;
 
     figure {
       position: absolute;
-      bottom: -16px;
+      bottom: -30px;
+      left: -40px;
     }
   }
 
@@ -167,11 +167,6 @@
 
     &__container--stick {
       top: 70px;
-    }
-
-    &__content {
-      margin-right: 20px;
-      margin-left: 20px;
     }
 
     &__media {
@@ -198,6 +193,10 @@
     &__container--scroll .inline-newsletter {
       left: 270px;
       max-width: $content-width--min-margin;
+    }
+
+    .inline-newsletter__media figure {
+      bottom: 2px;
     }
   }
 
