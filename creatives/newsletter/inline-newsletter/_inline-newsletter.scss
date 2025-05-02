@@ -87,7 +87,7 @@
       font-size: 2rem;
       font-weight: bold;
       color: $lotus;
-      line-height: 1.25;
+      line-height: 1.15;
       margin-bottom: 5px;
       display: inline-block;
     }
@@ -101,6 +101,7 @@
   &__form {
     .form {
       &__field {
+        max-width: 500px;
         margin-bottom: 15px;
 
         input {
@@ -165,6 +166,10 @@
 			}
 		}
 
+    &__form .form__field {
+      max-width: 400px;
+    }
+
     &__container--stick {
       top: 70px;
     }
@@ -197,7 +202,7 @@
   }
 
   @media (min-width: $desktop) and (max-width: 1060px) {
-    .inline-newsletter__media figure {
+  .inline-newsletter__media figure {
       bottom: 2px;
     }
   }
