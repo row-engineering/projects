@@ -26,6 +26,7 @@ window.subprops_config = {
 			'units': [
 				{
 					'id': 'end-of-year',
+					'label': 'End of Year Promo',
 					'url': '/wp-content/projects/creatives/donation/end-of-year/homepage/index.html',
 					"conditions": [{
 						"key": "time",
@@ -80,6 +81,7 @@ window.subprops_config = {
 			'units': [
 				{
 					'id': 'photo-contest',
+					'label': 'Photo Contest',
 					'url': '/wp-content/projects/creatives/photo-contest/index.html',
 					"conditions": [{
 						"key": "environment",
@@ -92,6 +94,7 @@ window.subprops_config = {
 			'units': [
 				{
 					'id': 'donation-2',
+					'label': 'Donation Promo',
 					'url': '/wp-content/projects/creatives/donation/donation-2/index.html',
 					"conditions": [{
 						"key": "environment",
@@ -104,6 +107,7 @@ window.subprops_config = {
 			'units': [
 				{
 					'id': 'end-of-year',
+					'label': 'End of Year Promo',
 					'url': '/wp-content/projects/creatives/donation/end-of-year/article/index.html',
 					"conditions": [{
 						"key": "time",
