@@ -13,15 +13,16 @@
 		},
 
 		insertPromo() {
+			const imgVersion = new Date().getHours() % 2 === 1 ? 'Color' : 'Black'
 			const promoHTML = `
 				<div class="readers-promo">
 					<div class="readers-promo__container">
 						<h5>Our stories are trusted by readers across the tech industry</h5>
 						<picture class="image">
-							${this.getPictureSource()}
+							${this.getPictureSource(imgVersion)}
 						</picture>
 						<p>Receive the next story they read in your inbox</p>
-						<form data-newsletter-id="global" data-action="subscribe_global" class="newsletter-form form form--short form--flex newsletter-form--confetti" action="https://restofworld.us20.list-manage.com/subscribe/post?u=c76200c89df50977d8e39d720&amp;id=b91e039431" method="post" data-location="Homepage Logos">
+						<form data-newsletter-id="global" data-location="Homepage Logos ${imgVersion}" data-action="subscribe_global" class="newsletter-form form form--short form--flex newsletter-form--confetti" action="https://restofworld.us20.list-manage.com/subscribe/post?u=c76200c89df50977d8e39d720&amp;id=b91e039431" method="post" data-location="Homepage Logos">
 							<div class="newsletter-form__field form__field form__field--email">
 								<label for="email-hp" aria-label="Email" aria-hidden="true">Email</label>
 								<input aria-label="Email" id="email-hp" name="email-hp" type="email" autocomplete="email" required="" onblur="if(this.value==''){this.style.background='transparent';}" onfocus="this.style.background='var(--body, white)'" style="background: transparent;">
@@ -39,9 +40,9 @@
 			this.container.insertAdjacentHTML('afterbegin', promoHTML)
 		},
 
-		getPictureSource() {
+		getPictureSource(imgVersion) {
 			const basePath = `${_row.fastlyCDN}/projects/code/promo/homepage-readers/assets`
-			const version = this.darkMode ? 'white' : 'color'
+			const version = this.darkMode ? 'white' : imgVersion.toLowerCase()
 
 			return `
 				<source media="(min-width: 500px)" srcset="${basePath}/desktop-companies-${version}.webp">
