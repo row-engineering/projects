@@ -46,11 +46,7 @@ window.subprops_config = {
 				{
 					'id': 'read-more',
 					'url': '/wp-content/projects/creatives/recirc/read-more/script.js'
-				},
-				{
-					'id': 'most-popular',
-					'url': '/wp-content/projects/creatives/recirc/most-popular/script.js'
-				},
+				}
 			]
 		},
 		'placement-2': {
