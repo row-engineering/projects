@@ -1,0 +1,44 @@
+@import '../../symlinked-styles/production/variables';
+
+.sharetools {
+    padding: 20px 15px;
+    background: var(--secondary-light);
+    border-radius: 5px;
+    margin-bottom: 30px;
+
+  &-promo {
+    display: flex;
+    padding: 20px 10px;
+    border-top: $default-border;
+    border-bottom: 5px solid var(--primary);
+
+    &__content {
+      display: flex;
+      align-items: center;
+      column-gap: 10px;
+    }
+
+    &__copy {
+      line-height: 1.2;
+      font-size: 1.6rem;
+      font-family: $sans-serif;
+    }
+
+    &__btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      min-width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--black, black);
+
+      svg {
+        width: 17px;
+        height: 21px;
+        padding-bottom: 2px;
+      }
+    }
+  }
+}
