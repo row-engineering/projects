@@ -14,6 +14,7 @@
 
     &__content {
       display: flex;
+      justify-content: space-between;
       align-items: center;
       column-gap: 10px;
     }
@@ -35,12 +36,17 @@
       border: 1px solid var(--black, black);
 
       svg {
-        width: 17px;
-        height: 21px;
+        stroke-width: 0;
+        width: 16px;
+        height: 23px;
         padding-bottom: 2px;
         fill: var(--black, black);
         stroke: var(--black, black);
       }
     }
+  }
+
+  @media (min-width: $fullwell) {
+    padding: 20px;
   }
 }
