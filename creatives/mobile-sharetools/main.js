@@ -39,7 +39,7 @@ const ShareTools = {
 			//socialTitle = socialTitle && socialTitle.getAttribute('content')
 			const title = article.querySelector('.post-header__text__title').textContent
 			const description = article.querySelector('.post-header__text__dek').textContent
-			
+
 			const markup = `
 			<div class="sharetools"> 
 				<div class="sharetools-promo__content">
@@ -56,17 +56,17 @@ const ShareTools = {
 
 			const shareBtn = container.querySelector('.sharetools .sharetools-promo__btn')
 			if (shareBtn) {
-				shareBtn.addEventListener('click', () => {
+				shareBtn.onclick = function () {
 					gtag('event', 'click_share', {
 						'position': 'footer'
 					})
-
-					try {
-						navigator.share({ title: shareBtn.dataset.title, text: shareBtn.dataset.description, url: shareBtn.dataset.link + '?utm_campaign=row_share_footer' });
-					} catch (err) {
-						console.error(err);
-					}
-				})
+					navigator.share({ title: shareBtn.dataset.title, text: shareBtn.dataset.description, url: shareBtn.dataset.link + '?utm_campaign=row_share_footer' })
+					.catch(error => {
+						if (error.name === 'AbortError') {
+							shareBtn.blur()
+						}
+					})
+				}
 			}
 		}
 	},
