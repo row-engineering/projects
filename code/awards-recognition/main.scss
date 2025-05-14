@@ -130,6 +130,10 @@
 		}
 	}
 
+	.footer {
+		--white: black;
+	}
+
 	@media (min-width: 500px) {
 		.page-heading {
 			h1 {
