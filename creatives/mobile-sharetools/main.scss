@@ -33,7 +33,16 @@
       min-width: 40px;
       height: 40px;
       border-radius: 50%;
-      border: 1px solid var(--black, black);
+      border: $default-border;
+
+      &:focus {
+        background-color: var(--primary);
+
+        svg {
+          fill: var(--white, white);
+          stroke: var(--white, white);
+        }
+      }
 
       svg {
         stroke-width: 0;
@@ -48,5 +57,18 @@
 
   @media (min-width: $fullwell) {
     padding: 20px;
+  }
+
+  @media (hover: hover) {
+    &-promo__btn {
+      &:hover {
+        background-color: var(--primary);
+
+        svg {
+          fill: var(--white, white);
+          stroke: var(--white, white);
+        }
+      }
+    }
   }
 }
