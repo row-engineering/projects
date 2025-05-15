@@ -41,11 +41,7 @@ window.subprops_config = {
 			'units': [
 				{
 					'id': 'mobile-sharetools',
-					'url': '/wp-content/projects/creatives/mobile-sharetools/script.js',
-					"conditions": [{
-						"key": "environment",
-						"match": ['stag', 'dev']
-					}]
+					'url': '/wp-content/projects/creatives/mobile-sharetools/script.js'
 				}
 			]
 		},

@@ -14,7 +14,7 @@
 
           const people = glossary.querySelectorAll('dt')
           people.forEach((person, i) => {
-            const imgURLRegex = `\\/uploads\\/[\\d]{4}\\/[\\d]{2}\\/[\\w\\-_]+\\.(jpg|jpeg|png|webp)`
+            const imgURLRegex = '\\/uploads\\/[\\d]{4}\\/[\\d]{2}\\/[\\w\\-_]+\\.(jpg|jpeg|png|webp)'
             if (window.glossaryimages[i] && glossaryimages[i].match(imgURLRegex)) {
               person.classList.add('glossaryimage')
               stylesheet.innerHTML += `.glossary .glossary__item:nth-child(${i + 1}) dt::before { background-image: url(${_row.fastlyCDN}${window.glossaryimages[i]}); }`

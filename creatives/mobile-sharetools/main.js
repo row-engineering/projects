@@ -44,7 +44,7 @@ const ShareTools = {
 			<div class="sharetools"> 
 				<div class="sharetools-promo__content">
 					<div class="sharetools-promo__copy">
-            			Enjoyed reading this story? Share it and support non-profit journalism.
+            			<b>Pass it on:</b> Share this story with someone who should read it.
 					</div>
 					<div class="sharetools-promo__btn" aria-label="share this story" data-link="${location.href}" data-title="${title}" data-description="${description}" tabindex='0' role='button'>
 						<svg data-icon="share"><use xlink:href="#share"></use></svg>
