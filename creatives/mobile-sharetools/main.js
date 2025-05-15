@@ -9,7 +9,7 @@ const ShareTools = {
 				return
 			}
 			const cacheString = window._row && window._row.cacheKey && window._row.cacheKey.projects ? '?cache=' + _row.cacheKey.projects : ''
-			fetch('/wp-content/projects/creatives/mobile-sharetools/style.css' + cacheString).then(response => response.text()).then(stylesheet => {
+			fetch(_row.cdn + '/wp-content/projects/creatives/mobile-sharetools/style.css' + cacheString).then(response => response.text()).then(stylesheet => {
 				var styleElement = document.createElement('style');
 				styleElement.textContent = stylesheet;
 				document.head.append(styleElement);
@@ -60,7 +60,7 @@ const ShareTools = {
 					gtag('event', 'click_share', {
 						'position': 'footer'
 					})
-					navigator.share({ title: shareBtn.dataset.title, text: shareBtn.dataset.description, url: shareBtn.dataset.link + '?utm_campaign=row_share_footer' })
+					navigator.share({ title: shareBtn.dataset.title, text: shareBtn.dataset.description, url: shareBtn.dataset.link + '?utm_campaign=sharetools_footer' })
 					.catch(error => {
 						if (error.name === 'AbortError') {
 							shareBtn.blur()
