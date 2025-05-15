@@ -29,7 +29,7 @@ import ScrollTrigger from '../../vendor/gsap/src/ScrollTrigger'
 							<div class="scrolly-video__text-wrapper">${t.innerText}</div>
 						</div>
 					`
-				})
+				}).join('')
 
 				const html = `
 					<div class="scrolly-video">
