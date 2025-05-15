@@ -12,7 +12,7 @@
 const ReadMore = {
 	init() {
 		const cacheString = window._row && window._row.cacheKey && window._row.cacheKey.projects ? '?cache=' + _row.cacheKey.projects : ''
-		fetch('/wp-content/projects/creatives/recirc/read-more/style.css?cache=' + cacheString).then(response => response.text()).then(stylesheet => {
+		fetch(_row.cdn + '/wp-content/projects/creatives/recirc/read-more/style.css?cache=' + cacheString).then(response => response.text()).then(stylesheet => {
 			var styleElement = document.createElement('style');
 			styleElement.textContent = stylesheet;
 			document.head.append(styleElement);

@@ -9,7 +9,7 @@ const WhatsAppPromo = {
 				return
 			}
 			const cacheString = window._row && window._row.cacheKey && window._row.cacheKey.projects ? '?cache=' + _row.cacheKey.projects : ''
-			fetch('/wp-content/projects/creatives/whatsapp/style.css' + cacheString).then(response => response.text()).then(stylesheet => {
+			fetch('https://149346090.v2.pressablecdn.com/wp-content/projects/creatives/whatsapp/style.css' + cacheString).then(response => response.text()).then(stylesheet => {
 				var styleElement = document.createElement('style');
 				styleElement.textContent = stylesheet;
 				document.head.append(styleElement);
