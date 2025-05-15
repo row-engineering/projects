@@ -22,6 +22,15 @@ import ScrollTrigger from '../../vendor/gsap/src/ScrollTrigger'
 			if (conveyor) {
 				const video = conveyor.querySelector('video')
 				const videoSrc = video.src ? video.src : video.dataset.src
+				const textScreens = conveyor.querySelectorAll('.conveyor-screen__text-container')
+				const textScreensHTML = Array.from(textScreens).map(t => {
+					return `
+						<div class="scrolly-video__text-screen">
+							<div class="scrolly-video__text-wrapper">${t.innerText}</div>
+						</div>
+					`
+				})
+
 				const html = `
 					<div class="scrolly-video">
 						<div class="scrolly-video__video">
@@ -31,18 +40,7 @@ import ScrollTrigger from '../../vendor/gsap/src/ScrollTrigger'
 							</video>
 						</div>
 						<div class="scrolly-video__text">
-							<div class="scrolly-video__text-screen">
-								<div class="scrolly-video__text-wrapper">Mario Awad is one of Lebanon’s main suppliers of a cryptocurrency stablecoin called Tether (USDT).</div>
-							</div>
-							<div class="scrolly-video__text-screen">
-								<div class="scrolly-video__text-wrapper">Over-the-counter (OTC) suppliers like him are part of a complex and legally murky ecosystem through which cryptocurrency is purchased abroad, sent to Lebanon, and then distributed through a network of dealers to be sold to clients in exchange for cash.</div>
-							</div>
-							<div class="scrolly-video__text-screen">
-								<div class="scrolly-video__text-wrapper">The Port of Beirut explosion on August 4, 2020, devastated the city and was a breaking point for many in the country.</div>
-							</div>
-							<div class="scrolly-video__text-screen">
-								<div class="scrolly-video__text-wrapper">“The explosion was a pivotal moment in deciding to leave,” said 27-year-old Mohamed Noureddine. “Looking back, I knew it wasn’t safe to live here, but it took the explosion to confirm it. I’ve lived abroad before, so I see the lack of human value here. There’s no accountability in this country.”</div>
-							</div>
+							${textScreensHTML}
 						</div>
 					</div>
 				`
