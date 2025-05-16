@@ -33,9 +33,9 @@ import ScrollTrigger from '../../vendor/gsap/src/ScrollTrigger'
 
 				const html = `
 					<div class="scrolly-video">
-						<div class="scrolly-video__video unloaded">
-							<video preload="auto" muted pause playsinline>
-								<source data-src="${videoSrc}" type="video/mp4">
+						<div class="scrolly-video__video">
+							<video preload="metadata" muted pause playsinline>
+								<source src="${videoSrc}" type="video/mp4">
 							</video>
 						</div>
 						<div class="scrolly-video__text">
@@ -44,12 +44,6 @@ import ScrollTrigger from '../../vendor/gsap/src/ScrollTrigger'
 					</div>
 				`
 				conveyor.outerHTML = html
-
-				if (window.LazyLoad) {
-					LazyLoad.observe()
-				} else {
-					window.addEventListener('lazyloadReady', () => LazyLoad.observe())
-				}
 			}
 		},
 
