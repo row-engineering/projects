@@ -4,51 +4,54 @@ import gsap from '../../vendor/gsap/minified/gsap.min'
 import ScrollTrigger from '../../vendor/gsap/src/ScrollTrigger'
 
 (function() {
-	const ScrollVid = {
-		container: false,
-		video: false,
+	class ScrollVideo {
+		constructor(conveyor, opts = {}) {
+			if (!conveyor) {
+				return
+			}
 
-		init() {
+			this.id        = Math.random().toString(36).slice(2, 6)
+			this.options   = opts
+			this.container = false
+			this.video     = false
+
 			gsap.registerPlugin(ScrollTrigger)
 
-			this.insertMarkup()
+			this.insertMarkup(conveyor)
 			if (this.getElements()) {
 				this.initVideoScroll()
 			}
-		},
+		}
 
-		insertMarkup() {
-			const conveyor = document.querySelector('.conveyor')
-			if (conveyor) {
-				const video = conveyor.querySelector('video')
-				const videoSrc = video.src ? video.src : video.dataset.src
-				const textScreens = conveyor.querySelectorAll('.conveyor-screen__text-container')
-				const textScreensHTML = Array.from(textScreens).map(t => {
-					return `
-						<div class="scrolly-video__text-screen">
-							<div class="scrolly-video__text-wrapper">${t.innerText}</div>
-						</div>
-					`
-				}).join('')
-
-				const html = `
-					<div class="scrolly-video">
-						<div class="scrolly-video__video">
-							<video preload="metadata" muted pause playsinline>
-								<source src="${videoSrc}" type="video/mp4">
-							</video>
-						</div>
-						<div class="scrolly-video__text">
-							${textScreensHTML}
-						</div>
+		insertMarkup(conveyor) {
+			const video = conveyor.querySelector('video')
+			const videoSrc = video.src ? video.src : video.dataset.src
+			const textScreens = conveyor.querySelectorAll('.conveyor-screen__text-container')
+			const textScreensHTML = Array.from(textScreens).map(t => {
+				return `
+					<div class="scrolly-video__text-screen">
+						<div class="scrolly-video__text-wrapper">${t.innerText}</div>
 					</div>
 				`
-				conveyor.outerHTML = html
-			}
-		},
+			}).join('')
+
+			const html = `
+				<div class="scrolly-video" data-id="${this.id}">
+					<div class="scrolly-video__video">
+						<video preload="metadata" muted pause playsinline>
+							<source src="${videoSrc}" type="video/mp4">
+						</video>
+					</div>
+					<div class="scrolly-video__text">
+						${textScreensHTML}
+					</div>
+				</div>
+			`
+			conveyor.outerHTML = html
+		}
 
 		getElements() {
-			this.container = document.querySelector('.scrolly-video')
+			this.container = document.querySelector(`.scrolly-video[data-id="${this.id}"]`)
 			if (!this.container) {
 				console.warn('No container element found for scroll trigger')
 				return false
@@ -61,7 +64,7 @@ import ScrollTrigger from '../../vendor/gsap/src/ScrollTrigger'
 			}
 
 			return true
-		},
+		}
 
 		initVideoScroll() {
 			this.video.addEventListener('loadedmetadata', () => {
@@ -75,9 +78,7 @@ import ScrollTrigger from '../../vendor/gsap/src/ScrollTrigger'
 					onUpdate: self => {
 						// Calculate the time in the video based on scroll progress
 						// self.progress is a value between 0 and 1 representing scroll progress
-						if (this.video.duration) {
-							this.video.currentTime = self.progress * this.video.duration
-						}
+						this.video.currentTime = self.progress * this.video.duration
 					},
 					onEnter: () => {
 						// Make sure video is paused when entering to avoid autoplay
@@ -106,6 +107,18 @@ import ScrollTrigger from '../../vendor/gsap/src/ScrollTrigger'
 
 			// Preload the video
 			this.video.load()
+		}
+	}
+
+	const ScrollVid = {
+		init() {
+			const conveyors = document.querySelectorAll('.conveyor')
+			conveyors.forEach(conveyor => {
+				const video = conveyor.querySelector('.conveyor-screen:first-child video')
+				if (video) {
+					new ScrollVideo(conveyor)
+				}
+			})
 		}
 	}
 

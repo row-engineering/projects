@@ -1,29 +1,5 @@
 @import '../../symlinked-styles/production/variables';
 
-// .scrolly-video {
-// 	.conveyor-screen__asset {
-// 		display: none;
-// 	}
-
-// 	&__asset {
-// 		position: absolute;
-//     top: 0;
-//     width: 100vw;
-//     height: 100vh;
-//     object-fit: cover;
-
-// 		video {
-// 			width: 100vw;
-// 			height: 100vh;
-// 			object-fit: cover;
-// 		}
-// 	}
-
-// 	&.conveyor--fixed .scrolly-video__asset {
-// 		position: fixed;
-// 	}
-// }
-
 .scrolly-video {
 	position: relative;
 	max-width: none;
