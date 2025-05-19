@@ -8,6 +8,10 @@ const ShareTools = {
 			if (_row.flags && (_row.flags.indexOf('hide-footer-promo') > -1)) { // change flag depending on experiment
 				return
 			}
+
+			if (document.querySelector('.article--list')) { // exclude on type list
+				return
+			}
 			const cacheString = window._row && window._row.cacheKey && window._row.cacheKey.projects ? '?cache=' + _row.cacheKey.projects : ''
 			fetch(_row.cdn + '/wp-content/projects/creatives/mobile-sharetools/style.css' + cacheString).then(response => response.text()).then(stylesheet => {
 				var styleElement = document.createElement('style');
