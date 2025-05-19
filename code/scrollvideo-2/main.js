@@ -78,7 +78,13 @@ import ScrollTrigger from '../../vendor/gsap/src/ScrollTrigger'
 					onUpdate: self => {
 						// Calculate the time in the video based on scroll progress
 						// self.progress is a value between 0 and 1 representing scroll progress
-						this.video.currentTime = self.progress * this.video.duration
+						if (this.video.duration) {
+							let progress = self.progress
+							if (this.options.progressMap) {
+								progress = this.interpolateProgress(self.progress)
+							}
+							this.video.currentTime = progress * this.video.duration
+						}
 					},
 					onEnter: () => {
 						// Make sure video is paused when entering to avoid autoplay
@@ -108,6 +114,22 @@ import ScrollTrigger from '../../vendor/gsap/src/ScrollTrigger'
 			// Preload the video
 			this.video.load()
 		}
+
+		interpolateProgress(scrollProgress) {
+			let progress = scrollProgress
+
+			for (const segment of this.options.progressMap) {
+				const [scrollStart, scrollEnd] = segment.scroll
+				const [videoStart, videoEnd] = segment.video
+
+				if (scrollProgress >= scrollStart && scrollProgress <= scrollEnd) {
+					const segmentProgress = (scrollProgress - scrollStart) / (scrollEnd - scrollStart)
+					progress = videoStart + (segmentProgress * (videoEnd - videoStart))
+				}
+			}
+
+			return progress
+		}
 	}
 
 	const ScrollVid = {
@@ -116,7 +138,11 @@ import ScrollTrigger from '../../vendor/gsap/src/ScrollTrigger'
 			conveyors.forEach(conveyor => {
 				const video = conveyor.querySelector('.conveyor-screen:first-child video')
 				if (video) {
-					new ScrollVideo(conveyor)
+					const progressMap = [
+						{ scroll: [0, 0.5], video: [0, 0.3] }, // at 50% container scrolled, video should hit the 30% played mark
+						{ scroll: [0.5, 1], video: [0.3, 1] }
+					]
+					new ScrollVideo(conveyor, { progressMap })
 				}
 			})
 		}
