@@ -5,9 +5,6 @@ ShareTools on Articles
 const ShareTools = {
 	init() {
 		if (r.isMobile() && navigator.share) {
-			if (_row.flags && (_row.flags.indexOf('hide-footer-promo') > -1)) { // change flag depending on experiment
-				return
-			}
 
 			if (document.querySelector('.article--list')) { // exclude on type list
 				return
@@ -35,8 +32,14 @@ const ShareTools = {
 	},
 
 	insert(article) {
-		this.currentArticle = document.querySelector('article.post:last-of-type')
-		const container = article.querySelector('#article_end_promo') // query for location of sharetool
+		let i = 3 // paragraph after to insert
+		let container = article.querySelector(`.post-content > p:nth-of-type(${i})`) // query for location of sharetool
+		// make sure sharetools is inserted between two paragraphs
+		while (container && container.nextElementSibling !== null && container.nextElementSibling.tagName !== 'P') {
+			i += 2
+			container = article.querySelector(`.post-content p:nth-of-type(${i})`)
+		}	  
+		
 		if (container) {
 			// TODO: update infinite scroll to pass in social title/descriptions. currently not avaliable on infinte scroll
 			//let socialTitle = document.querySelector('meta[property="og:title"]')
@@ -48,7 +51,7 @@ const ShareTools = {
 			<div class="sharetools"> 
 				<div class="sharetools-promo__content">
 					<div class="sharetools-promo__copy">
-            			<b>Pass it on:</b> Share this story with someone who should read it.
+            			Lead the conversation. Share this story with your network.
 					</div>
 					<div class="sharetools-promo__btn" aria-label="share this story" data-link="${location.href}" data-title="${title}" data-description="${description}" tabindex='0' role='button'>
 						<svg data-icon="share"><use xlink:href="#share"></use></svg>
@@ -56,15 +59,15 @@ const ShareTools = {
 				</div>
 			</div>
 			`
-			container.insertAdjacentHTML('beforeend', markup)
+			container.insertAdjacentHTML('afterend', markup)
 
 			const shareBtn = container.querySelector('.sharetools .sharetools-promo__btn')
 			if (shareBtn) {
 				shareBtn.onclick = function () {
 					gtag('event', 'click_share', {
-						'position': 'footer'
+						'position': 'paragraph_4'
 					})
-					navigator.share({ title: shareBtn.dataset.title, text: shareBtn.dataset.description, url: shareBtn.dataset.link + '?utm_campaign=sharetools_footer' })
+					navigator.share({ title: shareBtn.dataset.title, text: shareBtn.dataset.description, url: shareBtn.dataset.link + '?utm_campaign=sharetools_paragraph_4' })
 					.catch(error => {
 						if (error.name === 'AbortError') {
 							shareBtn.blur()
@@ -82,7 +85,7 @@ const ShareTools = {
 				entries.forEach((entry) => {
 					gtag('event', 'view_share', {
 						'non_interaction': true,
-						'position': 'footer'
+						'position': 'paragraph_4'
 					})
 					const el = entry.target
 					observer.unobserve(el)
