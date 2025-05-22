@@ -61,7 +61,7 @@ const ShareTools = {
 			`
 			container.insertAdjacentHTML('afterend', markup)
 
-			const shareBtn = container.querySelector('.sharetools .sharetools-promo__btn')
+			const shareBtn = article.querySelector('.sharetools .sharetools-promo__btn')
 			if (shareBtn) {
 				shareBtn.onclick = function () {
 					gtag('event', 'click_share', {
