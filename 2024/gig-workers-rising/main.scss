@@ -516,11 +516,19 @@ body:not(.uprising) {
 		border-top: 2px solid var(--primary);
 		border-bottom: none;
 
+		a {
+			width: auto;
+		}
+
 		&__wrapper {
 			width: 100%;
 			border-radius: 0;
 			background-color: var(--accent);
 			pointer-events: none;
+
+			h4 {
+				display: none;
+			}
 		}
 
 		&__arrow {
