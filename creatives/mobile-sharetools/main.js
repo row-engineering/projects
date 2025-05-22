@@ -5,6 +5,9 @@ ShareTools on Articles
 const ShareTools = {
 	init() {
 		if (r.isMobile() && navigator.share) {
+			if (_row.flags && (_row.flags.indexOf('hide-share-tools') > -1)) { // change flag depending on experiment
+				return
+			}
 
 			if (document.querySelector('.article--list')) { // exclude on type list
 				return
