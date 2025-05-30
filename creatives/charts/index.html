@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://149346090.v2.pressablecdn.com/wp-content/projects/creatives/common/style.css"></link>
+  <style>
+	.photo-promo__container {
+        display: flex;
+				justify-content: space-between;
+				flex-direction: column;
+        padding: 28px;
+        background-color: var(--white, white);
+        border-radius: 5px;
+				border: 1px solid var(--primary, #0A15F2);
+      }
+
+			.photo-promo--text p {
+      	font-size: 24px;
+				font-family: Moderat, sans-serif;
+				text-align: center;
+				color: var(--black, black);
+				margin: 0 auto;
+				line-height: 1.2;
+			}
+
+      .photo-promo--text p:nth-child(1) {
+        font-weight: bold;
+				padding-bottom: 5px;
+      }
+
+      .photo-promo__container a {
+        color: var(--black, black);
+        text-decoration: none;
+      }
+
+      .photo-promo__container .button {
+        display: flex;
+        justify-content: center;
+        grid-area: button;
+        font-size: 12px;
+        font-family: "Input Mono", monospace;
+        letter-spacing: 0;
+        background-color: var(--primary, #0A15F2);
+        color: var(--white, white);
+        border: 1px solid var(--primary, #0A15F2);
+        border-radius: 5px;
+        height: 28px;
+        line-height: 28px;
+        white-space: nowrap;
+        padding: 0 18px;
+        text-decoration: none;
+        text-align: center;
+        transition: background-color ease-out 150ms, color ease-out 150ms;
+				max-width: 128px;
+    		margin: auto;
+				margin-top: 15px;
+
+      }
+
+			.dark-mode .photo-promo__container {
+			background-color: #111111;
+			}
+
+      .dark-mode .photo-promo__container .button {
+      color: #111111;
+        background-color: var(--primary, #0A15F2);
+      }
+
+      .dark-mode .photo-promo__container .button:hover {
+        color: var(--primary, #0A15F2);
+      background-color: #111111;
+      }
+
+      .button:hover {
+        background-color: var(--white, white);
+        color: var(--primary, #0A15F2);
+      }
+
+      .button span {
+        text-transform: uppercase;
+      }
+
+      @media (min-width: 570px) {
+        .photo-promo__container {
+          padding: 20px 30px;
+          grid-column-gap: 30px;
+					flex-direction: row;
+        }
+
+        .photo-promo__container .button {
+          padding: 0 25px;
+					margin-right: 0;
+					margin-top: auto;
+        }
+
+        .photo-promo__container p {
+          max-width: none;
+          text-align: left;
+          font-size: 18px;
+        }
+
+				.photo-promo__container p:nth-child(2) {
+					margin-bottom: 0;
+				}
+
+				.photo-promo__container p br {
+					display: none;
+				}
+	}
+  </style>
+    <script src="https://149346090.v2.pressablecdn.com/wp-content/projects/creatives/common/script.js"></script>
+    <script> 
+      document.addEventListener("DOMContentLoaded", function () {
+        const urlParams = new URLSearchParams(location.search);
+        const viewFrom = urlParams.get('location');
+        let links = document.querySelectorAll("a");
+        links.forEach((link) => {
+          link.href =
+            link.href +
+            "?utm_location=" +
+            viewFrom +
+            "_promo&utm_campaign=row-charts";
+        });
+      })
+  </script>
+  
+</head>
+<body>
+    <div class="photo-promo__container">
+      <figure class="podcast-player__thumbnail">
+        <img
+          alt="Charts thumbnail"
+          src="https://fastly.restofworld.org/uploads/listen/long-reads/thumbnail.jpg?width=160&dpr=2&crop=1:1"
+        />
+      </figure>
+      <div class="photo-promo--text">
+				<p>
+					<a
+					href="https://restofworld.org/charts/"
+					target="_parent"
+					class="promo-link"
+					>
+					Charts
+					</a>
+				</p>
+			<p>
+				<a
+				href="https://restofworld.org/pages/photography-contest-2024/"
+				target="_parent"
+				class="promo-link"
+				>
+				Explore global tech stories through data and charts.
+				</a>
+			</p>
+	
+			</div>
+		<a class="button promo-link" target="_parent" href="https://restofworld.org/charts/">
+		  <span>Explore</span></a
+		>
+	  </div>
+  </body>
+</html>

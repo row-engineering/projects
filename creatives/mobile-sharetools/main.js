@@ -35,18 +35,9 @@ const ShareTools = {
 	},
 
 	insert(article) {
-		let i = 3 // paragraph after to insert
-		let container = article.querySelector(`.post-content > p:nth-of-type(${i})`) // query for location of sharetool
-		// make sure sharetools is inserted between two paragraphs
-		while (container && container.nextElementSibling !== null && container.nextElementSibling.tagName !== 'P') {
-			i += 2
-			container = article.querySelector(`.post-content p:nth-of-type(${i})`)
-		}	  
+		let container =  article.querySelector('.post-content > p');  
 		
 		if (container) {
-			// TODO: update infinite scroll to pass in social title/descriptions. currently not avaliable on infinte scroll
-			//let socialTitle = document.querySelector('meta[property="og:title"]')
-			//socialTitle = socialTitle && socialTitle.getAttribute('content')
 			const title = article.querySelector('.post-header__text__title').textContent
 			const description = article.querySelector('.post-header__text__dek').textContent
 
@@ -54,7 +45,7 @@ const ShareTools = {
 			<div class="sharetools"> 
 				<div class="sharetools-promo__content">
 					<div class="sharetools-promo__copy">
-            			Lead the conversation.</br>Share this story with your network.
+            			<strong>Pass it on:</strong> Share this story with someone who should read it.
 					</div>
 					<div class="sharetools-promo__btn" aria-label="share this story" data-link="${location.href}" data-title="${title}" data-description="${description}" tabindex='0' role='button'>
 						<svg data-icon="share"><use xlink:href="#share"></use></svg>
@@ -62,15 +53,15 @@ const ShareTools = {
 				</div>
 			</div>
 			`
-			container.insertAdjacentHTML('afterend', markup)
+			container.insertAdjacentHTML('beforebegin', markup)
 
 			const shareBtn = article.querySelector('.sharetools .sharetools-promo__btn')
 			if (shareBtn) {
 				shareBtn.onclick = function () {
 					gtag('event', 'click_share', {
-						'position': 'paragraph_4'
+						'position': 'paragraph_1'
 					})
-					navigator.share({ title: shareBtn.dataset.title, text: shareBtn.dataset.description, url: shareBtn.dataset.link + '?utm_campaign=sharetools_paragraph_4' })
+					navigator.share({ title: shareBtn.dataset.title, text: shareBtn.dataset.description, url: shareBtn.dataset.link + '?utm_campaign=sharetools_paragraph_1' })
 					.catch(error => {
 						if (error.name === 'AbortError') {
 							shareBtn.blur()
@@ -88,7 +79,7 @@ const ShareTools = {
 				entries.forEach((entry) => {
 					gtag('event', 'view_share', {
 						'non_interaction': true,
-						'position': 'paragraph_4'
+						'position': 'paragraph_1'
 					})
 					const el = entry.target
 					observer.unobserve(el)
