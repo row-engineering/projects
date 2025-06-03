@@ -13,7 +13,7 @@
         display: grid;
         grid-template-areas:
           "thumb content"
-          "space explore";
+          "thumb explore";
         grid-template-columns: auto 1fr;
         grid-column-gap: 15px;
         padding: 20px;
@@ -37,7 +37,7 @@
 
       .charts__content {
         grid-area: content;
-        color: rgb(251, 249, 249);
+        color: var(--white, white);
       }
 
       .charts--promo .charts__content-title {
@@ -49,7 +49,7 @@
       }
 
       .charts--promo .charts__content-title a {
-        color: var(--black, black);
+        color: var(--primary, #0A15F2);
         text-decoration: none;
       }
 
@@ -72,14 +72,15 @@
       }
 
       .button {
-        display: flex;
+        display: inline-flex;
         justify-content: center;
         grid-area: explore;
+        justify-self: start;
         font-size: 12px;
         font-family: "Input Mono", monospace;
         letter-spacing: 1px;
         background-color: var(--primary, #0A15F2);
-        color: #FFFFFF;
+        color: var(--white, white);;
         border: 1px solid white;
         border-radius: 5px;
         height: 23px;
@@ -136,7 +137,7 @@
         .charts__wrapper {
           grid-template-areas:
             "thumb content content"
-            "thumb space explore";
+            "thumb explore";
           padding: 20px 30px;
           grid-template-columns: auto 1fr;
           grid-column-gap: 30px;
@@ -170,7 +171,7 @@
             <figure class="charts__thumbnail">
               <img
                 alt="Long Reads thumbnail"
-                src="https://fastly.restofworld.org/wp-content/uploads/2025/06/chart-promo-thumbnail.png?width=160&dpr=2&crop=1:1"
+                src="https://fastly.restofworld.org/wp-content/uploads/2025/06/charts-thumbnail-plain.jpg?width=160&dpr=2&crop=1:1"
               />
             </figure>
           </a>
