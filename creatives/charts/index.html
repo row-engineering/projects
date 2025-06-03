@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <link rel="stylesheet" href="https://149346090.v2.pressablecdn.com/wp-content/projects/creatives/common/style.css"></link>
+    <style>
+      .charts {
+        background-color: var(--white, white);
+        border: 1px solid var(--primary, #0A15F2);
+        border-radius: 10px;
+      }
+
+      .charts__wrapper {
+        display: grid;
+        grid-template-areas:
+          "thumb content"
+          "thumb explore";
+        grid-template-columns: auto 1fr;
+        grid-column-gap: 15px;
+        padding: 20px;
+      }
+
+      .charts__wrapper > a:first-child {
+        grid-area: thumb;
+      }
+
+      .charts--promo .charts__thumbnail {
+        grid-area: thumb;
+        width: 80px;
+        height: 80px;
+        margin: 0;
+      }
+
+      .charts__thumbnail img {
+        width: 100%;
+        height: 100%;
+      }
+
+      .charts__content {
+        grid-area: content;
+        color: var(--white, white);
+      }
+
+      .charts--promo .charts__content-title {
+        font-family: Moderat, sans-serif;
+        font-size: 16px;
+        margin-top: 0;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .charts--promo .charts__content-title a {
+        color: var(--primary, #0A15F2);
+        text-decoration: none;
+      }
+
+      .charts__content-desc {
+        margin: 5px 0 0;
+        font-size: 12px;
+      }
+
+      .charts__content-desc p {
+        color: var(--black, black);
+        font-family: Moderat, sans-serif;
+        font-size: 12px;
+        line-height: 1.25;
+        margin: 0;
+      }
+
+      .charts__content-desc p a {
+        text-decoration: none;
+        color: var(--black, black);
+      }
+
+      .button {
+        display: inline-flex;
+        justify-content: center;
+        grid-area: explore;
+        justify-self: start;
+        font-size: 12px;
+        font-family: "Input Mono", monospace;
+        letter-spacing: 1px;
+        background-color: var(--primary, #0A15F2);
+        color: var(--white, white);;
+        border: 1px solid white;
+        border-radius: 5px;
+        height: 23px;
+        line-height: 23px;
+        white-space: nowrap;
+        padding: 0 10px;
+        text-decoration: none;
+        text-transform: uppercase;
+        text-align: center;
+        margin-top: 15px;
+        transition: background-color ease-out 150ms,
+            color ease-out 150ms;
+      }
+
+      .button:hover {
+        color: #262626;
+        background-color: white;
+        border: 1px solid var(--primary, #0A15F2);
+      }
+
+      @media (max-width: 250px) {
+        .charts__wrapper {
+          padding: 10px;
+          grid-column-gap: 10px;
+        }
+
+        .charts--promo .charts__content-title {
+          margin-bottom: 5px;
+          font-size: 14px;
+        }
+
+        .charts--promo .charts__thumbnail {
+          width: 75px;
+          height: 75px;
+        }
+
+        .charts__content-desc {
+          margin-top: 0;
+        }
+      }
+
+      @media (min-width: 320px) and (max-width: 540px) {
+        .charts__content-desc p {
+          font-size: 14px;
+        }
+      }
+
+      @media (min-width: 540px) {
+        .charts--promo .charts__thumbnail {
+          width: 115px;
+          height: 115px;
+        }
+
+        .charts__wrapper {
+          grid-template-areas:
+            "thumb content content"
+            "thumb explore";
+          padding: 20px 30px;
+          grid-template-columns: auto 1fr;
+          grid-column-gap: 30px;
+        }
+
+        .charts--promo .charts__content-title {
+          margin-bottom: 10px;
+          font-size: 22px;
+        }
+
+        .charts__content-desc p {
+          font-size: 16px;
+        }
+
+        .button {
+          padding: 0 35px;
+        }
+      }
+    </style>
+    <script src="https://149346090.v2.pressablecdn.com/wp-content/projects/creatives/common/script.js"></script>
+  </head>
+  <body style="overflow:hidden">
+    <div class="charts__container">
+      <div class="charts charts--promo">
+        <div class="charts__wrapper">
+          <a
+            href="https:/restofworld.org/charts/?utm_medium=row-chart-promo"
+            target="_parent"
+            class="promo-link"
+          >
+            <figure class="charts__thumbnail">
+              <img
+                alt="Long Reads thumbnail"
+                src="https://fastly.restofworld.org/wp-content/uploads/2025/06/charts-thumbnail-plain.jpg?width=160&dpr=2&crop=1:1"
+              />
+            </figure>
+          </a>
+          <div class="charts__content">
+            <h3 class="charts__content-title">
+              <a
+                href="https:/restofworld.org/charts/?utm_medium=row-chart-promo"
+                target="_parent"
+                class="promo-link"
+                >Charts</a
+              >
+            </h3>
+            <div class="charts__content-desc">
+              <p>
+                <a
+                  href="https:/restofworld.org/charts/?utm_medium=row-chart-promo"
+                  target="_parent"
+                  class="promo-link"
+                >
+                  Explore Rest of World tech stories through charts, graphics and data.
+                </a>
+              </p>
+            </div>
+          </div>
+          <a
+            class="button promo-link"
+            target="_parent"
+            href="https:/restofworld.org/charts/?utm_medium=row-chart-promo"
+          >
+            <span>EXPLORE</span></a
+          >
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
