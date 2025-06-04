@@ -17,6 +17,7 @@
         grid-template-columns: auto 1fr;
         grid-column-gap: 15px;
         padding: 20px;
+        align-items: stretch;
       }
 
       .charts__wrapper > a:first-child {
@@ -26,13 +27,14 @@
       .charts--promo .charts__thumbnail {
         grid-area: thumb;
         width: 80px;
-        height: 80px;
+        height: 100%;
         margin: 0;
       }
 
       .charts__thumbnail img {
         width: 100%;
         height: 100%;
+        object-fit: cover;
       }
 
       .charts__content {
@@ -44,7 +46,7 @@
         font-family: Moderat, sans-serif;
         font-size: 16px;
         margin-top: 0;
-        margin-bottom: 8px;
+        margin-bottom: 0px;
         font-weight: bold;
       }
 
@@ -83,14 +85,14 @@
         color: var(--white, white);;
         border: 1px solid white;
         border-radius: 5px;
-        height: 23px;
-        line-height: 23px;
+        height: 30px;
+        line-height: 30px;
         white-space: nowrap;
-        padding: 0 10px;
+        padding: 0 20px;
         text-decoration: none;
         text-transform: uppercase;
         text-align: center;
-        margin-top: 15px;
+        margin-top: 10px;
         transition: background-color ease-out 150ms,
             color ease-out 150ms;
       }
@@ -114,7 +116,7 @@
 
         .charts--promo .charts__thumbnail {
           width: 75px;
-          height: 75px;
+          height: 100%;
         }
 
         .charts__content-desc {
@@ -144,16 +146,12 @@
         }
 
         .charts--promo .charts__content-title {
-          margin-bottom: 10px;
+          margin-bottom: 0;
           font-size: 22px;
         }
 
         .charts__content-desc p {
           font-size: 16px;
-        }
-
-        .button {
-          padding: 0 35px;
         }
       }
     </style>
@@ -171,7 +169,7 @@
             <figure class="charts__thumbnail">
               <img
                 alt="Long Reads thumbnail"
-                src="https://fastly.restofworld.org/wp-content/uploads/2025/06/charts-thumbnail-plain.jpg?width=160&dpr=2&crop=1:1"
+                src="https://fastly.restofworld.org/wp-content/uploads/2025/06/charts-thumbnail-plain.jpg?width=80&&dpr=2&crop=1:1"
               />
             </figure>
           </a>
@@ -191,7 +189,7 @@
                   target="_parent"
                   class="promo-link"
                 >
-                  Explore Rest of World tech stories through charts, graphics and data.
+                  Explore our global tech stories through charts, maps and other data visualizations.
                 </a>
               </p>
             </div>
