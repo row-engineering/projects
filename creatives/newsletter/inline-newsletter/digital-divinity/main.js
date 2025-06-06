@@ -123,7 +123,7 @@ export const InlineNewsletter = {
 			this.startTimer(element)
 			this.stickOnIntersect(element)
 			gtag('event', `view_newsletter_promo_${this.nlConfig.id}`, {
-				'method': 'Referral Modal',
+				'method': 'Article Sticky Bar',
 				'page_referrer': document.referrer,
 				'non_interaction': true,
 				'ignore_referrer': false
