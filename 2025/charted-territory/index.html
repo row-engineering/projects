@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Flying Toasters - now with Charts</title>
+	<link rel="shortcut icon" href="favicon.png" />
+	<style>
+		*, *:before, *:after {
+			-moz-box-sizing: border-box;
+			-webkit-box-sizing: border-box;
+			box-sizing: border-box;
+		}
+
+		html, body {
+			background-color: #000;
+			margin: 0;
+			height: 100%;
+			font-family: 'Times New Roman', 'Georgia', serif;
+			overflow: hidden;
+		}
+
+		.clearfix:before, .clearfix:after {
+			content: " ";
+			display: table;
+		}
+
+		.clearfix:after {
+			clear: both;
+		}
+
+		.toaster {
+			position: absolute;
+			width: 64px;
+			height: 64px;
+			background-image: url("toaster-sprite.gif");
+		}
+
+		.chart-1, .chart-2, .chart-3, .toast {
+			position: absolute;
+			width: 64px;
+			height: 64px;
+			background-image: url("toast.gif");
+			pointer-events: none;
+		}
+
+		.chart-1, .chart-2, .chart-3 {
+			background-size: cover;
+			background-repeat: no-repeat;
+			width: 96px;
+			height: 66px;
+		}
+
+		.chart-1 { background-image: url("chart-1.png"); }
+		.chart-2 { background-image: url("chart-2.png"); }
+		.chart-3 { background-image: url("chart-3.png"); }
+
+		.go-flap {
+			-webkit-animation: flap .2s steps(4) infinite alternate, fly 10s linear infinite;
+			-moz-animation: flap .2s steps(4) infinite alternate, fly 10s linear infinite;
+			-ms-animation: flap .2s steps(4) infinite alternate, fly 10s linear infinite;
+			-o-animation: flap .2s steps(4) infinite alternate, fly 10s linear infinite;
+			animation: flap .2s steps(4) infinite alternate, fly 10s linear infinite;
+		}
+
+		.go-flap-revserse {
+			-webkit-animation: flap .2s steps(4) infinite alternate, fly 10s linear infinite;
+			-moz-animation: flap .2s steps(4) infinite alternate, fly 10s linear infinite;
+			-ms-animation: flap .2s steps(4) infinite alternate, fly 10s linear infinite;
+			-o-animation: flap .2s steps(4) infinite alternate, fly 10s linear infinite;
+			animation: flap .2s steps(4) infinite alternate, fly 10s linear infinite;
+		}
+
+		.p6  { right:  -2%; top: -15%; }
+		.p7  { right:  10%; top: -15%; }
+		.p8  { right:  20%; top: -18%; }
+		.p9  { right:  30%; top: -15%; }
+		.p10 { right:  40%; top: -17%; }
+		.p11 { right:  50%; top: -15%; }
+		.p12 { right:  60%; top: -20%; }
+		.p13 { right: -12%; top:  10%; }
+		.p14 { right: -13%; top:  20%; }
+		.p15 { right: -17%; top:  30%; }
+		.p16 { right: -15%; top:  50%; }
+		.p17 { right: -20%; top:  70%; }
+		.p18 { right:   0%; top: -26%; }
+		.p19 { right:  10%; top: -20%; }
+		.p20 { right:  20%; top: -36%; }
+		.p21 { right:  30%; top: -24%; }
+		.p22 { right:  40%; top: -33%; }
+		.p23 { right:  60%; top: -40%; }
+		.p24 { right: -26%; top:  15%; }
+		.p25 { right: -36%; top:  30%; }
+		.p26 { right: -29%; top:  50%; }
+		.p27 { right:    0; top: -46%; }
+		.p28 { right:  10%; top: -56%; }
+		.p29 { right:  20%; top: -49%; }
+		.p30 { right:  30%; top: -60%; }
+		.p31 { right: -46%; top:  16%; }
+		.p32 { right: -56%; top:  20%; }
+		.p33 { right: -49%; top:  30%; }
+
+		@keyframes flap {
+			from { background-position: 0px; }
+			to { background-position: -256px; }
+		}
+
+		@keyframes fly {
+			from {
+				-webkit-transform: translate(0, 0);
+				-moz-transform: translate(0, 0);
+				-o-transform: translate(0, 0);
+				-ms-transform: translate(0, 0);
+				transform: translate(0, 0);
+			}
+			to {
+				-webkit-transform: translate(-1600px, 1600px);
+				-moz-transform: translate(-1600px, 1600px);
+				-o-transform: translate(-1600px, 1600px);
+				-ms-transform: translate(-1600px, 1600px);
+				transform: translate(-1600px, 1600px);
+			}
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			.toaster, .chart-1, .chart-2, .chart-3 {
+				animation: none !important;
+			}
+		}
+	</style>
+</head>
+<body>
+	<script>
+	let config = [
+		{ "type": "toaster", "position": "p6"  },
+		{ "type": "toaster", "position": "p7"  },
+		{ "type": "toast",   "position": "p8"  },
+		{ "type": "toaster", "position": "p9"  },
+		{ "type": "toaster", "position": "p11" },
+		{ "type": "toaster", "position": "p12" },
+		{ "type": "toaster", "position": "p13" },
+		{ "type": "toast",   "position": "p14" },
+		{ "type": "toast",   "position": "p16" },
+		{ "type": "toaster", "position": "p17" },
+		{ "type": "toast",   "position": "p19" },
+		{ "type": "toast",   "position": "p20" },
+		{ "type": "toaster", "position": "p21" },
+		{ "type": "toast",   "position": "p24" },
+		{ "type": "toaster", "position": "p22" },
+		{ "type": "toast",   "position": "p26" },
+		{ "type": "toaster", "position": "p28" },
+		{ "type": "toast",   "position": "p30" },
+		{ "type": "toaster", "position": "p31" },
+		{ "type": "toaster", "position": "p32" },
+		{ "type": "toast",   "position": "p33" },
+		{ "type": "toaster", "position": "p27" },
+		{ "type": "toaster", "position": "p10" },
+		{ "type": "toaster", "position": "p25" },
+		{ "type": "toaster", "position": "p29" },
+		{ "type": "toast",   "position": "p15" },
+		{ "type": "toaster", "position": "p18" },
+		{ "type": "toast",   "position": "p22" },
+		{ "type": "toaster", "position": "p6"  },
+		{ "type": "toast",   "position": "p11" },
+		{ "type": "toaster", "position": "p15" },
+		{ "type": "toaster", "position": "p19" },
+		{ "type": "toaster", "position": "p23" },
+		{ "type": "toast",   "position": "p10" },
+		{ "type": "toast",   "position": "p23" },
+		{ "type": "toast",   "position": "p14" },
+		{ "type": "toaster", "position": "p7"  },
+		{ "type": "toaster", "position": "p12" },
+		{ "type": "toaster", "position": "p16" },
+		{ "type": "toaster", "position": "p20" },
+		{ "type": "toaster", "position": "p24" },
+		{ "type": "toaster", "position": "p8"  },
+		{ "type": "toast",   "position": "p13" },
+		{ "type": "toast",   "position": "p17" },
+		{ "type": "toaster", "position": "p25" },
+		{ "type": "toaster", "position": "p14" },
+		{ "type": "toaster", "position": "p18" },
+		{ "type": "toaster", "position": "p21" },
+		{ "type": "toaster", "position": "p26" }
+	];
+
+	const flyVariants = [
+		'8s linear infinite', '10s linear infinite', 
+		'16s linear infinite', '24s linear infinite', 
+		'10s 5s linear infinite', '24s 8s linear infinite', '24s 12s linear infinite', 
+		'24s 16s linear infinite', '24s 20s linear infinite', '24s 24s linear infinite'
+	];
+
+	const chartTypes = ['chart-1', 'chart-2', 'chart-3'];
+
+	let chartIndex = 0;
+	let flapToggle = true;
+	let html = '';
+	let z = 0;
+
+	config.forEach(item => {
+		let type = item.type;
+		let extraClass = '';
+		let animationStyle = '';
+		const fly = flyVariants[Math.floor(Math.random() * flyVariants.length)];
+		if (type === 'toast') {
+			type = chartTypes[chartIndex % chartTypes.length];
+			chartIndex++;
+			animationStyle = `style="z-index:${z++}; animation: fly ${fly};"`;
+		} else if (type === 'toaster') {
+			extraClass = flapToggle ? 'go-flap' : 'go-flap-revserse';
+			flapToggle = !flapToggle;
+			animationStyle = `style="z-index:${z++}; animation: flap .2s steps(4) infinite alternate, fly ${fly};"`;
+		}
+		html += `<div class="${type} ${item.position} ${extraClass}" ${animationStyle}></div>`;
+	});
+	document.body.innerHTML += html;
+
+	function spawnChart() {
+		// if (chartIndex > 30) { return }
+		const chartType = chartTypes[chartIndex % chartTypes.length];
+		chartIndex++;
+		const fly = flyVariants[Math.floor(Math.random() * flyVariants.length)];
+		const top   = -50 - Math.random() * 50;
+		const right = 120 + Math.random() * 30;
+
+		const div = document.createElement('div');
+		div.className = `${chartType}`;
+		div.style.cssText = `
+			position: absolute; top: ${top}%;
+			right: ${right}%;
+			animation: fly ${fly};
+			z-index: ${chartIndex+20};
+		`;
+
+		document.body.appendChild(div);
+		const duration = parseInt(fly.match(/\d+/));
+		setTimeout(() => div.remove(), (duration + 8) * 1000);
+	}
+	setInterval(spawnChart, 2000);
+	</script>
+</body>
+</html>
