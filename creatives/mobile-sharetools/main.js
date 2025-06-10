@@ -12,11 +12,11 @@ const ShareTools = {
 			if (document.querySelector('.article--list')) { // exclude on type list
 				return
 			}
-			const cacheString = window._row && window._row.cacheKey && window._row.cacheKey.projects ? '?cache=' + _row.cacheKey.projects : ''
-			fetch(_row.cdn + '/wp-content/projects/creatives/mobile-sharetools/style.css' + cacheString).then(response => response.text()).then(stylesheet => {
-				var styleElement = document.createElement('style');
-				styleElement.textContent = stylesheet;
-				document.head.append(styleElement);
+
+			fetch(`${_row.cdn}/wp-content/projects/creatives/mobile-sharetools/style.css?cache=${_row.cacheKey.projects}`).then(response => response.text()).then(stylesheet => {
+				var styleElement = document.createElement('style')
+				styleElement.textContent = stylesheet
+				document.head.append(styleElement)
 			})
 
 			if (r.interaction) {
@@ -43,33 +43,25 @@ const ShareTools = {
 			const description = article.querySelector('.post-header__text__dek').textContent
 
 			const markup = `
-			<div class="sharetools"> 
-				<div class="sharetools-promo__content">
-					<div class="sharetools-promo__copy">
-            			<strong>Lead the conversation.</strong> Share this story with your network.
-					</div>
-					<div class="sharetools-promo__btn" aria-label="share this story" data-link="${location.href}" data-title="${title}" data-description="${description}" tabindex='0' role='button'>
-						<svg data-icon="share"><use xlink:href="#share"></use></svg>
+				<div class="sharetools">
+					<div class="sharetools-promo__content">
+						<div class="sharetools-promo__copy">
+            	<strong>Lead the conversation.</strong> Share this story with your network.
+						</div>
+						<button class="sharetools-promo__btn" aria-label="share this story" data-link="${location.href}" data-title="${title}" data-description="${description}" data-campaign="sharetools_footer_2" tabindex="0">
+							<svg data-icon="share"><use xlink:href="#share"></use></svg>
+						</button>
 					</div>
 				</div>
-			</div>
 			`
 			container.insertAdjacentHTML('beforebegin', markup)
 
 			const shareBtn = article.querySelector('.sharetools .sharetools-promo__btn')
-			if (shareBtn) {
-				shareBtn.onclick = function () {
-					gtag('event', 'click_share', {
-						'position': 'footer-3'
-					})
-					navigator.share({ title: shareBtn.dataset.title, text: shareBtn.dataset.description, url: shareBtn.dataset.link + '?utm_campaign=sharetools_footer_2' })
-					.catch(error => {
-						if (error.name === 'AbortError') {
-							shareBtn.blur()
-						}
-					})
-				}
-			}
+			shareBtn.addEventListener('click', () => {
+				gtag('event', 'click_share', {
+					'position': 'footer-3'
+				})
+			})
 		}
 	},
 
