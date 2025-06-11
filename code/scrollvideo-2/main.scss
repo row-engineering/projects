@@ -40,12 +40,12 @@
 			position: absolute;
 			color: white;
 			font-size: 1.9rem;
-			text-shadow: 0px 0px 7px black;
 			font-family: $serif;
 			padding: 20px;
 			width: calc(100% - 60px);
 			max-width: 350px;
-			left: 30px;
+			left: 50%;
+    	transform: translateX(-50%);
 			bottom: 10vh;
 		}
 	}
@@ -66,9 +66,6 @@
 	@media (min-width: $tablet) {
 		&__text-wrapper {
 			font-size: 2rem;
-			max-width: 40%;
-			left: 5%;
-			text-shadow: 0px 0px 10px black;
 		}
 	}
 

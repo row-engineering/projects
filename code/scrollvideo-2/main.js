@@ -30,7 +30,7 @@ import ScrollTrigger from '../../vendor/gsap/src/ScrollTrigger'
 			const textScreensHTML = Array.from(textScreens).map(t => {
 				return `
 					<div class="scrolly-video__text-screen">
-						<div class="scrolly-video__text-wrapper">${t.innerText}</div>
+						<div class="scrolly-video__text-wrapper conveyor-screen__text-container">${t.innerText}</div>
 					</div>
 				`
 			}).join('')
