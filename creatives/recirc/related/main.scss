@@ -1,3 +1,4 @@
+
 @import '../../../symlinked-styles/production/variables';
 @import '../../../symlinked-styles/production/helpers';
 
@@ -25,7 +26,7 @@
 		&__story {
 			display: flex;
 			flex-direction: row;
-			justify-content: space-between;
+			justify-content: flex-start;
 			width: 100%;
 			min-height: 56px;
 			padding: 10px 0;
@@ -37,12 +38,13 @@
 
 			&-img img {
 				margin: 0 20px 0 0;
-				width: 80px;
+				height: 75px;
+				width: 75px;
 			}
 
 			&-hed {
-				@include overflow-line-ellipsis(5);
-				font-size: 1.5rem;
+				@include overflow-line-ellipsis(4);
+				font-size: 1.6rem;
 				font-weight: normal;
 				text-align: left;
 				margin: 0;
