@@ -28,11 +28,16 @@ import ScrollTrigger from '../../vendor/gsap/src/ScrollTrigger'
 			const videoSrc = video.src ? video.src : video.dataset.src
 			const textScreens = conveyor.querySelectorAll('.conveyor-screen__text-container')
 			const textScreensHTML = Array.from(textScreens).map(t => {
-				return `
-					<div class="scrolly-video__text-screen">
-						<div class="scrolly-video__text-wrapper conveyor-screen__text-container">${t.innerText}</div>
-					</div>
-				`
+				let extraClass, screenText
+				if (t.innerText.trim().length) {
+					extraClass = ''
+					screenText = `<div class="scrolly-video__text-wrapper conveyor-screen__text-container">${t.innerText}</div>`
+				} else {
+					extraClass = 'scrolly-video__text-screen--spaceholder'
+					screenText = ''
+				}
+
+				return `<div class="scrolly-video__text-screen ${extraClass}">${screenText}</div>`
 			}).join('')
 
 			const html = `
