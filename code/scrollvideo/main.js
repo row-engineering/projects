@@ -1,176 +1,155 @@
-// TO DO: switch to minified before publishing
-
-import gsap from '../../vendor/gsap/minified/gsap.min';
-import ScrollTrigger from '../../vendor/gsap/src/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
+import gsap from '../../vendor/gsap/minified/gsap.min'
+import ScrollTrigger from '../../vendor/gsap/minified/ScrollTrigger.min'
 
 class ScrollVideo {
-	constructor(id, videoData, insertSel, insertLoc) {
-		// TO DO: add more checks (for video URLs, id, etc etc)
-		const insertEl = document.querySelector(insertSel)
-		if (!insertEl) return
+	constructor(conveyor, opts = {}) {
+		if (!conveyor) {
+			return
+		}
 
-		this.id = id
-		this.videoData = videoData
+		this.id        = Math.random().toString(36).slice(2, 6)
+		this.options   = opts
 		this.container = false
-		this.videoContainer = false
-		this.video = false
+		this.video     = false
 
-		this.insertContainer(insertEl, insertLoc)
-		this.insertVideo()
-		this.insertCaptions()
-		this.setStaticPosition()
-		this.initScrollTrigger()
+		gsap.registerPlugin(ScrollTrigger)
+
+		this.insertMarkup(conveyor)
+		if (this.getElements()) {
+			this.initVideoScroll()
+		}
 	}
 
-	insertContainer(insertEl, insertLoc) {
-		insertEl.insertAdjacentHTML(insertLoc, `<div id="${this.id}-scrollyvid" class="scrollyvid"></div>`)
-		this.container = document.body.querySelector(`#${this.id}-scrollyvid`)
+	insertMarkup(conveyor) {
+		const video = conveyor.querySelector('video')
+		const videoSrc = video.src ? video.src : video.dataset.src
+		const textScreens = conveyor.querySelectorAll('.conveyor-screen__text-container')
+		const textScreensHTML = Array.from(textScreens).map(t => {
+			let extraClass, screenText
+			if (t.innerText.trim().length) {
+				extraClass = ''
+				screenText = `<div class="scrolly-video__text-wrapper conveyor-screen__text-container">${t.innerText}</div>`
+			} else {
+				extraClass = 'scrolly-video__text-screen--spaceholder'
+				screenText = ''
+			}
+
+			return `<div class="scrolly-video__text-screen ${extraClass}">${screenText}</div>`
+		}).join('')
+
+		const html = `
+			<div class="scrolly-video" data-id="${this.id}">
+				<div class="scrolly-video__video">
+					<video preload="metadata" muted pause playsinline>
+						<source src="${videoSrc}" type="video/mp4">
+					</video>
+				</div>
+				<div class="scrolly-video__text">
+					${textScreensHTML}
+				</div>
+			</div>
+		`
+		conveyor.outerHTML = html
 	}
 
-	insertVideo(id) {
-		this.container.insertAdjacentHTML('beforeend', `<div class="scrollyvid-video"><video preload="auto" muted pause playsinline src="${r.isMobile() ? this.videoData.src.mobile : this.videoData.src.desktop}"></video></div>`)
-		this.videoContainer = document.body.querySelector(`#${this.id}-scrollyvid .scrollyvid-video`)
-		this.video = this.videoContainer.querySelector('video')
+	getElements() {
+		this.container = document.querySelector(`.scrolly-video[data-id="${this.id}"]`)
+		if (!this.container) {
+			console.warn('No container element found for scroll trigger')
+			return false
+		}
+
+		this.video = this.container.querySelector('video')
+		if (!this.video) {
+			console.warn('No video element found for scroll trigger')
+			return false
+		}
+
+		return true
 	}
 
-	insertCaptions() {
-		const contentHeight = parseInt(this.videoData.numFrames / this.videoData.framerate * window.innerHeight)
-
-		let captionHTML = `<div class="scrollyvid-text" style="height: ${contentHeight}px">`
-		this.videoData.captions.forEach(c => {
-			captionHTML += `<div class="scrollyvid-text__caption" style="top: ${parseInt(contentHeight * c.startPt)}px"><span>${c.text}</span></div>`
-		})
-		captionHTML += '</div>'
-
-		this.container.insertAdjacentHTML('beforeend', captionHTML)
-	}
-
-	initScrollTrigger() {
-		const timeline = gsap.timeline({
-			defaults: { duration: 1 },
-			scrollTrigger: {
-				trigger: `#${this.id}-scrollyvid .scrollyvid-text`,
+	initVideoScroll() {
+		this.video.addEventListener('loadedmetadata', () => {
+			ScrollTrigger.create({
+				trigger: this.container,
 				start: 'top top',
 				end: 'bottom bottom',
-				scrub: true,
-				toggleClass: {
-					targets: `#${this.id}-scrollyvid`,
-					className: 'scrollyvid--fixed'
+				scrub: true, // Smooth scrubbing effect tied to scroll position
+				pin: false, // Don't pin the video (assuming it's elsewhere in your layout)
+				markers: false, // Set to true for debugging
+				onUpdate: self => {
+					// Calculate the time in the video based on scroll progress
+					// self.progress is a value between 0 and 1 representing scroll progress
+					if (this.video.duration) {
+						let progress = self.progress
+						if (this.options.progressMap) {
+							progress = this.interpolateProgress(self.progress)
+						}
+						this.video.currentTime = progress * this.video.duration
+					}
 				},
-				onToggle: self => { if (!self.isActive) this.setStaticPosition() }
-				// onUpdate: self => {
-				// 	Blackouts.setProgress(self.progress.toFixed(3))
-				// 	// console.log('progress:', self.progress.toFixed(3), 'direction:', self.direction, 'velocity', self.getVelocity());
-				// }
-			}
+				onEnter: () => {
+					// Make sure video is paused when entering to avoid autoplay
+					this.video.pause()
+					this.container.classList.add('scrolly-video--fixed')
+				},
+				onLeave: () => {
+					// When scrolling past the conveyor, ensure video is at the end
+					this.video.currentTime = this.video.duration
+					this.container.classList.remove('scrolly-video--fixed')
+					this.container.classList.add('scrolly-video--exited')
+				},
+				onEnterBack: () => {
+					// When scrolling back into the conveyor from below
+					this.video.pause()
+					this.container.classList.remove('scrolly-video--exited')
+					this.container.classList.add('scrolly-video--fixed')
+				},
+				onLeaveBack: () => {
+					// When scrolling before the conveyor, ensure video is at the start
+					this.video.currentTime = 0
+					this.container.classList.remove('scrolly-video--fixed')
+				}
+			})
 		})
 
-		if (this.video.readyState === 4) {
-			timeline.fromTo(
-				this.video,
-				{ currentTime: 0 },
-				{ currentTime: this.video.duration || 1 }
-			)
-		} else {
-			this.video.addEventListener('loadeddata', () => {
-				timeline.fromTo(
-					this.video,
-					{ currentTime: 0 },
-					{ currentTime: this.video.duration || 1 }
-				)
-			})
-		}
+		// Preload the video
+		this.video.load()
 	}
 
-	setProgress(prog) {
-		if (prog > this.videoData.startPt && prog < this.videoData.endPt) {
-			let adjPt = (prog - this.videoData.startPt) / (this.videoData.endPt - this.videoData.startPt)
-			adjPt = adjPt > 1 ? 1 : adjPt < 0 ? 0 : adjPt
-			let forward = this.videoData.scrollPt < adjPt
-			this.videoData.scrollPt = adjPt
+	interpolateProgress(scrollProgress) {
+		let progress = scrollProgress
 
-			const lastFrame = this.videoData.lastFrame || 0
-			const targetFrame = this.videoData.numFrames * this.videoData.scrollPt
-			const frameDiff = (targetFrame - lastFrame) / this.videoData.frameSteps
-			console.log('lastFrame: ' + lastFrame, 'targetFrame: ' + targetFrame, 'frameDiff: ' + frameDiff);
-			if (this.videoData.times.length < this.videoData.frameSteps / 2) {
-				for (let i = 1; i <= this.videoData.frameSteps; i++) {
-					const t = lastFrame + i * frameDiff
-					const l = this.videoData.times[this.videoData.times.length - 1]
-					console.log('l: ' + l, 't: ' + t);
-					if (l === undefined) {
-						this.videoData.times.push(t);
-						console.log('l === undefined')
-						continue;
-					}
-					if (forward) {
-						if (t < l) {
-							console.log('forward && t < l')
-							continue;
-						}
-					} else {
-						if (t > l) {
-							console.log('backward && t > l')
-							continue;
-						}
-					}
-					this.videoData.times.push(t)
-					console.log('push times')
-				}
-				this.tick = setTimeout(() => {
-					console.log('return update')
-					return this.update()
-				})
+		for (const segment of this.options.progressMap) {
+			const [scrollStart, scrollEnd] = segment.scroll
+			const [videoStart, videoEnd] = segment.video
+
+			if (scrollProgress >= scrollStart && scrollProgress <= scrollEnd) {
+				const segmentProgress = (scrollProgress - scrollStart) / (scrollEnd - scrollStart)
+				progress = videoStart + (segmentProgress * (videoEnd - videoStart))
 			}
 		}
+
+		return progress
 	}
-
-	update() {
-		console.log(this.videoData.times)
-		if (this.videoData.times.length) {
-			const t = this.videoData.times.shift()
-			this.videoEl.currentTime = t / this.videoData.framerate
-			this.videoData.lastFrame = t
-			console.log('lastFrame: ' + this.videoData.lastFrame);
-			console.log('currentTime: ' + this.videoEl.currentTime);
-		}
-	}
-
-	setStaticPosition() {
-		const rect = this.container.getBoundingClientRect()
-		rect.top >= 0 ? this.videoContainer.classList.add('position-top') : this.videoContainer.classList.remove('position-top')
-	}
-
-	// scrollScrub() {
-	// 	const text = document.querySelector('.intro-video__text');
-	// 	const video = document.querySelector('.post-header video');
-
-	// 	const textHeight = text.clientHeight;
-	// 	const viewportHeight = window.innerHeight
-
-	// 	const scrollableHeight = textHeight - viewportHeight;
-
-	// 	let videoDuration;
-	// 	let currentTime = 0;
-
-	// 	function handleScrollEvent() {
-	// 		currentTime = window.scrollY / scrollableHeight * videoDuration;
-	// 		video.currentTime = currentTime;
-	// 	}
-
-	// 	function handleLoadedData() {
-	// 		videoDuration = video.duration;
-	// 		window.addEventListener('scroll', handleScrollEvent);
-	// 	}
-
-	// 	if (video.readyState === 4) {
-	// 		handleLoadedData()
-	// 	} else {
-	// 		video.addEventListener('loadeddata', handleLoadedData);
-	// 	}
-	// }
 }
 
-export default ScrollVideo
+const ScrollVid = {
+	init(config = {}) {
+		const configuredVideos = Object.keys(config)
+		const conveyors = document.querySelectorAll('.conveyor.scrollytell')
+		conveyors.forEach(conveyor => {
+			const video = conveyor.querySelector('.conveyor-screen:first-child video')
+			if (video) {
+				const videoKey = configuredVideos.find(c => 
+					conveyor.classList.contains(c)
+				)
+				const opts = videoKey ? { progressMap: config[videoKey] } : {}
+
+				new ScrollVideo(conveyor, opts)
+			}
+		})
+	}
+}
+
+export default ScrollVid
