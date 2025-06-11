@@ -5,7 +5,7 @@ ShareTools on Articles
 const ShareTools = {
 	init() {
 		if (r.isMobile() && navigator.share) {
-			if (_row.flags && (_row.flags.indexOf('hide-share-tools') > -1)) { // change flag depending on experiment
+			if (_row.flags && (_row.flags.indexOf('hide-footer-promo') > -1)) { // change flag depending on experiment
 				return
 			}
 
@@ -35,7 +35,8 @@ const ShareTools = {
 	},
 
 	insert(article) {
-		let container =  article.querySelector('.post-content > p');  
+		this.currentArticle = document.querySelector('article.post:last-of-type')
+		const container = article.querySelector('#article_end_promo') // query for location of sharetool 
 		
 		if (container) {
 			const title = article.querySelector('.post-header__text__title').textContent
@@ -45,7 +46,7 @@ const ShareTools = {
 			<div class="sharetools"> 
 				<div class="sharetools-promo__content">
 					<div class="sharetools-promo__copy">
-            			<strong>Pass it on:</strong> Share this story with someone who should read it.
+            			This is the story everyone will be talking about tomorrow.</br> <strong>Share it today</strong>.
 					</div>
 					<div class="sharetools-promo__btn" aria-label="share this story" data-link="${location.href}" data-title="${title}" data-description="${description}" tabindex='0' role='button'>
 						<svg data-icon="share"><use xlink:href="#share"></use></svg>
@@ -59,9 +60,9 @@ const ShareTools = {
 			if (shareBtn) {
 				shareBtn.onclick = function () {
 					gtag('event', 'click_share', {
-						'position': 'paragraph_1'
+						'position': 'footer-2'
 					})
-					navigator.share({ title: shareBtn.dataset.title, text: shareBtn.dataset.description, url: shareBtn.dataset.link + '?utm_campaign=sharetools_paragraph_1' })
+					navigator.share({ title: shareBtn.dataset.title, text: shareBtn.dataset.description, url: shareBtn.dataset.link + '?utm_campaign=sharetools_footer_2' })
 					.catch(error => {
 						if (error.name === 'AbortError') {
 							shareBtn.blur()
@@ -79,7 +80,7 @@ const ShareTools = {
 				entries.forEach((entry) => {
 					gtag('event', 'view_share', {
 						'non_interaction': true,
-						'position': 'paragraph_1'
+						'position': 'footer-2'
 					})
 					const el = entry.target
 					observer.unobserve(el)
