@@ -66,10 +66,11 @@
 
 	/******************* SECTION BREAKS *******************/
 
-	.chapter_break {
-		display: flex !important;
+	.post-content span.chapter_break {
+		display: flex;
 		align-items: center;
 		justify-content: center;
+		margin: 80px auto;
 
 		&::before,
 		&::after,
@@ -95,8 +96,12 @@
 
 		+ p {
 			font-size: 2.6rem;
+		}
 
-			@media (min-width: $tablet) {
+		@media (min-width: $tablet) {
+			margin: 130px auto;
+
+			+ p {
 				font-size: 3rem;
 			}
 		}
@@ -105,8 +110,9 @@
 	/******************* CONVEYOR *******************/
 
 	.conveyor-screen__text-container {
-		color: black;
 		background: rgba(255, 255, 255, .9) !important;
+		color: black;
+		text-shadow: none;
 		line-height: 1.4;
 		padding: 30px 40px;
 
