@@ -144,19 +144,19 @@
 			}
 
 			// vary transition speeds
-			@for $i from 1 through 5 {
+			@for $i from 1 through 3 {
 				&:nth-of-type(#{$i}) {
 					transition-duration: 200ms;
 				}
 			}
-			@for $i from 6 through 10 {
+			@for $i from 4 through 7 {
 				&:nth-of-type(#{$i}) {
-					transition-duration: 150ms;
+					transition-duration: 100ms;
 				}
 			}
-			@for $i from 11 through 16 {
+			@for $i from 8 through 16 {
 				&:nth-of-type(#{$i}) {
-					transition-duration: 75ms;
+					transition-duration: 50ms;
 				}
 			}
 
