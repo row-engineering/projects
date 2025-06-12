@@ -231,13 +231,25 @@
 	* BODY *
 	*******/
 
+	.post-content {
+		figure,
+		span.chapter_break {
+			margin-top: 80px;
+			margin-bottom: 80px;
+
+			@media (min-width: $tablet) {
+				margin: 130px auto;
+			}
+		}
+	}
+
 	/******************* SECTION BREAKS *******************/
 
 	.post-content span.chapter_break {
+		position: relative;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		margin: 80px auto;
 
 		&::before,
 		&::after,
@@ -261,15 +273,29 @@
 			margin: 0 20px;
 		}
 
+		.star-ellipse {
+			display: block;
+			position: absolute;
+			top: 0;
+			height: 600px;
+			width: 100vw;
+			object-fit: contain;
+			z-index: -1;
+		}
+
 		+ p {
-			font-size: 2.6rem;
+			font-family: $sans-serif;
+			font-size: 2rem;
+			line-height: 1.45;
+		}
+
+		&:nth-of-type(odd) .star-ellipse {
+			transform: rotate(180deg);
 		}
 
 		@media (min-width: $tablet) {
-			margin: 130px auto;
-
 			+ p {
-				font-size: 3rem;
+				font-size: 2.2rem;
 			}
 		}
 	}
