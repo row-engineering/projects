@@ -279,7 +279,9 @@
 			top: 0;
 			height: 600px;
 			width: 100vw;
-			object-fit: contain;
+			background-size: contain;
+			background-repeat: no-repeat;
+			background-position: right;
 			z-index: -1;
 		}
 
