@@ -33,7 +33,7 @@
     @for $i from 1 through 3 {
       &:nth-last-child(#{$i}) {
         .image__container {
-          $angle: calc(random(40) / 10 * if($i % 2 == 0, -1, 1));
+          $angle: calc(random(40) / 10 * if($i % 2 == 0, -1, 1)); // random number b/w -4 & 4, alternating negative & positive
           transform: rotate(#{$angle}deg);
         }
       }

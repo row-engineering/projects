@@ -141,7 +141,7 @@ const ScrollVid = {
 		conveyors.forEach(conveyor => {
 			const video = conveyor.querySelector('.conveyor-screen:first-child video')
 			if (video) {
-				const videoKey = configuredVideos.find(c => 
+				const videoKey = configuredVideos.find(c =>
 					conveyor.classList.contains(c)
 				)
 				const opts = videoKey ? { progressMap: config[videoKey] } : {}

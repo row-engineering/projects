@@ -4,9 +4,27 @@
 
 .article--full {
 
+	&:not(.satellites)::after {
+		content: '';
+		display: block;
+		position: absolute;
+		top: 0;
+		left: 0;
+		z-index: 100;
+		background: black;
+		height: 100%;
+		width: 100%;
+	}
+
+	.masthead {
+		transition: none;
+	}
+
 	/*********
 	* HEADER *
 	*********/
+
+	/******************* TEXT *******************/
 
 	.post-header__text,
 	.post-image-credit,
@@ -18,10 +36,10 @@
 
 	.post-header {
 		&__text {
-			top: 50%;
+			top: 50vh;
 			bottom: auto;
 			transform: translateY(-50%);
-			padding-bottom: 0;
+			padding-bottom: 0 !important;
 
 			&__section,
 			&__title,
@@ -58,6 +76,137 @@
 	.post-subheader {
 		padding-bottom: 20px;
 		border-bottom: 1px solid $pumice;
+	}
+
+	/******************* SCROLLY *******************/
+
+	.post-header {
+		height: 200vh;
+
+		&__image {
+			position: absolute;
+			height: 100vh;
+			top: 0;
+
+			picture {
+				display: none;
+			}
+		}
+	}
+
+	&.header--fixed {
+		.masthead,
+		.post-header__text,
+		.post-header__image {
+			position: fixed;
+		}
+	}
+
+	&.header--exited {
+		.masthead {
+			top: calc(100vh + var(--masthead-height));
+		}
+
+		.post-header__text,
+		.post-header__image {
+			top: auto;
+		}
+
+		.post-header__text {
+			bottom: 50vh;
+			transform: translateY(50%);
+		}
+
+		.post-header__image {
+			bottom: 0;
+		}
+	}
+
+	/******************* IMAGES *******************/
+
+	.satellites-header__bg {
+		height: 100vh;
+
+		img {
+			position: absolute;
+			width: 15vw;
+			height: auto;
+			opacity: 0;
+			transition: opacity 200ms ease-out;
+
+			// vary rotation angles
+			@for $i from 1 through 16 {
+				&:nth-of-type(#{$i}) {
+					$angle: calc(random(250) / 10 * if($i % 3 == 0, -1, 1)); // random number b/w -25 & 25, alternating negative & positive
+					transform: rotate(#{$angle}deg);
+				}
+			}
+
+			&:nth-child(1) {
+				top: 1%;
+				left: 6%;
+			}
+			&:nth-child(2) {
+				top: 5%;
+				left: 30%;
+			}
+			&:nth-child(3) {
+				top: 2%;
+				left: 49%;
+			}
+			&:nth-child(4) {
+				top: 8%;
+				left: 74%;
+			}
+			&:nth-child(5) {
+				top: 31%;
+				left: 6%;
+			}
+			&:nth-child(6) {
+				top: 25%;
+				left: 30%;
+			}
+			&:nth-child(7) {
+				top: 22%;
+				left: 49%;
+			}
+			&:nth-child(8) {
+				top: 28%;
+				left: 74%;
+			}
+			&:nth-child(9) {
+				top: 51%;
+				left: 6%;
+			}
+			&:nth-child(10) {
+				top: 55%;
+				left: 30%;
+			}
+			&:nth-child(11) {
+				top: 48%;
+				left: 49%;
+			}
+			&:nth-child(12) {
+				top: 48%;
+				left: 74%;
+			}
+			&:nth-child(13) {
+				top: 71%;
+				left: 6%;
+			}
+			&:nth-child(14) {
+				top: 77%;
+				left: 25%;
+			}
+			&:nth-child(15) {
+				top: 79%;
+				left: 49%;
+			}
+			&:nth-child(16) {
+				top: 68%;
+				left: 74%;
+			}
+		}
 	}
 
 	/*******
