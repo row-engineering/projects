@@ -3,8 +3,6 @@
 /* stylelint-disable declaration-no-important */
 
 .article--full {
-	position: relative;
-
 	&:not(.satellites)::after {
 		content: '';
 		display: block;
@@ -130,7 +128,7 @@
 
 		img {
 			position: absolute;
-			width: 15vw;
+			width: min(15vw, 275px);
 			height: auto;
 			opacity: 0;
 			transition: opacity ease-out;
@@ -293,15 +291,23 @@
 
 	/******************* CLOSING GRADIENT *******************/
 
-	&::after {
-		content: '';
-		display: block;
-		position: absolute;
-		bottom: 0;
-		left: 0;
-		background: linear-gradient(180deg, transparent, #193576 80%, #366273);
-		height: var(--gradient-height, 0px);
-		width: 100%;
-		z-index: -1;
+	main {
+		position: relative;
+
+		&::after {
+			content: '';
+			display: block;
+			position: absolute;
+			bottom: 0;
+			left: 0;
+			background: linear-gradient(180deg, transparent, #193576 80%, #366273);
+			height: var(--gradient-height, 0px);
+			width: 100vw;
+			z-index: -1;
+
+			@media (min-width: $maxwidth) {
+				left: calc((100vw - 1320px) / -2);
+			}
+		}
 	}
 }
