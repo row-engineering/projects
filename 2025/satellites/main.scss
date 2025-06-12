@@ -133,13 +133,30 @@
 			width: 15vw;
 			height: auto;
 			opacity: 0;
-			transition: opacity 200ms ease-out;
+			transition: opacity ease-out;
 
 			// vary rotation angles
 			@for $i from 1 through 16 {
 				&:nth-of-type(#{$i}) {
 					$angle: calc(random(250) / 10 * if($i % 3 == 0, -1, 1)); // random number b/w -25 & 25, alternating negative & positive
 					transform: rotate(#{$angle}deg);
+				}
+			}
+
+			// vary transition speeds
+			@for $i from 1 through 5 {
+				&:nth-of-type(#{$i}) {
+					transition-duration: 200ms;
+				}
+			}
+			@for $i from 6 through 10 {
+				&:nth-of-type(#{$i}) {
+					transition-duration: 150ms;
+				}
+			}
+			@for $i from 11 through 16 {
+				&:nth-of-type(#{$i}) {
+					transition-duration: 75ms;
 				}
 			}
 
@@ -166,10 +183,12 @@
 			&:nth-child(6) {
 				top: 25%;
 				left: 30%;
+				z-index: 100;
 			}
 			&:nth-child(7) {
 				top: 22%;
 				left: 49%;
+				z-index: 100;
 			}
 			&:nth-child(8) {
 				top: 28%;
