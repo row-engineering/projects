@@ -3,6 +3,7 @@
 /* stylelint-disable declaration-no-important */
 
 .article--full {
+	position: relative;
 
 	&:not(.satellites)::after {
 		content: '';
@@ -269,5 +270,19 @@
 			padding: 40px 50px;
 			max-width: 700px;
 		}
+	}
+
+	/******************* CLOSING GRADIENT *******************/
+
+	&::after {
+		content: '';
+		display: block;
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		background: linear-gradient(180deg, transparent, #193576 80%, #366273);
+		height: var(--gradient-height, 0px);
+		width: 100%;
+		z-index: -1;
 	}
 }

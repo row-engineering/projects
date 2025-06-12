@@ -11,7 +11,9 @@ import triggerPts from './header-scenes'
 		init() {
 			this.customHeader()
 			this.replaceChapterBreaks()
+			this.setClosingGradientHeight()
 			this.initScrollyTelling()
+			this.resizeListener()
 
 			document.body.classList.add('satellites')
 		},
@@ -79,13 +81,22 @@ import triggerPts from './header-scenes'
 
 		replaceChapterBreaks() {
 			const dividers = document.querySelectorAll('hr, .chapter_break')
-			dividers.forEach(d => {
+			dividers.forEach((d, idx) => {
 				// replace WP default HRs, in case the article JS hasn't yet
 				const chapterBreak = document.createElement('span')
 				chapterBreak.className = 'chapter_break'
 				chapterBreak.innerHTML = '<span class="circle"></span>'
 				d.parentNode.replaceChild(chapterBreak, d)
 			})
+		},
+
+		setClosingGradientHeight() {
+			const chapterBreaks = document.querySelectorAll('.chapter_break')
+			const lastChapter = chapterBreaks[chapterBreaks.length - 1]
+			const main = document.querySelector('main')
+
+			const lastChapterHeight = main.getBoundingClientRect().bottom - lastChapter.getBoundingClientRect().bottom
+			document.body.style = `--gradient-height: ${Math.round(lastChapterHeight)}px`
 		},
 
 		initScrollyTelling() {
@@ -98,6 +109,13 @@ import triggerPts from './header-scenes'
 				]
 			}
 			ScrollVid.init(config)
+		},
+
+		resizeListener() {
+			window.addEventListener('debouncedresize', () => {
+				this.windowHeight = innerHeight
+				this.setClosingGradientHeight()
+			})
 		}
 	}
 
