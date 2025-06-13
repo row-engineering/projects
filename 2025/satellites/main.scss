@@ -285,6 +285,7 @@
 			background-repeat: no-repeat;
 			background-position: right;
 			z-index: -1;
+			opacity: .7;
 		}
 
 		+ p {
@@ -337,6 +338,30 @@
 
 			@media (min-width: $maxwidth) {
 				left: calc((100vw - 1320px) / -2);
+			}
+		}
+	}
+
+	/******************* FOOTER *******************/
+
+	.footer {
+    background-color: black;
+
+		&-branding__logo svg,
+		&-social .social-links__link svg {
+			fill: white;
+		}
+
+		&-menu .menu__item a,
+		&-copyright {
+			color: white;
+		}
+
+		&-menu .menu__item {
+			border-color: white;
+
+			a:not(:hover) {
+				border-bottom: none;
 			}
 		}
 	}
