@@ -6,19 +6,10 @@ window.subprops_config = {
 		'nav_promo_1': {
 			'units': [
 				{
-					'id': 'audio-long-reads',
-					'label': 'Long Reads',
-					'url': '/wp-content/projects/creatives/audio/longreads-iframe/index.html'
-				},
-				{
 					'id': 'charts',
 					'label': 'Charts',
 					'url': '/wp-content/projects/creatives/charts/index.html',
-					"conditions": [{
-						"key": "environment",
-						"match": ['stag', 'dev']
-					}]
-				},
+				}
 			]
 		},
 		'nav_promo_2': {
@@ -59,6 +50,10 @@ window.subprops_config = {
 				{
 					'id': 'related-2',
 					'url': '/wp-content/projects/creatives/recirc/related-2/script.js'
+				},
+				{
+					'id': 'read-more',
+					'url': '/wp-content/projects/creatives/recirc/read-more/script.js'
 				}
 			]
 		},
@@ -73,17 +68,10 @@ window.subprops_config = {
 		'placement-3': {
 			'units': [
 				{
-					'id': 'audio-promo',
-					'url': '/wp-content/projects/creatives/audio/longreads-article/script.js',
-				},
-				{
 					'id': 'charts',
+					'label': 'Charts',
 					'url': '/wp-content/projects/creatives/charts/index.html',
-					"conditions": [{
-						"key": "environment",
-						"match": ['stag', 'dev']
-					}]
-				},
+				}
 			]
 		},
 		'placement-4': {
