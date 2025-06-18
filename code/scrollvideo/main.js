@@ -85,7 +85,7 @@ class ScrollVideo {
 						if (this.options.progressMap) {
 							progress = this.interpolateProgress(self.progress)
 						}
-						this.video.currentTime = progress * this.video.duration
+						this.video.currentTime = (progress * this.video.duration).toFixed(4)
 					}
 				},
 				onEnter: () => {
