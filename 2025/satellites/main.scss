@@ -19,6 +19,38 @@
 		transition: none;
 	}
 
+	/**********************
+	* BACKGROUND ELEMENTS *
+	**********************/
+
+	main {
+		position: relative;
+
+		/******************* STARRY BACKGROUND *******************/
+
+		background-image: url(/wp-content/projects/2025/satellites/assets/starry-sky.svg);
+    background-size: contain;
+    background-repeat: repeat-y;
+
+		/******************* CLOSING GRADIENT *******************/
+
+		&::after {
+			content: '';
+			display: block;
+			position: absolute;
+			bottom: 0;
+			left: 0;
+			background: linear-gradient(180deg, transparent, #193576 80%, #366273);
+			height: var(--gradient-height, 0px);
+			width: 100vw;
+			z-index: -1;
+
+			@media (min-width: $maxwidth) {
+				left: calc((100vw - 1320px) / -2);
+			}
+		}
+	}
+
 	/*********
 	* HEADER *
 	*********/
@@ -318,28 +350,6 @@
 		@media (min-width: $tablet) {
 			padding: 40px 50px;
 			max-width: 700px;
-		}
-	}
-
-	/******************* CLOSING GRADIENT *******************/
-
-	main {
-		position: relative;
-
-		&::after {
-			content: '';
-			display: block;
-			position: absolute;
-			bottom: 0;
-			left: 0;
-			background: linear-gradient(180deg, transparent, #193576 80%, #366273);
-			height: var(--gradient-height, 0px);
-			width: 100vw;
-			z-index: -1;
-
-			@media (min-width: $maxwidth) {
-				left: calc((100vw - 1320px) / -2);
-			}
 		}
 	}
 
