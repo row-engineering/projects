@@ -46,7 +46,7 @@ const ShareTools = {
 			<div class="sharetools"> 
 				<div class="sharetools-promo__content">
 					<div class="sharetools-promo__copy">
-            			This is the story everyone will be talking about tomorrow.</br> <strong>Share it today</strong>.
+            			<strong>Lead the conversation.</strong> Share this story with your network.
 					</div>
 					<div class="sharetools-promo__btn" aria-label="share this story" data-link="${location.href}" data-title="${title}" data-description="${description}" tabindex='0' role='button'>
 						<svg data-icon="share"><use xlink:href="#share"></use></svg>
@@ -60,7 +60,7 @@ const ShareTools = {
 			if (shareBtn) {
 				shareBtn.onclick = function () {
 					gtag('event', 'click_share', {
-						'position': 'footer-2'
+						'position': 'footer-3'
 					})
 					navigator.share({ title: shareBtn.dataset.title, text: shareBtn.dataset.description, url: shareBtn.dataset.link + '?utm_campaign=sharetools_footer_2' })
 					.catch(error => {
@@ -80,7 +80,7 @@ const ShareTools = {
 				entries.forEach((entry) => {
 					gtag('event', 'view_share', {
 						'non_interaction': true,
-						'position': 'footer-2'
+						'position': 'footer-3'
 					})
 					const el = entry.target
 					observer.unobserve(el)
