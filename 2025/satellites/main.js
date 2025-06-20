@@ -107,10 +107,10 @@ import triggerPts from './header-scenes'
 		initScrollyTelling() {
 			const config = {
 				'video-2': [
-					{ scroll: [0, 0.07692307692], video: [0, 0] },
-					{ scroll: [0.07692, 0.1538],  video: [0, 0.3314] },
-					{ scroll: [0.1538, 0.2308],   video: [0.3314, 0.6619] },
-					{ scroll: [0.2308, 1],        video: [0.6619, 1] },
+					{ scroll: [0, 0.0769],       video: [0, 0] },						// intro screen
+					{ scroll: [0.07692, 0.1538], video: [0, 0.0783] },			// atmosphere
+					{ scroll: [0.1538, 0.2308],  video: [0.0783, 0.2296] },	// exosphere
+					{ scroll: [0.2308, 1],       video: [0.2296, 1] },			// LEO
 				]
 			}
 			ScrollVid.init(config)

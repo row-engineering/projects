@@ -28,7 +28,7 @@
 
 		/******************* STARRY BACKGROUND *******************/
 
-		background-image: url(/wp-content/projects/2025/satellites/assets/starry-sky.svg);
+		background-image: url(/wp-content/projects/2025/satellites/assets/stars.webp);
     background-size: contain;
     background-repeat: repeat-y;
 
@@ -276,6 +276,17 @@
 				margin-bottom: 130px;
 			}
 		}
+
+		// match drop-cap paragraphs
+		span.chapter_break + p {
+			font-family: $sans-serif;
+			font-size: 2rem;
+			line-height: 1.45;
+
+			@media (min-width: $tablet) {
+				font-size: 2.2rem;
+			}
+		}
 	}
 
 	/******************* SECTION BREAKS *******************/
@@ -321,20 +332,8 @@
 			opacity: .7;
 		}
 
-		+ p {
-			font-family: $sans-serif;
-			font-size: 2rem;
-			line-height: 1.45;
-		}
-
 		&:nth-of-type(odd) .star-ellipse {
 			transform: rotate(180deg);
-		}
-
-		@media (min-width: $tablet) {
-			+ p {
-				font-size: 2.2rem;
-			}
 		}
 	}
 
