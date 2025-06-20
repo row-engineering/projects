@@ -21,7 +21,7 @@ class ScrollVideo {
 	}
 
 	insertMarkup(conveyor) {
-		const video = conveyor.querySelector('video')
+		const video = this.getResponsiveVideo(conveyor)
 		const videoSrc = video.src ? video.src : video.dataset.src
 		const textScreens = conveyor.querySelectorAll('.conveyor-screen__text-container')
 		const textScreensHTML = Array.from(textScreens).map(t => {
@@ -50,6 +50,19 @@ class ScrollVideo {
 			</div>
 		`
 		conveyor.outerHTML = html
+	}
+
+	getResponsiveVideo(conveyor) {
+		let responsiveVideo
+
+		const videos = conveyor.querySelectorAll('.conveyor-screen:first-child video')
+		if (videos.length === 1) {
+			responsiveVideo = videos[0]
+		} else {
+			responsiveVideo = innerWidth >= innerHeight ? videos[0] : videos[1]
+		}
+
+		return responsiveVideo
 	}
 
 	getElements() {
@@ -139,8 +152,8 @@ const ScrollVid = {
 		const configuredVideos = Object.keys(config)
 		const conveyors = document.querySelectorAll('.conveyor.scrollytell')
 		conveyors.forEach(conveyor => {
-			const video = conveyor.querySelector('.conveyor-screen:first-child video')
-			if (video) {
+			const firstScreenVideo = conveyor.querySelector('.conveyor-screen:first-child video')
+			if (firstScreenVideo) {
 				const videoKey = configuredVideos.find(c =>
 					conveyor.classList.contains(c)
 				)
