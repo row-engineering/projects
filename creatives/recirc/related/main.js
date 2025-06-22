@@ -48,7 +48,7 @@ const RelatedRecirc = {
 			return
 		}
 
-		if (!items) {
+		if (!items || items.length < 3) {
 			return
 		}
 

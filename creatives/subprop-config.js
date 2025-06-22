@@ -48,8 +48,8 @@ window.subprops_config = {
 		'placement-1': {
 			'units': [
 				{
-					'id': 'related-2',
-					'url': '/wp-content/projects/creatives/recirc/related-2/script.js'
+					'id': 'related',
+					'url': '/wp-content/projects/creatives/recirc/related/script.js'
 				},
 				{
 					'id': 'read-more',
