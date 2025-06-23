@@ -185,18 +185,8 @@
 				width: min(14vw, 60px);
 				height: auto;
 				opacity: 0;
-				animation: vibrate 300ms linear infinite both;
 				transition: opacity ease-out;
 				filter: saturate(0) brightness(3);
-
-				@keyframes vibrate {
-					0% { transform: translate(0); }
-					20% { transform: translate(-2%, 2%); }
-					40% { transform: translate(-2%, -2%); }
-					60% { transform: translate(2%, 2%); }
-					80% { transform: translate(2%, -2%); }
-					100% { transform: translate(0); }
-				}
 
 				// vary rotation angles
 				@for $i from 1 through 16 {
@@ -354,8 +344,20 @@
 				}
 			}
 
-			&.swarm-intensifies .satellites-header__bg-satellites__img { animation-duration: 200ms; }
-			&.swarm-maximus .satellites-header__bg-satellites__img { animation-duration: 150ms; }
+			&.swarm {
+				.satellites-header__bg-satellites__img { animation: vibrate 300ms linear infinite both; }
+				&.swarm-intensifies .satellites-header__bg-satellites__img { animation-duration: 200ms; }
+				&.swarm-maximus .satellites-header__bg-satellites__img { animation-duration: 150ms; }
+			}
+
+			@keyframes vibrate {
+				0% { transform: translate(0); }
+				20% { transform: translate(-2%, 2%); }
+				40% { transform: translate(-2%, -2%); }
+				60% { transform: translate(2%, 2%); }
+				80% { transform: translate(2%, -2%); }
+				100% { transform: translate(0); }
+			}
 		}
 	}
 

@@ -18,6 +18,10 @@ import triggerPts from './header-scenes'
 			this.resizeListener()
 
 			document.body.classList.add('satellites')
+
+			if (window.testSwarm) {
+				this.satellitesContainer[0].classList.add('swarm')
+			}
 		},
 
 		customHeader() {
@@ -62,12 +66,14 @@ import triggerPts from './header-scenes'
 			const scrollPct = Math.floor(Math.abs(headerTop) / (headerHeight - this.windowHeight) * 100 * 10) / 10	// round to 1 decimal place
 			const normalizedScroll = scrollPct / 100
 
-			if (normalizedScroll >= .35 && normalizedScroll < .7) {
-				this.satellitesContainer[0].classList.add('swarm-intensifies')
-				this.satellitesContainer[0].classList.remove('swarm-maximus')
-			} else if (normalizedScroll >= .7) {
-				this.satellitesContainer[0].classList.remove('swarm-intensifies')
-				this.satellitesContainer[0].classList.add('swarm-maximus')
+			if (window.testSwarm) {
+				if (normalizedScroll >= .35 && normalizedScroll < .7) {
+					this.satellitesContainer[0].classList.add('swarm-intensifies')
+					this.satellitesContainer[0].classList.remove('swarm-maximus')
+				} else if (normalizedScroll >= .7) {
+					this.satellitesContainer[0].classList.remove('swarm-intensifies')
+					this.satellitesContainer[0].classList.add('swarm-maximus')
+				}
 			}
 
 			// Apply custom curve - starts slow, accelerates dramatically at the end
