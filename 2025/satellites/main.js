@@ -22,6 +22,7 @@ import triggerPts from './header-scenes'
 
 		customHeader() {
 			this.insertHeaderImgs()
+			this.generateDoubleSatellitePositions()
 			window.addEventListener('scroll', () => this.setHeaderState())
 		},
 
@@ -62,35 +63,16 @@ import triggerPts from './header-scenes'
 			const scrollPct = Math.floor(Math.abs(headerTop) / (headerHeight - this.windowHeight) * 100 * 10) / 10	// round to 1 decimal place
 			const normalizedScroll = scrollPct / 100
 
-			// Apply custom curve - starts very slow (peaceful), then accelerates dramatically (chaos)
-			let logCurve
-			if (normalizedScroll === 0) {
-				logCurve = 0
-			} else if (normalizedScroll < 0.4) {
-				// Much slower initial phase - using square root for gentle start
-				// This makes satellites appear twice as slowly at the beginning
-				const slowPhase = normalizedScroll / 0.4
-				logCurve = Math.sqrt(slowPhase) * 0.15  // Reduced from 0.25 to 0.15 for slower start
-			} else {
-				// Accelerated chaos phase - steeper curve for mounting intensity
-				const adjustedScroll = (normalizedScroll - 0.4) / 0.6
-				// Increased exponent from 2.5 to 3.5 for more dramatic acceleration
-				logCurve = 0.15 + (Math.pow(adjustedScroll, 3.5) * 0.85)
-			}
+			const logCurve = this.generateSatelliteAppearanceLogCurve(normalizedScroll)
+			const baseImagesToShow = Math.max(1, Math.floor(logCurve * this.totalImgs))
 
-			// Calculate base number of images to show, starting at 1 for any scroll
-			let baseImagesToShow = Math.max(1, Math.floor(logCurve * this.totalImgs))
-
-			// Add occasional double-image appearance (roughly 10% of positions)
 			let imagesToShow = baseImagesToShow
-			const doubleImagePositions = this.generateDoubleImagePositions()
-			for (const position of doubleImagePositions) {
+			for (const position of this.doubleSatellitePositions) {
 				if (baseImagesToShow >= position && baseImagesToShow < position + 2) {
 					imagesToShow = Math.min(position + 2, this.totalImgs)
 					break
 				}
 			}
-
 			imagesToShow = Math.min(imagesToShow, this.totalImgs)
 
 			;[...this.satellites].forEach((satellite, index) => {
@@ -99,9 +81,27 @@ import triggerPts from './header-scenes'
 			})
 		},
 
-		generateDoubleImagePositions() {
+		// Create custom curve for satellites appearing - starts very slow, then accelerates dramatically
+		generateSatelliteAppearanceLogCurve(normalizedScroll) {
+			let logCurve
+			if (normalizedScroll === 0) {
+				logCurve = 0
+			} else if (normalizedScroll < 0.4) {
+				// Much slower initial phase - using square root for gentle start
+				const slowPhase = normalizedScroll / 0.4
+				logCurve = Math.sqrt(slowPhase) * 0.15
+			} else {
+				// Accelerated chaos phase - steeper curve for mounting intensity/chaos
+				const adjustedScroll = (normalizedScroll - 0.4) / 0.6
+				logCurve = 0.15 + (Math.pow(adjustedScroll, 3.5) * 0.85)
+			}
+			return logCurve
+		},
+
+		// about 10% of the time, two satellites should appear in the header at once
+		generateDoubleSatellitePositions() {
 			const positions = []
-			const targetCount = Math.floor(this.totalImgs * 0.1) // ~10% of positions
+			const targetCount = Math.floor(this.totalImgs * 0.1)
 			const baseSpacing = this.totalImgs / targetCount
 
 			for (let i = 0; i < targetCount; i++) {
@@ -115,7 +115,7 @@ import triggerPts from './header-scenes'
 				positions.push(position)
 			}
 
-			return positions.sort((a, b) => a - b)
+			this.doubleSatellitePositions = positions.sort((a, b) => a - b)
 		},
 
 		replaceChapterBreaks() {
