@@ -182,11 +182,10 @@
 		&-satellites {
 			&__img {
 				position: absolute;
-				width: min(14vw, 60px);
+				width: min(10vw, 60px);
 				height: auto;
 				opacity: 0;
 				animation: vibrate 2s linear infinite forwards;
-				filter: saturate(0) brightness(3);
 
 				@keyframes vibrate {
 					0% { transform: translate(0); }

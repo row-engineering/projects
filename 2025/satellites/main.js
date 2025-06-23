@@ -27,12 +27,12 @@ import triggerPts from './header-scenes'
 		},
 
 		insertHeaderImgs() {
-			const satelliteImg = `${_row.fastlyCDN}/projects/2025/satellites/assets/satellite-2.webp`
+			const satelliteImg = `${_row.fastlyCDN}/projects/2025/satellites/assets/satellite-3.webp`
 
 			let html = `
 				<div class="satellites-header__bg">
 					<div class="satellites-header__bg-earth">
-						<img src="${_row.fastlyCDN}/projects/2025/satellites/assets/earth.webp">
+						<img src="${_row.fastlyCDN}/projects/2025/satellites/assets/earth-2.webp">
 					</div>
 					<div class="satellites-header__bg-satellites">
 			`
