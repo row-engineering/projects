@@ -4,7 +4,8 @@ import triggerPts from './header-scenes'
 (function () {
 	const Satellites = {
 		postHeader: document.querySelector('.post-header'),
-		headerImgs: document.getElementsByClassName('satellites-header__bg-satellites__img'),
+		satellitesContainer: document.getElementsByClassName('satellites-header__bg-satellites'),
+		satellites: document.getElementsByClassName('satellites-header__bg-satellites__img'),
     windowHeight: window.innerHeight,
 		triggerPt: false,
 		totalImgs: r.isDesktop() ? 55 : 45,
@@ -35,7 +36,7 @@ import triggerPts from './header-scenes'
 					<div class="satellites-header__bg-satellites">
 			`
 			for (let i = 0; i < this.totalImgs; i++) {
-				html += `<img class="satellites-header__bg-satellites__img" src="${satelliteImg}">`
+				html += `<div class="satellites-header__bg-satellites__img"><img src="${satelliteImg}"></div>`
 			}
 			html += '</div>'
 
@@ -61,13 +62,21 @@ import triggerPts from './header-scenes'
 			const scrollPct = Math.floor(Math.abs(headerTop) / (headerHeight - this.windowHeight) * 100 * 10) / 10	// round to 1 decimal place
 			const normalizedScroll = scrollPct / 100
 
+			if (normalizedScroll >= .35 && normalizedScroll < .7) {
+				this.satellitesContainer[0].classList.add('swarm-intensifies')
+				this.satellitesContainer[0].classList.remove('swarm-maximus')
+			} else if (normalizedScroll >= .7) {
+				this.satellitesContainer[0].classList.remove('swarm-intensifies')
+				this.satellitesContainer[0].classList.add('swarm-maximus')
+			}
+
 			// Apply custom curve - starts slow, accelerates dramatically at the end
 			let logCurve
 			if (normalizedScroll === 0) {
 				logCurve = 0
 			} else if (normalizedScroll < 0.35) {
 				logCurve = (normalizedScroll / 0.35) * 0.25
-				} else {
+			} else {
 				const adjustedScroll = (normalizedScroll - 0.35) / 0.65
 				logCurve = 0.25 + (Math.pow(adjustedScroll, 2.5) * 0.75)
 			}
@@ -87,7 +96,7 @@ import triggerPts from './header-scenes'
 
 			imagesToShow = Math.min(imagesToShow, this.totalImgs)
 
-			;[...this.headerImgs].forEach((satellite, index) => {
+			;[...this.satellites].forEach((satellite, index) => {
 				const satelliteNumber = index + 1
 				satellite.style.opacity = satelliteNumber <= imagesToShow ? 1 : 0
 			})
@@ -140,10 +149,10 @@ import triggerPts from './header-scenes'
 		initScrollyTelling() {
 			const config = {
 				'video-2': [
-					{ scroll: [0, 0.0769],       video: [0, 0] },						// intro screen
-					{ scroll: [0.07692, 0.1538], video: [0, 0.0783] },			// atmosphere
-					{ scroll: [0.1538, 0.2308],  video: [0.0783, 0.2296] },	// exosphere
-					{ scroll: [0.2308, 1],       video: [0.2296, 1] },			// LEO
+					{ scroll: [0, 0.0769],       video: [0, 0] },           // intro screen
+					{ scroll: [0.07692, 0.1923], video: [0, 0.1739] },      // atmosphere
+					{ scroll: [0.1923, 0.2308],  video: [0.1739, 0.2296] }, // exosphere
+					{ scroll: [0.2308, 1],       video: [0.2296, 1] },      // LEO
 				]
 			}
 			ScrollVid.init(config)
