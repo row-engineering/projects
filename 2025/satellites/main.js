@@ -4,9 +4,10 @@ import triggerPts from './header-scenes'
 (function () {
 	const Satellites = {
 		postHeader: document.querySelector('.post-header'),
-		headerImgs: document.getElementsByClassName('satellites-header__bg-img'),
+		headerImgs: document.getElementsByClassName('satellites-header__bg-satellites__img'),
     windowHeight: window.innerHeight,
 		triggerPt: false,
+		totalImgs: r.isDesktop() ? 55 : 45,
 
 		init() {
 			this.customHeader()
@@ -25,11 +26,16 @@ import triggerPts from './header-scenes'
 
 		insertHeaderImgs() {
 			const satelliteImg = `${_row.fastlyCDN}/projects/2025/satellites/assets/satellite.webp`
-			const count = r.isMobile() ? 8 : 16
 
-			let html = '<div class="satellites-header__bg">'
-			for (let i = 0; i < count; i++) {
-				html += `<img class="satellites-header__bg-img" src="${satelliteImg}">`
+			let html = `
+				<div class="satellites-header__bg">
+					<div class="satellites-header__bg-earth">
+						<img src="${_row.fastlyCDN}/projects/2025/satellites/assets/earth.webp">
+					</div>
+					<div class="satellites-header__bg-satellites">
+			`
+			for (let i = 0; i < this.totalImgs; i++) {
+				html += `<img class="satellites-header__bg-satellites__img" src="${satelliteImg}">`
 			}
 			html += '</div>'
 
@@ -52,31 +58,58 @@ import triggerPts from './header-scenes'
 		},
 
 		setHeaderScene(headerTop, headerHeight) {
-			const pctScrolled = Math.floor(Math.abs(headerTop)/(headerHeight - this.windowHeight) * 100 * 10) / 10	// round to 1 decimal place
-			const triggerPt = this.findTriggerPt(pctScrolled)
+			const scrollPct = Math.floor(Math.abs(headerTop) / (headerHeight - this.windowHeight) * 100 * 10) / 10	// round to 1 decimal place
+			const normalizedScroll = scrollPct / 100
 
-			if (this.triggerPt === triggerPt) return
-			this.triggerPt = triggerPt
-
-			const scene = triggerPts[triggerPt]
-			;[...this.headerImgs].forEach((el, idx) => {
-				const configIdx = idx % scene.length
-				el.style.opacity = scene[configIdx]
-			})
-		},
-
-		findTriggerPt(pctScrolled) {
-			let triggerPt = 0
-			for (let pt of Object.keys(triggerPts)) {
-				pt = parseFloat(pt)
-				if (pctScrolled > pt) {
-					triggerPt = pt
+			// Apply custom curve - starts slow, accelerates dramatically at the end
+			let logCurve
+			if (normalizedScroll === 0) {
+				logCurve = 0
+			} else if (normalizedScroll < 0.35) {
+				logCurve = (normalizedScroll / 0.35) * 0.25
 				} else {
+				const adjustedScroll = (normalizedScroll - 0.35) / 0.65
+				logCurve = 0.25 + (Math.pow(adjustedScroll, 2.5) * 0.75)
+			}
+
+			// Calculate base number of images to show, starting at 1 for any scroll
+			let baseImagesToShow = Math.max(1, Math.floor(logCurve * this.totalImgs))
+
+			// Add occasional double-image appearance (roughly 10% of positions)
+			let imagesToShow = baseImagesToShow
+			const doubleImagePositions = this.generateDoubleImagePositions()
+			for (const position of doubleImagePositions) {
+				if (baseImagesToShow >= position && baseImagesToShow < position + 2) {
+					imagesToShow = Math.min(position + 2, this.totalImgs)
 					break
 				}
 			}
 
-			return triggerPt
+			imagesToShow = Math.min(imagesToShow, this.totalImgs)
+
+			;[...this.headerImgs].forEach((satellite, index) => {
+				const satelliteNumber = index + 1
+				satellite.style.opacity = satelliteNumber <= imagesToShow ? 1 : 0
+			})
+		},
+
+		generateDoubleImagePositions() {
+			const positions = []
+			const targetCount = Math.floor(this.totalImgs * 0.1) // ~10% of positions
+			const baseSpacing = this.totalImgs / targetCount
+
+			for (let i = 0; i < targetCount; i++) {
+				// Create organic distribution, and no doubled images within the first 8 images
+				const basePosition = Math.floor(baseSpacing * i + baseSpacing * 0.3) + 8
+
+				// Add slight variation based on index (deterministic)
+				const variation = (i * 7) % 3 - 1 // -1, 0, or 1
+				const position = Math.max(1, Math.min(this.totalImgs - 2, basePosition + variation))
+
+				positions.push(position)
+			}
+
+			return positions.sort((a, b) => a - b)
 		},
 
 		replaceChapterBreaks() {

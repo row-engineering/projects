@@ -3,6 +3,8 @@
 /* stylelint-disable declaration-no-important */
 
 .article--full {
+	position: relative;
+
 	&:not(.satellites)::after {
 		content: '';
 		display: block;
@@ -67,10 +69,13 @@
 
 	.post-header {
 		&__text {
-			top: 50vh;
+			// top: 50vh;
+			// bottom: auto;
+			// transform: translateY(-50%);
+			// padding-bottom: 0 !important;
+			top: 100vh;
 			bottom: auto;
-			transform: translateY(-50%);
-			padding-bottom: 0 !important;
+			transform: translateY(-100%);
 
 			&__section,
 			&__title,
@@ -112,8 +117,14 @@
 
 	/******************* SCROLLY *******************/
 
+	--scroll-length: 150vh;
+
+	@media (min-width: $desktop) {
+		--scroll-length: 200vh;
+	}
+
 	.post-header {
-		height: 200vh;
+		height: var(--scroll-length);
 
 		&__image {
 			position: absolute;
@@ -136,7 +147,7 @@
 
 	&.header--exited {
 		.masthead {
-			top: calc(100vh + var(--masthead-height));
+			top: calc(var(--scroll-length) - 100vh);
 		}
 
 		.post-header__text,
@@ -145,8 +156,8 @@
 		}
 
 		.post-header__text {
-			bottom: 50vh;
-			transform: translateY(50%);
+			bottom: 0;
+			transform: none;
 		}
 
 		.post-header__image {
@@ -159,103 +170,176 @@
 	.satellites-header__bg {
 		height: 100vh;
 
-		img {
+		&-earth img {
 			position: absolute;
-			width: min(15vw, 275px);
-			height: auto;
-			opacity: 0;
-			transition: opacity ease-out;
+			top: 10vh;
+			height: 60vh;
+			object-fit: contain;
+		}
 
-			// vary rotation angles
-			@for $i from 1 through 16 {
-				&:nth-of-type(#{$i}) {
-					$angle: calc(random(250) / 10 * if($i % 3 == 0, -1, 1)); // random number b/w -25 & 25, alternating negative & positive
-					transform: rotate(#{$angle}deg);
-				}
-			}
+		&-satellites {
+			img {
+				position: absolute;
+				width: min(14vw, 60px);
+				height: auto;
+				opacity: 0;
+				transition: opacity ease-out;
+				filter: saturate(0) brightness(3);
 
-			// vary transition speeds
-			@for $i from 1 through 3 {
-				&:nth-of-type(#{$i}) {
-					transition-duration: 200ms;
+				// vary rotation angles
+				@for $i from 1 through 16 {
+					&:nth-of-type(#{$i}) {
+						$angle: calc(random(250) / 10 * if($i % 3 == 0, -1, 1)); // random number b/w -25 & 25, alternating negative & positive
+						transform: rotate(#{$angle}deg);
+					}
 				}
-			}
-			@for $i from 4 through 7 {
-				&:nth-of-type(#{$i}) {
-					transition-duration: 100ms;
-				}
-			}
-			@for $i from 8 through 16 {
-				&:nth-of-type(#{$i}) {
-					transition-duration: 50ms;
-				}
-			}
 
-			&:nth-child(1) {
-				top: 1%;
-				left: 6%;
-			}
-			&:nth-child(2) {
-				top: 5%;
-				left: 30%;
-			}
-			&:nth-child(3) {
-				top: 2%;
-				left: 49%;
-			}
-			&:nth-child(4) {
-				top: 8%;
-				left: 74%;
-			}
-			&:nth-child(5) {
-				top: 31%;
-				left: 6%;
-			}
-			&:nth-child(6) {
-				top: 25%;
-				left: 30%;
-				z-index: 100;
-			}
-			&:nth-child(7) {
-				top: 22%;
-				left: 49%;
-				z-index: 100;
-			}
-			&:nth-child(8) {
-				top: 28%;
-				left: 74%;
-			}
-			&:nth-child(9) {
-				top: 51%;
-				left: 6%;
-			}
-			&:nth-child(10) {
-				top: 55%;
-				left: 30%;
-			}
-			&:nth-child(11) {
-				top: 48%;
-				left: 49%;
-			}
-			&:nth-child(12) {
-				top: 48%;
-				left: 74%;
-			}
-			&:nth-child(13) {
-				top: 71%;
-				left: 6%;
-			}
-			&:nth-child(14) {
-				top: 77%;
-				left: 25%;
-			}
-			&:nth-child(15) {
-				top: 79%;
-				left: 49%;
-			}
-			&:nth-child(16) {
-				top: 68%;
-				left: 74%;
+				// vary transition speeds
+				@for $i from 1 through 3 {
+					&:nth-of-type(#{$i}) {
+						transition-duration: 200ms;
+					}
+				}
+				@for $i from 4 through 7 {
+					&:nth-of-type(#{$i}) {
+						transition-duration: 100ms;
+					}
+				}
+				@for $i from 8 through 16 {
+					&:nth-of-type(#{$i}) {
+						transition-duration: 50ms;
+					}
+				}
+
+				&:nth-child(1) {
+					opacity: 1;
+				}
+
+				&:nth-child(1) { top: 48%; left: 52%; }
+				&:nth-child(2) { top: 45%; left: 45%; }
+				&:nth-child(3) { top: 52%; left: 58%; }
+				&:nth-child(4) { top: 42%; left: 48%; }
+				&:nth-child(5) { top: 55%; left: 42%; }
+				&:nth-child(6) { top: 38%; left: 62%; }
+				&:nth-child(7) { top: 58%; left: 35%; }
+				&:nth-child(8) { top: 35%; left: 55%; }
+				&:nth-child(9) { top: 62%; left: 52%; }
+				&:nth-child(10) { top: 40%; left: 28%; }
+				&:nth-child(11) { top: 60%; left: 65%; }
+				&:nth-child(12) { top: 32%; left: 25%; }
+				&:nth-child(13) { top: 65%; left: 48%; }
+				&:nth-child(14) { top: 45%; left: 72%; }
+				&:nth-child(15) { top: 52%; left: 28%; }
+				&:nth-child(16) { top: 28%; left: 65%; }
+				&:nth-child(17) { top: 68%; left: 35%; }
+				&:nth-child(18) { top: 35%; left: 78%; }
+				&:nth-child(19) { top: 65%; left: 22%; }
+				&:nth-child(20) { top: 20%; left: 70%; }
+				&:nth-child(21) { top: 72%; left: 58%; }
+				&:nth-child(22) { top: 42%; left: 82%; }
+				&:nth-child(23) { top: 58%; left: 18%; }
+				&:nth-child(24) { top: 22%; left: 12%; }
+				&:nth-child(25) { top: 75%; left: 45%; }
+				&:nth-child(26) { top: 48%; left: 88%; }
+				&:nth-child(27) { top: 45%; left: 12%; }
+				&:nth-child(28) { top: 18%; left: 32%; }
+				&:nth-child(29) { top: 78%; left: 38%; }
+				&:nth-child(30) { top: 28%; left: 8%; }
+				&:nth-child(31) { top: 68%; left: 75%; }
+				&:nth-child(32) { top: 15%; left: 22%; }
+				&:nth-child(33) { top: 82%; left: 48%; }
+				&:nth-child(34) { top: 4%; left: 75%; }
+				&:nth-child(35) { top: 58%; left: 92%; }
+				&:nth-child(36) { top: 12%; left: 15%; }
+				&:nth-child(37) { top: 85%; left: 25%; }
+				&:nth-child(38) { top: 25%; left: 88%; }
+				&:nth-child(39) { top: 72%; left: 8%; }
+				&:nth-child(40) { top: 8%; left: 55%; }
+				&:nth-child(41) { top: 88%; left: 65%; }
+				&:nth-child(42) { top: 35%; left: 95%; }
+				&:nth-child(43) { top: 62%; left: 5%; }
+				&:nth-child(44) { top: 18%; left: 5%; }
+				&:nth-child(45) { top: 78%; left: 15%; }
+				&:nth-child(46) { top: 5%; left: 15%; }
+				&:nth-child(47) { top: 92%; left: 42%; }
+				&:nth-child(48) { top: 48%; left: 98%; }
+				&:nth-child(49) { top: 52%; left: 2%; }
+				&:nth-child(50) { top: 12%; left: 92%; }
+				&:nth-child(51) { top: 85%; left: 8%; }
+				&:nth-child(52) { top: 95%; left: 55%; }
+				&:nth-child(53) { top: 22%; left: 2%; }
+				&:nth-child(54) { top: 75%; left: 95%; }
+				&:nth-child(55) { top: 8%; left: 25%; }
+				&:nth-child(56) { top: 88%; left: 32%; }
+				&:nth-child(57) { top: 42%; left: 2%; }
+				&:nth-child(58) { top: 58%; left: 98%; }
+				&:nth-child(59) { top: 5%; left: 35%; }
+				&:nth-child(60) { top: 92%; left: 78%; }
+
+				@media (min-width: $desktop) {
+					width: min(6vw, 75px);
+
+					&:nth-child(1) { top: 45%; left: 58%; }
+					&:nth-child(2) { top: 52%; left: 42%; }
+					&:nth-child(3) { top: 48%; left: 65%; }
+					&:nth-child(4) { top: 40%; left: 45%; }
+					&:nth-child(5) { top: 55%; left: 52%; }
+					&:nth-child(6) { top: 35%; left: 55%; }
+					&:nth-child(7) { top: 60%; left: 38%; }
+					&:nth-child(8) { top: 42%; left: 72%; }
+					&:nth-child(9) { top: 58%; left: 28%; }
+					&:nth-child(10) { top: 32%; left: 28%; }
+					&:nth-child(11) { top: 62%; left: 55%; }
+					&:nth-child(12) { top: 38%; left: 35%; }
+					&:nth-child(13) { top: 52%; left: 75%; }
+					&:nth-child(14) { top: 28%; left: 42%; }
+					&:nth-child(15) { top: 65%; left: 48%; }
+					&:nth-child(16) { top: 25%; left: 68%; }
+					&:nth-child(17) { top: 68%; left: 32%; }
+					&:nth-child(18) { top: 30%; left: 78%; }
+					&:nth-child(19) { top: 70%; left: 22%; }
+					&:nth-child(20) { top: 22%; left: 22%; }
+					&:nth-child(21) { top: 72%; left: 62%; }
+					&:nth-child(22) { top: 35%; left: 85%; }
+					&:nth-child(23) { top: 58%; left: 15%; }
+					&:nth-child(24) { top: 18%; left: 15%; }
+					&:nth-child(25) { top: 75%; left: 42%; }
+					&:nth-child(26) { top: 45%; left: 88%; }
+					&:nth-child(27) { top: 48%; left: 12%; }
+					&:nth-child(28) { top: 15%; left: 32%; }
+					&:nth-child(29) { top: 78%; left: 35%; }
+					&:nth-child(30) { top: 25%; left: 8%; }
+					&:nth-child(31) { top: 65%; left: 78%; }
+					&:nth-child(32) { top: 12%; left: 25%; }
+					&:nth-child(33) { top: 82%; left: 52%; }
+					&:nth-child(34) { top: 20%; left: 5%; }
+					&:nth-child(35) { top: 55%; left: 92%; }
+					&:nth-child(36) { top: 8%; left: 18%; }
+					&:nth-child(37) { top: 85%; left: 28%; }
+					&:nth-child(38) { top: 18%; left: 88%; }
+					&:nth-child(39) { top: 75%; left: 8%; }
+					&:nth-child(40) { top: 5%; left: 12%; }
+					&:nth-child(41) { top: 88%; left: 68%; }
+					&:nth-child(42) { top: 28%; left: 95%; }
+					&:nth-child(43) { top: 65%; left: 5%; }
+					&:nth-child(44) { top: 12%; left: 8%; }
+					&:nth-child(45) { top: 82%; left: 15%; }
+					&:nth-child(46) { top: 2%; left: 8%; }
+					&:nth-child(47) { top: 92%; left: 45%; }
+					&:nth-child(48) { top: 45%; left: 98%; }
+					&:nth-child(49) { top: 52%; left: 2%; }
+					&:nth-child(50) { top: 8%; left: 92%; }
+					&:nth-child(51) { top: 88%; left: 8%; }
+					&:nth-child(52) { top: 95%; left: 62%; }
+					&:nth-child(53) { top: 15%; left: 2%; }
+					&:nth-child(54) { top: 78%; left: 95%; }
+					&:nth-child(55) { top: 5%; left: 28%; }
+					&:nth-child(56) { top: 92%; left: 25%; }
+					&:nth-child(57) { top: 35%; left: 2%; }
+					&:nth-child(58) { top: 62%; left: 98%; }
+					&:nth-child(59) { top: 2%; left: 22%; }
+					&:nth-child(60) { top: 95%; left: 82%; }
+				}
 			}
 		}
 	}
