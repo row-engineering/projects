@@ -119,9 +119,9 @@
 
 	--scroll-length: 150vh;
 
-	// @media (min-width: $desktop) {
-	// 	--scroll-length: 200vh;
-	// }
+	@media (min-width: $desktop) {
+		--scroll-length: 200vh;
+	}
 
 	.post-header {
 		height: var(--scroll-length);
@@ -185,31 +185,30 @@
 				width: min(14vw, 60px);
 				height: auto;
 				opacity: 0;
-				transition: opacity ease-out;
+				animation: vibrate 2s linear infinite forwards;
 				filter: saturate(0) brightness(3);
 
+				@keyframes vibrate {
+					0% { transform: translate(0); }
+					20% { transform: translate(-2%, 2%); }
+					40% { transform: translate(-2%, -2%); }
+					60% { transform: translate(2%, 2%); }
+					80% { transform: translate(2%, -2%); }
+					100% { transform: translate(0); }
+				}
+
 				// vary rotation angles
-				@for $i from 1 through 16 {
+				@for $i from 1 through 55 {
 					&:nth-of-type(#{$i}) img {
 						$angle: calc(random(250) / 10 * if($i % 3 == 0, -1, 1)); // random number b/w -25 & 25, alternating negative & positive
 						transform: rotate(#{$angle}deg);
 					}
 				}
 
-				// vary transition speeds
-				@for $i from 1 through 3 {
+				// stagger bobbing animation so they aren't all in sync
+				@for $i from 1 through 55 {
 					&:nth-of-type(#{$i}) {
-						transition-duration: 200ms;
-					}
-				}
-				@for $i from 4 through 7 {
-					&:nth-of-type(#{$i}) {
-						transition-duration: 100ms;
-					}
-				}
-				@for $i from 8 through 16 {
-					&:nth-of-type(#{$i}) {
-						transition-duration: 50ms;
+						animation-delay: #{$i * 50}ms;
 					}
 				}
 
@@ -342,21 +341,6 @@
 					&:nth-child(59) { top: 2%; left: 22%; }
 					&:nth-child(60) { top: 95%; left: 82%; }
 				}
-			}
-
-			&.swarm {
-				.satellites-header__bg-satellites__img { animation: vibrate 300ms linear infinite both; }
-				&.swarm-intensifies .satellites-header__bg-satellites__img { animation-duration: 200ms; }
-				&.swarm-maximus .satellites-header__bg-satellites__img { animation-duration: 150ms; }
-			}
-
-			@keyframes vibrate {
-				0% { transform: translate(0); }
-				20% { transform: translate(-2%, 2%); }
-				40% { transform: translate(-2%, -2%); }
-				60% { transform: translate(2%, 2%); }
-				80% { transform: translate(2%, -2%); }
-				100% { transform: translate(0); }
 			}
 		}
 	}
