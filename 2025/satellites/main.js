@@ -124,7 +124,12 @@ import triggerPts from './header-scenes'
 				// replace WP default HRs, in case the article JS hasn't yet
 				const chapterBreak = document.createElement('span')
 				chapterBreak.className = 'chapter_break'
-				chapterBreak.innerHTML = '<span class="circle"></span>'
+
+				// each subsequent chapter break gets +1 satellite images
+				for (let i = 0; i < idx + 1; i++) {
+					chapterBreak.innerHTML += `<img src="${_row.fastlyCDN}/projects/2025/satellites/assets/satellite-3.webp"></span>`
+				}
+
 				d.parentNode.replaceChild(chapterBreak, d)
 
 				// add background image of star ellipse
