@@ -1,74 +1,32 @@
-@import '../../symlinked-styles/production/variables';
+@import "../../symlinked-styles/production/variables";
 
 .sharetools {
-    padding: 20px 15px;
-    background: var(--secondary-light);
-    border-radius: 5px;
-    margin-bottom: 30px;
+	padding: 20px 15px;
+	background: var(--secondary-light);
+	border-radius: 5px;
+	margin-bottom: 30px;
 
-  &-promo {
-    display: flex;
-    padding: 20px 10px;
-    border-top: $default-border;
-    border-bottom: 5px solid var(--primary);
+	&-promo {
+		display: flex;
+		padding: 20px 10px;
+		border-top: $default-border;
+		border-bottom: 5px solid var(--primary);
 
-    &__content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      column-gap: 10px;
-    }
+		&__content {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			column-gap: 10px;
+		}
 
-    &__copy {
-      line-height: 1.3;
-      font-size: 1.6rem;
-      font-family: $sans-serif;
-    }
+		&__copy {
+			line-height: 1.3;
+			font-size: 1.6rem;
+			font-family: $sans-serif;
+		}
+	}
 
-    &__btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      min-width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: $default-border;
-
-      &:focus {
-        background-color: var(--primary);
-
-        svg {
-          fill: var(--white, white);
-          stroke: var(--white, white);
-        }
-      }
-
-      svg {
-        stroke-width: 0;
-        width: 16px;
-        height: 23px;
-        padding-bottom: 2px;
-        fill: var(--black, black);
-        stroke: var(--black, black);
-      }
-    }
-  }
-
-  @media (min-width: $fullwell) {
-    padding: 20px;
-  }
-
-  @media (hover: hover) {
-    &-promo__btn {
-      &:hover {
-        background-color: var(--primary);
-
-        svg {
-          fill: var(--white, white);
-          stroke: var(--white, white);
-        }
-      }
-    }
-  }
+	@media (min-width: $fullwell) {
+		padding: 20px;
+	}
 }
