@@ -3,8 +3,6 @@
 /* stylelint-disable declaration-no-important */
 
 .article--full {
-	position: relative;
-
 	&:not(.satellites)::after {
 		content: '';
 		display: block;
@@ -42,7 +40,7 @@
 			position: absolute;
 			bottom: 0;
 			left: 0;
-			background: linear-gradient(180deg, transparent, #193576 80%, #366273);
+			background: linear-gradient(180deg, transparent, #193576 80%, #317C99 98%);
 			height: var(--gradient-height, 0px);
 			width: 100vw;
 			z-index: -1;
@@ -382,13 +380,14 @@
 		align-items: center;
 		justify-content: center;
 		width: auto;
+		height: auto;
 
 		&::before,
 		&::after {
 			content: '';
 			display: block;
 			height: 1px;
-			width: 66px;
+			width: 40px;
 			border-bottom: 1px dashed $pumice;
 		}
 
