@@ -4,8 +4,8 @@ import triggerPts from './header-scenes'
 (function () {
 	const Satellites = {
 		postHeader: document.querySelector('.post-header'),
-		satellitesContainer: document.getElementsByClassName('satellites-header__bg-satellites'),
-		satellites: document.getElementsByClassName('satellites-header__bg-satellites__img'),
+		satellitesContainer: document.getElementsByClassName('satellites-header__satellites'),
+		satellites: document.getElementsByClassName('satellites-header__satellites-img'),
     windowHeight: window.innerHeight,
 		triggerPt: false,
 		totalImgs: r.isDesktop() ? 55 : 45,
@@ -27,23 +27,26 @@ import triggerPts from './header-scenes'
 		},
 
 		insertHeaderImgs() {
-			const satelliteImg = `${_row.fastlyCDN}/projects/2025/satellites/assets/satellite-3.webp`
-
-			let html = `
-				<div class="satellites-header__bg">
-					<div class="satellites-header__bg-earth">
-						<img src="${_row.fastlyCDN}/projects/2025/satellites/assets/earth-2.webp">
-					</div>
-					<div class="satellites-header__bg-satellites">
+			const earthBG = `
+				<div class="satellites-header__earth">
+					<img src="${_row.fastlyCDN}/projects/2025/satellites/assets/earth-2.webp">
+				</div>
 			`
-			for (let i = 0; i < this.totalImgs; i++) {
-				html += `<div class="satellites-header__bg-satellites__img"><img src="${satelliteImg}"></div>`
-			}
-			html += '</div>'
 
-			const headerImg = document.querySelector('.post-header__image .image__wrapper')
-			if (headerImg) {
-				headerImg.insertAdjacentHTML('afterbegin', html)
+			let satelliteFG = '<div class="satellites-header__satellites">'
+			for (let i = 0; i < this.totalImgs; i++) {
+				satelliteFG += `
+					<div class="satellites-header__satellites-img">
+						<img src="${_row.fastlyCDN}/projects/2025/satellites/assets/satellite-3.webp">
+					</div>
+				`
+			}
+			satelliteFG += '</div>'
+
+			const headerText = document.querySelector('.post-header__text')
+			if (headerText) {
+				headerText.insertAdjacentHTML('beforebegin', earthBG)
+				headerText.insertAdjacentHTML('afterend', satelliteFG)
 			}
 		},
 

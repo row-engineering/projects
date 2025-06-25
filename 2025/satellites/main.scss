@@ -132,27 +132,31 @@
 		height: var(--scroll-length);
 
 		&__image {
+			display: none;
+		}
+
+		.satellites-header__earth,
+		.satellites-header__satellites {
 			position: absolute;
+			width: 100%;
 			height: 100vh;
 			top: 0;
-
-			picture {
-				display: none;
-			}
 		}
 	}
 
 	&.header--fixed {
 		.masthead,
 		.post-header__text,
-		.post-header__image {
+		.satellites-header__earth,
+		.satellites-header__satellites {
 			position: fixed;
 		}
 	}
 
 	&.header--exited {
 		.post-header__text,
-		.post-header__image {
+		.satellites-header__earth,
+		.satellites-header__satellites {
 			top: auto;
 		}
 
@@ -161,7 +165,8 @@
 			transform: none;
 		}
 
-		.post-header__image {
+		.satellites-header__earth,
+		.satellites-header__satellites {
 			bottom: 0;
 		}
 
@@ -174,24 +179,23 @@
 
 	/******************* IMAGES *******************/
 
-	.satellites-header__bg {
-		height: 100vh;
-
-		&-earth img {
+	.satellites-header {
+		&__earth img {
 			position: absolute;
 			top: 10vh;
 			height: 60vh;
 			object-fit: contain;
 		}
 
-		&-satellites {
-			&__img {
+		&__satellites {
+			z-index: 100;
+
+			&-img {
 				position: absolute;
 				width: min(10vw, 60px);
 				height: auto;
 				opacity: 0;
 				animation: vibrate 2s linear infinite forwards;
-				z-index: 100;
 
 				@keyframes vibrate {
 					0% { transform: translate(0); }
@@ -283,14 +287,6 @@
 				&:nth-child(59) { top: 5%; left: 35%; }
 				&:nth-child(60) { top: 92%; left: 78%; }
 
-				// these overlap the text too much, so place them beneath it
-				// &:nth-child(17),
-				// &:nth-child(29),
-				// &:nth-child(33),
-				// &:nth-child(45) {
-				// 	z-index: 1;
-				// }
-
 				@media (min-width: $desktop) {
 					width: min(6vw, 75px);
 
@@ -354,12 +350,6 @@
 					&:nth-child(58) { top: 62%; left: 98%; }
 					&:nth-child(59) { top: 2%; left: 22%; }
 					&:nth-child(60) { top: 95%; left: 82%; }
-					
-					// &:nth-child(15),
-					// &:nth-child(25),
-					// &:nth-child(47) {
-					// 	z-index: 1;
-					// }
 				}
 			}
 		}
