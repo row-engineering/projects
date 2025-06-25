@@ -3,6 +3,8 @@
 /* stylelint-disable declaration-no-important */
 
 .article--full {
+	--primary: #52DFFB !important;
+
 	&:not(.satellites)::after {
 		content: '';
 		display: block;
@@ -17,6 +19,11 @@
 
 	.masthead {
 		transition: none;
+	}
+
+	.footer-recirc .recirc-story__rubric,
+	.footer-recirc .recirc-story__rubric a {
+		color: white;
 	}
 
 	/**********************
@@ -184,6 +191,7 @@
 				height: auto;
 				opacity: 0;
 				animation: vibrate 2s linear infinite forwards;
+				z-index: 100;
 
 				@keyframes vibrate {
 					0% { transform: translate(0); }
@@ -275,6 +283,14 @@
 				&:nth-child(59) { top: 5%; left: 35%; }
 				&:nth-child(60) { top: 92%; left: 78%; }
 
+				// these overlap the text too much, so place them beneath it
+				// &:nth-child(17),
+				// &:nth-child(29),
+				// &:nth-child(33),
+				// &:nth-child(45) {
+				// 	z-index: 1;
+				// }
+
 				@media (min-width: $desktop) {
 					width: min(6vw, 75px);
 
@@ -338,6 +354,12 @@
 					&:nth-child(58) { top: 62%; left: 98%; }
 					&:nth-child(59) { top: 2%; left: 22%; }
 					&:nth-child(60) { top: 95%; left: 82%; }
+					
+					// &:nth-child(15),
+					// &:nth-child(25),
+					// &:nth-child(47) {
+					// 	z-index: 1;
+					// }
 				}
 			}
 		}
@@ -396,26 +418,9 @@
 			width: 60px;
 			height: 20px;
 			transform: rotate(-20deg);
-			
+
 			&:first-of-type { margin-left: 15px; }
 			&:last-of-type { margin-right: 10px; }
-		}
-
-		.star-ellipse {
-			display: block;
-			position: absolute;
-			top: 0;
-			height: 600px;
-			width: 100vw;
-			background-size: contain;
-			background-repeat: no-repeat;
-			background-position: right;
-			z-index: -1;
-			opacity: .7;
-		}
-
-		&:nth-of-type(odd) .star-ellipse {
-			transform: rotate(180deg);
 		}
 	}
 

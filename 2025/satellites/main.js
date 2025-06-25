@@ -131,11 +131,6 @@ import triggerPts from './header-scenes'
 				}
 
 				d.parentNode.replaceChild(chapterBreak, d)
-
-				// add background image of star ellipse
-				const ellipseImgPath = `${_row.fastlyCDN}/projects/2025/satellites/assets/ellipse.webp`
-				const ellipse = `<span class="star-ellipse" style="background-image: url(${ellipseImgPath})"></span>`
-				chapterBreak.insertAdjacentHTML('beforeend', ellipse)
 			})
 		},
 
