@@ -122,11 +122,7 @@
 
 	/******************* SCROLLY *******************/
 
-	--scroll-length: 150vh;
-
-	@media (min-width: $desktop) {
-		--scroll-length: 200vh;
-	}
+	--scroll-length: 200vh;
 
 	.post-header {
 		height: var(--scroll-length);
