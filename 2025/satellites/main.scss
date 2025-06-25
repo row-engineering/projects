@@ -205,8 +205,17 @@
 				// vary rotation angles
 				@for $i from 1 through 55 {
 					&:nth-of-type(#{$i}) img {
+						$scale: 1;
+						@if $i <= 15 {
+							$scale: calc(random(30) / 100 + 1);        // $i <= 15: 1-1.3
+						} @else {
+							$scale: if($i % 4 == 0,
+								calc(random(40) / 100 + .8),
+								calc(random(30) / 100 + .5))             // $i > 15: mostly .5-.8, but scatter in some .8-1.2
+						}
+
 						$angle: calc(random(250) / 10 * if($i % 3 == 0, -1, 1)); // random number b/w -25 & 25, alternating negative & positive
-						$scale: calc(random(10) / 10 + .5); // random number b/w .5 - 1.5
+
 						transform: rotate(#{$angle}deg) scale(#{$scale});
 					}
 				}
@@ -222,11 +231,13 @@
 					opacity: 1;
 				}
 
+				/* Center-near satellites (appear first) */
 				&:nth-child(1) { top: 48%; left: 52%; }
 				&:nth-child(2) { top: 45%; left: 45%; }
 				&:nth-child(3) { top: 52%; left: 58%; }
 				&:nth-child(4) { top: 42%; left: 48%; }
 				&:nth-child(5) { top: 55%; left: 42%; }
+				/* Mid-distance satellites with occasional edge ones */
 				&:nth-child(6) { top: 38%; left: 62%; }
 				&:nth-child(7) { top: 58%; left: 35%; }
 				&:nth-child(8) { top: 35%; left: 55%; }
@@ -237,6 +248,7 @@
 				&:nth-child(13) { top: 65%; left: 48%; }
 				&:nth-child(14) { top: 45%; left: 72%; }
 				&:nth-child(15) { top: 52%; left: 28%; }
+				/* More dispersed satellites */
 				&:nth-child(16) { top: 28%; left: 65%; }
 				&:nth-child(17) { top: 68%; left: 35%; }
 				&:nth-child(18) { top: 35%; left: 78%; }
@@ -247,6 +259,7 @@
 				&:nth-child(23) { top: 58%; left: 18%; }
 				&:nth-child(24) { top: 22%; left: 12%; }
 				&:nth-child(25) { top: 75%; left: 45%; }
+				/* Mid-outer ring satellites */
 				&:nth-child(26) { top: 48%; left: 88%; }
 				&:nth-child(27) { top: 45%; left: 12%; }
 				&:nth-child(28) { top: 18%; left: 32%; }
@@ -257,6 +270,7 @@
 				&:nth-child(33) { top: 82%; left: 48%; }
 				&:nth-child(34) { top: 4%; left: 75%; }
 				&:nth-child(35) { top: 58%; left: 92%; }
+				/* Outer edge satellites */
 				&:nth-child(36) { top: 12%; left: 15%; }
 				&:nth-child(37) { top: 85%; left: 25%; }
 				&:nth-child(38) { top: 25%; left: 88%; }

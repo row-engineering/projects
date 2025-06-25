@@ -36,7 +36,7 @@ import triggerPts from './header-scenes'
 			let satelliteFG = '<div class="satellites-header__satellites">'
 			for (let i = 0; i < this.totalImgs; i++) {
 				satelliteFG += `
-					<div class="satellites-header__satellites-img">
+					<div class="satellites-header__satellites-img" data-idx="${i + 1}">
 						<img src="${_row.fastlyCDN}/projects/2025/satellites/assets/satellite-3.webp">
 					</div>
 				`
