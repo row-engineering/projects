@@ -17,8 +17,14 @@
 		width: 100%;
 	}
 
+	// increase z-index of masthead and progress bar so they overlay the conveyors with transparent BGs
 	.masthead {
 		transition: none;
+		z-index: 100;
+	}
+
+	.progress-bar {
+		z-index: 101;
 	}
 
 	.footer-recirc .recirc-story__rubric,
@@ -391,6 +397,17 @@
 			@media (min-width: $tablet) {
 				font-size: 2.2rem;
 			}
+		}
+
+		// option for conveyors with transparent backgrounds
+		.conveyor.conveyor--bg-transparent,
+		.conveyor.conveyor--bg-transparent .conveyor-screen__asset {
+			background-color: transparent;
+		}
+
+		// increase z-index of scrolly-video so it still overlays the masthead and progress bar
+		.scrolly-video {
+			z-index: 102;
 		}
 	}
 
