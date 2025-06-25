@@ -138,8 +138,8 @@ import triggerPts from './header-scenes'
 		},
 
 		setClosingGradientHeight() {
-			const chapterBreaks = document.querySelectorAll('.chapter_break')
-			const lastChapter = chapterBreaks[chapterBreaks.length - 1]
+			const conveyors = document.querySelectorAll('.conveyor:not(.scrollytell)')
+			const lastChapter = conveyors[conveyors.length - 1]
 			const main = document.querySelector('main')
 
 			const lastChapterHeight = main.getBoundingClientRect().bottom - lastChapter.getBoundingClientRect().bottom
