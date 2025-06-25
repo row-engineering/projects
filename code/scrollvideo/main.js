@@ -138,6 +138,7 @@ class ScrollVideo {
 			const [videoStart, videoEnd] = segment.video
 
 			if (scrollProgress >= scrollStart && scrollProgress <= scrollEnd) {
+				// console.log(scrollProgress)
 				const segmentProgress = (scrollProgress - scrollStart) / (scrollEnd - scrollStart)
 				progress = videoStart + (segmentProgress * (videoEnd - videoStart))
 			}
