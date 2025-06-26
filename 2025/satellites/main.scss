@@ -25,6 +25,11 @@
 		fill: white;
 	}
 
+	// you'd think this should just be a global style?
+	.embed--video video {
+		width: 100%;
+	}
+
 	.footer-recirc .recirc-story {
 		border-color: white;
 
