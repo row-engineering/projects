@@ -6,7 +6,7 @@ import ScrollVid from '../../code/scrollvideo/main'
 		satellitesContainer: document.getElementsByClassName('satellites-header__satellites'),
 		satellites: document.getElementsByClassName('satellites-header__satellites-img'),
     windowHeight: window.innerHeight,
-		triggerPt: false,
+		reduceMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
 		totalImgs: 55,
 
 		init() {
@@ -14,7 +14,7 @@ import ScrollVid from '../../code/scrollvideo/main'
 			this.replaceChapterBreaks()
 			this.setClosingGradientHeight()
 			this.initScrollyTelling()
-			this.resizeListener()
+			this.addEventListeners()
 
 			document.body.classList.add('satellites')
 		},
@@ -32,7 +32,8 @@ import ScrollVid from '../../code/scrollvideo/main'
 				</div>
 			`
 
-			let satelliteFG = '<div class="satellites-header__satellites">'
+			const animateClass = this.reduceMotion ? 'animate' : ''
+			let satelliteFG = `<div class="satellites-header__satellites ${animateClass}">`
 			for (let i = 0; i < this.totalImgs; i++) {
 				satelliteFG += `
 					<div class="satellites-header__satellites-img" data-idx="${i + 1}">
@@ -160,11 +161,19 @@ import ScrollVid from '../../code/scrollvideo/main'
 			ScrollVid.init(config)
 		},
 
-		resizeListener() {
+		addEventListeners() {
 			window.addEventListener('debouncedresize', () => {
 				this.windowHeight = innerHeight
 				this.setClosingGradientHeight()
 			})
+
+			if (!this.reduceMotion) {
+				const satellitesContainer = this.satellitesContainer[0]
+				const observer = new IntersectionObserver(entries => {
+					entries[0].isIntersecting ? satellitesContainer.classList.add('animate') : satellitesContainer.classList.remove('animate')
+				}, { threshold: .01, rootMargin: '0px 0px' })
+				observer.observe(satellitesContainer)
+			}
 		}
 	}
 
