@@ -55,6 +55,9 @@ import ScrollVid from '../../code/scrollvideo/main'
 				document.body.classList.add('header--fixed')
 				document.body.classList.remove('header--exited')
 				this.setHeaderScene(rect.top, rect.height)
+			} else if (rect.top > 0) {
+				document.body.classList.remove('header--fixed')
+				document.body.classList.remove('header--exited')
 			} else {
 				document.body.classList.remove('header--fixed')
 				document.body.classList.add('header--exited')

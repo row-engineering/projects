@@ -158,6 +158,7 @@
 			width: 100%;
 			height: 100vh;
 			top: 0;
+			left: 0;
 			pointer-events: none;
 		}
 	}
@@ -169,6 +170,14 @@
 		.satellites-header__satellites {
 			position: fixed;
 		}
+
+		.satellites-header__earth,
+		.satellites-header__satellites {
+			@media (min-width: $media-max-width) {
+				left: calc((100vw - #{$media-max-width})/2);
+				max-width: $media-max-width;
+			}
+		}
 	}
 
 	&.header--exited {
@@ -176,16 +185,11 @@
 		.satellites-header__earth,
 		.satellites-header__satellites {
 			top: auto;
+			bottom: 0;
 		}
 
 		.post-header__text {
-			bottom: 0;
 			transform: translateX(-50%);
-		}
-
-		.satellites-header__earth,
-		.satellites-header__satellites {
-			bottom: 0;
 		}
 
 		&:not(.mast-ahoy) {
@@ -418,10 +422,16 @@
 
 			+ figure {
 				margin-top: 20px;
+				max-width: 400px;
+			}
+
+			@media (min-width: $fullwell) {
+				text-align: center;
 			}
 
 			@media (min-width: $tablet) {
 				font-size: 2.4rem;
+				margin-top: 50px;
 			}
 		}
 	}
