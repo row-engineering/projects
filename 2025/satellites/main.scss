@@ -260,77 +260,72 @@
 				}
 
 				/* Center-near satellites (appear first) */
-				&:nth-child(1) { top: 48%; left: 52%; }
-				&:nth-child(2) { top: 45%; left: 45%; }
-				&:nth-child(3) { top: 52%; left: 58%; }
-				&:nth-child(4) { top: 42%; left: 48%; }
-				&:nth-child(5) { top: 55%; left: 42%; }
+				&:nth-child(1) { top: 38%; left: 66%; }
+				&:nth-child(2) { top: 48%; left: 41%; }
+				&:nth-child(3) { top: 51%; left: 61%; }
+				&:nth-child(4) { top: 41%; left: 48%; }
+				&:nth-child(5) { top: 54%; left: 44%; }
 				/* Mid-distance satellites with occasional edge ones */
-				&:nth-child(6) { top: 38%; left: 62%; }
-				&:nth-child(7) { top: 58%; left: 35%; }
-				&:nth-child(8) { top: 35%; left: 55%; }
-				&:nth-child(9) { top: 62%; left: 52%; }
-				&:nth-child(10) { top: 40%; left: 28%; }
-				&:nth-child(11) { top: 60%; left: 65%; }
-				&:nth-child(12) { top: 32%; left: 25%; }
-				&:nth-child(13) { top: 65%; left: 48%; }
+				&:nth-child(6) { top: 24%; left: 48%; }
+				&:nth-child(7) { top: 36%; left: 16%; }
+				&:nth-child(8) { top: 32%; left: 47%; }
+				&:nth-child(9) { top: 26%; left: 26%; }
+				&:nth-child(10) { top: 42%; left: 28%; }
+				&:nth-child(11) { top: 58%; left: 70%; }
+				&:nth-child(12) { top: 34%; left: 31%; }
+				&:nth-child(13) { top: 60%; left: 35%; }
 				&:nth-child(14) { top: 45%; left: 72%; }
 				&:nth-child(15) { top: 52%; left: 28%; }
 				/* More dispersed satellites */
 				&:nth-child(16) { top: 28%; left: 65%; }
-				&:nth-child(17) { top: 68%; left: 35%; }
+				&:nth-child(17) { top: 62%; left: 50%; }
 				&:nth-child(18) { top: 35%; left: 78%; }
 				&:nth-child(19) { top: 65%; left: 22%; }
 				&:nth-child(20) { top: 20%; left: 70%; }
-				&:nth-child(21) { top: 72%; left: 58%; }
+				&:nth-child(21) { top: 68%; left: 63%; }
 				&:nth-child(22) { top: 42%; left: 82%; }
 				&:nth-child(23) { top: 58%; left: 18%; }
 				&:nth-child(24) { top: 22%; left: 12%; }
-				&:nth-child(25) { top: 75%; left: 45%; }
+				&:nth-child(25) { top: 66%; left: 45%; }
 				/* Mid-outer ring satellites */
-				&:nth-child(26) { top: 48%; left: 88%; }
+				&:nth-child(26) { top: 51%; left: 80%; }
 				&:nth-child(27) { top: 45%; left: 12%; }
-				&:nth-child(28) { top: 18%; left: 32%; }
-				&:nth-child(29) { top: 78%; left: 38%; }
+				&:nth-child(28) { top: 20%; left: 35%; }
+				&:nth-child(29) { top: 74%; left: 83%; }
 				&:nth-child(30) { top: 28%; left: 8%; }
-				&:nth-child(31) { top: 68%; left: 75%; }
-				&:nth-child(32) { top: 15%; left: 22%; }
-				&:nth-child(33) { top: 82%; left: 48%; }
-				&:nth-child(34) { top: 4%; left: 75%; }
-				&:nth-child(35) { top: 58%; left: 92%; }
+				&:nth-child(31) { top: 64%; left: 80%; }
+				&:nth-child(32) { top: 17%; left: 51%; }
+				&:nth-child(33) { top: 75%; left: 48%; }
+				&:nth-child(34) { top: 13%; left: 75%; }
+				&:nth-child(35) { top: 58%; left: 87%; }
 				/* Outer edge satellites */
-				&:nth-child(36) { top: 12%; left: 15%; }
-				&:nth-child(37) { top: 85%; left: 25%; }
-				&:nth-child(38) { top: 25%; left: 88%; }
+				&:nth-child(36) { top: 14%; left: 21%; }
+				&:nth-child(37) { top: 86%; left: 25%; }
+				&:nth-child(38) { top: 28%; left: 83%; }
 				&:nth-child(39) { top: 72%; left: 8%; }
-				&:nth-child(40) { top: 8%; left: 55%; }
-				&:nth-child(41) { top: 88%; left: 65%; }
-				&:nth-child(42) { top: 35%; left: 95%; }
+				&:nth-child(40) { top: 10%; left: 55%; }
+				&:nth-child(41) { top: 87%; left: 84%; }
+				&:nth-child(42) { top: 22%; left: 89%; }
 				&:nth-child(43) { top: 62%; left: 5%; }
-				&:nth-child(44) { top: 18%; left: 5%; }
+				&:nth-child(44) { top: 16%; left: 8%; }
 				&:nth-child(45) { top: 78%; left: 15%; }
-				&:nth-child(46) { top: 5%; left: 15%; }
-				&:nth-child(47) { top: 92%; left: 42%; }
-				&:nth-child(48) { top: 48%; left: 98%; }
+				&:nth-child(46) { top: 5%; left: 70%; }
+				&:nth-child(47) { top: 95%; left: 15%; }
+				&:nth-child(48) { top: 74%; left: 68%; }
 				&:nth-child(49) { top: 52%; left: 2%; }
-				&:nth-child(50) { top: 12%; left: 92%; }
+				&:nth-child(50) { top: 12%; left: 87%; }
 				&:nth-child(51) { top: 85%; left: 8%; }
 				&:nth-child(52) { top: 95%; left: 55%; }
-				&:nth-child(53) { top: 22%; left: 2%; }
-				&:nth-child(54) { top: 75%; left: 95%; }
+				&:nth-child(53) { top: 10%; left: 2%; }
+				&:nth-child(54) { top: 81%; left: 88%; }
 				&:nth-child(55) { top: 8%; left: 25%; }
-				&:nth-child(56) { top: 88%; left: 32%; }
-				&:nth-child(57) { top: 42%; left: 2%; }
-				&:nth-child(58) { top: 58%; left: 98%; }
-				&:nth-child(59) { top: 5%; left: 35%; }
-				&:nth-child(60) { top: 92%; left: 78%; }
 
 				@media (min-width: $desktop) {
 					width: min(6vw, 75px);
 
-					&:nth-child(1) { top: 45%; left: 58%; }
+					&:nth-child(1) { top: 45%; left: 60%; }
 					&:nth-child(2) { top: 52%; left: 42%; }
-					&:nth-child(3) { top: 48%; left: 65%; }
+					&:nth-child(3) { top: 56%; left: 64%; }
 					&:nth-child(4) { top: 40%; left: 45%; }
 					&:nth-child(5) { top: 55%; left: 52%; }
 					&:nth-child(6) { top: 35%; left: 55%; }
@@ -340,54 +335,49 @@
 					&:nth-child(10) { top: 32%; left: 28%; }
 					&:nth-child(11) { top: 62%; left: 55%; }
 					&:nth-child(12) { top: 38%; left: 35%; }
-					&:nth-child(13) { top: 52%; left: 75%; }
+					&:nth-child(13) { top: 20%; left: 62%; }
 					&:nth-child(14) { top: 28%; left: 42%; }
 					&:nth-child(15) { top: 65%; left: 48%; }
-					&:nth-child(16) { top: 25%; left: 68%; }
+					&:nth-child(16) { top: 20%; left: 62%; }
 					&:nth-child(17) { top: 68%; left: 32%; }
-					&:nth-child(18) { top: 30%; left: 78%; }
+					&:nth-child(18) { top: 30%; left: 68%; }
 					&:nth-child(19) { top: 70%; left: 22%; }
-					&:nth-child(20) { top: 22%; left: 22%; }
-					&:nth-child(21) { top: 72%; left: 62%; }
-					&:nth-child(22) { top: 35%; left: 85%; }
+					&:nth-child(20) { top: 45%; left: 22%; }
+					&:nth-child(21) { top: 70%; left: 66%; }
+					&:nth-child(22) { top: 35%; left: 80%; }
 					&:nth-child(23) { top: 58%; left: 15%; }
-					&:nth-child(24) { top: 18%; left: 15%; }
+					&:nth-child(24) { top: 22%; left: 33%; }
 					&:nth-child(25) { top: 75%; left: 42%; }
-					&:nth-child(26) { top: 45%; left: 88%; }
-					&:nth-child(27) { top: 48%; left: 12%; }
-					&:nth-child(28) { top: 15%; left: 32%; }
+					&:nth-child(26) { top: 53%; left: 80%; }
+					&:nth-child(27) { top: 38%; left: 14%; }
+					&:nth-child(28) { top: 13%; left: 43%; }
 					&:nth-child(29) { top: 78%; left: 35%; }
 					&:nth-child(30) { top: 25%; left: 8%; }
 					&:nth-child(31) { top: 65%; left: 78%; }
-					&:nth-child(32) { top: 12%; left: 25%; }
-					&:nth-child(33) { top: 82%; left: 52%; }
-					&:nth-child(34) { top: 20%; left: 5%; }
-					&:nth-child(35) { top: 55%; left: 92%; }
-					&:nth-child(36) { top: 8%; left: 18%; }
+					&:nth-child(32) { top: 12%; left: 56%; }
+					&:nth-child(33) { top: 72%; left: 57%; }
+					&:nth-child(34) { top: 14%; left: 23%; }
+					&:nth-child(35) { top: 60%; left: 88%; }
+					&:nth-child(36) { top: 25%; left: 18%; }
 					&:nth-child(37) { top: 85%; left: 28%; }
-					&:nth-child(38) { top: 18%; left: 88%; }
+					&:nth-child(38) { top: 18%; left: 78%; }
 					&:nth-child(39) { top: 75%; left: 8%; }
-					&:nth-child(40) { top: 5%; left: 12%; }
-					&:nth-child(41) { top: 88%; left: 68%; }
-					&:nth-child(42) { top: 28%; left: 95%; }
-					&:nth-child(43) { top: 65%; left: 5%; }
-					&:nth-child(44) { top: 12%; left: 8%; }
-					&:nth-child(45) { top: 82%; left: 15%; }
-					&:nth-child(46) { top: 2%; left: 8%; }
-					&:nth-child(47) { top: 92%; left: 45%; }
-					&:nth-child(48) { top: 45%; left: 98%; }
+					&:nth-child(40) { top: 10%; left: 68%; }
+					&:nth-child(41) { top: 82%; left: 77%; }
+					&:nth-child(42) { top: 28%; left: 88%; }
+					&:nth-child(43) { top: 88%; left: 85%; }
+					&:nth-child(44) { top: 47%; left: 30%; }
+					&:nth-child(45) { top: 78%; left: 17%; }
+					&:nth-child(46) { top: 8%; left: 11%; }
+					&:nth-child(47) { top: 87%; left: 56%; }
+					&:nth-child(48) { top: 45%; left: 93%; }
 					&:nth-child(49) { top: 52%; left: 2%; }
-					&:nth-child(50) { top: 8%; left: 92%; }
+					&:nth-child(50) { top: 13%; left: 92%; }
 					&:nth-child(51) { top: 88%; left: 8%; }
-					&:nth-child(52) { top: 95%; left: 62%; }
+					&:nth-child(52) { top: 86%; left: 68%; }
 					&:nth-child(53) { top: 15%; left: 2%; }
 					&:nth-child(54) { top: 78%; left: 95%; }
 					&:nth-child(55) { top: 5%; left: 28%; }
-					&:nth-child(56) { top: 92%; left: 25%; }
-					&:nth-child(57) { top: 35%; left: 2%; }
-					&:nth-child(58) { top: 62%; left: 98%; }
-					&:nth-child(59) { top: 2%; left: 22%; }
-					&:nth-child(60) { top: 95%; left: 82%; }
 				}
 			}
 		}

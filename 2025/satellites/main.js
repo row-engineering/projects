@@ -1,5 +1,4 @@
 import ScrollVid from '../../code/scrollvideo/main'
-import triggerPts from './header-scenes'
 
 (function () {
 	const Satellites = {
@@ -8,7 +7,7 @@ import triggerPts from './header-scenes'
 		satellites: document.getElementsByClassName('satellites-header__satellites-img'),
     windowHeight: window.innerHeight,
 		triggerPt: false,
-		totalImgs: r.isDesktop() ? 55 : 45,
+		totalImgs: 55,
 
 		init() {
 			this.customHeader()
