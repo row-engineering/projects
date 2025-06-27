@@ -420,6 +420,22 @@
 				font-size: 2.2rem;
 			}
 		}
+
+		// that single chart heading
+		.satellite-chart-heading {
+			font-family: $sans-serif;
+			font-size: 2.2rem;
+			line-height: 1.2;
+			margin-top: 30px;
+
+			+ figure {
+				margin-top: 20px;
+			}
+
+			@media (min-width: $tablet) {
+				font-size: 2.4rem;
+			}
+		}
 	}
 
 	/******************* SECTION BREAKS *******************/
@@ -437,14 +453,14 @@
 			content: '';
 			display: block;
 			height: 1px;
-			width: 40px;
-			border-bottom: 1px dashed $pumice;
+			width: 30px;
+    	border-bottom: 3px dotted white;
 		}
 
 		img {
 			display: block;
-			width: 60px;
-			height: 20px;
+			width: 42px;
+			height: 14px;
 			transform: rotate(-20deg);
 
 			&:first-of-type { margin-left: 15px; }
@@ -454,16 +470,29 @@
 
 	/******************* CONVEYOR *******************/
 
-	.conveyor-screen__text-container {
-		background: rgba(255, 255, 255, .9) !important;
-		color: black;
-		text-shadow: none;
-		line-height: 1.4;
-		padding: 30px 40px;
+	.conveyor {
+		.figcaption {
+			display: none;
+		}
 
-		@media (min-width: $tablet) {
-			padding: 40px 50px;
-			max-width: 700px;
+		&-screen__text-container {
+			background: rgba(255, 255, 255, .9) !important;
+			color: black;
+			line-height: 1.4;
+			text-align: center;
+			text-wrap: balance;
+			text-shadow: none;
+			padding: 30px 40px;
+			max-width: 520px;
+			border-radius: 5px;
+
+			@media (min-width: $tablet) {
+				padding: 40px 50px;
+			}
+		}
+
+		&.wide-text .conveyor-screen__text-container {
+			max-width: 600px;
 		}
 	}
 
