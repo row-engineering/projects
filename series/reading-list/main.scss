@@ -151,9 +151,7 @@
 					}
 				}
 			}
-
-			
-			
+		
 			
 			> p:nth-last-of-type(2) a,
 			a {
@@ -238,14 +236,10 @@
 		& + p {
 			color: var(--ash, ash);
 			font-family: $sans-serif;
-			font-size: 1.8rem;
+			font-size: 1.6rem;
 
-			a {
-				color: var(--black, black);
-				border: none;
-
-				&:hover {
-					border-bottom: $default-border;
+			a:hover {
+					color: var(--primary);
 				}
 			}
 		}
@@ -260,7 +254,7 @@
 				font-size: 1.2rem;
 
 				&:hover {
-					border-bottom: $default-border;
+					color: var(--primary);
 				}
 			}
 		}
