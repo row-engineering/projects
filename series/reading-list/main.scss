@@ -239,6 +239,7 @@
 			font-size: 1.6rem;
 
 			a {
+				color: var(--ash, ash);
 				&:hover {
 					color: var(--primary);
 				}
