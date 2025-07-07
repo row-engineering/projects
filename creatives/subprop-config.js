@@ -41,7 +41,7 @@ window.subprops_config = {
 			'units': [
 				{
 					'id': 'mobile-sharetools',
-					'url': '/wp-content/projects/creatives/mobile-sharetools/script.js?1'
+					'url': '/wp-content/projects/creatives/mobile-sharetools/script.js?2'
 				}
 			]
 		},
