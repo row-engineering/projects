@@ -57,8 +57,8 @@ const ShareTools = {
 			container.insertAdjacentHTML('beforebegin', markup)
 
 			// Initialize the native share functionality in sharing.js
-			if (window.Sharing && window.Sharing.nativeShareBtns) {
-			window.Sharing.nativeShareBtns(article.querySelector('.sharetools'))
+			if (window.Sharing && Sharing.nativeShareBtns) {
+				Sharing.nativeShareBtns(article.querySelector('.sharetools'))
 			}
 
 			const shareBtn = article.querySelector('.sharetools .sharetools-promo__btn')
