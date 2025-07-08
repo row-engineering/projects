@@ -141,7 +141,7 @@ main {
 			}
 
 			.figcaption {
-				display: none;
+				display: none; // don't display
 				font-size: .8rem;
 				margin-top: 2.5px;
 				margin-bottom: -2.5px;
@@ -173,7 +173,7 @@ main {
 				}
 
 				.figcaption {
-					display: block;
+					display: none; // don't display
 					min-height: 17px; // for rare instances when no image credit is present
 
 					&__caption {
@@ -187,10 +187,6 @@ main {
 						max-width: 140px;
 						display: inline-block;
 					}
-				}
-
-				.quiz__rubric {
-					padding-top: 2.5px;
 				}
 			}
 
@@ -339,10 +335,6 @@ main {
 				min-height: 100%;
 				min-width: 100%;
 				width: auto;
-			}
-
-			figcaption {
-				display: none;
 			}
 		}
 
