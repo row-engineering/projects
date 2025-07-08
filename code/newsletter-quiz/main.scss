@@ -141,19 +141,7 @@ main {
 			}
 
 			.figcaption {
-				display: none; // don't display
-				font-size: .8rem;
-				margin-top: 2.5px;
-				margin-bottom: -2.5px;
-				text-align: right;
-
-				a {
-					border-bottom: none;
-
-					&:hover {
-						color: var(--ash, $ash);
-					}
-				}
+				display: none; 
 			}
 		}
 
@@ -170,23 +158,6 @@ main {
 			.newsletter_quiz_article {
 				.quiz__headline {
 					font-size: 2.2rem;
-				}
-
-				.figcaption {
-					display: none; // don't display
-					min-height: 17px; // for rare instances when no image credit is present
-
-					&__caption {
-						display: none;
-					}
-
-					&__credit {
-						overflow: hidden;
-						text-overflow: ellipsis;
-						white-space: nowrap;
-						max-width: 140px;
-						display: inline-block;
-					}
 				}
 			}
 
