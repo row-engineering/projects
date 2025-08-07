@@ -4,7 +4,7 @@
 .placement#most-popular-article {
 	--primary: #{$cobalt};
 	--accent: #{$lotus};
-  	max-width: initial;
+	max-width: initial;
 
 	.dark-mode:not(.shadow-ban) & {
 	  --primary: #{$aqua};

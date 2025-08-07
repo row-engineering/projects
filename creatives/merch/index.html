@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<link rel="stylesheet" href="/wp-content/projects/creatives/common/style.css"></link>
+		<style>
+			.merch {
+				background-color: var(--primary);
+				border-radius: 10px;
+			}
+
+			.merch__wrapper {
+				display: grid;
+				grid-template-areas:
+					"thumb content"
+					"thumb explore";
+				grid-template-columns: auto 1fr;
+				grid-template-rows: auto 1fr;
+				grid-gap: 10px 15px;
+				padding: 15px;
+			}
+
+			.merch--promo .merch__thumbnail {
+				grid-area: thumb;
+				width: 130px;
+				height: calc(100% + 30px);
+    		margin-top: -15px;
+			}
+
+			.merch__thumbnail figure {
+				width: 100%;
+				height: 100%;
+				margin: 0;
+			}
+
+			.merch__thumbnail img {
+				width: 100%;
+				height: 100%;
+				object-fit: contain;
+			}
+
+			.merch__content {
+				grid-area: content;
+				color: var(--white, white);
+			}
+
+			.merch--promo .merch__content-title {
+				font-family: Moderat, sans-serif;
+				font-size: 16px;
+				font-weight: bold;
+				margin: 0;
+			}
+
+			.merch--promo .merch__content-title a {
+				color: var(--accent);
+				text-decoration: none;
+			}
+
+			.merch__content-desc {
+				margin: 5px 0 0;
+				font-size: 12px;
+			}
+
+			.merch__content-desc p {
+				color: var(--white, white);
+				font-family: Moderat, sans-serif;
+				font-size: 13px;
+				line-height: 1.25;
+				margin: 0;
+			}
+
+			.merch__content-desc p a {
+				text-decoration: none;
+				color: var(--white , white);
+			}
+
+			.button {
+				display: inline-flex;
+				justify-content: center;
+				grid-area: explore;
+				justify-self: start;
+				font-size: 12px;
+				font-family: "Input Mono", monospace;
+				letter-spacing: 1px;
+				background-color: var(--accent);
+				color: var(--black, black);
+				border: 1px solid var(--accent);
+				border-radius: 5px;
+				height: 35px;
+				line-height: 35px;
+				white-space: nowrap;
+				padding: 0 20px;
+				text-decoration: none;
+				text-transform: uppercase;
+				text-align: center;
+				transition: background-color ease-out 150ms, color ease-out 150ms;
+			}
+
+			.button:hover {
+				color: var(--accent);
+				border-color: var(--accent);
+				background-color: var(--primary);
+			}
+
+			@media (max-width: 250px) {
+				.merch__wrapper {
+					padding: 10px;
+					grid-column-gap: 10px;
+				}
+
+				.merch--promo .merch__content-title {
+					margin-bottom: 5px;
+					font-size: 16px;
+				}
+
+				.merch--promo .merch__thumbnail {
+					width: 75px;
+					height: 100%;
+				}
+
+				.merch__content-desc {
+					margin-top: 0;
+				}
+		}
+
+			@media (min-width: 320px) and (max-width: 500px) {
+				.merch__content-desc p {
+					font-size: 13px;
+				}
+			}
+
+			@media (min-width: 500px) {
+				.merch__wrapper {
+					padding: 20px;
+				}
+
+				.merch--promo .merch__thumbnail {
+					width: 220px;
+					height: calc(100% + 40px);
+					margin-top: -20px;
+					margin-left: -20px;
+				}
+
+				.merch__thumbnail .tshirt img {
+					object-position: bottom;
+				}
+
+				.merch__thumbnail .tote img {
+					object-position: top;
+				}
+
+				.merch__thumbnail .mug img {
+					object-position: center;
+				}
+
+				.merch--promo .merch__content-title {
+					font-size: 22px;
+				}
+
+				.merch__content-desc p {
+					font-size: 16px;
+				}
+			}
+		</style>
+		<script src="https://149346090.v2.pressablecdn.com/wp-content/projects/creatives/common/script.js"></script>
+	</head>
+	<body style="overflow:hidden">
+		<div class="merch__container">
+			<div class="merch merch--promo">
+				<div class="merch__wrapper">
+					<a href="/merch/?utm_medium=row-chart-promo" class="merch__thumbnail" target="_parent">
+						<figure></figure>
+					</a>
+					<div class="merch__content">
+						<h3 class="merch__content-title">
+							<a href="/merch/?utm_medium=row-chart-promo" target="_parent">
+								Pop-Up Store
+							</a>
+						</h3>
+						<div class="merch__content-desc">
+							<p>
+								<a href="/merch/?utm_medium=row-chart-promo" target="_parent">
+									Grab Rest of World tees, totes or a mug. Available for a limited time only!
+								</a>
+							</p>
+						</div>
+					</div>
+					<a href="/merch/?utm_medium=row-chart-promo" class="button" target="_parent">
+						<span>Shop Now</span>
+					</a>
+				</div>
+			</div>
+		</div>
+		<script>
+			window.addEventListener('DOMContentLoaded', function() {
+				const figure = document.querySelector('.merch__thumbnail figure')
+				const item = ['Mug','TShirt','Tote'][new Date().getMinutes() % 3]
+				figure.innerHTML = `
+					<picture class="${item.toLowerCase()}">
+						<source media="(min-width: 500px)" srcset="/wp-content/projects/creatives/merch/assets/${item}-Desktop.webp">
+						<source media="(max-width: 539px)" srcset="/wp-content/projects/creatives/merch/assets/${item}-Mobile.webp">
+						<img src="/wp-content/projects/creatives/merch/assets/${item}-Desktop.webp" alt="${item} from the merch store" loading="lazy">
+					</picture>
+				`
+			})
+		</script>
+	</body>
+</html>
