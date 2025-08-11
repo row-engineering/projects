@@ -55,6 +55,15 @@
 				text-decoration: none;
 			}
 
+			.wave-hello {
+				animation-name: wave-hello;
+				animation-duration: 1s;
+				animation-timing-function: ease-in;
+				position: relative;
+				top: 0;
+				left: 0;
+			}
+
 			.merch__content-desc {
 				margin: 5px 0 0;
 			}
@@ -98,6 +107,18 @@
 				color: var(--accent);
 				border-color: var(--accent);
 				background-color: var(--primary);
+			}
+
+			@keyframes wave-hello {
+				0% {
+					top: 0px;
+				}
+				50% {
+					top: -10px;
+				}
+				100% {
+					top: 0px;
+				}
 			}
 
 			@media (max-width: 250px) {
@@ -191,15 +212,42 @@
 		</div>
 		<script>
 			window.addEventListener('DOMContentLoaded', function() {
-				const figure = document.querySelector('.merch__thumbnail figure')
-				const item = ['Mug','TShirt','Tote'][new Date().getMinutes() % 3]
-				figure.innerHTML = `
-					<picture class="${item.toLowerCase()}">
-						<source media="(min-width: 500px)" srcset="/wp-content/projects/creatives/merch/assets/${item}-Desktop.webp">
-						<source media="(max-width: 539px)" srcset="/wp-content/projects/creatives/merch/assets/${item}-Mobile.webp">
-						<img src="/wp-content/projects/creatives/merch/assets/${item}-Desktop.webp" alt="${item} from the merch store" loading="lazy">
-					</picture>
-				`
+				const container = document.querySelector('.merch__container')
+				if (container) {
+					// rotate images
+					const figure = container.querySelector('.merch__thumbnail figure')
+					const item = ['Mug','TShirt','Tote'][new Date().getMinutes() % 3]
+					figure.innerHTML = `
+						<picture class="${item.toLowerCase()}">
+							<source media="(min-width: 500px)" srcset="/wp-content/projects/creatives/merch/assets/${item}-Desktop.webp">
+							<source media="(max-width: 539px)" srcset="/wp-content/projects/creatives/merch/assets/${item}-Mobile.webp">
+							<img src="/wp-content/projects/creatives/merch/assets/${item}-Desktop.webp" alt="${item} from the merch store" loading="lazy">
+						</picture>
+					`
+	
+					// wavy text
+					if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+						const title = container.querySelector('.merch__content-title a')
+						title.innerHTML = title.innerText
+							.split('')
+							.map(letter => { return `<span>${letter}</span>` })
+							.join('')
+						
+						const waveHello = function(entries) {
+							const entry = entries[0]
+							if (entry.isIntersecting) {
+								Array.from(title.children).forEach((span, index) => {
+									setTimeout(() => {
+										span.classList.add('wave-hello');
+									}, (index * 60) + 100)
+								})
+								observer.unobserve(entry.target)
+							}
+						}
+						const observer = new IntersectionObserver((entries) => waveHello(entries), { threshold: 1, rootMargin: '0px 50%' })
+						observer.observe(title)						
+					}
+				}
 			})
 		</script>
 	</body>
