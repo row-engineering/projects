@@ -9,6 +9,15 @@ window.subprops_config = {
 					'id': 'charts',
 					'label': 'Charts',
 					'url': '/wp-content/projects/creatives/charts/index.html',
+				},
+				{
+					'id': 'merch',
+					'label': 'Merch',
+					'url': '/wp-content/projects/creatives/merch/index.html',
+					'conditions': [{
+						'key': 'environment',
+						'match': ['stag', 'dev']
+					}]
 				}
 			]
 		},
