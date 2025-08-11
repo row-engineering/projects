@@ -226,7 +226,7 @@ import loadScript from '../../shared/utils/load-script'
 		tweakPullquoteStyle(storyEl) {
 			const pullquotes = storyEl.querySelectorAll('.pullquote.quote-treatment')
 			pullquotes.forEach(pq => {
-				const text = pq.querySelector('.highlight')
+				const text = pq.querySelector('p')
 				text.innerText = `“${text.innerText}”`
 			})
 		},
