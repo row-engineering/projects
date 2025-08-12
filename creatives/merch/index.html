@@ -56,8 +56,8 @@
 			}
 
 			.wave-hello {
-				animation-name: wave-hello;
-				animation-duration: 600ms;
+				animation-name: wave-little-hello;
+				animation-duration: 300ms;
 				animation-timing-function: ease-in;
 				position: relative;
 				top: 0;
@@ -107,12 +107,6 @@
 				color: var(--accent);
 				border-color: var(--accent);
 				background-color: var(--primary);
-			}
-
-			@keyframes wave-hello {
-				0% { top: 0px; }
-				50% { top: -10px; }
-				100% { top: 0px; }
 			}
 
 			@media (max-width: 250px) {
@@ -170,9 +164,26 @@
 					font-size: 22px;
 				}
 
+				.wave-hello {
+					animation-name: wave-bigger-hello;
+					animation-duration: 400ms;
+				}
+
 				.merch__content-desc p {
 					font-size: 16px;
 				}
+			}
+
+			@keyframes wave-little-hello {
+				0% { top: 0px; }
+				50% { top: -5px; }
+				100% { top: 0px; }
+			}
+
+			@keyframes wave-bigger-hello {
+				0% { top: 0px; }
+				50% { top: -10px; }
+				100% { top: 0px; }
 			}
 		</style>
 		<script src="https://149346090.v2.pressablecdn.com/wp-content/projects/creatives/common/script.js"></script>
@@ -228,10 +239,11 @@
 							.join('')
 
 						const waveHello = () => {
+							const delay = window.matchMedia('(min-width: 500px)').matches ? 45 : 30
 							Array.from(title.children).forEach((span, index) => {
 								setTimeout(() => {
 									span.classList.add('wave-hello')
-								}, (index * 45))
+								}, (index * delay))
 							})
 						}
 						const observer = new IntersectionObserver((entries) => {
