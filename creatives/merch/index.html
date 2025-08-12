@@ -57,7 +57,7 @@
 
 			.wave-hello {
 				animation-name: wave-hello;
-				animation-duration: 1s;
+				animation-duration: 600ms;
 				animation-timing-function: ease-in;
 				position: relative;
 				top: 0;
@@ -110,15 +110,9 @@
 			}
 
 			@keyframes wave-hello {
-				0% {
-					top: 0px;
-				}
-				50% {
-					top: -10px;
-				}
-				100% {
-					top: 0px;
-				}
+				0% { top: 0px; }
+				50% { top: -10px; }
+				100% { top: 0px; }
 			}
 
 			@media (max-width: 250px) {
@@ -155,7 +149,7 @@
 					width: 220px;
 					height: 160px;
 					margin-top: -20px;
-					margin-bottom: -20px;    
+					margin-bottom: -20px;
 				}
 
 				.merch__thumbnail .tshirt img {
@@ -224,7 +218,7 @@
 							<img src="/wp-content/projects/creatives/merch/assets/${item}-Desktop.webp" alt="${item} from the merch store" loading="lazy">
 						</picture>
 					`
-	
+
 					// wavy text
 					if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 						const title = container.querySelector('.merch__content-title a')
@@ -232,20 +226,21 @@
 							.split('')
 							.map(letter => { return `<span>${letter}</span>` })
 							.join('')
-						
-						const waveHello = function(entries) {
-							const entry = entries[0]
-							if (entry.isIntersecting) {
-								Array.from(title.children).forEach((span, index) => {
-									setTimeout(() => {
-										span.classList.add('wave-hello');
-									}, (index * 60) + 100)
-								})
-								observer.unobserve(entry.target)
-							}
+
+						const waveHello = () => {
+							Array.from(title.children).forEach((span, index) => {
+								setTimeout(() => {
+									span.classList.add('wave-hello')
+								}, (index * 45))
+							})
 						}
-						const observer = new IntersectionObserver((entries) => waveHello(entries), { threshold: 1, rootMargin: '0px 50%' })
-						observer.observe(title)						
+						const observer = new IntersectionObserver((entries) => {
+							if (entries[0].isIntersecting) {
+								waveHello()
+								observer.unobserve(title)
+							}
+						}, { threshold: 1, rootMargin: '0px 50%' })
+						observer.observe(title)
 					}
 				}
 			})
