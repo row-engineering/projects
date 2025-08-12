@@ -43,6 +43,19 @@ window.subprops_config = {
 					}]
 				}
 			]
+		},
+		'hp_promo_2': {
+			'units': [
+				{
+					'id': 'merch',
+					'label': 'Merch',
+					'url': '/wp-content/projects/creatives/merch/index.html',
+					'conditions': [{
+						'key': 'environment',
+						'match': ['stag', 'dev']
+					}]
+				}
+			]
 		}
 	},
 	'article': {
