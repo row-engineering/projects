@@ -231,7 +231,9 @@
 					`
 
 					// wavy text
-					if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+					const placement = (new URLSearchParams(document.location.search)).get('placement')
+					const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+					if (!placement.includes('nav_promo') && !reduceMotion) {
 						const title = container.querySelector('.merch__content-title a')
 						title.innerHTML = title.innerText
 							.split('')
