@@ -110,7 +110,17 @@
 			}
 
 			.merch.merch--hp_promo_2 {
-				--primary: var(--secondary-dark);
+				--primary: #FFFD8D;
+				--accent: var(--dmb);
+
+				.merch__content-desc p,
+				.merch__content-desc p a {
+					color: black;
+				}
+
+				.button:not(:hover) {
+					color: white;
+				}
 			}
 
 			@media (max-width: 300px) {
