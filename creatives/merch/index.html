@@ -109,6 +109,10 @@
 				background-color: var(--primary);
 			}
 
+			.merch.merch--hp_promo_2 {
+				background-color: var(--secondary-dark);
+			}
+
 			@media (max-width: 300px) {
 				.merch__wrapper {
 					padding: 20px;
@@ -217,7 +221,7 @@
 		</div>
 		<script>
 			window.addEventListener('DOMContentLoaded', function() {
-				const container = document.querySelector('.merch__container')
+				const container = document.querySelector('.merch')
 				if (container) {
 					// rotate images
 					const figure = container.querySelector('.merch__thumbnail figure')
@@ -230,8 +234,13 @@
 						</picture>
 					`
 
-					// wavy text (on article promo only)
+					// set class based on placement
 					const placement = (new URLSearchParams(document.location.search)).get('placement')
+					if (placement) {
+						container.classList.add(`merch--${placement}`)
+					}
+
+					// wavy text (on article promo only)
 					const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 					if (!placement.includes('nav_promo') && !placement.includes('hp_promo') && !reduceMotion) {
 						const title = container.querySelector('.merch__content-title a')
