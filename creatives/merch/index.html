@@ -109,10 +109,15 @@
 				background-color: var(--primary);
 			}
 
-			@media (max-width: 250px) {
+			@media (max-width: 300px) {
 				.merch__wrapper {
-					padding: 10px;
+					padding: 20px;
 					grid-column-gap: 10px;
+				}
+
+				.merch--promo .merch__thumbnail {
+					width: 100px;
+					height: 100%;
 				}
 
 				.merch--promo .merch__content-title {
@@ -120,17 +125,12 @@
 					margin-bottom: 5px;
 				}
 
-				.merch--promo .merch__content-desc p {
-					font-size: 13px;
-				}
-
-				.merch--promo .merch__thumbnail {
-					width: 75px;
-					height: 100%;
-				}
-
 				.merch__content-desc {
 					margin-top: 0;
+				}
+
+				.merch--promo .merch__content-desc p {
+					font-size: 14px;
 				}
 			}
 
