@@ -4,7 +4,7 @@
 		<link rel="stylesheet" href="/wp-content/projects/creatives/common/style.css"></link>
 		<style>
 			.merch {
-				background-color: var(--primary);
+				background-color: var(--accent);
 				border-radius: 10px;
 			}
 
@@ -43,15 +43,16 @@
 				color: var(--white, white);
 			}
 
-			.merch--promo .merch__content-title {
+			.merch__content-title {
+				color: var(--primary);
 				font-family: Moderat, sans-serif;
 				font-size: 18px;
 				font-weight: bold;
 				margin: 0;
 			}
 
-			.merch--promo .merch__content-title a {
-				color: var(--accent);
+			.merch__content-title a {
+				color: var(--primary);
 				text-decoration: none;
 			}
 
@@ -69,7 +70,7 @@
 			}
 
 			.merch__content-desc p {
-				color: var(--white, white);
+				color: var(--black, black);
 				font-family: Moderat, sans-serif;
 				font-size: 16px;
 				line-height: 1.3;
@@ -77,8 +78,8 @@
 			}
 
 			.merch__content-desc p a {
+				color: var(--black , black);
 				text-decoration: none;
-				color: var(--white , white);
 			}
 
 			.button {
@@ -89,9 +90,9 @@
 				font-size: 12px;
 				font-family: "Input Mono", monospace;
 				letter-spacing: 1px;
-				background-color: var(--accent);
-				color: var(--black, black);
-				border: 1px solid var(--accent);
+				background-color: var(--primary);
+				color: var(--white, white);
+				border: 1px solid var(--primary);
 				border-radius: 5px;
 				height: 35px;
 				line-height: 35px;
@@ -104,23 +105,9 @@
 			}
 
 			.button:hover {
-				color: var(--accent);
-				border-color: var(--accent);
-				background-color: var(--primary);
-			}
-
-			.merch.merch--hp_promo_2 {
-				--primary: #FFFD8D;
-				--accent: var(--dmb);
-
-				.merch__content-desc p,
-				.merch__content-desc p a {
-					color: black;
-				}
-
-				.button:not(:hover) {
-					color: white;
-				}
+				color: var(--black, black);
+				border-color: var(--primary);
+				background-color: var(--accent);
 			}
 
 			@media (max-width: 300px) {
