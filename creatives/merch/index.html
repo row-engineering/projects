@@ -195,24 +195,24 @@
 		<div class="merch__container">
 			<div class="merch merch--promo">
 				<div class="merch__wrapper">
-					<a href="https://shop.restofworld.org?utm_medium=row-merch-promo" class="merch__thumbnail" target="_parent">
+					<a href="https://shop.restofworld.org/?utm_campaign=merch_25q3" class="merch__thumbnail" target="_parent">
 						<figure></figure>
 					</a>
 					<div class="merch__content">
 						<h3 class="merch__content-title">
-							<a href="https://shop.restofworld.org?utm_medium=row-merch-promo" target="_parent">
+							<a href="https://shop.restofworld.org/?utm_campaign=merch_25q3" target="_parent">
 								Pop-Up Store
 							</a>
 						</h3>
 						<div class="merch__content-desc">
 							<p>
-								<a href="https://shop.restofworld.org?utm_medium=row-merch-promo" target="_parent">
+								<a href="https://shop.restofworld.org/?utm_campaign=merch_25q3" target="_parent">
 									Grab Rest of World tees, totes or a mug. For a limited time only!
 								</a>
 							</p>
 						</div>
 					</div>
-					<a href="https://shop.restofworld.org?utm_medium=row-merch-promo" class="button" target="_parent">
+					<a href="https://shop.restofworld.org/?utm_campaign=merch_25q3" class="button" target="_parent">
 						<span>Shop Now</span>
 					</a>
 				</div>
@@ -220,51 +220,74 @@
 		</div>
 		<script>
 			window.addEventListener('DOMContentLoaded', function() {
-				const container = document.querySelector('.merch')
-				if (container) {
-					// rotate images
-					const figure = container.querySelector('.merch__thumbnail figure')
-					const item = ['Mug','TShirt','Tote'][new Date().getMinutes() % 3]
-					figure.innerHTML = `
-						<picture class="${item.toLowerCase()}">
-							<source media="(min-width: 500px)" srcset="/wp-content/projects/creatives/merch/assets/${item}-Desktop.webp">
-							<source media="(max-width: 539px)" srcset="/wp-content/projects/creatives/merch/assets/${item}-Mobile.webp">
-							<img src="/wp-content/projects/creatives/merch/assets/${item}-Desktop.webp" alt="${item} from the merch store" loading="lazy">
-						</picture>
-					`
+				var MerchPromo = {
+					placement: (new URLSearchParams(document.location.search)).get('placement'),
+					container: document.querySelector('.merch'),
 
-					// set class based on placement
-					const placement = (new URLSearchParams(document.location.search)).get('placement')
-					if (placement) {
-						container.classList.add(`merch--${placement}`)
-					}
+					init() {
+						if (!this.container || !this.placement) return
 
-					// wavy text (on article promo only)
-					const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-					if (!placement.includes('nav_promo') && !placement.includes('hp_promo') && !reduceMotion) {
-						const title = container.querySelector('.merch__content-title a')
-						title.innerHTML = title.innerText
-							.split('')
-							.map(letter => { return `<span>${letter}</span>` })
-							.join('')
+						this.container.classList.add(`merch--${this.placement}`)
 
-						const waveHello = () => {
-							const delay = window.matchMedia('(min-width: 500px)').matches ? 45 : 30
-							Array.from(title.children).forEach((span, index) => {
-								setTimeout(() => {
-									span.classList.add('wave-hello')
-								}, (index * delay))
-							})
-						}
-						const observer = new IntersectionObserver((entries) => {
-							if (entries[0].isIntersecting) {
-								waveHello()
-								observer.unobserve(title)
+						this.alternateImages()
+						this.setLinkParams()
+						this.initWaveHello()
+					},
+
+					alternateImages() {
+						const figure = this.container.querySelector('.merch__thumbnail figure')
+						const item = ['Mug','TShirt','Tote'][new Date().getMinutes() % 3]
+						figure.innerHTML = `
+							<picture class="${item.toLowerCase()}">
+								<source media="(min-width: 500px)" srcset="/wp-content/projects/creatives/merch/assets/${item}-Desktop.webp">
+								<source media="(max-width: 539px)" srcset="/wp-content/projects/creatives/merch/assets/${item}-Mobile.webp">
+								<img src="/wp-content/projects/creatives/merch/assets/${item}-Desktop.webp" alt="${item} from the merch store" loading="lazy">
+							</picture>
+						`
+					},
+
+					setLinkParams() {
+						const links = this.container.querySelectorAll('a')
+						links.forEach(link => {
+							let placementParam = this.placement
+							if (this.placement.includes('placement')) {
+								placementParam = this.placement.replace('placement-', 'art') + '_promo'
 							}
-						}, { threshold: 1, rootMargin: '0px 50%' })
-						observer.observe(title)
+							link.href = link.href + `&utm_medium=${placementParam}`
+						})
+					},
+
+					initWaveHello() {
+						const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+						if (!this.placement.includes('nav_promo') && !this.placement.includes('hp_promo') && !reduceMotion) {
+							// split the title into spans for animation
+							const title = this.container.querySelector('.merch__content-title a')
+							title.innerHTML = title.innerText
+								.split('')
+								.map(letter => { return `<span>${letter}</span>` })
+								.join('')
+
+							const waveHello = () => {
+								const delay = window.matchMedia('(min-width: 500px)').matches ? 45 : 30
+								Array.from(title.children).forEach((span, index) => {
+									setTimeout(() => {
+										span.classList.add('wave-hello')
+									}, (index * delay))
+								})
+							}
+
+							const observer = new IntersectionObserver((entries) => {
+								if (entries[0].isIntersecting) {
+									waveHello()
+									observer.unobserve(title)
+								}
+							}, { threshold: 1, rootMargin: '0px 50%' })
+							observer.observe(title)
+						}
 					}
 				}
+
+				MerchPromo.init()
 			})
 		</script>
 	</body>

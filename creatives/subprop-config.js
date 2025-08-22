@@ -37,9 +37,9 @@ window.subprops_config = {
 					'id': 'end-of-year',
 					'label': 'End of Year Promo',
 					'url': '/wp-content/projects/creatives/donation/end-of-year/homepage/index.html',
-					"conditions": [{
-						"key": "time",
-						"match": [ '2024-12-26', '2025-01-01']
+					'conditions': [{
+						'key': 'time',
+						'match': ['2024-12-26', '2025-01-01']
 					}]
 				}
 			]
@@ -51,8 +51,8 @@ window.subprops_config = {
 					'label': 'Merch',
 					'url': '/wp-content/projects/creatives/merch/index.html',
 					'conditions': [{
-						'key': 'environment',
-						'match': ['stag', 'dev']
+						'key': 'time',
+						'match': ['2025-08-25', '2025-09-30']
 					}]
 				}
 			]
@@ -82,6 +82,15 @@ window.subprops_config = {
 		'placement-2': {
 			'units': [
 				{
+					'id': 'merch',
+					'label': 'Merch',
+					'url': '/wp-content/projects/creatives/merch/index.html',
+					'conditions': [{
+						'key': 'time',
+						'match': ['2025-08-25', '2025-09-30']
+					}]
+				},
+				{
 					'id': 'inline-newsletter__container--global',
 					'url': '/wp-content/projects/creatives/newsletter/inline-newsletter/global-rebrand/script.js',
 				}
@@ -92,21 +101,17 @@ window.subprops_config = {
 				{
 					'id': 'charts',
 					'label': 'Charts',
-					'url': '/wp-content/projects/creatives/charts/index.html',
-					'conditions': [{
-						'key': 'environment',
-						'match': ['prod']
-					}]
+					'url': '/wp-content/projects/creatives/charts/index.html'
 				},
 				{
 					'id': 'merch',
 					'label': 'Merch',
 					'url': '/wp-content/projects/creatives/merch/index.html',
 					'conditions': [{
-						'key': 'environment',
-						'match': ['stag', 'dev']
+						'key': 'time',
+						'match': ['2025-08-25', '2025-09-30']
 					}]
-				}
+				}				
 			]
 		},
 		'placement-4': {
@@ -123,9 +128,9 @@ window.subprops_config = {
 					'id': 'photo-contest',
 					'label': 'Photo Contest',
 					'url': '/wp-content/projects/creatives/photo-contest/index.html',
-					"conditions": [{
-						"key": "environment",
-						"match": ['stag', 'dev']
+					'conditions': [{
+						'key': 'environment',
+						'match': ['stag', 'dev']
 					}]
 				}
 			]
@@ -136,9 +141,9 @@ window.subprops_config = {
 					'id': 'donation-2',
 					'label': 'Donation Promo',
 					'url': '/wp-content/projects/creatives/donation/donation-2/index.html',
-					"conditions": [{
-						"key": "environment",
-						"match": ['stag', 'dev']
+					'conditions': [{
+						'key': 'environment',
+						'match': ['stag', 'dev']
 					}]
 				}
 			]
@@ -149,9 +154,9 @@ window.subprops_config = {
 					'id': 'end-of-year',
 					'label': 'End of Year Promo',
 					'url': '/wp-content/projects/creatives/donation/end-of-year/article/index.html',
-					"conditions": [{
-						"key": "time",
-						"match": [ '2024-12-26', '2025-01-01']
+					'conditions': [{
+						'key': 'time',
+						'match': ['2024-12-26', '2025-01-01']
 					}]
 				}
 			]
@@ -161,9 +166,9 @@ window.subprops_config = {
 				{
 					'id': 'personalized-membership',
 					'url': '/wp-content/projects/creatives/donation/sustainer/main.js',
-					"conditions": [{
-						"key": "time",
-						"match": [ '2025-03-18', '2025-04-18']
+					'conditions': [{
+						'key': 'time',
+						'match': ['2025-03-18', '2025-04-18']
 					}]
 				}
 			]
