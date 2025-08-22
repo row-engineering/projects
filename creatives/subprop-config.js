@@ -15,8 +15,8 @@ window.subprops_config = {
 					'label': 'Merch',
 					'url': '/wp-content/projects/creatives/merch/index.html',
 					'conditions': [{
-						'key': 'environment',
-						'match': ['stag', 'dev']
+						'key': 'time',
+						'match': ['2025-08-25', '2025-09-30']
 					}]
 				}
 			]
