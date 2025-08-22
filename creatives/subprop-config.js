@@ -6,17 +6,21 @@ window.subprops_config = {
 		'nav_promo_1': {
 			'units': [
 				{
-					'id': 'charts',
-					'label': 'Charts',
-					'url': '/wp-content/projects/creatives/charts/index.html',
-				},
-				{
 					'id': 'merch',
 					'label': 'Merch',
 					'url': '/wp-content/projects/creatives/merch/index.html',
 					'conditions': [{
 						'key': 'time',
 						'match': ['2025-08-25', '2025-09-30']
+					}]
+				},
+				{
+					'id': 'charts',
+					'label': 'Charts',
+					'url': '/wp-content/projects/creatives/charts/index.html',
+					'conditions': [{
+						'key': 'time',
+						'match': ['2025-08-01', '2025-08-25']
 					}]
 				}
 			]
