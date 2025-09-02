@@ -8,7 +8,7 @@ window.subprops_config = {
 				{
 					'id': 'merch',
 					'label': 'Merch',
-					'url': '/wp-content/projects/creatives/merch/index.html',
+					'url': '/wp-content/projects/creatives/merch/index.html?2',
 					'conditions': [{
 						'key': 'time',
 						'match': ['2025-08-25', '2025-09-30']
@@ -17,7 +17,7 @@ window.subprops_config = {
 				{
 					'id': 'charts',
 					'label': 'Charts',
-					'url': '/wp-content/projects/creatives/charts/index.html',
+					'url': '/wp-content/projects/creatives/charts/index.html?2',
 					'conditions': [{
 						'key': 'time',
 						'match': ['2025-08-01', '2025-08-25']
@@ -53,7 +53,7 @@ window.subprops_config = {
 				{
 					'id': 'merch',
 					'label': 'Merch',
-					'url': '/wp-content/projects/creatives/merch/index.html',
+					'url': '/wp-content/projects/creatives/merch/index.html?2',
 					'conditions': [{
 						'key': 'time',
 						'match': ['2025-08-25', '2025-09-30']
@@ -88,7 +88,7 @@ window.subprops_config = {
 				{
 					'id': 'merch',
 					'label': 'Merch',
-					'url': '/wp-content/projects/creatives/merch/index.html',
+					'url': '/wp-content/projects/creatives/merch/index.html?2',
 					'conditions': [{
 						'key': 'time',
 						'match': ['2025-08-25', '2025-09-30']
@@ -105,12 +105,12 @@ window.subprops_config = {
 				{
 					'id': 'charts',
 					'label': 'Charts',
-					'url': '/wp-content/projects/creatives/charts/index.html'
+					'url': '/wp-content/projects/creatives/charts/index.html?2'
 				},
 				{
 					'id': 'merch',
 					'label': 'Merch',
-					'url': '/wp-content/projects/creatives/merch/index.html',
+					'url': '/wp-content/projects/creatives/merch/index.html?2',
 					'conditions': [{
 						'key': 'time',
 						'match': ['2025-08-25', '2025-09-30']
