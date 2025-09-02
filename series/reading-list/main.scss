@@ -68,7 +68,7 @@
 				&:nth-child(2) {
 					font-family: $monospace;
 					text-transform: uppercase;
-					letter-spacing: 1px;
+					letter-spacing: .08em;
 					font-size: 1.4rem;
 				}
 
@@ -122,7 +122,7 @@
 				.recommended-text {
 					font-family: $monospace;
 					font-size: 1.1rem;
-					letter-spacing: 1px;
+					letter-spacing: .08em;
 					margin-top: 20px;
 					margin-bottom: 0;
 					padding-bottom: 8px;
@@ -204,7 +204,7 @@
 				z-index: 1;
 				font-family: $monospace;
 				text-transform: uppercase;
-				letter-spacing: 1px;
+				letter-spacing: .08em;
 				font-size: 1.4rem;
 				padding-left: 2px;
 			}
