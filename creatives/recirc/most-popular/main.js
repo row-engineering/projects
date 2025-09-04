@@ -59,6 +59,13 @@ const MostPopular = {
 		window.dispatchEvent(new Event('insertedMostPopular'))
 	},
 
+	escapeHtml(text) {
+		if (!text) return ''
+		const div = document.createElement('div')
+		div.textContent = text
+		return div.innerHTML
+	},
+
 	generateMarkup(items) {
 		let mpHTML = ''
 		let hasImages = false
@@ -81,20 +88,23 @@ const MostPopular = {
 			if (images) {
 				let [src] = this.getImgSrcs(images, '01-01')
 				if (src) {
-					imageHTML = `<img src="${src}" loading="lazy"/>`
+					imageHTML = `<img src="${src}" alt="" loading="lazy"/>`
 					hasImages = true
 				}
 			}
 
+			const escapedTitle = this.escapeHtml(item.title)
+			const safeTitle = escapedTitle || 'Article'
+
 			mpHTML += `
 			<li class="recirc__story">
-				<a class="recirc__story-img" href="${item.path}">
+				<a class="recirc__story-img" aria-label="link to ${safeTitle}" href="${item.path}">
 					${imageHTML}
 				</a>
 				<div class="recirc__story-text">
-					<h5 class="recirc__story-hed">
-						<a href="${item.path}">${item.title}</a>
-					</h5>
+					<p class="recirc__story-hed">
+						<a href="${item.path}" aria-label="link to ${safeTitle}">${item.title}</a>
+					</p>
 				</div>
 			</li>
 			`
@@ -102,7 +112,7 @@ const MostPopular = {
 
 		return `
 			<div id="most-popular" class="recirc ${!hasImages ? 'no-images' : ''}">
-				<h4 class="recirc__title">Most Popular</h4>
+				<h2 class="recirc__title">Most Popular</h2>
 				<div class="recirc__stories-wrapper">
 					<ol class="recirc__stories">
 						${mpHTML}
