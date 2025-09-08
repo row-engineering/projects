@@ -66,7 +66,7 @@ const RelatedRecirc = {
 	},
 
 	generateMarkup(items) {
-		let html = ''
+		let mpHTML = ''
 		let hasImages = false
 
 		const len = (4 > items.length) ? items.length : 4
