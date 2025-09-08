@@ -1,12 +1,12 @@
 /*
-	most-popular.js
+	read-more.js
 
-	Return a list of Most Popular articles and add as a recirculation module, in a pre-generated location.
+	Return a list of randomized recent articles as a recirculation module, in a pre-generated location.
 
 	** Articles **
 	On Desktop, appear in Right Rail.
 	On Mobile, appear inline.
-	If current article is in the list, it will skip it and move to the next most popular article instead.
+	If current article is in the list, it will skip it and move to the next article instead.
 */
 
 const ReadMore = {
@@ -52,6 +52,13 @@ const ReadMore = {
 		window.dispatchEvent(new Event('insertedReadMore'))
 	},
 
+	escapeHtml(text) {
+		if (!text) return ''
+		const div = document.createElement('div')
+		div.textContent = text
+		return div.innerHTML
+	},
+
 	generateMarkup(items) {
 		let mpHTML = ''
 		let hasImages = false
@@ -75,20 +82,23 @@ const ReadMore = {
 				let [src] = this.getImgSrcs(images, '01-01')
 
 				if (src) {
-					imageHTML = `<img src="${src}" loading="lazy"/>`
+					imageHTML = `<img src="${src}" alt="" loading="lazy"/>`
 					hasImages = true
 				}
 			}
 
+			const escapedTitle = this.escapeHtml(item.title)
+			const safeTitle = escapedTitle || 'Article'
+
 			mpHTML += `
 			<li class="recirc__story">
-				<a class="recirc__story-img" href="${item.path}">
+				<a class="recirc__story-img" aria-label="link to ${safeTitle}" href="${item.path}">
 					${imageHTML}
 				</a>
 				<div class="recirc__story-text">
-					<h5 class="recirc__story-hed">
-						<a href="${item.path}">${item.title}</a>
-					</h5>
+					<p class="recirc__story-hed">
+						<a href="${item.path}" aria-label="link to ${safeTitle}">${item.title}</a>
+					</p>
 				</div>
 			</li>
 			`
@@ -96,7 +106,7 @@ const ReadMore = {
 
 		return `
 			<div id="read-more" class="recirc ${!hasImages ? 'no-images' : ''}">
-				<h4 class="recirc__title">Read More Stories</h4>
+				<h2 class="recirc__title">Read More Stories</h2>
 				<div class="recirc__stories-wrapper">
 					<ol class="recirc__stories">
 						${mpHTML}
