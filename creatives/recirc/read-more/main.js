@@ -106,7 +106,7 @@ const ReadMore = {
 
 		return `
 			<div id="read-more" class="recirc ${!hasImages ? 'no-images' : ''}">
-				<h2 class="recirc__title">Read More Stories</h2>
+				<div class="recirc__title" role="heading" aria-level="3">Read More Stories</div>
 				<div class="recirc__stories-wrapper">
 					<ol class="recirc__stories">
 						${mpHTML}

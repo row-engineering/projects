@@ -112,7 +112,7 @@ const MostPopular = {
 
 		return `
 			<div id="most-popular" class="recirc ${!hasImages ? 'no-images' : ''}">
-				<h2 class="recirc__title">Most Popular</h2>
+				<div class="recirc__title" role="heading" aria-level="3">Most Popular</div>
 				<div class="recirc__stories-wrapper">
 					<ol class="recirc__stories">
 						${mpHTML}
