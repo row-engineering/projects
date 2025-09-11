@@ -576,10 +576,6 @@ import Lightbox from '../../code/lightbox/main'
 					return
 				}
 
-				if (link.includes('restofworld.org/')) {
-					link = link.replace('restofworld.org/', '149346090.v2.pressablecdn.com/')
-				}
-
 				let mediaType
 				const permittedExtensions = ['jpeg', 'jpg', 'png', 'webp', 'mp3', 'mp4']
 				const parts = link.split('.')

@@ -215,7 +215,7 @@ body.facial-recognition.dark-mode {
 		left: var(--left);
 		width: var(--size);
 		height: var(--size);
-		background-image: url('https://149346090.v2.pressablecdn.com/wp-content/projects/2024/facial-recognition/layers/target-2.png');
+		background-image: url('/wp-content/projects/2024/facial-recognition/layers/target-2.png');
 		background-size: cover;
 		background-repeat: no-repeat;
 		background-position: center;
@@ -248,7 +248,7 @@ body.facial-recognition.dark-mode {
 		}
 
 		.eye-screen {
-			background-image: url('https://149346090.v2.pressablecdn.com/wp-content/projects/2024/facial-recognition/layers/black-sky-bg.jpg');
+			background-image: url('/wp-content/projects/2024/facial-recognition/layers/black-sky-bg.jpg');
 			background-size: contain;
 
 			.conveyor-screen__asset {
@@ -448,11 +448,11 @@ body.facial-recognition.dark-mode {
 			}
 
 			&.active::before {
-				background-image: url('https://149346090.v2.pressablecdn.com/wp-content/projects/2024/facial-recognition/layers/bullet-active.png');
+				background-image: url('/wp-content/projects/2024/facial-recognition/layers/bullet-active.png');
 			}
 
 			&:not(.active)::before {
-				background-image: url('https://149346090.v2.pressablecdn.com/wp-content/projects/2024/facial-recognition/layers/bullet-default.png');
+				background-image: url('/wp-content/projects/2024/facial-recognition/layers/bullet-default.png');
 			}
 		}
 
@@ -624,13 +624,13 @@ body.facial-recognition.dark-mode {
 
 			&.image--landscape {
 				.image__container::after {
-					background-image: url('https://149346090.v2.pressablecdn.com/wp-content/projects/2024/facial-recognition/layers/image-corners-landscape.png');
+					background-image: url('/wp-content/projects/2024/facial-recognition/layers/image-corners-landscape.png');
 				}
 			}
 
 			&.image--portrait {
 				.image__container::after {
-					background-image: url('https://149346090.v2.pressablecdn.com/wp-content/projects/2024/facial-recognition/layers/image-corners-portrait.png');
+					background-image: url('/wp-content/projects/2024/facial-recognition/layers/image-corners-portrait.png');
 				}
 			}
 		}
