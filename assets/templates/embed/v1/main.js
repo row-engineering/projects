@@ -26,15 +26,7 @@
 		},
 
 		getCDN() {
-			let cdn = location.origin
-			if (this.env === 'prod') {
-				cdn = 'https://149346090.v2.pressablecdn.com'
-				const baseEl = document.head.getElementsByTagName('base')[0]
-				if (baseEl) {
-					cdn = baseEl.getAttribute('href') || false
-				}
-			}
-			return cdn
+			return location.origin
 		},
 
 		getID() {
