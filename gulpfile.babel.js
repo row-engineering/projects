@@ -47,6 +47,7 @@ const gulp = require('gulp'),
 	cleanCSS = require('gulp-clean-css'),              // minify styles
 	rename = require('gulp-rename'),                 // rename files when saving to build
 	fs = require('fs'),                          // access filesystem
+	https = require('https'),                          // access https
 	path = require('path');                        // path
 
 /*
@@ -108,32 +109,54 @@ const resolveSymlinks = () => {
 	])
 }
 
-const syncSharedStyles = (done) => {
-
-	console.log('Current working directory:', process.cwd());
-	console.log('Exists:', fs.existsSync('themes/orbis/static-assets/scss/global/_variables.scss'));
-	console.log('Exists:', fs.existsSync('./themes/orbis/static-assets/scss/global/_variables.scss'));
-	console.log('Exists:', fs.existsSync(path.resolve(__dirname, 'themes/orbis/static-assets/scss/global/_variables.scss')));
-
-	const sourceDir = 'themes/orbis/static-assets/scss/global';
-	const targetDir = 'symlinked-styles';
-
-	const filesToCopy = ['_variables.scss', '_helpers.scss'];
-
-	filesToCopy.forEach((filename) => {
-		const src = path.join(sourceDir, filename);
-		const dest = path.join(targetDir, filename);
-
-		if (fs.existsSync(src)) {
-			fs.copyFileSync(src, dest);
-			console.log(`✔ Copied ${src} → ${dest}`);
-		} else {
-			console.warn(`⚠ Skipped: Source file not found: ${src}`);
-		}
+const fetchFile = (url, outputPath) => {
+	return new Promise((resolve, reject) => {
+		console.log(`Fetching: ${url}`);
+		const file = fs.createWriteStream(outputPath);
+		https.get(url, (response) => {
+			if (response.statusCode !== 200) {
+				return reject(new Error(`Failed to fetch ${url} (Status: ${response.statusCode})`));
+			}
+			response.pipe(file);
+			file.on('finish', () => {
+				file.close();
+				console.log(`Saved: ${outputPath}`);
+				resolve();
+			});
+		}).on('error', (err) => {
+			fs.unlink(outputPath, () => { }); // delete partial file
+			reject(err);
+		});
 	});
-
-	done();
 };
+
+const syncSharedStyles = async (done) => {
+	// Choose source domain based on env
+	const deployEnv = process.env.DEPLOY_ENV || 'production'; // default to prod
+	const domain = deployEnv === 'staging' ? 'restofworld.xyz' : 'restofworld.org';
+
+	const filesToFetch = [
+		{
+			url: `https://${domain}/wp-content/themes/orbis/static-assets/scss/global/_variables.scss`,
+			dest: path.resolve('symlinked-styles/_variables.scss')
+		},
+		{
+			url: `https://${domain}/wp-content/themes/orbis/static-assets/scss/global/_helpers.scss`,
+			dest: path.resolve('symlinked-styles/_helpers.scss')
+		}
+	];
+
+	try {
+		for (const { url, dest } of filesToFetch) {
+			await fetchFile(url, dest);
+		}
+		done();
+	} catch (err) {
+		console.error('Error fetching SCSS files:', err.message);
+		done(err);
+	}
+};
+
 
 /*
 	Scripts
