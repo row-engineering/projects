@@ -131,41 +131,49 @@ const fetchFile = (url, outputPath) => {
 };
 
 const syncSharedStyles = async (done) => {
-	// Choose source domain based on env
-	const deployEnv = process.env.DEPLOY_ENV || 'production'; // default to prod
+	const deployEnv = process.env.DEPLOY_ENV || 'production';
 	const domain = deployEnv === 'staging' ? 'restofworld.xyz' : 'restofworld.org';
 
 	const targetDir = path.resolve('symlinked-styles');
+	console.log(`DEPLOY_ENV=${deployEnv}, domain=${domain}`);
+
+	// Ensure directory exists
 	if (!fs.existsSync(targetDir)) {
 		fs.mkdirSync(targetDir, { recursive: true });
-		console.log(`Created directory: ${targetDir}`);
+		console.log(`Created: ${targetDir}`);
+	} else {
+		console.log(`Directory already exists: ${targetDir}`);
 	}
 
 	const filesToFetch = [
 		{
 			url: `https://${domain}/wp-content/themes/orbis/static-assets/scss/global/_variables.scss`,
-			dest: path.resolve('symlinked-styles/_variables.scss')
+			dest: path.join(targetDir, '_variables.scss'),
 		},
 		{
 			url: `https://${domain}/wp-content/themes/orbis/static-assets/scss/global/_helpers.scss`,
-			dest: path.resolve('symlinked-styles/_helpers.scss')
-		}
+			dest: path.join(targetDir, '_helpers.scss'),
+		},
 	];
-
-	console.log(`Target directory exists?`, fs.existsSync(targetDir));
-	console.log(`Using domain: ${domain} (from DEPLOY_ENV=${deployEnv})`);
 
 	try {
 		for (const { url, dest } of filesToFetch) {
-			if (fs.existsSync(dest) && fs.lstatSync(dest).isSymbolicLink()) {
-				fs.unlinkSync(dest);
-				console.log(`Removed symlink: ${dest}`);
+			// Remove symlink or file if it exists
+			if (fs.existsSync(dest)) {
+				const stats = fs.lstatSync(dest);
+				if (stats.isSymbolicLink() || stats.isFile()) {
+					fs.unlinkSync(dest);
+					console.log(`Removed existing: ${dest}`);
+				}
 			}
+
+			console.log(`Downloading to: ${dest}`);
 			await fetchFile(url, dest);
 		}
+
 		done();
 	} catch (err) {
-		console.error('Error fetching SCSS files:', err.message);
+		console.error('Failed in syncSharedStyles:', err.message);
 		done(err);
 	}
 };
