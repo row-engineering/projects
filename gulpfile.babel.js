@@ -83,6 +83,11 @@ const minifyCSS = () => {
 		.pipe(gulp.dest('.'))
 }
 const resolveSymlinks = () => {
+  if (!fs.existsSync('symlinked-styles/_variables.scss')) {
+    console.log('Symlinked _variables.scss not found — skipping copy.');
+    return Promise.resolve();
+  }
+
   return Promise.all([
     new Promise((resolve, reject) => {
       fs.copyFile('symlinked-styles/_variables.scss', 'symlinked-styles/production/_variables.scss', (err) => {
@@ -131,12 +136,9 @@ const watch = () => {
 	gulp.watch('symlinked-styles/*.scss', resolveSymlinks)
 }
 
-const logBuild1 = (done) => { console.log('Process: build'); done(); };
-const logBuild2 = (done) => { console.log('Process: default'); done(); };
-
 /***************************** Exported Tasks *****************************/
-exports.build = gulp.series(logBuild1, resolveSymlinks, gulp.parallel(compileCSS, compileJS), gulp.parallel(minifyCSS, minifyJS));
-exports.default = gulp.series(logBuild2, resolveSymlinks, gulp.parallel(compileCSS, compileJS), watch);
+exports.default = gulp.series(resolveSymlinks, gulp.parallel(compileCSS, compileJS), watch);
+exports.build = gulp.series(gulp.parallel(compileCSS, compileJS), gulp.parallel(minifyCSS, minifyJS));
 /**************************************************************************/
 
 console.log('Gulp tasks exported:', Object.keys(exports));
