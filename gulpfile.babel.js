@@ -131,9 +131,12 @@ const watch = () => {
 	gulp.watch('symlinked-styles/*.scss', resolveSymlinks)
 }
 
+const logBuild1 = (done) => { console.log('Process: build'); done(); };
+const logBuild2 = (done) => { console.log('Process: default'); done(); };
+
 /***************************** Exported Tasks *****************************/
-exports.default = gulp.series(console.log('BUILD2'), resolveSymlinks, gulp.parallel(compileCSS, compileJS), watch);
-exports.build = gulp.series(console.log('BUILD1'), gulp.parallel(compileCSS, compileJS), gulp.parallel(minifyCSS, minifyJS));
+exports.build = gulp.series(logBuild1, gulp.parallel(compileCSS, compileJS), gulp.parallel(minifyCSS, minifyJS));
+exports.default = gulp.series(logBuild2, resolveSymlinks, gulp.parallel(compileCSS, compileJS), watch);
 /**************************************************************************/
 
 console.log('Gulp tasks exported:', Object.keys(exports));
