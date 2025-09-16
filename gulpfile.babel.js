@@ -107,3 +107,5 @@ const minifyJS = () => {
 /***************************** Exported Tasks *****************************/
 exports.build = gulp.series(gulp.parallel(compileCSS, compileJS), gulp.parallel(minifyCSS, minifyJS));
 /**************************************************************************/
+
+console.log('Resolved path:', path.resolve('symlinked-styles/_variables.scss'));
