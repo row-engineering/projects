@@ -82,6 +82,24 @@ const minifyCSS = () => {
 		.pipe(rename({ suffix: '.min' }))
 		.pipe(gulp.dest('.'))
 }
+const resolveSymlinks = () => {
+  return Promise.all([
+    new Promise((resolve, reject) => {
+      fs.copyFile('symlinked-styles/_variables.scss', 'symlinked-styles/production/_variables.scss', (err) => {
+        if (err) return reject(err)
+        console.log('SASS variables symlinks resolved successfully')
+        resolve()
+      })
+    }),
+    new Promise((resolve, reject) => {
+      fs.copyFile('symlinked-styles/_helpers.scss', 'symlinked-styles/production/_helpers.scss', (err) => {
+        if (err) return reject(err)
+        console.log('SASS helpers symlinks resolved successfully')
+        resolve()
+      })
+    })
+  ])
+}
 
 /*
 	Scripts
@@ -104,8 +122,16 @@ const minifyJS = () => {
 		.pipe(gulp.dest(file => { return file.base }))
 }
 
+/*
+	Watch for Changes
+*/
+const watch = () => {
+	gulp.watch(['(code|20**|series|pages)/**/main.js', 'shared/**/*.js'], compileJS)
+	gulp.watch(['(code|20**|series|pages)/**/main.scss', 'shared/**/*.scss'], compileCSS)
+	gulp.watch('symlinked-styles/*.scss', resolveSymlinks)
+}
+
 /***************************** Exported Tasks *****************************/
+exports.default = gulp.series(resolveSymlinks, gulp.parallel(compileCSS, compileJS), watch);
 exports.build = gulp.series(gulp.parallel(compileCSS, compileJS), gulp.parallel(minifyCSS, minifyJS));
 /**************************************************************************/
-
-console.log('Resolved path:', path.resolve('symlinked-styles/_variables.scss'));
