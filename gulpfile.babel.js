@@ -146,6 +146,12 @@ const syncSharedStyles = async (done) => {
 		}
 	];
 
+	const targetDir = path.resolve('symlinked-styles');
+	if (!fs.existsSync(targetDir)) {
+		fs.mkdirSync(targetDir, { recursive: true });
+		console.log(`Created directory: ${targetDir}`);
+	}
+
 	try {
 		for (const { url, dest } of filesToFetch) {
 			if (fs.existsSync(dest) && fs.lstatSync(dest).isSymbolicLink()) {
