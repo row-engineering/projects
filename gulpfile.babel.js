@@ -135,7 +135,7 @@ const logBuild1 = (done) => { console.log('Process: build'); done(); };
 const logBuild2 = (done) => { console.log('Process: default'); done(); };
 
 /***************************** Exported Tasks *****************************/
-exports.build = gulp.series(logBuild1, gulp.parallel(compileCSS, compileJS), gulp.parallel(minifyCSS, minifyJS));
+exports.build = gulp.series(logBuild1, resolveSymlinks, gulp.parallel(compileCSS, compileJS), gulp.parallel(minifyCSS, minifyJS));
 exports.default = gulp.series(logBuild2, resolveSymlinks, gulp.parallel(compileCSS, compileJS), watch);
 /**************************************************************************/
 
