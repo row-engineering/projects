@@ -1,7 +1,5 @@
 /***********************************
- * WORKING WITH NODE V20.15.1
- *
- *  To use this gulpfile:
+ * To use this gulpfile:
  *  1. run `npm install` (1x only, unless package.json has been updated)
  *  2. run `gulp`
  *
@@ -32,56 +30,43 @@
  * TAKEAWAYS
  * always name your primary style/script files main.scss and main.js
  * always run `gulp` while developing
+ * 
+ * DOCS
+ * Primer on blobs: https://github.com/isaacs/node-glob#glob-primer
  *
  * Go forth and prosper!
 ************************************/
 
-const gulp     = require('gulp'),
-	tap          = require('gulp-tap'),                    // transform file object for browserify
-	buffer       = require('vinyl-buffer'),                // convert to buffered vinyl file object
-	browserify   = require('browserify'),                  // bundle packages for client-side use
-	uglify       = require('gulp-uglify'),                 // minify scripts
-	scss         = require('gulp-sass')(require('sass')),  // compile SCSS files to CSS
-	stylelint    = require('gulp-stylelint'),              // lint SCSS
-	autoprefixer = require('gulp-autoprefixer'),           // auto-prefix CSS
-	cleanCSS     = require('gulp-clean-css'),              // minify styles
-	rename       = require('gulp-rename'),                 // rename files when saving to build
-	fs           = require('fs');                          // access filesystem
+const gulp = require('gulp'),
+  browserify = require('browserify'),             // bundle packages for client-side use
+  stream = require('vinyl-source-stream'),        // convert to vinyl-backed stream
+  buffer = require('vinyl-buffer'),               // convert to buffered vinyl file object
+  es = require('event-stream'),                   // merge event streams from compiling multiple JS scripts
+  fs = require('fs'),                             // access filesystem
+  glob = require('glob'),                         // enable glob use for JS entrypoints
+  uglify = require('gulp-uglify'),                // minify scripts
+  stylelint = require('gulp-stylelint'),          // lint SCSS
+  scss = require('gulp-sass')(require('sass')),   // compile SCSS files to CSS
+  autoprefixer = require('gulp-autoprefixer'),    // auto-prefix CSS
+  cleanCSS = require('gulp-clean-css'),           // minify styles
+  rename = require('gulp-rename');                // rename files when saving to build
+
 
 /*
-	Error-Handling
+  Error-Handling
 */
 function streamError(error) {
-	console.log(error.toString())
-	console.log('stack', error.stack)
-	this.emit('end')
+  console.log(error.toString())
+  this.emit('end')
 }
-
-function failOnError(error) {
-	console.log(error.toString())
-	console.log('stack', error.stack)
-	process.exit(1)
-}
+// function failOnError(error) {
+//   console.log(error.toString())
+//   process.exit(1)
+// }
 
 /*
-	Styles
+  Styles
 */
-const compileCSS = () => {
-	return gulp.src(['@(code|20**|series|pages)/**/main.scss', '!**/node_modules/**/main.scss'], { since: gulp.lastRun(compileCSS) })
-		.pipe(scss())
-		.on('error', streamError)
-		.pipe(stylelint({ reporters: [{formatter: 'string', console: true }] }))
-		.pipe(autoprefixer())
-		.pipe(rename({ basename: 'style' }))
-		.pipe(gulp.dest('.'))
-}
-const minifyCSS = () => {
-	return gulp.src(['@(code|20**|series|pages)/**/style.css', '!**/node_modules/**/style.css'], { since: gulp.lastRun(minifyCSS) })
-		.pipe(cleanCSS())
-		.on('error', streamError)
-		.pipe(rename({ suffix: '.min' }))
-		.pipe(gulp.dest('.'))
-}
 const resolveSymlinks = () => {
   return Promise.all([
     new Promise((resolve, reject) => {
@@ -101,37 +86,71 @@ const resolveSymlinks = () => {
   ])
 }
 
-/*
-	Scripts
-*/
-const compileJS = () => {
-	return gulp.src(['@(code|20**|series|pages)/**/main.js', '!**/node_modules/**/main.js'], { since: gulp.lastRun(compileJS) })
-		.pipe(tap(file => {
-			file.contents = browserify(file.path).transform('eslintify').transform('babelify').bundle()
-		}))
-		.pipe(buffer())
-		.on('error', streamError)
-		.pipe(rename({ basename: 'script' }))
-		.pipe(gulp.dest('.'))
+const compileCSS = () => {
+  return gulp.src(['@(code|20**|series|pages|creatives)/**/main.scss', '!**/node_modules/**/main.scss'], {base: './'})
+    .pipe(scss())
+    .on('error', streamError)
+    .pipe(stylelint({ reporters: [{formatter: 'string', console: true }] }))
+    .pipe(autoprefixer())
+    .pipe(rename({ basename: 'style' }))
+    .pipe(gulp.dest('.'))
 }
-const minifyJS = () => {
-	return gulp.src(['@(code|20**|series|pages)/**/script.js', '!**/node_modules/**/script.js'], { since: gulp.lastRun(minifyJS) })
-		.on('error', streamError)
-		.pipe(uglify())
-		.pipe(rename({ suffix: '.min' }))
-		.pipe(gulp.dest(file => { return file.base }))
+const minifyCSS = () => {
+  return gulp.src(['@(code|20**|series|pages|creatives)/**/style.css', '!**/node_modules/**/style.css'], {base: './'})
+    .pipe(cleanCSS())
+    .on('error', streamError)
+    .pipe(rename({ suffix: '.min' }))
+    .pipe(gulp.dest('.'))
 }
 
 /*
-	Watch for Changes
+  Scripts
+*/
+const compileJS = (done) => {
+  glob('@(code|20**|series|pages|creatives)/**/main.js', { ignore: '**/node_modules/**/main.js' }, (err, entries) => {
+    if (err) done(err)
+
+    const streams = entries.map((entry) => {
+      return browserify({ entries: [entry] })
+        .transform('eslintify')
+        .transform('babelify')
+        .bundle()
+        .on('error', streamError)
+        .pipe(stream(entry))
+        .pipe(rename({ basename: 'script' }))
+        .pipe(gulp.dest('.'))
+      })
+    return es.merge(streams).on('end', done)
+  })
+}
+const minifyJS = (done) => {
+  glob('@(code|20**|series|pages|creatives)/**/script.js', { ignore: '**/node_modules/**/script.js' }, (err, entries) => {
+    if (err) done(err)
+
+    const streams = entries.map((entry) => {
+      return gulp.src(entry)
+        .on('error', streamError)
+        .pipe(buffer())
+        .pipe(uglify())
+        .pipe(rename({ suffix: '.min' }))
+        .pipe(gulp.dest(file => { return file.base }))
+      })
+    return es.merge(streams).on('end', done)
+  })
+}
+
+/*
+  Watch for Changes
 */
 const watch = () => {
-	gulp.watch(['(code|20**|series|pages)/**/main.js', 'shared/**/*.js'], compileJS)
-	gulp.watch(['(code|20**|series|pages)/**/main.scss', 'shared/**/*.scss'], compileCSS)
-	gulp.watch('symlinked-styles/*.scss', resolveSymlinks)
+  gulp.watch(['(code|20**|series|pages|creatives)/**/main.js', 'shared/**/*.js'], compileJS)
+  gulp.watch('symlinked-styles/*.scss', resolveSymlinks)
+  gulp.watch(['(code|20**|series|pages|creatives)/**/main.scss', 'shared/**/*.scss'], compileCSS)
 }
 
 /***************************** Exported Tasks *****************************/
 exports.default = gulp.series(resolveSymlinks, gulp.parallel(compileCSS, compileJS), watch);
 exports.build = gulp.series(gulp.parallel(compileCSS, compileJS), gulp.parallel(minifyCSS, minifyJS));
 /**************************************************************************/
+
+console.log('Gulp tasks exported:', Object.keys(exports));
