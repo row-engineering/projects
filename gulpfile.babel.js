@@ -109,6 +109,12 @@ const resolveSymlinks = () => {
 }
 
 const syncSharedStyles = (done) => {
+
+	console.log('Current working directory:', process.cwd());
+	console.log('Exists:', fs.existsSync('themes/orbis/static-assets/scss/global/_variables.scss'));
+	console.log('Exists:', fs.existsSync('./themes/orbis/static-assets/scss/global/_variables.scss'));
+	console.log('Exists:', fs.existsSync(path.resolve(__dirname, 'themes/orbis/static-assets/scss/global/_variables.scss')));
+
 	const sourceDir = 'themes/orbis/static-assets/scss/global';
 	const targetDir = 'symlinked-styles';
 
