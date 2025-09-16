@@ -36,17 +36,18 @@
  * Go forth and prosper!
 ************************************/
 
-const gulp     = require('gulp'),
-	tap          = require('gulp-tap'),                    // transform file object for browserify
-	buffer       = require('vinyl-buffer'),                // convert to buffered vinyl file object
-	browserify   = require('browserify'),                  // bundle packages for client-side use
-	uglify       = require('gulp-uglify'),                 // minify scripts
-	scss         = require('gulp-sass')(require('sass')),  // compile SCSS files to CSS
-	stylelint    = require('gulp-stylelint'),              // lint SCSS
+const gulp = require('gulp'),
+	tap = require('gulp-tap'),                    // transform file object for browserify
+	buffer = require('vinyl-buffer'),                // convert to buffered vinyl file object
+	browserify = require('browserify'),                  // bundle packages for client-side use
+	uglify = require('gulp-uglify'),                 // minify scripts
+	scss = require('gulp-sass')(require('sass')),  // compile SCSS files to CSS
+	stylelint = require('gulp-stylelint'),              // lint SCSS
 	autoprefixer = require('gulp-autoprefixer'),           // auto-prefix CSS
-	cleanCSS     = require('gulp-clean-css'),              // minify styles
-	rename       = require('gulp-rename'),                 // rename files when saving to build
-	fs           = require('fs');                          // access filesystem
+	cleanCSS = require('gulp-clean-css'),              // minify styles
+	rename = require('gulp-rename'),                 // rename files when saving to build
+	fs = require('fs'),                          // access filesystem
+	path = require('path');                        // path
 
 /*
 	Error-Handling
@@ -70,7 +71,7 @@ const compileCSS = () => {
 	return gulp.src(['@(code|20**|series|pages)/**/main.scss', '!**/node_modules/**/main.scss'], { since: gulp.lastRun(compileCSS) })
 		.pipe(scss())
 		.on('error', streamError)
-		.pipe(stylelint({ reporters: [{formatter: 'string', console: true }] }))
+		.pipe(stylelint({ reporters: [{ formatter: 'string', console: true }] }))
 		.pipe(autoprefixer())
 		.pipe(rename({ basename: 'style' }))
 		.pipe(gulp.dest('.'))
@@ -82,29 +83,51 @@ const minifyCSS = () => {
 		.pipe(rename({ suffix: '.min' }))
 		.pipe(gulp.dest('.'))
 }
-const resolveSymlinks = () => {
-  if (!fs.existsSync('symlinked-styles/_variables.scss')) {
-    console.log('Symlinked _variables.scss not found — skipping copy.');
-    return Promise.resolve();
-  }
 
-  return Promise.all([
-    new Promise((resolve, reject) => {
-      fs.copyFile('symlinked-styles/_variables.scss', 'symlinked-styles/production/_variables.scss', (err) => {
-        if (err) return reject(err)
-        console.log('SASS variables symlinks resolved successfully')
-        resolve()
-      })
-    }),
-    new Promise((resolve, reject) => {
-      fs.copyFile('symlinked-styles/_helpers.scss', 'symlinked-styles/production/_helpers.scss', (err) => {
-        if (err) return reject(err)
-        console.log('SASS helpers symlinks resolved successfully')
-        resolve()
-      })
-    })
-  ])
+const resolveSymlinks = () => {
+	if (!fs.existsSync('symlinked-styles/_variables.scss')) {
+		console.log('Symlinked _variables.scss not found — skipping copy.');
+		return Promise.resolve();
+	}
+
+	return Promise.all([
+		new Promise((resolve, reject) => {
+			fs.copyFile('symlinked-styles/_variables.scss', 'symlinked-styles/production/_variables.scss', (err) => {
+				if (err) return reject(err)
+				console.log('SASS variables symlinks resolved successfully')
+				resolve()
+			})
+		}),
+		new Promise((resolve, reject) => {
+			fs.copyFile('symlinked-styles/_helpers.scss', 'symlinked-styles/production/_helpers.scss', (err) => {
+				if (err) return reject(err)
+				console.log('SASS helpers symlinks resolved successfully')
+				resolve()
+			})
+		})
+	])
 }
+
+const syncSharedStyles = (done) => {
+	const sourceDir = 'themes/orbis/static-assets/scss/global';
+	const targetDir = 'symlinked-styles';
+
+	const filesToCopy = ['_variables.scss', '_helpers.scss'];
+
+	filesToCopy.forEach((filename) => {
+		const src = path.join(sourceDir, filename);
+		const dest = path.join(targetDir, filename);
+
+		if (fs.existsSync(src)) {
+			fs.copyFileSync(src, dest);
+			console.log(`✔ Copied ${src} → ${dest}`);
+		} else {
+			console.warn(`⚠ Skipped: Source file not found: ${src}`);
+		}
+	});
+
+	done();
+};
 
 /*
 	Scripts
@@ -138,7 +161,7 @@ const watch = () => {
 
 /***************************** Exported Tasks *****************************/
 exports.default = gulp.series(resolveSymlinks, gulp.parallel(compileCSS, compileJS), watch);
-exports.build = gulp.series(gulp.parallel(compileCSS, compileJS), gulp.parallel(minifyCSS, minifyJS));
+exports.build = gulp.series(syncSharedStyles, gulp.parallel(compileCSS, compileJS), gulp.parallel(minifyCSS, minifyJS));
 /**************************************************************************/
 
 console.log('Gulp tasks exported:', Object.keys(exports));
