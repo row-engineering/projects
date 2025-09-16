@@ -135,6 +135,12 @@ const syncSharedStyles = async (done) => {
 	const deployEnv = process.env.DEPLOY_ENV || 'production'; // default to prod
 	const domain = deployEnv === 'staging' ? 'restofworld.xyz' : 'restofworld.org';
 
+	const targetDir = path.resolve('symlinked-styles');
+	if (!fs.existsSync(targetDir)) {
+		fs.mkdirSync(targetDir, { recursive: true });
+		console.log(`Created directory: ${targetDir}`);
+	}
+
 	const filesToFetch = [
 		{
 			url: `https://${domain}/wp-content/themes/orbis/static-assets/scss/global/_variables.scss`,
@@ -146,11 +152,8 @@ const syncSharedStyles = async (done) => {
 		}
 	];
 
-	const targetDir = path.resolve('symlinked-styles');
-	if (!fs.existsSync(targetDir)) {
-		fs.mkdirSync(targetDir, { recursive: true });
-		console.log(`Created directory: ${targetDir}`);
-	}
+	console.log(`Target directory exists?`, fs.existsSync(targetDir));
+	console.log(`Using domain: ${domain} (from DEPLOY_ENV=${deployEnv})`);
 
 	try {
 		for (const { url, dest } of filesToFetch) {
