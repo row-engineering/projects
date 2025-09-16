@@ -148,6 +148,10 @@ const syncSharedStyles = async (done) => {
 
 	try {
 		for (const { url, dest } of filesToFetch) {
+			if (fs.existsSync(dest) && fs.lstatSync(dest).isSymbolicLink()) {
+				fs.unlinkSync(dest);
+				console.log(`Removed symlink: ${dest}`);
+			}
 			await fetchFile(url, dest);
 		}
 		done();
