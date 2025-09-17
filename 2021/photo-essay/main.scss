@@ -1099,17 +1099,22 @@ html {
 					}
 
 					h2 {
-						&,
-						&#san-jose-del-monte {
-							font-size: 8rem;
+						font-size: 8rem;
 
-							.chapter-country {
-								margin-top: 80px;
+						.chapter-country {
+							margin-top: 80px;
+	
+							&::before {
+								height: 100px;
 							}
 						}
 
-						.chapter-country::before {
-							height: 100px;
+						&#san-jose-del-monte {
+							font-size: 7.2rem;
+
+							.chapter-country {
+								margin-top: 72px;
+							}
 						}
 					}
 
