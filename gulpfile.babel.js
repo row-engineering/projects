@@ -38,17 +38,17 @@
 
 const gulp = require('gulp'),
 	tap = require('gulp-tap'),                    // transform file object for browserify
-	buffer = require('vinyl-buffer'),                // convert to buffered vinyl file object
-	browserify = require('browserify'),                  // bundle packages for client-side use
-	uglify = require('gulp-uglify'),                 // minify scripts
-	scss = require('gulp-sass')(require('sass')),  // compile SCSS files to CSS
-	stylelint = require('gulp-stylelint'),              // lint SCSS
-	autoprefixer = require('gulp-autoprefixer'),           // auto-prefix CSS
-	cleanCSS = require('gulp-clean-css'),              // minify styles
-	rename = require('gulp-rename'),                 // rename files when saving to build
-	fs = require('fs'),                          // access filesystem
-	https = require('https'),                          // access https
-	path = require('path');                        // path
+	buffer = require('vinyl-buffer'),             // convert to buffered vinyl file object
+	browserify = require('browserify'),           // bundle packages for client-side use
+	uglify = require('gulp-uglify'),              // minify scripts
+	scss = require('gulp-sass')(require('sass')), // compile SCSS files to CSS
+	stylelint = require('gulp-stylelint'),        // lint SCSS
+	autoprefixer = require('gulp-autoprefixer'),  // auto-prefix CSS
+	cleanCSS = require('gulp-clean-css'),         // minify styles
+	rename = require('gulp-rename'),              // rename files when saving to build
+	fs = require('fs'),                           // access filesystem
+	https = require('https'),                     // access https
+	path = require('path');                       // path
 
 /*
 	Error-Handling
@@ -69,7 +69,7 @@ function failOnError(error) {
 	Styles
 */
 const compileCSS = () => {
-	return gulp.src(['@(code|20**|series|pages)/**/main.scss', '!**/node_modules/**/main.scss'], { since: gulp.lastRun(compileCSS) })
+	return gulp.src(['@(code|20**|series|pages|creatives)/**/main.scss', '!**/node_modules/**/main.scss'], { since: gulp.lastRun(compileCSS) })
 		.pipe(scss())
 		.on('error', streamError)
 		.pipe(stylelint({ reporters: [{ formatter: 'string', console: true }] }))
@@ -78,7 +78,7 @@ const compileCSS = () => {
 		.pipe(gulp.dest('.'))
 }
 const minifyCSS = () => {
-	return gulp.src(['@(code|20**|series|pages)/**/style.css', '!**/node_modules/**/style.css'], { since: gulp.lastRun(minifyCSS) })
+	return gulp.src(['@(code|20**|series|pages|creatives)/**/style.css', '!**/node_modules/**/style.css'], { since: gulp.lastRun(minifyCSS) })
 		.pipe(cleanCSS())
 		.on('error', streamError)
 		.pipe(rename({ suffix: '.min' }))
@@ -185,7 +185,7 @@ const syncSharedStyles = async (done) => {
 	Scripts
 */
 const compileJS = () => {
-	return gulp.src(['@(code|20**|series|pages)/**/main.js', '!**/node_modules/**/main.js'], { since: gulp.lastRun(compileJS) })
+	return gulp.src(['@(code|20**|series|pages|creatives)/**/main.js', '!**/node_modules/**/main.js'], { since: gulp.lastRun(compileJS) })
 		.pipe(tap(file => {
 			file.contents = browserify(file.path).transform('eslintify').transform('babelify').bundle()
 		}))
@@ -195,7 +195,7 @@ const compileJS = () => {
 		.pipe(gulp.dest('.'))
 }
 const minifyJS = () => {
-	return gulp.src(['@(code|20**|series|pages)/**/script.js', '!**/node_modules/**/script.js'], { since: gulp.lastRun(minifyJS) })
+	return gulp.src(['@(code|20**|series|pages|creatives)/**/script.js', '!**/node_modules/**/script.js'], { since: gulp.lastRun(minifyJS) })
 		.on('error', streamError)
 		.pipe(uglify())
 		.pipe(rename({ suffix: '.min' }))
@@ -206,8 +206,8 @@ const minifyJS = () => {
 	Watch for Changes
 */
 const watch = () => {
-	gulp.watch(['(code|20**|series|pages)/**/main.js', 'shared/**/*.js'], compileJS)
-	gulp.watch(['(code|20**|series|pages)/**/main.scss', 'shared/**/*.scss'], compileCSS)
+	gulp.watch(['(code|20**|series|pages|creatives)/**/main.js', 'shared/**/*.js'], compileJS)
+	gulp.watch(['(code|20**|series|pages|creatives)/**/main.scss', 'shared/**/*.scss'], compileCSS)
 	gulp.watch('symlinked-styles/*.scss', resolveSymlinks)
 }
 
