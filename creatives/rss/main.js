@@ -36,7 +36,7 @@ const RSSPromo = {
 				<a class="rss-promo" href="/feed/latest/" target="_blank" data-action="click_rss_promo">
 					<div class="rss-promo__content">
 						<div class="rss-promo__logo">
-              <img src="https://fastly.restofworld.org/themes/orbis/static-assets/media/platforms/rss.png" aria-label="RSS icon" loading="lazy">
+              <img src="${_row.fastlyCDN}/projects/creatives/rss/assets/rss.png" aria-label="RSS icon" loading="lazy">
 						</div>
 						<div class="rss-promo__copy">
 							Subscribe to our RSS feed and get the latest stories wherever you are.
