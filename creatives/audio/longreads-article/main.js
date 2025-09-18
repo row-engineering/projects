@@ -76,9 +76,10 @@ const AudioPromo = {
 						el.classList.add('loaded')
 						el.classList.remove('unloaded')
 		
-						gtag('event', 'view_audio_promo', {
-							'non_interaction': true,
-							'position': 'article'
+						gtag('event', 'view_promo', {
+							type: 'audio',
+							non_interaction: true,
+							position: 'article'
 						})
 						observer.unobserve(container)
 					}
@@ -88,6 +89,17 @@ const AudioPromo = {
 				threshold: 0
 			})
 			observer.observe(container)
+
+			const links = container.querySelectorAll('a')
+			links.forEach((link) => {
+				link.addEventListener('click', () => {
+					gtag('event', 'click_promo', {
+						type: 'audio',
+						link_url: link.href,
+						link_text: link.innerText
+					})
+				})
+			})
 		}
 	},
 }

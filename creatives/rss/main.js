@@ -55,8 +55,10 @@ const RSSPromo = {
 		if (container) {
 			const fireGAViewEvent = function (entries) {
 				entries.forEach((entry) => {
-					gtag('event', 'view_rss_promo', {
-						'non_interaction': true
+					gtag('event', 'view_promo', {
+						type: 'rss',
+						referrer: document.referrer,
+						non_interaction: true
 					})
 					const el = entry.target
 					observer.unobserve(el)
@@ -64,6 +66,18 @@ const RSSPromo = {
 			}
 			const observer = new IntersectionObserver((entries) => fireGAViewEvent(entries))
 			observer.observe(container)
+
+			const links = container.querySelectorAll('a')
+			links.forEach((link) => {
+				link.addEventListener('click', () => {
+					gtag('event', 'click_promo', {
+						type: 'rss',
+						referrer: document.referrer,
+						link_url: link.href,
+						link_text: link.innerText
+					})
+				})
+			})
 		}
 	}
 }
