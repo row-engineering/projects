@@ -257,7 +257,7 @@
 					const inView = entries[0].intersectionRatio > 0
 					if (inView) {
 						gtag('event', 'view_most_popular', {
-							'page_type': this.pageType,
+							'page_type': _row.pageType,
 							'non_interaction': true
 						})
 						observer.unobserve(el)
@@ -273,7 +273,7 @@
 							'link_url': link.href,
 							'link_text': link.innerText.split(/[\n|\t]+/)[0],
 							'position': this.getArticlePosition(articleEl),
-							'page_type': this.pageType
+							'page_type': _row.pageType
 						})
 					})
 				})
