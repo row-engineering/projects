@@ -86,6 +86,15 @@ window.subprops_config = {
 		'placement-2': {
 			'units': [
 				{
+					'id': 'rss',
+					'label': 'RSS',
+					'url': '/wp-content/projects/creatives/rss/script.js',
+					'conditions': [{
+						'key': 'referrer',
+						'match': ['reddit.com', 'news.ycombinator.com']
+					}]
+				},
+				{
 					'id': 'merch',
 					'label': 'Merch',
 					'url': '/wp-content/projects/creatives/merch/index.html',
