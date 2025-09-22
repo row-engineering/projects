@@ -140,7 +140,7 @@ export const InlineNewsletter = {
 		if (r.inView(element)) {
 			this.startTimer(element)
 			this.stickOnIntersect(element)
-			gtag('event', `view_promo`, {
+			gtag('event', 'view_promo', {
 				type: `newsletter_${this.nlConfig.id}`,
 				method: 'Article Sticky Bar',
 				page_referrer: document.referrer,

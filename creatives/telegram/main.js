@@ -61,7 +61,7 @@ const TelegramPromo = {
 		if (container) {
 			const fireGAViewEvent = function (entries) {
 				entries.forEach((entry) => {
-					gtag('event', `view_promo`, {
+					gtag('event', 'view_promo', {
 						type: 'telegram',
 						non_interaction: true
 					})
