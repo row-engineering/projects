@@ -121,7 +121,7 @@ import ajax from '../../shared/utils/ajax'
       this.articles[this.idx].el = content
 
       LazyLoad.observe(content)
-      Sharing.customize(content)
+      Sharing.run(content)
 
       this.loading = false
     },

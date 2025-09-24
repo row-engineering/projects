@@ -338,7 +338,7 @@ const TechMarkets = {
 
 			this.fadeInImages(content)
       LazyLoad.observe(content)
-      Sharing.customize(content)
+      Sharing.run(content)
 
       this.loading = false
     },

@@ -228,7 +228,7 @@ import Baubles from '../baubles/main'
 
 			new Article(content, rowObj)
 			LazyLoad.observe(content)
-			Sharing.customize(content)
+			Sharing.run(content)
 			this.addFlameDropcap(content)
 			this.addPullquoteBaubles(content)
 			this.styleDivider(content)
