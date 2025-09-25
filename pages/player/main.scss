@@ -1,5 +1,5 @@
-@import '../../symlinked-styles/production/variables';
-@import '../../symlinked-styles/production/helpers';
+@import '../../global/variables';
+@import '../../global/helpers';
 
 html,
 body.dark-mode:not(.shadow-ban) {
