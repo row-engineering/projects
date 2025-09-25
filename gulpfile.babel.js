@@ -157,20 +157,20 @@ const syncSharedStyles = async (done) => {
 	];
 
 	try {
+		const ts = Date.now();
 		for (const { url, dest } of filesToFetch) {
-			// Always try to remove file/symlink, even if it's broken
 			try {
-				const stats = fs.lstatSync(dest); // throws if nothing exists
+				const stats = fs.lstatSync(dest);
 				if (stats.isSymbolicLink() || stats.isFile()) {
 					fs.unlinkSync(dest);
 					console.log(`Removed existing: ${dest}`);
 				}
 			} catch (err) {
-				if (err.code !== 'ENOENT') throw err; // Only ignore "does not exist" errors
+				if (err.code !== 'ENOENT') throw err;
 			}
 
 			console.log(`Downloading to: ${dest}`);
-			await fetchFile(url, dest);
+			await fetchFile(url + `?_=${ts}`, dest);
 		}
 
 		done();
