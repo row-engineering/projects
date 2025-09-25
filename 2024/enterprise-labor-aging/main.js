@@ -163,7 +163,7 @@ import social from '../../shared/social'
 
 			new Article(content, rowObj)
 			LazyLoad.observe(content)
-			Sharing.customize(content)
+			Sharing.run(content)
 
 			this.loading = false
 		},

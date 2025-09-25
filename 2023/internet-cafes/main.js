@@ -7,7 +7,7 @@ import social from '../../shared/social'
 (function() {
 
 	const InternetCafes = {
-		
+
 		articles: [],
 		loadedIdx: -1,	// to track the articles we've lazy-loaded
 		currentIdx: -1,	// to track the article the reader is currently on
@@ -48,7 +48,7 @@ import social from '../../shared/social'
 			this.fadeInImages(document)
 			this.initHistory()
 			this.initArticleLazyLoading(articles)
-			this.addEventListeners()      
+			this.addEventListeners()
 		},
 
 		/****************
@@ -65,7 +65,7 @@ import social from '../../shared/social'
 		saveArticlesData(articles) {
 			articles.forEach(article => {
 				const matchingCafe = cafes.filter((m) => m.country === article.metadata.country.label)
-				if (matchingCafe && matchingCafe.length > 0) {        
+				if (matchingCafe && matchingCafe.length > 0) {
 					const cafe = matchingCafe[0]
 					const domain = location.href.match('.([a-z]+)\/')[1];
 					const path = article.link.replace(new RegExp('(http(s)?:\/\/)?restofworld.' + `(${domain})`), '')
@@ -145,7 +145,7 @@ import social from '../../shared/social'
 
 			this.fadeInImages(content)
 			LazyLoad.observe(content)
-			Sharing.customize(content)
+			Sharing.run(content)
 
 			this.loading = false
 		},
@@ -176,12 +176,12 @@ import social from '../../shared/social'
 
 			window.dataLayer.location = location.href
 			window.dataLayer.page = location.pathname
-			const pageloadEvent = new CustomEvent('new_pageload', { 
+			const pageloadEvent = new CustomEvent('new_pageload', {
 				detail: {
 					'prevArticle' : pageTitle
 					}
 				})
-				
+
 			window.dispatchEvent(pageloadEvent)
 		},
 

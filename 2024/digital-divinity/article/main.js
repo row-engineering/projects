@@ -668,9 +668,9 @@ import shuffle from '../../../shared/utils/shuffle'
 			}
 
 			if (window.Sharing) {
-				Sharing.customize(content)
+				Sharing.run(content)
 			} else {
-				window.addEventListener('sharingReady', () => Sharing.customize(content))
+				window.addEventListener('sharingReady', () => Sharing.run(content))
 			}
 
 			this.loading = false

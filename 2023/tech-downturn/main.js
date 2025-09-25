@@ -211,7 +211,7 @@ import loadScript from '../../shared/utils/load-script'
 
 			new Article(content, rowObj)
       LazyLoad.observe(content)
-      Sharing.customize(content)
+      Sharing.run(content)
 
       this.loading = false
     },

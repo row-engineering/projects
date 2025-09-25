@@ -415,7 +415,7 @@ import loadScript from '../../shared/utils/load-script'
 
 			new Article(this.content, rowObj)
 			LazyLoad.observe(this.content)
-			Sharing.customize(this.content)
+			Sharing.run(this.content)
 		},
 
 		manageHistory(event) {
