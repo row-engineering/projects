@@ -272,6 +272,7 @@ import Lightbox from '../../code/lightbox/main'
 		adjustMarkup() {
 			this.amendHed()
 			this.showPubDate()
+			this.removeSubpropsPlacements()
 			this.chapterHeaders()
 			this.modifyNextBtn()
 			this.insertMetaHeader()
@@ -427,6 +428,11 @@ import Lightbox from '../../code/lightbox/main'
 			dateDiv.className = 'post-header__text__date meta'
 			dateDiv.insertAdjacentElement('beforeend', date)
 			headerText.insertAdjacentElement('beforeend', dateDiv)
+		},
+
+		removeSubpropsPlacements() {
+			const placements = document.querySelectorAll('.post-content .placement')
+			placements.forEach(p => p.parentElement.removeChild(p))
 		},
 
 		chapterHeaders() {

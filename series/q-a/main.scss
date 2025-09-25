@@ -1,23 +1,8 @@
 @import "../../symlinked-styles/production/variables";
-@import "../../symlinked-styles/production/helpers";
 
 .article--regular {
 	main {
 		padding-top: 0;
-	}
-
-	.reading-header {
-		width: 230px;
-		margin-right: 20px;
-
-		&__headshot {
-			margin-bottom: 20px;
-		}
-
-		&__section + .reading-header__headline {
-			font-size: 2.4rem;
-			line-height: 1.2;
-		}
 	}
 
 	.post {

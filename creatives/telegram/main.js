@@ -61,8 +61,9 @@ const TelegramPromo = {
 		if (container) {
 			const fireGAViewEvent = function (entries) {
 				entries.forEach((entry) => {
-					gtag('event', 'view_whatsapp_promo', {
-						'non_interaction': true
+					gtag('event', 'view_promo', {
+						type: 'telegram',
+						non_interaction: true
 					})
 					const el = entry.target
 					observer.unobserve(el)
@@ -70,6 +71,17 @@ const TelegramPromo = {
 			}
 			const observer = new IntersectionObserver((entries) => fireGAViewEvent(entries))
 			observer.observe(container)
+
+			const links = container.querySelectorAll('a')
+			links.forEach((link) => {
+				link.addEventListener('click', () => {
+					gtag('event', 'click_promo', {
+						type: 'telegram',
+						link_url: link.href,
+						link_text: link.innerText
+					})
+				})
+			})
 		}
 	}
 }

@@ -46,12 +46,12 @@
 					</div>
 				</div>`
 
-			let rubricHTML, hedHTML
+			let rubricHTML = '', hedHTML = ''
 			const hed = document.querySelector('.post-header h1')
-			const rubric = document.querySelector('.post-header h5')
+			const rubric = document.querySelector('.post-header .section')
 			if (hed && rubric) {
-				rubricHTML = `<h5 class="reading-header__section section">${rubric.innerHTML}</h5>`
-				hedHTML =	`<h2 class="reading-header__headline">${hed.innerHTML}</h2>`
+				rubricHTML = `<div class="reading-header__section section">${rubric.innerHTML}</div>`
+				hedHTML =	`<div class="reading-header__headline">${hed.innerHTML}</div>`
 			}
 
 			readingHeader.insertAdjacentHTML('beforeend', imgHTML + rubricHTML + hedHTML)

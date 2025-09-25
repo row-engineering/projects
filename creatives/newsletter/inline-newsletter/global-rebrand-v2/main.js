@@ -122,11 +122,12 @@ export const InlineNewsletter = {
 		if (r.inView(element)) {
 			this.startTimer(element)
 			this.stickOnIntersect(element)
-			gtag('event', `view_newsletter_promo_${this.nlConfig.id}`, {
-				'method': 'Article Sticky Bar',
-				'page_referrer': document.referrer,
-				'non_interaction': true,
-				'ignore_referrer': false
+			gtag('event', 'view_promo', {
+				type: `newsletter_${this.nlConfig.id}`,
+				method: 'Article Sticky Bar',
+				page_referrer: document.referrer,
+				non_interaction: true,
+				ignore_referrer: false
 			})
 		}
 	},

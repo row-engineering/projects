@@ -86,6 +86,15 @@ window.subprops_config = {
 		'placement-2': {
 			'units': [
 				{
+					'id': 'rss',
+					'label': 'RSS',
+					'url': '/wp-content/projects/creatives/rss/script.js',
+					'conditions': [{
+						'key': 'referrer',
+						'match': ['reddit.com', 'news.ycombinator.com']
+					}]
+				},
+				{
 					'id': 'merch',
 					'label': 'Merch',
 					'url': '/wp-content/projects/creatives/merch/index.html',
@@ -106,16 +115,7 @@ window.subprops_config = {
 					'id': 'charts',
 					'label': 'Charts',
 					'url': '/wp-content/projects/creatives/charts/index.html'
-				},
-				{
-					'id': 'merch',
-					'label': 'Merch',
-					'url': '/wp-content/projects/creatives/merch/index.html',
-					'conditions': [{
-						'key': 'time',
-						'match': ['2025-08-25', '2025-09-30']
-					}]
-				}				
+				},		
 			]
 		},
 		'placement-4': {
