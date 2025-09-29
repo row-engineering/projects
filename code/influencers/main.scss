@@ -1,7 +1,7 @@
 /* stylelint-disable declaration-block-no-duplicate-properties, declaration-no-important */
 
-@import '../../symlinked-styles/production/variables';
-@import '../../symlinked-styles/production/helpers';
+@import '../../global/variables';
+@import '../../global/helpers';
 @import 'variables';
 @import 'landing';
 @import 'influencer';

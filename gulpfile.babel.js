@@ -8,20 +8,20 @@
  * This gulpfile defines two tasks:
  *
  * `gulp`
- * 1. the contents of some symlinked global styles are copied. this is so we can build everything on the server instead of having to commit final compiled files to git.
- *    - symlinked-styles/_variables.scss --> symlinked-styles/production/_variables.scss
- * 2. lints, autoprefixes and compiles SCSS
+ * 1. lints, autoprefixes and compiles SCSS
  *    - code/____/main.scss --> code/____/style.css
  *    - (all available stylelint rules can be seen here: https://github.com/stylelint/stylelint/tree/master/lib/rules)
- * 3. transpiles and lints JS
+ * 2. transpiles and lints JS
  *    - code/____/main.js --> code/____/script.js
- * 4. watch any *.scss & *.js files within the ./code/ and ./utils/ subdirectories for changes
- *    - (except for the compiled files, script(.min).js & style(.min).css)
+ * 3. watch any main.scss & main.js files for changes
  *
  * `gulp build`
- * 1. lints, autoprefixes, compiles and minifies SCSS on the server
+ * 1. copies current versions of orbis/static-assets/scss/global/_variables.scss and orbis/static-assets/scss/global/_helpers.scss
+ * 		to the projects /global/ subdirectory
+ *    - when deploying code that depends on these files being updated, ensure `themes` has first completed deploying
+ * 2. lints, autoprefixes, compiles and minifies SCSS on the server
  *    - code/____/main.scss --> code/____/style.css --> code/____/style.min.css
- * 2. transpiles, lints and minifies JS on the server
+ * 3. transpiles, lints and minifies JS on the server
  *    - code/____/main.js --> code/____/script.js --> code/____/script.min.js
  *
  * IMPORTANT NOTES
@@ -85,30 +85,6 @@ const minifyCSS = () => {
 		.pipe(gulp.dest('.'))
 }
 
-const resolveSymlinks = () => {
-	if (!fs.existsSync('symlinked-styles/_variables.scss')) {
-		console.log('Symlinked _variables.scss not found — skipping copy.');
-		return Promise.resolve();
-	}
-
-	return Promise.all([
-		new Promise((resolve, reject) => {
-			fs.copyFile('symlinked-styles/_variables.scss', 'symlinked-styles/production/_variables.scss', (err) => {
-				if (err) return reject(err)
-				console.log('SASS variables symlinks resolved successfully')
-				resolve()
-			})
-		}),
-		new Promise((resolve, reject) => {
-			fs.copyFile('symlinked-styles/_helpers.scss', 'symlinked-styles/production/_helpers.scss', (err) => {
-				if (err) return reject(err)
-				console.log('SASS helpers symlinks resolved successfully')
-				resolve()
-			})
-		})
-	])
-}
-
 const fetchFile = (url, outputPath) => {
 	return new Promise((resolve, reject) => {
 		console.log(`Fetching: ${url}`);
@@ -134,7 +110,7 @@ const syncSharedStyles = async (done) => {
 	const deployEnv = process.env.DEPLOY_ENV || 'production';
 	const domain = deployEnv === 'staging' ? 'restofworld.xyz' : 'restofworld.org';
 
-	const targetDir = path.resolve('symlinked-styles');
+	const targetDir = path.resolve('global');
 	console.log(`DEPLOY_ENV=${deployEnv}, domain=${domain}`);
 
 	// Ensure directory exists
@@ -208,11 +184,10 @@ const minifyJS = () => {
 const watch = () => {
 	gulp.watch(['(code|20**|series|pages|creatives)/**/main.js', 'shared/**/*.js'], compileJS)
 	gulp.watch(['(code|20**|series|pages|creatives)/**/main.scss', 'shared/**/*.scss'], compileCSS)
-	gulp.watch('symlinked-styles/*.scss', resolveSymlinks)
 }
 
 /***************************** Exported Tasks *****************************/
-exports.default = gulp.series(resolveSymlinks, gulp.parallel(compileCSS, compileJS), watch);
+exports.default = gulp.series(gulp.parallel(compileCSS, compileJS), watch);
 exports.build = gulp.series(syncSharedStyles, gulp.parallel(compileCSS, compileJS), gulp.parallel(minifyCSS, minifyJS));
 /**************************************************************************/
 
