@@ -1038,6 +1038,11 @@ html {
 					margin: 20px 14px 45px 0;
 				}
 
+				img {
+					position: absolute;
+					top: 100px;
+				}
+
 				.hangup {
 					display: flex;
 					align-items: center;
@@ -1061,6 +1066,10 @@ html {
 						transform: rotate(140deg);
 					}
 				}
+			}
+
+			.image-video__wrapper {
+				position: relative;
 			}
 
 			&::before,
@@ -1185,6 +1194,10 @@ html {
 				.image__container .image__wrapper {
 					.logo {
 						margin: 20px 14px 31px 0;
+					}
+
+					img {
+						top: 86px;
 					}
 
 					.hangup {
