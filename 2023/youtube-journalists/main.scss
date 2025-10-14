@@ -2,7 +2,7 @@
 
 @import '../../global/variables';
 
-.gallery {
+.gallery--default.gallery {
 	&--double,
 	&--small {
 		margin: 0 20px 20px;
@@ -67,6 +67,7 @@
 		&.gallery--small.size-adjusted {
 			.gallery__images {
 				display: block;
+				padding-left: 0;
 				white-space: normal;
 			}
 
