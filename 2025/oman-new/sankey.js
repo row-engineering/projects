@@ -127,14 +127,19 @@ function addInteractivity(containerId, svgFileName) {
 
       console.log(`✓ Total matches: ${matchCount}`);
       
-      // Height communication for iframe embedding
-      const data = {
-        type: 'height',
-        content: document.body.clientHeight
-      };
-      window.parent.postMessage(JSON.stringify(data), location.origin);
+      // Send height after content loads
+      sendSize();
     }).catch(err => console.error(`✗ Error loading CSV:`, err));
   }).catch(err => console.error(`✗ Error loading ${svgFileName}:`, err));
+}
+
+// Height communication for iframe embedding
+function sendSize() {
+  const data = {
+    type: 'height',
+    content: document.body.clientHeight
+  };
+  window.parent.postMessage(JSON.stringify(data), location.origin);
 }
 
 // Hide tooltip on scroll
@@ -151,7 +156,7 @@ function loadResponsiveSankey() {
   console.log("Window width:", width);
   console.log("Active container:", width <= 600 ? "mobile" : "desktop");
 
-  if (width <= 400) {
+  if (width <= 600) {
     // Clear desktop and ensure mobile is loaded
     clearContainer("viz-desktop");
     if (!mobile.querySelector("svg")) {
@@ -169,11 +174,5 @@ function loadResponsiveSankey() {
 loadResponsiveSankey();
 window.addEventListener("resize", () => {
   loadResponsiveSankey();
-  
-  // Update height on resize
-  const data = {
-    type: 'height',
-    content: document.body.clientHeight
-  };
-  window.parent.postMessage(JSON.stringify(data), location.origin);
+  sendSize();
 });
