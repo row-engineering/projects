@@ -156,7 +156,7 @@ function loadResponsiveSankey() {
   console.log("Window width:", width);
   console.log("Active container:", width <= 600 ? "mobile" : "desktop");
 
-  if (width <= 600) {
+  if (width <= 500) {
     // Clear desktop and ensure mobile is loaded
     clearContainer("viz-desktop");
     if (!mobile.querySelector("svg")) {
