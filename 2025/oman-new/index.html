@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sankey Chart with Interactivity</title>
 
-  <script src="/wp-content/projects/vendor/d3/d3.v7.min.js"></script>
-  <link rel="stylesheet" href="https://restofworld.org/wp-content/themes/orbis/static-assets/external/fonts.css">
+<script src="/wp-content/projects/vendor/d3/d3.v7.min.js"></script>  
+<link rel="stylesheet" href="https://restofworld.org/wp-content/themes/orbis/static-assets/external/fonts.css">
   <link rel="icon" href="data:,">
 
   <style>
@@ -43,7 +43,7 @@
       display: none;
     }
 
-    /* When width is less than 600px, show mobile version */
+    
     @media (max-width: 600px) {
       #viz-desktop {
         display: none;
@@ -90,17 +90,5 @@
   <!-- Interactive logic -->
   <script src="sankey.js"></script>
 
-  <script>
-    // Optional height communication (you can remove this if not embedding)
-    const data = {
-      type: 'height',
-      content: document.body.clientHeight
-    };
-    window.parent.postMessage(JSON.stringify(data), location.origin);
-    window.addEventListener('resize', () => {
-      data.content = document.body.clientHeight;
-      window.parent.postMessage(JSON.stringify(data), location.origin);
-    });
-  </script>
 </body>
 </html>
