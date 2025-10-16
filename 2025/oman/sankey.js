@@ -2,6 +2,12 @@ const tooltip = d3.select(".tooltip");
 
 console.log("Script loaded, tooltip:", tooltip);
 
+// Enable dark mode via ?dark=1 in URL
+const params = new URLSearchParams(location.search);
+if (params.get('dark') === '1') {
+  document.body.classList.add('dark-mode');
+}
+
 // Function for interactive
 function addInteractivity(artboardId, svgFileName) {
   console.log(`Loading ${svgFileName} into ${artboardId}...`);
@@ -22,7 +28,7 @@ function addInteractivity(artboardId, svgFileName) {
 
     console.log(`SVG inserted into ${artboardId}`, svg.node());
 
-    // Add CSS for dimming effect
+    // Add CSS for dimming and dark mode
     const style = document.createElement('style');
     style.textContent = `
       #${artboardId} path {
@@ -33,6 +39,37 @@ function addInteractivity(artboardId, svgFileName) {
       }
       #${artboardId} path.highlighted {
         opacity: 1 !important;
+      }
+
+      /* Dark Mode */
+      body.dark-mode {
+        --white: #333;
+        --black: #EEE;
+        --charcoal: #DDD;
+        --basalt: #DDD;
+        --ash: #999;
+        --pumice: #777;
+
+        --body: var(--white);
+        --bright: var(--charcoal);
+        --accent: var(--pumice);
+
+        color: var(--black);
+        background-color: var(--white);
+      }
+
+      body.dark-mode svg {
+        background-color: var(--white);
+        color: var(--black);
+      }
+
+      body.dark-mode path {
+        stroke: var(--black);
+        fill-opacity: 0.8;
+      }
+
+      body.dark-mode text {
+        fill: var(--black);
       }
     `;
     document.head.appendChild(style);
