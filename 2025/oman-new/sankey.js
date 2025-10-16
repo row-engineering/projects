@@ -154,7 +154,7 @@ function loadResponsiveSankey() {
   const mobile = document.getElementById("viz-mobile");
 
   console.log("Window width:", width);
-  console.log("Active container:", width <= 600 ? "mobile" : "desktop");
+  console.log("Active container:", width <= 500 ? "mobile" : "desktop");
 
   if (width <= 500) {
     // Clear desktop and ensure mobile is loaded
