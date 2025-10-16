@@ -1,88 +1,56 @@
+// Check for dark mode via URL parameter
+function checkDarkMode() {
+  const params = new URLSearchParams(location.search);
+  if (params.get('dark') === '1') {
+    document.body.classList.add('dark-mode');
+    console.log("✓ Dark mode enabled");
+  }
+}
+
+checkDarkMode();
+
 const tooltip = d3.select(".tooltip");
+let activeTouchTarget = null;
 
 console.log("Script loaded, tooltip:", tooltip);
 
-// Enable dark mode via ?dark=1 in URL
-const params = new URLSearchParams(location.search);
-if (params.get('dark') === '1') {
-  document.body.classList.add('dark-mode');
+function clearContainer(id) {
+  const container = document.getElementById(id);
+  while (container.firstChild) {
+    container.removeChild(container.firstChild);
+  }
 }
 
-// Function for interactive
-function addInteractivity(artboardId, svgFileName) {
-  console.log(`Loading ${svgFileName} into ${artboardId}...`);
+function addInteractivity(containerId, svgFileName) {
+  console.log(`Loading ${svgFileName} into ${containerId}...`);
+
+  const container = document.getElementById(containerId);
+  console.log(`Container ${containerId} visibility:`, getComputedStyle(container).display);
+
+  // Always clear the container before appending new SVG
+  clearContainer(containerId);
 
   d3.xml(svgFileName).then(xml => {
     console.log(`✓ ${svgFileName} loaded successfully`);
 
-    const artboard = document.getElementById(artboardId);
-    const png = artboard.querySelector('img.g-aiImg');
-    if (png && png.parentNode === artboard) {
-      artboard.insertBefore(xml.documentElement, png);
-    } else {
-      artboard.appendChild(xml.documentElement);
-    }
+    container.appendChild(xml.documentElement);
 
-    const svg = d3.select(`#${artboardId} svg`);
-    svg.style("pointer-events", "auto");
+    const svg = d3.select(`#${containerId} svg`);
+    svg
+      .attr("width", "100%")
+      .attr("height", null)
+      .attr("preserveAspectRatio", "xMinYMin meet")
+      .style("pointer-events", "auto");
 
-    console.log(`SVG inserted into ${artboardId}`, svg.node());
-
-    // Add CSS for dimming and dark mode
-    const style = document.createElement('style');
+    const style = document.createElement("style");
     style.textContent = `
-      #${artboardId} path {
+      #${containerId} path.flow {
         transition: opacity 0.2s ease;
-      }
-      #${artboardId}.dimmed path {
-        opacity: 0.2 !important;
-      }
-      #${artboardId} path.highlighted {
-        opacity: 1 !important;
-      }
-
-      /* Dark Mode */
-      body.dark-mode {
-        --white: #333;
-        --black: #EEE;
-        --charcoal: #DDD;
-        --basalt: #DDD;
-        --ash: #999;
-        --pumice: #777;
-
-        --body: var(--white);
-        --bright: var(--charcoal);
-        --accent: var(--pumice);
-
-        color: var(--black);
-        background-color: var(--white);
-      }
-
-      body.dark-mode svg {
-        background-color: var(--white);
-        color: var(--black);
-      }
-
-      body.dark-mode path {
-        stroke: var(--black);
-        fill-opacity: 0.8;
-      }
-
-      body.dark-mode text {
-        fill: var(--black);
       }
     `;
     document.head.appendChild(style);
 
-    const allIds = [];
-    svg.selectAll("[id]").each(function () {
-      allIds.push(this.id);
-    });
-    console.log(`Found ${allIds.length} elements with IDs:`, allIds.slice(0, 10));
-
-    // sankey data
-    console.log("Loading sankey.csv...");
-    d3.csv("sankey.csv").then(data => {
+    d3.csv("sankey-final.csv").then(data => {
       console.log(`✓ CSV loaded with ${data.length} rows`, data[0]);
 
       let matchCount = 0;
@@ -95,105 +63,116 @@ function addInteractivity(artboardId, svgFileName) {
         const link = svg.select(`#${encodedLinkId}`);
         if (!link.empty()) {
           matchCount++;
-          console.log(`✓ Matched link: ${encodedLinkId}`);
 
-          link
+          link.classed("flow", true)
+            .style("opacity", 0.7)
             .style("cursor", "pointer")
             .style("pointer-events", "all")
-            .attr("data-interactive", "true")
-            .on("mouseenter", function (event) {
-              // Add dimmed class to artboard
-              artboard.classList.add('dimmed');
-              
-              // Add highlighted class to this element
-              this.classList.add('highlighted');
-
+            .on("mouseenter", event => {
+              svg.selectAll("path.flow").style("opacity", 0.5);
+              d3.select(event.currentTarget).style("opacity", 1);
               tooltip
                 .style("opacity", 1)
                 .html(`<strong>${d.SatState} → ${d.LVState}</strong><br>${d.Count} launches`)
                 .style("left", (event.pageX + 10) + "px")
                 .style("top", (event.pageY - 20) + "px");
             })
-            .on("mouseleave", function () {
-              // Remove dimmed class from artboard
-              artboard.classList.remove('dimmed');
-              
-              // Remove highlighted class from this element
-              this.classList.remove('highlighted');
-
+            .on("mouseleave", () => {
+              svg.selectAll("path.flow").style("opacity", 0.7);
               tooltip.style("opacity", 0);
             })
-            .on("touchstart", function (event) {
+            .on("touchstart", event => {
               event.preventDefault();
               const touch = event.touches[0];
-              
-              artboard.classList.add('dimmed');
-              this.classList.add('highlighted');
-              
+              svg.selectAll("path.flow").style("opacity", 0.7);
+              d3.select(event.currentTarget).style("opacity", 1);
+
+              if (activeTouchTarget && activeTouchTarget !== event.currentTarget) {
+                tooltip.style("opacity", 0);
+              }
+
+              activeTouchTarget = event.currentTarget;
+
               tooltip
                 .style("opacity", 1)
                 .html(`<strong>${d.SatState} → ${d.LVState}</strong><br>${d.Count} launches`)
                 .style("left", (touch.pageX + 10) + "px")
                 .style("top", (touch.pageY - 20) + "px");
-            })
-            .on("touchend", function () {
-              artboard.classList.remove('dimmed');
-              this.classList.remove('highlighted');
-              
-              tooltip.style("opacity", 0);
             });
-        } else {
-          console.log(`✗ No match for: ${encodedLinkId}`);
         }
 
         const node = svg.select(`#${selectorSource}`);
         if (!node.empty()) {
           matchCount++;
-          console.log(`✓ Matched node: ${selectorSource}`);
-
           node
             .style("cursor", "pointer")
             .style("pointer-events", "all")
-            .attr("data-interactive-node", "true")
-            .on("mouseenter", function (event) {
+            .on("mouseenter", event => {
               tooltip
                 .style("opacity", 1)
                 .html(`<strong>${d.SatState}</strong><br>${d.Count} launches`)
                 .style("left", (event.pageX + 10) + "px")
                 .style("top", (event.pageY - 20) + "px");
             })
-            .on("mousemove", (event) => {
+            .on("mousemove", event => {
               tooltip
                 .style("left", (event.pageX + 10) + "px")
                 .style("top", (event.pageY - 20) + "px");
             })
             .on("mouseleave", () => {
               tooltip.style("opacity", 0);
-            })
-            .on("touchstart", function (event) {
-              event.preventDefault();
-              const touch = event.touches[0];
-              tooltip
-                .style("opacity", 1)
-                .html(`<strong>${d.SatState}</strong><br>${d.Count} launches`)
-                .style("left", (touch.pageX + 10) + "px")
-                .style("top", (touch.pageY - 20) + "px");
-            })
-            .on("touchend", function () {
-              tooltip.style("opacity", 0);
             });
         }
       });
 
-      console.log(`Total matches: ${matchCount}`);
-    }).catch(err => {
-      console.error(`✗ Error loading CSV for ${artboardId}:`, err);
-    });
-  }).catch(err => {
-    console.error(`✗ Error loading ${svgFileName}:`, err);
-  });
+      console.log(`✓ Total matches: ${matchCount}`);
+      
+      // Send height after content loads
+      sendSize();
+    }).catch(err => console.error(`✗ Error loading CSV:`, err));
+  }).catch(err => console.error(`✗ Error loading ${svgFileName}:`, err));
 }
 
-// make it interactive
-addInteractivity('g-template-full', 'assets/viz-full.svg');
-addInteractivity('g-template-mobile', 'assets/viz-mobile.svg');
+// Height communication for iframe embedding
+function sendSize() {
+  const data = {
+    type: 'height',
+    content: document.body.clientHeight
+  };
+  window.parent.postMessage(JSON.stringify(data), location.origin);
+}
+
+// Hide tooltip on scroll
+window.addEventListener("scroll", () => {
+  tooltip.style("opacity", 0);
+  activeTouchTarget = null;
+});
+
+function loadResponsiveSankey() {
+  const width = window.innerWidth;
+  const desktop = document.getElementById("viz-desktop");
+  const mobile = document.getElementById("viz-mobile");
+
+  console.log("Window width:", width);
+  console.log("Active container:", width <= 500 ? "mobile" : "desktop");
+
+  if (width <= 500) {
+    // Clear desktop and ensure mobile is loaded
+    clearContainer("viz-desktop");
+    if (!mobile.querySelector("svg")) {
+      addInteractivity("viz-mobile", "viz-final-mobile.svg");
+    }
+  } else {
+    // Clear mobile and ensure desktop is loaded
+    clearContainer("viz-mobile");
+    if (!desktop.querySelector("svg")) {
+      addInteractivity("viz-desktop", "viz-final-desktop.svg");
+    }
+  }
+}
+
+loadResponsiveSankey();
+window.addEventListener("resize", () => {
+  loadResponsiveSankey();
+  sendSize();
+});
