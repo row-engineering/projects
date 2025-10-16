@@ -12,10 +12,10 @@
 		max-width: 400px;
 		margin: 0 auto;
 	}
-	
+
 	@media (min-width: 700px) {
 		background: url(/wp-content/projects/2023/iit/assets/graph-paper-desktop.png);
-		
+
 		img {
 			max-width: 1000px;
 		}
@@ -24,52 +24,53 @@
 
 .glossary {
 	dt.glossary-logo {
-	  display: flex;
-	  align-items: center;
-  
-	  &::before {
-		content: '';
-		background-size: contain;
-		display: inline-block;
-		width: 80px;
-		height: 80px;
-		flex-shrink: 0;
-		margin: 0 20px 20px 0;
-	  }
-  
-	  dfn {
-		flex-shrink: 0;
-		width: calc(100% - 100px);
-  
-		h3 {
-		  line-height: 1.1;
+		display: flex;
+		align-items: center;
+
+		&::before {
+			content: '';
+			background-size: contain;
+			background-repeat: no-repeat;
+			display: inline-block;
+			width: 80px;
+			height: 80px;
+			flex-shrink: 0;
+			margin-right: 20px;
 		}
-	  }
+
+		dfn {
+			flex-shrink: 0;
+			width: calc(100% - 100px);
+
+			h3 {
+				line-height: 1.1;
+			}
+		}
 	}
-	
-	.glossary__wrapper .card_container {
-	  .card {
-		pointer-events: auto;
-	
-		.front {
-		  transition: all .8s ease;
+
+	.glossary__wrapper .glossary__item {
+		.card {
+			pointer-events: auto;
+
+			.front {
+				transition: all .8s ease;
+			}
+
+			dd strong {
+				font-weight: 600;
+				font-family: $sans-serif;
+				font-size: 1.7rem;
+			}
+
+			.back dd {
+				color: var(--white);
+				font-size: 1.2rem;
+				font-family: $monospace;
+
+				a {
+					border-color: var(--accent);
+				}
+			}
 		}
-	
-		dd strong {
-		  font-weight: 600;
-		  font-family: $sans-serif;
-		  font-size: 1.7rem;  
-		}
-	
-		.back dd {
-		  color: var(--white);
-		  font-size: 1.2rem;
-		  font-family: $monospace;
-		  
-		  a {
-			border-color: var(--accent);
-		  }
-		}
-	  }
 	}
-  }
+}
