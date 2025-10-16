@@ -163,3 +163,14 @@ loadResponsiveSankey();
 window.addEventListener("resize", () => {
   loadResponsiveSankey();
 });
+
+// Height communication for iframe embedding
+const data = {
+  type: 'height',
+  content: document.body.clientHeight
+};
+window.parent.postMessage(JSON.stringify(data), location.origin);
+window.addEventListener('resize', () => {
+  data.content = document.body.clientHeight;
+  window.parent.postMessage(JSON.stringify(data), location.origin);
+});
