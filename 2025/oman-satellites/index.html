@@ -15,6 +15,7 @@
       background: #fafafa;
       margin: 0;
       padding: 0;
+      overflow-x: hidden;
     }
 
     .tooltip {
@@ -35,30 +36,19 @@
       display: none;
     }
 
-    /* Default: show desktop version */
-    #viz-desktop {
-      display: block;
-    }
-    #viz-mobile {
-      display: none;
-    }
-
-    
-    @media (max-width: 500px) {
-      #viz-desktop {
-        display: none;
-      }
-      #viz-mobile {
-        display: block;
-      }
-    }
-
     /* Optional: center the visualization */
     .viz-container {
       max-width: 700px;
       width: 100%; 
       margin: 0 auto;
       position: relative;
+      min-height: 400px;
+    }
+
+    .viz-container svg {
+      display: block;
+      width: 100%;
+      height: auto;
     }
 
     .dark-mode {
@@ -83,12 +73,11 @@
   <!-- Tooltip -->
   <div class="tooltip"></div>
 
-  <!-- Visualization containers -->
-  <div id="viz-desktop" class="viz-container"></div>
-  <div id="viz-mobile" class="viz-container"></div>
+  <!-- Visualization container -->
+  <div id="viz-container" class="viz-container"></div>
 
   <!-- Interactive logic -->
-  <script src="sankey.js?1"></script>
+  <script src="sankey.js"></script>
 
 </body>
 </html>

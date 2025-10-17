@@ -11,40 +11,47 @@ checkDarkMode();
 
 const tooltip = d3.select(".tooltip");
 let activeTouchTarget = null;
+let currentWidth = window.innerWidth;
+let isLoading = false;
 
 console.log("Script loaded, tooltip:", tooltip);
 
-function clearContainer(id) {
-  const container = document.getElementById(id);
-  while (container.firstChild) {
+function clearContainer(container) {
+  if (typeof container === 'string') {
+    container = document.getElementById(container);
+  }
+  while (container && container.firstChild) {
     container.removeChild(container.firstChild);
   }
 }
 
-function addInteractivity(containerId, svgFileName) {
-  console.log(`Loading ${svgFileName} into ${containerId}...`);
+function addInteractivity(svgFileName) {
+  if (isLoading) return;
+  isLoading = true;
+  
+  console.log(`Loading ${svgFileName}...`);
 
-  const container = document.getElementById(containerId);
-  console.log(`Container ${containerId} visibility:`, getComputedStyle(container).display);
-
-  // Always clear the container before appending new SVG
-  clearContainer(containerId);
+  const container = document.getElementById('viz-container');
+  
+  // Clear the container completely before loading new content
+  clearContainer(container);
 
   d3.xml(svgFileName).then(xml => {
     console.log(`✓ ${svgFileName} loaded successfully`);
 
     container.appendChild(xml.documentElement);
 
-    const svg = d3.select(`#${containerId} svg`);
+    const svg = d3.select('#viz-container svg');
     svg
       .attr("width", "100%")
       .attr("height", null)
       .attr("preserveAspectRatio", "xMinYMin meet")
-      .style("pointer-events", "auto");
+      .style("pointer-events", "auto")
+      .style("display", "block");
 
     const style = document.createElement("style");
     style.textContent = `
-      #${containerId} path.flow {
+      #viz-container path.flow {
         transition: opacity 0.2s ease;
       }
     `;
@@ -127,19 +134,49 @@ function addInteractivity(containerId, svgFileName) {
 
       console.log(`✓ Total matches: ${matchCount}`);
       
-      // Send height after content loads
-      sendSize();
-    }).catch(err => console.error(`✗ Error loading CSV:`, err));
-  }).catch(err => console.error(`✗ Error loading ${svgFileName}:`, err));
+      isLoading = false;
+      
+      // Send height after content loads and SVG renders
+      setTimeout(sendSize, 100);
+    }).catch(err => {
+      console.error(`✗ Error loading CSV:`, err);
+      isLoading = false;
+    });
+  }).catch(err => {
+    console.error(`✗ Error loading ${svgFileName}:`, err);
+    isLoading = false;
+  });
 }
 
 // Height communication for iframe embedding
 function sendSize() {
-  const data = {
-    type: 'height',
-    content: document.body.clientHeight
-  };
-  window.parent.postMessage(JSON.stringify(data), location.origin);
+  const container = document.getElementById('viz-container');
+  const svg = container.querySelector('svg');
+  
+  if (svg) {
+    // Get the actual rendered height of the SVG
+    const bbox = svg.getBBox();
+    const viewBox = svg.getAttribute('viewBox');
+    
+    let height;
+    if (viewBox) {
+      const vbValues = viewBox.split(' ');
+      height = parseFloat(vbValues[3]);
+    } else {
+      height = bbox.height;
+    }
+    
+    // Add some padding
+    const totalHeight = Math.ceil(height) + 20;
+    
+    const data = {
+      type: 'height',
+      content: totalHeight
+    };
+    
+    console.log('Sending height:', totalHeight);
+    window.parent.postMessage(JSON.stringify(data), '*');
+  }
 }
 
 // Hide tooltip on scroll
@@ -150,29 +187,33 @@ window.addEventListener("scroll", () => {
 
 function loadResponsiveSankey() {
   const width = window.innerWidth;
-  const desktop = document.getElementById("viz-desktop");
-  const mobile = document.getElementById("viz-mobile");
 
   console.log("Window width:", width);
-  console.log("Active container:", width <= 500 ? "mobile" : "desktop");
+  console.log("Loading:", width <= 500 ? "mobile" : "desktop");
 
-  if (width <= 500) {
-    // Clear desktop and ensure mobile is loaded
-    clearContainer("viz-desktop");
-    if (!mobile.querySelector("svg")) {
-      addInteractivity("viz-mobile", "assets/viz-final-mobile.svg");
-    }
-  } else {
-    // Clear mobile and ensure desktop is loaded
-    clearContainer("viz-mobile");
-    if (!desktop.querySelector("svg")) {
-      addInteractivity("viz-desktop", "assets/viz-final-desktop.svg");
+  // Only reload if we're actually switching between mobile/desktop
+  const wasMobile = currentWidth <= 500;
+  const isMobile = width <= 500;
+  
+  if (wasMobile !== isMobile || !document.querySelector('#viz-container svg')) {
+    currentWidth = width;
+    
+    if (isMobile) {
+      addInteractivity("assets/viz-final-mobile.svg");
+    } else {
+      addInteractivity("assets/viz-final-desktop.svg");
     }
   }
 }
 
+// Initial load
 loadResponsiveSankey();
+
+// Debounce resize to prevent multiple rapid reloads
+let resizeTimer;
 window.addEventListener("resize", () => {
-  loadResponsiveSankey();
-  sendSize();
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    loadResponsiveSankey();
+  }, 250);
 });
