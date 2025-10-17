@@ -199,9 +199,9 @@ function loadResponsiveSankey() {
     currentWidth = width;
     
     if (isMobile) {
-      addInteractivity("assets/viz-final-mobile.svg?1");
+      addInteractivity("assets/viz-final-mobile.svg?2");
     } else {
-      addInteractivity("assets/viz-final-desktop.svg?1");
+      addInteractivity("assets/viz-final-desktop.svg?2");
     }
   }
 }
