@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sankey Chart with Interactivity</title>
+
+<script src="/wp-content/projects/vendor/d3/d3.v7.min.js"></script>
+<link rel="stylesheet" href="https://restofworld.org/wp-content/themes/orbis/static-assets/external/fonts.css">
+  <link rel="icon" href="data:,">
+
+  <style>
+    body {
+      font-family: "Moderat", sans-serif;
+      background: #fafafa;
+      margin: 0;
+      padding: 0;
+    }
+
+    .tooltip {
+      position: absolute;
+      background: #fff;
+      padding: 6px 10px;
+      pointer-events: none;
+      font-size: 13px;
+      font-family: "Moderat", sans-serif;
+      color: #333;
+      opacity: 0;
+      transition: opacity 0.2s;
+      z-index: 1000;
+    }
+
+    /* Hide any static SVGs outside the intended containers */
+    body > svg {
+      display: none;
+    }
+
+    /* Default: show desktop version */
+    #viz-desktop {
+      display: block;
+    }
+    #viz-mobile {
+      display: none;
+    }
+
+    
+    @media (max-width: 500px) {
+      #viz-desktop {
+        display: none;
+      }
+      #viz-mobile {
+        display: block;
+      }
+    }
+
+    /* Optional: center the visualization */
+    .viz-container {
+      max-width: 700px;
+      width: 100%; 
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .dark-mode {
+      --white:  #333;
+      --black:  #EEE;
+      --charcoal: #DDD;
+      --basalt:  #DDD;
+      --ash:     #999;
+      --pumice:  #ccc;
+
+      --body:   var(--white);
+      --bright: #f0f0f0;
+      --accent: var(--pumice);
+
+      color:    var(--black);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Tooltip -->
+  <div class="tooltip"></div>
+
+  <!-- Visualization containers -->
+  <div id="viz-desktop" class="viz-container"></div>
+  <div id="viz-mobile" class="viz-container"></div>
+
+  <!-- Interactive logic -->
+  <script src="sankey.js?1"></script>
+
+</body>
+</html>

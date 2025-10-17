@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 375 499">
+  <!-- Generator: Adobe Illustrator 29.3.1, SVG Export Plug-In . SVG Version: 2.1.0 Build 151)  -->
+  <defs>
+    <style>
+      .st0 {
+        font-size: 20px;
+      }
+
+      .st0, .st1 {
+        font-family: Moderat-Bold, Moderat;
+        font-weight: 700;
+      }
+
+      .st2 {
+        font-size: 12px;
+      }
+
+      .st2, .st3, .st4 {
+        font-family: Moderat-Regular, Moderat;
+      }
+
+      .st3, .st1, .st4 {
+        font-size: 14px;
+      }
+
+      .st5 {
+        stroke-width: 54.9px;
+      }
+
+      .st5, .st6, .st7, .st8 {
+        stroke: #242ef7;
+      }
+
+      .st5, .st6, .st7, .st8, .st9, .st10, .st11, .st12 {
+        fill: none;
+      }
+
+      .st6 {
+        stroke-width: 14.4px;
+      }
+
+      .st7 {
+        stroke-width: 7px;
+      }
+
+      .st8 {
+        stroke-width: 5.5px;
+      }
+
+      .st4 {
+        isolation: isolate;
+      }
+
+      .st9 {
+        stroke-width: 21.4px;
+      }
+
+      .st9, .st10, .st11, .st12 {
+        stroke: #9ee9df;
+      }
+
+      .st10 {
+        stroke-width: 22.2px;
+      }
+
+      .st11 {
+        stroke-width: 25.3px;
+      }
+
+      .st12 {
+        stroke-width: 83.7px;
+      }
+    </style>
+  </defs>
+  <rect x="89.5" y="131.9" width="5" height="5.5"/>
+  <rect x="89.5" y="142.4" width="5" height="14.4"/>
+  <rect x="89.5" y="161.8" width="5" height="21.4"/>
+  <rect x="89.5" y="188.2" width="5" height="22.2"/>
+  <rect x="89.5" y="215.4" width="5" height="25.3"/>
+  <rect x="89.5" y="245.7" width="5" height="29.2"/>
+  <rect x="89.5" y="279.9" width="5" height="54.9"/>
+  <rect x="305.5" y="146.9" width="5" height="87.2"/>
+  <rect x="89.5" y="339.8" width="5" height="89.2"/>
+  <rect x="305.5" y="239.1" width="5" height="174.8"/>
+  <text class="st4" transform="translate(322.6 188.2)"><tspan x="0" y="0">Russia</tspan></text>
+  <g>
+    <text class="st4" transform="translate(37 139.7)"><tspan x="0" y="0">Canada</tspan></text>
+    <text class="st4" transform="translate(27.1 153.4)"><tspan x="0" y="0">Germany</tspan></text>
+    <text class="st4" transform="translate(49.4 176.2)"><tspan x="0" y="0">Spain</tspan></text>
+    <text class="st4" transform="translate(5.7 203.5)"><tspan x="0" y="0">Luxembourg</tspan></text>
+    <text class="st4" transform="translate(57.6 230.3)"><tspan x="0" y="0">Italy</tspan></text>
+    <text class="st4" transform="translate(46.2 264)"><tspan x="0" y="0">Japan</tspan></text>
+    <text class="st4" transform="translate(66.6 309.6)"><tspan x="0" y="0">US</tspan></text>
+    <text class="st4" transform="translate(65.9 389.4)"><tspan x="0" y="0">UK</tspan></text>
+  </g>
+  <text class="st4" transform="translate(321.6 319.1)"><tspan x="0" y="0">US</tspan></text>
+  <path id="UK_US" class="st12" d="M94.5,387.1c105.5,0,105.5-15,211-15"/>
+  <path id="UK_Russia" class="st8" d="M94.5,342.5c105.5,0,105.5-111.1,211-111.1"/>
+  <path id="US_Russia" class="st5" d="M94.5,307.3c105.5,0,105.5-106.1,211-106.1"/>
+  <path id="Japan_US" class="st10" d="M94.5,263.8c105.5,0,105.5,55.3,211,55.3"/>
+  <path id="Japan_Russia" class="st7" d="M94.5,249.2c105.5,0,105.5-78.9,211-78.9"/>
+  <path id="Italy_US" class="st11" d="M94.5,228c105.5,0,105.5,67.3,211,67.3"/>
+  <path id="Luxembourg_US" class="st10" d="M94.5,199.3c105.5,0,105.5,72.3,211,72.3"/>
+  <path id="Spain_US" class="st9" d="M94.5,172.5c105.5,0,105.5,77.3,211,77.3"/>
+  <path id="Germany_Russia" class="st6" d="M94.5,149.6c105.5,0,105.5,10,211,10"/>
+  <path id="Canada_Russia" class="st8" d="M94.5,134.7c105.5,0,105.5,15,211,15"/>
+  <text class="st0" transform="translate(0 16)"><tspan x="0" y="0">Countries across the world rely on US </tspan><tspan x="0" y="24">and Russia’s launch sites</tspan></text>
+  <text class="st3" transform="translate(1.2 59.5)"><tspan x="0" y="0">The two countries have carried out more than 80% of all </tspan><tspan x="0" y="16.8">global launches since 2010. In the case of Russia and US, </tspan><tspan x="0" y="33.6">the former has launched satellites for the latter in the </tspan></text>
+  <text class="st1" transform="translate(40.3 117.7)"><tspan x="0" y="0">Satellite owner</tspan></text>
+  <text class="st1" transform="translate(243.6 118.7)"><tspan x="0" y="0">Launch site owner</tspan></text>
+  <text class="st2" transform="translate(1.2 453.7)"><tspan x="0" y="0">Note: Chart includes top 5 countries served by US and Russia </tspan><tspan x="0" y="14.4">since 2010 and does not include a country using its own launch </tspan><tspan x="0" y="28.8">sites, eg., US using launch sites in the US.</tspan><tspan x="0" y="43.2">Source: Jonathan McDowell’s Space Report</tspan></text>
+</svg>
