@@ -167,7 +167,7 @@ function sendSize() {
     }
     
     // Add some padding
-    const totalHeight = Math.ceil(height) + 5;
+    const totalHeight = Math.ceil(height) + 0;
     
     const data = {
       type: 'height',
@@ -199,9 +199,9 @@ function loadResponsiveSankey() {
     currentWidth = width;
     
     if (isMobile) {
-      addInteractivity("assets/viz-final-mobile.svg?5");
+      addInteractivity("assets/viz-final-mobile.svg?6");
     } else {
-      addInteractivity("assets/viz-final-desktop.svg?5");
+      addInteractivity("assets/viz-final-desktop.svg?6");
     }
   }
 }
