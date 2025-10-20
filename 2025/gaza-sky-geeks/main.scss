@@ -1,0 +1,153 @@
+@import '../../global/variables';
+
+.gsg {
+	--body: #F0F0F0;
+
+	&:not(.dark-mode) {
+		--primary: #155715;
+	}
+
+	/*************
+	 * SPOTLIGHT *
+	 *************/
+	&-spotlight {
+		width: calc(100% - 40px);
+		max-width: 750px;
+		margin: 60px auto;
+
+		&__images {
+			display: flex;
+			gap: 8px;
+			margin-bottom: 20px;
+
+			&-item {
+				position: relative;
+    		display: flex;
+				pointer-events: none;
+
+				button {
+					pointer-events: all;
+				}
+
+				img {
+					opacity: .15;
+					filter: grayscale(100%);
+					transition: opacity 500ms ease, filter 500ms ease;
+				}
+
+				&::after {
+					content: '';
+					display: block;
+					position: absolute;
+					top: 0;
+					height: 100%;
+					width: 100%;
+					box-shadow: inset 0 0 0 5px var(--primary);
+					opacity: 0;
+					transition: opacity 350ms ease;
+					pointer-events: none;
+				}
+
+				&.selected {
+					img {
+						opacity: 1;
+						filter: none;
+					}
+
+					&::after {
+						opacity: 1;
+					}
+				}
+			}
+		}
+
+		@mixin spotlight-text() {
+			display: grid;
+			grid-template-columns: 1fr;
+			grid-template-rows: 1fr;
+
+			&-item {
+				grid-column: 1 / span 1;
+				grid-row: 1 / span 1;
+				font-family: $sans-serif;
+				opacity: 0;
+				transition: opacity 300ms ease;
+
+				&.selected {
+					opacity: 1;
+					transition: opacity 200ms ease 300ms;
+				}
+			}
+		}
+
+		&__bios,
+		&__quotes {
+			@include spotlight-text;
+		}
+
+		&__bios {
+			max-width: 310px;
+    	margin: 0 auto 45px;
+
+			&-item {
+				color: var(--ash, $ash);
+				text-align: center;
+				font-size: 1.6rem;
+				line-height: 1.2;
+			}
+		}
+
+		&__quotes {
+			&-item {
+				color: var(--primary);
+				font-weight: bold;
+				text-align: center;
+				font-size: 2rem;
+				line-height: 1.6;
+			}
+		}
+
+		@media (min-width: $tablet) {
+			&__images {
+				justify-content: center;
+				align-items: center;
+				gap: 20px;
+				height: 175px;
+
+				&-item {
+					width: 90px;
+					transition: width 350ms ease, height 350ms ease;
+
+					&.selected {
+						width: 130px;
+					}
+				}
+			}
+
+			&__bios-item {
+				font-size: 1.8rem;
+			}
+
+			&__quotes-item {
+				font-size: 2.4rem;
+				text-align: left;
+			}
+		}
+
+		@media (hover: hover) {
+			&__images-item {
+				button {
+					cursor: pointer;
+				}
+
+				&:hover {
+					img {
+						opacity: 1;
+						filter: none;
+						transition-duration: 350ms;
+					}
+				}
+			}
+		}
+	}
+}
