@@ -3,7 +3,6 @@ function checkDarkMode() {
   const params = new URLSearchParams(location.search);
   if (params.get('dark') === '1') {
     document.body.classList.add('dark-mode');
-    console.log("✓ Dark mode enabled");
   }
 }
 
@@ -13,8 +12,6 @@ const tooltip = d3.select(".tooltip");
 let activeTouchTarget = null;
 let currentWidth = window.innerWidth;
 let isLoading = false;
-
-console.log("Script loaded, tooltip:", tooltip);
 
 function clearContainer(container) {
   if (typeof container === 'string') {
@@ -28,17 +25,13 @@ function clearContainer(container) {
 function addInteractivity(svgFileName) {
   if (isLoading) return;
   isLoading = true;
-  
-  console.log(`Loading ${svgFileName}...`);
 
   const container = document.getElementById('viz-container');
-  
+
   // Clear the container completely before loading new content
   clearContainer(container);
 
   d3.xml(svgFileName).then(xml => {
-    console.log(`✓ ${svgFileName} loaded successfully`);
-
     container.appendChild(xml.documentElement);
 
     const svg = d3.select('#viz-container svg');
@@ -58,8 +51,6 @@ function addInteractivity(svgFileName) {
     document.head.appendChild(style);
 
     d3.csv("sankey-final.csv").then(data => {
-      console.log(`✓ CSV loaded with ${data.length} rows`, data[0]);
-
       let matchCount = 0;
 
       data.forEach(d => {
@@ -132,13 +123,8 @@ function addInteractivity(svgFileName) {
         }
       });
 
-      console.log(`✓ Total matches: ${matchCount}`);
-      
       isLoading = false;
-      
-      // Send height after content loads and SVG renders
-      setTimeout(sendSize, 100);
-    }).catch(err => {
+    }).then(sendSize).catch(err => {
       console.error(`✗ Error loading CSV:`, err);
       isLoading = false;
     });
@@ -150,31 +136,14 @@ function addInteractivity(svgFileName) {
 
 // Height communication for iframe embedding
 function sendSize() {
-  const container = document.getElementById('viz-container');
-  const svg = container.querySelector('svg');
-  
+  const svg = document.querySelector('#viz-container svg');
+
   if (svg) {
-    // Get the actual rendered height of the SVG
-    const bbox = svg.getBBox();
-    const viewBox = svg.getAttribute('viewBox');
-    
-    let height;
-    if (viewBox) {
-      const vbValues = viewBox.split(' ');
-      height = parseFloat(vbValues[3]);
-    } else {
-      height = bbox.height;
-    }
-    
-    // Add some padding
-    const totalHeight = Math.ceil(height) + 0;
-    
     const data = {
       type: 'height',
-      content: totalHeight
+      content: document.body.clientHeight
     };
-    
-    console.log('Sending height:', totalHeight);
+
     window.parent.postMessage(JSON.stringify(data), '*');
   }
 }
@@ -188,16 +157,13 @@ window.addEventListener("scroll", () => {
 function loadResponsiveSankey() {
   const width = window.innerWidth;
 
-  console.log("Window width:", width);
-  console.log("Loading:", width <= 500 ? "mobile" : "desktop");
-
   // Only reload if we're actually switching between mobile/desktop
   const wasMobile = currentWidth <= 500;
   const isMobile = width <= 500;
-  
+
   if (wasMobile !== isMobile || !document.querySelector('#viz-container svg')) {
     currentWidth = width;
-    
+
     if (isMobile) {
       addInteractivity("assets/viz-final-mobile.svg?8");
     } else {
