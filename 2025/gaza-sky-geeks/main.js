@@ -1,0 +1,96 @@
+import spotlights from './config'
+
+(function () {
+	const GSG = {
+		init() {
+			document.body.classList.add('gsg')
+
+			this.initSpotlights()
+		},
+
+		initSpotlights() {
+			this.insertSpotlights()
+			this.addSpotlightListeners()
+		},
+
+		insertSpotlights() {
+			spotlights.forEach(spotlight => {
+				const insertionGraf = document.querySelector(`.post-content p:nth-of-type(${spotlight.insertionGraf})`)
+				if (insertionGraf) {
+					let imagesHTML = '', biosHTML = '', quotesHTML = ''
+					spotlight.people.forEach((person, idx) => {
+						const selected = idx === 0 ? ' selected' : ''
+						
+						imagesHTML += `
+							<div class="gsg-spotlight__images-item ${selected}">
+								<button data-idx="${idx}" aria-label="View bio & quote from ${person.name}">
+									<img src="/wp-content/projects/2025/gaza-sky-geeks/assets/${person.image}" alt="${person.name}">
+								</button>
+							</div>
+						`
+
+						const years = person.tenure.split('-')
+						const current = years[1] === 'now'
+						biosHTML += `
+							<p class="gsg-spotlight__bios-item ${selected}">
+								<strong>${person.name}</strong> ${current ? 'is' : 'was'} a ${person.role} between ${years[0]} and ${years[1]}. They currently live in ${person.location}.
+							</p>
+						`
+
+						quotesHTML += `
+							<p class="gsg-spotlight__quotes-item ${selected}">
+								“${person.quote}”
+							</p>
+						`
+					})
+
+					const spotlightHTML = `
+						<div class="gsg-spotlight">
+							<div class="gsg-spotlight__images">
+								${imagesHTML}
+							</div>
+							<div class="gsg-spotlight__bios">
+								${biosHTML}
+							</div>
+							<div class="gsg-spotlight__quotes">
+								${quotesHTML}
+							</div>
+						</div>
+					`
+
+					insertionGraf.insertAdjacentHTML('afterend', spotlightHTML)
+				}
+			})
+		},
+
+		addSpotlightListeners() {
+			const spotlights = document.querySelectorAll('.gsg-spotlight')
+			spotlights.forEach(spotlight => {
+				const buttons = spotlight.querySelectorAll('.gsg-spotlight__images-item button')
+				const images  = spotlight.querySelectorAll('.gsg-spotlight__images-item')
+				const bios    = spotlight.querySelectorAll('.gsg-spotlight__bios-item')
+				const quotes  = spotlight.querySelectorAll('.gsg-spotlight__quotes-item')
+
+				buttons.forEach(button => {
+					button.addEventListener('click', () => {
+						const idx = button.getAttribute('data-idx')
+
+						images.forEach(item => item.classList.remove('selected'))
+						bios.forEach(item => item.classList.remove('selected'))
+						quotes.forEach(item => item.classList.remove('selected'))
+
+						images[idx].classList.add('selected')
+						bios[idx].classList.add('selected')
+						quotes[idx].classList.add('selected')
+					})
+				})
+			})
+		}
+	}
+
+	if (document.readyState !== 'loading') {
+		GSG.init()
+	} else {
+		window.addEventListener('DOMContentLoaded', () => GSG.init())
+	}
+}())
