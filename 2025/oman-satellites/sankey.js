@@ -167,7 +167,7 @@ function sendSize() {
     }
     
     // Add some padding
-    const totalHeight = Math.ceil(height) + 5;
+    const totalHeight = Math.ceil(height) + 0;
     
     const data = {
       type: 'height',
