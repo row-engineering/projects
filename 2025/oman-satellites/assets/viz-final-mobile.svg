@@ -7,6 +7,14 @@
         fill: none;
       }
 
+      .st9, .st10, .st11 {
+        font-family: Moderat-Regular, Moderat;
+      }
+
+      .st9, .st11 {
+        font-size: 11px;
+      }
+
       .st1 {
         stroke-width: 54.9px;
       }
@@ -27,16 +35,12 @@
         stroke-width: 5.5px;
       }
 
-      .st9, .st10, .st11, .st12, .st13 {
+      .st12, .st10, .st13, .st14, .st11 {
         isolation: isolate;
       }
 
-      .st10, .st12 {
+      .st10, .st14 {
         font-size: 14px;
-      }
-
-      .st10, .st13 {
-        font-family: Moderat-Regular, Moderat;
       }
 
       .st5 {
@@ -59,17 +63,13 @@
         stroke-width: 83.7px;
       }
 
-      .st11 {
+      .st13 {
         font-size: 20px;
       }
 
-      .st11, .st12 {
+      .st13, .st14 {
         font-family: Moderat-Bold, Moderat;
         font-weight: 700;
-      }
-
-      .st13 {
-        font-size: 11px;
       }
     </style>
   </defs>
@@ -83,93 +83,93 @@
   <rect x="305.5" y="171.9" width="5" height="87.2"/>
   <rect x="89.5" y="364.8" width="5" height="89.2"/>
   <rect x="305.5" y="264.1" width="5" height="174.8"/>
-  <g class="st9">
-    <g class="st9">
-      <g class="st9">
-        <g class="st9">
+  <g class="st12">
+    <g class="st12">
+      <g class="st12">
+        <g class="st12">
           <text class="st10" transform="translate(322.6 213.2)"><tspan x="0" y="0">Russia</tspan></text>
         </g>
       </g>
     </g>
   </g>
   <g>
-    <g class="st9">
-      <g class="st9">
-        <g class="st9">
-          <g class="st9">
+    <g class="st12">
+      <g class="st12">
+        <g class="st12">
+          <g class="st12">
             <text class="st10" transform="translate(37 164.7)"><tspan x="0" y="0">Canada</tspan></text>
           </g>
         </g>
       </g>
     </g>
-    <g class="st9">
-      <g class="st9">
-        <g class="st9">
-          <g class="st9">
+    <g class="st12">
+      <g class="st12">
+        <g class="st12">
+          <g class="st12">
             <text class="st10" transform="translate(27.1 178.4)"><tspan x="0" y="0">Germany</tspan></text>
           </g>
         </g>
       </g>
     </g>
-    <g class="st9">
-      <g class="st9">
-        <g class="st9">
-          <g class="st9">
+    <g class="st12">
+      <g class="st12">
+        <g class="st12">
+          <g class="st12">
             <text class="st10" transform="translate(49.4 201.2)"><tspan x="0" y="0">Spain</tspan></text>
           </g>
         </g>
       </g>
     </g>
-    <g class="st9">
-      <g class="st9">
-        <g class="st9">
-          <g class="st9">
+    <g class="st12">
+      <g class="st12">
+        <g class="st12">
+          <g class="st12">
             <text class="st10" transform="translate(5.7 228.5)"><tspan x="0" y="0">Luxembourg</tspan></text>
           </g>
         </g>
       </g>
     </g>
-    <g class="st9">
-      <g class="st9">
-        <g class="st9">
-          <g class="st9">
+    <g class="st12">
+      <g class="st12">
+        <g class="st12">
+          <g class="st12">
             <text class="st10" transform="translate(57.6 255.3)"><tspan x="0" y="0">Italy</tspan></text>
           </g>
         </g>
       </g>
     </g>
-    <g class="st9">
-      <g class="st9">
-        <g class="st9">
-          <g class="st9">
+    <g class="st12">
+      <g class="st12">
+        <g class="st12">
+          <g class="st12">
             <text class="st10" transform="translate(46.2 289)"><tspan x="0" y="0">Japan</tspan></text>
           </g>
         </g>
       </g>
     </g>
-    <g class="st9">
-      <g class="st9">
-        <g class="st9">
-          <g class="st9">
+    <g class="st12">
+      <g class="st12">
+        <g class="st12">
+          <g class="st12">
             <text class="st10" transform="translate(66.6 334.6)"><tspan x="0" y="0">US</tspan></text>
           </g>
         </g>
       </g>
     </g>
-    <g class="st9">
-      <g class="st9">
-        <g class="st9">
-          <g class="st9">
+    <g class="st12">
+      <g class="st12">
+        <g class="st12">
+          <g class="st12">
             <text class="st10" transform="translate(65.9 414.4)"><tspan x="0" y="0">UK</tspan></text>
           </g>
         </g>
       </g>
     </g>
   </g>
-  <g class="st9">
-    <g class="st9">
-      <g class="st9">
-        <g class="st9">
+  <g class="st12">
+    <g class="st12">
+      <g class="st12">
+        <g class="st12">
           <text class="st10" transform="translate(321.6 344.1)"><tspan x="0" y="0">US</tspan></text>
         </g>
       </g>
@@ -185,50 +185,43 @@
   <path id="Spain_US" class="st6" d="M94.5,197.5c105.5,0,105.5,77.3,211,77.3"/>
   <path id="Germany_Russia" class="st2" d="M94.5,174.6c105.5,0,105.5,10,211,10"/>
   <path id="Canada_Russia" class="st4" d="M94.5,159.7c105.5,0,105.5,15,211,15"/>
-  <g class="st9">
-    <g class="st9">
-      <g class="st9">
-        <g class="st9">
-          <text class="st12" transform="translate(2 144.1)"><tspan x="0" y="0">Satellite owner</tspan></text>
+  <g class="st12">
+    <g class="st12">
+      <g class="st12">
+        <g class="st12">
+          <text class="st14" transform="translate(2 144.1)"><tspan x="0" y="0">Satellite owner</tspan></text>
         </g>
       </g>
     </g>
   </g>
-  <g class="st9">
-    <g class="st9">
-      <g class="st9">
-        <g class="st9">
-          <text class="st12" transform="translate(247.2 144)"><tspan x="0" y="0">Launch-site owner</tspan></text>
+  <g class="st12">
+    <g class="st12">
+      <g class="st12">
+        <g class="st12">
+          <text class="st14" transform="translate(247.2 144)"><tspan x="0" y="0">Launch-site owner</tspan></text>
         </g>
       </g>
-    </g>
-  </g>
-  <g class="st9">
-    <g class="st9">
-      <text class="st13" transform="translate(.6 473.7)"><tspan x="0" y="0">Note: Chart includes top countries served by U.S. and Russia since</tspan></text>
-    </g>
-    <g class="st9">
-      <text class="st13" transform="translate(.6 486.9)"><tspan x="0" y="0">2010 and does not include any country using its own launch sites.</tspan></text>
     </g>
   </g>
   <rect class="st0" x=".6" y="489.2" width="88.9" height="5"/>
-  <g class="st9">
-    <g class="st9">
-      <text class="st13" transform="translate(0 503.2)"><tspan x="0" y="0">Source: Jonthan McDowell’s Space Report</tspan></text>
+  <g class="st12">
+    <g class="st12">
+      <text class="st11" transform="translate(0 503.2)"><tspan x="0" y="0">Source: Jonthan McDowell’s Space Report</tspan></text>
     </g>
   </g>
-  <g class="st9">
-    <g class="st9">
-      <g class="st9">
-        <text class="st11" transform="translate(2.7 19)"><tspan x="0" y="0">The world relies on U.S. and Russia’s </tspan></text>
-        <text class="st11" transform="translate(2.7 43)"><tspan x="0" y="0">launch sites</tspan></text>
+  <g class="st12">
+    <g class="st12">
+      <g class="st12">
+        <text class="st13" transform="translate(2.7 19)"><tspan x="0" y="0">The world relies on U.S. and Russian </tspan></text>
+        <text class="st13" transform="translate(2.7 43)"><tspan x="0" y="0">launch sites</tspan></text>
       </g>
     </g>
   </g>
-  <g class="st9">
+  <g class="st12">
     <text class="st10" transform="translate(2 62.4)"><tspan x="0" y="0">Countries often launch satellites from another nation&apos;s </tspan></text>
     <text class="st10" transform="translate(2 81.4)"><tspan x="0" y="0">territory. Since 2010, Russia and the U.S. have hosted </tspan></text>
     <text class="st10" transform="translate(2 100.4)"><tspan x="0" y="0">nearly half of such international launches. Up until 2020, </tspan></text>
     <text class="st10" transform="translate(2 119.4)"><tspan x="0" y="0">Russia hosted a considerable amount of U.S. launches.</tspan></text>
   </g>
+  <text class="st9" transform="translate(.4 474.2)"><tspan x="0" y="0">Note: This chart includes top countries served by the U.S. and Russia </tspan><tspan x="0" y="13.2">since 2010 and does not include any country using its own launch </tspan></text>
 </svg>

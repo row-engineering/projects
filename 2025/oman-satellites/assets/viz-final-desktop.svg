@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 700 493.5">
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 700 480.1">
   <!-- Generator: Adobe Illustrator 29.3.1, SVG Export Plug-In . SVG Version: 2.1.0 Build 151)  -->
   <defs>
     <style>
@@ -11,16 +11,12 @@
         font-family: Moderat-Regular, Moderat;
       }
 
-      .st9, .st11, .st13 {
+      .st9, .st12 {
+        font-size: 11px;
+      }
+
+      .st10, .st11, .st13 {
         font-size: 14px;
-      }
-
-      .st10 {
-        font-size: 12px;
-      }
-
-      .st10, .st14, .st11, .st15, .st13, .st12 {
-        isolation: isolate;
       }
 
       .st1 {
@@ -41,6 +37,10 @@
 
       .st4 {
         stroke-width: 58.9px;
+      }
+
+      .st14, .st11, .st15, .st13, .st12 {
+        isolation: isolate;
       }
 
       .st16 {
@@ -75,16 +75,12 @@
         font-family: Moderat-Bold, Moderat;
         font-weight: 700;
       }
-
-      .st12 {
-        font-size: 11px;
-      }
     </style>
   </defs>
   <g class="st14">
     <g class="st14">
       <g class="st14">
-        <text class="st15" transform="translate(0 20.9)"><tspan x="0" y="0">The world relies on U.S. and Russia’s launch sites</tspan></text>
+        <text class="st15" transform="translate(0 20.9)"><tspan x="0" y="0">The world relies on U.S. and Russian launch sites</tspan></text>
       </g>
     </g>
   </g>
@@ -195,17 +191,10 @@
   </g>
   <g class="st14">
     <g class="st14">
-      <text class="st10" transform="translate(.8 455.7)"><tspan x="0" y="0">Note: Chart includes top countries served by U.S. and Russia since 2010 and does not include any country using its own</tspan></text>
-    </g>
-    <g class="st14">
-      <text class="st10" transform="translate(.8 470.1)"><tspan x="0" y="0">launch sites.</tspan></text>
+      <text class="st12" transform="translate(0 476.5)"><tspan x="0" y="0">Source: Jonthan McDowell’s Space Report</tspan></text>
     </g>
   </g>
-  <rect class="st0" y="472" width="88.9" height="5"/>
-  <g class="st14">
-    <g class="st14">
-      <text class="st12" transform="translate(0 484.8)"><tspan x="0" y="0">Source: Jonthan McDowell’s Space Report</tspan></text>
-    </g>
-  </g>
-  <text class="st9" transform="translate(.8 44.6)"><tspan x="0" y="0">Countries often launch satellites from another nation&apos;s territory. Since 2010, Russia and the U.S. have </tspan><tspan x="0" y="19">hosted nearly half of such international launches. Up until 2020, Russia hosted a considerable amount </tspan><tspan x="0" y="38">of U.S. launches.</tspan></text>
+  <text class="st10" transform="translate(.8 44.6)"><tspan x="0" y="0">Countries often launch satellites from another nation&apos;s territory. Since 2010, Russia and the U.S. have </tspan><tspan x="0" y="19">hosted nearly half of such international launches. Up until 2020, Russia hosted a considerable amount </tspan><tspan x="0" y="38">of U.S. launches.</tspan></text>
+  <text class="st9" transform="translate(0 459.1)"><tspan x="0" y="0">Note: This chart includes top countries served by the U.S. and Russia since 2010 and does not include any country using its own </tspan></text>
+  <rect class="st0" x=".7" y="461.3" width="107.1" height="5"/>
 </svg>
