@@ -5,6 +5,7 @@
 
 	&:not(.dark-mode) {
 		--primary: #155715;
+		--mast-accent: #155715;
 	}
 
 	/*************
@@ -76,6 +77,7 @@
 				font-family: $sans-serif;
 				opacity: 0;
 				transition: opacity 300ms ease;
+				margin-bottom: 0;
 
 				&.selected {
 					opacity: 1;
@@ -155,6 +157,36 @@
 						filter: none;
 						transition-duration: 350ms;
 					}
+				}
+			}
+		}
+	}
+
+	/************
+	 * CONVEYOR *
+	 ************/
+	.conveyor {
+		&.conveyor--text-md {
+			.conveyor-screen__text-container {
+				font-family: $sans-serif;
+				font-size: 2rem;
+				line-height: 1.6;
+				color: var(--primary);
+				background-color: rgba(255, 255, 255, 0.9);
+				border: 1px solid var(--primary);
+				border-radius: 20px;
+			}
+
+			@media (min-width: $tablet) {
+				.conveyor-screen__text-container {
+					padding: 30px 50px;
+					max-width: min(50%, 610px);
+				}
+			}
+
+			@media (min-width: $xlarge) {
+				.conveyor-screen__text-container {
+					padding: 50px 80px;
 				}
 			}
 		}
