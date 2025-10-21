@@ -6,6 +6,7 @@ import spotlights from './config'
 			document.body.classList.add('gsg')
 
 			this.initSpotlights()
+			this.replaceChapterBreaks()
 		},
 
 		initSpotlights() {
@@ -91,7 +92,22 @@ import spotlights from './config'
 					})
 				})
 			})
-		}
+		},
+
+		replaceChapterBreaks() {
+			const dividers = document.querySelectorAll('hr, .chapter_break')
+			dividers.forEach((d, idx) => {
+				// replace WP default HRs, in case the article JS hasn't yet
+				const chapterBreak = document.createElement('span')
+				chapterBreak.className = 'chapter_break'
+
+				// alternate bw 2 different divider images
+				const imgIdx = (idx % 2) + 1
+				chapterBreak.innerHTML = `<img src="${_row.fastlyCDN}/projects/2025/gaza-sky-geeks/assets/divider-${imgIdx}.webp"></span>`
+
+				d.parentNode.replaceChild(chapterBreak, d)
+			})
+		},
 	}
 
 	if (document.readyState !== 'loading') {

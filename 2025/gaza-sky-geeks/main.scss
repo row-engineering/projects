@@ -191,4 +191,26 @@
 			}
 		}
 	}
+
+	/************
+	 * DIVIDERS *
+	 ************/
+	.post-content span.chapter_break {
+		height: 70px;
+    margin: 60px auto;
+
+		@media (min-width: $desktop) {
+			height: 85px;
+		}
+	}
+
+	/*********************
+	 * SECTION LEAD TEXT *
+	 *********************/
+	.chapter_break + p strong {
+		color: var(--primary);
+		font-family: $sans-serif;
+		letter-spacing: .3em;
+		text-transform: uppercase;
+	}
 }
