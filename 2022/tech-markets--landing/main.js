@@ -329,7 +329,6 @@ const TechMarkets = {
       this.articles[this.loadedIdx].el = content
 
 			this.addCustomKicker()
-			this.photogByline()
 			this.modifyGalleryCaptions()
 			content.classList.add(`palette-${this.articles[this.loadedIdx].palette}`)
 
@@ -349,16 +348,6 @@ const TechMarkets = {
 			const kicker = `<h5 class="post-header__text__market">${city}: ${market}</h5>`
 			const hed = this.articles[this.loadedIdx].el.querySelector('h1')
 			hed.insertAdjacentHTML('beforebegin', kicker)
-		},
-
-		photogByline() {
-			const postHeader = this.articles[this.loadedIdx].el.querySelector('.post-header')
-      if (postHeader) {
-        const byline = this.articles[this.loadedIdx].el.querySelector('.post-subheader__byline')
-        if (byline) {
-					byline.innerHTML = byline.innerHTML.replace(' and ', '<br>Photography by ')
-        }
-      }
 		},
 
 		modifyGalleryCaptions() {

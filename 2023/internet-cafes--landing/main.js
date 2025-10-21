@@ -300,7 +300,6 @@ import social from '../../shared/social'
 			this.articles[this.loadedIdx].el = content
 
 			this.addCustomKicker()
-			this.photogByline()
 			this.modifyGalleryCaptions()
 			content.classList.add(`palette-${this.articles[this.loadedIdx].palette}`)
 
@@ -319,16 +318,6 @@ import social from '../../shared/social'
 			const kicker = `<h5 class="post-header__text__cafe">${place}</h5>`
 			const hed = this.articles[this.loadedIdx].el.querySelector('.post-header')
 			hed.insertAdjacentHTML('afterbegin', kicker)
-		},
-
-		photogByline() {
-			const postHeader = this.articles[this.loadedIdx].el.querySelector('.post-header')
-			if (postHeader) {
-				const byline = this.articles[this.loadedIdx].el.querySelector('.post-subheader__byline')
-				if (byline) {
-					byline.innerHTML = byline.innerHTML.replace(' and ', '<br>Photography by ')
-				}
-			}
 		},
 
 		modifyGalleryCaptions() {

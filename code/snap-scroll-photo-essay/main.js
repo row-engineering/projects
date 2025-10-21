@@ -32,7 +32,6 @@
 
 		headerLayout() {
 			this.switchFeaturedImageSrc()
-			this.addPhotogByline()
 			this.moveSubheader()
 			this.addChevron()
 
@@ -50,14 +49,6 @@
 					img.srcset = portraitSrcset
 					sources.forEach(s => s.remove())
 				}
-			}
-		},
-
-		addPhotogByline() {
-			const byline = this.subheader.querySelector('.post-subheader__byline')
-			if (byline) {
-				byline.innerHTML = byline.innerHTML.replace('By ', 'Photography by ')
-				byline.innerHTML = byline.innerHTML.replace(' and ', '<br/>Text by ')
 			}
 		},
 

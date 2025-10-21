@@ -135,7 +135,6 @@ import social from '../../shared/social'
 			this.articles[this.loadedIdx].el = content
 
 			this.addKicker(content)
-			this.photogByline(content)
 			this.modifyGalleryCaptions(content)
 			content.classList.add(`palette-${this.articles[this.loadedIdx].palette}`)
 
@@ -256,7 +255,6 @@ import social from '../../shared/social'
 		 *****************/
 
 		customMarkup() {
-			this.photogByline(document)
 			this.modifyGalleryCaptions(document)
 			let city = cafes.filter((m) => m.country === _row.country[0])
 			if (city[0]) {
@@ -273,16 +271,6 @@ import social from '../../shared/social'
 			const hed = articleEl.querySelector('.post-header')
 			const kicker = `<h5 class="post-header__text__cafe">${place}</h5>`
 			hed.insertAdjacentHTML('afterbegin', kicker)
-		},
-
-		photogByline(articleEl) {
-			const postHeader = articleEl.querySelector('.post-header')
-			if (postHeader) {
-				const byline = articleEl.querySelector('.post-subheader__byline')
-				if (byline) {
-					byline.innerHTML = byline.innerHTML.replace(' and ', '<br>Photography by ')
-				}
-			}
 		},
 
 		modifyGalleryCaptions(articleEl) {

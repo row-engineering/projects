@@ -137,7 +137,6 @@ import social from '../../shared/social'
       this.articles[this.loadedIdx].el = content
 
 			this.addKicker(content)
-			this.photogByline(content)
 			this.modifyGalleryCaptions(content)
 			content.classList.add(`palette-${this.articles[this.loadedIdx].palette}`)
 
@@ -264,7 +263,6 @@ import social from '../../shared/social'
 				const market = markets[idxMatch].market
       	this.addKicker(document, city, market)
 			}
-			this.photogByline(document)
       this.modifyGalleryCaptions(document)
     },
 
@@ -278,16 +276,6 @@ import social from '../../shared/social'
 			const kicker = `<h5 class="post-header__text__market">${city}: ${market}</h5>`
 			hed.insertAdjacentHTML('beforebegin', kicker)
     },
-
-		photogByline(articleEl) {
-			const postHeader = articleEl.querySelector('.post-header')
-      if (postHeader) {
-        const byline = articleEl.querySelector('.post-subheader__byline')
-        if (byline) {
-					byline.innerHTML = byline.innerHTML.replace(' and ', '<br>Photography by ')
-        }
-      }
-		},
 
     modifyGalleryCaptions(articleEl) {
       const galleryCaptions = articleEl.querySelectorAll('.gallery__caption')
