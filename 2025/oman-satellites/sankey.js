@@ -55,8 +55,8 @@ function addInteractivity(svgFileName) {
 
       data.forEach(d => {
         const selectorSource = d.SatState.trim().replace(/\./g, "").replace(/\s+/g, "_");
-const selectorTarget = d.LVState.trim().replace(/\./g, "").replace(/\s+/g, "_");
-const encodedLinkId = `${selectorSource}_${selectorTarget}`;
+        const selectorTarget = d.LVState.trim().replace(/\./g, "").replace(/\s+/g, "_");
+        const encodedLinkId = `${selectorSource}_${selectorTarget}`;
 
         const link = svg.select(`#${encodedLinkId}`);
         if (!link.empty()) {
