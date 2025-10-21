@@ -92,85 +92,19 @@
       </g>
     </g>
   </g>
-  <g>
-    <g class="st12">
-      <g class="st12">
-        <g class="st12">
-          <g class="st12">
-            <text class="st10" transform="translate(37 164.7)"><tspan x="0" y="0">Canada</tspan></text>
-          </g>
-        </g>
-      </g>
-    </g>
-    <g class="st12">
-      <g class="st12">
-        <g class="st12">
-          <g class="st12">
-            <text class="st10" transform="translate(27.1 178.4)"><tspan x="0" y="0">Germany</tspan></text>
-          </g>
-        </g>
-      </g>
-    </g>
-    <g class="st12">
-      <g class="st12">
-        <g class="st12">
-          <g class="st12">
-            <text class="st10" transform="translate(49.4 201.2)"><tspan x="0" y="0">Spain</tspan></text>
-          </g>
-        </g>
-      </g>
-    </g>
-    <g class="st12">
-      <g class="st12">
-        <g class="st12">
-          <g class="st12">
-            <text class="st10" transform="translate(5.7 228.5)"><tspan x="0" y="0">Luxembourg</tspan></text>
-          </g>
-        </g>
-      </g>
-    </g>
-    <g class="st12">
-      <g class="st12">
-        <g class="st12">
-          <g class="st12">
-            <text class="st10" transform="translate(57.6 255.3)"><tspan x="0" y="0">Italy</tspan></text>
-          </g>
-        </g>
-      </g>
-    </g>
-    <g class="st12">
-      <g class="st12">
-        <g class="st12">
-          <g class="st12">
-            <text class="st10" transform="translate(46.2 289)"><tspan x="0" y="0">Japan</tspan></text>
-          </g>
-        </g>
-      </g>
-    </g>
-    <g class="st12">
-      <g class="st12">
-        <g class="st12">
-          <g class="st12">
-            <text class="st10" transform="translate(66.6 334.6)"><tspan x="0" y="0">US</tspan></text>
-          </g>
-        </g>
-      </g>
-    </g>
-    <g class="st12">
-      <g class="st12">
-        <g class="st12">
-          <g class="st12">
-            <text class="st10" transform="translate(65.9 414.4)"><tspan x="0" y="0">UK</tspan></text>
-          </g>
-        </g>
-      </g>
-    </g>
-  </g>
+  <text class="st10" transform="translate(37 164.7)"><tspan x="0" y="0">Canada</tspan></text>
+  <text class="st10" transform="translate(27.1 178.4)"><tspan x="0" y="0">Germany</tspan></text>
+  <text class="st10" transform="translate(49.4 201.2)"><tspan x="0" y="0">Spain</tspan></text>
+  <text class="st10" transform="translate(5.7 228.5)"><tspan x="0" y="0">Luxembourg</tspan></text>
+  <text class="st10" transform="translate(57.6 255.3)"><tspan x="0" y="0">Italy</tspan></text>
+  <text class="st10" transform="translate(46.2 289)"><tspan x="0" y="0">Japan</tspan></text>
+  <text class="st10" transform="translate(62.6 334.6)"><tspan x="0" y="0">U.S.</tspan></text>
+  <text class="st10" transform="translate(65.9 414.4)"><tspan x="0" y="0">UK</tspan></text>
   <g class="st12">
     <g class="st12">
       <g class="st12">
         <g class="st12">
-          <text class="st10" transform="translate(321.6 344.1)"><tspan x="0" y="0">US</tspan></text>
+          <text class="st10" transform="translate(321.6 344.1)"><tspan x="0" y="0">U.S.</tspan></text>
         </g>
       </g>
     </g>
