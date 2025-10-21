@@ -14,13 +14,19 @@ import spotlights from './config'
 		},
 
 		insertSpotlights() {
-			spotlights.forEach(spotlight => {
-				const insertionGraf = document.querySelector(`.post-content p:nth-of-type(${spotlight.insertionGraf})`)
-				if (insertionGraf) {
+			const placeholders = document.querySelectorAll('.gsg-spotlight-placeholder')
+
+			spotlights.forEach((spotlight, idx) => {
+				let insertionPt = document.querySelector(`.post-content p:nth-of-type(${spotlight.insertionGraf})`)
+				if (placeholders[idx]) {
+					insertionPt = placeholders[idx]
+				}
+
+				if (insertionPt) {
 					let imagesHTML = '', biosHTML = '', quotesHTML = ''
 					spotlight.people.forEach((person, idx) => {
 						const selected = idx === 0 ? ' selected' : ''
-						
+
 						imagesHTML += `
 							<div class="gsg-spotlight__images-item ${selected}">
 								<button data-idx="${idx}" aria-label="View bio & quote from ${person.name}">
@@ -58,7 +64,7 @@ import spotlights from './config'
 						</div>
 					`
 
-					insertionGraf.insertAdjacentHTML('afterend', spotlightHTML)
+					insertionPt.insertAdjacentHTML('afterend', spotlightHTML)
 				}
 			})
 		},

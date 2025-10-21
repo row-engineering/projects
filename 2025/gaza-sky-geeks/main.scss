@@ -12,8 +12,12 @@
 	 *************/
 	&-spotlight {
 		width: calc(100% - 40px);
-		max-width: 750px;
-		margin: 60px auto;
+		margin: 100px auto;
+
+		// so visuals can adjust placement within staging
+		&-placeholder {
+			display: none;
+		}
 
 		&__images {
 			display: flex;
@@ -86,7 +90,8 @@
 		}
 
 		&__bios {
-			max-width: 310px;
+			text-wrap: balance;
+    	max-width: 80%;
     	margin: 0 auto 45px;
 
 			&-item {
@@ -111,8 +116,8 @@
 			&__images {
 				justify-content: center;
 				align-items: center;
-				gap: 20px;
 				height: 175px;
+				gap: 20px;
 
 				&-item {
 					width: 90px;
@@ -132,6 +137,10 @@
 				font-size: 2.4rem;
 				text-align: left;
 			}
+		}
+
+		@media (min-width: 870px) {
+			max-width: 750px;
 		}
 
 		@media (hover: hover) {

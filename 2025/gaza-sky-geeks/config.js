@@ -27,12 +27,12 @@ const spotlights = [
 				quote: 'I started working with GSG in 2019 as a technical training coordinator, but all work stopped at the beginning of the genocide. When the bombing intensified and conditions worsened, the program was discontinued in Gaza but continued in the West Bank. It has been running online again since early 2025. Most GSG employees joined the emergency response program. In May 2025, I joined OHCHR as an information management assistant and resigned from GSG.'
 			},
 			{
-				name: 'Ibrahim Al-Hout',
-				role: 'Technical Education Officer',
-				tenure: '2019-2024',
-				location: 'France',
-				image: 'ibrahim-al-hout.webp',
-				quote: 'I joined GSG in 2019 as a tech education officer and left in 2024. During the genocide, I had to choose between my job and my family’s safety. My wife and baby daughter were my priority, so I left Gaza in March 2024. We faced displacement, starvation, and the loss of everything—our home, car, and stability. I lost many loved ones and felt like a stranger when I reached Egypt. The first period there was spent seeking medical treatment for my wife and daughter, trying to rebuild after all the suffering we endured during the war.'
+				name: 'Mohammed Zoroub',
+				role: 'Company Unit Coordinator',
+				tenure: '2019-now',
+				location: 'Gaza',
+				image: 'fallback-headshot.webp',
+				quote: 'This war is brutal, bringing collective suffering to all Palestinians in Gaza. Displacement and the struggle for basic necessities are exhausting beyond words. The suffering of women is especially severe and indescribable. I have been forcibly displaced more than seven times. Our work at GSG was suspended and later shifted to emergency programs. GSG is not just an organization—it is part of my identity. It taught me to turn ordinary work into something extraordinary and meaningful.'
 			},
 			{
 				name: 'Anam Raheem',
@@ -48,14 +48,6 @@ const spotlights = [
 		insertionGraf: 15,
 		people: [
 			{
-				name: 'Mohammed Zoroub',
-				role: 'Company Unit Coordinator',
-				tenure: '2019-now',
-				location: 'Gaza',
-				image: 'fallback-headshot.webp',
-				quote: 'This war is brutal, bringing collective suffering to all Palestinians in Gaza. Displacement and the struggle for basic necessities are exhausting beyond words. The suffering of women is especially severe and indescribable. I have been forcibly displaced more than seven times. Our work at GSG was suspended and later shifted to emergency programs. GSG is not just an organization—it is part of my identity. It taught me to turn ordinary work into something extraordinary and meaningful.'
-			},
-			{
 				name: 'Ghada Ibrahim',
 				role: 'Senior Manager',
 				tenure: '2017-2023',
@@ -70,6 +62,14 @@ const spotlights = [
 				location: 'Gaza',
 				image: 'fallback-headshot.webp',
 				quote: 'The war completely changed our daily lives. We lost our home and have been living in a tent, struggling every day to find safety, water, and hope. Despite everything, I’ve tried to stay connected to my work and community. GSG is more than a workplace—it’s a community that represents hope and possibility. Through GSG, I’ve found purpose, belonging, and the strength to keep going, even when life feels impossible.'
+			},
+			{
+				name: 'Ibrahim Al-Hout',
+				role: 'Technical Education Officer',
+				tenure: '2019-2024',
+				location: 'France',
+				image: 'ibrahim-al-hout.webp',
+				quote: 'I joined GSG in 2019 as a tech education officer and left in 2024. During the genocide, I had to choose between my job and my family’s safety. My wife and baby daughter were my priority, so I left Gaza in March 2024. We faced displacement, starvation, and the loss of everything—our home, car, and stability. I lost many loved ones and felt like a stranger when I reached Egypt. The first period there was spent seeking medical treatment for my wife and daughter, trying to rebuild after all the suffering we endured during the war.'
 			},
 			{
 				name: 'Mahmoud AlMadhoun',
