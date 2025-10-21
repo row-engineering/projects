@@ -54,9 +54,9 @@ function addInteractivity(svgFileName) {
       let matchCount = 0;
 
       data.forEach(d => {
-        const selectorSource = d.SatState.trim().replace(/\s+/g, "_");
-        const selectorTarget = d.LVState.trim().replace(/\s+/g, "_");
-        const encodedLinkId = `${selectorSource}_${selectorTarget}`;
+        const selectorSource = d.SatState.trim().replace(/\./g, "").replace(/\s+/g, "_");
+const selectorTarget = d.LVState.trim().replace(/\./g, "").replace(/\s+/g, "_");
+const encodedLinkId = `${selectorSource}_${selectorTarget}`;
 
         const link = svg.select(`#${encodedLinkId}`);
         if (!link.empty()) {
@@ -165,9 +165,9 @@ function loadResponsiveSankey() {
     currentWidth = width;
 
     if (isMobile) {
-      addInteractivity("assets/viz-final-mobile.svg?12");
+      addInteractivity("assets/viz-final-mobile.svg?13");
     } else {
-      addInteractivity("assets/viz-final-desktop.svg?12");
+      addInteractivity("assets/viz-final-desktop.svg?13");
     }
   }
 }
