@@ -3,9 +3,12 @@ import spotlights from './config'
 (function () {
 	const GSG = {
 		init() {
+			window._skip_balance_text = true
+
 			this.modifyHeader()
 			this.initSpotlights()
 			this.replaceChapterBreaks()
+			this.textAppearListeners()
 
 			document.body.classList.add('gsg')
 		},
@@ -45,7 +48,8 @@ import spotlights from './config'
 		updateHeaderText() {
 			const headerTitle = document.querySelector('.post-header__text__title')
 			if (headerTitle) {
-				headerTitle.innerHTML = headerTitle.innerHTML.replace('Gaza Sky Geeks', '<span>Gaza Sky Geeks</span>')
+				headerTitle.innerHTML = headerTitle.innerHTML.replace('The bombing of ', '<span>The bombing of</span>')
+				headerTitle.innerHTML = headerTitle.innerHTML.replace('Gaza Sky Geeks', '<strong>Gaza Sky Geeks</strong>')
 			}
 		},
 
@@ -149,6 +153,25 @@ import spotlights from './config'
 				d.parentNode.replaceChild(chapterBreak, d)
 			})
 		},
+
+		textAppearListeners() {
+			const fadein = function(entries) {
+				entries.forEach((entry) => {
+					if (entry.isIntersecting) {
+						const el = entry.target
+						el.classList.remove('invisible')
+						observer.unobserve(el)
+					}
+				})
+			}
+			const observer = new IntersectionObserver((entries) => fadein(entries), { threshold: .25, rootMargin: '0px 0px' })
+
+			const textElements = document.querySelectorAll('.post-header__text__title > *')
+			textElements.forEach(el => {
+				el.classList.add('invisible')
+				observer.observe(el)
+			})
+		}
 	}
 
 	if (document.readyState !== 'loading') {
