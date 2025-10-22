@@ -3,8 +3,8 @@
 import chatData from './data'
 
 (function() {
-  const Chats = {
-    init() {
+	const Chats = {
+		init() {
 			this.chats = []
 
 			this.findChats()
@@ -13,11 +13,11 @@ import chatData from './data'
 			this.addEventListeners()
 
 			if (window.LazyLoad) {
-        LazyLoad.observe()
-      } else {
-        window.addEventListener('lazyloadReady', () => LazyLoad.observe())
+				LazyLoad.observe()
+			} else {
+				window.addEventListener('lazyloadReady', () => LazyLoad.observe())
 			}
-    },
+		},
 
 		findChats() {
 			let chatSeries = {}
@@ -159,9 +159,9 @@ import chatData from './data'
 					if (enteringFromBelow || exitingFromAbove) {
 						this.toggleTranslation(msg)
 					}
-        })
+				})
 			}, { threshold: 0, rootMargin: '0px 0px -67% 0px' })
-      chatMsgs.forEach((s) => observer.observe(s))
+			chatMsgs.forEach((s) => observer.observe(s))
 
 			// toggle translated messages on click
 			chatMsgs.forEach(msg => {
@@ -222,7 +222,7 @@ import chatData from './data'
 			msg.classList.toggle('original')
 			msg.classList.toggle('translated')
 		}
-  }
+	}
 
-  Chats.init()
+	Chats.init()
 }())

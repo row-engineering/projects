@@ -3,14 +3,14 @@
 import examples from './data'
 
 (function() {
-  const GigRaps = {
-    init() {
+	const GigRaps = {
+		init() {
 			this.verses = []
 
 			this.findVerses()
 			this.insertTranslations()
 			this.addEventListeners()
-    },
+		},
 
 		findVerses() {
 			const verses = document.querySelectorAll('.blockquote')
@@ -88,9 +88,9 @@ import examples from './data'
 					if (enteringFromBelow || exitingFromAbove) {
 						this.toggleTranslation(verse)
 					}
-        })
+				})
 			}, { threshold: 0, rootMargin: '0px 0px -60% 0px' })
-      verses.forEach((s) => observer.observe(s))
+			verses.forEach((s) => observer.observe(s))
 
 			// toggle translated lyrics on click
 			verses.forEach(verse => {
@@ -102,7 +102,7 @@ import examples from './data'
 			verse.classList.toggle('original')
 			verse.classList.toggle('translated')
 		}
-  }
+	}
 
-  GigRaps.init()
+	GigRaps.init()
 }())

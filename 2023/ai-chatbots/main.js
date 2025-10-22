@@ -1,17 +1,17 @@
 import chatData from './data'
 
 (function() {
-  const Chats = {
-    init() {
+	const Chats = {
+		init() {
 			this.insertChats()
-      this.addObserver()
+			this.addObserver()
 
 			if (window.LazyLoad) {
-        LazyLoad.observe()
-      } else {
-        window.addEventListener('lazyloadReady', () => LazyLoad.observe())
+				LazyLoad.observe()
+			} else {
+				window.addEventListener('lazyloadReady', () => LazyLoad.observe())
 			}
-    },
+		},
 
 		insertChats() {
 			const chatImgs = document.querySelectorAll('.chat')
@@ -82,23 +82,23 @@ import chatData from './data'
 			}
 		},
 
-    addObserver() {
+		addObserver() {
 			const chatMsgs = document.querySelectorAll('.chat-msg')
 			const appear = function(entries) {
-        entries.forEach((entry) => {
-          if (entry.intersectionRatio === 0) {
-            return false
-          } else {
-            const el = entry.target
-            el.classList.add('appear')
-            observer.unobserve(el)
-          }
-        })
-      }
-      const observer = new IntersectionObserver((entries) => appear(entries), { threshold: .5 })
-      chatMsgs.forEach((s) => observer.observe(s))
-    },
-  }
+				entries.forEach((entry) => {
+					if (entry.intersectionRatio === 0) {
+						return false
+					} else {
+						const el = entry.target
+						el.classList.add('appear')
+						observer.unobserve(el)
+					}
+				})
+			}
+			const observer = new IntersectionObserver((entries) => appear(entries), { threshold: .5 })
+			chatMsgs.forEach((s) => observer.observe(s))
+		},
+	}
 
-  Chats.init()
+	Chats.init()
 }())

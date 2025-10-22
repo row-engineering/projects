@@ -241,7 +241,7 @@ const TechMarkets = {
 				articleLinks += `<li class="tech-markets__toc-item ${selectedClass}"><a class="market" href="${a.path}">${text}</a></li>`
 			})
 			return articleLinks
-    },
+		},
 
 	getShareTools() {
 		const link = location.href + '?utm-source=sharing'
@@ -262,17 +262,17 @@ const TechMarkets = {
 		return socialLinks
 	},
 
-    /****************
-     * LAZY-LOADING *
-     ****************/
+		/****************
+		 * LAZY-LOADING *
+		 ****************/
 
-    saveArticlesData(articles) {
-      articles.forEach(article => {
+		saveArticlesData(articles) {
+			articles.forEach(article => {
 				const matchingMarket = markets.filter((m) => m.country === article.metadata.country.label)
 				if (matchingMarket) {
 					const market = matchingMarket[0]
 					const domain = location.href.match('.([a-z]+)\/')[1];
-          const path = article.link.replace(new RegExp('(http(s)?:\/\/)?restofworld.' + `(${domain})`), '')
+					const path = article.link.replace(new RegExp('(http(s)?:\/\/)?restofworld.' + `(${domain})`), '')
 					this.articles.unshift({
 						path,
 						id: article.id,
@@ -285,7 +285,7 @@ const TechMarkets = {
 						el: false
 					})
 				}
-      })
+			})
 
 			this.articles.unshift({
 				path: location.pathname,
@@ -298,16 +298,16 @@ const TechMarkets = {
 				loaded: true,
 				el: document.querySelector('article.post')
 			})
-    },
+		},
 
-    infiniteScroll() {
-      if (!this.loading && !this.allLoaded && this.endOfPage.getBoundingClientRect().top < innerHeight * 3) {
-        this.loadNextArticle()
-      }
-      this.findCurrentArticle()
-    },
+		infiniteScroll() {
+			if (!this.loading && !this.allLoaded && this.endOfPage.getBoundingClientRect().top < innerHeight * 3) {
+				this.loadNextArticle()
+			}
+			this.findCurrentArticle()
+		},
 
-    loadNextArticle() {
+		loadNextArticle() {
 			if (this.loadedIdx + 1 < this.articles.length) {
 				this.articles[this.loadedIdx].el.classList.add('loading-next')
 
@@ -315,32 +315,32 @@ const TechMarkets = {
 				this.loadedIdx++
 				this.loading = true
 
-        const nextArticlePath = this.articles[this.loadedIdx].path
-        ajax(nextArticlePath, this.insertContent.bind(this))
+				const nextArticlePath = this.articles[this.loadedIdx].path
+				ajax(nextArticlePath, this.insertContent.bind(this))
 			} else {
-        this.allLoaded = true
-      }
-    },
+				this.allLoaded = true
+			}
+		},
 
-    insertContent(response) {
-      const div = document.createElement('div')
-      div.innerHTML = response
-      const content = div.querySelector('article.post')
-      this.articles[this.loadedIdx].el = content
+		insertContent(response) {
+			const div = document.createElement('div')
+			div.innerHTML = response
+			const content = div.querySelector('article.post')
+			this.articles[this.loadedIdx].el = content
 
 			this.addCustomKicker()
 			this.modifyGalleryCaptions()
 			content.classList.add(`palette-${this.articles[this.loadedIdx].palette}`)
 
 			this.articles[this.loadedIdx - 1].el.classList.remove('loading-next')
-      this.endOfPage.insertAdjacentElement('beforebegin', content)
+			this.endOfPage.insertAdjacentElement('beforebegin', content)
 
 			this.fadeInImages(content)
-      LazyLoad.observe(content)
-      Sharing.run(content)
+			LazyLoad.observe(content)
+			Sharing.run(content)
 
-      this.loading = false
-    },
+			this.loading = false
+		},
 
 		addCustomKicker() {
 			const city = this.articles[this.loadedIdx].city
@@ -351,49 +351,49 @@ const TechMarkets = {
 		},
 
 		modifyGalleryCaptions() {
-      const galleryCaptions = this.articles[this.loadedIdx].el.querySelectorAll('.gallery__caption')
-      galleryCaptions.forEach(c => c.innerHTML = `<span>${c.innerHTML}</span>`)
-    },
+			const galleryCaptions = this.articles[this.loadedIdx].el.querySelectorAll('.gallery__caption')
+			galleryCaptions.forEach(c => c.innerHTML = `<span>${c.innerHTML}</span>`)
+		},
 
 		fadeInImages(articleEl) {
 			const fadein = function(entries) {
-        entries.forEach((entry) => {
-          if (entry.intersectionRatio === 0) {
-            return false
-          } else {
-            const el = entry.target
+				entries.forEach((entry) => {
+					if (entry.intersectionRatio === 0) {
+						return false
+					} else {
+						const el = entry.target
 				el.classList.remove('invisible')
-            observer.unobserve(el)
-          }
-        })
-      }
-      const observer = new IntersectionObserver((entries) => fadein(entries), { threshold: .25, rootMargin: '0px 0px' })
+						observer.unobserve(el)
+					}
+				})
+			}
+			const observer = new IntersectionObserver((entries) => fadein(entries), { threshold: .25, rootMargin: '0px 0px' })
 
-	  const imgs = articleEl.querySelectorAll('.post-content .image')
-      imgs.forEach((img) => {
+		const imgs = articleEl.querySelectorAll('.post-content .image')
+			imgs.forEach((img) => {
 				img.classList.add('invisible')
 				observer.observe(img)
 			})
 		},
 
-    findCurrentArticle() {
-      for (let i = 0, l = this.articles.length; i < l; i++) {
-        const article = this.articles[i]
-        if (article.el && this.articles[i].path !== location.pathname) {
-          const rect = article.el.getBoundingClientRect()
-          if (rect.top <= innerHeight * .33 && rect.bottom > innerHeight * .33) {
+		findCurrentArticle() {
+			for (let i = 0, l = this.articles.length; i < l; i++) {
+				const article = this.articles[i]
+				if (article.el && this.articles[i].path !== location.pathname) {
+					const rect = article.el.getBoundingClientRect()
+					if (rect.top <= innerHeight * .33 && rect.bottom > innerHeight * .33) {
 						this.currentIdx = i
-            this.updateCurrentArticle(article)
-            this.manageReadingState(article)
+						this.updateCurrentArticle(article)
+						this.manageReadingState(article)
 						this.updateNav()
-            break
-          }
-        }
-      }
-    },
+						break
+					}
+				}
+			}
+		},
 
-    updateCurrentArticle(article) {
-      const pageTitle = article.hed
+		updateCurrentArticle(article) {
+			const pageTitle = article.hed
 		this.mastHed.innerHTML = article.hed
 
 		if (!this.navigating) {
@@ -410,109 +410,109 @@ const TechMarkets = {
 			})
 			
 		window.dispatchEvent(pageloadEvent)
-    },
+		},
 
-    manageHistory(event) {
-      this.navigating = true
+		manageHistory(event) {
+			this.navigating = true
 
-      const path = location.pathname
-      let article = this.articles.filter(a => a.path === path)
-      article = article.length ? article[0] : false
+			const path = location.pathname
+			let article = this.articles.filter(a => a.path === path)
+			article = article.length ? article[0] : false
 
-      if (article) {
-        const isFirst = (event.state.first_story) ? true : false
-        const self = this
-        setTimeout(function(){
-          if (isFirst) {
-            window.scrollTo(0, 0);
-          } else {
-            article.el.scrollIntoView()
-          }
-          setTimeout(function(){
-            self.navigating = false /* This timeout might not be needed, keeping for now */
-          }, 52)
-        }, 26)
-        this.manageReadingState(article)
-        this.updateNav()
-      } else {
-        this.navigating = false
-      }
-    },
+			if (article) {
+				const isFirst = (event.state.first_story) ? true : false
+				const self = this
+				setTimeout(function(){
+					if (isFirst) {
+						window.scrollTo(0, 0);
+					} else {
+						article.el.scrollIntoView()
+					}
+					setTimeout(function(){
+						self.navigating = false /* This timeout might not be needed, keeping for now */
+					}, 52)
+				}, 26)
+				this.manageReadingState(article)
+				this.updateNav()
+			} else {
+				this.navigating = false
+			}
+		},
 
-    initHistory() {
-      if (history.scrollRestoration) {
-        history.scrollRestoration = 'manual';
-      }
-      history.replaceState( { 'first_story': 1 }, document.title, location.path)
+		initHistory() {
+			if (history.scrollRestoration) {
+				history.scrollRestoration = 'manual';
+			}
+			history.replaceState( { 'first_story': 1 }, document.title, location.path)
 
-      if (!window.dataLayer) {
-        window.dataLayer = {}
-      }
-    },
+			if (!window.dataLayer) {
+				window.dataLayer = {}
+			}
+		},
 
-    manageReadingState(article) {
-      const oldActive = document.querySelector('.post--active')
-      if (oldActive) {
-        oldActive.classList.remove('post--active')
-      }
+		manageReadingState(article) {
+			const oldActive = document.querySelector('.post--active')
+			if (oldActive) {
+				oldActive.classList.remove('post--active')
+			}
 
-      const articleBod = article.el.querySelector('.post-content')
-      ReadingState.setCurrentContentEl(articleBod)
+			const articleBod = article.el.querySelector('.post-content')
+			ReadingState.setCurrentContentEl(articleBod)
 
 			document.documentElement.className = `palette-${article.palette}`
-      article.el.classList.add('post--active')
-    },
+			article.el.classList.add('post--active')
+		},
 
-    updateNav() {
-      this.tocHeading.innerHTML = this.getTOCHeader(this.articles[this.currentIdx])
-      this.tocItems.forEach(item => {
-        const link = item.querySelector('a')
-        link.href.indexOf(location.pathname) > -1 ? item.classList.add('selected') : item.classList.remove('selected')
-      })
+		updateNav() {
+			this.tocHeading.innerHTML = this.getTOCHeader(this.articles[this.currentIdx])
+			this.tocItems.forEach(item => {
+				const link = item.querySelector('a')
+				link.href.indexOf(location.pathname) > -1 ? item.classList.add('selected') : item.classList.remove('selected')
+			})
 
 			this.shareBtnsContainer.innerHTML = this.getShareTools()
 			Sharing.customize()
-    },
+		},
 
 		navState() {
 			!r.inView(this.headerContainer) ? document.body.classList.add('show-nav') : document.body.classList.remove('show-nav')
 		},
 
-    /*******************
-     * EVENT LISTENERS *
-     *******************/
+		/*******************
+		 * EVENT LISTENERS *
+		 *******************/
 
-    addEventListeners() {
+		addEventListeners() {
 
 			document.addEventListener('visibilitychange', () => {
 				document.hidden ? this.pauseHeaderSlideshow() : this.startHeaderSlideshow()
 			})
 
-      window.addEventListener('throttledscroll', () => {
+			window.addEventListener('throttledscroll', () => {
 				this.pauseOOVHeader()
 				this.navState()
 				this.infiniteScroll()
 			})
 
-      window.addEventListener('popstate', (e) => this.manageHistory(e))
+			window.addEventListener('popstate', (e) => this.manageHistory(e))
 
-      const navToggle = document.querySelector('.tech-markets__nav-toggle')
-      if (navToggle) {
-        navToggle.addEventListener('click', () => document.body.classList.toggle('tech-markets--nav-open'))
-      }
+			const navToggle = document.querySelector('.tech-markets__nav-toggle')
+			if (navToggle) {
+				navToggle.addEventListener('click', () => document.body.classList.toggle('tech-markets--nav-open'))
+			}
 
-      const navClose = document.querySelector('.tech-markets__nav-close')
-      if (navClose) {
-        navClose.addEventListener('click', () => document.body.classList.remove('tech-markets--nav-open'))
-      }
+			const navClose = document.querySelector('.tech-markets__nav-close')
+			if (navClose) {
+				navClose.addEventListener('click', () => document.body.classList.remove('tech-markets--nav-open'))
+			}
 
-      const navBG = document.querySelector('.nav__background')
-      if (navBG) {
-        navBG.addEventListener('click', () => document.body.classList.remove('tech-markets--nav-open'))
-      }
-    }
-  }
+			const navBG = document.querySelector('.nav__background')
+			if (navBG) {
+				navBG.addEventListener('click', () => document.body.classList.remove('tech-markets--nav-open'))
+			}
+		}
+	}
 
-  TechMarkets.fetchFeed()
+	TechMarkets.fetchFeed()
 
 }())

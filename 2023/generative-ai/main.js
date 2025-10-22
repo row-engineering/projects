@@ -97,7 +97,7 @@ import Lightbox from '../../code/lightbox/main'
 							grid.classList.remove('saturate')
 						}
 					}
-        })
+				})
 			}, { threshold: 0, rootMargin: '-35% 0px -50% 0px' })
 
 			observer.observe(this.container)
