@@ -3,10 +3,50 @@ import spotlights from './config'
 (function () {
 	const GSG = {
 		init() {
-			document.body.classList.add('gsg')
-
+			this.modifyHeader()
 			this.initSpotlights()
 			this.replaceChapterBreaks()
+
+			document.body.classList.add('gsg')
+		},
+
+		modifyHeader() {
+			this.updateHeaderImgSrc()
+			this.updateHeaderText()
+		},
+
+		updateHeaderImgSrc() {
+			const headerImg = document.querySelector('.post-header img')
+			if (headerImg) {
+				const srcImg = headerImg.src.split('?')[0]
+
+				const picture = headerImg.parentElement
+				picture.innerHTML = `
+					<source
+						media="(orientation: portrait) and (max-width: 600px)"
+						sizes="(min-width: 1900px) 1900px, 100vw"
+						srcset="${srcImg}?width=1900&dpr=2&crop=1:1 3800w, ${srcImg}?width=1700&dpr=2&crop=1:1 3400w, ${srcImg}?width=1500&dpr=2&crop=1:1 3000w, ${srcImg}?width=1300&dpr=2&crop=1:1 2600w, ${srcImg}?width=1100&dpr=2&crop=1:1 2200w, ${srcImg}?width=900&dpr=2&crop=1:1 1800w, ${srcImg}?width=700&dpr=2&crop=1:1 1400w, ${srcImg}?width=500&dpr=2&crop=1:1 1000w, ${srcImg}?width=300&dpr=2&crop=1:1 600w, ${srcImg}?width=100&dpr=2&crop=1:1 200w"
+					>
+					<source
+						media="(orientation: portrait), (min-width: 600px)"
+						sizes="(min-width: 1900px) 1260px, 100vw"
+						srcset="${srcImg}?width=1900&dpr=2 3800w, ${srcImg}?width=1700&dpr=2 3400w, ${srcImg}?width=1500&dpr=2 3000w, ${srcImg}?width=1300&dpr=2 2600w, ${srcImg}?width=1100&dpr=2 2200w, ${srcImg}?width=900&dpr=2 1800w, ${srcImg}?width=700&dpr=2 1400w, ${srcImg}?width=500&dpr=2 1000w, ${srcImg}?width=300&dpr=2 600w, ${srcImg}?width=100&dpr=2 200w"
+					>
+					<source
+						media="(orientation: landscape)"
+						sizes="(min-width: 1900px) 1900px, 66.67vw"
+						srcset="${srcImg}?width=1900&dpr=2 3800w, ${srcImg}?width=1700&dpr=2 3400w, ${srcImg}?width=1500&dpr=2 3000w, ${srcImg}?width=1300&dpr=2 2600w, ${srcImg}?width=1100&dpr=2 2200w, ${srcImg}?width=900&dpr=2 1800w, ${srcImg}?width=700&dpr=2 1400w, ${srcImg}?width=500&dpr=2 1000w, ${srcImg}?width=300&dpr=2 600w, ${srcImg}?width=100&dpr=2 200w"
+					>
+					<img src="${srcImg}?width=800&dpr=2" sizes="(min-width: 1900px) 1900px, 100vw" alt="${headerImg.alt}">
+				`
+			}
+		},
+
+		updateHeaderText() {
+			const headerTitle = document.querySelector('.post-header__text__title')
+			if (headerTitle) {
+				headerTitle.innerHTML = headerTitle.innerHTML.replace('Gaza Sky Geeks', '<span>Gaza Sky Geeks</span>')
+			}
 		},
 
 		initSpotlights() {
@@ -26,10 +66,11 @@ import spotlights from './config'
 				if (insertionPt) {
 					let imagesHTML = '', biosHTML = '', quotesHTML = ''
 					spotlight.people.forEach((person, idx) => {
-						const selected = idx === 0 ? ' selected' : ''
+						const selected = idx === 0 ? 'selected' : ''
+						const imgScan = person.image === 'fallback-headshot.webp' ? 'scan' : ''
 
 						imagesHTML += `
-							<div class="gsg-spotlight__images-item ${selected}">
+							<div class="gsg-spotlight__images-item ${selected} ${imgScan}">
 								<button data-idx="${idx}" aria-label="View bio & quote from ${person.name}">
 									<img src="/wp-content/projects/2025/gaza-sky-geeks/assets/${person.image}" alt="${person.name}">
 								</button>

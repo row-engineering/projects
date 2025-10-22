@@ -6,6 +6,130 @@
 	&:not(.dark-mode) {
 		--primary: #155715;
 		--mast-accent: #155715;
+	
+		.post-header__image img,
+		.gsg-spotlight .scan img,
+		.chapter_break img,
+		.post-content > .image img {
+			mix-blend-mode: multiply;
+		}
+	}
+
+	@mixin accent-text() {
+		color: var(--primary);
+		font-family: $sans-serif;
+		letter-spacing: .3em;
+		text-transform: uppercase;
+	}
+
+	/**********
+	 * HEADER *
+	 **********/
+	.post-header__text__section,
+	.post-header__text::before,
+	.post-image-credit::before,
+	.post-subheader::before {
+		display: none;
+	}
+
+	.post-header {
+		display: grid;
+		grid-template-rows: auto 1fr;
+    grid-template-areas:
+			"image"
+			"text";
+		grid-gap: 30px;
+    align-items: center;
+		height: auto;
+		min-height: calc(100 * var(--vh, 1vh));
+    padding-top: var(--masthead-height);
+
+		&__text {
+			grid-area: text;
+			position: relative;
+			text-align: center;
+			padding: 0;
+
+			&__title,
+			&__dek {
+				text-shadow: none;
+			}
+
+			&__title {
+				@include accent-text();
+				font-size: 2rem;
+				line-height: 1.2;
+				/* stylelint-disable-next-line declaration-no-important */
+				max-width: none !important;
+				margin: 0 auto 30px;
+
+				span {
+					display: inline-block;
+					font-size: 4rem;
+					margin-top: 10px;
+				}
+			}
+
+			&__dek {
+				font-family: $serif;
+				font-size: 1.8rem;
+				line-height: 1.4;
+				color: var(--black, black);
+				margin: 0 auto 30px;
+			}
+		}
+
+		&__image {
+			grid-area: image;
+			height: 100vw;
+		}
+
+		@media (min-width: 600px) {
+			&__image {
+				height: auto;
+			}
+		}
+
+		@media (orientation: landscape) {
+    	grid-template-areas: "image text";
+			grid-template-columns: 2fr 1fr;
+			grid-template-rows: 1fr;
+			width: calc(100vw - 40px);
+			max-width: $maxwidth;
+			margin: 0 auto;
+
+			&__text {
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				padding: 0;
+				margin: 0;
+
+				&__dek {
+					margin-bottom: 0;
+				}
+			}
+
+			&__image {
+				width: 100%;
+			}
+		}
+	}
+
+	@media (orientation: landscape) and (min-width: $tablet) {
+		&__text {
+			&__title {
+				font-size: 2.2rem;
+
+				span {
+					font-size: 4.4rem;
+				}
+			}
+
+			&__dek {
+				font-size: 2rem;
+			}
+		}
 	}
 
 	/*************
@@ -208,9 +332,6 @@
 	 * SECTION LEAD TEXT *
 	 *********************/
 	.chapter_break + p strong {
-		color: var(--primary);
-		font-family: $sans-serif;
-		letter-spacing: .3em;
-		text-transform: uppercase;
+		@include accent-text();
 	}
 }
