@@ -374,8 +374,12 @@
 	/*******
 	 * ETC *
 	 *******/
-	.placement#related-recirc .recirc {
-		background: transparent;
-		border: $default-border;
+	.placement#related-recirc,
+	.placement#most-popular-article,
+	.placement#read-more-article {
+		.recirc {
+			background: transparent;
+			border: $default-border;
+		}
 	}
 }
