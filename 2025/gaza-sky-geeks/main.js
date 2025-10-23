@@ -96,7 +96,17 @@ import spotlights from './config'
 						`
 					})
 
+					let introGraf = ''
+					if (idx === 0) {
+						introGraf = `
+							<p class="gsg-intro">
+								<em>We interviewed ten people who worked at Gaza Sky Geeks about the organization’s struggles.</em>
+							</p>
+						`
+					}
+
 					const spotlightHTML = `
+						${introGraf}
 						<div class="gsg-spotlight">
 							<div class="gsg-spotlight__images">
 								${imagesHTML}
