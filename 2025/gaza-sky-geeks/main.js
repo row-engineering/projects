@@ -159,14 +159,16 @@ import spotlights from './config'
 				entries.forEach((entry) => {
 					if (entry.isIntersecting) {
 						const el = entry.target
+						el.classList.add('slow-fade')
 						el.classList.remove('invisible')
+						setTimeout(() => el.classList.remove('slow-fade'), 3000)
 						observer.unobserve(el)
 					}
 				})
 			}
 			const observer = new IntersectionObserver((entries) => fadein(entries), { threshold: .25, rootMargin: '0px 0px' })
 
-			const textElements = document.querySelectorAll('.post-header__text__title > *')
+			const textElements = document.querySelectorAll('.post-header__text__title > *, .gsg-spotlight__quotes .selected')
 			textElements.forEach(el => {
 				el.classList.add('invisible')
 				observer.observe(el)

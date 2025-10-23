@@ -64,18 +64,21 @@
 				span,
 				strong {
 					opacity: 1;
-					transition: opacity 3s ease-in;
 
 					&.invisible {
 						opacity: 0;
 					}
 				}
 
+				span {
+					transition: opacity 2s ease-in;
+				}
+
 				strong {
 					display: inline-block;
 					font-size: 4rem;
 					margin-top: 10px;
-					transition-delay: 400ms;
+					transition: opacity 3s ease-in 1s;
 				}
 			}
 
@@ -170,7 +173,7 @@
 				img {
 					opacity: .15;
 					filter: grayscale(100%);
-					transition: opacity 500ms ease, filter 500ms ease;
+					transition: opacity 1s ease, filter 1s ease;
 				}
 
 				&::after {
@@ -209,12 +212,12 @@
 				grid-row: 1 / span 1;
 				font-family: $sans-serif;
 				opacity: 0;
-				transition: opacity 300ms ease;
+				transition: opacity 750ms ease;
 				margin-bottom: 0;
 
 				&.selected {
 					opacity: 1;
-					transition: opacity 200ms ease 300ms;
+					transition: opacity 750ms ease 500ms;
 				}
 			}
 		}
@@ -244,6 +247,14 @@
 				text-align: center;
 				font-size: 2rem;
 				line-height: 1.6;
+
+				&.invisible {
+					opacity: 0;
+				}
+
+				&.slow-fade {
+					transition: opacity 3s ease-in;
+				}
 			}
 		}
 
@@ -269,7 +280,7 @@
 			}
 
 			&__quotes-item {
-				font-size: 2.4rem;
+				font-size: 2.6rem;
 				text-align: left;
 			}
 		}
@@ -288,7 +299,7 @@
 					img {
 						opacity: 1;
 						filter: none;
-						transition-duration: 350ms;
+						transition-duration: 1s;
 					}
 				}
 			}
@@ -305,9 +316,10 @@
 				font-size: 2rem;
 				line-height: 1.6;
 				color: var(--primary);
-				background-color: rgba(255, 255, 255, 0.9);
+				background-color: var(--body);
 				border: 1px solid var(--primary);
 				border-radius: 20px;
+				opacity: .9;
 			}
 
 			@media (min-width: $tablet) {
