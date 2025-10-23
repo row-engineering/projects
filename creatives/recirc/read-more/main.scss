@@ -3,8 +3,8 @@
 
 .placement#read-more-article {
 	max-width: initial;
-	--primary: #{$cobalt};
-	--accent: #{$lotus};
+	// --primary: #{$cobalt};
+	// --accent: #{$lotus};
   
 	.dark-mode:not(.shadow-ban) & {
 	  --primary: #{$aqua};
