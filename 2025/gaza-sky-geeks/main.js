@@ -168,7 +168,7 @@ import spotlights from './config'
 			}
 			const observer = new IntersectionObserver((entries) => fadein(entries), { threshold: .25, rootMargin: '0px 0px' })
 
-			const textElements = document.querySelectorAll('.post-header__text__title > *, .gsg-spotlight__quotes .selected')
+			const textElements = document.querySelectorAll('.post-header__text__title > *, .post-header__text__dek, .gsg-spotlight__quotes .selected')
 			textElements.forEach(el => {
 				el.classList.add('invisible')
 				observer.observe(el)

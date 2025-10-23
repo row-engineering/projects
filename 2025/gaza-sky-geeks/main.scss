@@ -55,30 +55,34 @@
 				text-shadow: none;
 			}
 
+			&__title span,
+			&__title strong,
+			&__dek {
+				opacity: 1;
+
+				&.invisible {
+					opacity: 0;
+					// prevent transition when the .invisible class is first added
+					transition-delay: 0s;
+					transition-duration: 0s;
+				}
+			}
+
 			&__title {
 				@include accent-text();
 				font-size: 2rem;
 				line-height: 1.2;
 				margin: 0 auto 30px;
 
-				span,
-				strong {
-					opacity: 1;
-
-					&.invisible {
-						opacity: 0;
-					}
-				}
-
 				span {
-					transition: opacity 2s ease-in;
+					transition: opacity 1.25s ease-in;
 				}
 
 				strong {
 					display: inline-block;
 					font-size: 4rem;
 					margin-top: 10px;
-					transition: opacity 3s ease-in 1s;
+					transition: opacity 1.75s ease-in 1s;
 				}
 			}
 
@@ -88,6 +92,7 @@
 				line-height: 1.4;
 				color: var(--black, black);
 				margin: 0 auto 30px;
+				transition: opacity 2s ease-in 2s;
 			}
 		}
 
@@ -183,7 +188,7 @@
 					top: 0;
 					height: 100%;
 					width: 100%;
-					box-shadow: inset 0 0 0 5px var(--primary);
+					box-shadow: inset 0 0 0 3px var(--primary);
 					opacity: 0;
 					transition: opacity 350ms ease;
 					pointer-events: none;
@@ -236,7 +241,7 @@
 				color: var(--ash, $ash);
 				text-align: center;
 				font-size: 1.6rem;
-				line-height: 1.2;
+				line-height: 1.3;
 			}
 		}
 
@@ -253,7 +258,7 @@
 				}
 
 				&.slow-fade {
-					transition: opacity 3s ease-in;
+					transition: opacity 2s ease-in;
 				}
 			}
 		}
@@ -273,10 +278,6 @@
 						width: 130px;
 					}
 				}
-			}
-
-			&__bios-item {
-				font-size: 1.8rem;
 			}
 
 			&__quotes-item {
@@ -354,5 +355,13 @@
 	 *********************/
 	.chapter_break + p strong {
 		@include accent-text();
+	}
+
+	/*******
+	 * ETC *
+	 *******/
+	.placement#related-recirc .recirc {
+		background: transparent;
+    border: $default-border;
 	}
 }
