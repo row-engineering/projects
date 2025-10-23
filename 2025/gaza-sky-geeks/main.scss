@@ -59,9 +59,11 @@
 			&__title strong,
 			&__dek {
 				opacity: 1;
+				filter: blur(0px);
 
 				&.invisible {
 					opacity: 0;
+					filter: blur(.2em);
 					// prevent transition when the .invisible class is first added
 					transition-delay: 0s;
 					transition-duration: 0s;
@@ -75,14 +77,14 @@
 				margin: 0 auto 20px;
 
 				span {
-					transition: opacity 1.25s ease-in;
+					transition: all 1.25s ease-in;
 				}
 
 				strong {
 					display: inline-block;
 					font-size: 4rem;
 					margin-top: 10px;
-					transition: opacity 1.75s ease-in 1s;
+					transition: all 1.75s ease-in 1s;
 				}
 			}
 
@@ -92,7 +94,7 @@
 				line-height: 1.4;
 				color: var(--black, black);
 				margin: 0 auto 30px;
-				transition: opacity 2s ease-in 2s;
+				transition: all 2s ease-in 2s;
 			}
 		}
 
@@ -351,6 +353,7 @@
 	 ************/
 	.post-content span.chapter_break {
 		height: 70px;
+		width: auto;
 		margin: 60px auto;
 
 		img {
