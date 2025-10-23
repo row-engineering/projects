@@ -35,14 +35,14 @@
 	.post-header {
 		display: grid;
 		grid-template-rows: auto 1fr;
-    grid-template-areas:
+		grid-template-areas:
 			"image"
 			"text";
 		grid-gap: 30px;
-    align-items: center;
+		align-items: center;
 		height: auto;
 		min-height: calc(100 * var(--vh, 1vh));
-    padding-top: var(--masthead-height);
+		padding-top: var(--masthead-height);
 
 		&__text {
 			grid-area: text;
@@ -72,7 +72,7 @@
 				@include accent-text();
 				font-size: 2rem;
 				line-height: 1.2;
-				margin: 0 auto 30px;
+				margin: 0 auto 20px;
 
 				span {
 					transition: opacity 1.25s ease-in;
@@ -108,7 +108,7 @@
 		}
 
 		@media (orientation: landscape) {
-    	grid-template-areas: "image text";
+			grid-template-areas: "image text";
 			grid-template-columns: 2fr 1fr;
 			grid-template-rows: 1fr;
 			width: calc(100vw - 40px);
@@ -121,6 +121,10 @@
 				justify-content: center;
 				padding: 0;
 				margin: 0;
+
+				&__title {
+					margin-bottom: 30px;
+				}
 
 				&__dek {
 					margin-bottom: 0;
@@ -168,7 +172,7 @@
 
 			&-item {
 				position: relative;
-    		display: flex;
+				display: flex;
 				pointer-events: none;
 
 				button {
@@ -234,8 +238,8 @@
 
 		&__bios {
 			text-wrap: balance;
-    	max-width: 80%;
-    	margin: 0 auto 45px;
+			max-width: 80%;
+			margin: 0 auto 30px;
 
 			&-item {
 				color: var(--ash, $ash);
@@ -278,6 +282,10 @@
 						width: 130px;
 					}
 				}
+			}
+
+			&__bios {
+				margin-bottom: 45px;
 			}
 
 			&__quotes-item {
@@ -343,7 +351,13 @@
 	 ************/
 	.post-content span.chapter_break {
 		height: 70px;
-    margin: 60px auto;
+		margin: 60px auto;
+
+		img {
+			height: 100%;
+			width: auto;
+			margin: 0 auto;
+		}
 
 		@media (min-width: $desktop) {
 			height: 85px;
@@ -362,6 +376,6 @@
 	 *******/
 	.placement#related-recirc .recirc {
 		background: transparent;
-    border: $default-border;
+		border: $default-border;
 	}
 }
