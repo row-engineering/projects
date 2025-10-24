@@ -6,6 +6,7 @@
 	const Interview = {
 		init() {
 			this.getSeries()
+			this.bylinePhrasing()
 		},
 
 		getSeries() {
@@ -19,6 +20,13 @@
 				document.body.classList.add(`interview--${series}`)
 			}
 		},
+
+		bylinePhrasing() {
+			const byline = document.querySelector('.post-subheader__byline')
+			if (byline) {
+				byline.innerHTML = byline.innerHTML.replace(/\s*By /, 'As told to ')
+			}
+		}
 	}
 
 	Interview.init()
