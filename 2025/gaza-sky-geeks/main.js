@@ -16,6 +16,7 @@ import spotlights from './config'
 		modifyHeader() {
 			this.updateHeaderImgSrc()
 			this.updateHeaderText()
+			this.checkTheDek()
 		},
 
 		updateHeaderImgSrc() {
@@ -51,6 +52,17 @@ import spotlights from './config'
 				headerTitle.innerHTML = headerTitle.innerHTML.replace('The bombing of ', '<span>The bombing of</span>')
 				headerTitle.innerHTML = headerTitle.innerHTML.replace('Gaza Sky Geeks', '<strong>Gaza Sky Geeks</strong>')
 			}
+		},
+
+		checkTheDek() {
+			// on smaller mobile breakpoints, the dek may be just below the fold - in this case, remove the fade-in delay
+			const hed = document.querySelector('.post-header__text__title')
+			const dek = document.querySelector('.post-header__text__dek')
+			window.addEventListener('firstinteraction', () => {
+				if (!hed.classList.contains('invisible') && dek.classList.contains('invisible')) {
+					dek.classList.add('not-atf')
+				}
+			})
 		},
 
 		initSpotlights() {

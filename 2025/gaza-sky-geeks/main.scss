@@ -95,6 +95,10 @@
 				color: var(--black, black);
 				margin: 0 auto 30px;
 				transition: all 2s ease-in 2s;
+
+				&.not-atf {
+					transition-delay: 0s;
+				}
 			}
 		}
 
