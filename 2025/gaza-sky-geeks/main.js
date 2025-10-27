@@ -71,10 +71,11 @@ import spotlights from './config'
 		},
 
 		insertSpotlights() {
+			const dividers = document.querySelectorAll('hr, .chapter_break')
 			const placeholders = document.querySelectorAll('.gsg-spotlight-placeholder')
 
 			spotlights.forEach((spotlight, idx) => {
-				let insertionPt = document.querySelector(`.post-content p:nth-of-type(${spotlight.insertionGraf})`)
+				let insertionPt = dividers[spotlight.insertAt - 1]
 				if (placeholders[idx]) {
 					insertionPt = placeholders[idx]
 				}
@@ -88,18 +89,13 @@ import spotlights from './config'
 						imagesHTML += `
 							<div class="gsg-spotlight__images-item ${selected} ${imgScan}">
 								<button data-idx="${idx}" aria-label="View bio & quote from ${person.name}">
-									<img src="/wp-content/projects/2025/gaza-sky-geeks/assets/${person.image}" alt="${person.name}">
+									<img src="/wp-content/projects/2025/gaza-sky-geeks/assets/${person.image}?1" alt="${person.name}">
 								</button>
 							</div>
 						`
 
-						const years = person.tenure.split('-')
-						const current = years[1] === 'now'
-						biosHTML += `
-							<p class="gsg-spotlight__bios-item ${selected}">
-								<strong>${person.name}</strong> ${current ? 'is' : 'was'} a ${person.role} between ${years[0]} and ${years[1]}. They currently live in ${person.location}.
-							</p>
-						`
+						const bio = person.bio.replace(person.name, `<strong>${person.name}</strong>`)
+						biosHTML += `<p class="gsg-spotlight__bios-item ${selected}">${bio}</p>`
 
 						quotesHTML += `
 							<p class="gsg-spotlight__quotes-item ${selected}">
@@ -118,6 +114,7 @@ import spotlights from './config'
 					}
 
 					const spotlightHTML = `
+						<hr/>
 						${introGraf}
 						<div class="gsg-spotlight">
 							<div class="gsg-spotlight__images">
@@ -132,7 +129,7 @@ import spotlights from './config'
 						</div>
 					`
 
-					insertionPt.insertAdjacentHTML('afterend', spotlightHTML)
+					insertionPt.insertAdjacentHTML('beforebegin', spotlightHTML)
 				}
 			})
 		},
