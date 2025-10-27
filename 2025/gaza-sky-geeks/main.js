@@ -89,7 +89,7 @@ import spotlights from './config'
 						imagesHTML += `
 							<div class="gsg-spotlight__images-item ${selected} ${imgScan}">
 								<button data-idx="${idx}" aria-label="View bio & quote from ${person.name}">
-									<img src="/wp-content/projects/2025/gaza-sky-geeks/assets/${person.image}?1" alt="${person.name}">
+									<img src="/wp-content/projects/2025/gaza-sky-geeks/assets/${person.image}?2" alt="${person.name}">
 								</button>
 							</div>
 						`

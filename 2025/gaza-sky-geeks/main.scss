@@ -245,7 +245,7 @@
 		&__bios {
 			text-wrap: balance;
 			max-width: 80%;
-			margin: 0 auto 30px;
+			margin: 0 auto 20px;
 
 			&-item {
 				color: var(--ash, $ash);
@@ -259,8 +259,7 @@
 			&-item {
 				color: var(--primary);
 				font-weight: bold;
-				text-align: center;
-				font-size: 2rem;
+				font-size: 1.8rem;
 				line-height: 1.6;
 
 				&.invisible {
@@ -356,7 +355,7 @@
 	 * DIVIDERS *
 	 ************/
 	.post-content span.chapter_break {
-		height: 70px;
+		height: 50px;
 		width: auto;
 		margin: 60px auto;
 
