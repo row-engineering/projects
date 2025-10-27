@@ -1,13 +1,13 @@
 @import '../../global/variables';
 
 .rss-promo {
-  --primary: #{$cobalt};
-  --accent: #{$lotus};
+  // --primary: #{$cobalt};
+  // --accent: #{$lotus};
 
-  .dark-mode:not(.shadow-ban) & {
-    --primary: #{$aqua};
-    --accent: #{$hibiscus};  
-  }
+  // .dark-mode:not(.shadow-ban) & {
+  //   --primary: #{$aqua};
+  //   --accent: #{$hibiscus};  
+  // }
 
   display: flex;
   padding: 20px 10px;

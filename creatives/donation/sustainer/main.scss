@@ -1,14 +1,14 @@
 @import '../../../global/variables';
 
 .sustainer_campaign {
-  --primary: #{$cobalt};
-  --accent: #{$lotus};
+  // --primary: #{$cobalt};
+  // --accent: #{$lotus};
 
-	.dark-mode:not(.shadow-ban) & {
-    --secondary-light: #{$ash};
-    --primary: #{$aqua};
-    --accent: #{$hibiscus};  
-	}
+	// .dark-mode:not(.shadow-ban) & {
+  //   --secondary-light: #{$ash};
+  //   --primary: #{$aqua};
+  //   --accent: #{$hibiscus};  
+	// }
 
   background: var(--secondary-light);
   margin-bottom: 3.5rem;

@@ -1,12 +1,13 @@
 @import '../../global/variables';
-.telegram-promo {
-  --primary: #{$cobalt};
-  --accent: #{$lotus};
 
-  .dark-mode:not(.shadow-ban) & {
-    --primary: #{$aqua};
-    --accent: #{$hibiscus};  
-  }
+.telegram-promo {
+  // --primary: #{$cobalt};
+  // --accent: #{$lotus};
+
+  // .dark-mode:not(.shadow-ban) & {
+  //   --primary: #{$aqua};
+  //   --accent: #{$hibiscus};  
+  // }
 
   display: flex;
   padding: 20px 10px;

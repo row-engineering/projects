@@ -2,14 +2,14 @@
 @import '../../../global/helpers';
 
 .placement#most-popular-article {
-	--primary: #{$cobalt};
-	--accent: #{$lotus};
 	max-width: initial;
+	// --primary: #{$cobalt};
+	// --accent: #{$lotus};
 
-	.dark-mode:not(.shadow-ban) & {
-	  --primary: #{$aqua};
-	  --accent: #{$hibiscus};  
-	}
+	// .dark-mode:not(.shadow-ban) & {
+	//   --primary: #{$aqua};
+	//   --accent: #{$hibiscus};  
+	// }
   
 	.recirc {
 		width: calc(100vw - 4rem);
