@@ -9,6 +9,7 @@ import spotlights from './config'
 			this.initSpotlights()
 			this.replaceChapterBreaks()
 			this.textAppearListeners()
+			this.passColorsToSubprops()
 
 			document.body.classList.add('gsg')
 		},
@@ -191,6 +192,29 @@ import spotlights from './config'
 			textElements.forEach(el => {
 				el.classList.add('invisible')
 				observer.observe(el)
+			})
+		},
+
+		passColorsToSubprops() {
+			const data = {
+				type: 'palette',
+				colors: {
+					primary: '#155715',
+					body: 'transparent'
+				}
+			}
+
+			window.addEventListener('inserted_subprops', (e) => {
+				const el = e.detail && e.detail.el ? e.detail.el : document.body
+				el.querySelectorAll('.placement iframe').forEach(iframe => {
+					if (iframe.contentDocument.readyState === 'complete') {
+						iframe.contentWindow.postMessage(data, location.origin)
+					} else {
+						iframe.addEventListener('load', () => {
+							iframe.contentWindow.postMessage(data, location.origin)
+						})
+					}
+				})
 			})
 		}
 	}

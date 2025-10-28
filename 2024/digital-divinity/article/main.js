@@ -708,8 +708,8 @@ import shuffle from '../../../shared/utils/shuffle'
 			const pageloadEvent = new CustomEvent('new_pageload', {
 				detail: {
 					'prevArticle' : pageTitle
-					}
-				})
+				}
+			})
 
 			window.dispatchEvent(pageloadEvent)
 		},

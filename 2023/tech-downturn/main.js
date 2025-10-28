@@ -243,13 +243,13 @@ import loadScript from '../../shared/utils/load-script'
 
       window.dataLayer.location = location.href
       window.dataLayer.page = location.pathname
-	  const pageloadEvent = new CustomEvent('new_pageload', { 
-		detail: {
-			'prevArticle' : pageTitle
-			}
-		})
-		window.dispatchEvent(pageloadEvent)
-	},
+			const pageloadEvent = new CustomEvent('new_pageload', { 
+			detail: {
+				'prevArticle' : pageTitle
+				}
+			})
+			window.dispatchEvent(pageloadEvent)
+		},
 
     manageHistory(event) {
       this.navigating = true

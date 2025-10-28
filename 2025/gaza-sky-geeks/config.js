@@ -58,7 +58,7 @@ const spotlights = [
 			{
 				name: 'Wafa Ulliyan',
 				bio: 'Wafa Ulliyan was the Program Director between 2018 and 2019. She currently lives in Canada.',
-				image: 'anonymous.webp',
+				image: 'wafa-ulliyan.webp',
 				quote: 'My family remains in Gaza, and it breaks my heart that I cannot help them leave. GSG challenged the blockade and created opportunities for thousands of talented youth in Gaza who were eager to connect with the world — young people who had long been deprived of the chance to leave Gaza due to movement restrictions. GSG is far more than a tech startup or an online freelancing hub; it became a gateway that enabled thousands of Palestinians to access remote jobs and sustainable sources of income.'
 			},
 			{

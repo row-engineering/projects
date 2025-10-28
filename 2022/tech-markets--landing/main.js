@@ -394,22 +394,22 @@ const TechMarkets = {
 
 		updateCurrentArticle(article) {
 			const pageTitle = article.hed
-		this.mastHed.innerHTML = article.hed
+			this.mastHed.innerHTML = article.hed
 
-		if (!this.navigating) {
-			history.pushState({ article: pageTitle }, '', article.path)
-			document.title = window.dataLayer.title = pageTitle
-		}
+			if (!this.navigating) {
+				history.pushState({ article: pageTitle }, '', article.path)
+				document.title = window.dataLayer.title = pageTitle
+			}
 
-		window.dataLayer.location = location.href
-		window.dataLayer.page = location.pathname
-		const pageloadEvent = new CustomEvent('new_pageload', { 
-			detail: {
-				'prevArticle' : pageTitle
+			window.dataLayer.location = location.href
+			window.dataLayer.page = location.pathname
+			const pageloadEvent = new CustomEvent('new_pageload', { 
+				detail: {
+					'prevArticle' : pageTitle
 				}
 			})
-			
-		window.dispatchEvent(pageloadEvent)
+				
+			window.dispatchEvent(pageloadEvent)
 		},
 
 		manageHistory(event) {

@@ -180,7 +180,7 @@ import social from '../../shared/social'
 			const pageloadEvent = new CustomEvent('new_pageload', { 
 				detail: {
 					'prevArticle' : pageTitle
-					}
+				}
 			})
 			
 			window.dispatchEvent(pageloadEvent)
