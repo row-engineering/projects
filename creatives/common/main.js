@@ -22,3 +22,22 @@ window.addEventListener('resize', () => {
   let data = { width: container.clientWidth, height: container.clientHeight + 15, placement: viewFrom, promo: promo };
   window.parent.postMessage(JSON.stringify(data), location.origin);
 });
+
+window.addEventListener('message', (e) => {
+  if (e.origin !== location.origin) return;
+  
+  let msg
+  if (e.data.constructor === Object) {
+    msg = e.data
+  } else {
+    try {
+      msg = JSON.parse(e.data)
+    } catch (e) {}
+  }
+
+  if (msg && msg.type === 'palette' && msg.colors) {
+    for (const [variable, color] of Object.entries(msg.colors)) {
+      document.body.style.setProperty(`--${variable}`, color);
+    }
+  }
+})
