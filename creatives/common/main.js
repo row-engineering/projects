@@ -24,7 +24,7 @@ window.addEventListener('resize', () => {
 });
 
 window.addEventListener('message', (e) => {
-  if (e.origin !== location.origin) return;
+  if (e.origin !== location.origin || !e.data) return;
   
   let msg
   if (e.data.constructor === Object) {
