@@ -63,7 +63,7 @@
 
 				&.invisible {
 					opacity: 0;
-					filter: blur(.2em);
+					filter: blur(.1em);
 					// prevent transition when the .invisible class is first added
 					transition-delay: 0s;
 					transition-duration: 0s;
@@ -79,14 +79,14 @@
 				max-width: none !important;
 
 				span {
-					transition: all 1s ease-in;
+					transition: opacity 2s ease-in;
 				}
 
 				strong {
 					display: inline-block;
 					font-size: 4rem;
 					margin-top: 10px;
-					transition: all 1s ease-in .75s;
+					transition: opacity 2s ease-in, filter 3s ease-in;
 				}
 			}
 
@@ -96,7 +96,7 @@
 				line-height: 1.4;
 				color: var(--black, black);
 				margin: 0 auto 30px;
-				transition: all 1s ease-in 1.75s;
+				transition: opacity 2s ease-in;
 
 				&.not-atf {
 					transition-delay: 0s;
@@ -186,7 +186,7 @@
 				img {
 					opacity: .15;
 					filter: grayscale(100%);
-					transition: opacity 1s ease, filter 1s ease;
+					transition: opacity 1.5s ease, filter 1.5s ease;
 				}
 
 				&::after {
