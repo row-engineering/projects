@@ -109,7 +109,7 @@ import spotlights from './config'
 					if (idx === 0) {
 						introGraf = `
 							<p class="gsg-intro">
-								<em>We interviewed ten people who worked at Gaza Sky Geeks about the organization’s struggles.</em>
+								<em>Over the past 15 years, the Gaza Sky Geeks community has evolved to include thousands of students, teachers, mentors, entrepreneurs, and investors. Ten of them shared their reflections about Gaza Sky Geeks and their experience of the war with Rest of World. Individuals currently in Gaza have been anonymized for safety reasons.</em>
 							</p>
 						`
 					}
