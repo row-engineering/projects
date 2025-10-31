@@ -50,12 +50,6 @@ const spotlights = [
 				quote: 'The war completely changed our daily lives. We lost our home and have been living in a tent, struggling every day to find safety, water, and hope. Despite everything, I’ve tried to stay connected to my work and community. This experience has shown me how fragile life can be, but also how strong people can become when they have no other choice.'
 			},
 			{
-				name: 'Anonymous',
-				bio: 'The name of this current GSG member has been withheld for safety reasons. They currently live in Gaza.',
-				image: 'anonymous.webp',
-				quote: 'The war was a deeply traumatic experience that disrupted every aspect of life. I witnessed immense destruction, loss, and suffering — both personally and within my community. Despite the fear and uncertainty, I remained committed to supporting others through my work and volunteering. GSG has been a second home and a source of purpose. It represents resilience, innovation, and hope, especially in challenging times.'
-			},
-			{
 				name: 'Wafa Ulliyan',
 				bio: 'Wafa Ulliyan was a Program Director with GSG,  and part of the organization from 2018 to 2019. She currently lives in Canada.',
 				image: 'wafa-ulliyan.webp',
@@ -66,6 +60,12 @@ const spotlights = [
 				bio: 'Saed R. Habib was a Deputy Director with GSG, and part of the organization from 2017 to 2025. He currently lives in Belgium.',
 				image: 'saed-habib.webp',
 				quote: 'Leaving Gaza was a very hard decision between supporting my family and community in Gaza, or leaving and saving my very ill father, and my 3 kids. I had to choose the latter.  The war in Gaza was devastating and life-changing. I witnessed constant airstrikes, destruction, and the loss of some of my uncles, cousins, friends, and neighbors. The uncertainty and fear were overwhelming, but I tried to remain hopeful and support others where I could. GSG was my second home, I literally spent more time there than my actual family. It has been a defining part of my life.'
+			},
+			{
+				name: 'Anonymous',
+				bio: 'The name of this current GSG member has been withheld for safety reasons. They currently live in Gaza.',
+				image: 'anonymous.webp',
+				quote: 'The war was a deeply traumatic experience that disrupted every aspect of life. I witnessed immense destruction, loss, and suffering — both personally and within my community. Despite the fear and uncertainty, I remained committed to supporting others through my work and volunteering. GSG has been a second home and a source of purpose. It represents resilience, innovation, and hope, especially in challenging times.'
 			},
 		]
 	}
