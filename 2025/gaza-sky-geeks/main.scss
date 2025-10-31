@@ -86,7 +86,7 @@
 					display: inline-block;
 					font-size: 4rem;
 					margin-top: 10px;
-					transition: opacity 2s ease-in, filter 3s ease-in;
+					transition: all 2s ease-in;
 				}
 			}
 
@@ -160,9 +160,16 @@
 	/*************
 	 * SPOTLIGHT *
 	 *************/
+	&-intro {
+		color: var(--ash, $ash);
+		font-family: $sans-serif;
+		font-size: 1.6rem;
+		line-height: 1.5;
+	}
+
 	&-spotlight {
 		width: calc(100% - 40px);
-		margin: 100px auto;
+		margin: 50px auto;
 
 		// so visuals can adjust placement within staging
 		&-placeholder {
@@ -294,7 +301,7 @@
 			}
 
 			&__quotes-item {
-				font-size: 2.4rem;
+				font-size: 2.2rem;
 				text-align: left;
 			}
 		}

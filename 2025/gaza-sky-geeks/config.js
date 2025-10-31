@@ -9,9 +9,9 @@ const spotlights = [
 				quote: 'My journey with GSG began in 2017, when I joined as a student. Later, I became a mentor and eventually a coordinator. As a technical education officer, I was responsible for the training programs. For us, GSG was a way to contribute to building our community and serving our country. I now work as a software engineer with a Saudi company, specializing in technical education solutions. I am currently in Egypt, but I am looking for a better place where I can secure a future for myself and my family.'
 			},
 			{
-				name: 'Ibrahim Al-Hout',
+				name: 'Ibrahim Elhout',
 				bio: 'Ibrahim Elhout was a Tech Education Officer with GSG, and part of the organization from 2019 to 2024. He currently lives in France.',
-				image: 'ibrahim-al-hout.webp',
+				image: 'ibrahim-elhout.webp',
 				quote: 'Like every Palestinian in Gaza, the war turned our lives into a nightmare of constant terror. I was building the perfect life any young person dreams of: a promising future, a safe home, and stability. But the violence destroyed everything; we lost it all. The daily fear became unbearable. I had no choice but to leave Gaza with my wife and baby, leaving everything behind. After months of uncertainty in Egypt, I had to make another hard decision of moving alone to France to continue my studies, leaving my small family. I am now navigating my new journey, and doing my best to reunite with my beloved ones.'
 			},
 			{
