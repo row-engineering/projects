@@ -58,7 +58,7 @@ const spotlights = [
 			{
 				name: 'Saed R. Habib',
 				bio: 'Saed R. Habib was a Deputy Director with GSG, and part of the organization from 2017 to 2025. He currently lives in Belgium.',
-				image: 'saed-habib.webp',
+				image: 'saed-habib.webp?1',
 				quote: 'Leaving Gaza was a very hard decision between supporting my family and community in Gaza, or leaving and saving my very ill father, and my 3 kids. I had to choose the latter.  The war in Gaza was devastating and life-changing. I witnessed constant airstrikes, destruction, and the loss of some of my uncles, cousins, friends, and neighbors. The uncertainty and fear were overwhelming, but I tried to remain hopeful and support others where I could. GSG was my second home, I literally spent more time there than my actual family. It has been a defining part of my life.'
 			},
 			{
