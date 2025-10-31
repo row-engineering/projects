@@ -139,20 +139,20 @@
 				width: 100%;
 			}
 		}
-	}
-
-	@media (orientation: landscape) and (min-width: $tablet) {
-		&__text {
-			&__title {
-				font-size: 2.2rem;
-
-				strong {
-					font-size: 4.4rem;
+	
+		@media (orientation: landscape) and (min-width: $tablet) {
+			&__text {
+				&__title {
+					font-size: 2.2rem;
+	
+					strong {
+						font-size: 4.4rem;
+					}
 				}
-			}
-
-			&__dek {
-				font-size: 2rem;
+	
+				&__dek {
+					font-size: 2rem;
+				}
 			}
 		}
 	}
