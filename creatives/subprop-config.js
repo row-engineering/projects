@@ -11,7 +11,7 @@ window.subprops_config = {
 					'url': '/wp-content/projects/creatives/merch/index.html?1',
 					'conditions': [{
 						'key': 'time',
-						'match': ['2025-08-25', '2025-09-30']
+						'match': ['2025-11-04', '2025-11-25']
 					}]
 				},
 				{
@@ -20,7 +20,7 @@ window.subprops_config = {
 					'url': '/wp-content/projects/creatives/charts/index.html?1',
 					'conditions': [{
 						'key': 'time',
-						'match': ['2025-08-01', '2025-08-25']
+						'match': ['2025-11-04', '2025-11-25']
 					}]
 				}
 			]
@@ -56,7 +56,7 @@ window.subprops_config = {
 					'url': '/wp-content/projects/creatives/merch/index.html?1',
 					'conditions': [{
 						'key': 'time',
-						'match': ['2025-08-25', '2025-09-30']
+						'match': ['2025-11-04', '2025-11-25']
 					}]
 				}
 			]
@@ -100,7 +100,7 @@ window.subprops_config = {
 					'url': '/wp-content/projects/creatives/merch/index.html?1',
 					'conditions': [{
 						'key': 'time',
-						'match': ['2025-08-25', '2025-09-30']
+						'match': ['2025-11-04', '2025-11-25']
 					}]
 				},
 				{

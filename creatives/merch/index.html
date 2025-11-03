@@ -201,19 +201,19 @@
 					<div class="merch__content">
 						<h3 class="merch__content-title">
 							<a href="https://shop.restofworld.org/?utm_campaign=merch_25q3" target="_parent">
-								Pop-Up Store
+								Need gift ideas?
 							</a>
 						</h3>
 						<div class="merch__content-desc">
 							<p>
 								<a href="https://shop.restofworld.org/?utm_campaign=merch_25q3" target="_parent">
-									Grab Rest of World tees, totes or a mug. For a limited time only!
+									Grab exclusive Rest of World merchandise. Only until November 25.
 								</a>
 							</p>
 						</div>
 					</div>
 					<a href="https://shop.restofworld.org/?utm_campaign=merch_25q3" class="button" target="_parent">
-						<span>Shop Now</span>
+						<span>Buy Now</span>
 					</a>
 				</div>
 			</div>
@@ -236,7 +236,7 @@
 
 					alternateImages() {
 						const figure = this.container.querySelector('.merch__thumbnail figure')
-						const item = ['Mug','TShirt','Tote'][new Date().getMinutes() % 3]
+						const item = ['Mug','TShirt','Tote','Beanie'][new Date().getMinutes() % 4]
 						figure.innerHTML = `
 							<picture class="${item.toLowerCase()}">
 								<source media="(min-width: 500px)" srcset="/wp-content/projects/creatives/merch/assets/${item}-Desktop.webp">
