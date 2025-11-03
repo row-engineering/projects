@@ -22,7 +22,7 @@ const spotlights = [
 			},
 			{
 				name: 'Anam Raheem',
-				bio: 'Anam Raheem was a Tech Education Manager with GSG, and part of the organization from 2017 to 2021. She currently lives in the USA.',
+				bio: 'Anam Raheem was a Tech Education Manager with GSG, and part of the organization from 2016 to 2021. She currently lives in the USA.',
 				image: 'anam-raheem.webp',
 				quote: 'I left Gaza in July 2021, about a month after Israel’s 11-day assault, leaving behind years of work. Leaving was not an easy decision — it felt like part of my heart stayed behind. Witnessing the genocide from afar has been heartbreaking. Every story of loss and survival touches someone I know, or reminds me of a moment, a place, a face I loved in Gaza. In response, I founded Gaza Champions, a mutual aid network connecting allies around the world to families in Gaza as pen pals and champions for their fundraisers. It’s been my way of staying connected and turning grief into something active.'
 			},
@@ -51,7 +51,7 @@ const spotlights = [
 			},
 			{
 				name: 'Wafa Ulliyan',
-				bio: 'Wafa Ulliyan was a Program Director with GSG,  and part of the organization from 2018 to 2019. She currently lives in Canada.',
+				bio: 'Wafa Ulliyan was a Program Director with GSG, and part of the organization from 2018 to 2019. She currently lives in Canada.',
 				image: 'wafa-ulliyan.webp',
 				quote: 'My family remains in Gaza, and it breaks my heart that I cannot help them leave. GSG challenged the blockade and created opportunities for thousands of talented youth in Gaza who were eager to connect with the world — young people who had long been deprived of the chance to leave Gaza due to movement restrictions.'
 			},
@@ -59,7 +59,7 @@ const spotlights = [
 				name: 'Saed R. Habib',
 				bio: 'Saed R. Habib was a Deputy Director with GSG, and part of the organization from 2017 to 2025. He currently lives in Belgium.',
 				image: 'saed-habib.webp?1',
-				quote: 'Leaving Gaza was a very hard decision between supporting my family and community in Gaza, or leaving and saving my very ill father, and my 3 kids. I had to choose the latter.  The war in Gaza was devastating and life-changing. I witnessed constant airstrikes, destruction, and the loss of some of my uncles, cousins, friends, and neighbors. The uncertainty and fear were overwhelming, but I tried to remain hopeful and support others where I could. GSG was my second home, I literally spent more time there than my actual family. It has been a defining part of my life.'
+				quote: 'Leaving Gaza was a very hard decision between supporting my family and community in Gaza, or leaving and saving my very ill father, and my 3 kids. I had to choose the latter. The war in Gaza was devastating and life-changing. I witnessed constant airstrikes, destruction, and the loss of some of my uncles, cousins, friends, and neighbors. The uncertainty and fear were overwhelming, but I tried to remain hopeful and support others where I could. GSG was my second home, I literally spent more time there than my actual family. It has been a defining part of my life.'
 			},
 			{
 				name: 'Anonymous',
