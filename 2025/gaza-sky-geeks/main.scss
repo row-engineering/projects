@@ -107,6 +107,7 @@
 
 		&__image {
 			grid-area: image;
+			height: auto;
 
 			.image__container {
 				height: 100vw;
@@ -114,12 +115,13 @@
 
 			figcaption {
 				display: block;
-    		font-size: 1rem;
+				font-size: 1rem;
+				max-width: calc(100% - 40px);
 			}
 		}
 
 		@media (min-width: 600px) {
-			&__image {
+			&__image .image__container {
 				height: auto;
 			}
 		}
@@ -146,6 +148,10 @@
 
 			&__image {
 				width: 100%;
+
+				figcaption {
+					max-width: none;
+				}
 			}
 		}
 	
