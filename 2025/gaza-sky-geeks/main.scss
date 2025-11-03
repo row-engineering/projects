@@ -28,7 +28,8 @@
 	.post-header__text__section,
 	.post-header__text::before,
 	.post-image-credit::before,
-	.post-subheader::before {
+	.post-subheader::before,
+	.post-image-credit {
 		display: none;
 	}
 
@@ -107,6 +108,11 @@
 		&__image {
 			grid-area: image;
 			height: 100vw;
+
+			figcaption {
+				display: block;
+    		font-size: 1rem;
+			}
 		}
 
 		@media (min-width: 600px) {
