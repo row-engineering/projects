@@ -207,11 +207,13 @@ import spotlights from './config'
 			window.addEventListener('inserted_subprops', (e) => {
 				const el = e.detail && e.detail.el ? e.detail.el : document.body
 				el.querySelectorAll('.placement iframe').forEach(iframe => {
-					if (iframe.contentDocument.readyState === 'complete') {
+					if (iframe.src && iframe.contentDocument.readyState === 'complete') {
 						iframe.contentWindow.postMessage(data, location.origin)
 					} else {
 						iframe.addEventListener('load', () => {
-							iframe.contentWindow.postMessage(data, location.origin)
+							if (iframe.src) {
+								iframe.contentWindow.postMessage(data, location.origin)
+							}
 						})
 					}
 				})
