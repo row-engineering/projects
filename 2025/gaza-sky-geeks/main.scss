@@ -349,6 +349,14 @@
 				opacity: .9;
 			}
 
+			.conveyor-screen__asset .figcaption__credit {
+				&,
+				a {
+					color: var(--ash, $ash);
+					text-shadow: none;
+				}
+			}
+
 			@media (min-width: $tablet) {
 				.conveyor-screen__text-container {
 					padding: 30px 50px;

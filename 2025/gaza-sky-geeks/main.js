@@ -168,7 +168,7 @@ import spotlights from './config'
 
 				// alternate bw 2 different divider images
 				const imgIdx = (idx % 2) + 1
-				chapterBreak.innerHTML = `<img src="${_row.fastlyCDN}/projects/2025/gaza-sky-geeks/assets/divider-${imgIdx}.webp"></span>`
+				chapterBreak.innerHTML = `<img src="${_row.fastlyCDN}/projects/2025/gaza-sky-geeks/assets/divider-${imgIdx}.webp" alt=""></span>`
 
 				d.parentNode.replaceChild(chapterBreak, d)
 			})
