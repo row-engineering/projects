@@ -1,3 +1,5 @@
+// https://restofworld.org/2025/gaza-sky-geeks-bombing-rebuilding/
+
 import spotlights from './config'
 
 (function () {
