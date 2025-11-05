@@ -9,8 +9,8 @@ const PersonalizedPromo = {
 			return
 		}
 
-		const cacheString = window._row && window._row.cacheKey && window._row.cacheKey.projects ? '?cache=' + _row.cacheKey.projects : ''
-		fetch(_row.cdn + '/wp-content/projects/creatives/donation/sustainer/style.css' + cacheString).then(response => response.text()).then(stylesheet => {
+		const cacheString = window._row && _row.cacheKey && _row.cacheKey.projects ? `?cache=${_row.cacheKey.projects}` : ''
+		fetch(`${_row.cdn}/wp-content/projects/creatives/donation/sustainer/style.css${cacheString}`).then(response => response.text()).then(stylesheet => {
 			var styleElement = document.createElement('style');
 			styleElement.textContent = stylesheet;
 			document.head.append(styleElement);
@@ -24,36 +24,28 @@ const PersonalizedPromo = {
 	},
 
 	run(article = document.body) {
-		this.header = 'Support independent, nonprofit journalism'
+		this.count = 0 // count of number of articles read in period to determine whether to display personalized promo
 		this.isPersonalized = false
-		this.count = 0 // count of number of articles read in period. 0 on non-personalized promo
-		this.checkPersonalization()
+		this.header = 'Help us raise $30,000 by December 31.'
 
+		this.checkPersonalization()
 		this.insert(article)
 	},
 
 	checkPersonalization() {
 		const history = JSON.parse(localStorage.getItem('row.article_history'))
-		if (history && history.count >= 3) {
-			let earliest = new Date();
-			earliest.setDate(earliest.getDate() - 84); // set back 12 weeks
-			earliest = earliest.getTime()
-			let since = 0
+		if (history && history.count >= 5) {
+			const earliest = (new Date('January 1, 2025')).getTime()
 			for (const week of history.weeks) {
-				if (earliest <= week.week) { // check dates no earlier than 12 weeks
+				if (week.week >= earliest) {
 					this.count += week.count
-					since = week.week
 				} else {
 					break
 				}
 			}
-			if (this.count >= 3) {
-				const timeDiff = new Date().getTime() - since;
-				const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
-				const weekDiff = Math.ceil(daysDiff / 7);
-				const timeString = (weekDiff % 4 === 0) ? (`${weekDiff / 4 === 1 ? 'month' : weekDiff / 4 + ' months'}`) : ((weekDiff === 1) ? 'week' : weekDiff + ' weeks')
+			if (this.count >= 5) {
 				this.isPersonalized = true
-				this.header = `You have read <span>${this.count} stories</span> from us in the last <span>${timeString}</span>.`
+				this.header = `You’ve read <span>${this.count} stories</span> from us this year.`
 			}
 		}
 	},
@@ -61,37 +53,26 @@ const PersonalizedPromo = {
 	insert(article) {
 		const container = article.querySelector('.personalized-membership.promo')
 		if (container) {
+			const link = `https://www.restofworld.org/donate/eoy-2025?utm_source=direct&utm_medium=article_promo_${this.isPersonalized ? 'default' : 'personalized'}&utm_campaign=eoy2025`
+			const desc = this.isPersonalized ? 'Our independent reporting is powered by readers like you. We’re trying to raise $30,000 by Dec 31 so we can keep reporting on how AI and tech are shaping everyday life for people around the world. If you care about these stories, help us keep telling them.' : 'Help us report on how AI and technology are transforming lives worldwide. Your donation powers independent, nonprofit journalism that examines tech’s true global impact.'
+
 			const markup = `
-			<div class="sustainer_campaign${this.isPersonalized ? ' personalized' : ''}">
-				<a
-				href="https://www.restofworld.org/donate/sustainer25?utm_source=direct&utm_medium=${this.isPersonalized ? 'article_promo_personalized' : 'article_promo_default'}&utm_campaign=2025sustainer_campaign"
-				target="_parent"
-				class="sustainer_campaign-head">
-					<h3 class="subhead">${this.header}</h3>
-				</a>
-				<a
-					href="https://www.restofworld.org/donate/sustainer25?utm_source=direct&utm_medium=${this.isPersonalized ? 'article_promo_personalized' : 'article_promo_default'}&utm_campaign=2025sustainer_campaign"
-					target="_parent"
-					class="sustainer_campaign-body">
-					<p>
-						${this.isPersonalized ? 'We rely on readers like you to support our independent, nonprofit tech journalism. A small monthly donation directly supports our writers, editors, and fact-checkers—ensuring vital global tech stories remain independent and accessible to all. If our work matters to you, help sustain it today.' : 'Join a community of readers who value in-depth and impactful tech reporting. A monthly donation directly supports our writers, editors, fact-checkers, and designers—bringing untold global tech stories to light. Support journalism that makes a difference.'}
-					</p>
-				</a>
-				<div class="sustainer_campaign-bottom">
-					<a
-						target="_blank"
-						class="sustainer_campaign-privacy-policy"
-						href="/about/privacy-reading-activity/">
-						<span>About this message</span>
+				<div class="sustainer_campaign${this.isPersonalized ? ' personalized' : ''}">
+					<a class="sustainer_campaign-head" href="${link}" target="_parent">
+						<h3 class="subhead">${this.header}</h3>
 					</a>
-					<a
-						class="button"
-						target="_parent"
-						href="https://www.restofworld.org/donate/sustainer25?utm_source=direct&utm_medium=${this.isPersonalized ? 'article_promo_personalized' : 'article_promo_default'}&utm_campaign=2025sustainer_campaign">
-						<span>Support us</span>
+					<a class="sustainer_campaign-body" href="${link}" target="_parent">
+						<p>${desc}</p>
 					</a>
+					<div class="sustainer_campaign-bottom">
+						<a class="sustainer_campaign-privacy-policy" href="/about/privacy-reading-activity/" target="_blank">
+							<span>About this message</span>
+						</a>
+						<a class="button" href="${link}" target="_parent">
+							<span>Support us</span>
+						</a>
+					</div>
 				</div>
-			</div>
 			`
 			container.insertAdjacentHTML('beforeend', markup)
 			const footerTextDonatePromo = article.querySelector('.post-footer__donate')
