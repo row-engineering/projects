@@ -220,7 +220,7 @@
 						<div class="merch__content-desc">
 							<p>
 								<a href="https://shop.restofworld.org/?utm_campaign=merch_25q3" target="_parent">
-									Grab exclusive Rest of World merchandise. Only until November 25.
+									Grab exclusive Rest of World merchandise. Only until Nov. 25.
 								</a>
 							</p>
 						</div>
@@ -249,7 +249,7 @@
 
 					alternateImages() {
 						const figure = this.container.querySelector('.merch__thumbnail figure')
-						const item = ['Mug','TShirt','Tote','Beanie'][new Date().getMinutes() % 4]
+						const item = ['Mug','TShirt','Tote','Beanie', 'Gift'][new Date().getMinutes() % 5]
 						figure.innerHTML = `
 							<picture class="${item.toLowerCase()}">
 								<source media="(min-width: 500px)" srcset="/wp-content/projects/creatives/merch/assets/${item}-Desktop.webp">
