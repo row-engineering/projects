@@ -80,7 +80,37 @@ window.subprops_config = {
 				{
 					'id': 'read-more',
 					'url': '/wp-content/projects/creatives/recirc/read-more/script.js'
-				}
+				},
+				{
+					'id': 'google-preferred-v1',
+					'label': 'Google Preferred Source',
+					'url': '/wp-content/projects/creatives/google-preferred/v1/script.js',
+					'conditions': [
+						{
+							'key': 'environment',
+							'match': ['dev', 'stag']
+						},
+						{
+							'key': 'language',
+							'match': ['-US', '-IN']	// Google's Preferred Source is only available in the U.S. and India
+						},
+					]
+				},
+				{
+					'id': 'google-preferred-v2',
+					'label': 'Google Preferred Source',
+					'url': '/wp-content/projects/creatives/google-preferred/v2/script.js',
+					'conditions': [
+						{
+							'key': 'environment',
+							'match': ['dev', 'stag']
+						},
+						{
+							'key': 'language',
+							'match': ['-US', '-IN']	// Google's Preferred Source is only available in the U.S. and India
+						},
+					]
+				},
 			]
 		},
 		'placement-2': {
