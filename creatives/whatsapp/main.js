@@ -8,8 +8,8 @@ const WhatsAppPromo = {
 			if (_row.flags && (_row.flags.indexOf('hide-social-promo') > -1 || _row.flags.indexOf('hide-telegram-promo') > -1)) {
 				return
 			}
-			const cacheString = window._row && window._row.cacheKey && window._row.cacheKey.projects ? '?cache=' + _row.cacheKey.projects : ''
-			fetch('/wp-content/projects/creatives/whatsapp/style.css' + cacheString).then(response => response.text()).then(stylesheet => {
+			const cacheString = window._row && _row.cacheKey && _row.cacheKey.projects ? `?cache=${_row.cacheKey.projects}` : ''
+			fetch(`${_row.cdn}/wp-content/projects/creatives/whatsapp/style.css${cacheString}`).then(response => response.text()).then(stylesheet => {
 				var styleElement = document.createElement('style');
 				styleElement.textContent = stylesheet;
 				document.head.append(styleElement);

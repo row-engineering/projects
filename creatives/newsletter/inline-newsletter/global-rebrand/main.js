@@ -4,8 +4,8 @@ Inline Sticky Newsletter Signup for Article
 
 export const InlineNewsletter = {
 	init() {
-		const cacheString = window._row && window._row.cacheKey && window._row.cacheKey.projects ? '?cache=' + _row.cacheKey.projects : ''
-		fetch(_row.cdn + '/wp-content/projects/creatives/newsletter/inline-newsletter/global-rebrand/style.css' + cacheString).then(response => response.text()).then(stylesheet => {
+		const cacheString = window._row && _row.cacheKey && _row.cacheKey.projects ? `?cache=${_row.cacheKey.projects}` : ''
+		fetch(`${_row.cdn}/wp-content/projects/creatives/newsletter/inline-newsletter/global-rebrand/style.css${cacheString}`).then(response => response.text()).then(stylesheet => {
 			var styleElement = document.createElement('style');
 			styleElement.textContent = stylesheet;
 			document.head.append(styleElement);
