@@ -1,142 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="stylesheet" href="/wp-content/projects/creatives/common/style.css"></link>
-  <style>
+	<link rel="stylesheet" href="/wp-content/projects/creatives/common/style.css"></link>
+	<style>
 	.donate__container {
-        display: grid;
-        grid-template-areas:
-          "smallText"
-          "largeText"
-          "button";
-        padding: 20px;
-        background-color: var(--primary, #0A15F2);
-        border-radius: 10px;
-      }
-
-      .donate__container .subhead {
-        grid-area: smallText;
-        font-size: 12px;
-        font-family: "Input Mono", monospace;
-        text-align: center;
-        color: var(--white, white);
-      }
-
-      .donate__container p {
-        grid-area: largeText;
-        font-family: Moderat, sans-serif;
-        font-size: 22px;
-        font-weight: bold;
-        color: var(--white, white);
-        text-decoration: none;
-        margin: 9px 0 18px;
-        text-align: center;
-      }
-
-      .donate__container a {
-        color: var(--white, white);
-        text-decoration: none;
-      }
-
-      .donate__container .button {
-        display: flex;
-        justify-content: center;
-        grid-area: button;
-        font-size: 12px;
-        font-family: "Input Mono", monospace;
-        letter-spacing: 1px;
-        background-color: var(--white, white);
-        color: var(--primary, #0A15F2);
-        border: 1px solid var(--white, white);
-        border-radius: 5px;
-        height: 23px;
-        line-height: 23px;
-        white-space: nowrap;
-        padding: 0 10px;
-        text-decoration: none;
-        text-align: center;
-        transition: background-color ease-out 150ms, color ease-out 150ms;
-      }
-
-      .donate__container .button span {
-        text-transform: uppercase;
-      }
-
-      .dark-mode .donate__container .button {
-        color: black;
-        background-color: var(--primary, #0A15F2);
-      }
-
-      .dark-mode .donate__container .button:hover {
-        color: var(--primary, #0A15F2);
-        background-color: black;
-      }
-
-      .button:hover {
-        color: var(--white, white);
-        background-color: var(--primary, #0A15F2);
-      }
-
-      @media (min-width: 226px) and (max-width: 236px) {
-        .donate__container p {
-          font-size: 18px;
-        }
-
-        .donate__container {
-          padding: 20px 18px;
-        }
-      }
-
-      @media (min-width: 237px) and (max-width: 312px) {
-        .donate__container p {
-          font-size: 20px;
-        }
-
-      }
-
-      @media (min-width: 540px) {
-        .donate__container {
-          grid-template-areas:
-            "largeText smallText"
-            "largeText button";
-          padding: 20px 30px;
-          grid-template-columns: auto 1fr;
-          grid-column-gap: 30px;
-        }
-
-        .button {
-          padding: 0 35px;
-        }
-
-        .donate__container p {
-          max-width: 310px;
-          text-align: left;
-          font-size: 22px;
-        }
-
-        .donate__container .subhead {
-          align-self: end;
-          margin-bottom: 10px;
-        }
+		display: grid;
+		grid-template-areas:
+			"smallText"
+			"largeText"
+			"button";
+		padding: 20px;
+		background-color: var(--primary, #0A15F2);
+		border-radius: 10px;
 	}
-  </style>
-    <script src="/wp-content/projects/creatives/common/script.js?1"></script>
-  </head>
+
+	.donate__container .subhead {
+		grid-area: smallText;
+		font-size: 12px;
+		font-family: "Input Mono", monospace;
+		text-align: center;
+		color: var(--white, white);
+	}
+
+	.donate__container p {
+		grid-area: largeText;
+		font-family: Moderat, sans-serif;
+		font-size: 22px;
+		font-weight: bold;
+		color: var(--white, white);
+		text-decoration: none;
+		margin: 9px 0 18px;
+		text-align: center;
+	}
+
+	.donate__container a {
+		color: var(--white, white);
+		text-decoration: none;
+	}
+
+	.donate__container .button {
+		display: flex;
+		justify-content: center;
+		grid-area: button;
+		font-size: 12px;
+		font-family: "Input Mono", monospace;
+		letter-spacing: 1px;
+		background-color: var(--white, white);
+		color: var(--primary, #0A15F2);
+		border: 1px solid var(--white, white);
+		border-radius: 5px;
+		height: 23px;
+		line-height: 23px;
+		white-space: nowrap;
+		padding: 0 10px;
+		text-decoration: none;
+		text-align: center;
+		transition: background-color ease-out 150ms, color ease-out 150ms;
+	}
+
+	.donate__container .button span {
+		text-transform: uppercase;
+	}
+
+	.dark-mode .donate__container .button {
+		color: black;
+		background-color: var(--primary, #0A15F2);
+	}
+
+	.dark-mode .donate__container .button:hover {
+		color: var(--primary, #0A15F2);
+		background-color: black;
+	}
+
+	.button:hover {
+		color: var(--white, white);
+		background-color: var(--primary, #0A15F2);
+	}
+
+	@media (min-width: 226px) and (max-width: 236px) {
+		.donate__container p {
+			font-size: 18px;
+		}
+
+		.donate__container {
+			padding: 20px 18px;
+		}
+	}
+
+	@media (min-width: 237px) and (max-width: 312px) {
+		.donate__container p {
+			font-size: 20px;
+		}
+
+	}
+
+	@media (min-width: 540px) {
+		.donate__container {
+			grid-template-areas:
+				"largeText smallText"
+				"largeText button";
+			padding: 20px 30px;
+			grid-template-columns: auto 1fr;
+			grid-column-gap: 30px;
+		}
+
+		.button {
+			padding: 0 35px;
+		}
+
+		.donate__container p {
+			max-width: 310px;
+			text-align: left;
+			font-size: 22px;
+		}
+
+		.donate__container .subhead {
+			align-self: end;
+			margin-bottom: 10px;
+		}
+	}
+	</style>
+	<script src="/wp-content/projects/creatives/common/script.js?1"></script>
+</head>
 <body>
-    <div class="donate__container">
+	<div class="donate__container">
 		<span class="subhead">Keep our articles free ✨</span>
 		<p>
-		  <a
-			href="https://restofworld.org/donate/2024-sustainer"
-			target="_parent"
-			class="promo-link"
-		  >
-			Support global tech stories that can't be found elsewhere
-		  </a>
+			<a class="promo-link" href="https://restofworld.org/donate/2024-sustainer" target="_parent">
+				Support global tech stories that can't be found elsewhere
+			</a>
 		</p>
-		<a class="button promo-link" target="_parent" href="https://restofworld.org/donate/2024-sustainer">
-		  <span>Donate</span></a
-		>
-	  </div>
-  </body>
+		<a class="button promo-link" href="https://restofworld.org/donate/2024-sustainer" target="_parent">
+			<span>Donate</span>
+		</a>
+	</div>
+</body>
 </html>
