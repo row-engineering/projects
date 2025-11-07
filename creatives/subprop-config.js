@@ -170,13 +170,9 @@ window.subprops_config = {
 				{
 					'id': 'personalized-membership',
 					'url': '/wp-content/projects/creatives/donation/sustainer/main.js',
-					// 'conditions': [{
-					// 	'key': 'time',
-					// 	'match': ['2025-11-15', '2026-01-01']
-					// }]
 					'conditions': [{
-						'key': 'environment',
-						'match': ['stag', 'dev']
+						'key': 'time',
+						'match': ['2025-11-15', '2026-01-01']
 					}]
 				}
 			]
