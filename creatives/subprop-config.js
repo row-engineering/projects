@@ -76,7 +76,7 @@ window.subprops_config = {
 				{
 					'id': 'google-preferred-v1',
 					'label': 'Google Preferred Source',
-					'url': '/wp-content/projects/creatives/google-preferred/v1/script.js',
+					'url': '/wp-content/projects/creatives/google-preferred/v1/script.js?1',
 					'conditions': [
 						{
 							'key': 'environment',
@@ -91,7 +91,7 @@ window.subprops_config = {
 				{
 					'id': 'google-preferred-v2',
 					'label': 'Google Preferred Source',
-					'url': '/wp-content/projects/creatives/google-preferred/v2/script.js',
+					'url': '/wp-content/projects/creatives/google-preferred/v2/script.js?1',
 					'conditions': [
 						{
 							'key': 'environment',

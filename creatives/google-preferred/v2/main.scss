@@ -31,6 +31,10 @@
 
 				.gpf-subheader {
 					color: var(--pumice, $pumice);
+
+					.nowrap {
+						white-space: nowrap;
+					}
 				}
 			}
 		}
