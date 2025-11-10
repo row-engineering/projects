@@ -74,16 +74,50 @@ window.subprops_config = {
 		'placement-1': {
 			'units': [
 				{
+					'id': 'google-preferred-v1',
+					'label': 'Google Preferred Source',
+					'url': '/wp-content/projects/creatives/google-preferred/v1/script.js',
+					'conditions': [
+						{
+							'key': 'environment',
+							'match': ['dev', 'stag']
+						},
+						{
+							'key': 'language',
+							'match': ['-US', '-IN']	// Google's Preferred Source is only available in the U.S. and India
+						},
+					]
+				},
+				{
+					'id': 'google-preferred-v2',
+					'label': 'Google Preferred Source',
+					'url': '/wp-content/projects/creatives/google-preferred/v2/script.js',
+					'conditions': [
+						{
+							'key': 'environment',
+							'match': ['dev', 'stag']
+						},
+						{
+							'key': 'language',
+							'match': ['-US', '-IN']	// Google's Preferred Source is only available in the U.S. and India
+						},
+					]
+				},
+			]
+		},
+		'placement-2': {
+			'units': [
+				{
 					'id': 'related',
 					'url': '/wp-content/projects/creatives/recirc/related/script.js'
 				},
 				{
 					'id': 'read-more',
 					'url': '/wp-content/projects/creatives/recirc/read-more/script.js'
-				}
+				},
 			]
 		},
-		'placement-2': {
+		'placement-3': {
 			'units': [
 				{
 					'id': 'rss',
@@ -106,16 +140,7 @@ window.subprops_config = {
 				{
 					'id': 'inline-newsletter__container--global',
 					'url': '/wp-content/projects/creatives/newsletter/inline-newsletter/global-rebrand/script.js',
-				}
-			]
-		},
-		'placement-3': {
-			'units': [
-				{
-					'id': 'charts',
-					'label': 'Charts',
-					'url': '/wp-content/projects/creatives/charts/index.html?1'
-				},		
+				}		
 			]
 		},
 		'placement-4': {

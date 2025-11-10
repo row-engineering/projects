@@ -1,152 +1,143 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="stylesheet" href="/wp-content/projects/creatives/common/style.css"></link>
-  <style>
+	<link rel="stylesheet" href="/wp-content/projects/creatives/common/style.css"></link>
+	<style>
 	.donate__container {
-        display: flex;
-				justify-content: space-between;
-				flex-direction: column;
-        padding: 28px;
-        background-color: var(--white, white);
-        border-radius: 5px;
-				border: 1px solid var(--primary, #0A15F2);
-      }
-
-			.donate--text p {
-      font-size: 18px;
-				font-family: Moderat, sans-serif;
-				text-align: center;
-				color: var(--black, black);
-				margin: 0 auto;
-				max-width: 250px;
-			}
-
-      .donate--text p:nth-child(2) {
-        font-weight: bold;
-				margin-bottom: 15px;
-      }
-
-      .donate__container a {
-        color: var(--black, black);
-        text-decoration: none;
-      }
-
-      .donate__container .button {
-        display: flex;
-        justify-content: center;
-        grid-area: button;
-        font-size: 12px;
-        font-family: "Input Mono", monospace;
-        letter-spacing: 0;
-        background-color: var(--primary, #0A15F2);
-        color: var(--white, white);
-        border: 1px solid var(--primary, #0A15F2);
-        border-radius: 5px;
-        height: 28px;
-        line-height: 28px;
-        white-space: nowrap;
-        padding: 0 18px;
-        text-decoration: none;
-        text-align: center;
-        transition: background-color ease-out 150ms, color ease-out 150ms;
-				max-width: 128px;
-    		margin: auto;
-
-      }
-
-      .donate__container .button span {
-        text-transform: uppercase;
-      }
-
-			.dark-mode .donate__container {
-			background-color: #111111;
-			}
-
-      .dark-mode .donate__container .button {
-      color: #111111;
-        background-color: var(--primary, #0A15F2);
-      }
-
-      .dark-mode .donate__container .button:hover {
-        color: var(--primary, #0A15F2);
-      background-color: #111111;
-      }
-
-      .button:hover {
-        background-color: var(--white, white);
-        color: var(--primary, #0A15F2);
-      }
-
-      @media (min-width: 570px) {
-        .donate__container {
-          padding: 20px 30px;
-          grid-column-gap: 30px;
-					flex-direction: row;
-        }
-
-        .donate__container .button {
-          padding: 0 25px;
-					margin-right: 0;
-        }
-
-        .donate__container p {
-          max-width: none;
-          text-align: left;
-          font-size: 18px;
-        }
-
-				.donate__container p:nth-child(2) {
-					margin-bottom: 0;
-				}
-
-				.donate__container p br {
-					display: none;
-				}
+		display: flex;
+		justify-content: space-between;
+		flex-direction: column;
+		padding: 28px;
+		background-color: var(--white, white);
+		border-radius: 5px;
+		border: 1px solid var(--primary, #0A15F2);
 	}
-  </style>
-    <script src="/wp-content/projects/creatives/common/script.js?1"></script>
-    <script> 
-      document.addEventListener("DOMContentLoaded", function () {
-        const urlParams = new URLSearchParams(location.search);
-        const viewFrom = urlParams.get('location');
-        let links = document.querySelectorAll("a");
-        links.forEach((link) => {
-          link.href =
-            link.href +
-            "?utm_location=" +
-            viewFrom +
-            "_promo&utm_campaign=membership";
-        });
-      })
-  </script>  
+
+	.donate--text p {
+	font-size: 18px;
+		font-family: Moderat, sans-serif;
+		text-align: center;
+		color: var(--black, black);
+		margin: 0 auto;
+		max-width: 250px;
+	}
+
+	.donate--text p:nth-child(2) {
+		font-weight: bold;
+		margin-bottom: 15px;
+	}
+
+	.donate__container a {
+		color: var(--black, black);
+		text-decoration: none;
+	}
+
+	.donate__container .button {
+		display: flex;
+		justify-content: center;
+		grid-area: button;
+		font-size: 12px;
+		font-family: "Input Mono", monospace;
+		letter-spacing: 0;
+		background-color: var(--primary, #0A15F2);
+		color: var(--white, white);
+		border: 1px solid var(--primary, #0A15F2);
+		border-radius: 5px;
+		height: 28px;
+		line-height: 28px;
+		white-space: nowrap;
+		padding: 0 18px;
+		text-decoration: none;
+		text-align: center;
+		transition: background-color ease-out 150ms, color ease-out 150ms;
+		max-width: 128px;
+		margin: auto;
+
+	}
+
+	.donate__container .button span {
+		text-transform: uppercase;
+	}
+
+	.dark-mode .donate__container {
+	background-color: #111111;
+	}
+
+	.dark-mode .donate__container .button {
+	color: #111111;
+		background-color: var(--primary, #0A15F2);
+	}
+
+	.dark-mode .donate__container .button:hover {
+		color: var(--primary, #0A15F2);
+	background-color: #111111;
+	}
+
+	.button:hover {
+		background-color: var(--white, white);
+		color: var(--primary, #0A15F2);
+	}
+
+	@media (min-width: 570px) {
+		.donate__container {
+			padding: 20px 30px;
+			grid-column-gap: 30px;
+			flex-direction: row;
+		}
+
+		.donate__container .button {
+			padding: 0 25px;
+			margin-right: 0;
+		}
+
+		.donate__container p {
+			max-width: none;
+			text-align: left;
+			font-size: 18px;
+		}
+
+		.donate__container p:nth-child(2) {
+			margin-bottom: 0;
+		}
+
+		.donate__container p br {
+			display: none;
+		}
+	}
+	</style>
+	<script src="/wp-content/projects/creatives/common/script.js?1"></script>
+	<script> 
+		document.addEventListener("DOMContentLoaded", function () {
+			const urlParams = new URLSearchParams(location.search);
+			const viewFrom = urlParams.get('location');
+			let links = document.querySelectorAll("a");
+			links.forEach((link) => {
+				link.href =
+					link.href +
+					"?utm_location=" +
+					viewFrom +
+					"_promo&utm_campaign=membership";
+			});
+		})
+	</script>  
 </head>
 <body>
-    <div class="donate__container">
-			<div class="donate--text">
-				<p>
-					<a
-					href="https://restofworld.org/donate/"
-					target="_parent"
-					class="promo-link"
-					>
-					Join our global </br>community of tech readers.
-					</a>
-				</p>
+	<div class="donate__container">
+		<div class="donate--text">
 			<p>
-				<a
-				href="https://restofworld.org/donate/"
-				target="_parent"
-				class="promo-link"
-				>
-				Become a member today.
+				<a class="promo-link" href="https://restofworld.org/donate/" target="_parent">
+					Join our global </br>community of tech readers.
 				</a>
 			</p>
-	
-			</div>
-		<a class="button promo-link" target="_parent" href="https://restofworld.org/donate/">
-		  <span>Donate Now</span></a
-		>
-	  </div>
-  </body>
+			<p>
+				<a class="promo-link" href="https://restofworld.org/donate/" target="_parent">
+					Become a member today.
+				</a>
+			</p>
+		</div>
+		<a class="button promo-link" href="https://restofworld.org/donate/" target="_parent">
+			<span>Donate Now</span>
+		</a>
+	</div>
+</body>
 </html>

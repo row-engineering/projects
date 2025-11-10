@@ -1,0 +1,73 @@
+@import '../../../global/variables';
+@import '../../../global/helpers';
+
+.placement.google-preferred-v1 {
+	@include right-rail;
+
+	@media (min-width: $fullwell) {
+		max-width: 300px;
+	}
+
+	.gpf {
+		&-container {
+			display: grid;
+			grid-template-columns: 40px 1fr;
+			gap: 20px;
+			padding: 20px 0px;
+			border-top: $default-border;
+			border-bottom: 3px solid var(--primary);
+			text-decoration: none;
+
+			&:hover {
+				.gpf-logo {
+					background-color: var(--primary);
+				}
+
+				.gpf-header {
+					color: var(--primary);
+					text-decoration: underline;
+				}
+
+				.gpf-subheader {
+					color: var(--ash, $ash);
+				}
+			}
+		}
+
+		&-logo {
+			background-color: var(--body);
+			align-self: flex-start;
+			height: 40px;
+			padding: 8px;
+			border: $default-border;
+			border-radius: 50%;
+			transition: background-color 150ms ease;
+
+			img {
+				width: 100%;
+				height: 100%;
+			}
+		}
+
+		&-header,
+		&-subheader {
+			font-family: $sans-serif;
+		}
+
+		&-header {
+			color: var(--black, black);
+			font-size: 1.8rem;
+			line-height: 1;
+			font-weight: bold;
+			margin-bottom: 5px;
+			transition: color 150ms ease;
+		}
+
+		&-subheader {
+			color: var(--ash, $ash);
+			font-size: 1.4rem;
+			line-height: 1.3;
+			margin: 0;
+		}
+	}
+}
