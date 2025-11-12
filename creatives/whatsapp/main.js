@@ -56,12 +56,13 @@ const WhatsAppPromo = {
 		if (container) {
 			const fireGAViewEvent = function (entries) {
 				entries.forEach((entry) => {
-					gtag('event', 'view_promo', {
-						type: 'whatsapp',
-						non_interaction: true
-					})
-					const el = entry.target
-					observer.unobserve(el)
+					if (entry.isIntersecting) {
+						gtag('event', 'view_promo', {
+							type: 'whatsapp',
+							non_interaction: true
+						})
+						observer.unobserve(entry.target)
+					}
 				})
 			}
 			const observer = new IntersectionObserver((entries) => fireGAViewEvent(entries))

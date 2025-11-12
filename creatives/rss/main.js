@@ -55,13 +55,14 @@ const RSSPromo = {
 		if (container) {
 			const fireGAViewEvent = function (entries) {
 				entries.forEach((entry) => {
-					gtag('event', 'view_promo', {
-						type: 'rss',
-						referrer: document.referrer,
-						non_interaction: true
-					})
-					const el = entry.target
-					observer.unobserve(el)
+					if (entry.isIntersecting) {
+						gtag('event', 'view_promo', {
+							type: 'rss',
+							referrer: document.referrer,
+							non_interaction: true
+						})
+						observer.unobserve(entry.target)
+					}
 				})
 			}
 			const observer = new IntersectionObserver((entries) => fireGAViewEvent(entries))
