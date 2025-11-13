@@ -59,7 +59,7 @@ h3.post-header__text__dek {
 
 .post-subheader__meta-date {
 	padding-bottom: 15px;
-	border-bottom: 3px solid #242EF7;
+	border-bottom: 3px solid var(--primary);
 	font-size: 10px;
 	letter-spacing: 1px;
 }
@@ -98,7 +98,7 @@ footer.footer,
 	padding-top: 0px;
 	padding-left: 0px;
 	font-family: "Input Mono", "SFMono-Regular", "Roboto Mono", "Lucida Console", Monaco, Courier, monospace;
-	color: #242EF7;
+	color: var(--primary);
 	font-size: 14px;
 	letter-spacing: 1px;
 	text-transform: uppercase;
@@ -170,7 +170,7 @@ footer.footer,
 #ibmf-share-tools h4 {
 	order: -1;
 	display: inline-block;
-	border-bottom: 1px solid #242EF7;
+	border-bottom: 1px solid var(--primary);
 	font-family: "Input Mono", "SFMono-Regular", "Roboto Mono", "Lucida Console", Monaco, Courier, monospace;
 	font-size: 0.81em;
 	font-style: normal;
