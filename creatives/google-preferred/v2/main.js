@@ -34,7 +34,7 @@ const GooglePreferredPromo = {
 				</div>
 				<div class="gpf-content">
 					<div class="gpf-header">Add us on Google</div>
-					<p class="gpf-subheader">Add Rest of World as a <span class="nowrap">source — see</span> more of the world when you search.</p>
+					<p class="gpf-subheader">Add Rest of World as a preferred <span class="nowrap">source — get</span> global search results.</p>
 				</div>
 			</a>
 		`
