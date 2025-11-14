@@ -1,12 +1,12 @@
 @import '../../global/variables';
 @import '../../global/helpers';
 
-.page.page--archive {
-  	/*** COLOR PALETTE ***/
-    --mast-accent: #3AB091;
-    --primary: #3AB091;
-    --accent: #F4E3FF;
-    --body: #FBF3FF;
+.page.page--series {
+  /*** COLOR PALETTE ***/
+  --mast-accent: #3AB091;
+  --primary: #3AB091;
+  --accent: #F4E3FF;
+  --body: #FBF3FF;
     --secondary-light: #87FFE2;
 
   .archive-content__desc {
