@@ -39,8 +39,8 @@ window.subprops_config = {
 			'units': [
 				{
 					'id': 'giving-tuesday',
-					'label': 'End of Year Promo',
-					'url': '/wp-content/projects/creatives/donation/giving-tuesday/homepage/index.html?2',
+					'label': 'Giving Tuesday',
+					'url': '/wp-content/projects/creatives/donation/giving-tuesday/homepage/index.html?5',
 					'conditions': [{
 						'key': 'environment',
 						'match': ['dev', 'stag']
@@ -176,7 +176,7 @@ window.subprops_config = {
 				{
 					'id': 'giving-tuesday',
 					'label': 'Giving Tuesday',
-					'url': '/wp-content/projects/creatives/donation/giving-tuesday/article/index.html?2',
+					'url': '/wp-content/projects/creatives/donation/giving-tuesday/article/index.html?3',
 					'conditions': [{
 						'key': 'environment',
 						'match': ['dev', 'stag']
