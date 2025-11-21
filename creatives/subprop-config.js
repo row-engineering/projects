@@ -38,12 +38,12 @@ window.subprops_config = {
 		'hp_banner_promo': {
 			'units': [
 				{
-					'id': 'end-of-year',
+					'id': 'giving-tuesday',
 					'label': 'End of Year Promo',
-					'url': '/wp-content/projects/creatives/donation/end-of-year/homepage/index.html?1',
+					'url': '/wp-content/projects/creatives/donation/giving-tuesday/homepage/index.html?2',
 					'conditions': [{
-						'key': 'time',
-						'match': ['2024-12-26', '2025-01-01']
+						'key': 'environment',
+						'match': ['dev', 'stag']
 					}]
 				}
 			]
@@ -174,12 +174,12 @@ window.subprops_config = {
 		'article_banner_promo': {
 			'units': [
 				{
-					'id': 'end-of-year',
-					'label': 'End of Year Promo',
-					'url': '/wp-content/projects/creatives/donation/end-of-year/article/index.html?1',
+					'id': 'giving-tuesday',
+					'label': 'Giving Tuesday',
+					'url': '/wp-content/projects/creatives/donation/giving-tuesday/article/index.html?2',
 					'conditions': [{
-						'key': 'time',
-						'match': ['2024-12-26', '2025-01-01']
+						'key': 'environment',
+						'match': ['dev', 'stag']
 					}]
 				}
 			]
