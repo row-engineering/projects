@@ -11,7 +11,11 @@ document.addEventListener('DOMContentLoaded', function () {
   const viewFrom = params.get('placement');
 	const promo = params.get('promo')
   container = document.querySelector('body > *'); // searches for first child / container element of iframe
-  let data = { width: container.clientWidth, height: container.clientHeight + 15, placement: viewFrom, promo: promo };
+  
+  // Giving Tuesday background weirdness means we have to remove additional 15px height
+  const extraHeight = promo === 'giving-tuesday' ? 0 : 15;
+  
+  let data = { width: container.clientWidth, height: container.clientHeight + extraHeight, placement: viewFrom, promo: promo };
   window.parent.postMessage(JSON.stringify(data), location.origin);
 });
 
@@ -19,7 +23,10 @@ window.addEventListener('resize', () => {
   const params = new URLSearchParams(location.search)
   const viewFrom = params.get('placement')
   const promo = params.get('promo')
-  let data = { width: container.clientWidth, height: container.clientHeight + 15, placement: viewFrom, promo: promo };
+
+  const extraHeight = promo === 'giving-tuesday' ? 0 : 15;
+
+  let data = { width: container.clientWidth, height: container.clientHeight + extraHeight, placement: viewFrom, promo: promo };
   window.parent.postMessage(JSON.stringify(data), location.origin);
 });
 
