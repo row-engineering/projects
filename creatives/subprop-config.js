@@ -42,8 +42,8 @@ window.subprops_config = {
 					'label': 'Giving Tuesday',
 					'url': '/wp-content/projects/creatives/donation/giving-tuesday/homepage/index.html?5',
 					'conditions': [{
-						'key': 'environment',
-						'match': ['dev', 'stag']
+						'key': 'time',
+						'match': ['2025-12-02', '2025-12-03']
 					}]
 				}
 			]
@@ -178,8 +178,8 @@ window.subprops_config = {
 					'label': 'Giving Tuesday',
 					'url': '/wp-content/projects/creatives/donation/giving-tuesday/article/index.html?3',
 					'conditions': [{
-						'key': 'environment',
-						'match': ['dev', 'stag']
+						'key': 'time',
+						'match': ['2025-12-02', '2025-12-03']
 					}]
 				}
 			]
