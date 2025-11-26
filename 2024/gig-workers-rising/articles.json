@@ -6,7 +6,7 @@
 		{
 			"title": "Beauticians in India",
 			"videoId": "712164428",
-			"thumbnailSrc": "https://149346090.v2.pressablecdn.com/wp-content/projects/2024/gig-workers-rising/assets/hyderabad-india.jpg",
+			"thumbnailSrc": "/wp-content/projects/2024/gig-workers-rising/assets/hyderabad-india.jpg",
 			"releaseMonth": "July",
 			"id": {
 				"prod": 74212,
@@ -17,7 +17,7 @@
 		{
 			"title": "Extreme weather in Vietnam",
 			"videoId": "1006381264",
-			"thumbnailSrc": "https://149346090.v2.pressablecdn.com/wp-content/projects/2024/gig-workers-rising/assets/HCMC.jpg",
+			"thumbnailSrc": "/wp-content/projects/2024/gig-workers-rising/assets/HCMC.jpg",
 			"releaseMonth": "September",
 			"id": {
 				"prod": 75686,
@@ -28,7 +28,7 @@
 		{
 			"title": "Crime in South Africa",
 			"videoId": "1019280332",
-			"thumbnailSrc": "https://149346090.v2.pressablecdn.com/wp-content/projects/2024/gig-workers-rising/assets/johannesburg-south-africa.jpg",
+			"thumbnailSrc": "/wp-content/projects/2024/gig-workers-rising/assets/johannesburg-south-africa.jpg",
 			"releaseMonth": "October",
 			"id": {
 				"prod": 77275,
@@ -39,7 +39,7 @@
 		{
 			"title": "Safety in Mexico",
 			"videoId": "1030469171",
-			"thumbnailSrc": "https://149346090.v2.pressablecdn.com/wp-content/projects/2024/gig-workers-rising/assets/CDMX.jpg",
+			"thumbnailSrc": "/wp-content/projects/2024/gig-workers-rising/assets/CDMX.jpg",
 			"releaseMonth": "November",
 			"id": {
 				"prod": 78507,
