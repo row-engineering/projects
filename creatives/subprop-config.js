@@ -88,10 +88,6 @@ window.subprops_config = {
 					'url': '/wp-content/projects/creatives/google-preferred/v2/script.js',
 					'conditions': [
 						{
-							'key': 'environment',
-							'match': ['dev', 'stag']
-						},
-						{
 							'key': 'language',
 							'match': ['-US', '-IN']	// Google's Preferred Source is only available in the U.S. and India
 						},
