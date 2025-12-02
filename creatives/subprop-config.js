@@ -42,8 +42,8 @@ window.subprops_config = {
 					'label': 'End of Year',
 					'url': '/wp-content/projects/creatives/donation/end-of-year/homepage/index.html',
 					'conditions': [{
-						'key': 'environment',
-						'match': ['dev', 'stag']
+						'key': 'time',
+						'match': ['2025-12-30', '2025-12-31']
 					}]
 				}
 			]
@@ -174,8 +174,8 @@ window.subprops_config = {
 					'label': 'End of Year',
 					'url': '/wp-content/projects/creatives/donation/end-of-year/article/index.html',
 					'conditions': [{
-						'key': 'environment',
-						'match': ['dev', 'stag']
+						'key': 'time',
+						'match': ['2025-12-30', '2025-12-31']
 					}]
 				}
 			]
