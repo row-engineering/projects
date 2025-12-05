@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const params = new URLSearchParams(location.search);
   const darkMode = params.get('dark');
 
-  let body = document.documentElement
+  const body = document.documentElement
   if (darkMode === 'true') {
     body.classList.add('dark-mode')
   }
@@ -11,11 +11,8 @@ document.addEventListener('DOMContentLoaded', function () {
   const viewFrom = params.get('placement');
 	const promo = params.get('promo')
   container = document.querySelector('body > *'); // searches for first child / container element of iframe
-  
-  // Giving Tuesday background weirdness means we have to remove additional 15px height
-  const extraHeight = promo === 'giving-tuesday' ? 0 : 15;
-  
-  let data = { width: container.clientWidth, height: container.clientHeight + extraHeight, placement: viewFrom, promo: promo };
+
+  const data = { width: container.offsetWidth, height: container.offsetHeight, placement: viewFrom, promo: promo };
   window.parent.postMessage(JSON.stringify(data), location.origin);
 });
 
@@ -24,15 +21,13 @@ window.addEventListener('resize', () => {
   const viewFrom = params.get('placement')
   const promo = params.get('promo')
 
-  const extraHeight = promo === 'giving-tuesday' ? 0 : 15;
-
-  let data = { width: container.clientWidth, height: container.clientHeight + extraHeight, placement: viewFrom, promo: promo };
+  const data = { width: container.offsetWidth, height: container.offsetHeight, placement: viewFrom, promo: promo };
   window.parent.postMessage(JSON.stringify(data), location.origin);
 });
 
 window.addEventListener('message', (e) => {
   if (e.origin !== location.origin || !e.data) return;
-  
+
   let msg
   if (e.data.constructor === Object) {
     msg = e.data

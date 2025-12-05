@@ -10,8 +10,8 @@ window.subprops_config = {
 					'label': 'Merch',
 					'url': '/wp-content/projects/creatives/merch/index.html?1',
 					'conditions': [{
-						'key': 'time',
-						'match': ['2025-11-04', '2025-11-25']
+						'key': 'environment',
+						'match': ['stag', 'dev']
 					}]
 				},
 				{
@@ -19,8 +19,8 @@ window.subprops_config = {
 					'label': 'Charts',
 					'url': '/wp-content/projects/creatives/charts/index.html?1',
 					'conditions': [{
-						'key': 'time',
-						'match': ['2025-11-04', '2025-11-25']
+						'key': 'environment',
+						'match': ['stag', 'dev']
 					}]
 				}
 			]
@@ -45,6 +45,28 @@ window.subprops_config = {
 						'key': 'time',
 						'match': ['2025-12-30', '2025-12-31']
 					}]
+				},
+				{
+					'id': 'giving-tuesday',
+					'label': 'Giving Tuesday',
+					'url': '/wp-content/projects/creatives/donation/giving-tuesday/homepage/index.html',
+					'conditions': [{
+						'key': 'environment',
+						'match': ['stag', 'dev']
+					}]
+				}
+			]
+		},
+		'hp_promo_1': {
+			'units': [
+				{
+					'id': 'merch',
+					'label': 'Merch',
+					'url': '/wp-content/projects/creatives/merch/index.html?1',
+					'conditions': [{
+						'key': 'environment',
+						'match': ['stag', 'dev']
+					}]
 				}
 			]
 		},
@@ -55,14 +77,36 @@ window.subprops_config = {
 					'label': 'Merch',
 					'url': '/wp-content/projects/creatives/merch/index.html?1',
 					'conditions': [{
-						'key': 'time',
-						'match': ['2025-11-04', '2025-11-25']
+						'key': 'environment',
+						'match': ['stag', 'dev']
 					}]
 				}
 			]
 		}
 	},
 	'article': {
+		'article_banner_promo': {
+			'units': [
+				{
+					'id': 'end-of-year',
+					'label': 'End of Year',
+					'url': '/wp-content/projects/creatives/donation/end-of-year/article/index.html',
+					'conditions': [{
+						'key': 'time',
+						'match': ['2025-12-30', '2025-12-31']
+					}]
+				},
+				{
+					'id': 'giving-tuesday',
+					'label': 'Giving Tuesday',
+					'url': '/wp-content/projects/creatives/donation/giving-tuesday/article/index.html?1',
+					'conditions': [{
+						'key': 'environment',
+						'match': ['stag', 'dev']
+					}]
+				}
+			]
+		},
 		'content': {
 			'units': [
 				{
@@ -130,11 +174,20 @@ window.subprops_config = {
 				{
 					'id': 'inline-newsletter__container--global',
 					'url': '/wp-content/projects/creatives/newsletter/inline-newsletter/global-rebrand/script.js',
-				}		
+				}
 			]
 		},
 		'placement-4': {
 			'units': [
+				{
+					'id': 'longreads-iframe',
+					'label': 'Longreads',
+					'url': '/wp-content/projects/creatives/audio/longreads-iframe/index.html?1',
+					'conditions': [{
+						'key': 'environment',
+						'match': ['stag', 'dev']
+					}]
+				},
 				{
 					'id': 'whatsapp',
 					'url': '/wp-content/projects/creatives/whatsapp/script.js',
@@ -157,25 +210,21 @@ window.subprops_config = {
 		'placement-6': {
 			'units': [
 				{
+					'id': 'donation-1',
+					'label': 'Donation Promo',
+					'url': '/wp-content/projects/creatives/donation/donation-1/index.html?1',
+					'conditions': [{
+						'key': 'environment',
+						'match': ['stag', 'dev']
+					}]
+				},
+				{
 					'id': 'donation-2',
 					'label': 'Donation Promo',
 					'url': '/wp-content/projects/creatives/donation/donation-2/index.html?1',
 					'conditions': [{
 						'key': 'environment',
 						'match': ['stag', 'dev']
-					}]
-				}
-			]
-		},
-		'article_banner_promo': {
-			'units': [
-				{
-					'id': 'end-of-year',
-					'label': 'End of Year',
-					'url': '/wp-content/projects/creatives/donation/end-of-year/article/index.html',
-					'conditions': [{
-						'key': 'time',
-						'match': ['2025-12-30', '2025-12-31']
 					}]
 				}
 			]
