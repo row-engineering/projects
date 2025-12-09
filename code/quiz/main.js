@@ -81,7 +81,7 @@ import shuffle from '../../shared/utils/shuffle'
 
 			while (el && !nextQuestion && !endOfSection) {
 				if (el.tagName.toLowerCase() === 'h3') {
-					questionData.question = el.innerHTML.replace(/^[\d]+\.\s/, '')
+					questionData.question = el.innerHTML.replaceAll(/(<strong>)|(<\/strong>)/g, '').replace(/^[\d]+\.\s/, '')
 				} else if (el.tagName.toLowerCase() === 'p') {
 					if (!questionData.contextHTML) questionData.contextHTML = ''
 					questionData.contextHTML += el.outerHTML
@@ -115,12 +115,12 @@ import shuffle from '../../shared/utils/shuffle'
 			while (el && !nextAnswer && !endOfSection) {
 				if (el.tagName.toLowerCase() === 'h3') {
 					const questionNumber = el.innerText.match(/^[\d]+/)
-					const answer = el.innerHTML.replace(/^[\d]+\.\s/, '')
+					const answer = el.innerHTML.replace(/^[\d]+\.\s/, '').trim()
 					const answerIdx = letterIdx.indexOf(answer)
 
-					if (questionNumber) {
+					if (questionNumber && answerIdx >= 0) {
 						const questionIdx = parseInt(questionNumber[0]) - 1
-						if (this.questions[questionIdx]) {
+						if (this.questions[questionIdx] && this.questions[questionIdx].options[answerIdx]) {
 							this.questions[questionIdx].options[answerIdx].correct = true
 						}
 					}
