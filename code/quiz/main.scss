@@ -12,21 +12,26 @@ $wrong-red: #D74E45;
 	/*********
 	*	HEADER *
 	*********/
-	.post-header {
-		max-width: $content-width;
-		margin: 0 auto;
-
-		&__image {
+	.post {
+		&-header,
+		&-header__image,
+		&-image-credit {
 			max-width: $content-width;
-			max-height: calc($content-width / 16 * 9);
+		}
+
+		&-header,
+		&-header__image {
 			margin: 0 auto;
 		}
-	}
 
-	@media (min-width: $fullwell) {
-		.post-image-credit {
-			max-width: $content-width;
-			margin: 0 calc(50% - #{$half-content-width});
+		&-header__image {
+			max-height: calc($content-width / 16 * 9);
+		}
+	
+		@media (min-width: $fullwell) {
+			&-image-credit {
+				margin: 0 calc(50% - #{$half-content-width});
+			}
 		}
 	}
 	
@@ -36,7 +41,7 @@ $wrong-red: #D74E45;
 	ol.quiz-questions {
 		padding-left: 0;
 		margin-top: 30px;
-    	border-bottom: 1px solid var(--black, black);
+		border-bottom: 1px solid var(--black, black);
 
 		.quiz-q {
 			font-family: $sans-serif;
@@ -120,7 +125,7 @@ $wrong-red: #D74E45;
 							position: absolute;
 							right: 20px;
 							top: 50%;
-    					transform: translateY(-50%);
+							transform: translateY(-50%);
 						}
 					}
 
@@ -217,7 +222,7 @@ $wrong-red: #D74E45;
 		@media (min-width: $tablet) {
 			.quiz-q::before {
 				left: -40px;
-    		width: 25px;
+				width: 25px;
 			}
 
 			.quiz-q__text {
