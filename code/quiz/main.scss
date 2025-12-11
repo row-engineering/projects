@@ -25,7 +25,7 @@ $wrong-red: #D74E45;
 
 	@media (min-width: $fullwell) {
 		.post-image-credit {
-			max-width: $content-width ;
+			max-width: $content-width;
 			margin: 0 calc(50% - #{$half-content-width});
 		}
 	}
