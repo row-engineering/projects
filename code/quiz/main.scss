@@ -23,13 +23,20 @@ $wrong-red: #D74E45;
 		}
 	}
 
+	@media (min-width: $fullwell) {
+		.post-image-credit {
+			max-width: $content-width;
+			margin: 0 calc(50% - #{$half-content-width});
+		}
+	}
+	
 	/*******
 	*	QUIZ *
 	*******/
 	ol.quiz-questions {
 		padding-left: 0;
 		margin-top: 30px;
-    border-bottom: 1px solid var(--black, black);
+    	border-bottom: 1px solid var(--black, black);
 
 		.quiz-q {
 			font-family: $sans-serif;
