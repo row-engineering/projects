@@ -53,11 +53,11 @@ const PersonalizedPromo = {
 	insert(article) {
 		const container = article.querySelector('.personalized-membership.promo')
 		if (container) {
-			const link = `https://www.restofworld.org/donate/eoy-2025?utm_source=direct&utm_medium=article_promo_${this.isPersonalized ? 'default' : 'personalized'}&utm_campaign=eoy2025`
+			const link = `https://www.restofworld.org/donate/eoy-2025?utm_source=direct&utm_medium=article_promo_${this.isPersonalized ?  'personalized' : 'default'}&utm_campaign=eoy2025`
 			const desc = this.isPersonalized ? 'Our independent reporting is powered by readers like you. We’re trying to raise $30,000 by Dec 31 so we can keep reporting on how AI and tech are shaping everyday life for people around the world. If you care about these stories, help us keep telling them.' : 'Help us report on how AI and technology are transforming lives worldwide. Your donation powers independent, nonprofit journalism that examines tech’s true global impact.'
 
 			const markup = `
-				<div class="sustainer_campaign${this.isPersonalized ? ' personalized' : ''}">
+				<div class="sustainer_campaign${this.isPersonalized ? 'personalized' : 'default'}">
 					<a class="sustainer_campaign-head" href="${link}" target="_parent">
 						<h3 class="subhead">${this.header}</h3>
 					</a>
