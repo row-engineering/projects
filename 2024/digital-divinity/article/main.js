@@ -167,11 +167,11 @@ import shuffle from '../../../shared/utils/shuffle'
 			if (tallestImg) {
 				const atfNav = document.querySelector('.religion-atf')
 				if (tallestImg.complete) {
-					document.body.style = `--atf-height: ${atfNav.clientHeight}px;`
+					document.body.style.setProperty('--atf-height', `${atfNav.clientHeight}px`)
 					document.body.classList.add('ready')
 				} else {
 					tallestImg.addEventListener('load', () => {
-						document.body.style = `--atf-height: ${atfNav.clientHeight}px;`
+						document.body.style.setProperty('--atf-height', `${atfNav.clientHeight}px`)
 						document.body.classList.add('ready')
 					})
 				}

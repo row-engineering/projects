@@ -3,7 +3,7 @@
 
 	function releaseScroll(iframe) {
 		// iframe.closest('figure').style = ''
-		document.body.style = ''
+		document.body.style.setProperty('overflow', '')
 		iframe.scrolling = 'no'
 	}
 
@@ -12,7 +12,7 @@
 			if (r.inFullView(iframe)) {
 				console.log('sticky scroll', iframe)
 				// iframe.closest('figure').style = 'position: sticky'
-				document.body.style = 'overflow: hidden'
+				document.body.style.setProperty('overflow', 'hidden')
 				iframe.scrolling = 'yes'
 			} else {
 				releaseScroll(iframe)

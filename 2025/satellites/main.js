@@ -146,7 +146,7 @@ import ScrollVid from '../../code/scrollvideo/main'
 			const main = document.querySelector('main')
 
 			const lastChapterHeight = main.getBoundingClientRect().bottom - lastChapter.getBoundingClientRect().bottom
-			document.body.style = `--gradient-height: ${Math.round(lastChapterHeight)}px`
+			document.body.style.setProperty('--gradient-height', `${Math.round(lastChapterHeight)}px`)
 		},
 
 		initScrollyTelling() {

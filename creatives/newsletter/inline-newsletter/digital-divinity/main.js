@@ -160,7 +160,8 @@ export const InlineNewsletter = {
 	scrollItAway(element = this.element) {
 		this.isSticky = false
 		const parentElement = element.parentElement
-		document.body.style = `--inl-top-pos: ${parentElement.offsetTop}px; --inl-height: ${parentElement.clientHeight}px`
+		document.body.style.setProperty('--inl-top-pos', `${parentElement.offsetTop}px`)
+		document.body.style.setProperty('--inl-height', `${parentElement.clientHeight}px`)
 		parentElement.classList.remove('inline-newsletter__container--stick')
 		parentElement.classList.add('inline-newsletter__container--scroll')
 

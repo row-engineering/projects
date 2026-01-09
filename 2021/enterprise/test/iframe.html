@@ -22,7 +22,7 @@
 	<div>&nbsp;</div>
 	<script>
 	(function(){
-		document.body.style = 'background-color: #' + ((1<<24)*Math.random() | 0).toString(16) + '';
+		document.body.style.setProperty('background-color', '#' + ((1<<24)*Math.random() | 0).toString(16));
 		document.querySelector('div').innerHTML = '&#' + [ 9731, 8486, 9730, 9733, 9760, 9832, 9874, 9988, 9996, 10006 ].sort(function() {
 			return .5 - Math.random();
 		})[0] + ';'
