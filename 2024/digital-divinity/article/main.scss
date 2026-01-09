@@ -987,6 +987,7 @@ input:focus {
 					top: 1px;
 					left: 1px;
 					overflow: hidden;
+					z-index: -1;
 
 					&,
 					video {
@@ -997,7 +998,6 @@ input:focus {
 						height: 100%;
 						left: 50%;
 						transform: translateX(-50%);
-						z-index: -1;
 					}
 
 					&::after {
