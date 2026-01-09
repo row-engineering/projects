@@ -10,6 +10,7 @@
 
 $gothic: 'PirataOne', $sans-serif;
 $red: #D74E45;
+
 /*************************
 *	HIDE CONTENT TIL READY *
 *************************/
@@ -996,6 +997,7 @@ input:focus {
 						height: 100%;
 						left: 50%;
 						transform: translateX(-50%);
+						z-index: -1;
 					}
 
 					&::after {
