@@ -45,15 +45,6 @@ window.subprops_config = {
 						'key': 'time',
 						'match': ['2025-12-30', '2025-12-31']
 					}]
-				},
-				{
-					'id': 'giving-tuesday',
-					'label': 'Giving Tuesday',
-					'url': '/wp-content/projects/creatives/donation/giving-tuesday/homepage/index.html',
-					'conditions': [{
-						'key': 'environment',
-						'match': ['stag', 'dev']
-					}]
 				}
 			]
 		},
@@ -94,15 +85,6 @@ window.subprops_config = {
 					'conditions': [{
 						'key': 'time',
 						'match': ['2025-12-30', '2025-12-31']
-					}]
-				},
-				{
-					'id': 'giving-tuesday',
-					'label': 'Giving Tuesday',
-					'url': '/wp-content/projects/creatives/donation/giving-tuesday/article/index.html?1',
-					'conditions': [{
-						'key': 'environment',
-						'match': ['stag', 'dev']
 					}]
 				}
 			]
