@@ -162,6 +162,21 @@ window.subprops_config = {
 		'placement-4': {
 			'units': [
 				{
+					'id': 'photo-contest',
+					'label': 'Photo Contest',
+					'url': '/wp-content/projects/creatives/photo-contest/index.html',
+					'conditions': [
+						{
+							'key': 'environment',
+							'match': ['stag', 'dev']
+						},
+						// {
+						// 	'key': 'time',
+						// 	'match': ['2026-01-21', '2026-02-28']
+						// }
+					]
+				},
+				{
 					'id': 'longreads-iframe',
 					'label': 'Longreads',
 					'url': '/wp-content/projects/creatives/audio/longreads-iframe/index.html?1',
@@ -177,17 +192,7 @@ window.subprops_config = {
 			]
 		},
 		'placement-5': {
-			'units': [
-				{
-					'id': 'photo-contest',
-					'label': 'Photo Contest',
-					'url': '/wp-content/projects/creatives/photo-contest/index.html?1',
-					'conditions': [{
-						'key': 'environment',
-						'match': ['stag', 'dev']
-					}]
-				}
-			]
+			'units': []
 		},
 		'placement-6': {
 			'units': [
