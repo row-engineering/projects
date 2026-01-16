@@ -2,8 +2,8 @@
 @import "../../global/variables";
 
 h1.page-heading__title {
-	font-size: 5rem;
-	font-weight: 500;
+	font-size: 5.6rem;
+	line-height: 1.1;
 }
 
 .page-content {
@@ -11,6 +11,7 @@ h1.page-heading__title {
 
 	>p:first-child {
 		text-align: center;
+		font-size: 1.9rem;
 	}
 
 	hr:first-of-type {
@@ -151,11 +152,6 @@ h1.page-heading__title {
 }
 
 @media (min-width: $tablet) {
-	h1.page-heading__title {
-		font-size: 7rem;
-		line-height: 74px;
-	}
-
 	.page-content {
 		.gallery__images-wrapper {
 			.gallery__images {
