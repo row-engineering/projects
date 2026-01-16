@@ -2,14 +2,14 @@
 @import "../../global/variables";
 
 h1.page-heading__title {
-	font-size: 5.6rem;
+	font-size: 3.2rem;
 	line-height: 1.1;
 }
 
 .page-content {
 	margin-top: 20px;
 
-	>p:first-child {
+	> p:first-child {
 		text-align: center;
 		font-size: 1.9rem;
 	}
@@ -152,7 +152,15 @@ h1.page-heading__title {
 }
 
 @media (min-width: $tablet) {
+	h1.page-heading__title {
+		font-size: 5.6rem;
+	}
+
 	.page-content {
+		> p:first-child {
+			font-size: 2rem;
+		}
+
 		.gallery__images-wrapper {
 			.gallery__images {
 				.gallery__image {
@@ -187,7 +195,7 @@ h1.page-heading__title {
 		margin-left: auto;
 		margin-right: auto;
 	}
-	
+
 	body {
 		max-width: none;
 	}
