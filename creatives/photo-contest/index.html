@@ -1,155 +1,119 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="stylesheet" href="/wp-content/projects/creatives/common/style.css"></link>
-  <style>
+	<link rel="stylesheet" href="/wp-content/projects/creatives/common/style.css"></link>
+	<style>
 	.photo-promo__container {
-        display: flex;
-				justify-content: space-between;
-				flex-direction: column;
-        padding: 28px;
-        background-color: var(--white, white);
-        border-radius: 5px;
-				border: 1px solid var(--primary, #0A15F2);
-      }
-
-			.photo-promo--text p {
-      	font-size: 18px;
-				font-family: Moderat, sans-serif;
-				text-align: center;
-				color: var(--black, black);
-				margin: 0 auto;
-				line-height: 1.2;
-			}
-
-      .photo-promo--text p:nth-child(1) {
-        font-weight: bold;
-				padding-bottom: 5px;
-      }
-
-      .photo-promo__container a {
-        color: var(--black, black);
-        text-decoration: none;
-      }
-
-      .photo-promo__container .button {
-        display: flex;
-        justify-content: center;
-        grid-area: button;
-        font-size: 12px;
-        font-family: "Input Mono", monospace;
-        letter-spacing: 0;
-        background-color: var(--primary, #0A15F2);
-        color: var(--white, white);
-        border: 1px solid var(--primary, #0A15F2);
-        border-radius: 5px;
-        height: 28px;
-        line-height: 28px;
-        white-space: nowrap;
-        padding: 0 18px;
-        text-decoration: none;
-        text-align: center;
-        transition: background-color ease-out 150ms, color ease-out 150ms;
-				max-width: 128px;
-    		margin: auto;
-				margin-top: 15px;
-
-      }
-
-			.dark-mode .photo-promo__container {
-			background-color: #111111;
-			}
-
-      .dark-mode .photo-promo__container .button {
-      color: #111111;
-        background-color: var(--primary, #0A15F2);
-      }
-
-      .dark-mode .photo-promo__container .button:hover {
-        color: var(--primary, #0A15F2);
-      background-color: #111111;
-      }
-
-      .button:hover {
-        background-color: var(--white, white);
-        color: var(--primary, #0A15F2);
-      }
-
-      .button span {
-        text-transform: uppercase;
-      }
-
-      @media (min-width: 570px) {
-        .photo-promo__container {
-          padding: 20px 30px;
-          grid-column-gap: 30px;
-					flex-direction: row;
-        }
-
-        .photo-promo__container .button {
-          padding: 0 25px;
-					margin-right: 0;
-					margin-top: auto;
-        }
-
-        .photo-promo__container p {
-          max-width: none;
-          text-align: left;
-          font-size: 18px;
-        }
-
-				.photo-promo__container p:nth-child(2) {
-					margin-bottom: 0;
-				}
-
-				.photo-promo__container p br {
-					display: none;
-				}
+		display: flex;
+		justify-content: space-between;
+		flex-direction: column;
+		padding: 25px;
+		background-color: var(--secondary-light, #E4F3F7);
+		border: 1px solid var(--primary, #242EF7);
+		border-radius: 5px;
 	}
-  </style>
-    <script src="/wp-content/projects/creatives/common/script.js"></script>
-    <script> 
-      document.addEventListener("DOMContentLoaded", function () {
-        const urlParams = new URLSearchParams(location.search);
-        const viewFrom = urlParams.get('location');
-        let links = document.querySelectorAll("a");
-        links.forEach((link) => {
-          link.href =
-            link.href +
-            "?utm_location=" +
-            viewFrom +
-            "_promo&utm_campaign=photo-contest";
-        });
-      })
-  </script>
-  
+
+	.photo-promo--text p {
+		color: var(--black, black);
+		font-family: Moderat, sans-serif;
+		font-size: 1.6rem;
+		line-height: 1.2;
+		text-align: center;
+		margin: 0 auto;
+	}
+
+	.photo-promo--text p:nth-child(1) {
+		font-weight: bold;
+		padding-bottom: 5px;
+	}
+
+	.photo-promo__container a {
+		color: var(--black, black);
+		text-decoration: none;
+	}
+
+	.photo-promo__container .button {
+		display: flex;
+		justify-content: center;
+		font-family: 'Input Mono', monospace;
+		font-size: 12px;
+		line-height: 30px;
+		letter-spacing: .08em;
+		text-transform: uppercase;
+		white-space: nowrap;
+		color: var(--white, white);
+		background-color: var(--primary, #242EF7);
+		min-width: 85px;
+		padding: 0 10px;
+		margin: 15px auto 0;
+		border-radius: 3px;
+		border: 1px solid var(--primary, #242EF7);
+		cursor: pointer;
+		transition: background-color ease-out 150ms, color ease-out 150ms;
+	}
+
+	.photo-promo__container .button:hover {
+		background-color: var(--white, white);
+		color: var(--primary, #242EF7);
+	}
+
+	.dark-mode .photo-promo__container {
+		background-color: #111111;
+	}
+
+	@media (min-width: 570px) {
+		.photo-promo__container {
+			padding: 20px 30px;
+			grid-column-gap: 30px;
+			flex-direction: row;
+			align-items: center;
+		}
+
+		.photo-promo__container p {
+			max-width: none;
+			text-align: left;
+		}
+
+		.photo-promo__container p:nth-child(2) {
+			margin-bottom: 0;
+		}
+
+		.photo-promo__container p br {
+			display: none;
+		}
+
+		.photo-promo__container .button {
+			padding: 0 25px;
+			margin: 0;
+		}
+	}
+	</style>
+		<script src="/wp-content/projects/creatives/common/script.js"></script>
+		<script> 
+			document.addEventListener("DOMContentLoaded", function () {
+				const urlParams = new URLSearchParams(location.search);
+				const viewFrom = urlParams.get('location');
+				let links = document.querySelectorAll("a");
+				links.forEach((link) => {
+					link.href = link.href + "?utm_location=" + viewFrom + "_promo&utm_campaign=photo-contest";
+				});
+			})
+	</script>
+	
 </head>
 <body>
-    <div class="photo-promo__container">
-			<div class="photo-promo--text">
-				<p>
-					<a
-					href="https://restofworld.org/pages/photography-contest-2024/"
-					target="_parent"
-					class="promo-link"
-					>
-					2024 Photography Contest 📷
-					</a>
-				</p>
-			<p>
-				<a
-				href="https://restofworld.org/pages/photography-contest-2024/"
-				target="_parent"
-				class="promo-link"
-				>
-				Show us how technology is impacting your world and win up to $1,000.
-				</a>
-			</p>
-	
-			</div>
-		<a class="button promo-link" target="_parent" href="https://restofworld.org/pages/photography-contest-2024/">
-		  <span>Enter Now</span></a
-		>
-	  </div>
-  </body>
+	<div class="photo-promo__container">
+		<div class="photo-promo--text">
+			<p><a href="https://restofworld.org/pages/photography-contest-2026/" target="_parent" class="promo-link">
+				2026 Photography Contest 📷
+			</a></p>
+			<p><a href="https://restofworld.org/pages/photography-contest-2026/" target="_parent" class="promo-link">
+				Share your best technology photo with us for a chance to win up to $750.
+			</a></p>
+		</div>
+		<a class="button promo-link" target="_parent" href="https://restofworld.org/pages/photography-contest-2026/">
+			Enter Now
+		</a>
+	</div>
+</body>
 </html>
