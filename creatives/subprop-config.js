@@ -35,19 +35,6 @@ window.subprops_config = {
 		},
 	},
 	'home': {
-		'hp_banner_promo': {
-			'units': [
-				{
-					'id': 'end-of-year',
-					'label': 'End of Year',
-					'url': '/wp-content/projects/creatives/donation/end-of-year/homepage/index.html',
-					'conditions': [{
-						'key': 'time',
-						'match': ['2025-12-30', '2025-12-31']
-					}]
-				}
-			]
-		},
 		'hp_promo_1': {
 			'units': [
 				{
@@ -76,27 +63,6 @@ window.subprops_config = {
 		}
 	},
 	'article': {
-		'article_banner_promo': {
-			'units': [
-				{
-					'id': 'end-of-year',
-					'label': 'End of Year',
-					'url': '/wp-content/projects/creatives/donation/end-of-year/article/index.html',
-					'conditions': [{
-						'key': 'time',
-						'match': ['2025-12-30', '2025-12-31']
-					}]
-				}
-			]
-		},
-		'content': {
-			'units': [
-				{
-					'id': 'mobile-sharetools',
-					'url': '/wp-content/projects/creatives/mobile-sharetools/script.js'
-				}
-			]
-		},
 		'placement-1': {
 			'units': [
 				{
@@ -109,25 +75,9 @@ window.subprops_config = {
 					}]
 				},
 				{
-					'id': 'google-preferred-v1',
-					'label': 'Google Preferred Source',
-					'url': '/wp-content/projects/creatives/google-preferred/v1/script.js',
-					'conditions': [{
-						'key': 'language',
-						'match': ['-US', '-IN']	// Google's Preferred Source is only available in the U.S. and India
-					}]
-				},
-				{
-					'id': 'google-preferred-v2',
-					'label': 'Google Preferred Source',
-					'url': '/wp-content/projects/creatives/google-preferred/v2/script.js',
-					'conditions': [
-						{
-							'key': 'language',
-							'match': ['-US', '-IN']	// Google's Preferred Source is only available in the U.S. and India
-						},
-					]
-				},
+					'id': 'inline-newsletter__container--global',
+					'url': '/wp-content/projects/creatives/newsletter/inline-newsletter/global-rebrand/script.js',
+				}
 			]
 		},
 		'placement-2': {
@@ -144,6 +94,24 @@ window.subprops_config = {
 		},
 		'placement-3': {
 			'units': [
+				
+				{
+					'id': 'inline-newsletter__container--global',
+					'url': '/wp-content/projects/creatives/newsletter/inline-newsletter/global-rebrand/script.js',
+					'conditions': [{
+						'key': 'time',
+						'match': ['2026-01-21', '2026-02-29']
+					}]
+				},
+				{
+					'id': 'google-preferred-v1',
+					'label': 'Google Preferred Source',
+					'url': '/wp-content/projects/creatives/google-preferred/v1/script.js',
+					'conditions': [{
+						'key': 'language',
+						'match': ['-US', '-IN']	// Google's Preferred Source is only available in the U.S. and India
+					}]
+				},
 				{
 					'id': 'rss',
 					'label': 'RSS',
@@ -152,19 +120,6 @@ window.subprops_config = {
 						'key': 'referrer',
 						'match': ['reddit.com', 'news.ycombinator.com']
 					}]
-				},
-				{
-					'id': 'merch',
-					'label': 'Merch',
-					'url': '/wp-content/projects/creatives/merch/index.html?1',
-					'conditions': [{
-						'key': 'time',
-						'match': ['2025-11-04', '2025-11-25']
-					}]
-				},
-				{
-					'id': 'inline-newsletter__container--global',
-					'url': '/wp-content/projects/creatives/newsletter/inline-newsletter/global-rebrand/script.js',
 				}
 			]
 		},
