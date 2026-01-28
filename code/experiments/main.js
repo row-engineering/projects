@@ -6,6 +6,12 @@ var labs = {
 			'status': 'active',
 			'id': 'dm'
 		},
+		'follow-author': {
+			'name': 'Follow Authors',
+			'description': 'Displays a follow button on author bylines to get email notified of new articles',
+			'status': 'active',
+			'id': 'fa'
+		},
 		'text-to-speech': {
 			'name': 'Text to Speech',
 			'description': 'Sandbox to use browsers text-to-speech API to allow articles to be read',
@@ -170,9 +176,9 @@ var labs = {
 	addEvents: function() {
 
 		/* Check box to enable/disable experiemnts */
-		var checboxes = document.querySelectorAll('article .lab-item-switch input');
-		for (var i=0; i<checboxes.length; i++) {
-			checboxes[i].addEventListener('click', this.toggleExperiment.bind(this));
+		var checkboxes = document.querySelectorAll('article .lab-item-switch input');
+		for (var i=0; i<checkboxes.length; i++) {
+			checkboxes[i].addEventListener('click', this.toggleExperiment.bind(this));
 		}
 
 		/* Toggle truncated view */
