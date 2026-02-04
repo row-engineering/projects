@@ -66,15 +66,6 @@ window.subprops_config = {
 		'placement-1': {
 			'units': [
 				{
-					'id': 'photo-contest',
-					'label': 'Photo Contest',
-					'url': '/wp-content/projects/creatives/photo-contest/index.html',
-					'conditions': [{
-						'key': 'time',
-						'match': ['2026-01-21', '2026-02-29']
-					}]
-				},
-				{
 					'id': 'inline-newsletter__container--global',
 					'url': '/wp-content/projects/creatives/newsletter/inline-newsletter/global-rebrand/script.js',
 				}
@@ -94,10 +85,10 @@ window.subprops_config = {
 		},
 		'placement-3': {
 			'units': [
-				
 				{
-					'id': 'inline-newsletter__container--global',
-					'url': '/wp-content/projects/creatives/newsletter/inline-newsletter/global-rebrand/script.js',
+					'id': 'photo-contest',
+					'label': 'Photo Contest',
+					'url': '/wp-content/projects/creatives/photo-contest/index.html',
 					'conditions': [{
 						'key': 'time',
 						'match': ['2026-01-21', '2026-02-29']
