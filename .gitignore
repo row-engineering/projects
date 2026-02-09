@@ -2,7 +2,7 @@ node_modules
 .DS_Store
 .idea/
 
-global/
+/global/
 
 **/*/style.min.css
 **/*/script.min.js
