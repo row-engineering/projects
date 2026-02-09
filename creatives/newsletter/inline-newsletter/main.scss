@@ -1,0 +1,213 @@
+@import '../../../global/variables';
+
+.inline-newsletter {
+	display: flex;
+	color: var(--white, white);
+	background: var(--primary);
+	padding: 30px 20px 40px;
+	min-height: 230px;
+	border-radius: 10px;
+
+	.dark-mode:not(.shadow-ban) & {
+		.inline-newsletter__copy-header {
+			color: $hibiscus;
+		}
+
+		.inline-newsletter__form {
+			.form__submit__btn {
+				background: $hibiscus;
+				border: 1px solid $hibiscus;
+
+				&:hover:not(:disabled) {
+					border: 1px solid $hibiscus;
+				}
+			}
+		}
+	}
+
+	&__container {
+		&--stick,
+		&--scroll {
+			.inline-newsletter__close {
+				display: block;
+			}
+		}
+
+		&--stick {
+			position: sticky;
+			top: 20px;
+			z-index: 16;
+		}
+
+		&--scroll {
+			height: var(--inl-height, 230px);
+
+			.inline-newsletter {
+				position: absolute;
+				top: var(--inl-top-pos, 0px);
+				left: 20px;
+				margin-right: auto;
+				margin-left: auto;
+				max-width: $content-width--full;
+				z-index: 14;
+			}
+
+			& ~ .gallery {
+				z-index: 13;
+			}
+		}
+	}
+
+	&__close {
+		display: none;
+		position: absolute;
+		right: 10px;
+		top: 10px;
+		cursor: pointer;
+
+		svg {
+			height: 15px;
+			width: 15px;
+			stroke: var(--white, white);
+		}
+	}
+
+	&__copy {
+		margin-bottom: 10px;
+
+		&-header {
+			font-size: 2rem;
+			font-weight: bold;
+			color: $lotus;
+			line-height: 1.2;
+			margin-bottom: 5px;
+			display: block;
+		}
+
+		&-body {
+			display: block;
+			line-height: 1.4;
+		}
+	}
+
+	&__form {
+		.form {
+			&__field {
+				max-width: 500px;
+				margin-bottom: 15px;
+
+				input {
+					color: $basalt;
+				}
+
+				label {
+					padding: 0;
+					background-color: transparent;
+					color: var(--white, white);
+					border-bottom: 1px solid var(--white, white);
+					line-height: 37px;
+					text-transform: none;
+				}
+
+			}
+
+			&__submit {
+				&,
+				&__success {
+					width: auto;
+				}
+
+				&__success {
+					position: absolute;
+				}
+
+				input.form__submit__btn {
+					color: var(--black, black);
+					background: $lotus;
+					border: 1px solid $lotus;
+					height: 30px;
+					width: auto;
+					min-width: 135px;
+
+					&:hover:not(:disabled) {
+						color: var(--white, white);
+						background: transparent;
+						border: 1px solid $lotus;
+					}
+				}
+			}
+		}
+	}
+
+	&__media {
+		display: none;
+		position: relative;
+		width: 140px;
+		flex-shrink: 0;
+		pointer-events: none;
+
+		figure {
+			position: absolute;
+			bottom: -30px;
+			left: -40px;
+		}
+	}
+
+	@media (min-width: $fullwell) {
+		&__container--scroll .inline-newsletter {
+			left: calc(50vw - $half-content-width);
+			max-width: $content-width;
+		}
+	}
+
+	@media (min-width: $tablet) {
+		&.inline-newsletter--digital-divinity {
+			.inline-newsletter__media figure {
+				width: 105px;
+				right: 25px;
+				top: -18px;
+			}
+		}
+
+		&__form .form__field {
+			max-width: 400px;
+		}
+
+		&__container--stick {
+			top: 70px;
+		}
+
+		&__media {
+			display: block;
+		}
+	}
+
+	@media (min-width: $desktop) {
+	 &__container--scroll {
+		& ~ .image--landscape.image--fullwidth,
+		& ~ .image--screenshot-ios,
+		& ~ .image--screenshot-android {
+			z-index: 13;
+		}
+	 }
+	}
+
+	@media (min-width: $desktop) and (max-width: 1140px) {
+		&__container--scroll .inline-newsletter {
+			left: 270px;
+			max-width: $content-width--min-margin;
+		}
+	}
+
+	@media (min-width: $desktop) and (max-width: 1060px) {
+	.inline-newsletter__media figure {
+			bottom: 2px;
+		}
+	}
+
+	@media (min-width: $maxwidth) {
+		&__container--scroll .inline-newsletter {
+			left: 360px;
+		}
+	}
+}
