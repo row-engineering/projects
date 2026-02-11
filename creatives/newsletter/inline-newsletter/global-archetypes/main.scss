@@ -1,0 +1,16 @@
+@import '../main';
+
+.inline-newsletter {
+	&__copy {
+		text-wrap: balance;
+	}
+
+	@media (min-width: $tablet) {
+		&__content {
+			min-height: 185px;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+		}
+	}
+}
