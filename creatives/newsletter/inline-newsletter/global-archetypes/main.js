@@ -21,11 +21,11 @@ export const InlineNewsletter = {
 				window.addEventListener('loadedNLConfig', () => { if (r.interaction) this.run() })
 			}
 		}
-	
-		window.addEventListener('inserted_article', 
-			(e) => { 
+
+		window.addEventListener('inserted_article',
+			(e) => {
 				this.stopTimer(this.element)
-				this.run(e.detail.article) 
+				this.run(e.detail.article)
 			})
 		},
 
@@ -90,6 +90,7 @@ export const InlineNewsletter = {
 						</div>
 						<div class="inline-newsletter__form">
 							<form data-newsletter-id="${this.nlConfig.id}" class="newsletter-form form form--short form--primary" action="https://gmail.us20.list-manage.com/subscribe/post?u=c76200c89df50977d8e39d720&amp;id=${this.nlConfig.listId}" method="post" data-location="Article Sticky Bar">
+								<div class="newsletter-form__submit__success form__submit__success"></div>
 								<div class="newsletter-form__field form__field form__field--email">
 									<label for="email-sticky">Email</label>
 									<input id="email-sticky" name="email-sticky" type="email" autocomplete="email" required="" onblur="if(this.value==''){this.style.background='transparent';}" onfocus="this.style.background='white'">
@@ -98,7 +99,6 @@ export const InlineNewsletter = {
 								<div class="newsletter-form__submit form__submit">
 									<input class="form__submit__btn" type="submit" value="Subscribe">
 									<input name="b_c76200c89df50977d8e39d720_b91e039431" tabindex="-1" value="" aria-hidden="true" type="hidden">
-									<div class="newsletter-form__submit__success form__submit__success"></div>
 								</div>
 							</form>
 						</div>

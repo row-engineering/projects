@@ -1,10 +1,11 @@
 @import '../../../global/variables';
+@import '../../../global/helpers';
 
 .inline-newsletter {
 	display: flex;
 	color: var(--white, white);
 	background: var(--primary);
-	padding: 30px 20px 40px;
+	padding: 30px 20px;
 	min-height: 230px;
 	border-radius: 10px;
 
@@ -76,16 +77,16 @@
 		margin-bottom: 10px;
 
 		&-header {
+			@include overflow-line-ellipsis(2);
 			font-size: 2rem;
 			font-weight: bold;
 			color: $lotus;
 			line-height: 1.2;
 			margin-bottom: 5px;
-			display: block;
 		}
 
 		&-body {
-			display: block;
+			@include overflow-line-ellipsis(4);
 			line-height: 1.4;
 		}
 	}
