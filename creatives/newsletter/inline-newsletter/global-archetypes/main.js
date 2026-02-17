@@ -3,6 +3,29 @@ Inline Sticky Newsletter Signup for Article
 */
 
 export const InlineNewsletter = {
+	content: {
+		head: {
+			'default': 'Tech reporting from beyond Silicon Valley',
+			'business-driven-insider': 'For leaders who can’t afford regional blind spots',
+			'conscientious-consumer': 'Tech reporting that centers people, not just products',
+			'global-watcher': 'A 360º view of the tech’s most important stories',
+			'skeptic': 'Tech reporting that shows its work'
+		},
+		subhead: {
+			'default': 'See the full picture of how technology is shaping the world. Twice a week, straight to your inbox.',
+			'business-driven-insider': 'Global intelligence on AI, supply chains, and regulatory shifts. In your inbox, twice a week.',
+			'conscientious-consumer': 'Get the essential reads on technology’s real-world impact, in your inbox twice a week.',
+			'global-watcher': 'Tech news from Bengaluru, Abu Dhabi, Lagos and more straight to your inbox, twice a week.',
+			'skeptic': 'On-the-ground reporting from regions most outlets parachute into. In your inbox, twice a week.'
+		},
+		image: [
+			'/wp-content/themes/orbis/static-assets/media/phone-case-cat.png',
+			'/wp-content/themes/orbis/static-assets/media/phone-case-beads.png',
+			'/wp-content/themes/orbis/static-assets/media/phone-case-smiski.png',
+			'/wp-content/themes/orbis/static-assets/media/phone-case-bunny-nl-article.png'
+		]
+	},
+
 	init() {
 		const cacheString = window._row && _row.cacheKey && _row.cacheKey.projects ? `?cache=${_row.cacheKey.projects}` : ''
 		fetch(`${_row.cdn}/wp-content/projects/creatives/newsletter/inline-newsletter/global-archetypes/style.css${cacheString}`).then(response => response.text()).then(stylesheet => {
@@ -11,15 +34,10 @@ export const InlineNewsletter = {
 			document.head.append(styleElement);
 		})
 
-		if (r.interaction && window.nlConfig) {
+		if (r.interaction) {
 			this.run()
 		} else {
-			if (!r.interaction) {
-				window.addEventListener('firstinteraction', () => { if (window.nlConfig) this.run() })
-			}
-			if (!window.nlConfig) {
-				window.addEventListener('loadedNLConfig', () => { if (r.interaction) this.run() })
-			}
+			window.addEventListener('firstinteraction', () => this.run())
 		}
 
 		window.addEventListener('inserted_article',
@@ -31,9 +49,6 @@ export const InlineNewsletter = {
 
 	run(article = document.body) {
 		this.userNLStatus = this.getUserNLStatus()
-		if (!this.userNLStatus.subscribedGlobal) {
-			this.nlConfig = nlConfig['global-archetypes']
-		}
 		const show = this.checkConditions()
 		if (show) {
 			this.insert(article)
@@ -60,36 +75,37 @@ export const InlineNewsletter = {
 				localStorage.setItem('nl', JSON.stringify(this.userNLStatus))
 			}
 		}
-		return this.nlConfig && !hideForNow
+		return !hideForNow
 	},
 
 	insert(article) {
 		const archetype = _row.archetypes.length ? _row.archetypes[0][0] : 'default'
+		const image = this.content.image[Math.floor(Math.random() * this.content.image.length)]
 
 		const container = article.querySelector('.inline-newsletter__container--global:not(.loaded)')
 		if (container) {
 			container.classList.add('loaded')
 			const markup = `
-				<div class="inline-newsletter inline-newsletter--${this.nlConfig.id}">
+				<div class="inline-newsletter inline-newsletter--global">
 					<button class="inline-newsletter__close" aria-label="close newsletter signup">
 						<svg><use xlink:href="#X"></use></svg>
 					</button>
 					<div class="inline-newsletter__media">
 						<figure>
-							<img width="345" height="840" src="${this.nlConfig.image}" alt="Preview of newsletter on mobile device with protective case that looks like a bunny" loading="lazy">
+							<img width="345" height="840" src="${image}" alt="Preview of newsletter on mobile device with protective case that looks like a bunny" loading="lazy">
 						</figure>
 					</div>
 					<div class="inline-newsletter__content">
 						<div class="inline-newsletter__copy">
 							<span class="inline-newsletter__copy-header">
-								${this.nlConfig.head[archetype]}
+								${this.content.head[archetype]}
 							</span>
 							<span class="inline-newsletter__copy-body">
-								${this.nlConfig.subhead[archetype]}
+								${this.content.subhead[archetype]}
 							</span>
 						</div>
 						<div class="inline-newsletter__form">
-							<form data-newsletter-id="${this.nlConfig.id}" class="newsletter-form form form--short form--primary" action="https://gmail.us20.list-manage.com/subscribe/post?u=c76200c89df50977d8e39d720&amp;id=${this.nlConfig.listId}" method="post" data-location="Article Sticky Bar">
+							<form data-newsletter-id="global" class="newsletter-form form form--short form--primary" action="https://gmail.us20.list-manage.com/subscribe/post?u=c76200c89df50977d8e39d720&amp;id=b91e039431" method="post" data-location="Article Sticky Bar">
 								<div class="newsletter-form__submit__success form__submit__success"></div>
 								<div class="newsletter-form__field form__field form__field--email">
 									<label for="email-sticky">Email</label>
@@ -125,11 +141,8 @@ export const InlineNewsletter = {
 			this.startTimer(element)
 			this.stickOnIntersect(element)
 			gtag('event', 'view_promo', {
-				type: `newsletter_${this.nlConfig.id}`,
-				method: 'Article Sticky Bar',
-				page_referrer: document.referrer,
-				non_interaction: true,
-				ignore_referrer: false
+				type: 'newsletter_global_archetypes',
+				non_interaction: true
 			})
 		}
 	},
