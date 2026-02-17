@@ -8,7 +8,7 @@ export const InlineNewsletter = {
 			'default': 'Tech reporting from beyond Silicon Valley',
 			'business-driven-insider': 'For leaders who can’t afford regional blind spots',
 			'conscientious-consumer': 'Tech reporting that centers people, not just products',
-			'global-watcher': 'A 360º view of the tech’s most important stories',
+			'global-watcher': 'A 360º view of tech’s most important stories',
 			'skeptic': 'Tech reporting that shows its work'
 		},
 		subhead: {
