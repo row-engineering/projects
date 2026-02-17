@@ -162,14 +162,6 @@
 	}
 
 	@media (min-width: $tablet) {
-		&.inline-newsletter--digital-divinity {
-			.inline-newsletter__media figure {
-				width: 105px;
-				right: 25px;
-				top: -18px;
-			}
-		}
-
 		&__form .form__field {
 			max-width: 400px;
 		}
@@ -201,7 +193,7 @@
 	}
 
 	@media (min-width: $desktop) and (max-width: 1060px) {
-	.inline-newsletter__media figure {
+		&__media figure {
 			bottom: 2px;
 		}
 	}

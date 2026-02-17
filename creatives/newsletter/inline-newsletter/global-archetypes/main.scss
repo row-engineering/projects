@@ -17,12 +17,9 @@
 		}
 	}
 
-	// @media (min-width: $tablet) {
-	// 	&__content {
-	// 		min-height: 220px;
-	// 		display: flex;
-	// 		flex-direction: column;
-	// 		justify-content: center;
-	// 	}
-	// }
+	@media (min-width: $tablet) {
+		&__media figure {
+			bottom: -20px;
+		}
+	}
 }
