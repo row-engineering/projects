@@ -6,9 +6,9 @@ export const InlineNewsletter = {
 	init() {
 		const cacheString = window._row && _row.cacheKey && _row.cacheKey.projects ? `?cache=${_row.cacheKey.projects}` : ''
 		fetch(`${_row.cdn}/wp-content/projects/creatives/newsletter/inline-newsletter/global/style.css${cacheString}`).then(response => response.text()).then(stylesheet => {
-			var styleElement = document.createElement('style');
-			styleElement.textContent = stylesheet;
-			document.head.append(styleElement);
+			var styleElement = document.createElement('style')
+			styleElement.textContent = stylesheet
+			document.head.append(styleElement)
 		})
 
 		if (r.interaction && window.nlConfig) {
@@ -22,12 +22,11 @@ export const InlineNewsletter = {
 			}
 		}
 	
-		window.addEventListener('inserted_article', 
-			(e) => { 
-				this.stopTimer(this.element)
-				this.run(e.detail.article) 
-			})
-		},
+		window.addEventListener('inserted_article', (e) => { 
+			this.stopTimer(this.element)
+			this.run(e.detail.article) 
+		})
+	},
 
 	run(article = document.body) {
 		this.userNLStatus = this.getUserNLStatus()
@@ -64,7 +63,7 @@ export const InlineNewsletter = {
 	},
 
 	insert(article) {
-		let container = article.querySelector('.inline-newsletter__container--global:not(.loaded)')
+		const container = article.querySelector('.inline-newsletter__container--global:not(.loaded)')
 		if (container) {
 			container.classList.add('loaded')
 			const markup = `
