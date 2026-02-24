@@ -7,8 +7,10 @@ import shuffle from '../../shared/utils/shuffle'
 		insertMarkup() {
 			this.authors = shuffle(authors)
 
-			const container = this.el.querySelector('.fa-inline')
+			const container = this.el.querySelector('.fa-inline, .fa-inline-rr')
 			if (container) {
+				container.classList.add('fa-inline')
+
 				const authorsList = _row.authors.concat(this.authors).filter((author, idx, self) =>
 					// add article author(s) where applicable & filter dupes
 					this.meetsConditions(author) && self.findIndex(a => a.slug === author.slug) === idx

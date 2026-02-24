@@ -1,8 +1,30 @@
+@import '../../global/variables';
+
 .fa-inline {
 	position: relative;
 	background-color: var(--secondary-light);
 	padding: 20px 20px 15px;
 	border-radius: 5px;
+
+	.fa-btn {
+		display: inline-block;
+		margin-left: 5px;
+
+		&__nowrap {
+			margin-right: 10px;
+		}
+
+		&__name {
+			font-weight: bold;
+			text-transform: uppercase;
+			line-height: 1.75;
+		}
+
+		&__btn {
+			font-size: 2.1rem;
+			line-height: 0;
+		}
+	}
 
 	&__header {
 		font-size: 2rem;
@@ -17,16 +39,26 @@
 		margin-bottom: 20px;
 	}
 
-	&__tags .fa-btn__name {
-		font-weight: bold;
-		text-transform: uppercase;
-		line-height: 1.75;
-	}
-
 	@media (min-width: 500px) {
 		&__tags {
 			max-height: 8.5rem;
     	overflow: hidden;
+		}
+	}
+
+	// RIGHT-RAIL VERSION
+
+	&-rr {
+		@media (min-width: 500px) {
+			.fa-inline__tags {
+				max-height: none;
+			}
+		}
+
+		@media (min-width: $tablet) {
+			float: right;
+			width: 300px;
+			margin: 0 20px 30px 20px;
 		}
 	}
 }
