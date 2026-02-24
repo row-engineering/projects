@@ -76,6 +76,44 @@ const authors = [
 			'6m': 1
 		},
 		image: 'https://restofworld.org/wp-content/uploads/2023/02/headshot-320x320.jpeg'
+	},
+	{
+		name: 'Niamh McIntyre',
+		first: 'Niamh',
+		last: 'McIntyre',
+		slug: 'niamh-mcintyre',
+		description: 'Niamh McIntyre is a senior tech reporter at the Bureau of Investigative Journalism covering AI, labour and surveillance tech.',
+		url: 'https://restofworld.org/author/niamh-mcintyre/',
+		cadence: {
+			'1m': 1,
+			'6m': 1
+		},
+		image: 'https://restofworld.org/wp-content/uploads/2026/02/1-320x320.jpg'
+	},
+	{
+		name: 'Edwin Okoth',
+		first: 'Edwin',
+		last: 'Okoth',
+		slug: 'edwin-okoth',
+		description: 'Edwin Okoth is an investigative journalist based in Nairobi, Kenya.',
+		url: 'https://restofworld.org/author/edwin-okoth/',
+		cadence: {
+			'1m': 1,
+			'6m': 1
+		},
+		image: 'https://restofworld.org/wp-content/uploads/2026/02/Okoth.jpeg-320x320.webp'
+	},
+	{
+		name: 'Cam Wilson',
+		first: 'Cam',
+		last: 'Wilson',
+		slug: 'cam-wilson',
+		description: 'Cam Wilson is Crikey’s associate editor.',
+		url: 'https://restofworld.org/author/cam-wilson/',
+		cadence: {
+			'1m': 1,
+			'6m': 1
+		}
 	}
 ]
 export default authors

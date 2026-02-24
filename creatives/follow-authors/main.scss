@@ -22,4 +22,11 @@
 		text-transform: uppercase;
 		line-height: 1.75;
 	}
+
+	@media (min-width: 500px) {
+		&__tags {
+			max-height: 8.5rem;
+    	overflow: hidden;
+		}
+	}
 }
