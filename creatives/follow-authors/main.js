@@ -21,10 +21,7 @@ import shuffle from '../../shared/utils/shuffle'
 					authorsHTML += `
 						<div class="fa-btn__nowrap">
 							<span class="fa-btn__name">${author.name}</span>
-							<div class="fa-btn">
-								<button class="fa-btn__btn" aria-label="Open tooltip to follow ${author.name}">+</button>
-								${this.getTooltipHTML(author)}
-							</div>
+							${this.getButtonHTML(author)}
 						</div>
 					`
 				})
