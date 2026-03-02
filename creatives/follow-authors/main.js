@@ -7,7 +7,7 @@ import shuffle from '../../shared/utils/shuffle'
 		insertMarkup() {
 			this.authors = shuffle(authors)
 
-			const container = this.el.querySelector('.fa-inline, .fa-inline-rr')
+			const container = this.body.querySelector('.fa-inline, .fa-inline-rr')
 			if (container) {
 				container.classList.add('fa-inline')
 
