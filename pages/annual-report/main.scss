@@ -1,0 +1,112 @@
+/* Over-rides */
+
+/* Title and Nav wrapper */
+
+body.row div.header-title-nav-wrapper {
+	flex: 1 0 30%;
+}
+
+/* Logo */
+
+.header .header-title-logo img {
+	width: min(90%, 160px);
+}
+
+/* Nav: Sticky */
+
+body {
+	.header .header-announcement-bar-wrapper {
+		position: absolute;
+		-webkit-transition: background-color 320ms linear;
+		-ms-transition: background-color 320ms linear;
+		transition: background-color 320ms linear;
+		padding: 1vw 3vw;
+
+		@media only screen and (pointer: coarse) and (max-width: 1024px), screen and (max-width: 799px) {
+			padding: 2vw 6vw;
+		}
+	}
+
+	&.row-scrolled-down .header .header-announcement-bar-wrapper {
+		position: fixed;
+		background-color: rgba(0, 67, 239, 0.9);
+	}
+}
+
+/* Nav: Desktop */
+
+ul#row-nav-desktop {
+	visibility: hidden;
+	display: inline-flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	list-style: none;
+	height: 1.4rem;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+
+	body.row-scrolled-down & {
+		visibility: visible;
+	}
+
+	li {
+		display: inline-block;
+		color: white;
+		font-family: "Moderat", sans-serif;
+		font-size: 18px;
+		line-height: 1.8em;
+		letter-spacing: 0;
+		white-space: nowrap;
+		padding-bottom: 10px;
+		margin: 0 24px 0 0;
+
+		a:hover {
+			text-decoration: underline;
+		}
+	}
+}
+
+/* Nav: Mobile */
+
+.header .header-announcement-bar-wrapper {
+	.header-burger .top-bun,
+	.header-burger .patty,
+	.header-burger .bottom-bun {
+		background-color: white;
+		height: 3px;
+	}
+}
+
+ul#row-nav-mobile li,
+ul#row-nav-mobile li a {
+	display: block;
+	color: rgb(0, 67, 239);
+	font-family: "Moderat", sans-serif;
+	font-weight: bold;
+	font-size: 18px;
+	line-height: 1;
+	letter-spacing: 0;
+	white-space: nowrap;
+	padding-bottom: 10px;
+	margin: 1.2em 0.8em;
+}
+
+div.header-menu-cta {
+	display: none;
+}
+
+/* End: Nav: Mobile */
+
+#section-impact-report h1 {
+	margin: 0;
+}
+
+/* Custom code elements */
+.sqs-block.code-block .sqs-block-content {
+	.preFade {
+		transition-timing-function: ease;
+    transition-duration: 0.9s;
+    transition-delay: 100ms;
+	}
+}
