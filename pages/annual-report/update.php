@@ -127,7 +127,9 @@ class Annual_Report {
 			"<!-- sunfish-arugula-22c3 -->" => "",
 			$this->config['source_host'] => $this->config['canonical_url'],
 
+			'ANNUAL-REPORT-LINKS'  => $this->generateImpactReportLinks($page['dir']),
 			'IMPACT REPORTS LINKS' => $this->generateImpactReportLinks($page['dir']),
+			'PUBLISH-DATE' => "Published {$page['pub']}",
 			'PUBLISH DATE' => "Published {$page['pub']}",
 
 			"    " => "",
