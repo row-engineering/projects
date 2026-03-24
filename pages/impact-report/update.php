@@ -37,6 +37,13 @@ class Impact_Report {
 			'password'        => 'oxfordcomma',
 
 			'map' => array(
+				'2025'  => array( /* /impact-report/2025/index.html */
+					'index' => true,
+					'dir'   => 2025,
+					'css'   => true,
+					'js'    => true,
+					'pub'   => 'April 10, 2026'
+				),
 				'2024'  => array( /* /impact-report/2024/index.html */
 					'index' => true,
 					'dir'   => 2024,
