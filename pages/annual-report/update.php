@@ -6,7 +6,7 @@
 Build local copy of SquareSpace hosted page.
 
 https://restofworld.test/annual-report/
-https://restofworld.test/wp-content/projects/pages/annual-report/update.php?key=oxfordcomma!!
+https://restofworld.test/wp-content/projects/pages/annual-report/update.php?key=oxfordcomma!!&page=<YEAR>
 
 https://restofworld.test/wp-content/projects/pages/annual-report/code.js
 https://restofworld.test/wp-content/projects/pages/annual-report/styles.js
