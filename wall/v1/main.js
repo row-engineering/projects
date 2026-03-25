@@ -1,7 +1,9 @@
 (function () {
-	const Wall = {
+	const Barrier = {
 		init() {
 			window.addEventListener('insert_wall', () => this.insertWall())
+			window.Barrier = this
+			window.dispatchEvent(new CustomEvent('barrier_ready'))
 		},
 
 		insertWall() {
@@ -42,5 +44,5 @@
 		}
 	}
 
-	Wall.init()
+	Barrier.init()
 }())

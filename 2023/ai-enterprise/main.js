@@ -1,3 +1,5 @@
+// https://restofworld.org/2023/ai-revolution-outsourced-workers/
+
 import ajax from '../../shared/utils/ajax'
 
 (function() {
