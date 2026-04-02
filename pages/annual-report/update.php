@@ -44,6 +44,7 @@ class Annual_Report {
 					'js'    => false,
 					'pub'   => 'April 9, 2026'
 				),
+				/* PAST VERSIONS - keep disabled as their content has been hard-coded */
 				// '2024'  => array( /* /annual-report/2024/index.html */
 				// 	'index' => true,
 				// 	'dir'   => 2024,
@@ -162,8 +163,9 @@ class Annual_Report {
 	}
 
 	private function generateImpactReportLinks($currentYear){
+		$years = array_merge(array_keys($this->config['map']), [2024, 2023]);
 		$links = array();
-		foreach ($this->config['map'] as $year => $data) {
+		foreach ($years as $year) {
 			$active = ($year == $currentYear) ? 'current-year' : '';
 			$links[] = "<a href=\"/annual-report/{$year}/\" class=\"annual-report-link {$active}\">{$year}</a>";
 		}
