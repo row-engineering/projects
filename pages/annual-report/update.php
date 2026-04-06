@@ -163,7 +163,7 @@ class Annual_Report {
 	}
 
 	private function generateAnnualReportLinks($currentYear){
-		$years = array_reverse(range(2023, date('Y')));
+		$years = array_reverse(range(2023, date('Y') - 1));
 		$links = array();
 		foreach ($years as $year) {
 			$active = ($year == $currentYear) ? 'current-year' : '';
