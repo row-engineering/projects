@@ -163,14 +163,13 @@ class Annual_Report {
 	}
 
 	private function generateImpactReportLinks($currentYear){
-		$years = array_merge(array_keys($this->config['map']), [2024, 2023]);
+		$years = array_reverse(range(2023, date('Y')));
 		$links = array();
 		foreach ($years as $year) {
 			$active = ($year == $currentYear) ? 'current-year' : '';
 			$links[] = "<a href=\"/annual-report/{$year}/\" class=\"annual-report-link {$active}\">{$year}</a>";
 		}
 		$linksHTML = 'IMPACT REPORTS: ' . implode(' ', $links);
-		error_log(json_encode($links));
 		return $linksHTML;
 	}
 
