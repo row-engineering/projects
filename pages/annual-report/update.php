@@ -128,8 +128,8 @@ class Annual_Report {
 			"<!-- sunfish-arugula-22c3 -->" => "",
 			$this->config['source_host'] => $this->config['canonical_url'],
 
-			'ANNUAL-REPORT-LINKS'  => $this->generateImpactReportLinks($page['dir']),
-			'IMPACT REPORTS LINKS' => $this->generateImpactReportLinks($page['dir']),
+			'ANNUAL-REPORT-LINKS'  => $this->generateAnnualReportLinks($page['dir']),
+			'IMPACT REPORTS LINKS' => $this->generateAnnualReportLinks($page['dir']),
 			'PUBLISH-DATE' => "Published {$page['pub']}",
 			'PUBLISH DATE' => "Published {$page['pub']}",
 
@@ -162,14 +162,14 @@ class Annual_Report {
 		return $html;
 	}
 
-	private function generateImpactReportLinks($currentYear){
+	private function generateAnnualReportLinks($currentYear){
 		$years = array_reverse(range(2023, date('Y')));
 		$links = array();
 		foreach ($years as $year) {
 			$active = ($year == $currentYear) ? 'current-year' : '';
 			$links[] = "<a href=\"/annual-report/{$year}/\" class=\"annual-report-link {$active}\">{$year}</a>";
 		}
-		$linksHTML = 'IMPACT REPORTS: ' . implode(' ', $links);
+		$linksHTML = 'ANNUAL REPORTS: ' . implode(' ', $links);
 		return $linksHTML;
 	}
 
