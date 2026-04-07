@@ -147,7 +147,8 @@
 
 	const accountOrigin = location.origin.replace('restofworld.', 'account.restofworld.')
 	const styleClass = document.body.classList.contains('dark-mode') ? 'dark' : 'primary'
-	barrierIframe.src = `${location.origin.replace('restofworld.', 'account.restofworld.')}/signin/embed?class=${styleClass}`
+	const url = window.location.origin + window.location.pathname
+	barrierIframe.src = `${location.origin.replace('restofworld.', 'account.restofworld.')}/signin/embed?class=${styleClass}&redirect=${url}`
 
 	setTimeout(() => {
 		document.body.classList.add('barrier-open')
