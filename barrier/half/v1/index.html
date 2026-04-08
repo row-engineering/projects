@@ -2,8 +2,8 @@
 	.barrier-open {
 		overflow: hidden;
 	}
-
-	.barrier-open main::after {
+	
+	main::after {
 		content: '';
     background: black;
     position: fixed;
@@ -12,28 +12,38 @@
     height: 100vh;
     top: 0;
     left: 0;
-    opacity: .5;
-    pointer-events: all;
-    z-index: 14;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 13;
+		transition: opacity 200ms ease-out;
 	}
 
+	.barrier-open .masthead {
+		z-index: 101; /* must sit above the barrier */
+	}
+
+	.barrier-open main::after {
+    opacity: .25;
+    pointer-events: all;
+	}
+
+	/* half-barrier */
 	.barrier-open .barrier.barrier--half {
 		bottom: 0;
 	}
 
-	/* half-barrier */
 	.barrier.barrier--half {
 		position: fixed;
 		color: var(--white, white);
-		background-color: var(--primary);
+		background-color: #242EF7;
 		width: 100%;
 		min-height: 50vh;
 		bottom: -100%;
 		left: 0;
-		padding: 40px 20px;
-		z-index: 15;
+		padding: 40px 20px 20px;
+		z-index: 100;	/* must sit above Full template header text */
 		overscroll-behavior: contain;
-		transition: bottom 750ms ease-out;
+		transition: bottom 300ms ease-out;
 	}
 
 	/* barrier content */
@@ -63,6 +73,7 @@
 
 	.barrier__content-b p {
 		line-height: 1.4;
+		margin-bottom: 0;
 	}
 
 	@media (min-width: 768px) {
@@ -150,5 +161,6 @@
 
 	setTimeout(() => {
 		document.body.classList.add('barrier-open')
+		barrierIframe.contentWindow.postMessage({ type: 'focus_email' }, accountOrigin)
 	}, 500)
 </script>
