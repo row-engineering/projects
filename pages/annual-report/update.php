@@ -128,6 +128,8 @@ class Annual_Report {
 			"<!-- sunfish-arugula-22c3 -->" => "",
 			$this->config['source_host'] => $this->config['canonical_url'],
 
+			"/universal/svg/social-accounts.svg#" => "#",
+
 			'ANNUAL-REPORT-LINKS'  => $this->generateAnnualReportLinks($page['dir']),
 			'IMPACT REPORTS LINKS' => $this->generateAnnualReportLinks($page['dir']),
 			'PUBLISH-DATE' => "Published {$page['pub']}",
