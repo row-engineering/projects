@@ -6,7 +6,10 @@ $seedream-purple: #bfa2ff;
 $nanobanana-blue: #a2d2ff;
 
 .gener-ai {
-	--intro-scroll-height: 150vh;
+	--intro-scroll-height: 100vh;
+	--prompt-opacity: 1;
+	--grid-opacity: 0;
+	--filter-opacity: 0;
 
 	/*******************
 	* GENERAL/GRADIENT *
@@ -36,8 +39,7 @@ $nanobanana-blue: #a2d2ff;
 				bottom: 0;
 				left: 0;
 				background: linear-gradient(180deg, $seedream-purple 50%, $nanobanana-blue 50%);
-				opacity: 0;
-				transition: opacity 300ms ease;
+				opacity: var(--grid-opacity);
 				will-change: opacity;
 				contain: layout paint;
 			}
@@ -45,10 +47,6 @@ $nanobanana-blue: #a2d2ff;
 
 		&.visible .image__container {
 			animation: gradient 3s ease infinite;
-		}
-
-		&.show-grid .image__container::before {
-			opacity: .5;
 		}
 
 		.figcaption {
@@ -99,6 +97,8 @@ $nanobanana-blue: #a2d2ff;
 		flex-direction: column;
 		align-items: center;
 		pointer-events: none;
+		opacity: var(--prompt-opacity);
+		will-change: opacity;
 
 		.gener-ai__grid.fixed & {
 			position: fixed;
@@ -151,117 +151,6 @@ $nanobanana-blue: #a2d2ff;
 		}
 	}
 
-	/**********
-	 * IMAGES *
-	 **********/
-	 &__items {
-		padding-top: var(--intro-scroll-height);
-		pointer-events: none;
-		opacity: 0;
-
-		.gener-ai__grid.show-grid & {
-			opacity: 1;
-		}
-
-		.gener-ai__grid.show-imgs & {
-			pointer-events: all;
-		}
-
-		&-wrapper {
-			overflow: scroll;
-		}
-
-		&-model {
-			@include hide-scrollbar;
-			position: relative;
-			display: grid;
-			grid-auto-flow: column;
-			grid-template-rows: repeat(4, 1fr);
-			gap: 15px;
-			padding: 20px;
-			min-width: min-content;
-		}
-
-		@media (min-width: $desktop) {
-			&-wrapper {
-				display: flex;
-			}
-
-			&-model {
-				grid-auto-flow: row;
-				grid-template-columns: repeat(6, 1fr);
-				grid-template-rows: auto;
-				width: 50%;
-				min-width: 0;
-				padding: 40px 20px;
-
-				&:first-child {
-					padding-right: 40px;
-				}
-
-				&:last-child {
-					padding-left: 40px;
-				}
-			}
-		}
-		@media (min-width: $xlarge) {
-			&-model {
-				gap: 20px;
-			}
-		}
-	}
-
-	&__item {
-		opacity: 0;
-		filter: blur(10px);
-		width: calc((100vw - 95px) / 4.5);	// 95px = 20px margin + 15px gaps
-		cursor: pointer;
-
-		.show-imgs & {
-			opacity: 1;
-			filter: blur(0);
-			will-change: opacity;
-			contain: layout paint;
-
-			@for $i from 1 through 100 {
-				&:nth-child(#{$i}) {
-					transition: opacity 300ms ease-out #{($i - 1) * 50}ms, filter 300ms ease-out #{($i - 1) * 50 + 300}ms;
-				}
-			}
-		}
-
-		&-image:not(.lightbox-img) {
-			.image__wrapper {
-				@include center-image(100%);
-			}
-
-			img {
-				will-change: opacity;
-				contain: layout paint;
-			}
-
-			&.highlight {
-				border: 4px solid white;
-
-				img {
-					opacity: 1;
-					transition: opacity 200ms ease-in;
-				}
-			}
-
-			&.lowlight {
-				img {
-					opacity: .4;
-					transition: opacity 200ms ease-in;
-				}
-			}
-		}
-
-		@media (min-width: $desktop) {
-			width: 100%;
-		}
-	}
-
 	/***********
 	 * FILTERS *
 	 ***********/
@@ -276,13 +165,8 @@ $nanobanana-blue: #a2d2ff;
 		padding: 20px;
 		background: $basalt;
 		z-index: 11;
-		opacity: 0;
-		transition: opacity 500ms ease;
+		opacity: var(--filter-opacity);
 		will-change: opacity;
-
-		.show-grid & {
-			opacity: 1;
-		}
 
 		@media (min-width: $tablet) {
 			width: 80%;
@@ -337,6 +221,140 @@ $nanobanana-blue: #a2d2ff;
 				background-color: var(--primary);
 				border-color: var(--primary);
 			}
+		}
+	}
+
+	/**********
+	 * IMAGES *
+	 **********/
+	 &__items {
+		padding-top: calc(var(--intro-scroll-height) + 20vh);
+		pointer-events: none;
+
+		.gener-ai__grid.show-imgs & {
+			pointer-events: all;
+		}
+
+		&-wrapper {
+			overflow: scroll;
+		}
+
+		&-model {
+			@include hide-scrollbar;
+			position: relative;
+			display: grid;
+			grid-auto-flow: column;
+			grid-template-rows: repeat(4, 1fr);
+			gap: 15px;
+			padding: 20px;
+			min-width: min-content;
+		}
+
+		@media (min-width: $desktop) {
+			&-wrapper {
+				display: flex;
+			}
+
+			&-model {
+				grid-auto-flow: row;
+				grid-template-columns: repeat(6, 1fr);
+				grid-template-rows: auto;
+				width: 50%;
+				min-width: 0;
+				padding: 40px 20px;
+
+				&:first-child {
+					padding-right: 40px;
+				}
+
+				&:last-child {
+					padding-left: 40px;
+				}
+			}
+		}
+		@media (min-width: $xlarge) {
+			&-model {
+				gap: 20px;
+			}
+		}
+	}
+
+	&__item {
+		width: calc((100vw - 95px) / 4.5);	// 95px = 20px margin + 15px gaps
+		opacity: 0;
+		cursor: pointer;
+
+		.image__wrapper::after {
+			content: '';
+			background-image: var(--blurry-bg-img);
+			background-size: contain;
+			display: block;
+			position: absolute;
+			top: -1%;
+			left: -1%;
+			width: 102%;
+			height: 102%;
+			filter: blur(3px);
+			opacity: 1;
+			will-change: opacity;
+			contain: layout paint;
+			pointer-events: none;
+		}
+
+		.show-imgs & {
+			opacity: 1;
+
+			&,
+			.image__wrapper::after {
+				transition: opacity 300ms ease-out;
+				will-change: opacity;
+				contain: layout paint;
+			}
+
+			.image__wrapper::after {
+				opacity: 0;
+			}
+
+			@for $i from 1 through 100 {
+				&:nth-child(#{$i}) {
+					transition-delay: #{($i - 1) * 50}ms;
+
+					.image__wrapper::after {
+						transition-delay: #{($i - 1) * 50 + 300}ms;
+					}
+				}
+			}
+		}
+
+		&-image:not(.lightbox-img) {
+			.image__wrapper {
+				@include center-image(100%);
+			}
+
+			img {
+				will-change: opacity;
+				contain: layout paint;
+			}
+
+			&.highlight {
+				border: 4px solid white;
+
+				img {
+					opacity: 1;
+					transition: opacity 200ms ease-in;
+				}
+			}
+
+			&.lowlight {
+				img {
+					opacity: .4;
+					transition: opacity 200ms ease-in;
+				}
+			}
+		}
+
+		@media (min-width: $desktop) {
+			width: 100%;
 		}
 	}
 

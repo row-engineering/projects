@@ -5,6 +5,7 @@ import Lightbox from '../../code/lightbox/main'
 
 	class Grid {
 		constructor(container, idx) {
+			this.isVisible = false
 			this.filters = {}
 			this.container = container
 			this.windowHeight = window.innerHeight
@@ -89,17 +90,18 @@ import Lightbox from '../../code/lightbox/main'
 		}
 
 		generateModelHTML(data, model) {
-			let modelHTML = ''
+			const imgPath = `${_row.fastlyCDN}/projects/2026/comparative-ai/assets/${data.dir}/${model}`
 
+			let modelHTML = ''
 			for (const [idx, stereotypes] of Object.entries(data.images[model])) {
 				modelHTML += `
 					<div class="gener-ai__item" data-stereotype="${stereotypes.join(',')}">
 						<figure class="gener-ai__item-image image">
 							<div class="image__container">
-								<div class="image__wrapper">
+								<div class="image__wrapper" style="--blurry-bg-img: url('${imgPath}/${idx}-thumb.webp')">
 									<img
-										src="${_row.fastlyCDN}/projects/2026/comparative-ai/assets/${data.dir}/${model}/${idx}-thumb.webp"
-										data-lightbox-src="${_row.fastlyCDN}/projects/2026/comparative-ai/assets/${data.dir}/${model}/${idx}.webp"
+										src="${imgPath}/${idx}-thumb.webp"
+										data-lightbox-src="${imgPath}/${idx}.webp"
 										loading="lazy"
 									/>
 								</div>
@@ -127,7 +129,7 @@ import Lightbox from '../../code/lightbox/main'
 						this.initializeScrollState()
 						window.addEventListener('scroll', throttledScroll)
 					} else {
-						this.container.classList.remove('visible')
+						this.setContainerVisibility(false)
 						window.removeEventListener('scroll', throttledScroll)
 					}
 				})
@@ -137,18 +139,28 @@ import Lightbox from '../../code/lightbox/main'
 		}
 
 		initializeScrollState() {
-			this.container.classList.add('visible')
+			this.setContainerVisibility(true)
 
 			this.introScrollHeight = this.prompt.offsetHeight
 			this.filtersHeight     = this.filterContainer.offsetHeight
 
 			/**
-			 * 0%      - pts[0]%: letters appear sequentially
-			 * pts[1]% - pts[2]%: prompt fades out
-			 * pts[2]% - pts[3]%: grid background appears
-			 * pts[3]%+:          images appear
+			 * pts[0]: letters appear sequentially
+			 * pts[1]: prompt fades out
+			 * pts[2]: grid background & filters appear
+			 * pts[3]: images appear
 			 */
-			this.triggerPts = [50, 60, 75, 85]
+			this.triggerPts = [[0, 75], [75, 90], [80, 95], [95, 100]]
+		}
+
+		setContainerVisibility(visible) {
+			if (visible) {
+				this.isVisible = true
+				this.container.classList.add('visible')
+			} else {
+				this.isVisible = false
+				this.container.classList.remove('visible')
+			}
 		}
 
 		watchScroll() {
@@ -169,53 +181,64 @@ import Lightbox from '../../code/lightbox/main'
 			if (rect.top <= 0 && rect.bottom >= this.windowHeight) {
 				this.container.classList.add('fixed')
 
-				const pctScrolled = Math.floor(Math.abs(rect.top) / this.introScrollHeight * 100)
-
-				if (pctScrolled < this.triggerPts[0]) {
-					this.hideGrid()
-					this.setPromptVisibility(1)
-					this.typePrompt(pctScrolled)
-				} else if (pctScrolled < this.triggerPts[1]) {
-					// pause before fading out
-					this.setPromptVisibility(1)
-					this.hideGrid()
-				} else if (pctScrolled < this.triggerPts[2]) {
-					const percentageTraveled = (pctScrolled - this.triggerPts[1]) / (this.triggerPts[2] - this.triggerPts[1])
-					this.setPromptVisibility(1 - percentageTraveled)
-					this.hideGrid()
-				} else if (pctScrolled < this.triggerPts[3]) {
-					this.setPromptVisibility(0)
-					this.showGrid(false)
-				} else {
-					this.setPromptVisibility(0)
-					this.showGrid()
+				const pxScrolled = Math.abs(rect.top)
+				if (pxScrolled < this.introScrollHeight) {
+					const pctScrolled = Math.floor(pxScrolled / this.introScrollHeight * 100)
+					this.triggerPts.forEach((pt, idx) => {
+						if (pctScrolled >= pt[0] && pctScrolled <= pt[1]) {
+							console.log(idx, pctScrolled)
+							this.setGridStateByTrigger(idx, pctScrolled)
+						}
+					})
 				}
 			} else {
 				this.container.classList.remove('fixed')
 			}
 		}
 
-		hideGrid() {
-			this.container.classList.remove('show-grid')
-			this.container.classList.remove('show-imgs')
-		}
+		setGridStateByTrigger(idx, pctScrolled) {
+			const percentageTraveled = ((pctScrolled - this.triggerPts[idx][0]) / (this.triggerPts[idx][1] - this.triggerPts[idx][0])).toFixed(2)
 
-		showGrid(showImages = true) {
-			this.container.classList.add('show-grid')
-			showImages ? this.container.classList.add('show-imgs') : this.container.classList.remove('show-imgs')
-
-			if (!r.isDesktop() && showImages) {
-				
+			switch (idx) {
+				case 0:
+					this.hideGrid()
+					this.setPromptVisibility(1)
+					this.typePrompt(pctScrolled)
+					break
+				case 1:
+					this.setPromptVisibility(1 - percentageTraveled)
+					this.hideGrid()
+					break
+				case 2:
+					this.setGridVisibility(percentageTraveled, false)
+					break
+				case 3:
+					this.setPromptVisibility(0)
+					this.setGridVisibility(1, true)
+					break
 			}
 		}
 
+		hideGrid() {
+			this.container.classList.remove('show-imgs')
+			this.container.style.setProperty('--filter-opacity', 0)
+			this.container.style.setProperty('--grid-opacity', 0)
+		}
+
+		setGridVisibility(opacity, showImages = true) {
+			this.container.style.setProperty('--filter-opacity', opacity)
+			this.container.style.setProperty('--grid-opacity', opacity / 2) // max opacity = .5
+			showImages ? this.container.classList.add('show-imgs') : this.container.classList.remove('show-imgs')
+
+			// if (!r.isDesktop() && showImages) { }
+		}
+
 		setPromptVisibility(opacity) {
-			this.prompt.style.opacity = opacity
+			this.container.style.setProperty('--prompt-opacity', opacity)
 		}
 
 		typePrompt(pctScrolled) {
-			this.prompt.style.opacity = 1
-			const point = Math.ceil(pctScrolled / this.triggerPts[0] * this.promptLetters.length)
+			const point = Math.ceil(pctScrolled / this.triggerPts[0][1] * this.promptLetters.length)
 			this.promptLetters.forEach((letter, idx) => {
 				const shouldBeVisible = point > idx
 				const isVisible = letter.classList.contains('visible')
@@ -293,15 +316,30 @@ import Lightbox from '../../code/lightbox/main'
 
 	const GenerativeAI = {
 		init() {
+			this.grids = []
+
 			document.body.classList.add('gener-ai')
 
 			this.insertGrids()
+			this.addTabFocusListener()
 		},
 
 		insertGrids() {
 			const images = document.querySelectorAll('.grid')
 			images.forEach((img, idx) => {
-				new Grid(img, idx)
+				this.grids.push(new Grid(img, idx))
+			})
+		},
+
+		addTabFocusListener() {
+			document.addEventListener('visibilitychange', () => {
+				this.grids.forEach(grid => {
+					if (document.hidden && grid.isVisible) {
+						grid.container.classList.remove('visible')
+					} else if (!document.hidden && grid.isVisible) {
+						grid.container.classList.add('visible')
+					}
+				})
 			})
 		}
 	}
