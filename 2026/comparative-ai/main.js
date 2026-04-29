@@ -10,6 +10,11 @@ import Lightbox from '../../code/lightbox/main'
 			this.container = container
 			this.windowHeight = window.innerHeight
 
+			this.version = this.container.classList.contains('modules') ? 'modules' : 'splitscreen'
+			if (!this.container.classList.contains(this.version)) {
+				this.container.classList.add(this.version)
+			}
+
 			this.insertGrid(idx)
 			this.saveSelectors()
 			this.addListeners()
@@ -29,7 +34,6 @@ import Lightbox from '../../code/lightbox/main'
 			this.promptLetters = this.container.querySelectorAll('.gener-ai__prompt h3 span')
 			this.gridContainer = this.container.querySelector('.gener-ai__items')
 			this.gridItems = this.container.getElementsByClassName('gener-ai__item')
-			this.filterContainer = this.container.getElementsByClassName('gener-ai__filter')
 			this.filterBtns = this.container.getElementsByClassName('gener-ai__filter')
 		}
 
@@ -54,7 +58,7 @@ import Lightbox from '../../code/lightbox/main'
 			`
 
 			innerEl.innerHTML = gridHTML
-			this.container.className = 'image image--fullwidth image--landscape gener-ai__grid unloaded'
+			this.container.classList.add('gener-ai__grid')
 		}
 
 		generateFiltersHTML(idx) {
@@ -142,7 +146,6 @@ import Lightbox from '../../code/lightbox/main'
 			this.setContainerVisibility(true)
 
 			this.introScrollHeight = this.prompt.offsetHeight
-			this.filtersHeight     = this.filterContainer.offsetHeight
 
 			/**
 			 * pts[0]: letters appear sequentially
@@ -190,9 +193,14 @@ import Lightbox from '../../code/lightbox/main'
 							this.setGridStateByTrigger(idx, pctScrolled)
 						}
 					})
+				} else {
+					this.resetToEnd()
 				}
 			} else {
 				this.container.classList.remove('fixed')
+				if (rect.top > 0) {
+					this.resetToStart()
+				}
 			}
 		}
 
@@ -210,7 +218,8 @@ import Lightbox from '../../code/lightbox/main'
 					this.hideGrid()
 					break
 				case 2:
-					this.setGridVisibility(percentageTraveled, false)
+					this.setPromptVisibility(0)
+					this.setGridVisibility(percentageTraveled, this.version === 'modules')
 					break
 				case 3:
 					this.setPromptVisibility(0)
@@ -219,16 +228,34 @@ import Lightbox from '../../code/lightbox/main'
 			}
 		}
 
+		resetToStart() {
+			this.hideGrid()
+			this.setPromptVisibility(1)
+			this.typePrompt(0)
+		}
+
+		resetToEnd() {
+			this.typePrompt(100)
+			this.setPromptVisibility(0)
+			this.setGridVisibility(1, true)
+		}
+
 		hideGrid() {
-			this.container.classList.remove('show-imgs')
 			this.container.style.setProperty('--filter-opacity', 0)
-			this.container.style.setProperty('--grid-opacity', 0)
+			this.container.classList.remove('show-imgs')
+			
+			if (this.version !== 'splitscreen') return
+			
+			this.container.style.setProperty('--splitscreen-opacity', 0)
 		}
 
 		setGridVisibility(opacity, showImages = true) {
 			this.container.style.setProperty('--filter-opacity', opacity)
-			this.container.style.setProperty('--grid-opacity', opacity / 2) // max opacity = .5
 			showImages ? this.container.classList.add('show-imgs') : this.container.classList.remove('show-imgs')
+
+			if (this.version !== 'splitscreen') return
+
+			this.container.style.setProperty('--splitscreen-opacity', opacity / 2) // max opacity = .5
 
 			// if (!r.isDesktop() && showImages) { }
 		}
