@@ -73,7 +73,15 @@ import Lightbox from '../../code/lightbox/main'
 
 			return `
 				<div class="gener-ai__filters">
-					${filtersHTML}
+					<div class="gener-ai__filters-header">
+						<span class="gener-ai__filters-header__prompt">“${data[idx].prompt}”</span>
+						<span class="gener-ai__filters-header__label meta">Filters</span>
+					</div>
+					<div class="gener-ai__filters-buttons">
+						<div class="gener-ai__filters-buttons__wrapper">
+							${filtersHTML}
+						</div>
+					</div>
 				</div>
 			`
 		}

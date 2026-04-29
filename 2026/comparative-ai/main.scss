@@ -166,26 +166,95 @@ $nanobanana-blue: #a2d2ff;
 	&__filters {
 		position: sticky;
 		bottom: 0;
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: center;
-		gap: 10px;
 		padding: 20px;
+		color: white;
 		background: $basalt;
 		z-index: 11;
 		opacity: var(--filter-opacity);
 		will-change: opacity;
 
+		&-header {
+			display: flex;
+			flex-direction: row-reverse;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 10px;
+
+			&__prompt {
+				font-size: 1.2rem;
+				font-weight: bold;
+			}
+
+			&__label {
+				color: $pumice;
+			}
+		}
+
+		&-buttons {
+			position: relative;
+			margin: 0 -20px;
+
+			&__wrapper {
+				@include hide-scrollbar;
+				overflow: scroll;
+				display: flex;
+				flex-wrap: nowrap;
+				gap: 10px;
+				padding: 0 20px;
+			}
+
+			&::after {
+				content: '';
+				display: block;
+				position: absolute;
+				top: 0;
+				right: 0;
+				width: 50px;
+				height: 100%;
+				background: linear-gradient(90deg, $transparent-black, $basalt);
+				z-index: 5;
+				pointer-events: none;
+			}
+
+			button:last-child {
+				z-index: 6;
+			}
+		}
+
 		@media (min-width: $tablet) {
-			width: 80%;
-			margin: 0 10%;
 			bottom: 50px;
+			width: min-content;
+			min-width: 80%;
+			max-width: calc(100% - 40px);
+			margin: 0 auto;
 			border-radius: 10px;
 		}
 
 		@media (min-width: $desktop) {
+			display: flex;
+			justify-content: center;
+			align-items: center;
 			top: calc(var(--masthead-height) - 1px);
+
+			&-header {
+				flex-direction: row;
+				gap: 30px;
+				margin: 0 20px 0 0;
+
+				&__prompt {
+					font-size: 2rem;
+					border-bottom: 1px dotted white;
+					white-space: nowrap;
+				}
+			}
+
+			&-buttons {
+				margin: 0;
+
+				&__wrapper {
+					padding: 0;
+				}
+			}
 		}
 	}
 
@@ -227,8 +296,8 @@ $nanobanana-blue: #a2d2ff;
 
 			&.button--selected:hover:not(:disabled) {
 				color: black;
-				background-color: var(--primary);
-				border-color: var(--primary);
+				background-color: white;
+				border-color: white;
 			}
 		}
 	}
