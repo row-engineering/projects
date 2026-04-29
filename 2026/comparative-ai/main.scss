@@ -238,11 +238,11 @@ $nanobanana-blue: #a2d2ff;
 	 **********/
 	 &__items {
 		.splitscreen & {
-			padding-top: calc(var(--intro-scroll-height) + 20vh);
+			padding-top: calc(var(--intro-scroll-height) + 50vh);
 		}
 
 		.modules & {
-			padding-top: calc(var(--intro-scroll-height) + 100vh);
+			padding-top: calc(var(--intro-scroll-height) + 80vh);
 		}
 
 		&-wrapper {
@@ -317,7 +317,6 @@ $nanobanana-blue: #a2d2ff;
 
 		.image__wrapper::after {
 			content: '';
-			background-image: var(--blurry-bg-img);
 			background-size: contain;
 			display: block;
 			position: absolute;
@@ -330,6 +329,10 @@ $nanobanana-blue: #a2d2ff;
 			will-change: opacity;
 			contain: layout paint;
 			pointer-events: none;
+
+			.visible & {
+				background-image: var(--blurry-bg-img);
+			}
 		}
 
 		.show-imgs & {

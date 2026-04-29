@@ -153,7 +153,7 @@ import Lightbox from '../../code/lightbox/main'
 			 * pts[2]: grid background & filters appear
 			 * pts[3]: images appear
 			 */
-			this.triggerPts = [[0, 75], [75, 90], [80, 95], [95, 100]]
+			this.triggerPts = [[0, 65], [65, 90], [80, 95], [95, 100]]
 		}
 
 		setContainerVisibility(visible) {
@@ -218,7 +218,6 @@ import Lightbox from '../../code/lightbox/main'
 					this.hideGrid()
 					break
 				case 2:
-					this.setPromptVisibility(0)
 					this.setGridVisibility(percentageTraveled, this.version === 'modules')
 					break
 				case 3:
@@ -226,18 +225,6 @@ import Lightbox from '../../code/lightbox/main'
 					this.setGridVisibility(1, true)
 					break
 			}
-		}
-
-		resetToStart() {
-			this.hideGrid()
-			this.setPromptVisibility(1)
-			this.typePrompt(0)
-		}
-
-		resetToEnd() {
-			this.typePrompt(100)
-			this.setPromptVisibility(0)
-			this.setGridVisibility(1, true)
 		}
 
 		hideGrid() {
@@ -275,12 +262,106 @@ import Lightbox from '../../code/lightbox/main'
 			})
 		}
 
+		resetToStart() {
+			this.hideGrid()
+			this.setPromptVisibility(1)
+			this.typePrompt(0)
+		}
+
+		resetToEnd() {
+			this.typePrompt(100)
+			this.setPromptVisibility(0)
+			this.setGridVisibility(1, true)
+		}
+
 		addResizeListener() {
 			window.addEventListener('debouncedresize', () => {
 				this.windowHeight = window.innerHeight
 				this.introScrollHeight = this.prompt.offsetHeight
 			})
 		}
+
+		// HORIZONTAL SCROLL
+
+		addHorizontalScrollListener() {
+      this.currentY = false
+      this.deltaY = false
+
+      // https://alvarotrigo.com/blog/scroll-horizontally-with-mouse-wheel-vanilla-java/
+      const scrollCB = (e) => this.horizontalScroll(e)
+
+      // only use the scroll callback when a section is actually in view
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            window.addEventListener('scroll', scrollCB, {passive: true})
+          } else {
+            window.removeEventListener('scroll', scrollCB, {passive: true})
+            this.sections.forEach(section => { 
+              const container = section.container
+              const isPlaceHolderBelowBottom = this.offsetTop(container) + container.offsetHeight > document.documentElement.scrollTop + innerHeight
+              this.resetPosition(section, isPlaceHolderBelowBottom)
+            })
+          }
+        })
+      }, { rootMargin: '-50%' })
+
+      this.sections.forEach(section => observer.observe(section.container))
+    }
+
+    horizontalScroll(e) {
+      this.sections.forEach(section => {
+        const container = section.container
+        const isPlaceHolderBelowBottom = this.offsetTop(container) + container.offsetHeight > document.documentElement.scrollTop + innerHeight
+        if (this.inFullView(container)) {
+          const isPlaceHolderAboveTop = this.offsetTop(container) < document.documentElement.scrollTop
+          const scrollHorizontally = isPlaceHolderAboveTop && isPlaceHolderBelowBottom
+
+          if (scrollHorizontally) {
+            let deltaY = false
+            if (e.deltaY) {
+              deltaY = e.deltaY
+            } else {
+              section.scrollTop = section.scrollTop || document.documentElement.scrollTop
+              deltaY = document.documentElement.scrollTop - section.scrollTop
+              section.scrollTop = document.documentElement.scrollTop
+            }
+
+            if (deltaY) {
+              section.scrollLeft = section.scrollLeft || 0
+              section.scrollLeft += deltaY
+              section.wrapper.style.transform = `translate3d(-${section.scrollLeft}px, 0, 0)`
+            }
+          }
+        } else {
+          section.scrollTop = false
+          this.resetPosition(section, isPlaceHolderBelowBottom)
+        }
+      })
+    }
+
+    resetPosition(section, isAbove) {
+      const container = section.container.querySelector('.breakout-section__wrapper div')
+      if (isAbove) {
+        section.scrollLeft = 0
+        container.style.transform = 'translate3d(0, 0, 0)'
+      } else {
+        let scrollRightTransform = parseInt(section.container.style.height) - innerHeight
+        container.style.transform = `translate3d(-${scrollRightTransform}px, 0, 0)`
+        section.scrollLeft = scrollRightTransform
+      }
+    }
+
+    inFullView(el) {
+      const rect = el.getBoundingClientRect()
+      return rect.top <= 0 && rect.bottom > document.documentElement.clientHeight
+    }
+
+    offsetTop(el) {
+      const rect = el.getBoundingClientRect()
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop
+      return Math.round(rect.top + scrollTop)
+    }
 
 		// FILTERING
 
