@@ -335,10 +335,15 @@ $nanobanana-blue: #a2d2ff;
 			padding: 20px;
 			min-width: min-content;
 
+			.splitscreen & {
+				height: calc(50vh - 50px);
+			}
+
 			.modules & {
 				padding: 20px;
 				background-color: rgba(0, 0, 0, .25);
 				border-radius: 20px;
+				height: calc(50vh - 80px);
 			}
 		}
 
@@ -358,6 +363,11 @@ $nanobanana-blue: #a2d2ff;
 				grid-template-rows: auto;
 				width: 50%;
 				min-width: 0;
+
+				.splitscreen &,
+				.modules & {
+					height: auto;
+				}
 
 				.splitscreen & {
 					padding: 40px 20px;
@@ -380,7 +390,7 @@ $nanobanana-blue: #a2d2ff;
 	}
 
 	&__item {
-		width: calc((100vw - 95px) / 4.5);	// 95px = 20px margin + 15px gaps
+		aspect-ratio: 1 / 1;
 		cursor: pointer;
 		opacity: 0;
 
