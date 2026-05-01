@@ -314,9 +314,17 @@ $nanobanana-blue: #a2d2ff;
 			padding-top: calc(var(--intro-scroll-height) + 80vh);
 		}
 
-		&-wrapper {
+		&-scroll-wrapper {
 			@include hide-scrollbar;
 			overflow: scroll;
+	
+			.sidescroll & {
+				position: sticky;
+				top: 0;
+			}
+		}
+
+		&-wrapper {
 			display: flex;
 			flex-direction: column;
 
@@ -433,7 +441,7 @@ $nanobanana-blue: #a2d2ff;
 					transition-delay: #{($i - 1) * 50}ms;
 
 					.image__wrapper::after {
-						transition-delay: #{($i - 1) * 50 + 300}ms;
+						transition-delay: #{($i - 1) * 50 + 200}ms;
 					}
 				}
 			}
