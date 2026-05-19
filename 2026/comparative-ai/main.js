@@ -11,10 +11,6 @@ import Lightbox from '../../code/lightbox/main'
 			this.windowHeight = window.innerHeight
 
 			this.sideScroll = this.container.classList.contains('sidescroll')
-			this.version = this.container.classList.contains('modules') ? 'modules' : 'splitscreen'
-			if (!this.container.classList.contains(this.version)) {
-				this.container.classList.add(this.version)
-			}
 
 			this.insertGrid(idx)
 			this.saveSelectors()
@@ -237,7 +233,7 @@ import Lightbox from '../../code/lightbox/main'
 					this.hideGrid()
 					break
 				case 2:
-					this.setGridVisibility(percentageTraveled, this.version === 'modules')
+					this.setGridVisibility(percentageTraveled)
 					break
 				case 3:
 					this.setPromptVisibility(0)
@@ -249,21 +245,11 @@ import Lightbox from '../../code/lightbox/main'
 		hideGrid() {
 			this.container.style.setProperty('--filter-opacity', 0)
 			this.container.classList.remove('show-imgs')
-
-			if (this.version !== 'splitscreen') return
-
-			this.container.style.setProperty('--splitscreen-opacity', 0)
 		}
 
-		setGridVisibility(opacity, showImages = true) {
+		setGridVisibility(opacity) {
 			this.container.style.setProperty('--filter-opacity', opacity)
-			showImages ? this.container.classList.add('show-imgs') : this.container.classList.remove('show-imgs')
-
-			if (this.version !== 'splitscreen') return
-
-			this.container.style.setProperty('--splitscreen-opacity', opacity / 2) // max opacity = .5
-
-			// if (!r.isDesktop() && showImages) { }
+			this.container.classList.add('show-imgs')
 		}
 
 		setPromptVisibility(opacity) {
@@ -304,7 +290,7 @@ import Lightbox from '../../code/lightbox/main'
 
 		setGridHeight() {
 			const scrollWidth = this.imgsWrapper.scrollWidth - this.imgsWrapper.clientWidth + window.innerHeight
-			this.imgsContainer.style.height = this.version === 'splitscreen' ? `${scrollWidth}px` : `${scrollWidth + 20}px`
+			this.imgsContainer.style.height = `${scrollWidth + 20}px`
 		}
 
 		addHorizontalScrollListener() {
@@ -336,7 +322,7 @@ import Lightbox from '../../code/lightbox/main'
 			if (this.inFullView(container)) {
 				const isBelowScrollPos = this.offsetTop(container) < document.documentElement.scrollTop
 				const scrollHorizontally = isBelowScrollPos && isAboveScrollPos
-				
+
 				if (scrollHorizontally) {
 					let deltaY = false
 					if (e.deltaY) {
@@ -447,6 +433,7 @@ import Lightbox from '../../code/lightbox/main'
 			document.body.classList.add('gener-ai')
 
 			this.insertGrids()
+			this.findModelCaptions()
 			this.addTabFocusListener()
 		},
 
@@ -454,6 +441,17 @@ import Lightbox from '../../code/lightbox/main'
 			const images = document.querySelectorAll('.grid')
 			images.forEach((img, idx) => {
 				this.grids.push(new Grid(img, idx))
+			})
+		},
+
+		findModelCaptions() {
+			const modelImages = document.querySelectorAll('.gallery--double .image')
+			modelImages.forEach(img => {
+				if (img.innerText.toLowerCase().includes('seedream')) {
+					img.classList.add('seedream')
+				} else if (img.innerText.toLowerCase().includes('nano banana')) {
+					img.classList.add('nanobanana')
+				}
 			})
 		},
 
