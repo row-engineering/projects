@@ -2,9 +2,6 @@
 @import '../../global/helpers';
 @import '../../code/lightbox/main';
 
-$seedream-purple: #bfa2ff;
-$nanobanana-blue: #a2d2ff;
-
 .gener-ai {
 	--intro-scroll-height: 100vh;
 	--prompt-opacity: 1;
@@ -24,7 +21,7 @@ $nanobanana-blue: #a2d2ff;
 		}
 
 		> .image__container {
-			background: linear-gradient(-45deg, $nanobanana-blue, $seedream-purple, #52c2ff);
+			background: linear-gradient(-45deg, #a2d2ff, #bfa2ff, #52c2ff);
 			background-size: 400% 400%;
 			will-change: background-position;
 		}
@@ -56,7 +53,7 @@ $nanobanana-blue: #a2d2ff;
 	}
 
 	&__content {
-		max-width: $mw-plus;
+		max-width: 2400px;
 		margin: 0 auto;
 
 		@media (min-width: $desktop) {
@@ -100,8 +97,8 @@ $nanobanana-blue: #a2d2ff;
 		}
 
 		h3 {
-			font-size: 3.2rem;
-			margin-bottom: 0;
+			font-size: 3.4rem;
+			margin: 0;
 
 			span {
 				opacity: 0;
@@ -118,14 +115,16 @@ $nanobanana-blue: #a2d2ff;
 		.meta {
 			display: block;
 			color: $pumice;
+			font-size: 1.4rem;
 			width: 100%;
 			padding-top: 5px;
-			margin-top: 10px;
+			margin-top: 5px;
 			border-top: 1px dashed white;
 		}
 
 		@media (min-width: $tablet) {
 			h3 {
+				font-size: 4.8rem;
 				max-width: $content-width;
 			}
 		}
@@ -152,8 +151,7 @@ $nanobanana-blue: #a2d2ff;
 			margin-bottom: 10px;
 
 			&__prompt {
-				font-size: 1.2rem;
-				font-weight: bold;
+				font-size: 1.6rem;
 			}
 
 			&__label {
@@ -278,6 +276,11 @@ $nanobanana-blue: #a2d2ff;
 	*****************/
 	&__items {
 		padding-top: calc(var(--intro-scroll-height) + 80vh);
+		pointer-events: none;
+
+		&-container {
+			pointer-events: all;
+		}
 
 		&-scroll-wrapper {
 			@include hide-scrollbar;
@@ -307,6 +310,14 @@ $nanobanana-blue: #a2d2ff;
 			height: calc(50vh - 80px);
 			background-color: rgba(0, 0, 0, .25);
 			border-radius: 20px;
+
+			&--seedream {
+				background-color: rgba(99, 201, 226, 0.6);
+			}
+
+			&--nanobanana {
+				background-color: rgba(108, 143, 231, 0.6);
+			}
 		}
 
 		@media (min-width: $desktop) {
@@ -393,7 +404,7 @@ $nanobanana-blue: #a2d2ff;
 			}
 
 			&.highlight {
-				border: 4px solid white;
+				border: 2px solid white;
 
 				img {
 					opacity: 1;
@@ -425,18 +436,18 @@ $nanobanana-blue: #a2d2ff;
 			position: relative;
 			color: var(--basalt, $basalt);
 			font-family: $sans-serif;
-			font-size: 3rem;
+			font-size: 3.4rem;
 			line-height: 1.1;
 			font-weight: bold;
 			border-bottom: 1px dashed var(--ash, $ash);
-			padding-bottom: 15px;
+			padding-bottom: 5px;
 			margin-bottom: 50px;
 			width: 100%;
 
 			&::after {
 				content: 'Image prompt';
 				font-family: $monospace;
-				font-size: 1.2rem;
+				font-size: 1.4rem;
 				font-weight: normal;
 				text-transform: uppercase;
 				letter-spacing: .1px;
@@ -486,21 +497,13 @@ $nanobanana-blue: #a2d2ff;
 
 		@media (max-width: $fullwell) {
 			.gallery__images {
-				display: flex;
 				padding: 0 20px;
-				gap: 30px;
-				width: max-content;
+			}
+		}
 
-				&-wrapper {
-					@include hide-scrollbar;
-					max-width: 100vw;
-					overflow: scroll;
-				}
-
-				li.gallery__image {
-					width: 75vw;
-					flex-shrink: 0;
-				}
+		@media (min-width: $tablet) {
+			.gallery__caption {
+				font-size: 4.8rem;
 			}
 		}
 	}
