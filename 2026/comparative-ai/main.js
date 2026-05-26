@@ -49,6 +49,7 @@ import Lightbox from '../../code/lightbox/main'
 			const filtersHTML = this.generateFiltersHTML(idx)
 			const imagesHTML = this.generateImagesHTML(idx)
 			const gridHTML = `
+				<div class="gener-ai__background"></div>
 				<div class="gener-ai__content">
 					<div class="gener-ai__prompt">
 						<div class="gener-ai__prompt-container">

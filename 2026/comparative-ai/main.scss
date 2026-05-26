@@ -20,16 +20,6 @@
 			z-index: 15;
 		}
 
-		> .image__container {
-			background: linear-gradient(-45deg, #a2d2ff, #bfa2ff, #52c2ff);
-			background-size: 400% 400%;
-			will-change: background-position;
-		}
-
-		&.visible > .image__container {
-			animation: gradient 3s ease infinite;
-		}
-
 		.figcaption {
 			max-width: 100%;
 			text-align: right;
@@ -44,11 +34,28 @@
 		@media (min-width: $maxwidth) {
 			margin-left: calc((100vw - $maxwidth) / 2 * -1);
 		}
+	}
 
+	&__background {
+		position: sticky;
+    width: 100vw;
+    height: 100vh;
+    top: 0;
+    left: 0;
+		background: radial-gradient(#F1E2F5, #BED4FA, #BEE6FA, #F1E2F5, #BED4FA, #BEE6FA);
+		background-size: 400% 300%;
+		will-change: background-position;
+
+		.visible & {
+			animation: gradient 10s ease infinite alternate;
+		}
+		
 		@keyframes gradient {
-			0% { background-position: 0% 50%; }
-			50% { background-position: 100% 50%; }
-			100% { background-position: 0% 50%; }
+			0% { background-position: 0% 0%; }
+			25% { background-position: 50% 0%; }
+			50% { background-position: 50% 50%; }
+			75% { background-position: 50% 100%; }
+			100% { background-position: 100% 100%; }
 		}
 	}
 
@@ -275,7 +282,7 @@
 	* GRID - IMAGES *
 	*****************/
 	&__items {
-		padding-top: calc(var(--intro-scroll-height) + 80vh);
+		padding-top: var(--intro-scroll-height);
 		pointer-events: none;
 
 		&-container {
