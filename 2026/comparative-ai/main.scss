@@ -292,28 +292,24 @@ html {
 				}
 
 				&--small {
-					.gener-ai__item {
-						flex-basis: 50%;
+					.gener-ai__items-model {
+						grid-template-columns: repeat(2, 1fr);
 					}
 				}
 
 				&--large {
-					.gener-ai__item {
-						flex-basis: 14%;
+					.gener-ai__items-model {
+						grid-template-columns: repeat(7, 1fr);
 					}
 				}
 			}
 
 			&__items-model {
-				display: flex;
-				flex-wrap: wrap;
+				// display: flex;
+				// flex-wrap: wrap;
+				display: grid;
 				gap: 10px;
 				overflow: hidden;
-
-				@media (orientation: landscape) {
-					display: grid;
-					grid-auto-flow: row;
-				}
 
 				@media (min-width: $tablet) {
 					gap: 15px;
