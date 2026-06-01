@@ -2,6 +2,214 @@ import data from './data'
 import Lightbox from '../../code/lightbox/main'
 
 (function () {
+	class Header {
+		constructor() {
+			this.isVisible = false
+			this.container = document.querySelector('.post-header .conveyor')
+			this.screens = this.container.querySelectorAll('.conveyor-screen')
+
+			this.insertHTML()
+			this.saveSelectors()
+			this.addActiveObserver()
+		}
+
+		saveSelectors() {
+			this.promptLetters = this.container.querySelectorAll('.gener-ai__prompt h3 span')
+			this.smallGalleryImgs = this.container.querySelectorAll('.conveyor-screen:nth-of-type(2) .gener-ai__item')
+		}
+
+		// INSERT HTML
+
+		insertHTML() {
+			this.insertGradientHTML()
+
+			this.screens.forEach((screen, idx) => {
+				screen.dataset.idx = idx + 1
+
+				const screenBG = screen.querySelector('.conveyor-screen__asset')
+				switch (idx) {
+					case 0:
+						this.insertPromptHTML(screenBG)
+						break
+					case 1:
+					case 2:
+					case 3:
+						this.insertGalleryHTML(idx, screenBG, 'small')
+						break
+					case 4:
+						this.insertGalleryHTML(idx, screenBG, 'large')
+						break
+				}
+			})
+		}
+
+		insertGradientHTML() {
+			const gradientHTML = '<bg class="gener-ai__background"></bg>'
+			this.container.insertAdjacentHTML('afterbegin', gradientHTML)
+		}
+
+		insertPromptHTML(screen) {
+			screen.innerHTML = `
+				<div class="gener-ai__prompt">
+					<div class="gener-ai__prompt-container">
+						<h3><span>${data.header.prompt.split('').join('</span><span>')}</span></h3>
+						<span class="meta">Image prompt</span>
+					</div>
+				</div>
+			`
+		}
+
+		insertGalleryHTML(idx, screen, type) {
+			const imgCount = type === 'small' ? 4 : 56
+			const showImgs = idx === 2 || idx === 3
+			const addtlClass = showImgs ? 'show-imgs' : ''
+			screen.innerHTML = `
+				<div class="gener-ai__gallery gener-ai__gallery--${type} ${addtlClass}">
+					<div class="gener-ai__items-wrapper">
+						<div class="gener-ai__items-model gener-ai__items-model--seedream">
+							${this.generateModelHTML(data.header, 'seedream', imgCount)}
+						</div>
+						<div class="gener-ai__items-model gener-ai__items-model--nanobanana">
+							${this.generateModelHTML(data.header, 'nanobanana', imgCount)}
+						</div>
+					</div>
+				</div>
+			`
+		}
+
+		generateModelHTML(data, model, imgCount) {
+			const imgPath = `${_row.fastlyCDN}/projects/2026/comparative-ai/assets/${data.dir}/${model}`
+
+			let modelHTML = ''
+			for (let idx = 1; idx <= imgCount; idx++) {
+				const imgFile = imgCount < 16 ? idx : `${idx}-thumb`
+				modelHTML += `
+					<div class="gener-ai__item">
+						<figure class="gener-ai__item-image image">
+							<div class="image__container">
+								<div class="image__wrapper" style="--blurry-bg-img: url('${imgPath}/${imgFile}.webp')">
+									<img src="${imgPath}/${imgFile}.webp" loading="lazy" />
+								</div>
+							</div>
+						</figure>
+					</div>
+				`
+			}
+
+			return modelHTML
+		}
+
+		// LISTENERS
+
+		addActiveObserver() {
+			const throttledScroll = this.watchScroll()
+			const observer = new IntersectionObserver(entries => {
+				entries.forEach(entry => {
+					if (entry.isIntersecting) {
+						this.setContainerVisibility(true)
+						window.addEventListener('scroll', throttledScroll)
+					} else {
+						this.setContainerVisibility(false)
+						window.removeEventListener('scroll', throttledScroll)
+					}
+				})
+			})
+
+			observer.observe(this.container)
+		}
+
+		watchScroll() {
+			let ticking = false
+			return () => {
+				if (!ticking) {
+					requestAnimationFrame(() => {
+						this.setState()
+						ticking = false
+					})
+					ticking = true
+				}
+			}
+		}
+
+		setContainerVisibility(visible) {
+			if (visible) {
+				this.isVisible = true
+				this.container.classList.add('visible')
+			} else {
+				this.isVisible = false
+				this.container.classList.remove('visible')
+			}
+		}
+
+		setState() {
+			const activeScreen = this.container.querySelectorAll('.conveyor-screen--active')
+
+			activeScreen.forEach((screen, i) => {
+				// sometimes conveyor applies active class to 2 screens at once
+				if (i > 0) {
+					screen.classList.remove('conveyor-screen--active')
+					return
+				}
+
+				const rect = screen.getBoundingClientRect()
+				const pxScrolled = Math.abs(rect.top)
+				const pctScrolled = (pxScrolled / rect.height).toFixed(2)
+				// console.log(pctScrolled)
+
+				const idx = parseInt(screen.dataset.idx)
+				switch (idx) {
+					case 1:
+						this.typePrompt(pctScrolled * 3)
+						break
+					case 2:
+						this.revealSmallGallery(pctScrolled * 3)
+						break
+					case 3:
+						this.fadeGallery(1 - pctScrolled * 2, screen)
+						break
+					case 4:
+						this.fadeGallery(1 - pctScrolled * 2, screen)
+						break
+					case 5:
+						this.revealBigGallery(screen)
+						break
+				}
+			})
+		}
+
+		typePrompt(pctScrolled) {
+			const point = Math.ceil(pctScrolled * this.promptLetters.length)
+			this.promptLetters.forEach((letter, idx) => {
+				const shouldBeVisible = point > idx
+				const isVisible = letter.classList.contains('visible')
+				if (shouldBeVisible !== isVisible) {
+					shouldBeVisible ? letter.classList.add('visible') : letter.classList.remove('visible')
+				}
+			})
+		}
+
+		revealSmallGallery(pctScrolled) {
+			if (pctScrolled === 0) return
+
+			const point = Math.ceil(pctScrolled * this.smallGalleryImgs.length)
+			this.smallGalleryImgs.forEach((img, idx) => {
+				const shouldBeVisible = point > idx
+				const isVisible = img.classList.contains('show-img')
+				if (shouldBeVisible !== isVisible) {
+					shouldBeVisible ? img.classList.add('show-img') : img.classList.remove('show-img')
+				}
+			})
+		}
+
+		fadeGallery(pctScrolled, screen) {
+			const opacity = Math.max(pctScrolled, 0.2)
+			screen.style.setProperty('--gallery-opacity', opacity)
+		}
+
+		revealBigGallery(screen) {
+			screen.classList.add('show-imgs')
+		}
+	}
 
 	class Grid {
 		constructor(container, idx) {
@@ -12,7 +220,7 @@ import Lightbox from '../../code/lightbox/main'
 
 			this.sideScroll = this.container.classList.contains('sidescroll')
 
-			this.insertGrid(idx)
+			this.insertHTML(idx)
 			this.saveSelectors()
 			this.addListeners()
 			this.addFilterListeners()
@@ -23,12 +231,6 @@ import Lightbox from '../../code/lightbox/main'
 			}
 
 			Lightbox.init('.gener-ai__grid')
-
-			if (window.LazyLoad) {
-				LazyLoad.observe()
-			} else {
-				window.addEventListener('lazyloadReady', function () { LazyLoad.observe() })
-			}
 		}
 
 		saveSelectors() {
@@ -43,7 +245,7 @@ import Lightbox from '../../code/lightbox/main'
 
 		// INSERT HTML
 
-		insertGrid(idx) {
+		insertHTML(idx) {
 			const innerEl = this.container.querySelector('.image__container')
 
 			const filtersHTML = this.generateFiltersHTML(idx)
@@ -53,7 +255,7 @@ import Lightbox from '../../code/lightbox/main'
 				<div class="gener-ai__content">
 					<div class="gener-ai__prompt">
 						<div class="gener-ai__prompt-container">
-							<h3><span>${data[idx].prompt.split('').join('</span><span>')}</span></h3>
+							<h3><span>${data.grids[idx].prompt.split('').join('</span><span>')}</span></h3>
 							<span class="meta">Image prompt</span>
 						</div>
 					</div>
@@ -69,7 +271,7 @@ import Lightbox from '../../code/lightbox/main'
 		generateFiltersHTML(idx) {
 			let filtersHTML = ''
 
-			data[idx].filters.forEach(term => {
+			data.grids[idx].filters.forEach(term => {
 				const termVal = term.toLowerCase()
 				filtersHTML += `
 					<button type="button" class="gener-ai__filter" data-key="stereotype" data-val="${termVal}">${term}</button>
@@ -79,7 +281,7 @@ import Lightbox from '../../code/lightbox/main'
 			return `
 				<div class="gener-ai__filters">
 					<div class="gener-ai__filters-header">
-						<span class="gener-ai__filters-header__prompt">“${data[idx].prompt}”</span>
+						<span class="gener-ai__filters-header__prompt">“${data.grids[idx].prompt}”</span>
 						<span class="gener-ai__filters-header__label meta">Filters</span>
 					</div>
 					<div class="gener-ai__filters-buttons">
@@ -98,10 +300,10 @@ import Lightbox from '../../code/lightbox/main'
 						<div class="gener-ai__items-scroll-wrapper">
 							<div class="gener-ai__items-wrapper">
 								<div class="gener-ai__items-model gener-ai__items-model--seedream">
-									${this.generateModelHTML(data[idx], 'seedream')}
+									${this.generateModelHTML(data.grids[idx], 'seedream')}
 								</div>
 								<div class="gener-ai__items-model gener-ai__items-model--nanobanana">
-									${this.generateModelHTML(data[idx], 'nanobanana')}
+									${this.generateModelHTML(data.grids[idx], 'nanobanana')}
 								</div>
 							</div>
 						</div>
@@ -159,6 +361,19 @@ import Lightbox from '../../code/lightbox/main'
 			observer.observe(this.container)
 		}
 
+		watchScroll() {
+			let ticking = false
+			return () => {
+				if (!ticking) {
+					requestAnimationFrame(() => {
+						this.setState()
+						ticking = false
+					})
+					ticking = true
+				}
+			}
+		}
+
 		initializeScrollState() {
 			this.setContainerVisibility(true)
 
@@ -183,20 +398,7 @@ import Lightbox from '../../code/lightbox/main'
 			}
 		}
 
-		watchScroll() {
-			let ticking = false
-			return () => {
-				if (!ticking) {
-					requestAnimationFrame(() => {
-						this.setGridState()
-						ticking = false
-					})
-					ticking = true
-				}
-			}
-		}
-
-		setGridState() {
+		setState() {
 			const rect = this.container.getBoundingClientRect()
 			if (rect.top <= 0 && rect.bottom >= this.windowHeight) {
 				this.container.classList.add('fixed')
@@ -206,7 +408,7 @@ import Lightbox from '../../code/lightbox/main'
 					const pctScrolled = Math.floor(pxScrolled / this.introScrollHeight * 100)
 					this.triggerPts.forEach((pt, idx) => {
 						if (pctScrolled >= pt[0] && pctScrolled <= pt[1]) {
-							this.setGridStateByTrigger(idx, pctScrolled)
+							this.setStateByTrigger(idx, pctScrolled)
 						}
 					})
 				} else {
@@ -220,7 +422,7 @@ import Lightbox from '../../code/lightbox/main'
 			}
 		}
 
-		setGridStateByTrigger(idx, pctScrolled) {
+		setStateByTrigger(idx, pctScrolled) {
 			const percentageTraveled = ((pctScrolled - this.triggerPts[idx][0]) / (this.triggerPts[idx][1] - this.triggerPts[idx][0])).toFixed(2)
 
 			switch (idx) {
@@ -238,7 +440,7 @@ import Lightbox from '../../code/lightbox/main'
 					break
 				case 3:
 					this.setPromptVisibility(0)
-					this.setGridVisibility(1, true)
+					this.setGridVisibility(1)
 					break
 			}
 		}
@@ -277,7 +479,7 @@ import Lightbox from '../../code/lightbox/main'
 		resetToEnd() {
 			this.typePrompt(100)
 			this.setPromptVisibility(0)
-			this.setGridVisibility(1, true)
+			this.setGridVisibility(1)
 		}
 
 		addResizeListener() {
@@ -433,19 +635,30 @@ import Lightbox from '../../code/lightbox/main'
 
 			document.body.classList.add('gener-ai')
 
-			this.insertGrids()
-			this.findModelCaptions()
+			this.initHeader()
+			this.initGrids()
+			this.initGalleries()
 			this.addTabFocusListener()
+
+			if (window.LazyLoad) {
+				LazyLoad.observe()
+			} else {
+				window.addEventListener('lazyloadReady', function () { LazyLoad.observe() })
+			}
 		},
 
-		insertGrids() {
+		initHeader() {
+			new Header()
+		},
+
+		initGrids() {
 			const images = document.querySelectorAll('.grid')
 			images.forEach((img, idx) => {
 				this.grids.push(new Grid(img, idx))
 			})
 		},
 
-		findModelCaptions() {
+		initGalleries() {
 			const modelImages = document.querySelectorAll('.gallery--double .image')
 			modelImages.forEach(img => {
 				if (img.innerText.toLowerCase().includes('seedream')) {
