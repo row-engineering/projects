@@ -162,6 +162,8 @@ html {
 	&__item {
 		aspect-ratio: 1 / 1;
 		opacity: 0;
+		transition: opacity 300ms ease-out;
+		will-change: opacity;
 
 		.image__wrapper::after {
 			content: '';
@@ -175,6 +177,7 @@ html {
 			filter: blur(3px);
 			opacity: 1;
 			will-change: opacity;
+			transition: opacity 300ms ease-out;
 			contain: layout paint;
 			pointer-events: none;
 
@@ -189,8 +192,6 @@ html {
 
 			&,
 			.image__wrapper::after {
-				transition: opacity 300ms ease-out;
-				will-change: opacity;
 				contain: layout paint;
 			}
 
@@ -235,24 +236,20 @@ html {
 				}
 			}
 
-			// longer scroll on first two screens
-			&:nth-of-type(1),
-			&:nth-of-type(2) {
+			// longer scroll on first screen
+			&:nth-of-type(1) {
 				height: calc(125 * var(--vh, 1vh));
 			}
 
 			&:nth-of-type(3) {
 				.gener-ai__items-model:first-child {
-					opacity: var(--gallery-opacity, 1);
+					opacity: var(--highlight-gallery, 1);
 				}
 			}
 
 			&:nth-of-type(4) {
-				.gener-ai__items-model:first-child {
-					opacity: calc((1 - var(--gallery-opacity, 1)) * 2);
-				}
 				.gener-ai__items-model:last-child {
-					opacity: var(--gallery-opacity, 1);
+					opacity: var(--highlight-gallery, 1);
 				}
 			}
 

@@ -152,23 +152,23 @@ import Lightbox from '../../code/lightbox/main'
 				}
 
 				const rect = screen.getBoundingClientRect()
-				const pxScrolled = Math.abs(rect.top)
+				const pxScrolled = rect.top * -1
 				const pctScrolled = (pxScrolled / rect.height).toFixed(2)
 				// console.log(pctScrolled)
 
 				const idx = parseInt(screen.dataset.idx)
 				switch (idx) {
 					case 1:
-						this.typePrompt(pctScrolled * 3)
+						this.typePrompt(pctScrolled)
 						break
 					case 2:
-						this.revealSmallGallery(pctScrolled * 3)
+						this.revealSmallGallery(pctScrolled)
 						break
 					case 3:
-						this.fadeGallery(1 - pctScrolled * 2, screen)
+						this.fadeGallery(pctScrolled, screen)
 						break
 					case 4:
-						this.fadeGallery(1 - pctScrolled * 2, screen)
+						this.fadeGallery(pctScrolled, screen)
 						break
 					case 5:
 						this.revealBigGallery(screen)
@@ -178,6 +178,9 @@ import Lightbox from '../../code/lightbox/main'
 		}
 
 		typePrompt(pctScrolled) {
+			// delay and then speed up transition
+			pctScrolled = (pctScrolled - .1) * 3
+
 			const point = Math.ceil(pctScrolled * this.promptLetters.length)
 			this.promptLetters.forEach((letter, idx) => {
 				const shouldBeVisible = point > idx
@@ -189,6 +192,9 @@ import Lightbox from '../../code/lightbox/main'
 		}
 
 		revealSmallGallery(pctScrolled) {
+			// delay and then speed up transition
+			pctScrolled = (pctScrolled - .05) * 4
+
 			if (pctScrolled === 0) return
 
 			const point = Math.ceil(pctScrolled * this.smallGalleryImgs.length)
@@ -202,8 +208,15 @@ import Lightbox from '../../code/lightbox/main'
 		}
 
 		fadeGallery(pctScrolled, screen) {
-			const opacity = Math.max(pctScrolled, 0.2)
-			screen.style.setProperty('--gallery-opacity', opacity)
+			let opacity = Math.max(1 - pctScrolled * 3, 0.2)
+
+			// In the last 10%, recover back to 1
+			if (pctScrolled > 0.9) {
+				const recoveryFactor = (pctScrolled - 0.9) / 0.1
+				opacity = 0.2 + (1 - 0.2) * recoveryFactor
+			}
+
+			screen.style.setProperty('--highlight-gallery', opacity)
 		}
 
 		revealBigGallery(screen) {
