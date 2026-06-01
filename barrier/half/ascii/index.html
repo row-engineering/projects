@@ -1,0 +1,78 @@
+<style>
+	.barrier__content-a {
+		display: flex;
+		flex-direction: column-reverse;
+		align-items: center;
+
+		img {
+			width: 150px;
+		}
+	}
+
+	.barrier__content-b {
+		h2 {
+			font-family: 'Moderat', sans-serif;
+			color: var(--accent);
+			font-size: 3.2rem;
+			line-height: 1.1;
+			text-wrap: balance;
+			margin: 25px 0 10px;
+		}
+
+		p {
+			line-height: 1.4;
+			margin-bottom: 0;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.barrier__content-a {
+			flex-direction: column;
+			justify-content: center;
+			min-width: 360px;
+			max-width: none !important;
+
+			img {
+				height: 360px;
+				width: auto;
+			}
+		}
+
+		.barrier__content-b h2 {
+			font-size: 3.8rem;
+			margin: 0 0 40px;
+		}
+	}
+</style>
+
+<div class="barrier__content barrier__content-a">
+	
+</div>
+
+<div class="barrier__content barrier__content-b">
+	<h2>Continue reading with a free account</h2>
+	<p>
+		Log in or sign up. Support our work with a quick, free and easy registration that only takes a matter of seconds!
+	</p>
+</div>
+
+<script>
+function setImage() {
+	const img = document.createElement('img')
+	const minute = new Date().getMinutes()
+	const images = ['cursor', 'desk', 'globe']
+	const image = images[minute % 3]
+	img.src = `/wp-content/projects/barrier/half/ascii/${image}.webp`
+	img.loading = 'lazy'
+	img.alt = `ASCII illustration of a ${image}`
+	document.querySelector('.barrier__content-a').appendChild(img)
+}
+
+if (document.readyState === 'loading') {
+	window.addEventListener('DOMContentLoaded', setImage)
+} else {
+	setImage()
+}
+
+
+</script>

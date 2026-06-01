@@ -1,0 +1,193 @@
+<style>
+	.barrier__content-a {
+		display: flex;
+		flex-direction: column-reverse;
+		align-items: center;
+
+		img {
+			width: 150px;
+		}
+	}
+
+	.barrier__content-b {
+		h2 {
+			font-family: 'Moderat', sans-serif;
+			color: var(--accent);
+			font-size: 3.2rem;
+			line-height: 1.1;
+			text-wrap: balance;
+			margin: 25px 0 10px;
+		}
+
+		p {
+			line-height: 1.4;
+			margin-bottom: 0;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.barrier__content-a {
+			flex-direction: column;
+			justify-content: center;
+			min-width: 360px;
+			max-width: none !important;
+
+			img {
+				height: 360px;
+				width: auto;
+			}
+		}
+
+		.barrier__content-b h2 {
+			font-size: 3.8rem;
+			margin: 0 0 40px;
+		}
+	}
+</style>
+<style>
+	.barrier-open {
+		overflow: hidden;
+	}
+
+	main::after {
+		content: '';
+		background: black;
+		position: fixed;
+		display: block;
+		width: 100vw;
+		height: 100vh;
+		top: 0;
+		left: 0;
+		opacity: 0;
+		pointer-events: none;
+		z-index: 13;
+		transition: opacity 200ms ease-out;
+	}
+
+	.barrier-open .masthead {
+		z-index: 100; /* must sit above the barrier */
+	}
+
+	.barrier-open main::after {
+		opacity: .25;
+		pointer-events: all;
+	}
+
+	/* half-barrier */
+	.barrier-open .barrier.barrier--half {
+		bottom: 0;
+	}
+
+	.barrier.barrier--half {
+		position: fixed;
+		color: var(--white, white);
+		background-color: #242EF7;
+		width: 100%;
+		min-height: 50vh;
+		bottom: -100%;
+		left: 0;
+		padding: 40px 20px 20px;
+		z-index: 100;	/* must sit above Full template header text */
+		overscroll-behavior: contain;
+		transition: bottom 300ms ease-out;
+	}
+
+	.barrier__container {
+		display: flex;
+		flex-direction: column;
+	}
+
+	@media (min-width: 768px) {
+		.barrier.barrier--half {
+			padding: 50px 20px 30px;
+		}
+
+		.barrier__container {
+			display: grid;
+			grid-template-areas:
+				"column-a column-b"
+				"column-a sign-in";
+			justify-content: center;
+			grid-gap: 10px 40px;
+		}
+
+		.barrier__content-a,
+		.barrier__content-b {
+			max-width: 400px;
+		}
+
+		.barrier__content-a {
+			grid-area: column-a;
+		}
+
+		.barrier__content-b {
+			grid-area: column-b;
+		}
+
+		.barrier__form {
+			grid-area: sign-in;
+		}
+	}
+</style>
+
+<div class="barrier barrier--half">
+	<div class="barrier__container">
+		<div class="barrier__content barrier__content-a">
+	
+</div>
+		<div class="barrier__content barrier__content-b">
+	<h2>Continue reading with a free account</h2>
+	<p>
+		Log in or sign up. Support our work with a quick, free and easy registration that only takes a matter of seconds!
+	</p>
+</div>
+
+		<div class="barrier__form">
+			<iframe width="100%" height="100%" frameborder="0"></iframe>
+		</div>
+	</div>
+</div>
+
+<script>
+	const barrierIframe = document.querySelector('.barrier__form iframe')
+
+	window.addEventListener('message', (e) => {
+		const sourceFrame = e.source
+		const data = e.data
+		if (sourceFrame === barrierIframe.contentWindow) {
+			if (data.type === 'height') {
+				barrierIframe.height = `${data.height}px`
+			} else if (data.type === 'signin-success') {
+				location.reload()
+			}
+		}
+	})
+
+	const accountOrigin = location.origin.replace('restofworld.', 'account.restofworld.')
+	const styleClass = document.body.classList.contains('dark-mode') ? 'dark' : 'primary'
+	barrierIframe.src = `${location.origin.replace('restofworld.', 'account.restofworld.')}/signin/embed?class=${styleClass}`
+
+	setTimeout(() => {
+		document.body.classList.add('barrier-open')
+		barrierIframe.contentWindow.postMessage({ type: 'focus_email' }, accountOrigin)
+	}, 500)
+</script><script>
+function setImage() {
+	const img = document.createElement('img')
+	const minute = new Date().getMinutes()
+	const images = ['cursor', 'desk', 'globe']
+	const image = images[minute % 3]
+	img.src = `/wp-content/projects/barrier/half/ascii/${image}.webp`
+	img.loading = 'lazy'
+	img.alt = `ASCII illustration of a ${image}`
+	document.querySelector('.barrier__content-a').appendChild(img)
+}
+
+if (document.readyState === 'loading') {
+	window.addEventListener('DOMContentLoaded', setImage)
+} else {
+	setImage()
+}
+
+
+</script>
