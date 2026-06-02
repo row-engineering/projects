@@ -10,7 +10,6 @@ import Lightbox from '../../code/lightbox/main'
 
 			this.insertHTML()
 			this.saveSelectors()
-			this.sizeGridImages()
 			this.addActiveObserver()
 		}
 
@@ -98,27 +97,6 @@ import Lightbox from '../../code/lightbox/main'
 			}
 
 			return modelHTML
-		}
-
-		// IMAGE SIZE
-
-		sizeGridImages() {
-			const observer = new ResizeObserver(entries => {
-				for (const entry of entries) {
-					const galleryEl = entry.target
-					const gap = innerWidth < 768 ? 10 : 15
-					const cols = galleryEl.classList.contains('gener-ai__gallery--small') ? 2 : 7
-					const imgSpace = galleryEl.querySelector('.gener-ai__items-model').clientWidth
-					const rowHeight = (imgSpace - 40 - ((cols - 1) * gap)) / cols
-					debugger
-					
-					galleryEl.style.setProperty('--gap', `${gap}px`)
-					galleryEl.style.setProperty('--cols', cols)
-					galleryEl.style.setProperty('--row-height', `${rowHeight}px`)
-				}
-			})
-
-			// document.querySelectorAll('.gener-ai__gallery').forEach(el => observer.observe(el))
 		}
 
 		// LISTENERS
