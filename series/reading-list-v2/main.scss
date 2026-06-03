@@ -45,6 +45,7 @@
 				}
 				
 				&:nth-child(1) {
+					display: none;
 					font-size: 3rem;
 					line-height: 1;
 					letter-spacing: 3px;
@@ -52,24 +53,10 @@
 
 				&:nth-child(2) {
 					font-weight: bold;
-					font-size: 2.4rem;
-				}
-
-				&:nth-child(3) {
-					font-size: 1.8rem;
-				}
-			}
-
-			> li {
-				&:nth-child(1) {
-					display: none;
-				}
-
-				&:nth-child(2) {
 					font-family: $monospace;
 					text-transform: uppercase;
-					letter-spacing: .08em;
 					font-size: 1.4rem;
+					letter-spacing: .08em;
 				}
 
 				&:nth-child(3) {
@@ -190,18 +177,15 @@
 
 		.genre {
 			position: absolute;
-			z-index: 1;
-			border: $default-border;
+			left: -10px;
+			top: -10px;
 			background-color: var(--white);
 			padding: 4px 8px;
-			left: calc(100% - 180px);
-			top: unset;
-			margin-top: -10px;
 			max-width: 130px;
+			border: $default-border;
+			z-index: 1;
 
 			span {
-				margin: 0;
-				z-index: 1;
 				font-family: $monospace;
 				text-transform: uppercase;
 				letter-spacing: .08em;
@@ -223,11 +207,9 @@
 			float: right;
 			width: 150px;
 			margin: 0 20px 20px;
-		}
-
-		&.recommended {
-			.image--inline {
-				margin: 0 20px 40px;
+			
+			.image__container {
+				position: relative;
 			}
 		}
 
@@ -281,26 +263,22 @@
 
 	@media (min-width: $tablet) {
 		.reading-list__item {
-			overflow: visible;
-			min-height: 320px; 
+			display: grid;
+			grid-template-columns: 150px 1fr;
+			grid-column-gap: 25px;
+			grid-auto-rows: min-content;
 			padding-bottom: 60px;
-			
-			ul,
+
+			> * {
+				grid-column: 2;
+			}
+
 			.image--inline {
-				position: absolute;
-				left: 0;
+				grid-column: 1;
+				grid-row: 1 / span 100;
 			}
 
 			ul {
-				width: 150px;
-				top: 260px;
-
-				> li:nth-child(3) {
-					font-size: 1.6rem;
-				}
-			}
-
-			> ul {
 				> li:nth-child(3) {
 					font-size: 1.9rem;
 				}
@@ -312,14 +290,7 @@
 
 			&.recommended .image--inline,
 			.image--inline {
-				float: none;
-				top: 0;
 				margin: 0;
-			}
-
-			> p,
-			&.recommended .recommended-container {
-				margin-left: 175px;
 			}
 
 			.image + p {
@@ -371,8 +342,8 @@
 		  padding-bottom: 70px;
 		  
 		  &.recommended {
-			min-height: 400px;
-			padding-bottom: 90px;
+				min-height: 400px;
+				padding-bottom: 90px;
 		  }
 		}
 	  }
@@ -427,12 +398,6 @@
 			&:nth-of-type(even) {
 				padding-left: 30px;
 
-				ul,
-				.image--inline {
-					position: absolute;
-					left: 30px;
-				}
-
 				.genre {
 					margin-left: 30px;
 				}
@@ -461,16 +426,6 @@
 
 		.footer-recirc {
 			border-top-color: var(--basalt, $basalt);
-		}
-	}
-
-	@media (min-width: $tablet) {
-		.reading-list__item {
-			.genre {
-				left: -10px;
-				top: -10px;
-				margin-top: 0;
-			}
 		}
 	}
 }
