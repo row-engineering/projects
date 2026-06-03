@@ -5,14 +5,14 @@
 		align-items: center;
 
 		img {
-			width: 150px;
+			width: 200px;
 		}
 	}
 
 	.barrier__content-b {
 		h2 {
 			font-family: 'Moderat', sans-serif;
-			color: var(--accent);
+			color: #FFBEF0;
 			font-size: 3.2rem;
 			line-height: 1.1;
 			text-wrap: balance;
@@ -40,7 +40,7 @@
 
 		.barrier__content-b h2 {
 			font-size: 3.8rem;
-			margin: 0 0 40px;
+			margin: 0 0 10px;
 		}
 	}
 </style>
@@ -80,7 +80,7 @@
 
 	.barrier.barrier--half {
 		position: fixed;
-		color: var(--white, white);
+		color: white;
 		background-color: #242EF7;
 		width: 100%;
 		min-height: 50vh;
@@ -164,8 +164,7 @@
 	})
 
 	const accountOrigin = location.origin.replace('restofworld.', 'account.restofworld.')
-	const styleClass = document.body.classList.contains('dark-mode') ? 'dark' : 'primary'
-	barrierIframe.src = `${location.origin.replace('restofworld.', 'account.restofworld.')}/signin/embed?class=${styleClass}`
+	barrierIframe.src = `${location.origin.replace('restofworld.', 'account.restofworld.')}/signin/embed?class=primary`
 
 	setTimeout(() => {
 		document.body.classList.add('barrier-open')
