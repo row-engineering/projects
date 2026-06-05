@@ -1,5 +1,8 @@
 [
 	"half/ascii.html",
+	"half/ascii-cursor.html",
+	"half/ascii-desk.html",
+	"half/ascii-globe.html",
 	"half/v2.html",
 	"half/v1.html"
 ]
