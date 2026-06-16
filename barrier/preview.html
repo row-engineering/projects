@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Barrier Preview</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			background: #fff;
+			font-family: monospace;
+			height: 100vh;
+			overflow-y: scroll;
+			scroll-snap-type: y mandatory;
+		}
+
+		.barrier-block {
+			height: 100vh;
+			width: 100%;
+			position: relative;
+			scroll-snap-align: start;
+		}
+
+		.barrier-block iframe {
+			width: 100%;
+			height: 100%;
+			border: none;
+			display: block;
+		}
+
+		.barrier-label {
+			position: absolute;
+			top: 12px;
+			left: 16px;
+			background: rgba(0, 0, 0, 0.6);
+			color: #fff;
+			font-size: 11px;
+			padding: 4px 8px;
+			border-radius: 3px;
+			z-index: 10;
+			pointer-events: none;
+			letter-spacing: 0.05em;
+		}
+	</style>
+</head>
+<body>
+	<script>
+		fetch('list.json')
+			.then(r => r.json())
+			.then(barriers => {
+				barriers.forEach(path => {
+					const block = document.createElement('div');
+					block.className = 'barrier-block';
+
+					const label = document.createElement('div');
+					label.className = 'barrier-label';
+					label.textContent = path;
+
+					const iframe = document.createElement('iframe');
+					iframe.src = path;
+
+					block.appendChild(label);
+					block.appendChild(iframe);
+					document.body.appendChild(block);
+				});
+			});
+	</script>
+</body>
+</html>
