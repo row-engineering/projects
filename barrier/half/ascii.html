@@ -13,13 +13,14 @@
 		h2 {
 			font-family: 'Moderat', sans-serif;
 			color: #FFBEF0;
-			font-size: 3.2rem;
+			font-size: 3rem;
 			line-height: 1.1;
 			text-wrap: balance;
 			margin: 25px 0 10px;
 		}
 
 		p {
+			font-size: 1.8rem;
 			line-height: 1.4;
 			margin-bottom: 0;
 		}
@@ -84,12 +85,17 @@
 		background-color: #242EF7;
 		width: 100%;
 		min-height: 50vh;
+		max-height: calc(var(--vh) * 100 - var(--masthead-height));
 		bottom: -100%;
 		left: 0;
 		padding: 40px 20px 20px;
 		z-index: 100;	/* must sit above Full template header text */
 		overscroll-behavior: contain;
 		transition: bottom 300ms ease-out;
+	}
+
+	iframe {
+		height: 286px;
 	}
 
 	.barrier__container {
@@ -157,7 +163,11 @@
 		if (sourceFrame === barrierIframe.contentWindow) {
 			if (data.type === 'height') {
 				barrierIframe.height = `${data.height}px`
+			} else if (data.type === 'register-success') {
+				gtag('event', 'click_wall', { wall_action: 'register', wall_id: _row.rules.barrier.content })
+				location.reload()
 			} else if (data.type === 'signin-success') {
+				gtag('event', 'click_wall', { wall_action: 'sign_in', wall_id: _row.rules.barrier.content })
 				location.reload()
 			}
 		}
@@ -187,6 +197,4 @@ if (document.readyState === 'loading') {
 } else {
 	setImage()
 }
-
-
 </script>
