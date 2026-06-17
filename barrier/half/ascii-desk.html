@@ -92,14 +92,10 @@
 		min-height: 50vh;
 		bottom: -100%;
 		left: 0;
-		padding: 40px 20px 20px;
+		padding: 40px 20px max(calc(env(safe-area-inset-bottom) + 5px), 20px);
 		z-index: 100;	/* must sit above Full template header text */
 		overscroll-behavior: contain;
 		transition: bottom 300ms ease-out;
-	}
-
-	iframe {
-		height: 286px;
 	}
 
 	.barrier__container {
