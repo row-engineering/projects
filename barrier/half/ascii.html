@@ -3,9 +3,14 @@
 		display: flex;
 		flex-direction: column-reverse;
 		align-items: center;
+		flex: auto 0 1;
+		min-height: 0;
 
 		img {
-			width: 200px;
+			min-height: 0;
+			max-height: 200px;
+			width: auto;
+			margin-bottom: 25px;
 		}
 	}
 
@@ -13,13 +18,14 @@
 		h2 {
 			font-family: 'Moderat', sans-serif;
 			color: #FFBEF0;
-			font-size: 3.2rem;
+			font-size: min(3rem, 7vw);
 			line-height: 1.1;
 			text-wrap: balance;
-			margin: 25px 0 10px;
+			margin-bottom: 10px;
 		}
 
 		p {
+			font-size: min(1.7rem, 5vw);
 			line-height: 1.4;
 			margin-bottom: 0;
 		}
@@ -34,13 +40,13 @@
 
 			img {
 				height: 360px;
+				max-height: none;
 				width: auto;
 			}
 		}
 
 		.barrier__content-b h2 {
 			font-size: 3.8rem;
-			margin: 0 0 10px;
 		}
 	}
 </style>
@@ -86,7 +92,7 @@
 		min-height: 50vh;
 		bottom: -100%;
 		left: 0;
-		padding: 40px 20px 20px;
+		padding: 40px 20px max(calc(env(safe-area-inset-bottom) + 5px), 20px);
 		z-index: 100;	/* must sit above Full template header text */
 		overscroll-behavior: contain;
 		transition: bottom 300ms ease-out;
@@ -95,6 +101,7 @@
 	.barrier__container {
 		display: flex;
 		flex-direction: column;
+		max-height: calc(var(--vh, 1vh) * 100 - var(--masthead-height) - 60px); /* need this to size appropriately; 60px is parent padding */
 	}
 
 	@media (min-width: 768px) {
@@ -157,7 +164,11 @@
 		if (sourceFrame === barrierIframe.contentWindow) {
 			if (data.type === 'height') {
 				barrierIframe.height = `${data.height}px`
+			} else if (data.type === 'register-success') {
+				gtag('event', 'click_wall', { wall_action: 'register', wall_id: _row.rules.barrier.content })
+				location.reload()
 			} else if (data.type === 'signin-success') {
+				gtag('event', 'click_wall', { wall_action: 'sign_in', wall_id: _row.rules.barrier.content })
 				location.reload()
 			}
 		}
@@ -187,6 +198,4 @@ if (document.readyState === 'loading') {
 } else {
 	setImage()
 }
-
-
 </script>

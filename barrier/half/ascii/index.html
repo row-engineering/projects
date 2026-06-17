@@ -3,9 +3,14 @@
 		display: flex;
 		flex-direction: column-reverse;
 		align-items: center;
+		flex: auto 0 1;
+		min-height: 0;
 
 		img {
-			width: 200px;
+			min-height: 0;
+			max-height: 200px;
+			width: auto;
+			margin-bottom: 25px;
 		}
 	}
 
@@ -13,13 +18,14 @@
 		h2 {
 			font-family: 'Moderat', sans-serif;
 			color: #FFBEF0;
-			font-size: 3.2rem;
+			font-size: min(3rem, 7vw);
 			line-height: 1.1;
 			text-wrap: balance;
-			margin: 25px 0 10px;
+			margin-bottom: 10px;
 		}
 
 		p {
+			font-size: min(1.7rem, 5vw);
 			line-height: 1.4;
 			margin-bottom: 0;
 		}
@@ -34,13 +40,13 @@
 
 			img {
 				height: 360px;
+				max-height: none;
 				width: auto;
 			}
 		}
 
 		.barrier__content-b h2 {
 			font-size: 3.8rem;
-			margin: 0 0 10px;
 		}
 	}
 </style>
