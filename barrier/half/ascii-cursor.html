@@ -56,7 +56,7 @@
 		overflow: hidden;
 	}
 
-	main::after {
+	.barrier-open main::after {
 		content: '';
 		background: black;
 		position: fixed;
@@ -65,19 +65,14 @@
 		height: 100vh;
 		top: 0;
 		left: 0;
-		opacity: 0;
-		pointer-events: none;
+		opacity: .25;
+		/* pointer-events: all; */
 		z-index: 13;
 		transition: opacity 200ms ease-out;
 	}
 
 	.barrier-open .masthead {
 		z-index: 100; /* must sit above the barrier */
-	}
-
-	.barrier-open main::after {
-		opacity: .25;
-		pointer-events: all;
 	}
 
 	/* half-barrier */
