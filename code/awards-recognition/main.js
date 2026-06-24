@@ -85,37 +85,37 @@ const Awards = {
 					options: {
 						image: [
 							{
-								src: '/wp-content/themes/orbis/assets/media/diacritics/cedilla.svg',
+								src: `${_row.fastlyCDN}/themes/orbis/assets/media/diacritics/cedilla.svg`,
 								width: 10,
 								height: 10,
 								replaceColor: true
 							},
 							{
-								src: '/wp-content/themes/orbis/assets/media/diacritics/caron.svg',
+								src: `${_row.fastlyCDN}/themes/orbis/assets/media/diacritics/caron.svg`,
 								width: 10,
 								height: 10,
 								replaceColor: true
 							},
 							{
-								src: '/wp-content/themes/orbis/assets/media/diacritics/breve.svg',
+								src: `${_row.fastlyCDN}/themes/orbis/assets/media/diacritics/breve.svg`,
 								width: 10,
 								height: 10,
 								replaceColor: true
 							},
 							{
-								src: '/wp-content/themes/orbis/assets/media/diacritics/c-hook.svg',
+								src: `${_row.fastlyCDN}/themes/orbis/assets/media/diacritics/c-hook.svg`,
 								width: 10,
 								height: 10,
 								replaceColor: true
 							},
 							{
-								src: '/wp-content/themes/orbis/assets/media/diacritics/c-tilde.svg',
+								src: `${_row.fastlyCDN}/themes/orbis/assets/media/diacritics/c-tilde.svg`,
 								width: 10,
 								height: 10,
 								replaceColor: true
 							},
 							{
-								src: '/wp-content/themes/orbis/assets/media/diacritics/tilde.svg',
+								src: `${_row.fastlyCDN}/themes/orbis/assets/media/diacritics/tilde.svg`,
 								width: 10,
 								height: 10,
 								replaceColor: true

@@ -19,10 +19,10 @@ export const InlineNewsletter = {
 			'skeptic': 'On-the-ground reporting from regions most outlets parachute into. In your inbox, twice a week.'
 		},
 		image: [
-			'/wp-content/themes/orbis/static-assets/media/phone-case-cat.png',
-			'/wp-content/themes/orbis/static-assets/media/phone-case-beads.png',
-			'/wp-content/themes/orbis/static-assets/media/phone-case-smiski.png',
-			'/wp-content/themes/orbis/static-assets/media/phone-case-bunny-nl-article.png'
+			`${_row.fastlyCDN}/themes/orbis/static-assets/media/phone-case-cat.png`,
+			`${_row.fastlyCDN}/themes/orbis/static-assets/media/phone-case-beads.png`,
+			`${_row.fastlyCDN}/themes/orbis/static-assets/media/phone-case-smiski.png`,
+			`${_row.fastlyCDN}/themes/orbis/static-assets/media/phone-case-bunny-nl-article.png`
 		]
 	},
 

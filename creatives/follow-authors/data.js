@@ -10,7 +10,7 @@ const authors = [
 			'1m': 6,
 			'6m': 14
 		},
-		image: 'https://restofworld.org/wp-content/uploads/2022/03/Copy-of-Headshot_Viola-320x320.jpg'
+		image: 'https://fastly.restofworld.org/uploads/2022/03/Copy-of-Headshot_Viola-320x320.jpg'
 	},
 	{
 		name: 'Rina Chandran',
@@ -23,7 +23,7 @@ const authors = [
 			'1m': 9,
 			'6m': 20
 		},
-		image: 'https://restofworld.org/wp-content/uploads/2024/03/Rina-320x320.jpg'
+		image: 'https://fastly.restofworld.org/uploads/2024/03/Rina-320x320.jpg'
 	},
 	{
 		name: 'Kinling Lo',
@@ -36,7 +36,7 @@ const authors = [
 			'1m': 5,
 			'6m': 15
 		},
-		image: 'https://restofworld.org/wp-content/uploads/2025/01/Kinling-320x320.jpg'
+		image: 'https://fastly.restofworld.org/uploads/2025/01/Kinling-320x320.jpg'
 	},
 	{
 		name: 'Ananya Bhattacharya',
@@ -49,7 +49,7 @@ const authors = [
 			'1m': 9,
 			'6m': 23
 		},
-		image: 'https://restofworld.org/wp-content/uploads/2024/02/Copy-of-Headshot_Ananya-320x320.jpg'
+		image: 'https://fastly.restofworld.org/uploads/2024/02/Copy-of-Headshot_Ananya-320x320.jpg'
 	},
 	{
 		name: 'Hazel Gandhi',
@@ -62,7 +62,7 @@ const authors = [
 			'1m': 3,
 			'6m': 8
 		},
-		image: 'https://restofworld.org/wp-content/uploads/2025/09/intern-1-320x320.png'
+		image: 'https://fastly.restofworld.org/uploads/2025/09/intern-1-320x320.png'
 	},
 	{
 		name: 'Issie Lapowsky',
@@ -75,7 +75,7 @@ const authors = [
 			'1m': 0,
 			'6m': 1
 		},
-		image: 'https://restofworld.org/wp-content/uploads/2023/02/headshot-320x320.jpeg'
+		image: 'https://fastly.restofworld.org/uploads/2023/02/headshot-320x320.jpeg'
 	},
 	{
 		name: 'Niamh McIntyre',
@@ -88,7 +88,7 @@ const authors = [
 			'1m': 1,
 			'6m': 1
 		},
-		image: 'https://restofworld.org/wp-content/uploads/2026/02/1-320x320.jpg'
+		image: 'https://fastly.restofworld.org/uploads/2026/02/1-320x320.jpg'
 	},
 	{
 		name: 'Edwin Okoth',
@@ -101,7 +101,7 @@ const authors = [
 			'1m': 1,
 			'6m': 1
 		},
-		image: 'https://restofworld.org/wp-content/uploads/2026/02/Okoth.jpeg-320x320.webp'
+		image: 'https://fastly.restofworld.org/uploads/2026/02/Okoth.jpeg-320x320.webp'
 	},
 	{
 		name: 'Cam Wilson',
