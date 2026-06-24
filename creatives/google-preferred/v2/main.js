@@ -30,7 +30,7 @@ const GooglePreferredPromo = {
 		const markup = `
 			<a class="gpf-container" href="https://www.google.com/preferences/source?q=restofworld.org" target="_blank">
 				<div class="gpf-logo">
-					<img src="https://fastly.restofworld.org/projects/creatives/google-preferred/logo.webp" alt="Google logo" loading="lazy">
+					<img src="${_row.fastlyCDN}/projects/creatives/google-preferred/logo.webp" alt="Google logo" loading="lazy">
 				</div>
 				<div class="gpf-content">
 					<div class="gpf-header">Add us on Google</div>
