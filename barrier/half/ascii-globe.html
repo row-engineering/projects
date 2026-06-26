@@ -52,8 +52,13 @@
 	}
 </style>
 <style>
-	.barrier-open {
+	.barrier-open,
+	.barrier-open body {
 		overflow: hidden;
+	}
+
+	.barrier-open {
+		height: 100dvh;
 	}
 
 	.barrier-open main::after {
@@ -62,7 +67,7 @@
 		position: fixed;
 		display: block;
 		width: 100vw;
-		height: 100vh;
+		height: 100dvh;
 		top: 0;
 		left: 0;
 		opacity: .25;
@@ -74,7 +79,6 @@
 	.barrier-open .masthead {
 		z-index: 100; /* must sit above the barrier */
 	}
-
 
 	/* half-barrier */
 	.barrier-open .barrier.barrier--half {
@@ -137,7 +141,7 @@
 <div class="barrier barrier--half">
 	<div class="barrier__container">
 		<div class="barrier__content barrier__content-a">
-	<img src="/wp-content/projects/barrier/half/ascii/globe.webp" alt="ASCII illustration of a globe" loading="lazy">
+	<img src="/wp-content/projects/barrier/half/ascii-globe/globe_light.webp" alt="ASCII illustration of a globe" loading="lazy">
 </div>
 		<div class="barrier__content barrier__content-b">
 	<h2>See the tech world differently</h2>
@@ -175,12 +179,27 @@
 		}
 	})
 
+	function setVh() {
+		document.documentElement.style.setProperty('--vh', `${window.innerHeight * 0.01}px`)
+	}
+	setVh()
+	window.addEventListener('debouncedresize', setVh)
+
+	let scrollY = 0
+	function lockScroll() {
+		scrollY = window.scrollY
+		document.body.style.position = 'fixed'
+		document.body.style.top = `-${scrollY}px`
+		document.body.style.width = '100%'
+	}
+
 	const accountOrigin = location.origin.replace('restofworld.', 'account.restofworld.')
 	barrierIframe.src = `${location.origin.replace('restofworld.', 'account.restofworld.')}/signin/embed?class=primary&redirect=${encodeURIComponent(location.href)}`
 
-	debugger
+	// debugger
 	setTimeout(() => {
-		debugger
+		// debugger
+		setTimeout(() => lockScroll(), 300) // transition length
 		document.documentElement.classList.add('barrier-open')
 		barrierIframe.contentWindow.postMessage({ type: 'focus_email' }, accountOrigin)
 	}, 500)
