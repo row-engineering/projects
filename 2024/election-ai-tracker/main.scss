@@ -139,12 +139,6 @@ html {
 		border-top: $default-border;
 	}
 
-	&.simple-lightbox .lightbox__button--close {
-		width: 35px;
-    height: 35px;
-		border: none;
-	}
-
 	&.dark-mode:not(.shadow-ban) {
 		background-color: $basalt;
 		--primary: #9FC5FF;
