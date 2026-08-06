@@ -26,6 +26,10 @@
 			font-size: 1.4rem;
 			line-height: 2.1rem;
 			min-height: 2.1rem;
+
+			&:empty {
+				display: none;
+			}
 		}
 
 		&-avatar {
