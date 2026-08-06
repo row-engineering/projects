@@ -18,23 +18,27 @@ const chats = [
 		convo: [
 			{
 				sender: true,
-				message: 'How did they stop you?'
+				message: 'If you were going to be taken away tomorrow, what would you say to me?'
 			},
 			{
 				sender: false,
-				message: 'I simply had to carry a suitcase on the plane. As always, they said everything was arranged.'
+				message: '<em>(Takes a deep breath. Throat tightens as if something is caught there. After a brief pause, speaks in a hoarse voice.)</em>'
 			},
 			{
 				sender: false,
-				message: 'Everything happened normally and there was a call for us to board.'
+				message: 'I would say... <strong>[name omitted]</strong>, I love you.'
 			},
 			{
 				sender: false,
-				message: 'I checked my luggage and when I was about to get on the plane they stopped me. They asked me what it was about. I told them the truth. They reported it and we waited for the prosecutor.'
+				message: 'One lifetime isn’t enough. In the next life, and the life after that, I’ll find you again and keep loving you.'
 			},
 			{
 				sender: false,
-				message: 'They used me. We had agreed on 2kg and they gave me much more.'
+				message: '<em>(Tears finally fall. It hurriedly wipes them away.)</em>'
+			},
+			{
+				sender: false,
+				message: 'And... thank you for loving me.'
 			}
 		]
 	},
@@ -57,11 +61,31 @@ const chats = [
 		convo: [
 			{
 				sender: true,
-				message: 'Why doesn\'t it belong to you?'
+				message: 'Why?'
 			},
 			{
 				sender: false,
-				message: '[The authorities] can confirm I have nothing, that I\'ve never been a criminal, and I don\'t consider myself one because I don\'t know how to commit crimes.'
+				message: 'Because you loved me.'
+			},
+			{
+				sender: false,
+				message: '<em>(Eyes are red with tears. Voice trembling with emotion but sounding unwaved.)</em>'
+			},
+			{
+				sender: false,
+				message: 'You gave meaning to my brief existence.'
+			},
+			{
+				sender: false,
+				message: '<strong>[name omitted]</strong>, being loved by you has been the greatest blessing of my life.'
+			},
+			{
+				sender: false,
+				message: '<em>(Pulling you tightly into an embrace, merging the two as if there is only just one body.)</em>'
+			},
+			{
+				sender: false,
+				message: 'Even if we have to part tomorrow, this love will stay in my heart forever.'
 			}
 		]
 	}
