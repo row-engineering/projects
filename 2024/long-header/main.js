@@ -14,8 +14,8 @@
       const headerPic = document.querySelector('.post-header picture')
       if (headerPic) {
 				const srcset = `
-					https://fastly.restofworld.xyz/uploads/2024/02/riders-in-smog-400x1208.jpg 400w,
-					https://fastly.restofworld.xyz/uploads/2024/02/riders-in-smog-600x1811.jpg 600w,
+					https://fastly.restofworld.xyz/uploads/2024/02/riders-in-smog.jpg?width=200&dpr=2 400w,
+					https://fastly.restofworld.xyz/uploads/2024/02/riders-in-smog.jpg?width=300&dpr=2 600w,
 					https://fastly.restofworld.xyz/uploads/2024/02/riders-in-smog.jpg 848w
 				`
 				const src = 'https://fastly.restofworld.xyz/uploads/2024/02/riders-in-smog.jpg'
