@@ -7,6 +7,7 @@ import shuffle from '../../shared/utils/shuffle'
 		class FollowAuthorPromo extends FollowAuthorButton {
 			insertMarkup() {
 				this.authors = shuffle(authors)
+				this.body = this.body || document.body
 	
 				const container = this.body.querySelector('.fa-inline, .fa-inline-rr')
 				if (container) {
