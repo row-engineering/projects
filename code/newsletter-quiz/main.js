@@ -164,22 +164,24 @@
 					const link = story.path
 					const dek = story.dek
 					const byline = this.getRecircByline(story.authors)
-					const img = this.getRecircImg(story.images)
-					storiesHTML += `<article class="recirc-story">
-														<a class="recirc-story__image-wrapper" href="${link}" aria-label="${hed}">
-														${img}
-														</a>
-														<div class="recirc-story__text-wrapper">
-															<div class="recirc-story__text">
-																<div class="recirc-story__rubric"><span>Report</span></div>
-																<a class="recirc-story__link" href="${link}">
-																	<div class="recirc-story__headline">${hed}</div>
-																	<div class="recirc-story__dek">${dek}</div>
-																</a>
-																<div class="recirc-story__author">${byline}</div>
-															</div>
-														</div>
-													</article>`
+					const img = this.getRecircImg(story.image)
+					storiesHTML += `
+						<article class="recirc-story">
+							<a class="recirc-story__image-wrapper" href="${link}" aria-label="${hed}">
+							${img}
+							</a>
+							<div class="recirc-story__text-wrapper">
+								<div class="recirc-story__text">
+									<div class="recirc-story__rubric"><span>Report</span></div>
+									<a class="recirc-story__link" href="${link}">
+										<div class="recirc-story__headline">${hed}</div>
+										<div class="recirc-story__dek">${dek}</div>
+									</a>
+									<div class="recirc-story__author">${byline}</div>
+								</div>
+							</div>
+						</article>
+					`
 				}
 			}
 			const recirc = `
@@ -211,39 +213,21 @@
 			return byline
 		},
 
-		getRecircImg(images) {
+		getRecircImg(image) {
 			let img = ''
 
-			if (images.sizes) {
-				let sizes = []
-				let urls = []
+			if (image && image.url) {
+				const src = r.fastlySrc(image.url, 180, '3:2')
+				const srcset = [180, 360].map(w => `${r.fastlySrc(image.url, w, '3:2')} ${w * 2}w`).join(', ')
 
-				if (images.sizes['0360-03-02']) {
-					const src = images.sizes['0360-03-02'].url.replace(_row.cdn, _row.fastlyCDN).replace('/wp-content', '')
-					sizes.push('360')
-					urls.push(src)
-				}
-				if (images.sizes['0720-03-02']) {
-					const src = images.sizes['0720-03-02'].url.replace(_row.cdn, _row.fastlyCDN).replace('/wp-content', '')
-					sizes.push('720')
-					urls.push(src)
-				}
-
-				if (sizes.length) {
-					let src = urls[0]
-					let srcset = []
-					sizes.forEach((s, i) => srcset.push(`${urls[i]} ${s}w`))
-					srcset.join(', ')
-
-					img = `
-					<figure class="recirc-story__image image image--landscape unloaded">
-						<div class="image__container">
-							<div class="image__wrapper">
-								<img src="${src}" sizes="(min-width: 768px) calc(50vw - 60px), (min-width: 992px) calc(33vw - 50px), 100px" alt="" srcset="${srcset}">
-							</div>
+				img = `
+				<figure class="recirc-story__image image image--landscape unloaded">
+					<div class="image__container">
+						<div class="image__wrapper">
+							<img src="${src}" sizes="(min-width: 768px) calc(50vw - 60px), (min-width: 992px) calc(33vw - 50px), 100px" alt="" srcset="${srcset}">
 						</div>
-					</figure>`
-				}
+					</div>
+				</figure>`
 			}
 			return img
 		},

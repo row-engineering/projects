@@ -75,16 +75,12 @@ const ReadMore = {
 			}
 
 			const item = items[i]
-			const images = (item.images && item.images.sizes) ? item.images.sizes : false
+			const image = item.image || false
 			let imageHTML = ''
 
-			if (images) {
-				let [src] = this.getImgSrcs(images, '01-01')
-
-				if (src) {
-					imageHTML = `<img src="${src}" alt="" loading="lazy"/>`
-					hasImages = true
-				}
+			if (image && image.url) {
+				imageHTML = `<img src="${r.fastlySrc(image.url, 80, '1:1')}" alt="" loading="lazy"/>`
+				hasImages = true
 			}
 
 			const escapedTitle = this.escapeHtml(item.title)
@@ -114,32 +110,6 @@ const ReadMore = {
 				</div>
 			</div>
 		`
-	},
-
-	getImgSrcs(sizes, ratio) {
-		let src = false, srcset = false
-
-		// get just the image sizes of the specified ratio
-		const keys = Object.keys(sizes).filter(size => {
-			const [px, width, height] = size.split('-')	// 0720-16-09 => ['0720', '16', '09']
-			return `${width}-${height}` === ratio
-		})
-
-		if (keys.length) {
-			// sort in ascending size order
-			keys.sort((a, b) => parseInt(a) - parseInt(b))
-
-			// set smallest image as src
-			src = sizes[keys[0]].url
-
-			// generate full srcset
-			srcset = ''
-			keys.forEach(key => {
-				srcset += `${sizes[key].url} ${sizes[key].width}w, `
-			})
-		}
-
-		return [src, srcset]
 	}
 }
 

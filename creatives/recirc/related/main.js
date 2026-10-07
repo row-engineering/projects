@@ -67,17 +67,17 @@ const RelatedRecirc = {
 
 	generateMarkup(items) {
 		let mpHTML = ''
-		let hasImages = false
+		let hasImage = false
 
 		const len = (4 > items.length) ? items.length : 4
 		for (let i = 0; i < len; i++) {
 			const item = items[i]
-			const images = item.images.sizes || false
+			const image = item.image || false
 			let imageHTML = ''
 
-			if (images) {
-				imageHTML = `<img src="${images['1:1']['160']}" loading="lazy"/>`
-				hasImages = true
+			if (image && image.url) {
+				imageHTML = `<img src="${r.fastlySrc(image.url, 160, '1:1')}" loading="lazy"/>`
+				hasImage = true
 			}
 
 			const escapedTitle = this.escapeHtml(item.title)
@@ -98,7 +98,7 @@ const RelatedRecirc = {
 		}
 
 		return `
-			<div id="most-popular" class="recirc ${!hasImages ? 'no-images' : ''}">
+			<div id="most-popular" class="recirc ${!hasImage ? 'no-images' : ''}">
 				<div class="recirc__title" role="heading" aria-level="3">Related Stories</div>
 				<div class="recirc__stories-wrapper">
 					<ol class="recirc__stories">
@@ -107,32 +107,6 @@ const RelatedRecirc = {
 				</div>
 			</div>
 		`
-	},
-
-	getImgSrcs(sizes, ratio) {
-		let src = false, srcset = false
-
-		// get just the image sizes of the specified ratio
-		const keys = Object.keys(sizes).filter(size => {
-			const [px, width, height] = size.split('-')	// 0720-16-09 => ['0720', '16', '09']
-			return `${width}-${height}` === ratio
-		})
-
-		if (keys.length) {
-			// sort in ascending size order
-			keys.sort((a, b) => parseInt(a) - parseInt(b))
-
-			// set smallest image as src
-			src = sizes[keys[0]].url
-
-			// generate full srcset
-			srcset = ''
-			keys.forEach(key => {
-				srcset += `${sizes[key].url} ${sizes[key].width}w, `
-			})
-		}
-
-		return [src, srcset]
 	},
 
 	load(url, success, failure) {
