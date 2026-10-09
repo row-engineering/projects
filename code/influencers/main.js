@@ -8,13 +8,36 @@ import '../../shared/utils/template'
 
 (function() {
   const Influencers = {
-    loadData() {
+    setConfig() {
       this.key = 'influencer'
-      if (window.mtiConfig && mtiConfig.key) {
-        this.key = mtiConfig.key
+      if (window.mtiConfig) {
+        if (mtiConfig.key) {
+          this.key = mtiConfig.key
+        }
+        this.loadData()
+      } else {
+        let count = 0
+        const interval = setInterval(() => {
+          if (window.mtiConfig) {
+            clearInterval(interval)
+            if (mtiConfig.key) {
+              this.key = mtiConfig.key
+            }
+            this.loadData()
+          } else {
+            count++
+            if (count >= 10) {
+              clearInterval(interval)
+              this.loadData()
+            }
+          }
+        }, 100)
       }
+    },
+
+    loadData() {
       const indexData = `/wp-content/projects/data/${this.key}/index.json`
-      ajax(indexData, this.init.bind(this), this.redirect404 )
+      ajax(indexData, this.init.bind(this), this.redirect404)
     },
 
     init(data) {
@@ -137,9 +160,9 @@ import '../../shared/utils/template'
       document.body.classList.add('mti-influencer');
     },
 
-    removeInfluencerStyleClass() { 
+    removeInfluencerStyleClass() {
       document.body.classList.remove('mti-influencer');
-    }, 
+    },
 
     initPage(pageType, linksSelector) {
       if (pageType === 'landing') {
@@ -238,5 +261,5 @@ import '../../shared/utils/template'
     }
   }
 
-  Influencers.loadData()
+  Influencers.setConfig()
 }())

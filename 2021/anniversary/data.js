@@ -95,7 +95,7 @@ const data = {
 		},
 		palette: 'palette-60',
 		content: {
-			headshot: _row.fastlyCDN + '/uploads/2021/05/Anup-Kaphle_015.jpg?width=160&dpr=2&crop=1:1',
+			headshot: `${_row.fastlyCDN}/uploads/2021/05/Anup-Kaphle_015.jpg?width=160&dpr=2&crop=1:1`,
 			letter: [
 				{
 					element: 'p',
