@@ -172,12 +172,12 @@
 							</a>
 							<div class="recirc-story__text-wrapper">
 								<div class="recirc-story__text">
-									<div class="recirc-story__rubric"><span>Report</span></div>
+									<div class="recirc-story__rubric kicker rubric"><span>Report</span></div>
 									<a class="recirc-story__link" href="${link}">
-										<div class="recirc-story__headline">${hed}</div>
-										<div class="recirc-story__dek">${dek}</div>
+										<h3 class="recirc-story__headline headline hed-md">${hed}</h3>
+										<p class="recirc-story__dek dek">${dek}</p>
 									</a>
-									<div class="recirc-story__author">${byline}</div>
+									<div class="recirc-story__author byline">${byline}</div>
 								</div>
 							</div>
 						</article>
@@ -185,7 +185,7 @@
 				}
 			}
 			const recirc = `
-				<div class="footer-recirc">
+				<div class="footer-recirc footer-recirc--standard block">
 					<div class="footer-recirc__header">Most Popular</div>
 					<div class="footer-recirc__stories">
 						${storiesHTML}
@@ -221,7 +221,7 @@
 				const srcset = [180, 360].map(w => `${r.fastlySrc(image.url, w, '3:2')} ${w * 2}w`).join(', ')
 
 				img = `
-				<figure class="recirc-story__image image image--landscape unloaded">
+				<figure class="recirc-story__image image image--landscape collapse-margin">
 					<div class="image__container">
 						<div class="image__wrapper">
 							<img src="${src}" sizes="(min-width: 768px) calc(50vw - 60px), (min-width: 992px) calc(33vw - 50px), 100px" alt="" srcset="${srcset}">
