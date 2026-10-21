@@ -440,14 +440,16 @@ import shuffle from '../../shared/utils/shuffle'
       let artwork = []
       const ftImg = document.head.querySelector('meta[property="og:image"]')
       if (ftImg) {
-        // original image path, with any crop suffix (-WxH) stripped
-        const src = ftImg.content.match(/\/uploads\/([\w\d\/.-]*?)(?:-[\d]{1,4}x[\d]{1,4})?\.(jpg|jpeg|png|webp)/)
+        const src = ftImg.content.match(/(\/wp-content\/uploads\/[\w\d\/-]*)-[\d]{1,4}x[\d]{1,4}.(jpg|jpeg|png|webp)/)
         if (src) {
           const path = src[1]
           const ext = src[2]
-          artwork = [160, 320, 640, 900].map(size => (
-            { src: `${_row.fastlyCDN}/uploads/${path}.${ext}?width=${size / 2}&dpr=2&crop=1:1`, sizes: `${size}x${size}`, type: `image/${ext}` }
-          ))
+          artwork = [
+            { src: `${path}-160x160.${ext}`, sizes: '160x160', type: `image/${ext}` },
+            { src: `${path}-320x320.${ext}`, sizes: '320x320', type: `image/${ext}` },
+            { src: `${path}-640x640.${ext}`, sizes: '640x640', type: `image/${ext}` },
+            { src: `${path}-900x900.${ext}`, sizes: '900x900', type: `image/${ext}` },
+          ]
         }
       }
       return artwork

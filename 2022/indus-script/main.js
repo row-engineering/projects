@@ -7,24 +7,24 @@ import shuffle from '../../shared/utils/shuffle'
     run() {
       this.chapterBreakImgs = shuffle([
         {
-          400: 'https://fastly.restofworld.org/uploads/2022/02/breaks2.png?width=200&dpr=2',
-          600: 'https://fastly.restofworld.org/uploads/2022/02/breaks2.png?width=300&dpr=2'
+          400: `${_row.fastlyCDN}/uploads/2022/02/breaks2-400x58.png`,
+          600: `${_row.fastlyCDN}/uploads/2022/02/breaks2-600x86.png`
         },
         {
-          400: 'https://fastly.restofworld.org/uploads/2022/02/breaks3.png?width=200&dpr=2',
-          600: 'https://fastly.restofworld.org/uploads/2022/02/breaks3.png?width=300&dpr=2'
+          400: `${_row.fastlyCDN}/uploads/2022/02/breaks3-400x58.png`,
+          600: `${_row.fastlyCDN}/uploads/2022/02/breaks3-600x86.png`
         },
         {
-          400: 'https://fastly.restofworld.org/uploads/2022/02/breaks4.png?width=200&dpr=2',
-          600: 'https://fastly.restofworld.org/uploads/2022/02/breaks4.png?width=300&dpr=2'
+          400: `${_row.fastlyCDN}/uploads/2022/02/breaks4-400x58.png`,
+          600: `${_row.fastlyCDN}/uploads/2022/02/breaks4-600x86.png`
         },
         {
-          400: 'https://fastly.restofworld.org/uploads/2022/02/breaks5.png?width=200&dpr=2',
-          600: 'https://fastly.restofworld.org/uploads/2022/02/breaks5.png?width=300&dpr=2'
+          400: `${_row.fastlyCDN}/uploads/2022/02/breaks5-400x58.png`,
+          600: `${_row.fastlyCDN}/uploads/2022/02/breaks5-600x86.png`
         },
         {
-          400: 'https://fastly.restofworld.org/uploads/2022/02/Break3.png?width=200&dpr=2',
-          600: 'https://fastly.restofworld.org/uploads/2022/02/Break3.png?width=300&dpr=2'
+          400: `${_row.fastlyCDN}/uploads/2022/02/Break3-400x58.png`,
+          600: `${_row.fastlyCDN}/uploads/2022/02/Break3-600x86.png`
         },
       ])
       this.chapterBreaks = document.getElementsByClassName('chapter_break')

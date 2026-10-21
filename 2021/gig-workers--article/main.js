@@ -270,8 +270,8 @@
 		},
 
 		switchInvestorsImg( img, isMobile ) {
-			const wideImg = 'https://fastly.restofworld.org/uploads/2021/09/mithani-gig-workers-investors.jpg?width=800&dpr=2'
-			const tallImg = 'https://fastly.restofworld.org/uploads/2021/09/mithani-gig-workers-investors-mobile.jpg?width=400&dpr=2'
+			const wideImg = `${_row.fastlyCDN}/uploads/2021/09/mithani-gig-workers-investors-1600x859.jpg`
+			const tallImg = `${_row.fastlyCDN}/uploads/2021/09/mithani-gig-workers-investors-mobile-746x1024.jpg`
 			img.setAttribute( 'data-src', (isMobile) ? tallImg : wideImg )
 			if (img.dataset.src) {
 				img.dataset.src = (isMobile) ? tallImg : wideImg

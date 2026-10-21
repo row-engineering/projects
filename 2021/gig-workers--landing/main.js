@@ -352,9 +352,9 @@
 								<div class="image__container">
 									<div class="image__wrapper">
 										<picture>
-											<source media="(orientation: landscape)" srcset="${_row.fastlyCDN}/uploads/2021/09/Homepage-Video-2-FallbackImage.jpg?width=1400&dpr=2&crop=16:9 2800w, ${_row.fastlyCDN}/uploads/2021/09/Homepage-Video-2-FallbackImage.jpg?width=1000&dpr=2&crop=16:9 2000w, ${_row.fastlyCDN}/uploads/2021/09/Homepage-Video-2-FallbackImage.jpg?width=600&dpr=2&crop=16:9 1200w, ${_row.fastlyCDN}/uploads/2021/09/Homepage-Video-2-FallbackImage.jpg?width=400&dpr=2&crop=16:9 800w">
-											<source media="(orientation: portrait) and (max-height: 900px)" srcset="${_row.fastlyCDN}/uploads/2021/09/Homepage-Video-2-FallbackImage.jpg?width=600&dpr=2&crop=9:16 1200w, ${_row.fastlyCDN}/uploads/2021/09/Homepage-Video-2-FallbackImage.jpg?width=300&dpr=2&crop=9:16 600w">
-											<img src="${_row.fastlyCDN}/uploads/2021/09/Homepage-Video-2-FallbackImage.jpg?width=600&dpr=2&crop=16:9" sizes="(min-width: 1320px) 1320px, 100vw" loading="lazy">
+											<source media="(orientation: landscape)" srcset="${_row.fastlyCDN}/uploads/2021/09/Homepage-Video-2-FallbackImage-2800x1575.jpg 2800w, ${_row.fastlyCDN}/uploads/2021/09/Homepage-Video-2-FallbackImage-1600x900.jpg 1600w, ${_row.fastlyCDN}/uploads/2021/09/Homepage-Video-2-FallbackImage-768x432.jpg 768w">
+											<source media="(orientation: portrait) and (max-height: 900px)" srcset="${_row.fastlyCDN}/uploads/2021/09/Homepage-Video-2-FallbackImage-1200x2133.jpg 1200w, ${_row.fastlyCDN}/uploads/2021/09/Homepage-Video-2-FallbackImage-600x1066.jpg 600w">
+											<img src="${_row.fastlyCDN}/uploads/2021/09/Homepage-Video-2-FallbackImage-768x432.jpg" sizes="(min-width: 1320px) 1320px, 100vw" loading="lazy">
 										</picture>
 									</div>
 								</div>
