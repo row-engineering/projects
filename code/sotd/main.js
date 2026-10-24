@@ -9,7 +9,7 @@ import loadScript from '../../shared/utils/load-script'
 import '../../shared/utils/template'
 
 (function () {
-const SOTD = {
+	const SOTD = {
 		init() {
 			// this.callWhenReady('LazyLoad')
 
@@ -149,8 +149,10 @@ const SOTD = {
 			window.dataLayer.page = pathname
 			window.dataLayer.title = this.currentStat.description
 			document.title = window.dataLayer.title + ' - Rest of World'
-			window.ga('set', 'page', pathname)
-			window.ga('send', 'pageview', window.dataLayer)
+			if (window.ga) {
+				window.ga('set', 'page', pathname)
+				window.ga('send', 'pageview', window.dataLayer)
+			}
 		},
 
 		getTags() {
