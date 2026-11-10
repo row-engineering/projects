@@ -51,10 +51,6 @@
 	@media (min-width: $desktop) {
 		background: url("https://fastly.restofworld.org/uploads/2021/04/Osmanli-Dergah_024.jpg?width=800&dpr=2");
 	}
-
-	@media (min-width: $maxwidth) {
-		transform: translateX(-2rem);
-	}
 	
 	@media (min-width: $mw-plus) {
 		max-width: $maxwidth;
@@ -74,10 +70,6 @@
 	@media (min-width: $maxwidth) and (max-width: $mw-plus) {
 		padding-left: 0;
 		padding-right: 0;
-		
-		.archive-header {
-			transform: none;
-		}
 	}
 }
 
