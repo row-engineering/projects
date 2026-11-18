@@ -70,17 +70,18 @@
 
 	const VideoGalleries = {
 		init() {
-			const videos = document.querySelectorAll('.video-gallery__video')
+			const videos = document.querySelectorAll('.embed--vimeo')
 
 			if (!videos) return
 
 			let idx = 1
 			let gallery = []
 			videos.forEach(v => {
+				v.classList.add('video-gallery__video')
 				gallery.push(v)
 
 				// if this is the last video of this particular gallery:
-				if (!v.nextElementSibling.classList.contains('video-gallery__video')) {
+				if (!v.nextElementSibling.classList.contains('embed--vimeo')) {
 					new VideoGallery(gallery, idx)
 					gallery = []
 					idx++
