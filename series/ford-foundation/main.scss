@@ -1,0 +1,304 @@
+@import "../../global/variables";
+
+html {
+	scroll-behavior: smooth;
+}
+
+.series-ford {
+
+	/****************
+	 * HEADER/INTRO *
+	 ***************/
+
+	/********** masthead **********/
+
+	.masthead {
+		--mast-color: var(--white, white);
+		--mast-accent: var(--white, white);
+
+		position: absolute;
+		background: transparent;
+
+		&-content {
+			border-bottom: none;
+		}
+
+		&-navigation__cta .button {
+			background-color: var(--white, white);
+			border-color: var(--white, white);
+
+			svg {
+				fill: var(--primary);
+				stroke: var(--primary);
+			}
+
+			span {
+				/* stylelint-disable-next-line property-no-important */
+				color: var(--primary) !important;
+			}
+		}
+	}
+
+	main#content {
+		margin-top: 0;
+		padding-top: 0;
+	}
+
+	.archive-header {
+		display: flex;
+		flex-direction: column;
+		height: 100vh;
+		align-items: center;
+		justify-content: center;
+		max-width: $mw-plus;
+
+		&:not(.unhide) {
+			opacity: 0;
+		}
+
+		@media (min-width: $maxwidth) {
+			margin-left: calc((100vw - #{$maxwidth}) / -2);
+		}
+
+		/********** header image **********/
+
+		.archive-header__image {
+			background-color: black;
+			position: absolute;
+			left: 0;
+
+			&,
+			.image__container,
+			.image__wrapper,
+			img {
+				height: 100%;
+				width: 100%;
+			}
+
+			.image__container {
+				opacity: .5;
+			}
+
+			img {
+				object-position: center;
+				position: absolute;
+			}
+		}
+
+		/********** header text **********/
+
+		.archive-header__title span,
+		.archive-content__desc {
+			color: white;
+			text-shadow: 1px 1px rgba(0, 0, 0, .2);
+		}
+
+		.archive-header__title span {
+			display: block;
+			position: relative;
+			line-height: 1.5;
+
+			svg {
+				fill: #92FCB8;
+				stroke: #92FCB8;
+				display: block;
+				margin: 0 auto;
+			}
+
+			@media (orientation: portrait) {
+				font-size: 20vw;
+
+				svg {
+					width: 10vw;
+					height: 10vw;
+				}
+			}
+
+			@media (orientation: landscape) {
+				font-size: 10vw;
+				max-width: 50vw;
+
+				svg {
+					width: 5vw;
+					height: 5vw;
+				}
+			}
+		}
+
+		.archive-content__desc {
+			position: relative;
+			padding-top: 40px;
+
+			p {
+				font-size: 2.4rem;
+				line-height: 1.2;
+			}
+
+			@media (min-width: $tablet) {
+				p {
+					font-size: 3rem;
+				}
+			}
+		}
+	}
+
+	/********** intro text **********/
+
+	.archive-content {
+		padding-top: 40px;
+
+		&__series-content {
+			max-width: $content-width;
+			margin: 0 auto 60px;
+		}
+	}
+
+	/**************
+	 * NAVIGATION *
+	 *************/
+
+	.grant-nav {
+		position: sticky;
+		top: -1px;	// subtract nav's top border
+		z-index: 10;
+		background-color: var(--body);
+		max-width: 900px;
+
+		&__title {
+			display: block;
+			text-align: center;
+			color: var(--primary);
+			font-size: 1.2rem;
+			margin-bottom: 20px;
+		}
+
+		// the thick line below the list is the first grant divider's top border
+		&__list {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			list-style: none;
+			margin: 0;
+			padding: 10px 0;
+			border-top: $default-border;
+			border-bottom: 3px solid var(--primary);
+		}
+
+		&__item {
+			padding: 15px 0;
+			text-align: center;
+		}
+
+		&__link {
+			display: block;
+			font-size: 1.8rem;
+			font-weight: bold;
+			line-height: 1.2;
+			text-wrap: balance;
+			border-bottom: none;
+
+			&--current {
+				color: var(--primary);
+			}
+		}
+
+		@media (min-width: $tablet) {
+			&__list {
+				flex-direction: row;
+				justify-content: space-between;
+				padding: 20px 0;
+			}
+
+			&__item {
+				padding: 0 25px;
+			}
+
+			&__link {
+				font-size: 1.6rem;
+			}
+		}
+	}
+
+
+	/****************
+	 * ARTICLE AREA *
+	 ***************/
+
+	/********** grant dividers **********/
+
+	.year-divider {
+		display: none;
+	}
+
+	.grant-divider {
+		display: flex;
+		flex-direction: column-reverse;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+		padding: 20px 0;
+		border-top: 3px solid var(--primary);
+		border-bottom: $default-border;
+
+		// leave room for the sticky nav when jumping to a section (the height is set in main.js)
+		scroll-margin-top: var(--grant-nav-height, 0);
+
+		&:first-child {
+			border-top: none;
+		}
+
+		&__years {
+			display: block;
+			color: var(--primary);
+			font-size: 2rem;
+			margin-bottom: 10px;
+		}
+
+		&__title {
+			font-size: 3rem;
+			text-wrap: balance;
+		}
+
+		&__image {
+			width: 100%;
+			border-radius: 20px;
+		}
+
+		@media (min-width: $tablet) {
+			flex-direction: column;
+
+			&__years {
+				font-size: 2.4rem;
+			}
+
+			&__title {
+				font-size: 4rem;
+        max-width: 500px;
+				text-wrap: balance;
+			}
+
+			&__image {
+				margin: 20px auto 0;
+			}
+		}
+	}
+
+	/********** articles **********/
+
+	// override style that hides bottom border on element before a year divider
+	.timeline {
+		/* stylelint-disable-next-line property-no-important */
+		border-bottom: $default-border !important;
+	}
+
+	.article {
+		&.borderless {
+			// hide it on articles before grant dividers instead
+			border-bottom: none;
+		}
+
+		@media (min-width: $tablet) {
+			padding: 20px 0;
+		}
+	}
+}
