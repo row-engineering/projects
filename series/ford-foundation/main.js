@@ -3,30 +3,34 @@ import config from './config'
 (function() {
 	const FordFoundation = {
 		init() {
-			this.header = document.querySelector('.archive-header')
+			this.header      = document.querySelector('.archive-header')
 			this.articleList = document.querySelector('.articles')
+			this.dividers    = document.getElementsByClassName('grant-divider')
+			this.nav				 = null
+			this.navLinks		 = null
+
+			this.grants      = config.grants
+
+			this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 			if (!this.articleList) return
 
 			document.body.classList.add('series-ford')
 
-			this.grants = config.grants
-			const grantNames = Object.values(this.grants).map(g => g.title)
-			this.oldestGrant = grantNames[grantNames.length - 1]
-
-			this.modifyHeader()
-			this.addNavigation()
-			this.addGrantDividers()
-			this.highlightCurrentSection()
+			this.setupHeader()
+			this.setupNav()
+			this.loadAllArticles()
 		},
 
 		/************************ HEADER ************************/
 
-		modifyHeader() {
+		setupHeader() {
 			if (!this.header) return
 
 			this.insertHeaderImgs()
 			this.modifyHeaderTitle()
 			this.moveSubheader()
+			this.initLoopingImgs()
 
 			this.header.classList.add('unhide')
 		},
@@ -74,10 +78,72 @@ import config from './config'
 			}
 		},
 
+		initLoopingImgs() {
+			this.headerImgs = this.header.querySelectorAll('.archive-header__image picture')
+
+			this.headerImgIdx = 0
+			this.headerImgs[0].classList.add('current')
+
+			if (this.headerImgs.length < 2 || this.reducedMotion) return
+
+			this.headerImgTimer = null
+
+			const headerObserver = new IntersectionObserver(entries => {
+				const isVisible = entries[0].isIntersecting
+				isVisible ? this.startHeaderLoop() : this.stopHeaderLoop()
+			})
+			headerObserver.observe(this.header)
+
+			document.addEventListener('visibilitychange', () => {
+				document.visibilityState === 'visible' ? this.startHeaderLoop() : this.stopHeaderLoop()
+			});
+		},
+
+		startHeaderLoop() {
+			if (this.headerImgTimer) return
+			this.headerImgTimer = setInterval(() => this.showNextHeaderImg(), 1500)
+		},
+
+		stopHeaderLoop() {
+			clearInterval(this.headerImgTimer)
+			this.headerImgTimer = null
+		},
+
+		showNextHeaderImg() {
+			let nextIndex = this.headerImgIdx + 1
+			if (nextIndex === this.headerImgs.length) {
+				nextIndex = 0
+			}
+
+			const currentPicture = this.headerImgs[this.headerImgIdx]
+			const nextPicture = this.headerImgs[nextIndex]
+
+			const previousPicture = this.header.querySelector('.archive-header__image picture.previous')
+			if (previousPicture) {
+				previousPicture.classList.remove('previous')
+			}
+
+			// the current image stays visible underneath while the next one fades in on top of it
+			currentPicture.classList.remove('current')
+			currentPicture.classList.add('previous')
+			nextPicture.classList.add('current')
+
+			this.headerImgIdx = nextIndex
+		},
+
 		/************************ NAVIGATION ************************/
 
-		addNavigation() {
-			// the title sits outside the nav so that only the list stays sticky
+		setupNav() {
+			this.insertNav()
+
+			this.nav      = this.articleList.previousElementSibling
+			this.navLinks = this.nav.querySelectorAll('.grant-nav__link')
+
+			this.observeNavHeight()
+			this.observeCurrentSection()
+		},
+
+		insertNav() {
 			const navHTML = `
 				<span class="grant-nav__title meta">View our coverage throughout the years</span>
 				<nav class="grant-nav">
@@ -93,31 +159,28 @@ import config from './config'
 				</nav>
 			`
 			this.articleList.insertAdjacentHTML('beforebegin', navHTML)
-			this.nav = this.articleList.previousElementSibling
 		},
 
-		highlightCurrentSection() {
-			this.navLinks = this.nav.querySelectorAll('.grant-nav__link')
-
-			// store the nav's height in a CSS variable, so grant dividers jumped to from the nav don't end up hidden behind it
+		observeNavHeight() {
+			// store the nav's height to add as a scroll-margin-top to grant dividers
 			// subtract 1px for the nav's top border
-			const navSizeWatcher = new ResizeObserver(() => {
+			const navHeightWatcher = new ResizeObserver(() => {
 				document.documentElement.style.setProperty('--grant-nav-height', `${this.nav.offsetHeight -1}px`)
 			})
-			navSizeWatcher.observe(this.nav)
+			navHeightWatcher.observe(this.nav)
+		},
 
+		observeCurrentSection() {
 			window.addEventListener('debouncedscroll', () => this.updateCurrentNavLink(), { passive: true })
-
 			this.updateCurrentNavLink()
 		},
 
 		updateCurrentNavLink() {
 			const navBottom = this.nav.getBoundingClientRect().bottom
-			const dividers = this.articleList.querySelectorAll('.grant-divider')
 
-			// (+1 for rounding)
 			let currentDivider = null
-			dividers.forEach(divider => {
+			Array.from(this.dividers).forEach(divider => {
+				// (+1px for rounding)
 				if (divider.getBoundingClientRect().top <= navBottom + 1) {
 					currentDivider = divider
 				}
@@ -135,40 +198,95 @@ import config from './config'
 			})
 		},
 
-		/************************ GRANT DIVIDERS ************************/
+		setInitialNav() {
+			this.updateCurrentNavLink()
 
-		addGrantDividers() {
-			this.seen = new Set()
-
-			this.observer = new MutationObserver(mutations => {
-				// only check newly-inserted articles
-				mutations.forEach(mutation => this.insertGrantDividers(mutation.addedNodes))
-			})
-			this.observer.observe(this.articleList, { childList: true })
-
-			this.insertGrantDividers(this.articleList.querySelectorAll('article'))
+			// if the page was opened with a link to a section, jump to it now that it exists
+			const linkedSection = location.hash ? document.getElementById(location.hash.slice(1)) : null
+			if (linkedSection) {
+				linkedSection.scrollIntoView()
+			}
 		},
 
-		insertGrantDividers(nodes) {
-			for (const node of nodes) {
-				// required when checking inserted nodes
-				if (node.tagName !== 'ARTICLE') continue
+		/************************ ARTICLES ************************/
 
-				const publishDate = this.getPublishDate(node)
-				if (!publishDate) continue
+		loadAllArticles() {
+			const articlesURL = this.getArticlesURL()
+
+			const nextPageLink = document.querySelector('.nav-links .nav-previous a')
+			let nextPageURL = null
+			if (nextPageLink) {
+				nextPageURL = nextPageLink.href
+				nextPageLink.removeAttribute('href')
+			}
+
+			fetch(articlesURL)
+				.then(response => {
+					if (!response.ok) throw new Error(`${response.status} ${response.statusText}`)
+					return response.text()
+				})
+				.then(html => {
+					this.insertAllArticles(html)
+					this.setInitialNav()
+					this.removePagination()
+				})
+				.catch(error => {
+					console.error('Could not load all-articles.html:', error)
+					if (nextPageLink) {
+						nextPageLink.href = nextPageURL
+					}
+				})
+		},
+
+		getArticlesURL() {
+			const thisScript = document.currentScript
+			const articlesURL = new URL('all-articles.html', thisScript.src)
+			articlesURL.search = new URL(thisScript.src).search // reuse the script's cache-busting param
+			return articlesURL
+		},
+
+		insertAllArticles(html) {
+			const articles = this.parseArticleList(html)
+			this.insertGrantDividers(articles)
+			this.replaceArticleList(articles)
+		},
+
+		parseArticleList(html) {
+			const doc = new DOMParser().parseFromString(html, 'text/html')
+			const articleList = doc.querySelector('.articles')
+			if (!articleList) throw new Error('no .articles element in all-articles.html')
+
+			return articleList
+		},
+
+		replaceArticleList(fullArticleList) {
+			this.articleList.replaceWith(fullArticleList)
+			this.articleList = fullArticleList
+		},
+
+		removePagination() {
+			const pagination = document.querySelector('.posts-navigation')
+			if (pagination) {
+				pagination.remove()
+			}
+		},
+
+		/************************ GRANT DIVIDERS ************************/
+
+		insertGrantDividers(articleList) {
+			const grantsWithDividers = new Set()
+
+			// articles are newest first, so the first article found for each grant gets that grant's divider
+			articleList.querySelectorAll('article').forEach(article => {
+				const publishDate = this.getPublishDate(article)
+				if (!publishDate) return
 
 				const grant = this.findMatchingGrant(publishDate)
-				if (this.seen.has(grant)) continue
+				if (!grant || grantsWithDividers.has(grant)) return
 
-				this.insertGrantDivider(grant, node)
-				this.seen.add(grant)
-
-				// the oldest grant's heading is the last one we'll ever need, so stop observing
-				if (grant.title === this.oldestGrant) {
-					this.observer.disconnect()
-					return
-				}
-			}
+				this.insertGrantDivider(grant, article)
+				grantsWithDividers.add(grant)
+			})
 		},
 
 		getPublishDate(article) {
@@ -196,8 +314,8 @@ import config from './config'
 			const headerHTML = `
 				<div class="grant-divider" id="${this.nameToID(grant.title)}">
 					<div class="grant-divider__text">
-						<span class="grant-divider__years meta">${grant.years}</span>
-						<h2 class="grant-divider__title">${grant.title}</h2>
+						<span class="grant-divider__text-years meta">${grant.years}</span>
+						<h2 class="grant-divider__text-title">${grant.title}</h2>
 					</div>
 					${this.getGrantImageHTML(grant.image)}
 				</div>
