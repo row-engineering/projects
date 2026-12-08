@@ -57,7 +57,7 @@ html {
 		}
 
 		@media (min-width: $maxwidth) {
-			margin-left: calc((100vw - #{$maxwidth}) / -2);
+			margin: 0 -20px;
 		}
 
 		/********** header image **********/
@@ -82,6 +82,18 @@ html {
 			img {
 				object-position: center;
 				position: absolute;
+				opacity: 0;
+			}
+
+			.previous img {
+				opacity: 1;
+				z-index: 1;
+			}
+
+			.current img {
+				opacity: 1;
+				z-index: 2;
+				transition: opacity 1.5s ease-out;
 			}
 		}
 
@@ -115,28 +127,28 @@ html {
 			}
 
 			@media (orientation: landscape) {
-				font-size: 10vw;
+				font-size: min(13vw, 18rem);
 				max-width: 50vw;
 
 				svg {
-					width: 5vw;
-					height: 5vw;
+					width: min(6vw, 9rem);
+					height: min(6vw, 9rem);
 				}
 			}
 		}
 
 		.archive-content__desc {
 			position: relative;
-			padding-top: 40px;
+			padding-top: 70px;
 
 			p {
 				font-size: 2.4rem;
-				line-height: 1.2;
+				line-height: 1.25;
 			}
 
 			@media (min-width: $tablet) {
 				p {
-					font-size: 3rem;
+					font-size: 3.2rem;
 				}
 			}
 		}
@@ -145,11 +157,16 @@ html {
 	/********** intro text **********/
 
 	.archive-content {
-		padding-top: 40px;
-
+		padding-top: 50px;
+		
 		&__series-content {
 			max-width: $content-width;
 			margin: 0 auto 60px;
+			padding-top: 0;
+		}
+
+		@media (min-width: $tablet) {
+			padding-top: 60px;
 		}
 	}
 

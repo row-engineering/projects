@@ -3,30 +3,35 @@ import config from './config'
 (function() {
 	const FordFoundation = {
 		init() {
-			this.header = document.querySelector('.archive-header')
+			this.header      = document.querySelector('.archive-header')
 			this.articleList = document.querySelector('.articles')
+			this.dividers    = document.getElementsByClassName('grant-divider')
+			this.nav				 = null
+			this.navLinks		 = null
+
+			this.grants      = config.grants
+			this.oldestGrant = (Object.values(this.grants).map(g => g.title)).pop()
+
+			this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 			if (!this.articleList) return
 
 			document.body.classList.add('series-ford')
 
-			this.grants = config.grants
-			const grantNames = Object.values(this.grants).map(g => g.title)
-			this.oldestGrant = grantNames[grantNames.length - 1]
-
-			this.modifyHeader()
-			this.addNavigation()
-			this.addGrantDividers()
-			this.highlightCurrentSection()
+			this.setupHeader()
+			this.setupNav()
+			this.setupGrantDividers()
 		},
 
 		/************************ HEADER ************************/
 
-		modifyHeader() {
+		setupHeader() {
 			if (!this.header) return
 
 			this.insertHeaderImgs()
 			this.modifyHeaderTitle()
 			this.moveSubheader()
+			this.initLoopingImgs()
 
 			this.header.classList.add('unhide')
 		},
@@ -74,10 +79,72 @@ import config from './config'
 			}
 		},
 
+		initLoopingImgs() {
+			this.headerImgs = this.header.querySelectorAll('.archive-header__image picture')
+
+			this.headerImgIdx = 0
+			this.headerImgs[0].classList.add('current')
+
+			if (this.headerImgs.length < 2 || this.reducedMotion) return
+
+			this.headerImgTimer = null
+
+			const headerObserver = new IntersectionObserver(entries => {
+				const isVisible = entries[0].isIntersecting
+				isVisible ? this.startHeaderLoop() : this.stopHeaderLoop()
+			})
+			headerObserver.observe(this.header)
+
+			document.addEventListener('visibilitychange', () => {
+				document.visibilityState === 'visible' ? this.startHeaderLoop() : this.stopHeaderLoop()
+			});
+		},
+
+		startHeaderLoop() {
+			if (this.headerImgTimer) return
+			this.headerImgTimer = setInterval(() => this.showNextHeaderImg(), 1500)
+		},
+
+		stopHeaderLoop() {
+			clearInterval(this.headerImgTimer)
+			this.headerImgTimer = null
+		},
+
+		showNextHeaderImg() {
+			let nextIndex = this.headerImgIdx + 1
+			if (nextIndex === this.headerImgs.length) {
+				nextIndex = 0
+			}
+
+			const currentPicture = this.headerImgs[this.headerImgIdx]
+			const nextPicture = this.headerImgs[nextIndex]
+
+			const previousPicture = this.header.querySelector('.archive-header__image picture.previous')
+			if (previousPicture) {
+				previousPicture.classList.remove('previous')
+			}
+
+			// the current image stays visible underneath while the next one fades in on top of it
+			currentPicture.classList.remove('current')
+			currentPicture.classList.add('previous')
+			nextPicture.classList.add('current')
+
+			this.headerImgIdx = nextIndex
+		},
+
 		/************************ NAVIGATION ************************/
 
-		addNavigation() {
-			// the title sits outside the nav so that only the list stays sticky
+		setupNav() {
+			this.insertNav()
+
+			this.nav      = this.articleList.previousElementSibling
+			this.navLinks = this.nav.querySelectorAll('.grant-nav__link')
+
+			this.observeNavHeight()
+			this.observeCurrentSection()
+		},
+
+		insertNav() {
 			const navHTML = `
 				<span class="grant-nav__title meta">View our coverage throughout the years</span>
 				<nav class="grant-nav">
@@ -93,31 +160,28 @@ import config from './config'
 				</nav>
 			`
 			this.articleList.insertAdjacentHTML('beforebegin', navHTML)
-			this.nav = this.articleList.previousElementSibling
 		},
 
-		highlightCurrentSection() {
-			this.navLinks = this.nav.querySelectorAll('.grant-nav__link')
-
-			// store the nav's height in a CSS variable, so grant dividers jumped to from the nav don't end up hidden behind it
+		observeNavHeight() {
+			// store the nav's height to add as a scroll-margin-top to grant dividers
 			// subtract 1px for the nav's top border
-			const navSizeWatcher = new ResizeObserver(() => {
+			const navHeightWatcher = new ResizeObserver(() => {
 				document.documentElement.style.setProperty('--grant-nav-height', `${this.nav.offsetHeight -1}px`)
 			})
-			navSizeWatcher.observe(this.nav)
+			navHeightWatcher.observe(this.nav)
+		},
 
+		observeCurrentSection() {
 			window.addEventListener('debouncedscroll', () => this.updateCurrentNavLink(), { passive: true })
-
 			this.updateCurrentNavLink()
 		},
 
 		updateCurrentNavLink() {
 			const navBottom = this.nav.getBoundingClientRect().bottom
-			const dividers = this.articleList.querySelectorAll('.grant-divider')
 
-			// (+1 for rounding)
 			let currentDivider = null
-			dividers.forEach(divider => {
+			Array.from(this.dividers).forEach(divider => {
+				// (+1px for rounding)
 				if (divider.getBoundingClientRect().top <= navBottom + 1) {
 					currentDivider = divider
 				}
@@ -137,11 +201,11 @@ import config from './config'
 
 		/************************ GRANT DIVIDERS ************************/
 
-		addGrantDividers() {
+		setupGrantDividers() {
 			this.seen = new Set()
 
+			// insert dividers on infinite scroll
 			this.observer = new MutationObserver(mutations => {
-				// only check newly-inserted articles
 				mutations.forEach(mutation => this.insertGrantDividers(mutation.addedNodes))
 			})
 			this.observer.observe(this.articleList, { childList: true })
@@ -163,7 +227,7 @@ import config from './config'
 				this.insertGrantDivider(grant, node)
 				this.seen.add(grant)
 
-				// the oldest grant's heading is the last one we'll ever need, so stop observing
+				// the oldest grant's heading is the last one we need, so stop observing
 				if (grant.title === this.oldestGrant) {
 					this.observer.disconnect()
 					return
