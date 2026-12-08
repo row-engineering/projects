@@ -304,6 +304,10 @@ html {
 			@include background-image();
 			width: 100%;
 			border-radius: 20px;
+			
+			img {
+				aspect-ratio: 1/1;				
+			}
 		}
 
 		@media (min-width: $tablet) {
@@ -317,6 +321,10 @@ html {
 
 			&__image {
 				margin: 20px auto 0;
+
+				img {
+					aspect-ratio: 16/9;
+				}
 			}
 		}
 	}

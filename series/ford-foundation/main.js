@@ -101,7 +101,7 @@ import config from './config'
 
 		startHeaderLoop() {
 			if (this.headerImgTimer) return
-			this.headerImgTimer = setInterval(() => this.showNextHeaderImg(), 1500)
+			this.headerImgTimer = setInterval(() => this.showNextHeaderImg(), 2500)
 		},
 
 		stopHeaderLoop() {
@@ -171,7 +171,7 @@ import config from './config'
 		},
 
 		observeCurrentSection() {
-			window.addEventListener('debouncedscroll', () => this.updateCurrentNavLink(), { passive: true })
+			window.addEventListener('throttledscroll', () => this.updateCurrentNavLink())
 			this.updateCurrentNavLink()
 		},
 
