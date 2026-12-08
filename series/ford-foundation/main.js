@@ -10,7 +10,6 @@ import config from './config'
 			this.navLinks		 = null
 
 			this.grants      = config.grants
-			this.oldestGrant = (Object.values(this.grants).map(g => g.title)).pop()
 
 			this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -20,7 +19,7 @@ import config from './config'
 
 			this.setupHeader()
 			this.setupNav()
-			this.setupGrantDividers()
+			this.loadAllArticles()
 		},
 
 		/************************ HEADER ************************/
@@ -199,40 +198,95 @@ import config from './config'
 			})
 		},
 
-		/************************ GRANT DIVIDERS ************************/
+		setInitialNav() {
+			this.updateCurrentNavLink()
 
-		setupGrantDividers() {
-			this.seen = new Set()
-
-			// insert dividers on infinite scroll
-			this.observer = new MutationObserver(mutations => {
-				mutations.forEach(mutation => this.insertGrantDividers(mutation.addedNodes))
-			})
-			this.observer.observe(this.articleList, { childList: true })
-
-			this.insertGrantDividers(this.articleList.querySelectorAll('article'))
+			// if the page was opened with a link to a section, jump to it now that it exists
+			const linkedSection = location.hash ? document.getElementById(location.hash.slice(1)) : null
+			if (linkedSection) {
+				linkedSection.scrollIntoView()
+			}
 		},
 
-		insertGrantDividers(nodes) {
-			for (const node of nodes) {
-				// required when checking inserted nodes
-				if (node.tagName !== 'ARTICLE') continue
+		/************************ ARTICLES ************************/
 
-				const publishDate = this.getPublishDate(node)
-				if (!publishDate) continue
+		loadAllArticles() {
+			const articlesURL = this.getArticlesURL()
+
+			const nextPageLink = document.querySelector('.nav-links .nav-previous a')
+			let nextPageURL = null
+			if (nextPageLink) {
+				nextPageURL = nextPageLink.href
+				nextPageLink.removeAttribute('href')
+			}
+
+			fetch(articlesURL)
+				.then(response => {
+					if (!response.ok) throw new Error(`${response.status} ${response.statusText}`)
+					return response.text()
+				})
+				.then(html => {
+					this.insertAllArticles(html)
+					this.setInitialNav()
+					this.removePagination()
+				})
+				.catch(error => {
+					console.error('Could not load all-articles.html:', error)
+					if (nextPageLink) {
+						nextPageLink.href = nextPageURL
+					}
+				})
+		},
+
+		getArticlesURL() {
+			const thisScript = document.currentScript
+			const articlesURL = new URL('all-articles.html', thisScript.src)
+			articlesURL.search = new URL(thisScript.src).search // reuse the script's cache-busting param
+			return articlesURL
+		},
+
+		insertAllArticles(html) {
+			const articles = this.parseArticleList(html)
+			this.insertGrantDividers(articles)
+			this.replaceArticleList(articles)
+		},
+
+		parseArticleList(html) {
+			const doc = new DOMParser().parseFromString(html, 'text/html')
+			const articleList = doc.querySelector('.articles')
+			if (!articleList) throw new Error('no .articles element in all-articles.html')
+
+			return articleList
+		},
+
+		replaceArticleList(fullArticleList) {
+			this.articleList.replaceWith(fullArticleList)
+			this.articleList = fullArticleList
+		},
+
+		removePagination() {
+			const pagination = document.querySelector('.posts-navigation')
+			if (pagination) {
+				pagination.remove()
+			}
+		},
+
+		/************************ GRANT DIVIDERS ************************/
+
+		insertGrantDividers(articleList) {
+			const grantsWithDividers = new Set()
+
+			// articles are newest first, so the first article found for each grant gets that grant's divider
+			articleList.querySelectorAll('article').forEach(article => {
+				const publishDate = this.getPublishDate(article)
+				if (!publishDate) return
 
 				const grant = this.findMatchingGrant(publishDate)
-				if (this.seen.has(grant)) continue
+				if (!grant || grantsWithDividers.has(grant)) return
 
-				this.insertGrantDivider(grant, node)
-				this.seen.add(grant)
-
-				// the oldest grant's heading is the last one we need, so stop observing
-				if (grant.title === this.oldestGrant) {
-					this.observer.disconnect()
-					return
-				}
-			}
+				this.insertGrantDivider(grant, article)
+				grantsWithDividers.add(grant)
+			})
 		},
 
 		getPublishDate(article) {
