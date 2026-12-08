@@ -260,8 +260,8 @@ import config from './config'
 			const headerHTML = `
 				<div class="grant-divider" id="${this.nameToID(grant.title)}">
 					<div class="grant-divider__text">
-						<span class="grant-divider__years meta">${grant.years}</span>
-						<h2 class="grant-divider__title">${grant.title}</h2>
+						<span class="grant-divider__text-years meta">${grant.years}</span>
+						<h2 class="grant-divider__text-title">${grant.title}</h2>
 					</div>
 					${this.getGrantImageHTML(grant.image)}
 				</div>
