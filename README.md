@@ -2,7 +2,7 @@
 
 Front-end code and assets behind the custom storytelling at [Rest of World](https://restofworld.org), a nonprofit publication covering technology's impact beyond the Western world.
 
-This repo contains the JavaScript, CSS, images, SVGs, audio and video that give individual stories, series and special projects their own look and interactivity. It is served from `/wp-content/projects/` on restofworld.org.
+This repo contains the JavaScript, CSS, images, SVGs, audio and video that give individual stories, series and special projects their own look and interactivity. It is served from `/wp-content/projects/` on [restofworld.org](https://restofworld.org).
 
 ## How it was used
 
