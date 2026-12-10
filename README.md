@@ -11,7 +11,7 @@ Most of restofworld.org runs on a shared WordPress theme. When a story needed mo
 - **One folder per project.** Each project lives in its own folder, organized by year (`2020/` to `2026/`) or by type (`series/`, `code/`, `pages/`). A story loads only the files for its own project.
 - **Siloed by design.** Unlike the theme, project code is isolated. If something breaks, it breaks only that one article, not the site.
 - **Built alongside editorial.** Editors build stories directly in production, so projects were often tested on draft posts with real content, and quick-turnaround pieces could go from review to live almost immediately.
-- **Reusable pieces.** `code/` holds components used across many stories, including galleries, quizzes, glossary blocks, audio players and daily stats. `shared/` and `creatives/` hold common utilities and promotional units.
+- **Reusable pieces.** `code/` holds components used across multiple stories, including galleries, quizzes, glossary blocks, audio players and daily stats; requests for new features would often start here before potentially being formalized as a block within our core theme. `shared/` holds common utilities, and `creatives/` holds promotional units.
 
 ### Build
 
