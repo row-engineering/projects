@@ -1,6 +1,7 @@
 <?php
-$expected_key = 'oxfordcomma!!';
-if (!isset($_GET['key']) || $_GET['key'] !== $expected_key) {
+$expected_key = 'change-me';
+
+if (!isset($_GET['key']) || $_GET['key'] == 'change-me' || $_GET['key'] !== $expected_key) {
 	http_response_code(403);
 	echo 'Sorry, Charlie—-your key doesn\'t work here.';
 	exit;
