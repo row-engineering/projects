@@ -72,7 +72,7 @@ import loadScript from '../../shared/utils/load-script'
 		getAssetHTML(asset) {
 			const imgExtensions = ['jpg', 'jpeg', 'png', 'webp']
 			const vidExtensions = ['mp4']
-			const assetPath = 'https://fastly.restofworld.org/projects/2025/gaza-archives/assets'
+			const assetPath = 'https://restofworld.org/wp-content/projects/2025/gaza-archives/assets'
 
 			if (!Array.isArray(asset)) {
 				asset = [asset]

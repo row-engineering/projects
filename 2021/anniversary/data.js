@@ -95,7 +95,7 @@ const data = {
 		},
 		palette: 'palette-60',
 		content: {
-			headshot: `${_row.fastlyCDN}/uploads/2021/05/Anup-Kaphle_015.jpg?width=160&dpr=2&crop=1:1`,
+			headshot: `${_row.fastlyCDN}/uploads/2021/05/Anup-Kaphle_015-320x320.jpg`,
 			letter: [
 				{
 					element: 'p',
@@ -313,13 +313,13 @@ const data = {
 		},
 		palette: 'palette-50',
 		headshots: [
-			`${_row.fastlyCDN}/uploads/2021/05/Snigda_Poonam.jpeg?width=160&dpr=2&crop=1:1`,
-			`${_row.fastlyCDN}/uploads/2021/05/Mariya-Karimjee.jpg?width=160&dpr=2&crop=1:1`,
-			`${_row.fastlyCDN}/uploads/2021/05/Kirsten-Han-1-scaled.jpg?width=160&dpr=2&crop=1:1`,
-			`${_row.fastlyCDN}/uploads/2021/05/Atul-Bhattarai.jpg?width=160&dpr=2&crop=1:1`,
-			`${_row.fastlyCDN}/uploads/2021/05/Danielle-Mackey-scaled.jpg?width=160&dpr=2&crop=1:1`,
-			`${_row.fastlyCDN}/uploads/2021/05/YiLing_02-scaled.jpg?width=160&dpr=2&crop=1:1`,
-			`${_row.fastlyCDN}/uploads/2021/05/Leonid-Ragozin-scaled.jpg?width=160&dpr=2&crop=1:1`,
+			`${_row.fastlyCDN}/uploads/2021/05/Snigda_Poonam-320x320.jpeg`,
+			`${_row.fastlyCDN}/uploads/2021/05/Mariya-Karimjee-320x320.jpg`,
+			`${_row.fastlyCDN}/uploads/2021/05/Kirsten-Han-1-scaled-320x320.jpg`,
+			`${_row.fastlyCDN}/uploads/2021/05/Atul-Bhattarai-320x320.jpg`,
+			`${_row.fastlyCDN}/uploads/2021/05/Danielle-Mackey-scaled-320x320.jpg`,
+			`${_row.fastlyCDN}/uploads/2021/05/YiLing_02-scaled-320x320.jpg`,
+			`${_row.fastlyCDN}/uploads/2021/05/Leonid-Ragozin-scaled-320x320.jpg`,
 		]
 	},
 	photogSpotlights: {
@@ -329,9 +329,9 @@ const data = {
 		},
 		palette: 'palette-60',
 		headshots: [
-			`${_row.fastlyCDN}/uploads/2021/05/JEAN-CHUNG-PROFILE-2.jpg?width=160&dpr=2&crop=1:1`,
-			`${_row.fastlyCDN}/uploads/2021/05/Oksana-Parafeniuk-headshot-1.jpg?width=160&dpr=2&crop=1:1`,
-			`${_row.fastlyCDN}/uploads/2021/05/Saumya_Headshot.jpg?width=160&dpr=2&crop=1:1`,
+			`${_row.fastlyCDN}/uploads/2021/05/JEAN-CHUNG-PROFILE-2-320x320.jpg`,
+			`${_row.fastlyCDN}/uploads/2021/05/Oksana-Parafeniuk-headshot-1-320x320.jpg`,
+			`${_row.fastlyCDN}/uploads/2021/05/Saumya_Headshot-320x320.jpg`,
 		]
 	},
 	comments: {

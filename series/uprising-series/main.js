@@ -6,23 +6,23 @@
 			this.data = [{
 				title: 'Were all fighting the giant: Gig workers around the world are finally organizing Video 1',
 				videoId: '712164428',
-				thumbnailSrc: 'https://fastly.restofworld.org/uploads/2024/07/2024-P0067-Merino-16.jpg?width=400&dpr=2&crop=16:9',
+				thumbnailSrc: `${_row.fastlyCDN}/uploads/2024/07/2024-P0067-Merino-16-768x432.jpg`,
 				releaseMonth: 'September'
 			},
 			{
 				title: 'Video 2: Were all fighting the giant: Gig workers around the world are finally organizing',
 				videoId: '712164428',
-				thumbnailSrc: 'https://fastly.restofworld.org/uploads/2024/07/2024-P0067-Merino-16.jpg?width=400&dpr=2&crop=16:9',
+				thumbnailSrc: `${_row.fastlyCDN}/uploads/2024/07/2024-P0067-Merino-16-768x432.jpg`,
 				releaseMonth: 'October'
 			}, {
 				title: 'Video 3: Were all fighting the giant: Gig workers around the world are finally organizing',
 				videoId: '712164428',
-				thumbnailSrc: 'https://fastly.restofworld.org/uploads/2024/07/2024-P0067-Merino-16.jpg?width=400&dpr=2&crop=16:9',
+				thumbnailSrc: `${_row.fastlyCDN}/uploads/2024/07/2024-P0067-Merino-16-768x432.jpg`,
 				releaseMonth: 'October'
 			}, {
 				title: 'Video 4: Were all fighting the giant: Gig workers around the world are finally organizing',
 				videoId: '712164428',
-				thumbnailSrc: 'https://fastly.restofworld.org/uploads/2024/07/2024-P0067-Merino-16.jpg?width=400&dpr=2&crop=16:9',
+				thumbnailSrc: `${_row.fastlyCDN}/uploads/2024/07/2024-P0067-Merino-16-768x432.jpg`,
 				releaseMonth: 'October'
 			},
 			]

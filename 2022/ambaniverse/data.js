@@ -3,16 +3,16 @@
 const scenes = [
   {
     img: {
-      src: `${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_opener.webp?width=300&dpr=2&crop=4:5`,
-      srcset: `${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_opener.webp?width=200&dpr=2&crop=4:5 400w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_opener.webp?width=300&dpr=2&crop=4:5 600w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_opener.webp?width=500&dpr=2&crop=4:5 1000w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_opener.webp?width=800&dpr=2&crop=4:5 1600w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_opener.webp?width=1000&dpr=2&crop=4:5 2000w`,
+      src: `${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_opener-600x750.webp`,
+      srcset: `${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_opener-400x500.webp 400w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_opener-600x750.webp 600w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_opener-1000x1250.webp 1000w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_opener-1600x2000.webp 1600w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_opener.webp 2048w`,
       magnification: 1,
       alt: 'The cover image for the story shows a fictional, digital city in India, framed by pillars.'
     }
   },
   {
     img: {
-      src: `${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1.webp?width=300&dpr=2&crop=4:5`,
-      srcset: `${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1.webp?width=820&dpr=2&crop=4:5 400w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1.webp?width=300&dpr=2&crop=4:5 600w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1.webp?width=500&dpr=2&crop=4:5 1000w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1.webp?width=800&dpr=2&crop=4:5 1600w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1.webp?width=1000&dpr=2&crop=4:5 2000w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1.webp?width=1200&dpr=2&crop=4:5 2400w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1.webp?width=1400&dpr=2&crop=4:5 2800w`,
+      src: `${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1-600x750.webp`,
+      srcset: `${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1-400x500.webp 400w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1-600x750.webp 600w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1-1000x1250.webp 1000w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1-1600x2000.webp 1600w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1-2000x2500.webp 2000w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1-2400x3000.webp 2400w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage1.webp 2800w`,
       magnification: 1,
       alt: 'Hands holding a mobile phone with popular apps used in India and owned by Mukesh Ambani.'
     },
@@ -34,8 +34,8 @@ const scenes = [
   },
   {
     img: {
-      src: `${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage2.webp?width=300&dpr=2&crop=4:5`,
-      srcset: `${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage2.webp?width=200&dpr=2&crop=4:5 400w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage2.webp?width=300&dpr=2&crop=4:5 600w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage2.webp?width=500&dpr=2&crop=4:5 1000w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage2.webp?width=800&dpr=2&crop=4:5 1600w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage2.webp?width=1000&dpr=2&crop=4:5 2000w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage2.webp?width=1200&dpr=2&crop=4:5 2400w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage2.webp 2800w`,
+      src: `${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage2-600x750.webp`,
+      srcset: `${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage2-400x500.webp 400w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage2-600x750.webp 600w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage2-1000x1250.webp 1000w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage2-1600x2000.webp 1600w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage2-2000x2500.webp 2000w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage2-2400x3000.webp 2400w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage2.webp 2800w`,
       magnification: 2.5,
       alt: 'A room in a fictional Indian apartment, with two women standing amongst a large number of items that all relate to Mukesh Ambani’s empire.'
     },
@@ -61,8 +61,8 @@ const scenes = [
   },
   {
     img: {
-      src: `${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage3.webp?width=300&dpr=2&crop=4:5`,
-      srcset: `${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage3.webp?width=200&dpr=2&crop=4:5 400w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage3.webp?width=300&dpr=2&crop=4:5 600w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage3.webp?width=500&dpr=2&crop=4:5 1000w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage3.webp?width=800&dpr=2&crop=4:5 1600w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage3.webp?width=1000&dpr=2&crop=4:5 2000w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage3.webp?width=1200&dpr=2&crop=4:5 2400w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage3.webp 2800w`,
+      src: `${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage3-600x750.webp`,
+      srcset: `${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage3-400x500.webp 400w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage3-600x750.webp 600w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage3-1000x1250.webp 1000w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage3-1600x2000.webp 1600w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage3-2000x2500.webp 2000w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage3-2400x3000.webp 2400w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage3.webp 2800w`,
       magnification: 2.5,
       alt: 'A fictional Indian apartment, with five people all engaging with products and devices that relate to Mukesh Ambani’s empire.'
     },
@@ -92,8 +92,8 @@ const scenes = [
   },
   {
     img: {
-      src: `${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage4.webp?width=300&dpr=2&crop=4:5`,
-      srcset: `${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage4.webp?width=200&dpr=2&crop=4:5 400w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage4.webp?width=300&dpr=2&crop=4:5 600w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage4.webp?width=500&dpr=2&crop=4:5 1000w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage4.webp?width=800&dpr=2&crop=4:5 1600w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage4.webp?width=1000&dpr=2&crop=4:5 2000w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage4.webp?width=1200&dpr=2&crop=4:5 2400w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage4.webp 2800w`,
+      src: `${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage4-600x750.webp`,
+      srcset: `${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage4-400x500.webp 400w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage4-600x750.webp 600w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage4-1000x1250.webp 1000w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage4-1600x2000.webp 1600w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage4-2000x2500.webp 2000w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage4-2400x3000.webp 2400w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage4.webp 2800w`,
       magnification: 4,
       alt: 'A fictional Indian neighborhood, highlighting items from Mukesh Ambani’s empire.'
     },
@@ -120,8 +120,8 @@ const scenes = [
   },
   {
     img: {
-      src: `${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage5.webp?width=300&dpr=2&crop=4:5`,
-      srcset: `${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage5.webp?width=200&dpr=2&crop=4:5 400w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage5.webp?width=300&dpr=2&crop=4:5 600w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage5.webp?width=500&dpr=2&crop=4:5 1000w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage5.webp?width=800&dpr=2&crop=4:5 1600w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage5.webp?width=1000&dpr=2&crop=4:5 2000w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage5.webp?width=1200&dpr=2&crop=4:5 2400w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage5.webp 2800w`,
+      src: `${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage5-600x750.webp`,
+      srcset: `${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage5-400x500.webp 400w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage5-600x750.webp 600w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage5-1000x1250.webp 1000w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage5-1600x2000.webp 1600w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage5-2000x2500.webp 2000w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage5-2400x3000.webp 2400w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage5.webp 2800w`,
       magnification: 3.5,
       alt: 'A fictional Indian cityscape, highlighting items from Mukesh Ambani’s empire.'
     },
@@ -151,8 +151,8 @@ const scenes = [
   },
   {
     img: {
-      src: `${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6.webp?width=300&dpr=2&crop=4:5`,
-      srcset: `${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6.webp?width=200&dpr=2&crop=4:5 400w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6.webp?width=300&dpr=2&crop=4:5 600w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6.webp?width=500&dpr=2&crop=4:5 1000w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6.webp?width=800&dpr=2&crop=4:5 1600w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6.webp?width=1000&dpr=2&crop=4:5 2000w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6.webp?width=1200&dpr=2&crop=4:5 2400w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6.webp 2800w`,
+      src: `${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6-600x750.webp`,
+      srcset: `${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6-400x500.webp 400w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6-600x750.webp 600w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6-1000x1250.webp 1000w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6-1600x2000.webp 1600w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6-2000x2500.webp 2000w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6-2400x3000.webp 2400w, ${_row.fastlyCDN}/projects/2022/ambaniverse/assets/glennharvey_ROW_stage6.webp 2800w`,
       magnification: 2,
       alt: 'Zoomed-out view of a fictional world, highlighting items from Mukesh Ambani’s empire.'
     },

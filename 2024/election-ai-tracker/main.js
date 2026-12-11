@@ -619,9 +619,11 @@ import Lightbox from '../../code/lightbox/main'
 							}
 						}
 
-						link = link.replace('restofworld.org/wp-content/', 'fastly.restofworld.org/')
-						if (item['assets'][key]['original'].includes('restofworld.org/')) {
-							link = item['assets'][key]['original'].replace('restofworld.org/wp-content/', 'fastly.restofworld.org/')
+						if (_row.useFastly) {
+							link = link.replace('restofworld.org/wp-content/', 'fastly.restofworld.org/')
+							if (item['assets'][key]['original'].includes('restofworld.org/')) {
+								link = item['assets'][key]['original'].replace('restofworld.org/wp-content/', 'fastly.restofworld.org/')
+							}
 						}
 
 						imgHTML = `<img src=${link} data-lightbox-src="${item['assets'][key]['original']}" loading="lazy">`
