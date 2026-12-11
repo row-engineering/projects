@@ -27,38 +27,28 @@ import config from './config'
 		setupHeader() {
 			if (!this.header) return
 
-			this.insertHeaderImgs()
+			this.addHeaderImgs()
 			this.modifyHeaderTitle()
 			this.moveSubheader()
-			this.initLoopingImgs()
 
 			this.header.classList.add('unhide')
 		},
 
-		insertHeaderImgs() {
+		addHeaderImgs() {
 			const headerImgs = config.header.images
 			if (headerImgs) {
-				let imgsHTML = ''
-				headerImgs.forEach(img => {
-					const src = img.src
-					const alt = img.alt || ''
-					imgsHTML += `
-						<picture>
-							<source media="(orientation: portrait)" srcset="${src.replace('2800x1575', '1200x2133')} 1200w, ${src.replace('2800x1575', '600x1066')} 600w">
-							<source media="(orientation: landscape)" srcset="${src} 2800w, ${src.replace('2800x1575', '1600x900')} 1600w, ${src.replace('2800x1575', '768x432')} 768w">
-							<img alt="${alt}" src="${src.replace('2800x1575', '768x432')}" sizes="(min-width: 1360px) 1360px, 100vw">
-						</picture>
-					`
-				})
-
+				const imgsHTML = this.getImgCarouselHTML(headerImgs, '(min-width: 1360px) 1360px, 100vw')
 				const headerImgsHTML = `
-					<figure class="archive-header__image image">
+					<figure class="archive-header__image image-carousel image">
 						<div class="image__container">
 							<div class="image__wrapper">${imgsHTML}</div>
 						</div>
 					</figure>
 				`
 				this.header.insertAdjacentHTML('afterbegin', headerImgsHTML)
+
+				const headerCarousel = this.header.querySelector('.archive-header__image')
+				this.initLoopingImgs(headerCarousel)
 			}
 		},
 
@@ -78,58 +68,6 @@ import config from './config'
 			}
 		},
 
-		initLoopingImgs() {
-			this.headerImgs = this.header.querySelectorAll('.archive-header__image picture')
-
-			this.headerImgIdx = 0
-			this.headerImgs[0].classList.add('current')
-
-			if (this.headerImgs.length < 2 || this.reducedMotion) return
-
-			this.headerImgTimer = null
-
-			const headerObserver = new IntersectionObserver(entries => {
-				const isVisible = entries[0].isIntersecting
-				isVisible ? this.startHeaderLoop() : this.stopHeaderLoop()
-			})
-			headerObserver.observe(this.header)
-
-			document.addEventListener('visibilitychange', () => {
-				document.visibilityState === 'visible' ? this.startHeaderLoop() : this.stopHeaderLoop()
-			});
-		},
-
-		startHeaderLoop() {
-			if (this.headerImgTimer) return
-			this.headerImgTimer = setInterval(() => this.showNextHeaderImg(), 2500)
-		},
-
-		stopHeaderLoop() {
-			clearInterval(this.headerImgTimer)
-			this.headerImgTimer = null
-		},
-
-		showNextHeaderImg() {
-			let nextIndex = this.headerImgIdx + 1
-			if (nextIndex === this.headerImgs.length) {
-				nextIndex = 0
-			}
-
-			const currentPicture = this.headerImgs[this.headerImgIdx]
-			const nextPicture = this.headerImgs[nextIndex]
-
-			const previousPicture = this.header.querySelector('.archive-header__image picture.previous')
-			if (previousPicture) {
-				previousPicture.classList.remove('previous')
-			}
-
-			// the current image stays visible underneath while the next one fades in on top of it
-			currentPicture.classList.remove('current')
-			currentPicture.classList.add('previous')
-			nextPicture.classList.add('current')
-
-			this.headerImgIdx = nextIndex
-		},
 
 		/************************ NAVIGATION ************************/
 
@@ -249,6 +187,7 @@ import config from './config'
 			const articles = this.parseArticleList(html)
 			this.insertGrantDividers(articles)
 			this.replaceArticleList(articles)
+			this.initGrantDividerCarousels()
 		},
 
 		parseArticleList(html) {
@@ -262,6 +201,11 @@ import config from './config'
 		replaceArticleList(fullArticleList) {
 			this.articleList.replaceWith(fullArticleList)
 			this.articleList = fullArticleList
+		},
+
+		initGrantDividerCarousels() {
+			const grantDividerCarousels = this.articleList.querySelectorAll('.grant-divider__image')
+			grantDividerCarousels.forEach(carousel => this.initLoopingImgs(carousel))
 		},
 
 		removePagination() {
@@ -311,42 +255,112 @@ import config from './config'
 				previous.classList.add('borderless')
 			}
 
+			const imgsHTML = this.getImgCarouselHTML(grant.images, '(min-width: 840px) 800px, calc(100vw - 40px)')
 			const headerHTML = `
 				<div class="grant-divider" id="${this.nameToID(grant.title)}">
+					<div class="grant-divider__wrapper" id="${this.nameToID(grant.title)}">
 					<div class="grant-divider__text">
 						<span class="grant-divider__text-years meta">${grant.years}</span>
 						<h2 class="grant-divider__text-title">${grant.title}</h2>
 					</div>
-					${this.getGrantImageHTML(grant.image)}
+					<figure class="grant-divider__image image-carousel image">
+						<div class="image__container">
+							<div class="image__wrapper">${imgsHTML}</div>
+						</div>
+					</figure>
+					</div>
 				</div>
 			`
 			article.insertAdjacentHTML('beforebegin', headerHTML)
 		},
 
-		getGrantImageHTML(image) {
-			if (!image || !image.src) return ''
-
-			const src = image.src
-			const alt = image.alt || ''
-
-			return `
-				<figure class="grant-divider__image image">
-					<div class="image__container">
-						<div class="image__wrapper">
-							<picture>
-								<source media="(orientation: portrait) and (max-width: 639px)" srcset="${src.replace('2800x1575', '900x900')} 900w, ${src.replace('2800x1575', '600x600')} 600w">
-								<source media="(orientation: landscape), (min-width: 640px)" srcset="${src} 2800w, ${src.replace('2800x1575', '1600x900')} 1600w, ${src.replace('2800x1575', '768x432')} 768w">
-								<img alt="${alt}" src="${src.replace('2800x1575', '768x432')}" sizes="(min-width: 840px) 800px, calc(100vw - 40px)" loading="lazy">
-							</picture>
-						</div>
-					</div>
-				</figure>
-			`
-		},
-
 		nameToID(grantName) {
 			return grantName.replace(/\s+/g, '-').toLowerCase()
+		},
+
+		/************************ COMMON ************************/
+
+		initLoopingImgs(carousEl) {
+			if (!carousEl) return
+
+			const carousel = {
+				element:    carousEl,
+				pictures:   carousEl.querySelectorAll('picture'),
+				currentIdx: 0,
+				timer:      null,
+				isOnScreen: false,
+			}
+
+			if (carousel.pictures.length === 0) return
+			carousel.pictures[0].classList.add('current')
+
+			if (carousel.pictures.length < 2 || this.reducedMotion) return
+
+			const visibilityObserver = new IntersectionObserver(entries => {
+				carousel.isOnScreen = entries[0].isIntersecting
+				carousel.isOnScreen ? this.startImgLoop(carousel) : this.stopImgLoop(carousel)
+			})
+			visibilityObserver.observe(carousel.element)
+
+			document.addEventListener('visibilitychange', () => {
+				const tabIsVisible = document.visibilityState === 'visible'
+				tabIsVisible && carousel.isOnScreen ? this.startImgLoop(carousel) : this.stopImgLoop(carousel)
+			})
+		},
+
+		startImgLoop(carousel) {
+			if (carousel.timer) return
+			carousel.timer = setInterval(() => this.showNextImg(carousel), 2500)
+		},
+
+		stopImgLoop(carousel) {
+			clearInterval(carousel.timer)
+			carousel.timer = null
+		},
+
+		showNextImg(carousel) {
+			let nextIdx = carousel.currentIdx + 1
+			if (nextIdx === carousel.pictures.length) {
+				nextIdx = 0
+			}
+
+			const currentPicture = carousel.pictures[carousel.currentIdx]
+			const nextPicture = carousel.pictures[nextIdx]
+
+			const previousPicture = carousel.element.querySelector('picture.previous')
+			if (previousPicture) {
+				previousPicture.classList.remove('previous')
+			}
+
+			// the current image stays visible underneath while the next one fades in on top of it
+			currentPicture.classList.remove('current')
+			currentPicture.classList.add('previous')
+			nextPicture.classList.add('current')
+
+			carousel.currentIdx = nextIdx
+		},
+
+		getImgCarouselHTML(imgs, sizes) {
+			let imgsHTML = ''
+
+			imgs.forEach(img => {
+				const src = img.src
+				const alt = img.alt || ''
+
+				if (!src) return
+
+				imgsHTML += `
+					<picture>
+						<source media="(orientation: portrait)" srcset="${src.replace('2800x1575', '1200x2133')} 1200w, ${src.replace('2800x1575', '600x1066')} 600w">
+						<source media="(orientation: landscape)" srcset="${src} 2800w, ${src.replace('2800x1575', '1600x900')} 1600w, ${src.replace('2800x1575', '768x432')} 768w">
+						<img alt="${alt}" src="${src.replace('2800x1575', '768x432')}" sizes="${sizes}">
+					</picture>
+				`
+			})
+
+			return imgsHTML
 		}
+
 	}
 
 	FordFoundation.init()
