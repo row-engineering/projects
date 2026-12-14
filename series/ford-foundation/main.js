@@ -5,6 +5,7 @@ import config from './config'
 		init() {
 			this.header      = document.querySelector('.archive-header')
 			this.articleList = document.querySelector('.articles')
+			this.seriesIntro = document.querySelector('.archive-content__series-content')
 			this.dividers    = document.getElementsByClassName('grant-divider')
 			this.nav				 = null
 			this.navLinks		 = null
@@ -74,47 +75,95 @@ import config from './config'
 		setupNav() {
 			this.insertNav()
 
-			this.nav      = this.articleList.previousElementSibling
-			this.navLinks = this.nav.querySelectorAll('.grant-nav__link')
+			this.nav       = document.querySelector('.grant-nav')
+			this.navBar    = this.nav.querySelector('.grant-nav__bar')
+			this.navToggle = this.nav.querySelector('.grant-nav__toggle')
+			this.navLabel  = this.nav.querySelector('.grant-nav__toggle-label')
+			this.navLinks  = this.nav.querySelectorAll('.grant-nav__link')
 
 			this.observeNavHeight()
-			this.observeCurrentSection()
+			this.observeScrollPosition()
+			this.addNavListeners()
 		},
 
 		insertNav() {
+			const grants = Object.values(this.grants)
+
 			const navHTML = `
-				<span class="grant-nav__title meta">View our coverage throughout the years</span>
-				<nav class="grant-nav">
-					<ul class="grant-nav__list">
-						${Object.values(this.grants).map(grant => `
-							<li class="grant-nav__item">
-								<a href="#${this.nameToID(grant.title)}" class="grant-nav__link">
-									${grant.title}
-								</a>
-							</li>
-						`).join('')}
-					</ul>
-				</nav>
+				<div class="grant-nav">
+					<div class="grant-nav__bar">
+						<div class="grant-nav__bar-wrapper">
+							<button class="grant-nav__toggle meta" aria-expanded="false" aria-controls="grant-nav-menu">
+								<span class="grant-nav__toggle-label">${this.getNavLabelHTML(grants[0])}</span>
+								<svg class="grant-nav__toggle-icon" aria-hidden="true"><use xlink:href="#chevron"></use></svg>
+							</button>
+						</div>
+					</div>
+					<nav class="grant-nav__menu meta" id="grant-nav-menu" aria-label="Navigate between grants">
+						<ul class="grant-nav__list">
+							${grants.map(grant => `
+								<li class="grant-nav__item">
+									<a href="#${this.nameToID(grant.title)}" class="grant-nav__link">
+										${this.getNavLabelHTML(grant)}
+									</a>
+								</li>
+							`).join('')}
+						</ul>
+					</nav>
+				</div>
 			`
-			this.articleList.insertAdjacentHTML('beforebegin', navHTML)
+
+			const siteMenu = document.getElementById('hamburger-menu')
+			if (siteMenu) {
+				siteMenu.insertAdjacentHTML('afterend', navHTML)
+			} else {
+				document.body.insertAdjacentHTML('afterbegin', navHTML)
+			}
+		},
+
+		getNavLabelHTML(grant) {
+			const yearsHTML = grant.years.split('-')
+				.map(y => { return `<span>${y}</span>` })
+				.join('<span class="grant-nav__link-years-dash">-</span>')
+
+			return `
+				<span class="grant-nav__link-years">${yearsHTML}</span>
+				<span class="grant-nav__link-title">${grant.title}</span>
+			`
 		},
 
 		observeNavHeight() {
-			// store the nav's height to add as a scroll-margin-top to grant dividers
-			// subtract 1px for the nav's top border
+			// store the nav bar's height to add as a scroll-margin-top to grant dividers
 			const navHeightWatcher = new ResizeObserver(() => {
-				document.documentElement.style.setProperty('--grant-nav-height', `${this.nav.offsetHeight -1}px`)
+				document.documentElement.style.setProperty('--grant-nav-height', `${this.navBar.offsetHeight}px`)
 			})
-			navHeightWatcher.observe(this.nav)
+			navHeightWatcher.observe(this.navBar)
 		},
 
-		observeCurrentSection() {
-			window.addEventListener('throttledscroll', () => this.updateCurrentNavLink())
+		observeScrollPosition() {
+			window.addEventListener('throttledscroll', () => {
+				this.showOrHideNav()
+				this.updateCurrentNavLink()
+			})
+
+			this.showOrHideNav()
 			this.updateCurrentNavLink()
 		},
 
+		showOrHideNav() {
+			const hasScrolledPastIntro = this.seriesIntro.getBoundingClientRect().bottom < 0
+			document.body.classList.toggle('show-nav', hasScrolledPastIntro)
+
+			if (!hasScrolledPastIntro) {
+				this.closeNavMenu()
+			}
+		},
+
 		updateCurrentNavLink() {
-			const navBottom = this.nav.getBoundingClientRect().bottom
+			if (!this.nav) return
+
+			// a section becomes current once its divider reaches the bottom of the nav bar at the top of the screen
+			const navBottom = this.navBar.offsetHeight
 
 			let currentDivider = null
 			Array.from(this.dividers).forEach(divider => {
@@ -124,16 +173,61 @@ import config from './config'
 				}
 			})
 
+			let currentLink = null
 			this.navLinks.forEach(link => {
 				const isCurrent = currentDivider !== null && link.getAttribute('href') === `#${currentDivider.id}`
 
 				link.classList.toggle('grant-nav__link--current', isCurrent)
 				if (isCurrent) {
 					link.setAttribute('aria-current', 'true')
+					currentLink = link
 				} else {
 					link.removeAttribute('aria-current')
 				}
 			})
+
+			const labelLink = currentLink || this.navLinks[0]
+			if (labelLink !== this.navLabelLink) {
+				this.navLabel.innerHTML = labelLink.innerHTML
+				this.navLabelLink = labelLink
+			}
+		},
+
+		addNavListeners() {
+			this.navToggle.addEventListener('click', () => {
+				this.navMenuIsOpen() ? this.closeNavMenu() : this.openNavMenu()
+			})
+
+			this.navLinks.forEach(link => {
+				link.addEventListener('click', () => this.closeNavMenu())
+			})
+
+			document.addEventListener('keydown', event => {
+				if (event.key === 'Escape' && this.navMenuIsOpen()) {
+					this.closeNavMenu()
+					this.navToggle.focus()
+				}
+			})
+
+			document.addEventListener('click', event => {
+				if (this.navMenuIsOpen() && !this.nav.contains(event.target)) {
+					this.closeNavMenu()
+				}
+			})
+		},
+
+		navMenuIsOpen() {
+			return document.body.classList.contains('grant-nav-open')
+		},
+
+		openNavMenu() {
+			document.body.classList.add('grant-nav-open')
+			this.navToggle.setAttribute('aria-expanded', 'true')
+		},
+
+		closeNavMenu() {
+			document.body.classList.remove('grant-nav-open')
+			this.navToggle.setAttribute('aria-expanded', 'false')
 		},
 
 		setInitialNav() {
@@ -259,15 +353,15 @@ import config from './config'
 			const headerHTML = `
 				<div class="grant-divider" id="${this.nameToID(grant.title)}">
 					<div class="grant-divider__wrapper" id="${this.nameToID(grant.title)}">
-					<div class="grant-divider__text">
-						<span class="grant-divider__text-years meta">${grant.years}</span>
-						<h2 class="grant-divider__text-title">${grant.title}</h2>
-					</div>
-					<figure class="grant-divider__image image-carousel image">
-						<div class="image__container">
-							<div class="image__wrapper">${imgsHTML}</div>
+						<div class="grant-divider__text">
+							<span class="grant-divider__text-years meta">${grant.years}</span>
+							<h2 class="grant-divider__text-title">${grant.title}</h2>
 						</div>
-					</figure>
+						<figure class="grant-divider__image image-carousel image">
+							<div class="image__container">
+								<div class="image__wrapper">${imgsHTML}</div>
+							</div>
+						</figure>
 					</div>
 				</div>
 			`
