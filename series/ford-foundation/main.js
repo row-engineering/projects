@@ -1,4 +1,7 @@
 import config from './config'
+import gsap from '../../vendor/gsap/minified/gsap.min'
+import SplitText from '../../vendor/gsap/minified/SplitText.min'
+import ScrambleText from '../../vendor/gsap/minified/ScrambleTextPlugin.min'
 
 (function() {
 	const FordFoundation = {
@@ -33,6 +36,8 @@ import config from './config'
 			this.moveSubheader()
 
 			this.header.classList.add('unhide')
+
+			this.initHeaderAnimation()
 		},
 
 		addHeaderImgs() {
@@ -59,6 +64,46 @@ import config from './config'
 				const xSVG = '<svg viewBox="0 0 25 25" xmlns="http://www.w3.org/2000/svg"><path d="m0.42589,0.13362a0.32587,0.32587 0 0 0 -0.19347,0.56004l11.82193,11.83211l-11.82193,11.82193a0.32763,0.32763 0 1 0 0.4684,0.45821l11.82193,-11.82193l11.82193,11.82193a0.32763,0.32763 0 0 0 0.4684,-0.45821l-11.82193,-11.82193l11.82193,-11.83211a0.32587,0.32587 0 0 0 -0.24438,-0.56004a0.32587,0.32587 0 0 0 -0.22402,0.10183l-11.82193,11.82193l-11.82193,-11.82193a0.32587,0.32587 0 0 0 -0.27493,-0.10183z"/></svg>'
 				headerTitle.innerHTML = headerTitle.innerHTML.replace('x', xSVG)
 			}
+		},
+
+		initHeaderAnimation() {
+			if (this.reducedMotion) return
+
+			const title = this.header.querySelector('.archive-header__title span')
+			const xIcon = title ? title.querySelector('svg') : null
+			if (!title || !xIcon) return
+
+			gsap.registerPlugin(SplitText, ScrambleText)
+
+			// "Labor" and "Tech" decode from 0s and 1s while the X spins in between them, all at once
+			const titleWords = SplitText.create(title, { type: 'words' })
+			const words = titleWords.words
+
+			const timeline = gsap.timeline({
+				paused: true,
+				onComplete: () => titleWords.revert()
+			})
+
+			timeline
+				// fade in over .5s
+				.from(words, { autoAlpha: 0, duration: .5 }, 0)
+				// after fading in, the title appears as 0s and 1s that resolve back into the original words
+				.to(words, {
+					duration: 1.5,	// total length of the effect
+					scrambleText: { text: '{original}', chars: '01', revealDelay: 1, speed: 2 }	// shuffle for 1.2s, at twice the default speed, then reveal the letters
+				}, 0)
+
+				// the X spins into place
+				.from(xIcon, { scale: 0, rotation: -270, duration: 1, ease: 'back.out(1.7)' }, 1)
+
+			// play once the header is on screen and the web font has loaded, so the letters are measured correctly
+			const observer = new IntersectionObserver(entries => {
+				if (entries[0].isIntersecting) {
+					document.fonts.ready.then(() => timeline.play())
+					observer.disconnect()
+				}
+			})
+			observer.observe(this.header)
 		},
 
 		moveSubheader() {
