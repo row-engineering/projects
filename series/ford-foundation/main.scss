@@ -9,6 +9,10 @@ html {
 	$teal: #92FCB8;
 	$text-shadow: 0px 4px 4px rgba(0, 0, 0, .25);
 
+	/*******************
+	 * IMAGE CAROUSELS *
+	 ******************/
+
 	@mixin overlaid-title() {
 		color: white;
 		text-shadow: $text-shadow;
@@ -27,6 +31,35 @@ html {
 		}
 	}
 
+	.image-carousel {
+		@include background-image();
+
+		&,
+		.image__container,
+		.image__wrapper,
+		img {
+			height: 100%;
+			width: 100%;
+		}
+
+		img {
+			object-position: center;
+			position: absolute;
+			opacity: 0;
+		}
+
+		.previous img {
+			opacity: 1;
+			z-index: 1;
+		}
+
+		.current img {
+			opacity: 1;
+			z-index: 2;
+			transition: opacity 1.5s ease-out;
+		}
+	}
+
 	/****************
 	 * HEADER/INTRO *
 	 ***************/
@@ -34,8 +67,8 @@ html {
 	/********** masthead **********/
 
 	.masthead {
-		--mast-color: var(--white, white);
-		--mast-accent: var(--white, white);
+		--mast-color: white;
+		--mast-accent: white;
 
 		position: absolute;
 		background: transparent;
@@ -65,6 +98,8 @@ html {
 		padding-top: 0;
 	}
 
+	/********** header layout **********/
+
 	.archive-header {
 		display: flex;
 		flex-direction: column;
@@ -83,35 +118,9 @@ html {
 
 		/********** header image **********/
 
-		.archive-header__image {
-			@include background-image();
+		&__image {
 			position: absolute;
 			left: 0;
-
-			&,
-			.image__container,
-			.image__wrapper,
-			img {
-				height: 100%;
-				width: 100%;
-			}
-
-			img {
-				object-position: center;
-				position: absolute;
-				opacity: 0;
-			}
-
-			.previous img {
-				opacity: 1;
-				z-index: 1;
-			}
-
-			.current img {
-				opacity: 1;
-				z-index: 2;
-				transition: opacity 1.5s ease-out;
-			}
 		}
 
 		/********** header text **********/
@@ -124,7 +133,7 @@ html {
 		.archive-header__title span {
 			display: block;
 			position: relative;
-			line-height: 1.5;
+			line-height: 1.4;
 
 			svg {
 				@include overlaid-accent();
@@ -145,19 +154,19 @@ html {
 			}
 
 			@media (orientation: landscape) {
-				font-size: min(13vw, 18rem);
+				font-size: min(min(13vw, 18rem), 18vh);
 				max-width: 50vw;
 
 				svg {
-					width: min(6vw, 9rem);
-					height: min(6vw, 9rem);
+					width: min(min(6vw, 9rem), 9vh);
+					height: min(min(6vw, 9rem), 9vh);
 				}
 			}
 		}
 
 		.archive-content__desc {
 			position: relative;
-			padding-top: 70px;
+			padding-top: min(70px, 7vh);
 
 			p {
 				font-size: 2.4rem;
@@ -176,7 +185,7 @@ html {
 
 	.archive-content {
 		padding-top: 50px;
-		
+
 		&__series-content {
 			max-width: $content-width;
 			margin: 0 auto 60px;
@@ -193,64 +202,180 @@ html {
 	 *************/
 
 	.grant-nav {
-		position: sticky;
-		top: -1px;	// subtract nav's top border
-		z-index: 10;
-		background-color: var(--body);
-		max-width: 900px;
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		z-index: 100;
+		visibility: hidden;
+		transform: translateY(-100%);
+		transition: transform 500ms $outexpo, visibility 0s linear 500ms;
 
-		&__title {
-			display: block;
-			text-align: center;
-			color: var(--primary);
-			font-size: 1.2rem;
-			margin-bottom: 20px;
+		&__bar {
+			background-color: var(--body);
 		}
 
-		// the thick line below the list is the first grant divider's top border
-		&__list {
-			display: flex;
-			flex-direction: column;
+		&__bar-wrapper {
+			border-bottom: 2px solid var(--primary);
+		}
+
+		// the button in the bar and the links in the menu share a grid, so their years and titles line up
+		&__toggle,
+		&__toggle-label,
+		&__link {
+			display: grid;
+			column-gap: 10px;
 			align-items: center;
-			list-style: none;
-			margin: 0;
-			padding: 10px 0;
-			border-top: $default-border;
-			border-bottom: 3px solid var(--primary);
 		}
 
-		&__item {
-			padding: 15px 0;
+		&__toggle,
+		&__link {
+			width: 100%;
+			max-width: 900px;
+			margin: 0 auto;
+			padding: 15px 20px;
+			color: var(--black);
+			font-size: 1.4rem;
+			line-height: 1.2;
 			text-align: center;
+			border: none;
+		}
+
+		&__toggle {
+			grid-template-columns: 1fr 30px;
+			cursor: pointer;
+
+			&-label {
+				// display: grid;
+				grid-template-columns: 50px 1fr;
+				// column-gap: 10px;
+			}
+
+			&-icon {
+				justify-self: end;
+				width: 20px;
+				height: 10px;
+				fill: none;
+				stroke: var(--primary);
+				stroke-width: 2px;
+				transition: transform 300ms $outexpo;
+			}
 		}
 
 		&__link {
-			display: block;
-			font-size: 1.8rem;
-			font-weight: bold;
-			line-height: 1.2;
-			text-wrap: balance;
-			border-bottom: none;
+			grid-template-columns: 50px 1fr 30px;
 
-			&--current {
+			&-years {
+				display: flex;
+				flex-direction: column;
 				color: var(--primary);
+				text-align: left;
+
+				&-dash {
+					display: none;
+				}
+			}
+
+			&-title {
+				text-wrap: balance;
 			}
 		}
 
+		&__menu {
+			position: absolute;
+			top: 100%;
+			left: 0;
+			right: 0;
+			max-width: 900px;
+			margin: 0 auto;
+			background-color: var(--body);
+			border-bottom: 2px solid var(--primary);
+			visibility: hidden;
+			transform: scaleY(0);
+			transform-origin: top;
+			transition: transform 300ms $outexpo, visibility 0s linear 300ms;
+		}
+
+		&__list {
+			list-style: none;
+			margin: 0;
+		}
+
+		&__item {
+			margin: 0;
+			padding: 0;
+
+			&:hover {
+				background-color: var(--primary);
+				
+				.grant-nav__link-years,
+				.grant-nav__link-title {
+					color: white;
+				}
+			}
+		}
+
+		&__link--current {
+			opacity: .5;
+		}
+
 		@media (min-width: $tablet) {
-			&__list {
-				flex-direction: row;
-				justify-content: space-between;
-				padding: 20px 0;
+			&__bar-wrapper {
+				margin: 0 20px;
 			}
 
-			&__item {
-				padding: 0 25px;
+			&__toggle,
+			&__toggle-label,
+			&__link {
+				column-gap: 50px;
+			}
+
+			&__toggle,
+			&__link {
+				padding: 20px;
+				font-size: 1.6rem;
+				text-align: left;
+			}
+
+			&__toggle-label {
+				grid-template-columns: 190px 1fr;
 			}
 
 			&__link {
-				font-size: 1.6rem;
+				grid-template-columns: 190px 1fr 30px;
 			}
+
+			&__link-years {
+				flex-direction: row;
+				justify-content: flex-end;
+			}
+
+			&__link-years-dash {
+				display: inline;
+			}
+
+			&__menu {
+				border: 2px solid var(--primary);
+				border-top: none;
+			}
+		}
+	}
+
+	&.show-nav .grant-nav {
+		visibility: visible;
+		transform: none;
+		transition: transform 500ms $outexpo;
+	}
+
+	&.grant-nav-open .grant-nav {
+		&__toggle-icon {
+			transform: rotate(180deg);
+		}
+
+		&__menu {
+			visibility: visible;
+			transform: none;
+			transition: transform 300ms $outexpo;
 		}
 	}
 
@@ -266,12 +391,7 @@ html {
 	}
 
 	.grant-divider {
-		display: flex;
-		flex-direction: column-reverse;
-		align-items: center;
-		justify-content: center;
-		text-align: center;
-		padding: 20px 0;
+		padding-bottom: 20px;
 		border-top: 3px solid var(--primary);
 		border-bottom: $default-border;
 
@@ -282,17 +402,29 @@ html {
 			border-top: none;
 		}
 
+		&__wrapper {
+			position: relative;
+		}
+
 		&__text {
 			position: absolute;
+			top: 0;
+			height: 100%;
+			width: 100%;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			text-align: center;
     	z-index: 1;
-	
+
 			&-years {
 				@include overlaid-accent();
 				display: block;
 				font-size: 2rem;
 				margin-bottom: 10px;
 			}
-	
+
 			&-title {
 				@include overlaid-title();
 				font-size: 3.2rem;
@@ -300,31 +432,28 @@ html {
 			}
 		}
 
-		&__image {
+		&__image.image {
 			@include background-image();
-			width: 100%;
+			aspect-ratio: 1/1;
+			margin: 0;
 			border-radius: 20px;
-			
-			img {
-				aspect-ratio: 1/1;				
-			}
 		}
 
 		@media (min-width: $tablet) {
-			flex-direction: column;
+			&__text {
+				justify-content: flex-end;
+				padding-bottom: 80px;
 
-			&__text-title {
-				font-size: 4.8rem;
-        max-width: 500px;
-				text-wrap: balance;
+				&-title {
+					font-size: 4.8rem;
+					max-width: 500px;
+					text-wrap: balance;
+				}
 			}
 
-			&__image {
+			&__image.image {
 				margin: 20px auto 0;
-
-				img {
-					aspect-ratio: 16/9;
-				}
+				aspect-ratio: 16/9;
 			}
 		}
 	}

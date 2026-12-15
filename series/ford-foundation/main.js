@@ -1,10 +1,14 @@
 import config from './config'
+import gsap from '../../vendor/gsap/minified/gsap.min'
+import SplitText from '../../vendor/gsap/minified/SplitText.min'
+import ScrambleText from '../../vendor/gsap/minified/ScrambleTextPlugin.min'
 
 (function() {
 	const FordFoundation = {
 		init() {
 			this.header      = document.querySelector('.archive-header')
 			this.articleList = document.querySelector('.articles')
+			this.seriesIntro = document.querySelector('.archive-content__series-content')
 			this.dividers    = document.getElementsByClassName('grant-divider')
 			this.nav				 = null
 			this.navLinks		 = null
@@ -27,38 +31,30 @@ import config from './config'
 		setupHeader() {
 			if (!this.header) return
 
-			this.insertHeaderImgs()
+			this.addHeaderImgs()
 			this.modifyHeaderTitle()
 			this.moveSubheader()
-			this.initLoopingImgs()
 
 			this.header.classList.add('unhide')
+
+			this.initHeaderAnimation()
 		},
 
-		insertHeaderImgs() {
+		addHeaderImgs() {
 			const headerImgs = config.header.images
 			if (headerImgs) {
-				let imgsHTML = ''
-				headerImgs.forEach(img => {
-					const src = img.src
-					const alt = img.alt || ''
-					imgsHTML += `
-						<picture>
-							<source media="(orientation: portrait)" srcset="${src.replace('2800x1575', '1200x2133')} 1200w, ${src.replace('2800x1575', '600x1066')} 600w">
-							<source media="(orientation: landscape)" srcset="${src} 2800w, ${src.replace('2800x1575', '1600x900')} 1600w, ${src.replace('2800x1575', '768x432')} 768w">
-							<img alt="${alt}" src="${src.replace('2800x1575', '768x432')}" sizes="(min-width: 1360px) 1360px, 100vw">
-						</picture>
-					`
-				})
-
+				const imgsHTML = this.getImgCarouselHTML(headerImgs, '(min-width: 1360px) 1360px, 100vw')
 				const headerImgsHTML = `
-					<figure class="archive-header__image image">
+					<figure class="archive-header__image image-carousel image">
 						<div class="image__container">
 							<div class="image__wrapper">${imgsHTML}</div>
 						</div>
 					</figure>
 				`
 				this.header.insertAdjacentHTML('afterbegin', headerImgsHTML)
+
+				const headerCarousel = this.header.querySelector('.archive-header__image')
+				this.initLoopingImgs(headerCarousel)
 			}
 		},
 
@@ -70,6 +66,46 @@ import config from './config'
 			}
 		},
 
+		initHeaderAnimation() {
+			if (this.reducedMotion) return
+
+			const title = this.header.querySelector('.archive-header__title span')
+			const xIcon = title ? title.querySelector('svg') : null
+			if (!title || !xIcon) return
+
+			gsap.registerPlugin(SplitText, ScrambleText)
+
+			// "Labor" and "Tech" decode from 0s and 1s while the X spins in between them, all at once
+			const titleWords = SplitText.create(title, { type: 'words' })
+			const words = titleWords.words
+
+			const timeline = gsap.timeline({
+				paused: true,
+				onComplete: () => titleWords.revert()
+			})
+
+			timeline
+				// fade in over .5s
+				.from(words, { autoAlpha: 0, duration: .5 }, 0)
+				// after fading in, the title appears as 0s and 1s that resolve back into the original words
+				.to(words, {
+					duration: 1.5,	// total length of the effect
+					scrambleText: { text: '{original}', chars: '01', revealDelay: 1, speed: 2 }	// shuffle for 1.2s, at twice the default speed, then reveal the letters
+				}, 0)
+
+				// the X spins into place
+				.from(xIcon, { scale: 0, rotation: -270, duration: 1, ease: 'back.out(1.7)' }, 1)
+
+			// play once the header is on screen and the web font has loaded, so the letters are measured correctly
+			const observer = new IntersectionObserver(entries => {
+				if (entries[0].isIntersecting) {
+					document.fonts.ready.then(() => timeline.play())
+					observer.disconnect()
+				}
+			})
+			observer.observe(this.header)
+		},
+
 		moveSubheader() {
 			const subheader = document.body.querySelector('.archive-content__desc')
 			if (subheader) {
@@ -78,105 +114,101 @@ import config from './config'
 			}
 		},
 
-		initLoopingImgs() {
-			this.headerImgs = this.header.querySelectorAll('.archive-header__image picture')
-
-			this.headerImgIdx = 0
-			this.headerImgs[0].classList.add('current')
-
-			if (this.headerImgs.length < 2 || this.reducedMotion) return
-
-			this.headerImgTimer = null
-
-			const headerObserver = new IntersectionObserver(entries => {
-				const isVisible = entries[0].isIntersecting
-				isVisible ? this.startHeaderLoop() : this.stopHeaderLoop()
-			})
-			headerObserver.observe(this.header)
-
-			document.addEventListener('visibilitychange', () => {
-				document.visibilityState === 'visible' ? this.startHeaderLoop() : this.stopHeaderLoop()
-			});
-		},
-
-		startHeaderLoop() {
-			if (this.headerImgTimer) return
-			this.headerImgTimer = setInterval(() => this.showNextHeaderImg(), 2500)
-		},
-
-		stopHeaderLoop() {
-			clearInterval(this.headerImgTimer)
-			this.headerImgTimer = null
-		},
-
-		showNextHeaderImg() {
-			let nextIndex = this.headerImgIdx + 1
-			if (nextIndex === this.headerImgs.length) {
-				nextIndex = 0
-			}
-
-			const currentPicture = this.headerImgs[this.headerImgIdx]
-			const nextPicture = this.headerImgs[nextIndex]
-
-			const previousPicture = this.header.querySelector('.archive-header__image picture.previous')
-			if (previousPicture) {
-				previousPicture.classList.remove('previous')
-			}
-
-			// the current image stays visible underneath while the next one fades in on top of it
-			currentPicture.classList.remove('current')
-			currentPicture.classList.add('previous')
-			nextPicture.classList.add('current')
-
-			this.headerImgIdx = nextIndex
-		},
 
 		/************************ NAVIGATION ************************/
 
 		setupNav() {
 			this.insertNav()
 
-			this.nav      = this.articleList.previousElementSibling
-			this.navLinks = this.nav.querySelectorAll('.grant-nav__link')
+			this.nav       = document.querySelector('.grant-nav')
+			this.navBar    = this.nav.querySelector('.grant-nav__bar')
+			this.navToggle = this.nav.querySelector('.grant-nav__toggle')
+			this.navLabel  = this.nav.querySelector('.grant-nav__toggle-label')
+			this.navLinks  = this.nav.querySelectorAll('.grant-nav__link')
 
 			this.observeNavHeight()
-			this.observeCurrentSection()
+			this.observeScrollPosition()
+			this.addNavListeners()
 		},
 
 		insertNav() {
+			const grants = Object.values(this.grants)
+
 			const navHTML = `
-				<span class="grant-nav__title meta">View our coverage throughout the years</span>
-				<nav class="grant-nav">
-					<ul class="grant-nav__list">
-						${Object.values(this.grants).map(grant => `
-							<li class="grant-nav__item">
-								<a href="#${this.nameToID(grant.title)}" class="grant-nav__link">
-									${grant.title}
-								</a>
-							</li>
-						`).join('')}
-					</ul>
-				</nav>
+				<div class="grant-nav">
+					<div class="grant-nav__bar">
+						<div class="grant-nav__bar-wrapper">
+							<button class="grant-nav__toggle meta" aria-expanded="false" aria-controls="grant-nav-menu">
+								<span class="grant-nav__toggle-label">${this.getNavLabelHTML(grants[0])}</span>
+								<svg class="grant-nav__toggle-icon" aria-hidden="true"><use xlink:href="#chevron"></use></svg>
+							</button>
+						</div>
+					</div>
+					<nav class="grant-nav__menu meta" id="grant-nav-menu" aria-label="Navigate between grants">
+						<ul class="grant-nav__list">
+							${grants.map(grant => `
+								<li class="grant-nav__item">
+									<a href="#${this.nameToID(grant.title)}" class="grant-nav__link">
+										${this.getNavLabelHTML(grant)}
+									</a>
+								</li>
+							`).join('')}
+						</ul>
+					</nav>
+				</div>
 			`
-			this.articleList.insertAdjacentHTML('beforebegin', navHTML)
+
+			const siteMenu = document.getElementById('hamburger-menu')
+			if (siteMenu) {
+				siteMenu.insertAdjacentHTML('afterend', navHTML)
+			} else {
+				document.body.insertAdjacentHTML('afterbegin', navHTML)
+			}
+		},
+
+		getNavLabelHTML(grant) {
+			const yearsHTML = grant.years.split('-')
+				.map(y => { return `<span>${y}</span>` })
+				.join('<span class="grant-nav__link-years-dash">-</span>')
+
+			return `
+				<span class="grant-nav__link-years">${yearsHTML}</span>
+				<span class="grant-nav__link-title">${grant.title}</span>
+			`
 		},
 
 		observeNavHeight() {
-			// store the nav's height to add as a scroll-margin-top to grant dividers
-			// subtract 1px for the nav's top border
+			// store the nav bar's height to add as a scroll-margin-top to grant dividers
 			const navHeightWatcher = new ResizeObserver(() => {
-				document.documentElement.style.setProperty('--grant-nav-height', `${this.nav.offsetHeight -1}px`)
+				document.documentElement.style.setProperty('--grant-nav-height', `${this.navBar.offsetHeight}px`)
 			})
-			navHeightWatcher.observe(this.nav)
+			navHeightWatcher.observe(this.navBar)
 		},
 
-		observeCurrentSection() {
-			window.addEventListener('throttledscroll', () => this.updateCurrentNavLink())
+		observeScrollPosition() {
+			window.addEventListener('throttledscroll', () => {
+				this.showOrHideNav()
+				this.updateCurrentNavLink()
+			})
+
+			this.showOrHideNav()
 			this.updateCurrentNavLink()
 		},
 
+		showOrHideNav() {
+			const hasScrolledPastIntro = this.seriesIntro.getBoundingClientRect().bottom < 0
+			document.body.classList.toggle('show-nav', hasScrolledPastIntro)
+
+			if (!hasScrolledPastIntro) {
+				this.closeNavMenu()
+			}
+		},
+
 		updateCurrentNavLink() {
-			const navBottom = this.nav.getBoundingClientRect().bottom
+			if (!this.nav) return
+
+			// a section becomes current once its divider reaches the bottom of the nav bar at the top of the screen
+			const navBottom = this.navBar.offsetHeight
 
 			let currentDivider = null
 			Array.from(this.dividers).forEach(divider => {
@@ -186,16 +218,61 @@ import config from './config'
 				}
 			})
 
+			let currentLink = null
 			this.navLinks.forEach(link => {
 				const isCurrent = currentDivider !== null && link.getAttribute('href') === `#${currentDivider.id}`
 
 				link.classList.toggle('grant-nav__link--current', isCurrent)
 				if (isCurrent) {
 					link.setAttribute('aria-current', 'true')
+					currentLink = link
 				} else {
 					link.removeAttribute('aria-current')
 				}
 			})
+
+			const labelLink = currentLink || this.navLinks[0]
+			if (labelLink !== this.navLabelLink) {
+				this.navLabel.innerHTML = labelLink.innerHTML
+				this.navLabelLink = labelLink
+			}
+		},
+
+		addNavListeners() {
+			this.navToggle.addEventListener('click', () => {
+				this.navMenuIsOpen() ? this.closeNavMenu() : this.openNavMenu()
+			})
+
+			this.navLinks.forEach(link => {
+				link.addEventListener('click', () => this.closeNavMenu())
+			})
+
+			document.addEventListener('keydown', event => {
+				if (event.key === 'Escape' && this.navMenuIsOpen()) {
+					this.closeNavMenu()
+					this.navToggle.focus()
+				}
+			})
+
+			document.addEventListener('click', event => {
+				if (this.navMenuIsOpen() && !this.nav.contains(event.target)) {
+					this.closeNavMenu()
+				}
+			})
+		},
+
+		navMenuIsOpen() {
+			return document.body.classList.contains('grant-nav-open')
+		},
+
+		openNavMenu() {
+			document.body.classList.add('grant-nav-open')
+			this.navToggle.setAttribute('aria-expanded', 'true')
+		},
+
+		closeNavMenu() {
+			document.body.classList.remove('grant-nav-open')
+			this.navToggle.setAttribute('aria-expanded', 'false')
 		},
 
 		setInitialNav() {
@@ -249,6 +326,7 @@ import config from './config'
 			const articles = this.parseArticleList(html)
 			this.insertGrantDividers(articles)
 			this.replaceArticleList(articles)
+			this.initGrantDividerCarousels()
 		},
 
 		parseArticleList(html) {
@@ -262,6 +340,11 @@ import config from './config'
 		replaceArticleList(fullArticleList) {
 			this.articleList.replaceWith(fullArticleList)
 			this.articleList = fullArticleList
+		},
+
+		initGrantDividerCarousels() {
+			const grantDividerCarousels = this.articleList.querySelectorAll('.grant-divider__image')
+			grantDividerCarousels.forEach(carousel => this.initLoopingImgs(carousel))
 		},
 
 		removePagination() {
@@ -311,42 +394,112 @@ import config from './config'
 				previous.classList.add('borderless')
 			}
 
+			const imgsHTML = this.getImgCarouselHTML(grant.images, '(min-width: 840px) 800px, calc(100vw - 40px)')
 			const headerHTML = `
 				<div class="grant-divider" id="${this.nameToID(grant.title)}">
-					<div class="grant-divider__text">
-						<span class="grant-divider__text-years meta">${grant.years}</span>
-						<h2 class="grant-divider__text-title">${grant.title}</h2>
+					<div class="grant-divider__wrapper" id="${this.nameToID(grant.title)}">
+						<div class="grant-divider__text">
+							<span class="grant-divider__text-years meta">${grant.years}</span>
+							<h2 class="grant-divider__text-title">${grant.title}</h2>
+						</div>
+						<figure class="grant-divider__image image-carousel image">
+							<div class="image__container">
+								<div class="image__wrapper">${imgsHTML}</div>
+							</div>
+						</figure>
 					</div>
-					${this.getGrantImageHTML(grant.image)}
 				</div>
 			`
 			article.insertAdjacentHTML('beforebegin', headerHTML)
 		},
 
-		getGrantImageHTML(image) {
-			if (!image || !image.src) return ''
-
-			const src = image.src
-			const alt = image.alt || ''
-
-			return `
-				<figure class="grant-divider__image image">
-					<div class="image__container">
-						<div class="image__wrapper">
-							<picture>
-								<source media="(orientation: portrait) and (max-width: 639px)" srcset="${src.replace('2800x1575', '900x900')} 900w, ${src.replace('2800x1575', '600x600')} 600w">
-								<source media="(orientation: landscape), (min-width: 640px)" srcset="${src} 2800w, ${src.replace('2800x1575', '1600x900')} 1600w, ${src.replace('2800x1575', '768x432')} 768w">
-								<img alt="${alt}" src="${src.replace('2800x1575', '768x432')}" sizes="(min-width: 840px) 800px, calc(100vw - 40px)" loading="lazy">
-							</picture>
-						</div>
-					</div>
-				</figure>
-			`
-		},
-
 		nameToID(grantName) {
 			return grantName.replace(/\s+/g, '-').toLowerCase()
+		},
+
+		/************************ COMMON ************************/
+
+		initLoopingImgs(carousEl) {
+			if (!carousEl) return
+
+			const carousel = {
+				element:    carousEl,
+				pictures:   carousEl.querySelectorAll('picture'),
+				currentIdx: 0,
+				timer:      null,
+				isOnScreen: false,
+			}
+
+			if (carousel.pictures.length === 0) return
+			carousel.pictures[0].classList.add('current')
+
+			if (carousel.pictures.length < 2 || this.reducedMotion) return
+
+			const visibilityObserver = new IntersectionObserver(entries => {
+				carousel.isOnScreen = entries[0].isIntersecting
+				carousel.isOnScreen ? this.startImgLoop(carousel) : this.stopImgLoop(carousel)
+			})
+			visibilityObserver.observe(carousel.element)
+
+			document.addEventListener('visibilitychange', () => {
+				const tabIsVisible = document.visibilityState === 'visible'
+				tabIsVisible && carousel.isOnScreen ? this.startImgLoop(carousel) : this.stopImgLoop(carousel)
+			})
+		},
+
+		startImgLoop(carousel) {
+			if (carousel.timer) return
+			carousel.timer = setInterval(() => this.showNextImg(carousel), 2500)
+		},
+
+		stopImgLoop(carousel) {
+			clearInterval(carousel.timer)
+			carousel.timer = null
+		},
+
+		showNextImg(carousel) {
+			let nextIdx = carousel.currentIdx + 1
+			if (nextIdx === carousel.pictures.length) {
+				nextIdx = 0
+			}
+
+			const currentPicture = carousel.pictures[carousel.currentIdx]
+			const nextPicture = carousel.pictures[nextIdx]
+
+			const previousPicture = carousel.element.querySelector('picture.previous')
+			if (previousPicture) {
+				previousPicture.classList.remove('previous')
+			}
+
+			// the current image stays visible underneath while the next one fades in on top of it
+			currentPicture.classList.remove('current')
+			currentPicture.classList.add('previous')
+			nextPicture.classList.add('current')
+
+			carousel.currentIdx = nextIdx
+		},
+
+		getImgCarouselHTML(imgs, sizes) {
+			let imgsHTML = ''
+
+			imgs.forEach(img => {
+				const src = img.src
+				const alt = img.alt || ''
+
+				if (!src) return
+
+				imgsHTML += `
+					<picture>
+						<source media="(orientation: portrait)" srcset="${src.replace('2800x1575', '1200x2133')} 1200w, ${src.replace('2800x1575', '600x1066')} 600w">
+						<source media="(orientation: landscape)" srcset="${src} 2800w, ${src.replace('2800x1575', '1600x900')} 1600w, ${src.replace('2800x1575', '768x432')} 768w">
+						<img alt="${alt}" src="${src.replace('2800x1575', '768x432')}" sizes="${sizes}">
+					</picture>
+				`
+			})
+
+			return imgsHTML
 		}
+
 	}
 
 	FordFoundation.init()
