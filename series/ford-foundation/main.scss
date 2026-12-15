@@ -133,7 +133,7 @@ html {
 		.archive-header__title span {
 			display: block;
 			position: relative;
-			line-height: 1.5;
+			line-height: 1.4;
 
 			svg {
 				@include overlaid-accent();
@@ -154,19 +154,19 @@ html {
 			}
 
 			@media (orientation: landscape) {
-				font-size: min(13vw, 18rem);
+				font-size: min(min(13vw, 18rem), 18vh);
 				max-width: 50vw;
 
 				svg {
-					width: min(6vw, 9rem);
-					height: min(6vw, 9rem);
+					width: min(min(6vw, 9rem), 9vh);
+					height: min(min(6vw, 9rem), 9vh);
 				}
 			}
 		}
 
 		.archive-content__desc {
 			position: relative;
-			padding-top: 70px;
+			padding-top: min(70px, 7vh);
 
 			p {
 				font-size: 2.4rem;
