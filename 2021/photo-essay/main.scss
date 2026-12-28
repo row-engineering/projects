@@ -1161,7 +1161,7 @@ html {
 	// content width adjustments
 	.chapter-wrapper,
 	.chapter-slide {
-		max-width: 100vw;
+		max-width: $maxwidth;
 	}
 
 	.chapter-slide > * {
