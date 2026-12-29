@@ -75,7 +75,6 @@ import ScrambleText from '../../vendor/gsap/minified/ScrambleTextPlugin.min'
 
 			gsap.registerPlugin(SplitText, ScrambleText)
 
-			// "Labor" and "Tech" decode from 0s and 1s while the X spins in between them, all at once
 			const titleWords = SplitText.create(title, { type: 'words' })
 			const words = titleWords.words
 
@@ -83,20 +82,33 @@ import ScrambleText from '../../vendor/gsap/minified/ScrambleTextPlugin.min'
 				paused: true,
 				onComplete: () => titleWords.revert()
 			})
+			
+			// 1) fade in over .5s with a .3s delay
+			// 2) at the same time, scrambled letters resolve into the title over 1.5s
+			// 3) as this completes, the X spins into place over .3s
 
 			timeline
-				// fade in over .5s
-				.from(words, { autoAlpha: 0, duration: .5 }, 0)
-				// after fading in, the title appears as 0s and 1s that resolve back into the original words
+				.from(words, { 
+					autoAlpha: 0, 
+					duration: .5 
+				}, .3)
 				.to(words, {
-					duration: 1.5,	// total length of the effect
-					scrambleText: { text: '{original}', chars: '01', revealDelay: 1, speed: 2 }	// shuffle for 1.2s, at twice the default speed, then reveal the letters
-				}, 0)
+					scrambleText: { 
+						text: '{original}', 
+						chars: 'upperAndLowerCase', 
+						revealDelay: 1, 
+						speed: 2 
+					},
+					duration: 1.5,
+				}, .3)
+				.from(xIcon, { 
+					scale: 0, 
+					rotation: -270, 
+					duration: .3, 
+					ease: 'back.out(1)' 
+				}, 1.5)
 
-				// the X spins into place
-				.from(xIcon, { scale: 0, rotation: -270, duration: 1, ease: 'back.out(1.7)' }, 1)
-
-			// play once the header is on screen and the web font has loaded, so the letters are measured correctly
+			// ensure the fonts are loaded and the header is in view
 			const observer = new IntersectionObserver(entries => {
 				if (entries[0].isIntersecting) {
 					document.fonts.ready.then(() => timeline.play())
