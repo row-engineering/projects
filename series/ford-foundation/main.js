@@ -84,8 +84,8 @@ import ScrambleText from '../../vendor/gsap/minified/ScrambleTextPlugin.min'
 			})
 			
 			// 1) fade in over .5s with a .3s delay
-			// 2) at the same time, scrambled letters resolve into the title over 1.5s
-			// 3) as this completes, the X spins into place over .3s
+			// 2) at the same time, scrambled letters resolve into the title over .5s
+			// 3) the X spins into place over .3s
 
 			timeline
 				.from(words, { 
@@ -96,17 +96,17 @@ import ScrambleText from '../../vendor/gsap/minified/ScrambleTextPlugin.min'
 					scrambleText: { 
 						text: '{original}', 
 						chars: 'upperAndLowerCase', 
-						revealDelay: 1, 
+						revealDelay: .5, 
 						speed: 2 
 					},
-					duration: 1.5,
+					duration: 1,
 				}, .3)
 				.from(xIcon, { 
 					scale: 0, 
 					rotation: -270, 
 					duration: .3, 
 					ease: 'back.out(1)' 
-				}, 1.5)
+				}, .3)
 
 			// ensure the fonts are loaded and the header is in view
 			const observer = new IntersectionObserver(entries => {
@@ -217,15 +217,10 @@ import ScrambleText from '../../vendor/gsap/minified/ScrambleTextPlugin.min'
 		},
 
 		updateCurrentNavLink() {
-			if (!this.nav) return
-
-			// a section becomes current once its divider reaches the bottom of the nav bar at the top of the screen
-			const navBottom = this.navBar.offsetHeight
-
+			// a section becomes current once its divider reaches the middle of the screen
 			let currentDivider = null
 			Array.from(this.dividers).forEach(divider => {
-				// (+1px for rounding)
-				if (divider.getBoundingClientRect().top <= navBottom + 1) {
+				if (divider.getBoundingClientRect().top <= innerHeight / 2) {
 					currentDivider = divider
 				}
 			})

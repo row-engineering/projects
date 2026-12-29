@@ -381,7 +381,7 @@ html {
 	}
 
 	.grant-divider {
-		padding-bottom: 20px;
+		padding: 20px 0;
 		border-top: 3px solid var(--primary);
 		border-bottom: $default-border;
 
@@ -419,6 +419,7 @@ html {
 				@include overlaid-title();
 				font-size: 3.2rem;
 				text-wrap: balance;
+				padding: 0 20px;
 			}
 		}
 
@@ -445,7 +446,6 @@ html {
 			}
 
 			&__image.image {
-				margin: 20px auto 0;
 				aspect-ratio: 16/9;
 			}
 		}
@@ -460,8 +460,9 @@ html {
 	}
 
 	.article {
-		&.borderless {
-			// hide it on articles before grant dividers instead
+		// hide it on articles before grant dividers instead
+		&.borderless,
+		&:last-child {
 			border-bottom: none;
 		}
 
