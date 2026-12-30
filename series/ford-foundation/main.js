@@ -85,7 +85,7 @@ import ScrambleText from '../../vendor/gsap/minified/ScrambleTextPlugin.min'
 			
 			// 1) fade in over .5s with a .3s delay
 			// 2) at the same time, scrambled letters resolve into the title over .5s
-			// 3) the X spins into place over .3s
+			// 3) the X spins into place over .8s
 
 			timeline
 				.from(words, { 
@@ -103,8 +103,8 @@ import ScrambleText from '../../vendor/gsap/minified/ScrambleTextPlugin.min'
 				}, .3)
 				.from(xIcon, { 
 					scale: 0, 
-					rotation: -270, 
-					duration: .3, 
+					rotation: -360, 
+					duration: .8, 
 					ease: 'back.out(1)' 
 				}, .3)
 
